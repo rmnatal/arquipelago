@@ -1230,7 +1230,15 @@ try {
 			'Medido na home em 30/11/2026: 1.366 px com as fontes do DESIGN e 1.457 px com '
 			+ 'fonts.gstatic.com abortado, na MESMA revisao 147. Sao 91 px contra um teto de '
 			+ '1.400, logo medicao em fonte reserva NAO fecha a cobranca deste rastro.',
-		codigo_medido: { casca: sha('rodametria-casca'), f1: sha('rodametria-f1') },
+		/* OS TRES SNIPPETS QUE MOVEM O PIXEL MEDIDO: a casca renderiza toda pagina,
+		   a F1 ocupa a primeira tela da home e o PRODUTO desenha o bloco de compra
+		   das paginas de familia — que e onde mora a grandeza medida. A lista tem
+		   de bater com a `COBRADOS` de `teste-pixel-do-desembarque.py`. */
+		codigo_medido: {
+			casca: sha('rodametria-casca'),
+			f1: sha('rodametria-f1'),
+			produto: sha('rodametria-produto'),
+		},
 	};
 	fs.writeFileSync(join(RAIZ, 'dados', 'ultimo-pixel.json'), JSON.stringify(registro, null, 2) + '\n');
 	console.log(`  rastro gravado: dados/ultimo-pixel.json (revisao ${manifest.revisao}, ${registro.veredito}, ${registro.condicao_de_fonte})`);

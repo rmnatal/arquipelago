@@ -53,8 +53,19 @@ MANIFEST = RAIZ / "manifest.json"
 
 # A casca renderiza TODA pagina desta ilha e a F1 ocupa a primeira tela da home:
 # as duas mudam pixel em pagina que nao e a delas, e e por isso que o despacho
-# nomeou estas duas e nenhuma outra.
-COBRADOS = {"rodametria-casca": "casca", "rodametria-f1": "f1"}
+# nomeou estas duas.
+#
+# `rodametria-produto` ENTROU AQUI EM 30/11/2026 e o despacho NAO o pedia — ele
+# dizia "a casca ou a F1". A razao de acrescentar e medida e cabe numa linha: a
+# grandeza que a 32.5 mede nas paginas de familia e o TOPO DO PRIMEIRO LINK DE
+# COMPRA, e quem desenha o bloco de compra dessas paginas e o snippet de produto.
+# Cobrar casca e F1 e deixar de fora justamente o codigo que desenha o elemento
+# medido seria uma regua que olha para o lado do pixel que nao se move.
+COBRADOS = {
+    "rodametria-casca": "casca",
+    "rodametria-f1": "f1",
+    "rodametria-produto": "produto",
+}
 
 
 def main():

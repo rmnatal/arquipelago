@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 148,
+  "revisao": 150,
   "atualizado_em": "2026-11-30",
   "estado": "nascendo",
   "desembarque": {
@@ -80,9 +80,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "8d0be4ca68b3f4203905cd7a249ad94c32f8765af50573f54965f2020ed53020",
-      "versao": "1.22.1",
-      "mudou_em": "2026-11-25",
+      "sha256": "ed2e7480950bccd5937259f1343fbba6170166ed581c773ee4cc03ad36a2dd63",
+      "versao": "1.23.0",
+      "mudou_em": "2026-11-30",
       "renderiza": [
         "veiculos",
         "patinete-eletrico",
@@ -234,8 +234,8 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "5facb8a24d06953f6c19493da881b306bafd676f183a52517e52a4ff65c9b6a2",
-      "mudou_em": "2026-11-25",
+      "sha256": "96e4e4116a913f17121fca38d17492473f1ed36fb97820226a2eca8929489043",
+      "mudou_em": "2026-11-30",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     }
   ]

@@ -326,9 +326,33 @@ def contagem_de_rotulo(anuncios):
 # devolve "O produto nao existe". A 25.11 pede a causa EM PALAVRAS na tela, e
 # tela que diz a causa errada e pior que tela calada. O rotulo e o que a contagem
 # le; a prosa continua sendo a historia.
+# AS CAUSAS DE APOSENTADORIA, E CADA UMA E UM VEREDITO PROPRIO DO TESTE DE VIDA
+# DA 25.4 — nenhuma delas se dobra em "vivo" (item 2(a) do despacho de 30/11/2026).
+#
+# `nao-listado` e `vendedor-de-ferias` entraram em 30/11/2026, e a causa esta
+# medida: o teste de vida daquele dia abriu 13 fichas e achou DOIS estados que esta
+# regua nao sabia nomear. O `58220113046` de `/veiculos/bicicleta-eletrica/` servia
+# **"Nao Listado"** logo abaixo do titulo e, na MESMA tela, estoque 14, preco sem
+# cupom e botao de compra ativo — nao e `esgotado` e nao e `produto-nao-existe`. E
+# na robometria, no mesmo dia, `58212272304` servia "de ferias" + "Nao Listado" e
+# `22995152053` servia "Esgotado" + "de ferias". Dois estados, duas ilhas, uma
+# passada: nao e caso isolado.
+#
+# POR QUE NOMEAR IMPORTA MAIS QUE APOSENTAR: sem rotulo, a 25.11 manda a tela dizer
+# que a oferta saiu e CALAR a causa — e a tela que cala a causa ensina a desconfiar
+# do numero que esta certo, que e o argumento com que a propria 25.11 existe. O
+# anuncio folgado em "vivo" e pior ainda: ele fica no carrossel sendo o teto da
+# faixa de preco publicada, que e exatamente o que o `58220113046` era.
+#
+# QUEM ACRESCENTAR CAUSA AQUI acrescenta a frase de leitor no `$frases` de
+# `snippets/rodametria-produto.php` na MESMA passada: `teste-causa-de-aposentadoria.py`
+# reprova os dois mapas em desacordo, porque a tela SALTA calada a causa que nao
+# conhece (20.7 — duas declaracoes do mesmo fato, e so uma sobe).
 CAUSAS_DE_APOSENTADORIA = {
     'esgotado': 'a loja mostrava o produto como esgotado',
     'produto-nao-existe': 'a pagina do produto ja nao existia na loja',
+    'nao-listado': 'a loja marcava o anuncio como nao listado',
+    'vendedor-de-ferias': 'o vendedor estava de ferias',
 }
 
 PADRAO_APOSENTADO = re.compile(

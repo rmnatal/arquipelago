@@ -118,7 +118,7 @@
    do primeiro cartao comecava por `11.11`. A regra mora no coletor; o que muda
    aqui e a frase: sem ela a conta do leitor nao fecha com o tamanho da tabela. */
 if ( ! defined( 'RODAMETRIA_PRODUTO_VERSAO' ) ) {
-	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.22.1' );
+	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.23.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -1459,9 +1459,19 @@ function rdm_produto_recusas_html( $pagina ) {
 	if ( $aposentadas > 0 ) {
 		$por_causa = isset( $n['aposentadas_por_causa'] ) && is_array( $n['aposentadas_por_causa'] )
 			? $n['aposentadas_por_causa'] : array();
+		/* AS DUAS ULTIMAS ENTRARAM EM 30/11/2026, com o teste de vida que achou
+		   os estados que a regua nao sabia nomear: "Nao Listado" servido junto
+		   de estoque 14 e botao ativo, e "de ferias". Este mapa e a metade de
+		   TELA de `CAUSAS_DE_APOSENTADORIA` (em `ferramentas/coletar-por-consulta.py`),
+		   e `ferramentas/teste-causa-de-aposentadoria.py` reprova as duas em
+		   desacordo — porque o `continue` logo abaixo SALTA CALADO a causa que
+		   este mapa nao conhece, e causa que a tela engole e a 25.11 nao
+		   cumprida sem ninguem ver. */
 		$frases = array(
 			'esgotado'           => 'a loja mostrava o produto como esgotado',
 			'produto-nao-existe' => 'a página do produto já não existia na loja',
+			'nao-listado'        => 'a loja marcava o anúncio como não listado',
+			'vendedor-de-ferias' => 'o vendedor estava de férias',
 		);
 		$ditas = array();
 		foreach ( $por_causa as $causa => $quantos ) {
