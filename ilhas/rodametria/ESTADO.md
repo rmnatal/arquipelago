@@ -26,12 +26,13 @@ ultima_execucao: 2026-11-30T13:22Z   # NADA FOI AO AR, E NADA PODIA, pela DECIMA
                          # na historia desta ilha, e as DEZ sao TRAVA HUMANA (34.3). Saiu da janela a
                          # ultima `sim` que havia, a de 25/11 19h16Z. A HORA DESTE CAMPO SAIU DO `date -u`
                          # NA MESMA LINHA DE COMANDO QUE A GRAVA.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 13h17Z (commit 4b8ace9), aceita de PRIMEIRA — pela 1.1,
-                         # `executando_desde: null` no estado vindo do main ja prova que nenhum
-                         # bloco da Fundacao estava em andamento, sem precisar do git. NAO
-                         # renovada: o fecho saiu dentro dos 40 minutos. Comentario da reserva
-                         # substituido INTEIRO, RABO INCLUIDO.
+executando_desde: 2026-11-30T16:17Z   # RESERVA desta execucao da Fundacao (passo 5 da secao 1),
+                         # escrita ANTES de qualquer trabalho. Aceita de PRIMEIRA: o estado
+                         # vindo do main trazia `executando_desde: null`, e pela 1.1 isso ja
+                         # prova que nenhum bloco da Fundacao estava em andamento, sem precisar
+                         # consultar o git. A hora saiu do `date -u` na mesma linha de comando
+                         # que a grava. Comentario anterior (do fecho das 13h2xZ) substituido
+                         # INTEIRO, RABO INCLUIDO.
 rede: aberta em 2026-11-30   # 20.2, e a conferencia do DOMINIO DA PROPRIA
                              # ILHA se faz em toda execucao e NAO e herdada: rodametria.com.br
                              # em 200 nas TRES passadas desta sonda, mais as 11 de 11 URLs do
