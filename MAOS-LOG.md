@@ -11556,3 +11556,49 @@ $ git diff --numstat HEAD~1 HEAD
 **O que eu NÃO fiz, pela regra das mãos.** Não reservei ilha, não escrevi `executando_desde` nem toquei em cabeçalho de estado que a instrução não nomeou, não executei bloco de fila de ilha nenhuma, não mexi em arquivo que a instrução não nomeou (fora este log, que é obrigatório), não publiquei nada, não marquei `publicar: true`, não acionei Sync, não verifiquei site nenhum, não criei conta em plataforma nenhuma e não li o `ARQUIPELAGO.md` para decidir coisa alguma — a decisão veio inteira na instrução do disparo.
 
 **Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.494** para **11.558** linhas, com `git diff --numstat` nele dando `64	0` — **64 linhas acrescentadas, zero removida**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O log vai num commit próprio, logo depois do commit do trabalho, porque o trabalho já estava confirmado em `origin/main` quando esta seção foi escrita.
+
+---
+
+## 30/11/2026, 14h21 de Brasília (17h21Z) — BÚSSOLA CAÇADORA: gravação da caçada de 30/11, 20 linhas em `bussola/cacados.md` e uma medição nova
+
+**O que a instrução mandou.** Um tar.gz em base64 com dois arquivos, caminhos relativos à raiz do repositório, base `10356d0616ad1cd3e7a3d5d29a3b2d396deaaba3`: `bussola/cacados.md` (substitui o atual; só acrescenta 20 linhas de 30/11/2026 no fim, sha256 `55128d18b821dac2161687fbeec09d9d3c5652db8923a111db4fc1c0177497b5`) e `bussola/medicoes/volume-cacada-2026-11-30.md` (novo, sha256 `dd8998fd33279c2b654db6e476c506a69ba972953fb45bc5a740948bd51c7551`), commit com a mensagem `Bússola caçadora — 30/11/2026`, e a ordem explícita de **não gravar se o sha256 não batesse**.
+
+**Checagem de assunto, antes do `git fetch`.** Bússola, `bussola/cacados.md`, `bussola/medicoes/`, volume de nicho e SERP para as ilhas: assunto do Arquipélago. Executado.
+
+**A base não era a ponta.** `origin/main` estava em `59ad972`, não em `10356d0`. Conferi antes de extrair: `git merge-base --is-ancestor 10356d06 HEAD` passou, há **um único commit** entre a base e a ponta (`59ad972`, rodametria) e `git log 10356d06..HEAD -- bussola/` veio **vazio** — nada tocou `bussola/` depois da base, então substituir o `cacados.md` inteiro não atropelou escrita de ninguém. O `diff` do arquivo recebido contra o que estava no `main` deu exatamente **20 linhas acrescentadas no fim e nenhuma outra mudança**, como a instrução prometia.
+
+**Os dois sha256 bateram**, conferidos primeiro no diretório isolado da extração e depois outra vez já dentro do repositório, antes do `git add`:
+
+```
+55128d18b821dac2161687fbeec09d9d3c5652db8923a111db4fc1c0177497b5  bussola/cacados.md
+dd8998fd33279c2b654db6e476c506a69ba972953fb45bc5a740948bd51c7551  bussola/medicoes/volume-cacada-2026-11-30.md
+```
+
+```
+$ git status --porcelain
+ M bussola/cacados.md
+?? bussola/medicoes/volume-cacada-2026-11-30.md
+```
+
+```
+$ git diff --stat
+ bussola/cacados.md | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
+
+```
+$ git diff --stat HEAD~1 HEAD
+ bussola/cacados.md                           | 20 ++++++++++++++++++++
+ bussola/medicoes/volume-cacada-2026-11-30.md | 19 +++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+```
+
+**Hash que foi ao `main`:** `85e92bd85caabd320e4c5a8cc50b161e87f770ca` (`85e92bd`), partido de `59ad972` (`git checkout -B trabalho origin/main`), empurrado com `git push origin HEAD:main` **de primeira, sem recusa, sem rebase e sem force** (`59ad972..85e92bd  HEAD -> main`). Confirmado com `git fetch origin main && git log -1 origin/main`: devolveu `85e92bd85caabd320e4c5a8cc50b161e87f770ca` com o assunto `Bússola caçadora — 30/11/2026`. Push que não aparece em `origin/main` não é push — este apareceu.
+
+**Contagem do que mudou, conferida relendo os arquivos DEPOIS de gravar e não pelo que eu acho que escrevi:** 2 arquivos, **39 linhas acrescentadas e zero removida**. O `bussola/cacados.md` passou de 243 para **263** linhas (20 linhas novas de 30/11/2026 no fim da tabela: PC gamer com a SERP tomada e 19 reprovações por volume). O `bussola/medicoes/volume-cacada-2026-11-30.md` nasceu com **19** linhas. Nenhum outro arquivo do repositório foi tocado, fora este log.
+
+**Nenhum passo falhou neste disparo:** o base64 decodificou, o `tar` listou os dois caminhos esperados e nada fora deles, os dois sha256 bateram na primeira conferência, o commit saiu e o push passou de primeira. Não houve escrita parcial e não houve o que deixar de fora: nenhum contato pessoal de terceiros aparecia no conteúdo recebido.
+
+**O que eu NÃO fiz, pela regra das mãos.** Não reformatei nem "melhorei" byte nenhum do que veio — gravei os arquivos como o tar os entregou, e é por isso que os sha256 ainda batem dentro do repositório. Não reservei ilha, não escrevi `executando_desde` nem toquei em cabeçalho de estado, não executei bloco de fila de ilha nenhuma, não mexi em arquivo que a instrução não nomeou (fora este log, que é obrigatório), não publiquei nada, não marquei `publicar: true`, não acionei Sync, não verifiquei site nenhum, não criei conta em plataforma nenhuma e não li o `ARQUIPELAGO.md` para decidir coisa alguma — a decisão veio inteira na instrução do disparo.
+
+**Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.558** para **11.604** linhas, com `git diff --numstat` nele dando `46	0` — **46 linhas acrescentadas, zero removida**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O log vai num commit próprio, logo depois do commit do trabalho, porque o trabalho já estava confirmado em `origin/main` quando esta seção foi escrita.
