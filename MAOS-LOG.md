@@ -11492,3 +11492,67 @@ c931fca379e82e0b0d52aa17a96dc484ded231a5030c3fb6be680a07b7a67e49  foco.md
 **O que eu NÃO fiz, pela regra das mãos.** Não reservei ilha, não escrevi `executando_desde`, não toquei em cabeçalho de estado nenhum, não executei bloco de fila, não abri `dados/PAINEL.md` (que o próprio relatório reserva à ronda pela 23.1), não publiquei nada, não acionei Sync, não verifiquei site e não li o `ARQUIPELAGO.md` para decidir nada — só para achar as duas âncoras que a instrução nomeou.
 
 **Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.415** para **11.492** linhas, `git diff --numstat` nele dando `77	0` — **77 linhas acrescentadas, zero removida**, nenhuma seção anterior apagada, reescrita ou resumida. O log vai num commit próprio, logo depois do commit do trabalho.
+
+---
+
+## 30/11/2026, 12h15 de Brasília (15h15Z) — SENTINELA, RONDA DIÁRIA DE 30/11: seis edições num commit só, nas duas ilhas que servem ficha, nos quatro cabeçalhos das ilhas no ar e no `dados/PAINEL.md`
+
+**Disparo com instrução completa e literal**, seis edições pedidas, tudo entre marcas, nada a decidir. **Assunto conferido antes do `git fetch`:** Arquipélago — despacho de Sentinela nas ilhas `rodametria`, `robometria`, `aquametria` e `clubedomosaico`, mais o painel da raiz. Nenhum assunto de outro projeto na instrução, e nenhum contato pessoal de terceiro para deixar de fora: os identificadores que entraram são códigos de anúncio e URLs de produto, não dado de pessoa.
+
+**O que foi feito, edição por edição, só o que a instrução nomeou:**
+
+1. `ilhas/rodametria/PROMPT.md` — bloco novo de **20 linhas** do despacho de 2026-11-30, inserido **imediatamente antes** da linha `## DESPACHO DA SENTINELA — 2026-11-25 (LEITURA SEMANAL…`, com **uma** linha em branco entre o fim do bloco e aquela linha. Depois da gravação o título novo está na **linha 68** e o despacho de 25/11 (leitura semanal) na **linha 90**.
+2. `ilhas/rodametria/PROMPT.md` — a linha do título do despacho de 25/11 (ronda técnica) substituída pela versão riscada: **1 ocorrência** achada, **1** substituída.
+3. `ilhas/rodametria/dados/consertos.md` — **1 linha** de tabela acrescentada imediatamente depois de `|---|---|---|---|`, passando a ser a primeira linha de dados. Relido depois de gravar: a linha 7 começa por `| 2026-11-30 |` e a tabela tem **19** linhas de dados.
+4. Quatro cabeçalhos, **uma linha trocada em cada**, pelo início `ultima_ronda:`: `rodametria/ESTADO.md` (linha 19), `robometria/ESTADO.md` (linha 9), `aquametria/ESTADO.md` (linha 81), `clubedomosaico/ESTADO.md` (linha 141). As quatro gravaram `ultima_ronda: 2026-11-30T15:01Z` e cada arquivo tem **exatamente 1** linha com esse início, conferido depois de gravar. Nenhum outro campo de cabeçalho tocado — não escrevi `executando_desde`, não reservei ilha nenhuma.
+5. `ilhas/robometria/PROMPT.md` — o título do despacho de 20/11 substituído pelas **duas** linhas novas (título com o adendo + parágrafo de reteste), separadas por uma linha em branco. **A instrução dizia que a linha aparece duas vezes no arquivo; o arquivo tem UMA só, e ela é o título de seção da linha 60** — era exatamente a ocorrência que a instrução mandava mexer, então não houve ambiguidade nem escolha minha. O script abortaria se tivesse achado mais de uma.
+6. `dados/PAINEL.md` — arquivo substituído inteiro, **78 linhas / 15.239 bytes** depois de gravar.
+
+**As âncoras foram todas verificadas por asserção no script antes de qualquer escrita** (uma ocorrência cada, começo de linha onde a instrução pedia), e as seis edições foram aplicadas em UTF-8 sem reformatar, sem corrigir nada e sem acrescentar uma linha que não estivesse na instrução.
+
+```
+$ git status --porcelain
+ M dados/PAINEL.md
+ M ilhas/aquametria/ESTADO.md
+ M ilhas/clubedomosaico/ESTADO.md
+ M ilhas/robometria/ESTADO.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+```
+$ git diff --stat
+ dados/PAINEL.md                     | 85 +++++++++++++++++++++----------------
+ ilhas/aquametria/ESTADO.md          |  2 +-
+ ilhas/clubedomosaico/ESTADO.md      |  2 +-
+ ilhas/robometria/ESTADO.md          |  2 +-
+ ilhas/robometria/PROMPT.md          |  4 +-
+ ilhas/rodametria/ESTADO.md          |  2 +-
+ ilhas/rodametria/PROMPT.md          | 23 +++++++++-
+ ilhas/rodametria/dados/consertos.md |  1 +
+ 8 files changed, 79 insertions(+), 42 deletions(-)
+```
+
+```
+$ git diff --numstat HEAD~1 HEAD
+49	36	dados/PAINEL.md
+1	1	ilhas/aquametria/ESTADO.md
+1	1	ilhas/clubedomosaico/ESTADO.md
+1	1	ilhas/robometria/ESTADO.md
+3	1	ilhas/robometria/PROMPT.md
+1	1	ilhas/rodametria/ESTADO.md
+22	1	ilhas/rodametria/PROMPT.md
+1	0	ilhas/rodametria/dados/consertos.md
+```
+
+**Hash que foi ao `main`:** `c6e766e429537f397c0b0805ed98d0600a7f75a0` (`c6e766e`), partido de `cf8094b` (`git checkout -B trabalho origin/main`), empurrado com `git push origin HEAD:main` **de primeira, sem recusa, sem rebase e sem force**. Confirmado com `git fetch origin main && git log -1 origin/main`: devolveu `c6e766e429537f397c0b0805ed98d0600a7f75a0` com o assunto `Sentinela 30/11: despacho rodametria (32.5 rompida na revisao 147, Nao Listado, 4 precos)…`, e `git show --stat origin/main` lista os mesmos **8 arquivos, 79 inserções e 42 remoções**. Push que não aparece em `origin/main` não é push — este apareceu.
+
+**Contagem do que mudou, conferida relendo os arquivos DEPOIS de gravar e não pelo que eu acho que escrevi:** 8 arquivos, **79 linhas acrescentadas e 42 removidas**; as 42 removidas são **36 do `dados/PAINEL.md`**, que a instrução mandou substituir inteiro, mais **6 linhas trocadas uma a uma** (as quatro `ultima_ronda:`, o título de 25/11 da rodametria e o título de 20/11 da robometria). Nenhuma remoção fora dessas. `ilhas/rodametria/PROMPT.md` ficou com **2.002** linhas.
+
+**Nenhum passo falhou neste disparo:** as seis âncoras foram achadas na primeira passada, o script de aplicação rodou inteiro sem erro, nenhuma ferramenta foi recusada e o push passou de primeira. Não houve escrita parcial.
+
+**O que eu NÃO fiz, pela regra das mãos.** Não reservei ilha, não escrevi `executando_desde` nem toquei em cabeçalho de estado que a instrução não nomeou, não executei bloco de fila de ilha nenhuma, não mexi em arquivo que a instrução não nomeou (fora este log, que é obrigatório), não publiquei nada, não marquei `publicar: true`, não acionei Sync, não verifiquei site nenhum, não criei conta em plataforma nenhuma e não li o `ARQUIPELAGO.md` para decidir coisa alguma — a decisão veio inteira na instrução do disparo.
+
+**Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.494** para **11.558** linhas, com `git diff --numstat` nele dando `64	0` — **64 linhas acrescentadas, zero removida**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O log vai num commit próprio, logo depois do commit do trabalho, porque o trabalho já estava confirmado em `origin/main` quando esta seção foi escrita.
