@@ -241,3 +241,23 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 26/11/2026 | prancha de surf | volume | 40,5 mil/mês → exigiria ≈ R$ 377 por venda em top-3 |
 | 26/11/2026 | casinha de cachorro e galinheiro | volume | 49,5 mil + 18,1 mil/mês |
 | 26/11/2026 | mini moto | volume | 22,2 mil/mês |
+| 30/11/2026 | PC gamer | SERP tomada (carrossel 20+ cartões + Pichau, KaBuM!, TerabyteShop, Casas Bahia, lojas de PC + IA) | 301 mil/mês na cabeça, sem vaga editorial |
+| 30/11/2026 | fralda por peso e tamanho | volume | 165 mil/mês → exigiria ≈ R$ 46 por venda em top-3 |
+| 30/11/2026 | porcelanato por m² | volume | 135 mil/mês → exigiria ≈ R$ 56 por venda em top-3 |
+| 30/11/2026 | vaso sanitário | volume | 135 mil/mês → exigiria ≈ R$ 56 por venda em top-3 |
+| 30/11/2026 | esmerilhadeira | volume | 135 mil/mês → exigiria ≈ R$ 56 por venda em top-3 |
+| 30/11/2026 | balança digital | volume | 135 mil/mês → exigiria ≈ R$ 56 por venda em top-3 |
+| 30/11/2026 | óculos de sol por formato de rosto | volume | 110 mil/mês → exigiria ≈ R$ 69 por venda em top-3 |
+| 30/11/2026 | berço | volume | 90,5 mil/mês → exigiria ≈ R$ 84 por venda em top-3 |
+| 30/11/2026 | janela de alumínio por medida | volume | 74 mil/mês → exigiria ≈ R$ 103 por venda em top-3 |
+| 30/11/2026 | patinete infantil (não elétrico) | volume | 74 mil/mês |
+| 30/11/2026 | edredom por tamanho de cama | volume | 49,5 mil/mês |
+| 30/11/2026 | ferro de passar | volume | 40,5 mil/mês |
+| 30/11/2026 | refletor LED por área | volume | 40,5 mil/mês |
+| 30/11/2026 | cadeira de rodas motorizada | volume (e borda de YMYL) | 18,1 mil/mês |
+| 30/11/2026 | kit de ferramentas | volume | 14,8 mil/mês |
+| 30/11/2026 | mesa de passar | volume | 590/mês |
+| 30/11/2026 | batedeira | volume | 110 mil/mês (medido em 19/11) → exigiria ≈ R$ 69 por venda em top-3 |
+| 30/11/2026 | chapinha | volume | 60,5 mil/mês (medido em 19/11) |
+| 30/11/2026 | máquina de sorvete | volume | 60,5 mil/mês (medido em 19/11) |
+| 30/11/2026 | cadeira de alimentação | volume | 40,5 mil/mês (medido em 19/11) |
