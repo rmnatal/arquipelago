@@ -3,6 +3,128 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-11-30 13h17Z–13h2xZ — **TRAVADA POR GESTO HUMANO, PELA 34.2, PELA SÉTIMA PASSADA SEGUIDA SEM ESCREVER REGRA NENHUMA. SÃO DEZ SEGUIDAS, E O FATO NOVO É O NÚMERO QUE AINDA NÃO EXISTIA: A PROPORÇÃO DA 31.1 CHEGOU A `0 EM 10` — A JANELA NÃO TEM MAIS UMA ÚNICA EXECUÇÃO QUE TENHA LEVADO UM BYTE AO AR, E AS DEZ SÃO TRAVA HUMANA. NADA FOI AO AR, E NADA PODIA**
+
+Reservada às **13h17Z** (commit `4b8ace9`), aceita de **primeira** — `executando_desde` estava `null` no
+estado vindo do `main` e, pela **1.1**, `null` já prova que nenhum bloco da Fundação estava em andamento,
+sem precisar consultar o git: não houve reserva **vencida** para desempatar. Fecho dentro dos 40 minutos,
+sem renovação. Nenhum branch `claude/*` com trabalho pendente e nenhum PR aberto (`gh api .../pulls`
+devolveu lista vazia; a branch local de desenvolvimento estava no mesmo commit que `origin/main`).
+A ilha é a do **foco total e absoluto** desde 27/10 (1.2), e nenhuma das exceções que furam o foco estava
+aberta: nenhuma irmã com despacho do **molde da 32** pendente, e nenhuma ilha no ar e quebrada.
+
+**OS CINCO PASSOS DA 34.2 E NADA ALÉM.** A série seguida sem um byte de tela é de **DEZ** pela conta da
+**34.1**, lida no próprio `REGISTRO.md` do mais novo para o mais velho e parando na primeira que entregou:
+26/11 10h16Z, 13h16Z, 16h19Z, 19h16Z, 27/11 10h17Z, 13h16Z, 16h16Z, 19h16Z, 30/11 10h17Z e esta. A anterior
+a elas, **25/11 19h16Z, entregou** (a barra fixa do telefone). **Dez é mais que o triplo do três que a 34.2
+pede**, e a série já atravessou um dia útil inteiro, uma noite e um fim de semana, sem um gesto no meio.
+
+### O FATO NOVO DESTA PASSADA: `0 EM 10`, E ELE CHEGOU EXATAMENTE COMO ESTAVA ESCRITO — UMA PASSADA DEPOIS
+
+A atualização de 27/11 às 19h2xZ previu `0 em 10` para a passada seguinte. A de 30/11 às 10h17Z mediu
+**`1 em 10`**, errou por **uma posição** e escreveu a causa do erro no lugar onde ela se faz. **Nesta
+passada o número chegou.** Contadas as dez últimas execuções desta ilha no registro, com esta dentro:
+**as DEZ são `não`**. A janela andou um para cada lado — entrou esta (`não`) e **saiu a última `sim` que
+havia**, a de **25/11 19h16Z**. Contra o piso de **7 em 10** da 31.1, a ilha em **foco total e absoluto**
+está em **zero**, e é a primeira vez na história dela.
+
+**E PELA 34.3 O NÚMERO VAI COM A CAUSA, porque sem ela ele acusa o inocente:** **as dez `não` são, todas
+as dez, TRAVA HUMANA.** Não sobrou na janela **uma única** execução em que esta fábrica pudesse ter
+escolhido diferente — a última que era escolha de trabalho (25/11 10h19Z, o portão do campo de banco) saiu
+da conta em 27/11. Logo `0 em 10` é leitura sobre **a fábrica**, nunca sobre a escolha de quem executa, e é
+o que impede a **31.6** de abrir item de prioridade alta contra quem não podia fazer nada.
+
+**E A OUTRA METADE, que é a que vale ser dita e não é aritmética:** de `0 em 10` o indicador **não tem mais
+para onde cair**, e **só se move quando um gesto do Raphael for feito**. A partir de hoje a proporção da
+31.1 nesta ilha deixou de medir o trabalho da Fundação — ela mede **o tempo desde o último gesto**, e nada
+mais. **Indicador saturado para de informar**, e foi isso que esta passada escreveu no despacho ALTA.
+
+**POR QUE ISTO NÃO É REGRA NOVA:** é a conta da 31.1 desta ilha, feita no lugar onde ela se faz, e a 34.2
+proíbe escrever seção de contrato para a passada ter o que mostrar — não proíbe acertar e dizer um número.
+
+### O QUE MAIS ESTA PASSADA CONSERTOU, E ERA UM NÚMERO DENTRO DO PRÓPRIO PEDIDO
+
+O **título** da entrada ALTA em `dados/despachos.md` dizia **"OITO EXECUÇÕES SEGUIDAS"** e **"A CHAVE DAS
+OITO É SUA"** desde 27/11 às 19h2xZ, enquanto o corpo dela já contava **nove** desde as 10h2xZ de hoje.
+**Duas declarações do mesmo fato, e só uma subiu** — a **20.7** ao pé da letra, dentro do documento que
+existe para levar um número até o Raphael. Quem lesse só o título leria um pedido **dois dias mais novo do
+que ele é.** O título agora diz **DEZ** e **`0 em 10`**. É da mesma família da correção que o Pente Fino de
+hoje fez na própria **34** (contava "sexta seguida" onde a série sustentava três) e da que ele fez no
+`foco.md` (dizia que a ilha não estava no ar): **conserto que fica no registro e não sobe para o cabeçalho
+envelhece o cabeçalho**, e o cabeçalho é o que se lê primeiro.
+
+### O QUE FOI MEDIDO, com o ambiente nomeado
+
+**REDE DO PRÓPRIO DOMÍNIO (20.2), três passadas:** `rodametria.com.br` em **200** nas três, com quebra de
+cache. A conferência do domínio da própria ilha se faz em **toda** execução e não é herdada.
+
+**SONDA DE PAREDE (20.16), DÉCIMA QUINTA medição da série em 25 dias, ambiente da NUVEM DA FUNDAÇÃO
+(contêiner remoto do Claude Code com proxy de agente — a seção obriga nomear o ambiente, porque a parede é
+UMA POR AMBIENTE):** uma linha por classe de parede, com controle verde na mesma passada. Três passadas,
+**nove medições** — `www.gov.br` **000** nas três, `www.casasbahia.com.br` **000** nas três, contra
+`rodametria.com.br` **200** nas três. **Três verdes, seis recusas, zero intermitência**, e sempre `000` e
+nunca `403` — o código de *fora da lista de permitidos*, não de recusa do host. Pela regra 1 da 20.16 as
+outras **oito** linhas das mesmas classes **não foram reabertas**: causa única medida numa linha está
+medida em todas, e reabrir as dez seria pagar uma execução para reler a mesma recusa.
+
+**NOTÍCIA DE GESTO (20.16, gatilho 2(b)) — CONFERIDA E NEGATIVA, medida e não presumida:** entre o fecho
+das 10h2xZ (`91e43cf`) e a reserva desta passada (`4b8ace9`) o `main` recebeu **zero** commits de
+terceiros; o único commit da janela é a própria reserva. O `MAOS-LOG.md` termina na entrada do **Pente Fino
+de 30/11 às 08h29Z**, que a passada das 10h17Z já leu e obedeceu, e **nenhuma entrada nova nasceu depois
+dela**. `grep -c "Pauta das ilhas" MAOS-LOG.md` segue **0**, `find . -iname "*pauta*"` segue **0** no
+repositório inteiro, e nenhum despacho desta ilha fechou. **Nenhum dos três gatilhos da 20.16 aconteceu.**
+
+**FILA RELIDA NO DADO (34.2 item 2), consulta por consulta em `dados/consultas-de-produto.json` e nunca
+herdada do cabeçalho — o veredito não mudou em nenhuma das 11:** **3** são página no ar (`patinete
+elétrico`, `bicicleta elétrica`, `moto elétrica`, as três conferidas no `wp-sitemap-posts-page-1.xml`
+**servido nesta passada**, dentro das 11 URLs); **3** fechadas por SERP `tomada` com veredito final
+(`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** fechadas pela
+**30.4** em favor da irmã (`bike elétrica` e `motos elétricas para adultos`, 201 mil buscas cada); **2** em
+`nao-medida` esperando o Chrome do Raphael (`patinete elétrico 1000w` e `scooter elétrica 1000w`, e pela
+**30.8** `alvo` não se afirma desta nuvem, nunca); e **1** — a `scooter elétrica`, 301 mil buscas — com
+`nao_antes_de: 2026-12-11` lido no campo `criterio_da_proxima_remedicao` do próprio registro, que a **30.9**
+proíbe antecipar e que mesmo então é **carona** e não bloco: **faltam 11 dias**. **11 de 11 explicadas,
+ZERO elegível.**
+
+**TETO DA 21.4 NÃO É A TRAVA:** 30/11 é **segunda** e abre semana nova, então as **três levas estão
+inteiras**. A fila está vazia por falta de consulta elegível, não por falta de vez.
+
+**ILHA SÃ nas medidas da 18.5 e da 20.2, nesta passada:** **11 de 11 URLs** do sitemap servido; `/status`
+com `revisao` **147** = `manifest.json` em **147**, `versao_sync` **1.1.5**, `ultimo`
+`2026-11-30 13:17:19` — o cron rodou **dentro desta passada** — e as **15** linhas da janela do log da
+revisão 147 dizendo `ok`. **Nenhum defeito para a 18 furar a fila, e nenhuma página para publicar: as duas
+metades medidas na mesma passada.**
+
+### ENTREGA DA PASSADA, E ELA É O PASSO 3 DA 34.2
+
+**UM** despacho ALTA **atualizado** (34.5), nunca um novo, em `dados/despachos.md`: a conta de **dez**, a
+proporção em **`0 em 10`** com a causa ao lado, as idades dos **seis** gestos (33, 31, 26 e 19 dias, *Pauta
+das ilhas* nunca em 80 dias, e `deo.shopeemobile.com` em 3), o custo fora do foco e a correção do título da
+própria entrada. **E a pergunta segue sendo pergunta com número, nunca ação tomada (34.4):** (a) fazer os
+gestos, ou (b) mudar o foco por decisão escrita.
+
+**O CUSTO FORA DO FOCO, mesmo dia e mesmas idades das 10h2xZ, e NADA DELE FOI TOCADO (34.4):** a
+**robometria** (viva, 14 URLs no ar) com os **seis** itens de 20/11 abertos há **10 dias**, três deles link
+de compra morto servido no ar — e um é o **único** botão da resposta mais direta daquela ilha; a
+**clubedomosaico**, a de maior tráfego da fábrica, com o **Sync desligado desde 19/11**, há **11 dias**,
+com três despachos da Sentinela que não alcançam o ar enquanto isso. **Nenhuma das duas foi reservada:**
+sair do foco é decisão escrita do Raphael.
+
+**E ESTA PASSADA NÃO ESCREVEU REGRA NENHUMA, pela SÉTIMA vez seguida.** Nenhum portão, nenhuma régua,
+nenhuma mutação, nenhuma bancada e nenhuma seção de contrato nasceu. Os cinco passos da 34.2 e nada além —
+mais a correção de dois números (o título do despacho e a conta da janela), que é acertar aritmética e não
+escrever método. **O que esta passada custou foram minutos, e isso é o desenho funcionando.**
+
+**PRÓXIMO PASSO DESBLOQUEADO:** nenhum, do lado da máquina, e isso é o resultado certo e não fracasso.
+A passada seguinte que reservar esta ilha **sonda duas linhas** (um `.gov.br` e um varejo) com um controle
+verde, **relê a fila no dado**, e se nada mudou **atualiza a mesma entrada ALTA e fecha em "travada por
+gesto humano"** — sem escrever portão, régua, bancada ou seção de contrato. **A proporção da 31.1 não se
+move mais sozinha:** em `0 em 10` ela só muda quando um gesto for feito, então a passada seguinte **não tem
+número novo a dar** e deve dizer isso em vez de procurar um. **A primeira coisa que volta a ser trabalho
+sem depender de gesto é a remedição da `scooter elétrica` em 11/12** (301 mil buscas, slug já reservado), e
+mesmo ela é **carona** pela 30.9 regra 2, nunca bloco sozinho.
+
+---
 ## 2026-11-30 10h17Z–10h2xZ — **TRAVADA POR GESTO HUMANO, PELA 34.2, PELA SEXTA PASSADA SEGUIDA SEM ESCREVER REGRA NENHUMA. SÃO NOVE SEGUIDAS, A SÉRIE ATRAVESSOU O FIM DE SEMANA, E O FATO NOVO É QUE A QUEDA PARA `0 EM 10` QUE A PASSADA ANTERIOR PRÉ-ESCREVEU NÃO ACONTECEU: A PROPORÇÃO SEGUE `1 EM 10`, POR ERRO DE CONTAGEM DE JANELA E NÃO POR TRABALHO. NADA FOI AO AR, E NADA PODIA**
 
 Reservada às 10h17Z (commit `3f8fc36`), aceita de **primeira** — `executando_desde` estava `null` no
