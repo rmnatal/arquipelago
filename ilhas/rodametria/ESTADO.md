@@ -3,7 +3,8 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 10 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 11       # ZERO URL nasceu TAMBEM na passada de 26/11 as 10h16Z, e a recontagem das 11 consultas abaixo foi REFEITA nela, no dado e nao neste campo: o veredito nao mudou em nenhuma das 11. Contado no REGISTRO.md, nasceram ZERO URLs em 23, 24, 25 e 26/11 — as TRES levas do teto da 21.4 seguem INTEIRAS na semana que comecou em 23/11. O comentario anterior, de 25/11: ZERO URL nasceu em NENHUMA das DUAS passadas de 25/11, e nao por falta de vez: as TRES levas do teto da 21.4 seguem INTEIRAS nesta semana (que comecou em 23/11) porque NAO HA CONSULTA ELEGIVEL. Recontado nesta passada em `dados/consultas-de-produto.json`: das 11 consultas, 3 ja sao pagina no ar, 3 estao fechadas por SERP `tomada`, 2 esperam o Chrome (`nao-medida`), as DUAS de 201 mil buscas estao fechadas pela 30.4 em favor das irmas, e a `scooter eletrica` remede em 11/12 pela 30.9. E A ORACAO SOBRE "ESTA SEMANA", LOGO ABAIXO, E DE 16/11 E NAO E MAIS SOBRE ESTA SEMANA: 16/11 foi uma SEGUNDA e a semana corrente comecou em 23/11, tambem segunda. Contado no REGISTRO.md, nasceram ZERO URLs em 23, 24 e 25/11 — as TRES levas do teto da 21.4 estao INTEIRAS nesta semana. A frase nao estava errada quando foi escrita; ela ficou errada ao virar a semana, que e a mesma doenca do bloco desta passada num campo diferente.
+urls_publicadas: 11       # ZERO URL nasceu TAMBEM nesta passada de 30/11 as 10h17Z, e a fila das 11 consultas foi RELIDA NO DADO nela: o veredito nao mudou em nenhuma. A ORACAO SOBRE "ESTA SEMANA" DO COMENTARIO ANTERIOR ERA DE 26/11 E VENCEU AO VIRAR A SEMANA — 30/11 e SEGUNDA e abre semana nova, logo as TRES levas do teto da 21.4 estao INTEIRAS de novo, e nao por falta de vez: NAO HA CONSULTA ELEGIVEL. E a mesma doenca que a nota de 17/11 deste campo nomeia, pela terceira vez no mesmo comentario: numero velho lido como fato. O comentario anterior, de 26/11, segue abaixo INTEIRO:
+                          # ZERO URL nasceu TAMBEM na passada de 26/11 as 10h16Z, e a recontagem das 11 consultas abaixo foi REFEITA nela, no dado e nao neste campo: o veredito nao mudou em nenhuma das 11. Contado no REGISTRO.md, nasceram ZERO URLs em 23, 24, 25 e 26/11 — as TRES levas do teto da 21.4 seguem INTEIRAS na semana que comecou em 23/11. O comentario anterior, de 25/11: ZERO URL nasceu em NENHUMA das DUAS passadas de 25/11, e nao por falta de vez: as TRES levas do teto da 21.4 seguem INTEIRAS nesta semana (que comecou em 23/11) porque NAO HA CONSULTA ELEGIVEL. Recontado nesta passada em `dados/consultas-de-produto.json`: das 11 consultas, 3 ja sao pagina no ar, 3 estao fechadas por SERP `tomada`, 2 esperam o Chrome (`nao-medida`), as DUAS de 201 mil buscas estao fechadas pela 30.4 em favor das irmas, e a `scooter eletrica` remede em 11/12 pela 30.9. E A ORACAO SOBRE "ESTA SEMANA", LOGO ABAIXO, E DE 16/11 E NAO E MAIS SOBRE ESTA SEMANA: 16/11 foi uma SEGUNDA e a semana corrente comecou em 23/11, tambem segunda. Contado no REGISTRO.md, nasceram ZERO URLs em 23, 24 e 25/11 — as TRES levas do teto da 21.4 estao INTEIRAS nesta semana. A frase nao estava errada quando foi escrita; ela ficou errada ao virar a semana, que e a mesma doenca do bloco desta passada num campo diferente.
                           # 10 -> 11 em 16/11/2026: nasceu `/veiculos/moto-eletrica/`. CONTADO no wp-sitemap-posts-page-1.xml e conferido no ar as 11h4xZ — 11 de 11 em 200 em DUAS leituras com quebra de cache. Piso da 21.1 pede 40 — faltam 29. TETO DA 21.4: esta semana saiu UMA leva, de 1 URL, contra o teto de 3 levas. Quem decide o campo `piso` e a leitura semanal (21.6), nunca a Fundacao de cabeca.
                           # RABO ORFAO REMOVIDO em 17/11/2026 as 19h4xZ: havia 9 linhas de
                           # comentario aqui, sobra de uma versao anterior deste campo (escrita
@@ -16,61 +17,19 @@ urls_publicadas: 11       # ZERO URL nasceu TAMBEM na passada de 26/11 as 10h16Z
                           # proteger. Quem substituir comentario de varias linhas apaga o rabo.
 ultima_ronda: 2026-11-25T20:15Z   # LEITURA SEMANAL de 25/11/2026 (secao 12.2, item 3). SUBSTITUI o valor anterior 2026-11-25T15:40Z, que era da RONDA DIARIA TECNICA do mesmo dia e segue registrada no PROMPT.md. 1 impressao, 0 clique, posicao 11,0 — a ilha em foco total somou 11 impressoes em quatro semanas (8, 2, 1). Indexacao n/d pela TERCEIRA leitura seguida: o egresso do ambiente das MAOS recusa rodametria.com.br nos DOIS caminhos, e o caminho declarado pela propriedade foi um deles, logo o conserto de caminho esta feito e sobra o egresso, que e passo do Raphael. Nenhuma URL nasceu desde 16/11. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-11-27T19:25Z   # NADA FOI AO AR, E NADA PODIA, pela
-                         # OITAVA execucao SEGUIDA desta ilha, pela MESMA causa nao tecnica, e
-                         # pela QUINTA passada seguida a cumprir a 34.2 sem escrever regra
-                         # nenhuma. Contado no REGISTRO.md como a 34.1 manda, do mais novo para
-                         # o mais velho, parando na primeira que entregou (25/11 19h16Z, a barra
-                         # fixa do telefone): 26/11 10h16Z, 13h16Z, 16h19Z, 19h16Z, 27/11 10h17Z,
-                         # 13h16Z, 16h16Z e esta. OITO e quase o TRIPLO do tres da 34.2.
-                         # A PROPORCAO DA 31.1 CAIU PARA 1 EM 10 (2 com a dubia de 25/11 13h17Z),
-                         # contra o piso de 7 em 10 — e a queda estava PRE-ESCRITA na entrada de
-                         # ontem, que disse `1 em 10 na proxima e 0 em 10 na seguinte, com a
-                         # fabrica fazendo tudo certo`. A proxima era esta. Entrou esta (`nao`) e
-                         # saiu a de 25/11 16h16Z, que era `sim`. AS OITO `nao` DA JANELA SAO,
-                         # TODAS AS OITO, TRAVA HUMANA — nenhuma e escolha de trabalho desta
-                         # fabrica —, e pela 34.3 o numero vai com a causa escrita para a 31.6
-                         # nao abrir item de prioridade alta contra quem nao podia fazer nada.
-                         # NA PROXIMA PASSADA A ULTIMA `sim` SAI E A PROPORCAO VAI A ZERO EM 10.
-                         # O FATO NOVO DESTA PASSADA E UM CONSERTO DO PROPRIO PEDIDO AO RAPHAEL:
-                         # o SEXTO gesto da tabela do despacho ALTA nomeava `cf.shopee.com.br`, e
-                         # ESSE HOST NAO PRECISA DE GESTO NENHUM no ambiente da Fundacao. Medido
-                         # aqui: 200 na raiz nas TRES passadas, e uma URL /file/<id> colhida do
-                         # banco DESTA ilha (019ac121ffeafe4df9aeb01a03306188) devolveu um JPEG de
-                         # verdade, 83.231 bytes, content-type image/jpeg, nas DUAS passadas. O
-                         # repositorio ja dizia isto DUAS vezes — o despacho de 26/11 10h2xZ, na
-                         # tabela `a parede nao e uma, e uma por ambiente`, e o de 24/09/2026, que
-                         # registra cf.shopee.com.br/file/<id> como o CONTORNO AUTORIZADO para o
-                         # CDN de foto barrado. A ronda nao errou: ela mediu o ambiente DELA. O que
-                         # errou foi a linha virar pedido humano sem ser remedida no ambiente que a
-                         # usaria, e pela 34.5 pedido que incha com linha que nao precisa ser feita
-                         # e como um pedido de 30 dias fica sem resposta.
-                         # E O HOST QUE DE FATO MATA A FICHA DA SHOPEE FOI MEDIDO, COM NOME:
-                         # `deo.shopeemobile.com`, que serve o JavaScript do aplicativo. Uma ficha
-                         # real aberta NO NAVEGADOR DESTA NUVEM (pela 33) deu HTTP 200, 210.180
-                         # bytes de corpo por curl e ZERO byte de texto renderizado — o mesmo 0 da
-                         # ronda, por causa diferente —, com 23 requisicoes falhadas, TODAS para
-                         # deo.shopeemobile.com e NENHUMA para cf.shopee.com.br. Por curl, tres
-                         # passadas: deo.shopeemobile.com 000 nas tres, down-br.img.susercontent
-                         # .com 000 nas tres, contra cf.shopee.com.br 200 e rodametria.com.br 200
-                         # nas mesmas tres. E A HONESTIDADE DO ACHADO VAI DITA: liberar esse host
-                         # NAO promete veredito de ficha, porque restam o CAPTCHA de 23 e 25/11 e
-                         # o 403 de 17/09. O que esta provado e o negativo, e ele basta para
-                         # encurtar o pedido: a linha pedida nao era a que falta.
-                         # A tabela do despacho ALTA continua com SEIS linhas e a sexta passou de
-                         # cf.shopee.com.br para deo.shopeemobile.com. IDADES DOS GESTOS EM 27/11:
-                         # gov.br e leg.br 30 dias, as duas SERPs do Chrome 28, rodametria.com.br
-                         # nos dominios adicionais permitidos 23, os 5 links do Mercado Livre 16,
-                         # a Pauta das ilhas NUNCA RODOU em 77 dias, e deo.shopeemobile.com medido
-                         # hoje pela primeira vez.
-                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
-executando_desde: 2026-11-30T10:17Z   # RESERVA desta execucao, escrita ANTES do trabalho (passo 5 da
-                         # secao 1). Aceita de PRIMEIRA: pela 1.1, `executando_desde: null`
-                         # no estado que veio do main ja prova que nenhum bloco da Fundacao
-                         # estava em andamento, e nao houve reserva VENCIDA para o git
-                         # desempatar. A hora saiu do `date -u` NA MESMA LINHA DE COMANDO
-                         # que a gravou, nunca digitada. Comentario anterior substituido
-                         # INTEIRO, RABO INCLUIDO (a nota de 17/11 neste mesmo cabecalho).
+ultima_execucao: 2026-11-30T10:24Z   # NADA FOI AO AR, E NADA PODIA, pela NONA execucao
+                         # SEGUIDA desta ilha, pela MESMA causa nao tecnica, e pela SEXTA passada
+                         # seguida a cumprir a 34.2 sem escrever regra nenhuma. A serie atravessou
+                         # o FIM DE SEMANA. O fato novo e que a previsao de sexta errou: a
+                         # proporcao da 31.1 segue 1 EM 10 e nao caiu a 0 em 10 como estava
+                         # pre-escrito, por contagem de janela e nao por trabalho. A HORA DESTE
+                         # CAMPO SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 10h17Z (commit 3f8fc36), aceita de PRIMEIRA — pela 1.1,
+                         # `executando_desde: null` no estado vindo do main ja prova que nenhum
+                         # bloco da Fundacao estava em andamento, sem precisar do git. NAO
+                         # renovada: o fecho saiu dentro dos 40 minutos. Comentario da reserva
+                         # substituido INTEIRO, RABO INCLUIDO.
 rede: aberta em 2026-11-27   # 20.2, e a conferencia do DOMINIO DA PROPRIA
                              # ILHA se faz em toda execucao e NAO e herdada: rodametria.com.br
                              # em 200 nas TRES passadas desta sonda, mais as 11 de 11 URLs do
@@ -98,109 +57,71 @@ rede: aberta em 2026-11-27   # 20.2, e a conferencia do DOMINIO DA PROPRIA
                              # nenhum despacho desta ilha fechou. NAO CHEGOU NOTICIA.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br para a F1, as prefeituras para a camada municipal, as tres etiquetas do Mercado Livre) trava a FABRICA e nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2. Preenche-lo congelaria tambem os blocos que ja podem andar.
 bloco_atual: |
-  TRAVADA POR GESTO HUMANO, pela 34.2, na OITAVA execucao SEGUIDA desta ilha
-  sem um byte de tela e na QUINTA passada seguida a cumprir a 34.2 sem escrever
-  regra nenhuma — nenhum portao, nenhuma regua, nenhuma mutacao, nenhuma
-  bancada e nenhuma secao de contrato nasceu aqui. NADA FOI AO AR, e nada podia.
-
-  O FATO NOVO DESTA PASSADA E UM CONSERTO DO PROPRIO PEDIDO AO RAPHAEL, E ELE
-  ENCURTA O PEDIDO EM VEZ DE AUMENTA-LO. A atualizacao de ontem as 16h2xZ
-  acrescentou um SEXTO gesto a tabela do despacho ALTA — `cf.shopee.com.br` na
-  lista de dominios permitidos da conta —, lido da ronda da clubedomosaico.
-  MEDIDO AQUI, NO AMBIENTE DA FUNDACAO, ESSE HOST NAO PRECISA DE GESTO NENHUM:
-  200 na raiz nas TRES passadas, e uma URL /file/<id> colhida do banco DESTA
-  ilha (019ac121ffeafe4df9aeb01a03306188) devolveu um JPEG de verdade, 83.231
-  bytes, content-type image/jpeg, nas DUAS passadas. O repositorio ja dizia isto
-  DUAS vezes e as duas foram atropeladas: o despacho de 26/11 10h2xZ tem a linha
-  `cf.shopee.com.br | 200, 200, 200` na tabela "a parede nao e uma, e uma por
-  ambiente", e o de 24/09/2026 registra cf.shopee.com.br/file/<identificador>
-  como o CONTORNO AUTORIZADO para o CDN de foto barrado. A RONDA NAO ERROU: ela
-  mediu o ambiente DELA, e daqui nao ha como medir o dela. O que errou foi a
-  linha virar pedido humano sem ser remedida no ambiente que a usaria — a 20.16
-  na armadilha que ela propria nomeia —, e pela 34.5 pedido que incha com linha
-  que nao precisa ser feita e como um pedido de 30 dias fica sem resposta.
-
-  E O HOST QUE DE FATO MATA A FICHA DA SHOPEE FOI MEDIDO, COM NOME:
-  `deo.shopeemobile.com`, que serve o JavaScript do aplicativo. Uma ficha real
-  (shopee.com.br/product/1024782317/58271745327) foi aberta NO NAVEGADOR DESTA
-  NUVEM, pela 33: HTTP 200, corpo de 210.180 bytes por curl nas duas passadas, e
-  ZERO byte de texto renderizado — o mesmo 0 em que a ronda chegou, pela causa
-  que ela nao tinha como ver. 23 requisicoes falhadas, TODAS para
-  deo.shopeemobile.com e NENHUMA para cf.shopee.com.br. Por curl, tres passadas:
-  deo.shopeemobile.com 000 nas tres, down-br.img.susercontent.com 000 nas tres,
-  contra cf.shopee.com.br 200 e rodametria.com.br 200 nas mesmas tres.
-  A HONESTIDADE DO ACHADO VAI DITA: liberar esse host NAO promete veredito de
-  ficha, porque restam o CAPTCHA de 23 e 25/11 e o 403 de 17/09, duas causas ja
-  medidas. O que esta provado e o NEGATIVO, e ele basta para encurtar o pedido —
-  a linha pedida nao era a que falta.
-
-  A PROPORCAO DA 31.1 CAIU PARA 1 EM 10 (2 com a dubia de 25/11 13h17Z), contra
-  o piso de 7 em 10, e a queda estava PRE-ESCRITA na entrada de ontem, que disse
-  "1 em 10 na proxima e 0 em 10 na seguinte, com a fabrica fazendo tudo certo".
-  A proxima era esta. Entrou esta (`nao`) e saiu a de 25/11 16h16Z, que era
-  `sim`. AS OITO `nao` DA JANELA SAO, TODAS AS OITO, TRAVA HUMANA. Pela 34.3
-  isso e leitura sobre a FABRICA — o gesto ou o foco —, nunca sobre a escolha de
-  quem executa. NA PROXIMA PASSADA A ULTIMA `sim` SAI E A PROPORCAO VAI A ZERO.
-
-  A ILHA ESTA SA, medido nesta passada e nao herdado deste cabecalho: 11 de 11
-  URLs do sitemap em 200 com quebra de cache, 404 que tem de ser 404 em 404,
-  /status revisao 147 = manifest 147, versao_sync 1.1.5. Nao havia defeito para
-  a 18 furar fila nem conserto para a 18.5 segurar — e nao havia pagina para
-  publicar. As duas metades na mesma passada.
-
-  A FILA FOI RELIDA CONTRA O DADO (34.2 item 2) em dados/consultas-de-produto
-  .json, consulta por consulta, e o veredito nao mudou em nenhuma das 11: 3 sao
-  pagina no ar (as tres conferidas no sitemap servido agora), 3 fechadas por
-  SERP `tomada`, 2 fechadas pela 30.4 em favor da irma (as duas de 201 mil
-  buscas), 2 em `nao-medida` esperando o Chrome do Raphael (`patinete eletrico
-  1000w` e `scooter eletrica 1000w`, e pela 30.8 `alvo` nao se afirma desta
-  nuvem), e 1 — a `scooter eletrica`, 301 mil buscas — com `nao_antes_de:
-  2026-12-11` lido no campo criterio_da_proxima_remedicao do proprio registro,
-  que a 30.9 proibe antecipar: faltam 14 dias, e mesmo entao e CARONA e nao
-  bloco. 11 de 11 explicadas, ZERO elegivel. E O ACHADO DA SHOPEE NAO MUDA UMA
-  LINHA DESTA CONTAGEM: o que trava pagina nova aqui e SERP e prazo, nunca foto.
-
-  SONDA DE PAREDE (20.16), ambiente NOMEADO — nuvem da Fundacao, conteiner
-  remoto do Claude Code com proxy de agente —, tres passadas e doze medicoes:
-  www.gov.br 000 nas tres, www.casasbahia.com.br 000 nas tres, contra
-  rodametria.com.br 200 nas tres e cf.shopee.com.br 200 nas tres. Seis verdes,
-  seis recusas, zero intermitencia, sempre 000 e nunca 403 — o codigo de FORA DA
-  LISTA DE PERMITIDOS. Decima terceira medicao da serie em 22 dias para as duas
-  primeiras classes, e pela regra 1 da 20.16 as outras oito linhas delas NAO
-  foram reabertas. A CLASSE DA SHOPEE MUDOU DE VEREDITO e foi reaberta inteira,
-  pelo gatilho 2(a) da propria 20.16 — e foi essa reabertura que achou o host
-  errado na tabela de gestos.
-
-  IDADES DOS GESTOS EM 27/11: gov.br e leg.br 30 dias (28/10), as duas SERPs
-  `nao-medida` no Chrome 28 (30/10), rodametria.com.br nos dominios adicionais
-  permitidos 23 (04/11), os 5 links do Mercado Livre 16 (11/11), a Pauta das
-  ilhas NUNCA RODOU em 77 dias, e deo.shopeemobile.com medido hoje pela primeira
-  vez. NOTICIA DE GESTO PROCURADA ANTES DE DIZER QUE NADA MUDOU (20.16 item
-  2(b)): zero commit de terceiros no main entre 63e8513 e a reserva df0249d,
-  `grep -c "Pauta das ilhas" MAOS-LOG.md` em 0 e `find . -iname "*pauta*"` em
-  zero no repositorio inteiro. Nenhum despacho desta ilha fechou.
-
-  O CUSTO FORA DO FOCO SEGUE O MESMO DE HOJE AS 16h2xZ, e nada dele foi tocado
-  (34.4): a robometria viva com os seis itens de 20/11 abertos ha OITO dias,
-  tres deles link de compra morto no ar, e a clubedomosaico com o Sync desligado
-  desde 19/11 por uma decisao que o repositorio nao carrega. Esta execucao nao
-  reservou nenhuma das duas — sair do foco e decisao escrita do Raphael, pedida
-  no despacho como pergunta com numero e nunca tomada por conta propria.
-
-  PROXIMO PASSO DESBLOQUEADO, e ele continua nao sendo desta nuvem: enquanto
-  nenhum gesto for feito e foco.md nomear a rodametria, a execucao seguinte
-  repete a lista fechada da 34.2 — noticia de gesto, rede do proprio dominio,
-  sonda de parede, fila relida contra o dado, atualizacao da MESMA entrada ALTA
-  e fecho. SE UM GESTO CHEGAR, a ordem esta pronta: (1) Pauta das ilhas rodada
-  -> bloco 5 (/guias/), o unico que nao depende de rede nem de SERP; (2) gov.br
-  e leg.br abertos -> camada de CNH da F1 e camada municipal; (3) as duas SERPs
-  vistas no Chrome -> pagina nova pela 30.8; (4) os 5 links do Mercado Livre ->
-  a pagina de 823 mil buscas/mes sai de UM cartao de compra. O ITEM (5) DA ORDEM
-  DE ONTEM SAIU DELA POR MEDICAO DESTA PASSADA: o portao de foto desta ilha JA
-  FUNCIONA de uma sessao da Fundacao, e quem reservar esta ilha com foto
-  pendente MEDE ALI em vez de declarar nao medido. A remedicao da `scooter
-  eletrica` entra em 11/12 por criterio pre-registrado, e nem ela e bloco: e
-  carona.
+  TRAVADA POR GESTO HUMANO, pela 34.2, na NONA execucao SEGUIDA desta ilha sem
+  um byte de tela e na SEXTA passada seguida a cumprir a 34.2 sem escrever regra
+  nenhuma — nenhum portao, nenhuma regua, nenhuma mutacao, nenhuma bancada e
+  nenhuma secao de contrato nasceu aqui. NADA FOI AO AR, e nada podia.
+  A SERIE ATRAVESSOU O FIM DE SEMANA: sexta fechou com quatro passadas travadas e
+  a primeira da semana nova abriu na mesma trava, sem um gesto no meio. A conta da
+  34.1, lida no REGISTRO.md do mais novo para o mais velho e parando na primeira
+  que entregou: 26/11 10h16Z, 13h16Z, 16h19Z, 19h16Z, 27/11 10h17Z, 13h16Z,
+  16h16Z, 19h16Z e esta. A anterior, 25/11 19h16Z, ENTREGOU.
+  O FATO NOVO E QUE A PREVISAO DE SEXTA ERROU, e ela era desta propria ilha para
+  conferir: a atualizacao de 27/11 19h2xZ escreveu que a proporcao da 31.1 "vai a
+  0 em 10" nesta passada. Nao foi. Sao 9 `nao` e 1 `sim` nas dez ultimas — 1 EM
+  10 —, porque esta passada empurrou para fora da janela a de 25/11 16h16Z, que
+  TAMBEM era `sim`: a janela perdeu um `sim` e ganhou um `nao`. A causa do erro
+  esta identificada e escrita no REGISTRO.md: a lista de membros da janela daquela
+  atualizacao punha a dubia de 25/11 13h17Z DENTRO dos dez e dizia, no mesmo
+  paragrafo, que a de 16h16Z estava SAINDO — as duas coisas nao cabem na mesma
+  janela de dez. As NOVE `nao` da janela sao, todas as nove, TRAVA HUMANA (34.3),
+  e o piso da 31.1 e 7 em 10.
+  MEDIDO NESTA PASSADA E NAO HERDADO: rede do proprio dominio pela 20.2
+  (rodametria.com.br 200 nas tres passadas); sonda de parede pela 20.16, DECIMA
+  QUARTA medicao da serie em 25 dias, ambiente da nuvem da Fundacao — www.gov.br
+  000 nas tres e www.casasbahia.com.br 000 nas tres, contra o controle verde nas
+  mesmas tres; nove medicoes, tres verdes, seis recusas, zero intermitencia, e
+  sempre 000 e nunca 403. Pela regra 1 da 20.16 as outras OITO linhas das mesmas
+  classes NAO foram reabertas. Nenhum dos tres gatilhos da 20.16 aconteceu.
+  NOTICIA DE GESTO CONFERIDA E NEGATIVA, e esta vez houve commit de terceiro:
+  9722dde e d241b32, o PENTE FINO de 30/11, que tocou o foco.md e a propria 34 —
+  nunca lista de dominio permitido, nunca SERP, nunca etiqueta de loja. `grep -c
+  "Pauta das ilhas" MAOS-LOG.md` segue 0 e `find -iname "*pauta*"` segue 0.
+  E O PENTE FINO DE HOJE CONSERTOU DUAS COISAS QUE ESTA PASSADA LERIA ERRADO: a
+  linha `atencao_ao_entrar` do foco.md dizia "a rodametria NAO ESTA NO AR ainda"
+  (texto de 27/10, vencido desde 29/10) e o primeiro paragrafo da 34 contava
+  "sexta seguida" onde a serie sustentava TRES. As duas correcoes foram obedecidas.
+  FILA RELIDA NO DADO (34.2 item 2), consulta por consulta em
+  dados/consultas-de-produto.json: 3 sao pagina no ar (conferidas no sitemap
+  servido agora), 3 fechadas por SERP `tomada`, 2 fechadas pela 30.4 em favor da
+  irma, 2 em `nao-medida` esperando o Chrome do Raphael, e 1 — a `scooter
+  eletrica`, 301 mil buscas — com `nao_antes_de: 2026-12-11` lido no campo
+  `criterio_da_proxima_remedicao`. 11 DE 11 EXPLICADAS, ZERO ELEGIVEL.
+  ILHA SA nas sete medidas (18.5): 11 de 11 URLs em 200 com quebra de cache, as
+  tres portas da 29.2 em 200, o caminho virgem em 404 de verdade, /status na
+  revisao 147 = manifest 147, versao_sync 1.1.5, as 15 linhas do log em `ok`.
+  UM TROPECO DE INSTRUMENTO, registrado em vez de corrigido calado: a primeira
+  leitura de estado foi pedida em /status e devolveu a PAGINA DE 404 do
+  WordPress, que por um instante se parece com a porta da 29.2 no chao. NAO ERA —
+  o endpoint desta ilha e /wp-json/rodametria/v1/status, escrito na secao
+  `Endpoints desta ilha` do PROMPT.md. O 404 estava certo e a pergunta estava
+  errada. Nenhum portao nasceu disto, pela 34.2.
+  ENTREGA DA PASSADA: o passo 3 da 34.2 — UM despacho ALTA ATUALIZADO (34.5) em
+  dados/despachos.md, com a conta de nove, as idades dos seis gestos (33, 31, 26,
+  19 dias, Pauta das ilhas nunca em 80 dias, e deo.shopeemobile.com em 3) e o
+  custo fora do foco: robometria com os seis itens de 20/11 abertos ha 10 dias,
+  tres deles link de compra morto no ar, e clubedomosaico com o Sync desligado ha
+  11 dias. NENHUMA DAS DUAS FOI RESERVADA (34.4): sair do foco e decisao escrita
+  do Raphael.
+  TETO DA 21.4: a semana nova comecou HOJE, 30/11, que e segunda — as TRES levas
+  estao INTEIRAS, e nao por falta de vez: nao ha consulta elegivel.
+  PROXIMO PASSO DESBLOQUEADO: nenhum do lado da maquina, e isso e o resultado
+  certo e nao fracasso. Quem reservar esta ilha sonda duas linhas com um controle,
+  rele a fila no dado e, se nada mudou, atualiza a MESMA entrada ALTA e fecha em
+  "travada por gesto humano" — sem escrever portao, regua, bancada nem secao de
+  contrato. A primeira coisa que volta a ser trabalho sem depender de gesto e a
+  remedicao da `scooter eletrica` em 11/12, e mesmo ela e CARONA pela 30.9 regra
+  2, nunca bloco sozinho.
 ---
 
 # Estado da ilha RODAMETRIA

@@ -3,6 +3,119 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-11-30 10h17Z–10h2xZ — **TRAVADA POR GESTO HUMANO, PELA 34.2, PELA SEXTA PASSADA SEGUIDA SEM ESCREVER REGRA NENHUMA. SÃO NOVE SEGUIDAS, A SÉRIE ATRAVESSOU O FIM DE SEMANA, E O FATO NOVO É QUE A QUEDA PARA `0 EM 10` QUE A PASSADA ANTERIOR PRÉ-ESCREVEU NÃO ACONTECEU: A PROPORÇÃO SEGUE `1 EM 10`, POR ERRO DE CONTAGEM DE JANELA E NÃO POR TRABALHO. NADA FOI AO AR, E NADA PODIA**
+
+Reservada às 10h17Z (commit `3f8fc36`), aceita de **primeira** — `executando_desde` estava `null` no
+estado vindo do `main` e, pela **1.1**, `null` já prova que nenhum bloco da Fundação estava em andamento,
+sem precisar consultar o git: não houve reserva **vencida** para desempatar. Fecho dentro dos 40 minutos,
+sem renovação. Nenhum branch `claude/*` com trabalho pendente e nenhum PR aberto (`gh api .../pulls`
+devolveu lista vazia; a branch local de desenvolvimento estava no mesmo commit que `origin/main`).
+A ilha é a do **foco total e absoluto** desde 27/10 (1.2), e nenhuma das exceções que furam o foco
+estava aberta: nenhuma irmã com despacho do **molde da 32** pendente, e nenhuma ilha no ar e quebrada.
+
+**OS CINCO PASSOS DA 34.2 E NADA ALÉM.** A série seguida sem um byte de tela é de **NOVE** pela conta da
+**34.1**, lida no próprio `REGISTRO.md` do mais novo para o mais velho e parando na primeira que
+entregou: 26/11 10h16Z, 13h16Z, 16h19Z, 19h16Z, 27/11 10h17Z, 13h16Z, 16h16Z, 19h16Z e esta. A anterior
+a elas, **25/11 19h16Z, entregou** (a barra fixa do telefone). **Nove é o triplo do três que a 34.2 pede**,
+e o que a série mede hoje não é mais o tamanho: é que a trava **sobreviveu a um fim de semana inteiro** —
+sexta fechou com quatro passadas travadas e a primeira da semana nova abriu na mesma trava, sem gesto no meio.
+
+### O FATO NOVO DESTA PASSADA: A PREVISÃO DE SEXTA ERROU, E ELA ERA MINHA PARA CONFERIR
+
+A atualização do despacho das 19h2xZ de 27/11 afirmou por escrito que *"a última `sim` sai na próxima
+passada, e a proporção vai a **0 em 10**"*. **Não foi o que a janela deu.** Contadas as dez últimas
+execuções desta ilha no registro, com esta dentro: **9 `não`** (as oito de 26 e 27/11 mais esta) e
+**1 `sim`** — 25/11 19h16Z. O que aconteceu é que esta passada empurrou para fora da janela a de
+**25/11 16h16Z, que também era `sim`**: a janela perdeu um `sim` e ganhou um `não`, e o saldo é
+**`1 em 10`**, não `0 em 10`. **A previsão errou por uma posição, e a causa é identificável sem adivinhar:**
+a lista de membros da janela escrita naquela atualização nomeava a dúbia de 25/11 13h17Z *dentro* dos dez
+**e** dizia, no mesmo parágrafo, que a de 16h16Z estava **saindo** — as duas coisas não cabem na mesma
+janela de dez, e é por isso que o número previsto não fechou. **O número de hoje é o que o registro
+sustenta**, e vai com a causa escrita porque a **34.3** manda e a **23.4** proíbe número sem procedência:
+as **nove `não`** da janela são, todas as nove, **trava humana**, e o piso da 31.1 é 7 em 10.
+
+**POR QUE ISTO FICA ESCRITO E NÃO É REGRA NOVA:** é a conta da 31.1 desta ilha, corrigida no lugar onde
+ela se faz, e a 34.2 proíbe escrever seção de contrato para a passada ter o que mostrar — não proíbe
+acertar um número. Nenhum portão, régua, mutação ou bancada nasceu aqui.
+
+### O QUE FOI MEDIDO, com o ambiente nomeado
+
+**REDE DO PRÓPRIO DOMÍNIO (20.2), três passadas:** `rodametria.com.br` em **200** nas três.
+
+**SONDA DE PAREDE (20.16), décima quarta medição da série em 25 dias, ambiente da nuvem da Fundação
+(contêiner remoto do Claude Code com proxy de agente):** uma linha por classe de parede, com controle
+verde na mesma passada — `www.gov.br` **000** nas três, `www.casasbahia.com.br` **000** nas três, contra
+`rodametria.com.br` **200** nas três. **Nove medições: três verdes, seis recusas, zero intermitência**,
+e sempre `000` e nunca `403` — o código de *fora da lista de permitidos*, não de recusa do host. Pela
+regra 1 da 20.16 as outras **oito** linhas das mesmas classes **não foram reabertas**: causa única medida
+numa linha está medida em todas, e abrir as dez de novo seria pagar uma execução para reler a mesma recusa.
+
+**NOTÍCIA DE GESTO (20.16, gatilho 2(b)) — E ESTA VEZ HOUVE COMMIT DE TERCEIRO, então foi lido e não
+presumido:** entre o fecho de sexta (`2e26b2d`) e a reserva desta passada (`3f8fc36`) o `main` recebeu
+**dois** commits que não são meus, `9722dde` e `d241b32` — o **Pente Fino de 30/11**. **Nenhum dos dois é
+gesto:** o que eles tocaram foi o `foco.md` e a própria **34** deste contrato, nunca lista de domínio
+permitido, nunca SERP, nunca etiqueta de loja. `grep -c "Pauta das ilhas" MAOS-LOG.md` segue **0**,
+`find . -iname "*pauta*"` segue **0** no repositório inteiro, e nenhum despacho desta ilha fechou.
+
+**E O PENTE FINO DE HOJE CONSERTOU DUAS COISAS QUE ESTA PASSADA LERIA ERRADO, dito porque é a 4 em ação:**
+a linha `atencao_ao_entrar` do `foco.md` dizia *"a rodametria NÃO ESTÁ NO AR ainda"* e nomeava os blocos 1,
+2 e 3 como a fila imediata — texto de 27/10, vencido desde 29/10; e o primeiro parágrafo da **34** contava
+"sexta seguida" onde a série sustentava **três**. As duas correções chegaram antes desta passada e foram
+obedecidas: a fila foi relida no dado e não no cabeçalho, e a contagem desta entrada sai do registro.
+
+**A FILA RELIDA CONTRA O DADO (34.2 item 2), consulta por consulta em `dados/consultas-de-produto.json`,
+nunca herdada do cabeçalho — o veredito não mudou em nenhuma das 11:** **3** são página no ar
+(`patinete elétrico`, `bicicleta elétrica`, `moto elétrica`, as três conferidas no
+`wp-sitemap-posts-page-1.xml` servido nesta passada, dentro das 11 URLs); **3** fechadas por SERP `tomada`
+(`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** fechadas pela
+**30.4** em favor da irmã (`bike elétrica` e `motos elétricas para adultos`, 201 mil buscas cada, as duas
+com `slug: null`); **2** em `nao-medida` esperando o Chrome do Raphael (`patinete elétrico 1000w` e
+`scooter elétrica 1000w`, e pela **30.8** `alvo` não se afirma desta nuvem, nunca); e **1** — a
+`scooter elétrica`, 301 mil buscas — com `nao_antes_de: 2026-12-11` lido no campo
+`criterio_da_proxima_remedicao` do próprio registro, que a **30.9** proíbe antecipar e que mesmo então é
+**carona** e não bloco: **faltam 11 dias**. **11 de 11 explicadas, zero elegível.**
+
+**A ILHA ESTÁ SÃ, medida nesta passada e não herdada (18.5 e 20.2):** **11 de 11 URLs do sitemap em 200**
+com quebra de cache; as três portas da **29.2** em **200** (`wp-sitemap.xml`, `robots.txt` e
+`/wp-json/rodametria/v1/casca`) e o caminho virgem em **404** de verdade; `/status` com `revisao` **147**
+= `manifest.json` em **147**, `versao_sync` 1.1.5, as 15 linhas do log da revisão 147 dizendo `ok`.
+**Logo não havia defeito para a 18.5 segurar nem conserto para a 18 furar fila.**
+
+> **UM TROPEÇO DE INSTRUMENTO DESTA PASSADA, registrado porque medição errada que se corrige calada é a
+> família que este registro mais paga:** a primeira leitura de estado foi pedida em
+> `https://rodametria.com.br/status` e devolveu **a página de 404 do WordPress** — e por um instante isso
+> se parece com a porta de entrada no chão, que é exatamente o defeito da **29.2** que esta ilha já pagou
+> seis vezes. **Não era:** o endpoint desta ilha é `/wp-json/rodametria/v1/status`, e está escrito com
+> todas as letras na seção *Endpoints desta ilha* do `PROMPT.md`. Pedido no caminho certo, devolveu 147.
+> **O 404 estava certo e a pergunta estava errada**, e quem for medir `/status` aqui lê o endpoint no
+> `PROMPT.md` antes de concluir queda. Nenhum portão nasceu disto, pela 34.2.
+
+### O QUE ESTA PASSADA ENTREGOU, E O QUE ELA NÃO ENTREGOU
+
+**NADA FOI AO AR, E NADA PODIA.** O que ela entregou é o passo 3 da 34.2: **UM** despacho ALTA
+**atualizado** em `dados/despachos.md` (34.5 — atualizado, nunca duplicado), com a conta de nove, as
+idades dos seis gestos e o custo que corre nas irmãs. **As idades em 30/11, contadas e não digitadas:**
+`*.gov.br` e `*.leg.br` **33 dias** · as duas SERPs `nao-medida` no Chrome dele **31 dias** ·
+`rodametria.com.br` nos domínios adicionais permitidos **26 dias** · os 5 links do Mercado Livre da moto
+**19 dias** · a rotina *Pauta das ilhas* **nunca rodou, em 80 dias** · `deo.shopeemobile.com` **3 dias**.
+**Três das seis já passaram de um mês.**
+
+**O CUSTO FORA DO FOCO CRESCEU TRÊS DIAS E NADA DELE FOI TOCADO (34.4):** a **robometria** com os seis
+itens de 20/11 abertos há **10 dias**, três deles link de compra morto servido no ar; a **clubedomosaico**
+com o Sync desligado desde 19/11 há **11 dias**, com três despachos da Sentinela que não alcançam o ar
+enquanto isso. **Esta execução não reservou nenhuma das duas**, porque sair do foco é decisão escrita do
+Raphael, pela 1.2 e pela 34.4 — e pegar outra ilha "porque esta estava travada" tornaria inútil a reserva
+por commit da seção 1.
+
+**PRÓXIMO PASSO DESBLOQUEADO:** nenhum, do lado da máquina, e isso é o resultado certo e não fracasso.
+A passada seguinte que reservar esta ilha **sonda duas linhas** (um `.gov.br` e um varejo) com um controle
+verde, **relê a fila no dado**, e se nada mudou **atualiza a mesma entrada ALTA e fecha em "travada por
+gesto humano"** — sem escrever portão, régua, bancada ou seção de contrato. **A primeira coisa que volta a
+ser trabalho sem depender de gesto é a remedição da `scooter elétrica` em 11/12** (301 mil buscas, slug já
+reservado), e mesmo ela é **carona** pela 30.9 regra 2, nunca bloco sozinho.
+
+---
+
 ## 2026-11-27 19h16Z–19h2xZ — **TRAVADA POR GESTO HUMANO, PELA 34.2, PELA QUINTA PASSADA SEGUIDA SEM ESCREVER REGRA NENHUMA. SÃO OITO SEGUIDAS E A PROPORÇÃO DA 31.1 CAIU PARA 1 EM 10, EXATAMENTE COMO A PASSADA ANTERIOR PREVIU POR ESCRITO. E O FATO NOVO É UM CONSERTO DO PRÓPRIO PEDIDO AO RAPHAEL: O SEXTO GESTO NOMEAVA O HOST ERRADO, E ESTA PASSADA MEDIU QUAL É**
 
 Reservada às 19h16Z (commit `df0249d`), aceita de **primeira** — `executando_desde` estava `null` e,
