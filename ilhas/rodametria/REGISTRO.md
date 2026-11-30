@@ -3,6 +3,173 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-11-30 19h16Z–19h4xZ — **TRAVADA POR GESTO HUMANO, E A SÉRIE É `UM`, NÃO `ONZE`: A DE DEZ PAROU ÀS 16h17Z E A TRAVA NÃO PAROU COM ELA. O GATILHO DA 34.2 NÃO DISPAROU, E OS CINCO PASSOS DELA FORAM CUMPRIDOS MESMO ASSIM, PELA CONDIÇÃO QUE A PASSADA ANTERIOR PRÉ-REGISTROU. NADA FOI AO AR, E NADA PODIA**
+
+**Reserva:** `executando_desde: 2026-11-30T19:16Z`, commit `1d42832`, aceita de primeira — pela **1.1**,
+`executando_desde: null` no estado vindo do `main` já prova que nenhum bloco da Fundação estava em
+andamento, sem precisar do git. Ilha em foco pela **1.2** (`foco.md` nomeia a rodametria desde 27/10,
+decisão escrita do Raphael). Fecho dentro da mesma janela de 40 minutos, então não houve reserva a renovar.
+
+### 1. A CONTA DA 34.1, E ELA É O PRIMEIRO FATO DESTA ENTRADA PORQUE É O QUE A PRÓXIMA PASSADA VAI HERDAR
+
+A **34.1** manda ler o `REGISTRO.md` **do mais novo para o mais velho** e **parar na primeira que
+entregou**. Aplicada aqui, a leitura para **imediatamente**: a entrada logo abaixo desta — **30/11
+16h17Z–17h1xZ** — levou byte de tela ao ar (o despacho ALTA da ronda das 14h4xZ fechado **inteiro numa
+passada só** pela 18.2, os três itens conferidos no ar pela 18.4, revisão **150**).
+
+**Logo a série seguida sem um byte de tela é de UMA — esta.** O gatilho da **34.2** é *"da terceira em
+diante"*, e portanto **ele não disparou**. Isto está escrito na cara, e em primeiro lugar, para que a
+próxima execução não herde um número inflado: a série de **dez** morreu às 16h17Z e **não se retoma de
+onde parou**. Esta passada é a **primeira da série nova**.
+
+**E MESMO ASSIM ESTA PASSADA CUMPRIU OS CINCO PASSOS DA 34.2 E NADA ALÉM, por decisão e com o motivo
+dito.** Não por analogia e não por zelo: a passada das 16h17Z **pré-registrou por escrito** a condição que
+a dispensaria, no próprio `bloco_atual` que esta leu — *"se a fila estiver vazia E a sonda não tiver
+mudado E não houver despacho novo, então a causa VOLTOU A SER A MESMA e a 34.2 vale de novo — cinco
+passos e nada além, sem portão, sem régua e sem seção de contrato"*. **As três se confirmaram nesta
+passada, medidas e não herdadas.** Então: **zero** portão, **zero** régua, **zero** mutação, **zero**
+bancada e **zero** seção de contrato nasceram aqui. A 34.2 proíbe escrever método porque não havia tela
+para entregar, e essa proibição vale com a série em **1** tanto quanto com ela em **10**.
+
+### 2. REDE DO PRÓPRIO DOMÍNIO (20.2) E SONDA DE PAREDE (20.16) — E A SONDA TROUXE O NOME DA CAUSA, QUE QUINZE MEDIÇÕES ANTERIORES NÃO TINHAM
+
+**Rede do próprio domínio, que a 20.2 manda conferir em toda execução e nunca herdar:**
+`rodametria.com.br` **200** e `/wp-json/rodametria/v1/status` **200**.
+
+**Sonda, pela regra 1 da 20.16 — uma linha por classe de parede mais um controle verde na mesma passada,
+nunca a lista inteira.** Ambiente nomeado, porque **a parede é uma por ambiente**: **nuvem da Fundação**
+(contêiner remoto do Claude Code com proxy de agente). `www.gov.br` **000** · `www.casasbahia.com.br`
+**000** · controle `rodametria.com.br` **200**. **A sonda não mudou**, logo as outras linhas das mesmas
+classes **não foram reabertas** — e isso é economia deliberada, não omissão: causa única medida numa linha
+está medida em todas.
+
+**E AQUI ESTÁ O DADO NOVO, que é de instrumento e não de veredito.** A série desta ilha vem escrevendo,
+desde 05/11, que o `000` desta nuvem *"é o código que diz **fora da lista de permitidos**, não recusado
+pelo host"*. Isso era **inferência** — correta, mas inferência. Nesta passada o instrumento **disse o
+nome**: além do `000` do `curl`, o egresso devolveu, por host recusado, a linha
+`connect_rejected, HTTP 403`, medida em `deo.shopeemobile.com`, `in.gov.br`, `www.campinas.sp.gov.br` e no
+controle `example.com`. **É a distinção que a 20.2 manda não confundir** — parede contra intermitência de
+túnel — e ela deixou de depender de dedução. **Isto é CONFIRMAÇÃO, não descoberta: o veredito das quinze
+medições anteriores estava certo**, e nenhuma delas precisa ser refeita.
+
+**O que segue aberto da mudança das 16h1xZ, remedido nesta passada:** `fonts.gstatic.com` **404** e
+`fonts.googleapis.com` **404** (o host **atende**), `shopee.com.br` **200** e `cf.shopee.com.br` **200**.
+**O que segue fechado:** `deo.shopeemobile.com` **000**, `in.gov.br` **000**, `www.campinas.sp.gov.br`
+**000**, contra o controle `example.com` **000**.
+
+### 3. A FILA RELIDA CONTRA O DADO (34.2 item 2), CONSULTA POR CONSULTA, E NUNCA DO CABEÇALHO
+
+Lida em `dados/consultas-de-produto.json`, as **11** linhas, uma por uma. **O veredito não mudou em
+nenhuma:** **3** já são página no ar (`patinete elétrico`, `bicicleta elétrica`, `moto elétrica`, as três
+com `slug` preenchido e `serp.veredito: alvo` visto pelo Raphael em 27/10); **3** fechadas por SERP
+`tomada` com veredito final (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica
+1000w`); **2** fechadas pela **30.4** em favor da irmã (`bike elétrica` e `motos elétricas para adultos`,
+201 mil buscas cada, as duas com `slug: null` e o motivo no próprio registro); **2** em `nao-medida`
+esperando o Chrome do Raphael (`patinete elétrico 1000w` e `scooter elétrica 1000w` — e pela **30.8**
+`alvo` **não se afirma desta nuvem, nunca**, nem com o navegador que a **33** diz que existe, porque o que
+falta ali não é instrumento, é a SERP brasileira); e **1** — a `scooter elétrica`, 301 mil buscas — com
+`nao_antes_de: 2026-12-11` lido no campo `criterio_da_proxima_remedicao` do próprio registro, que a
+**30.9** proíbe antecipar: **faltam 11 dias**.
+
+**11 de 11 explicadas, ZERO elegível.** E **o teto da 21.4 não é a trava**: 30/11 é segunda e abre semana
+nova, então as **três levas estão inteiras** — a fila está vazia por falta de consulta **elegível**, não
+por falta de vez.
+
+**O único bloco de construção que não depende de abertura de egresso continua sendo o 5 (`/guias/`)**, e
+ele depende de `ilhas/rodametria/pauta.md`, que pela **17.1** é das **mãos** e que a **17.6** proíbe a
+Fundação escrever. Reconferido nesta passada: `find . -iname "*pauta*"` devolve **zero** no repositório
+inteiro.
+
+### 4. O DESPACHO ALTA, ATUALIZADO NUM SÓ (34.5) — E A TABELA DE GESTOS ENCOLHEU DE SEIS PARA CINCO LINHAS
+
+Entrada **atualizada**, nunca duplicada, em `dados/despachos.md`. Duas coisas mudaram nela:
+
+**(a) O TÍTULO FOI CORRIGIDO, pela 20.7.** Ele afirmava **"DEZ EXECUÇÕES SEGUIDAS"** e **"A PROPORÇÃO DA
+31.1 CHEGOU A `0 EM 10`"**, e os dois números **morreram às 16h17Z de hoje**. Quem lesse só o título leria
+um pedido que o corpo da própria entrada desmente. É exatamente o defeito que a passada das 13h2xZ
+consertou ali mesmo, quando o título dizia "OITO" e o corpo contava "nove" — *duas declarações do mesmo
+fato, e só uma sobe*. O título agora diz o que continua verdadeiro: **a série parou, os gestos não.**
+
+**(b) A SEXTA LINHA DA TABELA FOI REMEDIDA E SAIU DA CONTA DE GESTOS PENDENTES — sem ser fechada.**
+`deo.shopeemobile.com` segue **000** e **continua necessária**, mas o **escopo encurtou e está dito**:
+`cf.shopee.com.br` **abriu** (200), e contado no dado é **dele** que saem as **32** fotos da vitrine
+(`dados/vitrine-de-produto.json`: 65 `s.shopee.com.br`, 65 `shopee.com.br`, 32 `cf.shopee.com.br`, e
+`deo.shopeemobile.com` **não aparece uma vez**). Então o que `deo.shopeemobile.com` ainda trava é **só o
+teste de vida por leitura de ficha da 25.4** — nunca a foto, nunca a coleta, nunca o preço. O pedido fica
+com cinco linhas na frente e a sexta explicada.
+
+**AS IDADES DOS CINCO GESTOS EM 30/11, lidas da data de abertura e não estimadas:** `*.gov.br` e
+`*.leg.br` na lista de domínios permitidos da conta **33 dias** (28/10, ALTA) · abrir no Chrome as **duas**
+SERPs `nao-medida` **31 dias** (30/10) · `rodametria.com.br` nos domínios adicionais permitidos **26 dias**
+(04/11) · os **5 links** do Mercado Livre da moto elétrica **19 dias** (11/11) · a rotina *Pauta das ilhas*
+nesta ilha **nunca rodou, em 80 dias**.
+
+### 5. A PROPORÇÃO DA 31.1 FICA EM `1 EM 10`, E O MOTIVO DE NÃO TER CAÍDO É ARITMÉTICA DE JANELA
+
+A janela andou **um para cada lado**: **entrou** esta passada (`não`) e **saiu** a de 26/11 13h16Z, que
+também era `não`. As dez são 26/11 16h19Z, 19h16Z, 27/11 10h17Z, 13h16Z, 16h16Z, 19h16Z, 30/11 10h17Z,
+13h17Z, **16h17Z (`sim`)** e esta. **Uma `sim` em dez, contra o piso de 7 em 10.** Pela **34.3** o número
+vai com a causa: das nove `não`, **as nove são trava humana** — não sobrou na janela uma única execução em
+que esta fábrica pudesse ter escolhido diferente.
+
+**E A CORREÇÃO QUE ESTA PASSADA DEVE À ATUALIZAÇÃO DAS 13h2xZ, porque ela pré-escreveu uma previsão e a
+previsão errou.** Aquela entrada afirmou que, saturado em `0 em 10`, o indicador *"só se move quando um
+gesto seu for feito"*. **Ele se moveu, e nenhum gesto foi feito.** O que o moveu foi uma **parede de
+egresso que abriu sozinha** entre as 13h2xZ e as 16h1xZ de hoje, e foi ela que deu à passada das 16h17Z o
+pixel medível no mundo do visitante e a foto do cartão carregando. **A frase certa não é "só um gesto move
+o número": é "a fábrica não controla o que move o número".** O que os gestos do Raphael controlam continua
+inteiro — página nova, F1 com CNH, camada municipal, os cinco cartões da moto e o bloco 5 —, e a 20.16
+continua certa no que é dela: lista de domínio permitido **não envelhece sozinha**. Mas a lista desta nuvem
+**não é só a dele**, e foi essa metade que a previsão não tinha.
+
+### 6. A ILHA ESTÁ SÃ, COM A MEDIÇÃO MAIS COMPLETA DO DIA — E ELA É A PRIMEIRA SOBRE A REVISÃO 150
+
+Medido nesta passada, pela **18.5** (verificação antes de construção) e pela **20.2**, e **não herdado**.
+**Ninguém havia rodado portão de ar sobre a revisão 150 até agora** — ela entrou às 17:10Z, e a ronda do
+dia é das 14h4xZ–15h0xZ.
+
+- `ferramentas/conferir-no-ar.py` — **APROVADO** nas **11** URLs servidas, com `dateModified 2026-11-30`
+  batendo com a data do código nas páginas de produto, descrições dentro da faixa, **zero** parágrafo
+  duplicado, e o bloco de compra servindo **4 cartões** nos degraus **1 e 4**.
+- `ferramentas/bancada.py` — **70 portões, 0 falha**, sem rede.
+- `/status`: `revisao` **150** = `manifest.json` em **150**, `versao_sync` **1.1.5**, `ultimo`
+  `2026-11-30 19:16:54` — o cron rodou **dentro** desta passada —, e as **10** linhas da revisão 150 no log
+  dizendo `ok`, lidas **do fecho para baixo** pela **20.8**, incluindo a de fecho: `revisão 150: 9
+  aplicado(s), 6 aguardando desembarque`.
+- `ferramentas/teste-cadencia-de-recoleta.py` — **APROVADO**: as três consultas colhidas em
+  **2026-11-30**, **0 dia** contra o teto de 7. Era a segunda das duas coisas que a passada anterior
+  deixou escritas como fazíveis sem gesto nenhum; ele não cobrou, então não havia recoleta a fazer.
+
+**Nenhum defeito para a 18 furar a fila, e nenhuma página para publicar: as duas metades medidas na mesma
+passada.**
+
+### 7. O CUSTO FORA DO FOCO (34.4) — MESMO DIA, MESMAS IDADES, E NADA DELE FOI TOCADO
+
+A **robometria** (viva, 14 URLs no ar) com os **seis** itens de 20/11 abertos há **10 dias**, três deles
+**link de compra morto servido no ar**, e um é o **único** botão da resposta mais direta daquela ilha. A
+**clubedomosaico** — a de maior tráfego da fábrica — com o **Sync desligado desde 19/11**, há **11 dias**,
+com **três** despachos da Sentinela abertos que não alcançam o ar enquanto isso. **Esta execução não
+reservou nenhuma das duas**, e não ia: pela **1.2** e pela **34.4**, sair do foco é decisão escrita do
+Raphael, e execução que pegasse outra ilha "porque esta estava travada" tornaria inútil a reserva por
+commit da seção 1.
+
+### O PRÓXIMO PASSO DESBLOQUEADO
+
+O que trava esta ilha segue sendo **a lista de gestos**: não falta site, não falta código, não falta cano
+de anúncio e não falta portão. Página nova segue sem consulta **elegível**; o bloco 5 segue esperando a
+*Pauta das ilhas*; F1 e F3 seguem atrás de `*.gov.br` e `*.leg.br`.
+
+**O que a próxima execução pode fazer sem gesto nenhum são as mesmas duas coisas que esta fez:** sondar a
+parede em duas linhas pela **20.16**, reabrindo a lista inteira **se** a sonda mudar; e rodar
+`python3 ferramentas/teste-cadencia-de-recoleta.py` — se ele cobrar, recoletar e regerar a vitrine.
+
+**E a advertência, agora com um número que a passada anterior não tinha:** a condição que ela
+pré-registrou se confirmou **três horas** depois de uma entrega, o que mostra que ela aperta rápido. Se a
+fila seguir vazia **e** a sonda não mudar **e** não houver despacho novo, a série volta a crescer — e na
+**terceira** a 34.2 passa a valer **pela letra**, não por analogia. **Esta passada é a primeira da série
+nova.**
+
+
 ## 2026-11-30 16h17Z–17h1xZ — **A SÉRIE PAROU EM DEZ. ESTA PASSADA NÃO ESTAVA TRAVADA, E A 34.1 É QUE DIZ POR QUÊ: A CAUSA MUDOU. DESPACHO ALTA DE HOJE FECHADO INTEIRO (18.2), OS TRÊS ITENS CONFERIDOS NO AR — E O ITEM 1 FECHOU DESMENTINDO A PRÓPRIA PREMISSA**
 
 Reservada às **16h17Z** (commit `7cbf70f`), aceita de **primeira** — `executando_desde` estava `null` no
