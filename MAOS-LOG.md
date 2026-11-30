@@ -11413,3 +11413,82 @@ ff6523953187b23b4fd87ca136e464440fb40f9723d0176bb2b97210b40ba104  ilhas/clubedom
 ```
 
 **Nenhum passo falhou.** Zero erro a registrar: nenhuma âncora faltou, nenhuma recusa de ferramenta, nenhuma recusa de push, nenhum rebase, nenhum force. Nada foi reformatado, nada foi "melhorado", nenhuma linha foi acrescentada além do texto da instrução. Nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum cabeçalho de estado foi tocado fora da linha `ultima_ronda` que a instrução nomeou, nenhum bloco de fila foi executado, nada foi publicado, nenhum Sync foi acionado. Este log vai num commit seguinte, por depender do hash do commit de trabalho.
+
+---
+
+## 30/11/2026, 05h29 de Brasília (08h29Z) — PENTE FINO, DISPARO 2 DE 2: três ponteiros de correção e o relatório da auditoria de 30/11
+
+**Quem mandou e por que veio pelas mãos.** Disparo manual, o segundo do Pente Fino de 30/11/2026. A sessão agendada da auditoria mediu, escreveu e commitou, mas o `git push origin HEAD:main` dela foi recusado pelo proxy de git com *"rmnatal/arquipelago is not in this session's authorized repository set"* (HTTP 403) — o repositório não está no conjunto autorizado daquela rotina. A instrução chegou aqui com os três blocos byte a byte e o conteúdo verbatim do relatório.
+
+**Checagem de assunto, antes do `git fetch`.** Assunto do Arquipélago: auditoria semanal de coerência do `ARQUIPELAGO.md`, do `foco.md` e dos cabeçalhos das ilhas. **EXECUTADO.** Nenhum dado pessoal de terceiro e nenhum valor de token, chave ou credencial em nada do que foi escrito — o relatório cita arquivo e linha e nunca o valor, inclusive nos dois herdados de SEGREDO (45 e 46).
+
+**O que foi pedido, e são três inserções puras mais um arquivo novo.**
+
+1. `ARQUIPELAGO.md` seção 34 — bloco de nove linhas de citação inserido imediatamente antes da linha `**E a causa não é técnica, não é escolha da Fundação e não está dentro da ilha.**`, mais uma linha em branco. A linha-âncora não foi alterada.
+2. `ARQUIPELAGO.md` seção 2 — bloco de três linhas de citação inserido entre a linha em branco que segue `**Quem reservar a `robometria` ou a `ohmetria` acrescenta os dois campos no mesmo commit em que fechar o bloco.**` e o `---` da seção, mais uma linha em branco. Nem a âncora nem o `---` foram alterados.
+3. `foco.md` — uma única linha `correcao_pente_fino:` inserida imediatamente antes da linha `atencao_ao_entrar:`. As linhas `ilha:`, `desde:` e `decidido_por:` **não foram tocadas**, e a `atencao_ao_entrar:` ficou intacta: nada apagado, nada editado.
+4. `AUDITORIA-PENTE-FINO-2026-11-30.md` criado na raiz, verbatim, da primeira linha `# AUDITORIA PENTE FINO — 2026-11-30` à última linha em itálico.
+
+Nada reformatado, nada "melhorado", nenhuma linha acrescentada além das que a instrução deu. Nenhum arquivo além dos três nomeados e deste log.
+
+**`git status --porcelain` antes do commit:**
+
+```
+ M ARQUIPELAGO.md
+ M foco.md
+?? AUDITORIA-PENTE-FINO-2026-11-30.md
+```
+
+**`git diff --stat` do trabalho (antes de versionar o arquivo novo):**
+
+```
+ ARQUIPELAGO.md | 14 ++++++++++++++
+ foco.md        |  1 +
+ 2 files changed, 15 insertions(+)
+```
+
+**`git diff --numstat`, que é onde o par adicionado/removido aparece sem ambiguidade:**
+
+```
+14	0	ARQUIPELAGO.md
+1	0	foco.md
+```
+
+**Confere com o esperado pela instrução, exatamente:** ARQUIPELAGO.md **14 adicionadas, 0 removidas**; foco.md **1 adicionada, 0 removida**; AUDITORIA-PENTE-FINO-2026-11-30.md **criado**. Inserção pura nos três: **zero linha removida no commit inteiro.**
+
+**`git show --numstat` do commit completo:**
+
+```
+14	0	ARQUIPELAGO.md
+355	0	AUDITORIA-PENTE-FINO-2026-11-30.md
+1	0	foco.md
+```
+
+**Hash que foi ao `main`:** `9722dde4faf5d89f3b578ed49d4af4d8fc67c3ec` (`9722dde`), partido de `2e26b2d`, empurrado com `git push origin HEAD:main` **de primeira, sem recusa, sem rebase e sem force**. Confirmado com `git fetch origin main && git log -1 origin/main`: `9722dde`, assunto `pente fino: auditoria de coerencia do contrato`.
+
+**Prova da 27.3 — clone novo do `main`, contado no clone e não no que eu acho que escrevi:**
+
+```
+HEAD do clone: 9722dde4faf5d89f3b578ed49d4af4d8fc67c3ec
+ARQUIPELAGO.md                       1891 linhas
+foco.md                                12 linhas
+AUDITORIA-PENTE-FINO-2026-11-30.md    355 linhas
+```
+
+Contagens de âncora e de inserção no clone, cada uma **1** ocorrência: `^correcao_pente_fino:` em `foco.md` · `^atencao_ao_entrar:` em `foco.md` (ou seja, a original está de pé) · `CORREÇÃO DO NÚMERO DESTE PARÁGRAFO, ESCRITA PELO PENTE FINO EM 30/11/2026` em `ARQUIPELAGO.md` · `METADE DESTA DÍVIDA FOI PAGA NO PRÓPRIO 26/10/2026` em `ARQUIPELAGO.md`. O `foco.md` tem **12** linhas contra as 11 de antes, que é a única linha acrescentada.
+
+**sha256 dos três arquivos no clone do `main`:**
+
+```
+5f00ca23d0299b50a856721d0d64f547c49800a830b230871618cd7dcb1a1071  ARQUIPELAGO.md
+c931fca379e82e0b0d52aa17a96dc484ded231a5030c3fb6be680a07b7a67e49  foco.md
+6a88f2d5b11150ab6fe6c0ec037ad724f824d2ecc008e8a99a71ad26c17e0978  AUDITORIA-PENTE-FINO-2026-11-30.md
+```
+
+**`git status --porcelain` e `git diff --stat` depois do commit: os dois vazios**, árvore limpa.
+
+**Um passo falhou, e fica registrado porque disparo que tropeça é o que mais precisa de rastro.** A primeira passada do script de inserção abortou com `FileNotFoundError: [Errno 2] No such file or directory: '.../scratchpad/linha-foco.txt'` — eu tinha esquecido de gravar o arquivo com a linha da correção 3 antes de rodar. As duas inserções do `ARQUIPELAGO.md` já tinham sido escritas em disco nesse momento, e o `foco.md` ficou **intacto** (`git diff --stat foco.md` vazio), então não houve escrita parcial nem duplicada: gravei a linha e rodei só a parte do `foco.md`, e o `numstat` final de 14/0 e 1/0 é a prova de que nada entrou duas vezes. **Nenhuma outra falha:** as três âncoras foram achadas, uma ocorrência cada, com asserção no script; nenhuma recusa de ferramenta; o push passou de primeira.
+
+**O que eu NÃO fiz, pela regra das mãos.** Não reservei ilha, não escrevi `executando_desde`, não toquei em cabeçalho de estado nenhum, não executei bloco de fila, não abri `dados/PAINEL.md` (que o próprio relatório reserva à ronda pela 23.1), não publiquei nada, não acionei Sync, não verifiquei site e não li o `ARQUIPELAGO.md` para decidir nada — só para achar as duas âncoras que a instrução nomeou.
+
+**Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.415** para **11.492** linhas, `git diff --numstat` nele dando `77	0` — **77 linhas acrescentadas, zero removida**, nenhuma seção anterior apagada, reescrita ou resumida. O log vai num commit próprio, logo depois do commit do trabalho.
