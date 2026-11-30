@@ -1,0 +1,24 @@
+{
+  "o_que_este_arquivo_e": "O RASTRO DA ULTIMA MEDICAO DE PIXEL DA 32.5 NO AR, gravado por ferramentas/conferir-32-5-no-navegador.mjs e COBRADO por ferramentas/teste-pixel-do-desembarque.py, que roda sem rede em toda bancada. Ele existe porque portao de pixel precisa de navegador e a bancada sem rede nao tem um: sem rastro, desembarque que mexe na casca ou na F1 passa sem nunca chamar o portao, que e o defeito que o item 1 do despacho de 30/11/2026 nomeia.",
+  "medido_em": "2026-11-30T16:34Z",
+  "revisao_do_manifest": 148,
+  "veredito": "APROVADO",
+  "paginas_medidas": 11,
+  "pior_compra": 1366,
+  "pior_caixa": 405,
+  "teto_compra": 1400,
+  "teto_caixa": 700,
+  "condicao_de_fonte": "as fontes do DESIGN carregaram nas 11",
+  "fonte_reserva": false,
+  "por_que_a_fonte_importa": "Medido na home em 30/11/2026: 1.366 px com as fontes do DESIGN e 1.457 px com fonts.gstatic.com abortado, na MESMA revisao 147. Sao 91 px contra um teto de 1.400, logo medicao em fonte reserva NAO fecha a cobranca deste rastro.",
+  "codigo_medido": {
+    "casca": {
+      "sha256": "9bc9690d8027fd36f62909f7e24ebe047d8c15c6ab0b97b3cdd5824d150ab928",
+      "versao": "1.36.0"
+    },
+    "f1": {
+      "sha256": "20c1c3e06c46ef5326b3efa1ebf0ce904484791ecfa10cd7fec2e54e5373f858",
+      "versao": "1.10.0"
+    }
+  }
+}

@@ -127,7 +127,8 @@
  * ------------------------------------------------------------------------- */
 import { createRequire } from 'node:module';
 import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const exigir = createRequire(import.meta.url);
 const { chromium } = exigir('playwright');
@@ -153,6 +154,10 @@ function acharChrome() {
 	return null;
 }
 const CHROME = acharChrome();
+/* A RAIZ DA ILHA, para o rastro de pixel do fim deste arquivo. Sai do caminho
+   DESTE arquivo e nao do diretorio corrente, porque a bancada e o fecho de
+   desembarque chamam o portao de lugares diferentes. */
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TETO_CAIXA = 700;
 const TETO_COMPRA = 1400;
 const LARGURA = 390;
@@ -335,6 +340,47 @@ function classificarFotos(fotos, rede) {
 }
 
 
+/* ---------------------------------------------------------------------------
+ * A CONDICAO DE FONTE DO PIXEL, E POR QUE ELA MUDA O VEREDITO E NAO SO O RELATO
+ * (30/11/2026)
+ *
+ * Medido na home desta ilha as 16h3xZ de 30/11/2026, mesma revisao 147, mesmo
+ * portao, um unico controle trocado: primeiro link de compra a **1.366 px** com
+ * as fontes do `DESIGN.md` carregadas e a **1.457 px** com `fonts.gstatic.com`
+ * abortado. **91 px**, e o teto da 32.5 e 1.400 — a mesma pagina passa ou
+ * reprova pela lista de dominios permitidos da nuvem que mede.
+ *
+ * A ASSIMETRIA, e ela e o que torna isto julgavel em vez de so informativo:
+ * nesta ilha a fonte reserva do navegador e MAIS LARGA que a Barlow Semi
+ * Condensed, logo ela quebra mais linha e a pagina fica MAIS ALTA — os 91 px tem
+ * esse sinal. Portanto:
+ *
+ *   - pagina DENTRO do teto medida em fonte reserva: o veredito VALE, e vale com
+ *     folga. Se o mundo mais alto cabe, o do visitante cabe.
+ *   - pagina FORA do teto medida em fonte reserva: NAO SE SABE. O numero e de uma
+ *     pagina que nenhum visitante ve, e chamar isso de REPROVADO foi exatamente o
+ *     que abriu o item 1 ALTA do despacho de 30/11, atribuindo 90 px a revisao
+ *     147 que eram da parede de egresso de quem mediu.
+ *
+ * E a familia do defeito e a da 20.8: o portao respondeu, e a resposta nao era
+ * sobre o que se perguntou. O desenho desta funcao copia, de proposito, o que a
+ * `julgar` ja faz com a foto que a CDN recusou — recusa de egresso nao e falha da
+ * pagina, sai como NAO MEDIDO e nomeia quem destrava.
+ * ------------------------------------------------------------------------- */
+function condicaoDeFonte(m) {
+	const f = m.fontes_do_design;
+	if (!f) return { sabida: true, texto: 'fonte nao lida (portao antigo)' };
+	if (!f.faltando.length) {
+		return { sabida: true, reserva: false, texto: `fonte ${f.carregadas.length}/${f.declaradas} do DESIGN` };
+	}
+	return {
+		sabida: true,
+		reserva: true,
+		texto: `FONTE RESERVA (faltou ${f.faltando.join(', ')})`,
+		faltando: f.faltando,
+	};
+}
+
 /* A REGUA INTEIRA: pixel, foto de verdade e a disputa de especificidade. */
 function julgar(m) {
 	const problemas = reguaDePixel(m);
@@ -474,6 +520,37 @@ function medirPagina() {
 	   obedecia ao molde e media certo". Entao a contagem separa os tres estados,
 	   e so o terceiro e falha.
 	   -------------------------------------------------------------------- */
+	/* --------------------------------------------------------------------
+	   3-b. EM QUE CONDICAO DE FONTE ESTE PIXEL FOI MEDIDO? (30/11/2026)
+
+	   Medido na home desta ilha as 16h3xZ de 30/11/2026, com o MESMO portao, a
+	   MESMA revisao 147 e um unico controle trocado: o primeiro link de compra
+	   fica a 1.366 px com as fontes do `DESIGN.md` carregadas e a 1.457 px com
+	   `fonts.gstatic.com` abortado. SAO 91 px, e o teto da 32.5 e 1.400 — ou
+	   seja, a MESMA pagina passa ou reprova dependendo de a nuvem que mede ter
+	   `fonts.gstatic.com` na lista de dominios permitidos.
+
+	   Foi isso, e nao uma regressao de desenho, que abriu o item 1 ALTA do
+	   despacho de 30/11: a ronda mediu `1.456 px` e atribuiu os 90 px a revisao
+	   147. O visitante carrega as fontes, logo o numero do visitante e 1.366.
+
+	   E a familia do defeito e a da 20.8: o portao respondeu, e a resposta nao
+	   era sobre o que se perguntou. Por isso o pixel passa a sair COM a condicao
+	   de fonte ao lado, sempre — numero de pixel sem ela e numero sem
+	   procedencia, e a 23.4 ja proibe numero sem procedencia.
+	   -------------------------------------------------------------------- */
+	const FAMILIAS_DO_DESIGN = ['Alfa Slab One', 'Barlow', 'Barlow Semi Condensed', 'JetBrains Mono'];
+	const carregadas = [...new Set(
+		[...(document.fonts || [])]
+			.filter((f) => f.status === 'loaded')
+			.map((f) => f.family.replace(/["']/g, '')),
+	)];
+	const fontes_do_design = {
+		declaradas: FAMILIAS_DO_DESIGN.length,
+		carregadas: FAMILIAS_DO_DESIGN.filter((f) => carregadas.includes(f)),
+		faltando: FAMILIAS_DO_DESIGN.filter((f) => !carregadas.includes(f)),
+	};
+
 	const cartoes = bloco ? [...bloco.querySelectorAll('.rdm-molde-cartao')] : [];
 	const imgs = bloco ? [...bloco.querySelectorAll('img')] : [];
 	const fotos = {
@@ -595,7 +672,7 @@ function medirPagina() {
 		}
 	}
 
-	return Object.assign(medida, { fotos, disputas });
+	return Object.assign(medida, { fotos, disputas, fontes_do_design });
 }
 
 const navegador = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
@@ -606,6 +683,22 @@ const contexto = await navegador.newContext({
 		'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
 });
 const pagina = await contexto.newPage();
+/* ---------------------------------------------------------------------------
+ * `RDM_SEM_FONTES=1` ABORTA AS FONTES DE PROPOSITO, E ELE EXISTE PARA QUE O RAMO
+ * `NAO SABIDO` SEJA EXERCITAVEL DE UMA NUVEM COM A PAREDE ABERTA (30/11/2026).
+ *
+ * Sem este controle, o desfecho `NAO SABIDO` desta regua so apareceria numa nuvem
+ * cuja lista de dominios permitidos NAO tenha `fonts.gstatic.com` — ou seja, so
+ * onde ninguem poderia conferi-lo. Portao que nao roda nao e trava, e arquivo, e
+ * esta ilha ja paga essa licao em outro lugar deste mesmo arquivo.
+ *
+ * Ele NUNCA muda o veredito do site: o que ele faz e reproduzir, aqui, a condicao
+ * da nuvem que mediu os 1.456 px de 30/11.
+ * ------------------------------------------------------------------------- */
+if (process.env.RDM_SEM_FONTES === '1') {
+	await pagina.route(/fonts\.(gstatic|googleapis)\.com/, (r) => r.abort());
+	console.log('  RDM_SEM_FONTES=1: as fontes do DESIGN foram ABORTADAS de proposito — esta passada mede o mundo da FONTE RESERVA, nao o do visitante.');
+}
 /* ===========================================================================
  * O AUTOTESTE — mundos FABRICADOS, sem uma requisicao de rede
  *
@@ -937,6 +1030,7 @@ const molde = [];
 const fora = [];
 let falhas = 0;
 let latentes = 0;
+let naoSabidos = 0;
 
 for (const url of lista) {
 	const erros = [];
@@ -1002,8 +1096,20 @@ for (const url of lista) {
 	molde.push(m);
 
 	const problemas = julgar(m);
-	m.problemas = problemas;
-	if (problemas.length) falhas++;
+	/* A FALHA DE PIXEL MEDIDA EM FONTE RESERVA NAO CONTA COMO FALHA: ela conta
+	   como NAO SABIDO, porque o numero e de uma pagina que o visitante nao ve.
+	   So a de PIXEL — foto quebrada e disputa de especificidade nao dependem de
+	   fonte e seguem reprovando normalmente. */
+	const fonte = condicaoDeFonte(m);
+	m.fonte = fonte;
+	const deFonte = fonte.reserva
+		? problemas.filter((t) => / px \(teto /.test(t) || /nao tem o que medir/.test(t))
+		: [];
+	const restantes = problemas.filter((t) => !deFonte.includes(t));
+	m.problemas = restantes;
+	m.nao_sabido = deFonte;
+	if (restantes.length) falhas++;
+	if (deFonte.length) naoSabidos++;
 	latentes += (m.disputas || []).filter((d) => !d.muda).length;
 
 	/* O "nao se aplica" TEM DUAS CAUSAS E ELAS SE DIZEM SEPARADAS, porque o
@@ -1032,10 +1138,14 @@ for (const url of lista) {
 	const fotoTexto = m.tem_compra
 		? `  foto ${m.fotos.reais}/${m.fotos.cartoes} real, ${m.fotos.reservados} reservado`
 		: '';
-	const marca = problemas.length ? 'FALHA' : 'ok   ';
+	/* A CONDICAO DE FONTE VAI IMPRESSA EM TODA PAGINA, pelo mesmo motivo da conta
+	   de foto e de ONDE o link mora: e ela que diz SOBRE QUE MUNDO o pixel ao
+	   lado foi medido. Numero de pixel sem ela e numero sem procedencia (23.4). */
+	const marca = restantes.length ? 'FALHA' : (deFonte.length ? '?????' : 'ok   ');
 	console.log(
-		`  ${marca} ${m.url.padEnd(56)} ${caixaTexto} ${compraTexto}  altura ${String(m.altura).padStart(5)} px${fotoTexto}${ondeTexto}` +
-			(problemas.length ? `\n         ${problemas.join('; ')}` : '')
+		`  ${marca} ${m.url.padEnd(56)} ${caixaTexto} ${compraTexto}  altura ${String(m.altura).padStart(5)} px${fotoTexto}${ondeTexto}  ${fonte.texto}` +
+			(restantes.length ? `\n         ${restantes.join('; ')}` : '') +
+			(deFonte.length ? `\n         NAO SABIDO: ${deFonte.join('; ')} — medido em FONTE RESERVA, e a fonte reserva desta ilha e mais larga que a Barlow Semi Condensed, logo a pagina sai MAIS ALTA do que o visitante ve. Remeca onde \`fonts.gstatic.com\` responda, ou ponha o dominio na lista de permitidos da conta.` : '')
 	);
 }
 
@@ -1057,5 +1167,74 @@ const comCompra = molde.filter((m) => m.vende_algo);
 const piorCompra = comCompra.reduce((a, b) => (a === null || (b.compra ?? 1e9) > a ? b.compra ?? 1e9 : a), null);
 console.log(`  pior caixa: ${piorCaixa} px (teto ${TETO_CAIXA}) em ${comCaixa.length} pagina(s) com caixa   pior compra: ${piorCompra} px (teto ${TETO_COMPRA}) em ${comCompra.length} pagina(s) que vendem algo`);
 console.log(`  disputa(s) de especificidade LATENTE(s) (a generica vence com o MESMO valor): ${latentes} — nao custam pixel hoje, e e por isso que vao impressas`);
-console.log(falhas ? `  REPROVADO — ${falhas} pagina(s) medida(s) fora da 32.5` : `  APROVADO — ${molde.length} de ${molde.length} paginas medidas dentro da 32.5`);
-process.exit(falhas ? 1 : 0);
+/* O VEREDITO DIZ A CONDICAO DE FONTE DA PASSADA INTEIRA, e `NAO SABIDO` e um
+   terceiro desfecho de verdade: ele nao aprova e nao reprova, e sai com codigo
+   2 para que a bancada o distinga de REPROVADO. Passada toda em fonte reserva
+   com tudo dentro do teto segue APROVADA e diz por que pode: o mundo mais alto
+   cabe, logo o do visitante cabe. */
+const emReserva = molde.filter((m) => m.fonte && m.fonte.reserva).length;
+console.log(
+	`  condicao de fonte: ${molde.length - emReserva} pagina(s) com as fontes do DESIGN e ${emReserva} em FONTE RESERVA`
+	+ (emReserva ? ' — pixel medido em fonte reserva sai MAIS ALTO que o do visitante (medido: 91 px na home em 30/11/2026)' : '')
+);
+if (falhas) console.log(`  REPROVADO — ${falhas} pagina(s) medida(s) fora da 32.5`);
+else if (naoSabidos) console.log(`  NAO SABIDO — ${naoSabidos} pagina(s) passaram do teto medidas em FONTE RESERVA, e nenhuma reprovou por outra causa. Isto NAO e aprovacao e NAO e reprovacao: o numero e de uma pagina que o visitante nao ve.`);
+else console.log(`  APROVADO — ${molde.length} de ${molde.length} paginas medidas dentro da 32.5`);
+/* ---------------------------------------------------------------------------
+ * O REGISTRO DURAVEL DA MEDICAO DE PIXEL — a metade (b) do item 1 do despacho de
+ * 30/11/2026, e a licao de metodo que ele nomeia (30/11/2026)
+ *
+ * O item dizia, com todas as letras: *"o portao de pixel existe, esta certo, e so
+ * roda quando a ronda o roda — desembarque nao o chama"*, e pedia que a bancada
+ * passasse a cobra-lo no fecho de todo desembarque que toque a casca ou a F1.
+ *
+ * Portao de pixel PRECISA de rede e de navegador, logo ele nao pode rodar na
+ * bancada sem rede — e e a bancada sem rede que roda em toda passada. A saida nao
+ * e mover o portao: e deixar RASTRO. Esta passada grava o que mediu e contra qual
+ * codigo; `teste-pixel-do-desembarque.py`, que roda SEM rede, compara o sha256 da
+ * casca e da F1 de hoje com os gravados aqui e COBRA quando o codigo andou e o
+ * pixel nao foi remedido.
+ *
+ * E o rastro guarda a CONDICAO DE FONTE, porque medicao em fonte reserva nao
+ * fecha a cobranca: foi exatamente ela que produziu o `1.456 px` de hoje.
+ * ------------------------------------------------------------------------- */
+try {
+	const fs = exigir('node:fs');
+	const manifest = JSON.parse(fs.readFileSync(join(RAIZ, 'manifest.json'), 'utf8'));
+	const sha = (id) => {
+		const sn = (manifest.snippets || []).find((x) => x.id === id);
+		return sn ? { sha256: sn.sha256, versao: sn.versao } : null;
+	};
+	const emReservaAgora = molde.filter((m) => m.fonte && m.fonte.reserva).length;
+	const registro = {
+		o_que_este_arquivo_e:
+			'O RASTRO DA ULTIMA MEDICAO DE PIXEL DA 32.5 NO AR, gravado por '
+			+ 'ferramentas/conferir-32-5-no-navegador.mjs e COBRADO por '
+			+ 'ferramentas/teste-pixel-do-desembarque.py, que roda sem rede em toda bancada. '
+			+ 'Ele existe porque portao de pixel precisa de navegador e a bancada sem rede nao '
+			+ 'tem um: sem rastro, desembarque que mexe na casca ou na F1 passa sem nunca '
+			+ 'chamar o portao, que e o defeito que o item 1 do despacho de 30/11/2026 nomeia.',
+		medido_em: new Date().toISOString().slice(0, 16) + 'Z',
+		revisao_do_manifest: manifest.revisao,
+		veredito: falhas ? 'REPROVADO' : (naoSabidos ? 'NAO SABIDO' : 'APROVADO'),
+		paginas_medidas: molde.length,
+		pior_compra: piorCompra,
+		pior_caixa: piorCaixa,
+		teto_compra: TETO_COMPRA,
+		teto_caixa: TETO_CAIXA,
+		condicao_de_fonte: emReservaAgora
+			? 'FONTE RESERVA em ' + emReservaAgora + ' de ' + molde.length + ' pagina(s)'
+			: 'as fontes do DESIGN carregaram nas ' + molde.length,
+		fonte_reserva: emReservaAgora > 0,
+		por_que_a_fonte_importa:
+			'Medido na home em 30/11/2026: 1.366 px com as fontes do DESIGN e 1.457 px com '
+			+ 'fonts.gstatic.com abortado, na MESMA revisao 147. Sao 91 px contra um teto de '
+			+ '1.400, logo medicao em fonte reserva NAO fecha a cobranca deste rastro.',
+		codigo_medido: { casca: sha('rodametria-casca'), f1: sha('rodametria-f1') },
+	};
+	fs.writeFileSync(join(RAIZ, 'dados', 'ultimo-pixel.json'), JSON.stringify(registro, null, 2) + '\n');
+	console.log(`  rastro gravado: dados/ultimo-pixel.json (revisao ${manifest.revisao}, ${registro.veredito}, ${registro.condicao_de_fonte})`);
+} catch (e) {
+	console.log(`  AVISO: nao consegui gravar dados/ultimo-pixel.json — ${e.message}`);
+}
+process.exit(falhas ? 1 : (naoSabidos ? 2 : 0));
