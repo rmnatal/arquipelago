@@ -64,12 +64,13 @@ ultima_execucao: 2026-11-27T19:25Z   # NADA FOI AO AR, E NADA PODIA, pela
                          # a Pauta das ilhas NUNCA RODOU em 77 dias, e deo.shopeemobile.com medido
                          # hoje pela primeira vez.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 19h16Z (commit df0249d), aceita de PRIMEIRA — pela 1.1
-                         # `executando_desde: null` ja prova que nenhum bloco da Fundacao
-                         # estava em andamento, sem precisar consultar o git. NAO renovada: o
-                         # fecho saiu dentro dos 40 minutos. Comentario da reserva substituido
-                         # INTEIRO, RABO INCLUIDO.
+executando_desde: 2026-11-30T10:17Z   # RESERVA desta execucao, escrita ANTES do trabalho (passo 5 da
+                         # secao 1). Aceita de PRIMEIRA: pela 1.1, `executando_desde: null`
+                         # no estado que veio do main ja prova que nenhum bloco da Fundacao
+                         # estava em andamento, e nao houve reserva VENCIDA para o git
+                         # desempatar. A hora saiu do `date -u` NA MESMA LINHA DE COMANDO
+                         # que a gravou, nunca digitada. Comentario anterior substituido
+                         # INTEIRO, RABO INCLUIDO (a nota de 17/11 neste mesmo cabecalho).
 rede: aberta em 2026-11-27   # 20.2, e a conferencia do DOMINIO DA PROPRIA
                              # ILHA se faz em toda execucao e NAO e herdada: rodametria.com.br
                              # em 200 nas TRES passadas desta sonda, mais as 11 de 11 URLs do
