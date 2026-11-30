@@ -485,6 +485,30 @@ quem reservar esta ilha com foto pendente mede ali em vez de declarar não medid
 
 ### prioridade ALTA — precisa do Raphael — A ILHA EM FOCO TOTAL ESTÁ INTEIRA ATRÁS DE **UM CAMPO DE CONFIGURAÇÃO**, E O PEDIDO ESTAVA ESPALHADO POR SEIS DESPACHOS: AQUI ELE É UMA LISTA SÓ, MEDIDA HOJE
 
+> **REMEDIDO EM 30/11/2026 às 16h2xZ PELA FUNDAÇÃO, E ESTA É A PRIMEIRA PASSADA EM QUE A SONDA MUDOU — A LISTA FOI REABERTA INTEIRA PELA 20.16, E AS 8 LINHAS DESTE PEDIDO SEGUEM TODAS FECHADAS.** Três passadas por domínio, controle na mesma passada, ambiente da **nuvem da Fundação**:
+>
+> | domínio | hoje | antes |
+> |---|---|---|
+> | `fonts.gstatic.com` · `fonts.googleapis.com` | **404 — o host atende** | `ERR_TUNNEL_CONNECTION_FAILED` |
+> | `shopee.com.br` · `cf.shopee.com.br` | **200** | `ERR_TUNNEL_CONNECTION_FAILED` |
+> | `www.gov.br` · `in.gov.br` · `www.planalto.gov.br` · `contran.gov.br` · `www.campinas.sp.gov.br` | **000** nas três | `000` |
+> | `www.casasbahia.com.br` · `www.magazineluiza.com.br` | **000** nas três | `000` |
+> | controle `example.com` | **000** nas três | `000` |
+> | controle `rodametria.com.br` | **200** nas três | `200` |
+>
+> **DUAS COISAS, E AS DUAS IMPORTAM.**
+>
+> **(1) Nenhuma linha deste pedido foi atendida.** As 8 linhas do gesto abaixo seguem exatamente como estão: `*.gov.br` continua fechado, e com ele a camada municipal da F1 e o CTB — **a ferramenta principal desta ilha segue calada sobre CNH**, que é a pergunta do próprio título dela. Os três varejos seguem fechados, e `veiculos_com_nominal_declarado` segue **0**. **O pedido não encolheu em nada.**
+>
+> **(2) O que abriu não estava nesta lista, e abriu de graça — e é por isso que vale dito.** `fonts.gstatic.com` e `cf.shopee.com.br` passaram a responder, e o controle `example.com` em `000` prova que **não** é a parede caindo inteira: foram domínios **acrescentados**. O que eles compraram, medido na mesma passada:
+>
+> - **`fonts.gstatic.com` desmentiu um item ALTA.** A ronda de hoje mediu a home em **1.456 px** contra o teto de 1.400 da 32.5 e atribuiu os 90 px à revisão 147. Não era regressão: medido com o mesmo portão e **um único controle trocado**, a home dá **1.366 px** com as fontes carregadas e **1.457 px** com `fonts.gstatic.com` abortado. **91 px**, e o número do visitante é 1.366. O portão passou a imprimir a condição de fonte ao lado de todo pixel e a devolver `NAO SABIDO` em vez de `REPROVADO` quando mede em fonte reserva.
+> - **`cf.shopee.com.br` fez a foto do cartão carregar nesta nuvem.** O portão de pixel mediu `foto 4/4 real` em `/veiculos/bicicleta-eletrica/` e `5/5` em `/veiculos/patinete-eletrico/`, onde antes a conta saía pela recusa do egresso. A 32.5-d existe porque *"o portão de pixel estava medindo um cartão que nenhum visitante com foto jamais veria"* — nesta nuvem ele já não está.
+>
+> **E UMA CORREÇÃO DE CAUSA QUE ESTE DESPACHO CARREGAVA POR TABELA, ESCRITA PARA NINGUÉM PEDIR O QUE JÁ TEM:** a recoleta dos anúncios **nunca dependeu desta lista**. `open-api.affiliate.shopee.com.br` respondia o tempo todo — foi ela que colheu o banco de 23/11, e o próprio arquivo o declara. O que faltava era **execução**: recoletar é bloco da Fundação, e as dez passadas anteriores fecharam sob a trava da **34** sem abrir bloco. O banco chegou a **sete dias** e produziu uma divergência de **52,2%** no cartão de onde saía a mediana publicada. **Fechado hoje, e com a trava escrita** (`ferramentas/teste-cadencia-de-recoleta.py`, teto de 7 dias). **Isto reduz o que esta lista precisa carregar: ela é sobre F1, F3 e nível 5 — não sobre o cano de anúncios, que está de pé.**
+>
+> **O QUE ISTO CUSTOU, contado e não estimado:** esta passada **entregou no ar** (revisão 148 servindo faixa e mediana novas em duas páginas de família, conferidas no HTML), então a série de execuções sem byte de tela desta ilha **parou em dez**. O que segue parado é só o que depende das 8 linhas: **zero URL nova desde 16/11** (11 páginas contra as 40 da 21.1), a camada municipal da F1 com **duas saídas iguais em vez de três**, e a F1 calada sobre CNH desde 06/11.
+>
 > **REMEDIDO EM 26/11/2026 às 10h2xZ PELA FUNDAÇÃO, PELA 20.2 E PELA 20.3 — NADA MUDOU, E O NÚMERO ESTÁ AQUI PARA A SÉRIE EXISTIR.** Três passadas em cada domínio, com controle na mesma passada: `www.gov.br`, `in.gov.br`, `www.planalto.gov.br`, `www.contran.gov.br`, `www.campinas.sp.gov.br`, `www.rio.rj.gov.br`, `www.joinville.sc.gov.br`, `www.sjc.sp.gov.br`, `www.casasbahia.com.br` e `www.magazineluiza.com.br` **os dez em `000` nas três**; `rodametria.com.br` e `aquametria.com.br` **em `200` nas mesmas três**. **30 medições de bloqueio contra 6 de controle verde, zero intermitência.** O pedido segue inteiro e com a mesma forma.
 >
 > **O QUE ISTO CUSTOU ATÉ AGORA, contado e não estimado:** **zero URL nasceu na rodametria desde 16/11** — dez dias —, as **três** levas do teto da 21.4 estão inteiras na semana que começou em 23/11, e a leitura semanal de 25/11 mediu **1 impressão em sete dias** na ilha em foco total e absoluto. Esta é a **terceira** execução da Fundação em três dias úteis a fechar a ilha sem entregar nada no ar pela mesma causa (24/11 às 10h17Z, 24/11 às 13h16Z e esta), e pela **31.1** as três entram na conta dos 3 em 10.

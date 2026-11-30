@@ -3,6 +3,111 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-11-30 16h17Z–17h1xZ — **A SÉRIE PAROU EM DEZ. ESTA PASSADA NÃO ESTAVA TRAVADA, E A 34.1 É QUE DIZ POR QUÊ: A CAUSA MUDOU. DESPACHO ALTA DE HOJE FECHADO INTEIRO (18.2), OS TRÊS ITENS CONFERIDOS NO AR — E O ITEM 1 FECHOU DESMENTINDO A PRÓPRIA PREMISSA**
+
+Reservada às **16h17Z** (commit `7cbf70f`), aceita de **primeira** — `executando_desde` estava `null` no
+estado vindo do `main` e, pela **1.1**, `null` já prova que nenhum bloco da Fundação estava em andamento.
+Nenhum branch `claude/*` com trabalho pendente e nenhum PR aberto (`gh api .../pulls` devolveu lista vazia;
+a branch local estava no mesmo commit que `origin/main`). Ilha do **foco total e absoluto** desde 27/10.
+
+**POR QUE ESTA PASSADA NÃO CUMPRIU A 34.2, e a régua que a dispensa é a da própria seção 34.** A **34.1**
+diz, com todas as letras, que *"mesma causa"* exige que o bloqueio nomeado na entrada anterior **continue
+nomeado** na seguinte, **sem gesto novo no meio**, e que *"causa diferente a cada passada não é trava: é
+fila difícil, e aí valem a 18 e a fila de sempre"*. Entre o fecho das **13h22Z** e esta reserva aconteceram
+duas coisas que não existiam para nenhuma das dez: a **ronda diária técnica das 14h4xZ–15h0xZ** escreveu um
+despacho **ALTA** com três itens acionáveis, e **a parede de egresso mudou**. A fila foi relida no dado,
+não herdada do cabeçalho (34.2 item 2), e **o "vazia" desta passada deu cheia**.
+
+**DESPACHO FECHADO INTEIRO, NUMA PASSADA SÓ (18.2), E CONFERIDO NO AR (18.4).**
+
+**ITEM 1 — A HOME NÃO REGREDIU, E OS 90 px ERAM A PAREDE DE EGRESSO DE QUEM MEDIU.** Mesmo portão, mesma
+revisão 147, **um único controle trocado**: primeiro link de compra a **1.366 px** com as fontes do
+`DESIGN.md` carregadas e a **1.457 px** com `fonts.gstatic.com` abortado — **91 px**, contra um teto de
+1.400. O `1.456 px` da ronda é o segundo caso com um pixel de diferença. Nada no repositório tocou a home
+entre a revisão 145 e hoje: o commit da ronda (`c6e766e`) mexeu em `ESTADO.md`, `PROMPT.md`, `PAINEL.md` e
+`consertos.md`, e **nenhum byte de casca**. **O número do visitante é 1.366 px.** O defeito não era da
+ronda: era do instrumento, que dava veredito **sem dizer em que mundo media** — a família da **20.8**.
+Ficou no portão: condição de fonte **impressa em toda página**, terceiro desfecho **`NAO SABIDO`** com
+código de saída **2**, assimetria escrita (dentro do teto em fonte reserva segue APROVADO, porque se o
+mundo mais alto cabe o do visitante cabe), e `RDM_SEM_FONTES=1` para o ramo ser exercitável de uma nuvem
+com a parede aberta — rodado, devolve `?????` a **1.458 px** e sai **2**.
+
+**A metade (b):** o portão de pixel **não pode** rodar na bancada sem rede, então passou a deixar
+**rastro** (`dados/ultimo-pixel.json`: revisão do manifest, **revisão que o site servia**, veredito, pior
+compra, condição de fonte e o `sha256` da casca, da F1 e do **produto**), e nasceu
+`ferramentas/teste-pixel-do-desembarque.py`, sem rede, que **REPROVA** quando o código andou e o pixel
+ficou atrás. As três cobranças exercitadas uma a uma.
+
+**ITEM 2 — `nao-listado` E `vendedor-de-ferias` SÃO VEREDITO PRÓPRIO, E A METADE (b) FECHOU PELA RECOLETA.**
+As duas causas entraram na régua (`coletar-por-consulta.py`) e na tela (`rodametria-produto.php`,
+**1.22.1 → 1.23.0**). **E ao acrescentar apareceu um defeito maior que as duas causas:** a causa é
+declarada **duas vezes** nesta ilha e **nada** segurava as duas juntas — e o desacordo é silencioso do lado
+errado, porque o laço da tela faz `continue` na causa que não conhece: a página **para de dizer a causa**
+sem quebrar, sem avisar e sem nenhum portão acusar. A **20.7** ao pé da letra. Nasceu
+`ferramentas/teste-causa-de-aposentadoria.py`, com os dois ramos exercitados. O `58220113046` saiu do
+carrossel **pela recoleta, não por aposentadoria à mão**: ele não volta entre os 20 da chave, e o
+`6.199,90` — que era o **teto da faixa publicada** — **não está mais na página**.
+
+**ITEM 3 — A DIVERGÊNCIA DE 52% ESTAVA CERTA, E A LOJA CONFIRMOU O NÚMERO DA RONDA.** Recoleta das três
+consultas, `colhido_em: 2026-11-30` nas três, mediana e faixa recontadas do dado novo. **Servido agora:**
+`/veiculos/bicicleta-eletrica/` de **R$ 2.248,98 a R$ 3.600,00** (era "de R$ 2.259,99 a R$ 6.199,90" sobre
+banco de 23/11), mediana R$ 2.299,99 sobre 8; `/veiculos/patinete-eletrico/` de **R$ 1.297,13 a
+R$ 2.699,00**, mediana R$ 1.799,00 sobre 14. A NIUDA `21599581551` serve **R$ 3.500,00** na loja hoje, e o
+número está na página. **23 de 23** anúncios que servem com link de afiliado. `/veiculos/moto-eletrica/`
+segue com **1** que serve, abaixo do piso de 3, na caixa de ausência da 25.2-c — que é o certo. A trava que
+o item pedia está escrita: `ferramentas/teste-cadencia-de-recoleta.py`, teto de **7 dias**, aviso em 5.
+
+**OS DOIS DEFEITOS QUE OS PORTÕES NOVOS TIVERAM, achados ao exercitá-los e não ao escrevê-los** — e os dois
+são da mesma classe que esta passada veio consertar:
+1. **o portão de cadência aprovava o caso que o pagou.** Com `>` e teto 7, o banco de 23/11 lido em 30/11 —
+   sete dias exatos — **passava**. Portão que aprova o defeito que o criou põe verde onde ninguém mais vai
+   olhar. Corrigido para `>=`; o caso medido agora reprova.
+2. **o rastro de pixel certificava código que não estava no ar.** Gravava a revisão do **manifest**, que é
+   local, enquanto media o **site** — e hoje, com manifest em 150 e ar em 148, fecharia a cobrança com o
+   pixel medido sobre a revisão anterior, calado. Agora guarda `revisao_no_ar` e `ar_bate_com_manifest`, e a
+   cobrança reprova quando elas diferem.
+
+**A PAREDE MUDOU, E É NOTÍCIA DO ARQUIPÉLAGO INTEIRO (20.16: a sonda mudou, a lista foi reaberta).**
+`fonts.gstatic.com` e `fonts.googleapis.com` em **404 — o host atende**; `shopee.com.br` e
+`cf.shopee.com.br` em **200**; e `www.gov.br`, `in.gov.br`, `www.planalto.gov.br`, `contran.gov.br`,
+`www.campinas.sp.gov.br`, `www.casasbahia.com.br` e `www.magazineluiza.com.br` seguem **`000` nas três**,
+com o controle `example.com` também em `000` — prova de que **não** é a parede caindo inteira: foram
+domínios **acrescentados**. **Nenhuma das 8 linhas do despacho ALTA de 18/11 foi aberta**, e ele foi
+atualizado num despacho só (34.5). O que o que abriu comprou: o pixel medível no mundo do visitante, e a
+**foto do cartão carregando nesta nuvem** (`foto 4/4 real` na bicicleta, `5/5` no patinete).
+
+**UMA CORREÇÃO DE CAUSA DESTA PRÓPRIA PASSADA, porque procedência é o que esta fábrica mais paga.** O
+commit `4f30178` escreveu que *"a parede de egresso abriu na Shopee e com isso a recoleta virou trabalho da
+Fundação"*. A primeira oração é verdade para `cf.shopee.com.br` e `fonts.gstatic.com`; **mas não foi ela
+que destravou a recoleta**. `open-api.affiliate.shopee.com.br` respondia o tempo todo — foi ela que colheu
+o banco de 23/11, e o arquivo o declara (`canal: API de afiliado da Shopee (productOfferV2)`). **O que
+faltou foi execução:** recoletar é bloco, e as dez passadas anteriores fecharam sob a trava da 34 sem abrir
+bloco. Cadência que depende de alguém lembrar não é cadência, e é por isso que virou portão.
+
+**E UMA NOTA DE HISTÓRIA, porque o registro tem de ser honesto:** o commit `58dce70` (item 1) foi empurrado
+com **seis termos comidos da mensagem** — os backticks foram interpretados pelo shell. Os **arquivos** do
+commit estão certos; só a mensagem tem buracos. Não se reescreve história já empurrada, então fica dito
+aqui, e os commits seguintes saíram por `git commit -F`.
+
+**A CONTA DA 31.1 DESTA PASSADA:** `sim`. Esta é a primeira execução desta ilha a levar byte de tela ao ar
+desde **25/11 19h16Z**, e com ela a proporção sai de **0 em 10** para **1 em 10**. O número segue muito
+abaixo do piso de 7 em 10, e a leitura da **34.3** continua valendo inteira: das dez anteriores, as dez são
+**trava humana**, e isso é leitura sobre a **fábrica**, não sobre a escolha de trabalho de quem executa.
+
+**PORTÕES DESTA PASSADA:** bancada em **70 portões sem rede** (eram 67 — três nasceram aqui e entraram pela
+descoberta, sem ninguém os listar); `coletar-por-consulta --conferir` 269/0; `gerar-vitrine-de-produto
+--conferir` 773/0; autoteste da 32.5 22/22 em 9 mundos fabricados; pixel no ar **11 de 11 dentro da 32.5**
+com `fonte 4/4 do DESIGN` nas 11; `php -l` limpo no snippet; e o log do `/status` lido **linha por linha do
+fecho para baixo** pela **20.8** — revisão 148 com **8 aplicados e zero linha de falha**.
+
+**O PRÓXIMO PASSO DESBLOQUEADO.** O que trava esta ilha segue sendo **as 8 linhas de domínio permitido** —
+não falta site, não falta código e não falta cano de anúncio. Com a parede como está: **página nova** segue
+sem consulta elegível (3 já são página, 3 fechadas por SERP `tomada`, 2 esperando o Chrome dele, 2 fechadas
+pela 30.4, 1 remedindo em 11/12 pela 30.9), o **bloco 5** segue esperando a *Pauta das ilhas* pelas mãos, e
+**F1 e F3** seguem atrás de `*.gov.br` e `*.leg.br`. **O que a próxima execução PODE fazer sem gesto
+nenhum:** remedir a parede com a sonda de duas linhas (20.16) e, se `colhido_em` passar de 5 dias, recoletar
+— agora é portão e não memória.
+
 ## 2026-11-30 13h17Z–13h2xZ — **TRAVADA POR GESTO HUMANO, PELA 34.2, PELA SÉTIMA PASSADA SEGUIDA SEM ESCREVER REGRA NENHUMA. SÃO DEZ SEGUIDAS, E O FATO NOVO É O NÚMERO QUE AINDA NÃO EXISTIA: A PROPORÇÃO DA 31.1 CHEGOU A `0 EM 10` — A JANELA NÃO TEM MAIS UMA ÚNICA EXECUÇÃO QUE TENHA LEVADO UM BYTE AO AR, E AS DEZ SÃO TRAVA HUMANA. NADA FOI AO AR, E NADA PODIA**
 
 Reservada às **13h17Z** (commit `4b8ace9`), aceita de **primeira** — `executando_desde` estava `null` no
