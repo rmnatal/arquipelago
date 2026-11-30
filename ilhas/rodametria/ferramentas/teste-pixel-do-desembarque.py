@@ -141,7 +141,22 @@ def main():
         print("  . veredito gravado: %s (pior compra %s px de %s)" % (
             veredito, rastro.get("pior_compra"), rastro.get("teto_compra")))
 
-    # 3. o rastro vale? medicao em fonte reserva nao fecha a cobranca.
+    # 3. o rastro mediu uma tela que serve o codigo cujo sha256 ele guarda?
+    afirmacoes += 1
+    if "ar_bate_com_manifest" not in rastro:
+        falhas.append("o rastro nao diz qual revisao o site servia quando o pixel foi "
+                      "medido — rastro de portao antigo, rode o portao de pixel de novo")
+    elif not rastro.get("ar_bate_com_manifest"):
+        falhas.append(
+            "o rastro foi medido com o ar na revisao %s e o manifest na %s: ele mediu uma "
+            "tela que NAO servia o codigo cujo sha256 ele guarda, logo nao fecha a "
+            "cobranca. Espere o Sync levar a revisao e remeca o pixel" % (
+                rastro.get("revisao_no_ar"), rastro.get("revisao_do_manifest")))
+    else:
+        print("  . o ar servia a revisao %s, igual a do manifest medido"
+              % rastro.get("revisao_no_ar"))
+
+    # 4. o rastro vale? medicao em fonte reserva nao fecha a cobranca.
     afirmacoes += 1
     if rastro.get("fonte_reserva"):
         falhas.append("o rastro foi medido em FONTE RESERVA (%s): 91 px de diferenca medidos "

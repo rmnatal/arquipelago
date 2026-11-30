@@ -1206,6 +1206,21 @@ try {
 		return sn ? { sha256: sn.sha256, versao: sn.versao } : null;
 	};
 	const emReservaAgora = molde.filter((m) => m.fonte && m.fonte.reserva).length;
+	/* A REVISAO QUE O SITE SERVE, E NAO SO A DO MANIFEST LOCAL — achado ao exercitar
+	   este rastro em 30/11/2026, com o manifest em 150 e o ar em 148.
+	   O rastro gravava `revisao_do_manifest`, que e local, enquanto o portao media o
+	   SITE. Com os dois diferentes, o rastro certificava codigo que ainda nao estava
+	   no ar — e a cobranca do desembarque fechava com o pixel medido sobre a revisao
+	   ANTERIOR, calada. E a mesma doenca que este arquivo inteiro acabou de
+	   consertar na condicao de fonte: o instrumento responde, e a resposta nao e
+	   sobre o que se perguntou. Entao o rastro guarda as DUAS e diz se batem. */
+	let revisaoNoAr = null;
+	try {
+		const r = await fetch(`${SITE}/wp-json/rodametria/v1/status?v=${Date.now()}`);
+		revisaoNoAr = (await r.json()).revisao;
+	} catch (e) {
+		revisaoNoAr = null;
+	}
 	const registro = {
 		o_que_este_arquivo_e:
 			'O RASTRO DA ULTIMA MEDICAO DE PIXEL DA 32.5 NO AR, gravado por '
@@ -1216,6 +1231,12 @@ try {
 			+ 'chamar o portao, que e o defeito que o item 1 do despacho de 30/11/2026 nomeia.',
 		medido_em: new Date().toISOString().slice(0, 16) + 'Z',
 		revisao_do_manifest: manifest.revisao,
+		revisao_no_ar: revisaoNoAr,
+		ar_bate_com_manifest: revisaoNoAr !== null && revisaoNoAr === manifest.revisao,
+		por_que_as_duas_revisoes:
+			'O pixel e medido no SITE; o sha256 do codigo e lido do manifest LOCAL. Com '
+			+ 'as duas revisoes diferentes, este rastro mediu uma tela que ainda nao serve '
+			+ 'o codigo cujo sha256 ele guarda, e nao fecha a cobranca do desembarque.',
 		veredito: falhas ? 'REPROVADO' : (naoSabidos ? 'NAO SABIDO' : 'APROVADO'),
 		paginas_medidas: molde.length,
 		pior_compra: piorCompra,
