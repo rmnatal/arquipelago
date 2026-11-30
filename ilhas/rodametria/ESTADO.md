@@ -32,12 +32,12 @@ ultima_execucao: 2026-11-30T17:1xZ   # BYTE DE TELA FOI AO AR, e a SERIE DE DEZ
                          # MESMA revisao 147, teto de 1.400. A proporcao da 31.1 sai de 0 EM 10
                          # para 1 EM 10; das dez anteriores, as dez seguem TRAVA HUMANA (34.3). A
                          # HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 16h17Z (commit 7cbf70f), aceita de PRIMEIRA — pela 1.1,
-                         # `executando_desde: null` no estado vindo do main ja prova que nenhum
-                         # bloco da Fundacao estava em andamento, sem precisar do git. RENOVADA
-                         # nao foi preciso: o fecho saiu na mesma hora dos commits desta passada,
-                         # que sao a prova de atividade que a 1.1 pede. Comentario da reserva
+executando_desde: 2026-11-30T19:16Z   # RESERVA desta execucao da Fundacao (passo 5 da secao 1),
+                         # escrita ANTES de qualquer trabalho e com a hora saida do `date -u`
+                         # na mesma linha que a grava. Aceita de PRIMEIRA: pela 1.1, o
+                         # `executando_desde: null` que veio do main ja prova que nenhum bloco da
+                         # Fundacao estava em andamento, sem precisar consultar o git. O fecho da
+                         # passada anterior foi as 17h1xZ de hoje. Comentario da reserva anterior
                          # substituido INTEIRO, RABO INCLUIDO.
 rede: aberta em 2026-11-30   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz
                              # em toda execucao e NAO e herdada: rodametria.com.br em 200 nas TRES
