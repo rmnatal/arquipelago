@@ -24,12 +24,13 @@ ultima_execucao: 2026-11-30T10:24Z   # NADA FOI AO AR, E NADA PODIA, pela NONA e
                          # proporcao da 31.1 segue 1 EM 10 e nao caiu a 0 em 10 como estava
                          # pre-escrito, por contagem de janela e nao por trabalho. A HORA DESTE
                          # CAMPO SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 10h17Z (commit 3f8fc36), aceita de PRIMEIRA — pela 1.1,
-                         # `executando_desde: null` no estado vindo do main ja prova que nenhum
-                         # bloco da Fundacao estava em andamento, sem precisar do git. NAO
-                         # renovada: o fecho saiu dentro dos 40 minutos. Comentario da reserva
-                         # substituido INTEIRO, RABO INCLUIDO.
+executando_desde: 2026-11-30T13:17Z   # RESERVA desta execucao (passo 5 da secao 1), gravada ANTES de
+                         # qualquer trabalho. Aceita de PRIMEIRA: o estado vindo do main
+                         # trazia `executando_desde: null`, e pela 1.1 isso ja prova que
+                         # nenhum bloco da Fundacao estava em andamento — o git so e
+                         # consultado quando ha reserva VENCIDA, e nao havia. A hora saiu do
+                         # `date -u` na mesma linha de comando que a grava. Comentario da
+                         # reserva anterior substituido INTEIRO, RABO INCLUIDO.
 rede: aberta em 2026-11-27   # 20.2, e a conferencia do DOMINIO DA PROPRIA
                              # ILHA se faz em toda execucao e NAO e herdada: rodametria.com.br
                              # em 200 nas TRES passadas desta sonda, mais as 11 de 11 URLs do
