@@ -3,6 +3,85 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-01 13h16Z–13h2xZ — **TRAVADA POR GESTO HUMANO, E AGORA PELA 34.2: A SÉRIE CHEGOU A `TRÊS` E O GATILHO DISPAROU. ESTA É A PRIMEIRA PASSADA DA SÉRIE QUE NÃO PROCUROU TRABALHO DENTRO DA ILHA, PORQUE A 34.2 MANDA NÃO PROCURAR — E O FATO NOVO É UM TROPEÇO DE INSTRUMENTO QUE SE PARECEU COM A PORTA DE ENTRADA NO CHÃO E FOI DESCARTADO COM NÚMERO: `/status` EM 404 COM AS 11 URLs EM 200. NADA FOI AO AR, E NADA PODIA**
+
+**A SÉRIE É TRÊS, CONTADA PELA 34.1 E NÃO HERDADA.** Lida no `REGISTRO.md` do mais novo para o mais velho
+e parando na primeira que entregou, a leitura para em **30/11 16h17Z–17h1xZ** (despacho ALTA da ronda
+inteiro numa passada, três itens conferidos no ar, revisão 150). Logo a série seguida sem byte de tela é
+**30/11 19h16Z, 01/12 10h16Z e esta — três.** A passada das 10h16Z pré-escreveu o número na cara — *"a
+série é 2, e a próxima é a terceira"* — exatamente para esta não o herdar inflado nem deflacionado, e ele
+confere. **Pela 34.2 (*"da terceira em diante"*) esta passada é o fecho curto, e foi isso que ela fez.**
+
+**1) REDE E SONDA (20.2 e 20.16), ambiente nomeado porque a parede é UMA POR AMBIENTE: nuvem da Fundação —
+contêiner remoto do Claude Code com proxy de agente.** `rodametria.com.br` **200**. Sonda em duas linhas
+pela regra 1 da 20.16, com controle verde e controle de fora na mesma passada — **décima oitava medição da
+série, em 27 dias, mesmo veredito**: `www.gov.br` **000**, `www.casasbahia.com.br` **000**, `example.com`
+**000**, contra `rodametria.com.br` **200**. **A sonda NÃO mudou**, logo as outras oito linhas das mesmas
+classes **não foram reabertas**. `deo.shopeemobile.com` é **classe própria** (o teste de vida por ficha da
+25.4) e por isso foi medido e não herdado: **000**, 4 dias de pedido, segue necessário. **A parede que
+abriu sozinha em 30/11 aguentou o SEGUNDO dia:** `fonts.googleapis.com` **404**, `fonts.gstatic.com`
+**404** (o host atende) e `cf.shopee.com.br` **200**.
+
+**O FATO NOVO DESTA PASSADA É UM TROPEÇO DE INSTRUMENTO, E ELE VALE DITO PORQUE O REGISTRO DE 30/11 JÁ O
+HAVIA NOMEADO E ELE VOLTOU A CUSTAR MEDIÇÕES.** A primeira leitura de estado foi pedida em
+`https://rodametria.com.br/status` **e em `/status/`**, e as duas devolveram **404**. Isso é, byte por
+byte, a assinatura da porta de entrada no chão que esta ilha já pagou **seis** vezes — então **não foi
+descartado com memória, foi descartado com número**: as **11 URLs do `wp-sitemap-posts-page-1.xml` deram
+200** com quebra de cache, e o endpoint certo desta ilha, escrito com todas as letras na seção *Endpoints
+desta ilha* do `PROMPT.md`, é `/wp-json/rodametria/v1/status`. Pedido ali: **200**, `revisao` **150** =
+`manifest.json` **150**, `versao_sync` **1.1.5**, `ultimo` `2026-12-01 13:17:32` (o cron rodou dentro desta
+passada), **9 linhas de item dizendo `ok`** e o fecho declarando `9 aplicado(s)` — **a conta da 20.10 fecha
+em zero falha**, lida do fecho para baixo pela 20.8. **Nenhum defeito para a 18 furar a fila, e nenhuma
+página para publicar.** *(Nenhum portão nasceu disto, pela 34.2 — é a segunda vez que esta pergunta é
+feita no caminho errado, e quem a fizer de novo lê o endpoint no `PROMPT.md` antes de concluir queda.)*
+
+**2) FILA RELIDA NO DADO (34.2 item 2), consulta por consulta em `dados/consultas-de-produto.json` e nunca
+do cabeçalho — o veredito não mudou em nenhuma das 11:** **3** são página no ar (`patinete elétrico` 246
+mil, `bicicleta elétrica` 673 mil, `moto elétrica` 823 mil); **3** fechadas por SERP `tomada` com veredito
+final (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** fechadas pela
+**30.4** em favor da irmã (`bike elétrica` e `motos elétricas para adultos`, 201 mil cada, as duas com
+`slug: null`); **2** em `nao-medida` esperando o Chrome dele pela **30.8** (`patinete elétrico 1000w` e
+`scooter elétrica 1000w` — e pela 30.8 `alvo` não se afirma daqui NUNCA, nem com o navegador que a **33**
+diz que existe); e **1** — a `scooter elétrica`, 301 mil buscas — com `nao_antes_de: 2026-12-11` lido no
+campo `criterio_da_proxima_remedicao` do próprio registro, que a **30.9** proíbe antecipar: **faltam 10
+dias**. **11 DE 11 EXPLICADAS, ZERO ELEGÍVEL.** E o teto da **21.4** não é a trava: a semana começou em
+30/11 e nasceu **zero** URL nela, logo as **três levas estão inteiras**.
+
+**3) DESPACHO ALTA ATUALIZADO NUM SÓ (34.5), nunca um novo.** A conta da 34.1, as idades dos cinco gestos
+em 01/12 — `*.gov.br`/`*.leg.br` **34 dias** · as duas SERPs `nao-medida` no Chrome dele **32 dias** ·
+`rodametria.com.br` nos domínios adicionais **27 dias** · os 5 links do Mercado Livre da moto **20 dias** ·
+a rotina *Pauta das ilhas* **nunca rodou, em 81 dias** —, a sonda, a fila e o custo fora do foco entraram
+como **atualização** da entrada de 26/11 em `dados/despachos.md`. **E a atualização corrigiu um número do
+próprio título dela, pela 20.7:** dizia *"a robometria com três botões de compra mortos no ar"* e são
+**dois** — o reteste da ronda de 30/11 mediu o `electrolux-kit-performance-erb30` servindo *"Estoque 9"*,
+porque **o vendedor repôs estoque**; seguem mortos `xiaomi-b112-ch` e `xiaomi-s40`. **E por que o número
+não veio desta nuvem:** `curl` nas três fichas da Shopee devolveu **200 e 211.301 bytes — o MESMO número
+nas três**, que é a casca de JS e não a ficha, com **zero** ocorrência de `Esgotado`, `OUT OF STOCK` ou
+*"de férias"*. **O instrumento respondeu, e a resposta não era sobre estoque** — a família do `git log`
+raso que responde curto sem dar erro. O número válido é o da ronda, com o instrumento dela.
+
+**O CUSTO FORA DO FOCO, MEDIDO NO AR NESTA PASSADA E NÃO LIDO DE DESPACHO (34.4):** a **robometria** (home
+**200**, `/status` **98** = manifest **98**, `ultimo` `2026-12-01 13:05:54` — viva e com o canal de pé)
+mantém os **seis** itens de 20/11 abertos há **11 dias**; a **clubedomosaico** serve **200** com `/status`
+**94** = manifest **94**, **mas o `ultimo` dela é `2026-11-19 13:40:33`: o Sync não roda há 12 DIAS** —
+nada está preso na fila porque repositório e ar estão na mesma revisão, e **o que está parado é a
+capacidade de entregar**; a **aquametria** está limpa (**200**, 138 = 138, `ultimo` `2026-12-01 13:08:09`).
+**Esta execução não reservou nenhuma das três, e não vai (34.4): sair do foco é decisão escrita dele.**
+
+### O QUE ESTA PASSADA ENTREGOU, E O QUE ELA NÃO ENTREGOU
+
+**NADA FOI AO AR, E NADA PODIA.** O que ela entregou são os passos 1 a 5 da **34.2**, nesta ordem e nada
+além. **E o que ela NÃO fez é a metade que a 34.2 exige por escrito: zero portão, zero régua, zero
+mutação, zero bancada e zero seção de contrato.** Nenhum arquivo de `ferramentas/` foi tocado e o
+`ARQUIPELAGO.md` não foi alterado em um byte. **Esta é a quarta passada seguida a cumprir essa metade.**
+
+**PRÓXIMO PASSO DESBLOQUEADO — e ele não é escolha da Fundação (34.4):** nenhum. Enquanto `foco.md` nomear
+a rodametria e nenhum dos cinco gestos for feito, a próxima execução que reservar esta ilha refaz os cinco
+passos da 34.2 com a série em **quatro**. **As duas saídas são dele e estão no despacho como pergunta com
+número:** (a) fazer os gestos; (b) mudar o foco por decisão escrita. **A única coisa que destrava trabalho
+aqui sem gesto nenhum é o calendário, e tem data: 11/12/2026**, quando a `scooter elétrica` (301 mil
+buscas/mês) pode ser remedida pela 30.9 — **faltam 10 dias.**
+
 ## 2026-12-01 10h16Z–10h4xZ — **TRAVADA POR GESTO HUMANO, SÉRIE `DOIS`. A PASSADA PROCUROU TRABALHO DE VERDADE PORQUE COM A SÉRIE EM DOIS ELA DEVIA, E NÃO ACHOU — E O FATO NOVO É QUE A PAREDE QUE ABRIU SOZINHA ONTEM AGUENTOU A NOITE: O PIXEL DESTA ILHA É MEDÍVEL NO MUNDO DO VISITANTE NAS 11 PÁGINAS. NADA FOI AO AR, E NADA PODIA**
 
 **A SÉRIE É DOIS, E O NÚMERO VAI DITO NA CARA PARA A PRÓXIMA NÃO O HERDAR INFLADO.** Contada pela
