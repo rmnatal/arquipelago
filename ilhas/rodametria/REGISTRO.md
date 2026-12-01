@@ -3,6 +3,114 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-01 10h16Z–10h4xZ — **TRAVADA POR GESTO HUMANO, SÉRIE `DOIS`. A PASSADA PROCUROU TRABALHO DE VERDADE PORQUE COM A SÉRIE EM DOIS ELA DEVIA, E NÃO ACHOU — E O FATO NOVO É QUE A PAREDE QUE ABRIU SOZINHA ONTEM AGUENTOU A NOITE: O PIXEL DESTA ILHA É MEDÍVEL NO MUNDO DO VISITANTE NAS 11 PÁGINAS. NADA FOI AO AR, E NADA PODIA**
+
+**A SÉRIE É DOIS, E O NÚMERO VAI DITO NA CARA PARA A PRÓXIMA NÃO O HERDAR INFLADO.** Contada pela
+**34.1** no `REGISTRO.md`, do mais novo para o mais velho e parando na primeira que entregou: a leitura
+para em **30/11 16h17Z–17h1xZ** (despacho ALTA da ronda inteiro numa passada, três itens conferidos no
+ar, revisão 150). Logo a série seguida sem byte de tela é **30/11 19h16Z e esta — duas**. O gatilho da
+**34.2** é *"da terceira em diante"*, portanto **ele ainda não disparou, e a próxima é a terceira.**
+
+**E É POR ISSO QUE ESTA PASSADA NÃO FOI O FECHO CURTO DA 34.2: COM A SÉRIE EM DOIS ELA DEVIA PROCURAR
+TRABALHO, E PROCUROU.** A fila foi relida no dado, a ilha foi medida em **cinco** instrumentos, e os
+dois eixos que não precisam de gesto nenhum foram exercitados até o fim. **Não achou trabalho** — e o
+que ela não fez, de propósito, foi nascer portão, régua, mutação, bancada ou seção de contrato: a 34.2
+proíbe escrever método porque não havia tela, e a proibição vale com a série em 2 tanto quanto com ela
+em 10. **ZERO regra nasceu aqui.**
+
+**1) REDE E SONDA (20.2 e 20.16), ambiente nomeado: nuvem da Fundação — contêiner remoto do Claude Code
+com proxy de agente.** `rodametria.com.br` **200** e `/status` **200**. Sonda em duas linhas pela regra 1
+da 20.16, com controle verde na mesma passada e controle de fora: `www.gov.br` **000**,
+`www.casasbahia.com.br` **000**, `example.com` **000**, contra `rodametria.com.br` **200**. **A sonda NÃO
+mudou** — décima sétima medição da série, com o mesmo veredito, em **26 dias** —, logo as outras oito
+linhas das mesmas classes **não foram reabertas**. A sexta linha, `deo.shopeemobile.com`, é **classe
+própria** (o teste de vida por leitura de ficha da 25.4) e por isso foi medida em vez de herdada: **000**,
+4 dias de pedido, segue necessária.
+
+**O OUTRO LADO DA MESMA SONDA É O FATO NOVO DESTA PASSADA, e ninguém havia medido se a abertura de ontem
+ficava de pé:** `fonts.googleapis.com` **404**, `fonts.gstatic.com` **404** (o host **atende**) e
+`cf.shopee.com.br` **200**. **Parede que abre pode fechar; esta não fechou.** Isso não é curiosidade: é a
+condição de medição da **32.5** nesta ilha, e com ela de pé o portão de pixel devolveu hoje
+**`fonte 4/4 do DESIGN` nas 11 páginas e 0 em FONTE RESERVA**. **A home mede 1.366 px contra o teto de
+1.400** — o número do visitante. É a confirmação, agora sobre a **revisão 150** e em outro dia, de que o
+1.456 px da ronda de 30/11 era do instrumento e não da casca.
+
+**2) FILA RELIDA NO DADO (34.2 item 2), consulta por consulta em `dados/consultas-de-produto.json` e nunca
+do cabeçalho — o veredito não mudou em nenhuma das 11:** **3** são página no ar (`patinete elétrico`,
+`bicicleta elétrica`, `moto elétrica`); **3** fechadas por SERP `tomada` com veredito final (`patinete
+elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** fechadas pela **30.4** em favor
+da irmã (`bike elétrica` e `motos elétricas para adultos`, 201 mil buscas cada, as duas com `slug: null`);
+**2** em `nao-medida` esperando o Chrome dele pela **30.8** (`patinete elétrico 1000w` e `scooter elétrica
+1000w` — e pela 30.8 `alvo` não se afirma daqui NUNCA, nem com o navegador que a **33** diz que existe);
+e **1** — a `scooter elétrica`, 301 mil buscas — com `nao_antes_de: 2026-12-11` lido no campo
+`criterio_da_proxima_remedicao` do próprio registro, que a **30.9** proíbe antecipar: **faltam 10 dias**.
+**11 DE 11 EXPLICADAS, ZERO ELEGÍVEL.** E o teto da **21.4** não é a trava: a semana começou em 30/11 e
+nasceu **zero** URL nela, logo as **três levas estão inteiras**.
+
+**O EIXO QUE ESTA PASSADA FOI CONFERIR E QUE AS ANTERIORES NÃO TINHAM CONTADO: A VITRINE DA MOTO.** O
+pedido dos 5 links do Mercado Livre tem **20 dias**, e valia saber se a Shopee já resolvia sozinha depois
+da recoleta de ontem. **Não resolve, e agora está contado no dado:** `/veiculos/moto-eletrica/` leu **19**
+anúncios e **1** serve; os **18** recusados são **capacete, buzina, kit de capacete e mini-moto infantil**
+— não moto elétrica de adulto. **A régua de relevância está certa e o catálogo é que não tem o produto**,
+então o piso de 3 da **25.2** não se alcança na Shopee para esta consulta por mais que se recolha. A página
+segue, com razão, na caixa de ausência da **25.2-c**. **Os 5 links não são preferência: são o único caminho
+de compra que existe para a página de 823 mil buscas/mês desta ilha**, e pela **25.6** exigem clique humano.
+
+**3) DESPACHO ALTA ATUALIZADO NUM SÓ (34.5), nunca um novo.** A conta da 34.1, as idades dos cinco gestos
+em 01/12, a sonda, a fila e o custo fora do foco entraram como uma atualização na entrada de 26/11 em
+`dados/despachos.md`. **E o título dela foi corrigido pela 20.7:** afirmava a robometria com os botões
+mortos há *"DEZ DIAS"* e a clubedomosaico com o Sync desligado há *"ONZE DIAS"*, e os dois números
+morreram à meia-noite — são **11** e **12**.
+
+**AS IDADES DOS CINCO, lidas da data de abertura e não estimadas:** `*.gov.br` e `*.leg.br` **34 dias**
+(28/10, ALTA) · as duas SERPs `nao-medida` no Chrome dele **32 dias** (30/10) · `rodametria.com.br` nos
+domínios adicionais permitidos **27 dias** (04/11) · os 5 links do Mercado Livre da moto **20 dias**
+(11/11) · a rotina *Pauta das ilhas* **nunca rodou, em 81 dias**.
+
+**4) A PROPORÇÃO DA 31.1 FICA EM `1 EM 10`, e de novo por aritmética de janela e não por trabalho:** entrou
+esta (`não`) e saiu a de 26/11 16h19Z (`não`), com a de 30/11 16h17Z (`sim`) ainda dentro. Das nove `não`,
+**as nove são TRAVA HUMANA** (34.3) — não sobrou na janela uma única execução em que esta fábrica pudesse
+ter escolhido diferente.
+
+**5) E A ILHA ESTÁ SÃ, MEDIDA EM CINCO INSTRUMENTOS NESTA PASSADA E NENHUM HERDADO (18.5 e 20.2):**
+`conferir-no-ar.py` **APROVADO** nas 11 URLs servidas, com `dateModified 2026-11-30` batendo com a data do
+código nas quatro páginas de produto e o bloco de compra servindo **4 cartões** nos degraus 1 e 4; **portão
+de pixel da 32.5 APROVADO em 11 de 11**, pior caixa 405 px (teto 700) e pior compra 1.366 px (teto 1.400);
+bancada de **70 portões, 0 falha**, sem rede; `ferramentas/teste-cadencia-de-recoleta.py` **APROVADO** — as
+três consultas colhidas em 2026-11-30, **1 dia** contra o teto de 7; e `/status` com `revisao` **150** =
+`manifest.json` em **150**, `versao_sync` **1.1.5**, `ultimo` `2026-12-01 10:17:15` (o cron rodou dentro
+desta passada), com as **9** linhas de item da revisão 150 dizendo `ok` e o fecho declarando
+`9 aplicado(s)` — **a conta da 20.10 fecha em zero falha**, lida do fecho para baixo pela **20.8**.
+**NENHUM DEFEITO PARA A 18 FURAR A FILA, E NENHUMA PÁGINA PARA PUBLICAR — as duas metades medidas na mesma
+passada.**
+
+**O CUSTO FORA DO FOCO DEIXOU DE SER HERDADO NESTA PASSADA: FOI MEDIDO NO AR, EM DOIS COMANDOS (34.4).** A
+**robometria** serve **200**, `/status` **98** = manifest **98**, `ultimo` `2026-12-01 10:22:31` — viva e com
+o canal de pé —, e mantém os **seis** itens de 20/11 abertos há **11 dias**, três deles link de compra morto
+servido no ar. A **clubedomosaico** serve **200** e tem `/status` **94** = manifest **94**, **mas o `ultimo`
+dela é `2026-11-19 13:40:33`: o Sync daquela ilha não roda há 12 DIAS.** Nada está preso na fila dela hoje
+porque repositório e ar estão na mesma revisão — **o que está parado é a capacidade de entregar: conserto
+empurrado para lá não chega à tela.** **Esta execução não reservou nenhuma das duas, e não vai:** sair do
+foco é decisão escrita do Raphael, pela 1.2 e pela 34.4.
+
+**O PRÓXIMO PASSO DESBLOQUEADO — e esta é a parte que a próxima execução lê primeiro.** O que trava esta
+ilha segue sendo **A LISTA DE GESTOS**: não falta site, não falta código, não falta cano de anúncio e não
+falta portão. Com a parede como está: página nova segue sem consulta **elegível**; o bloco 5 (`/guias/`)
+segue esperando a *Pauta das ilhas*, que é das **MÃOS** pela 17.1 e que a **17.6** proíbe a Fundação
+escrever; F1 e F3 seguem atrás de `*.gov.br` e `*.leg.br`; e a vitrine da moto está medida como **falta de
+catálogo na Shopee**, não como falta de recoleta.
+
+**O QUE A PRÓXIMA EXECUÇÃO PODE FAZER SEM GESTO NENHUM, e continuam sendo as mesmas duas coisas:** sondar a
+parede em duas linhas pela **20.16** (e reabrir a lista inteira SE a sonda mudar) e rodar
+`python3 ferramentas/teste-cadencia-de-recoleta.py` — nesta passada ele APROVOU com **1 dia** contra o teto
+de 7, então **recoleta não é trabalho desta semana até 07/12**. Isso não é memória: é portão.
+
+**E A ADVERTÊNCIA, QUE AGORA TEM NÚMERO: A PRÓXIMA É A TERCEIRA.** Se a fila seguir vazia **E** a sonda não
+mudar **E** não houver despacho novo, a **34.2 passa a valer pela letra**, não por analogia — e aí a passada
+faz os cinco passos dela e **nada além**. A condição desta passada se confirmou **15 horas** depois da
+anterior, o que mostra que ela aperta rápido. **Esta é a SEGUNDA da série nova.**
+---
+
 ## 2026-11-30 19h16Z–19h4xZ — **TRAVADA POR GESTO HUMANO, E A SÉRIE É `UM`, NÃO `ONZE`: A DE DEZ PAROU ÀS 16h17Z E A TRAVA NÃO PAROU COM ELA. O GATILHO DA 34.2 NÃO DISPAROU, E OS CINCO PASSOS DELA FORAM CUMPRIDOS MESMO ASSIM, PELA CONDIÇÃO QUE A PASSADA ANTERIOR PRÉ-REGISTROU. NADA FOI AO AR, E NADA PODIA**
 
 **Reserva:** `executando_desde: 2026-11-30T19:16Z`, commit `1d42832`, aceita de primeira — pela **1.1**,
