@@ -53,12 +53,12 @@ ultima_execucao: 2026-12-01T13:23Z   # TRAVADA POR GESTO HUMANO, E AGORA PELA 34
                          # entrou esta (`nao`) e saiu a de 26/11 19h16Z (`nao`) —, e a de 30/11 16h17Z
                          # (`sim`) segue dentro. Das nove `nao`, as nove sao TRAVA HUMANA (34.3).
                          # A HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 13h16Z (commit c28a30b), aceita de PRIMEIRA — pela 1.1,
-                         # `executando_desde: null` no estado vindo do main ja prova que nenhum bloco da
-                         # Fundacao estava em andamento, sem precisar do git. RENOVAR nao foi preciso: o
-                         # fecho da 34.2 e curto e saiu dentro da mesma janela de 40 minutos.
-                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
+executando_desde: 2026-12-01T16:16Z   # RESERVA desta execucao da Fundacao, escrita
+                         # ANTES do trabalho (passo 5 da secao 1). A ilha veio do main com
+                         # `executando_desde: null`, logo pela 1.1 nenhum bloco da Fundacao estava em
+                         # andamento e nao foi preciso perguntar ao git. Hora do `date -u` na mesma
+                         # linha que grava. Comentario da reserva anterior substituido INTEIRO,
+                         # RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-01   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 as 13h1xZ desta
                              # passada. O /status foi pedido PRIMEIRO no caminho errado (`/status` e
