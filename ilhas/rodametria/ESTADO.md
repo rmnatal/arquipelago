@@ -38,12 +38,14 @@ ultima_execucao: 2026-11-30T19:25Z   # A SERIE DE DEZ PAROU AS 16h17Z DE HOJE E 
                          # entrou esta (`nao`) e saiu a de 26/11 13h16Z (`nao`), e a de 16h17Z
                          # (`sim`) segue dentro. Das nove `nao`, as nove sao TRAVA HUMANA (34.3).
                          # A HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 19h16Z (commit 1d42832), aceita de PRIMEIRA — pela 1.1,
-                         # `executando_desde: null` no estado vindo do main ja prova que nenhum
-                         # bloco da Fundacao estava em andamento, sem precisar do git. RENOVAR
-                         # nao foi preciso: o fecho saiu dentro da mesma janela de 40 minutos.
-                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO.
+executando_desde: 2026-12-01T10:16Z   # RESERVA da execucao da Fundacao de 01/12/2026 (passo 5 da
+                         # secao 1 e passo 2 da 1.2: foco.md nomeia a rodametria em foco
+                         # TOTAL desde 27/10). Aceita de PRIMEIRA — pela 1.1,
+                         # `executando_desde: null` no estado vindo do main ja prova que
+                         # nenhum bloco da Fundacao estava em andamento, sem precisar do
+                         # git. A HORA SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
+                         # Comentario da reserva anterior substituido INTEIRO, RABO
+                         # INCLUIDO (a licao de 17/11 do campo `urls_publicadas`).
 rede: aberta em 2026-11-30   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz
                              # em toda execucao e NAO e herdada: rodametria.com.br em 200 e o
                              # /status em 200, as 19h16Z-19h3xZ desta passada.
