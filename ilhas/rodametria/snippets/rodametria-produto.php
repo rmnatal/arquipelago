@@ -665,16 +665,16 @@ function rdm_produto_pagina_sem_vitrine_html() {
 		isset( $recusada['aposentadas_por_causa'] ) ? $recusada['aposentadas_por_causa'] : array() );
 	if ( 1 === $aposentadas ) {
 		$porque = sprintf(
-			': um dos anúncios que sustentavam a faixa saiu da lista porque não vende%s '
-			. '— a loja continua com esse anúncio no ar, e é por isso que ele não '
-			. 'entra aqui —, e os que sobraram não dão base para um preço de ponta a '
-			. 'ponta. ',
+			'. Um dos anúncios que sustentavam a faixa saiu da lista porque não '
+			. 'vende%s. A loja continua com esse anúncio no ar, e é por isso que ele '
+			. 'não entra aqui — e os que sobraram não dão base para um preço de ponta '
+			. 'a ponta. ',
 			$causa_dita );
 	} elseif ( $aposentadas > 1 ) {
 		$porque = sprintf(
-			': %d dos anúncios que sustentavam a faixa saíram da lista porque não '
-			. 'vendem%s — a loja continua com esses anúncios no ar, e é por isso que '
-			. 'eles não entram aqui —, e os que sobraram não dão base para um preço de '
+			'. %d dos anúncios que sustentavam a faixa saíram da lista porque não '
+			. 'vendem%s. A loja continua com esses anúncios no ar, e é por isso que '
+			. 'eles não entram aqui — e os que sobraram não dão base para um preço de '
 			. 'ponta a ponta. ',
 			$aposentadas, $causa_dita );
 	} else {

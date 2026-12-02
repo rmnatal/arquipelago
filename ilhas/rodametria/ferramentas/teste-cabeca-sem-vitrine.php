@@ -548,7 +548,7 @@ vale(false !== strpos($corpo, 'a loja mostrava o produto como esgotado')
 	'e nomeia CADA causa em palavras de leitor, lida de `aposentadas_por_causa`');
 vale(false !== strpos($corpo, '2 dos anúncios'),
 	'a CONTAGEM e a do dado (2), nunca o "um" que o literal afirmava');
-vale(false !== strpos($corpo, 'a loja continua com esses anúncios no ar'),
+vale(false !== strpos($corpo, 'continua com esses anúncios no ar'),
 	'e a pagina diz que a loja SEGUE anunciando, que e o fato que o literal negava');
 
 /* O RAMO DE UMA SO, exercitado — a frase tem de concordar no singular e nao
@@ -562,7 +562,7 @@ $MUNDO['nao_nasceram'] = array(
 );
 $corpo_1 = trim(preg_replace('/\s+/u', ' ',
 	strip_tags(rdm_produto_pagina_sem_vitrine_html())));
-vale(false !== strpos($corpo_1, 'um dos anúncios que sustentavam a faixa saiu da lista'),
+vale(false !== strpos($corpo_1, 'Um dos anúncios que sustentavam a faixa saiu da lista'),
 	'com UMA aposentadoria no dado a frase concorda no singular');
 vale(false === strpos($corpo_1, '2 dos anúncios'),
 	'e nao afirma duas');

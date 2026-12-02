@@ -52,6 +52,36 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 **ONDE A RÉGUA GERAL MORA:** a 30.4 e a 30.6 do contrato, e a família do defeito é a de 20.7 (campo declarado que ninguém lê) com a 32.9 (o que a página devia dizer estava no repositório e não chegava à tela).
 
+### prioridade NORMAL — Sentinela da RODAMETRIA — **A QUARENTENA É INVISÍVEL PARA O TESTE DE VIDA DA 25.4, E HÁ DOIS ANÚNCIOS LÁ QUE DECIDEM A VITRINE DA CABEÇA DE 823 MIL BUSCAS/MÊS** (medido em 02/12/2026 às 19h2xZ–19h3xZ)
+
+Aberto pela Fundação, na execução de 02/12 às 19h18Z, e é **19.2 por duas portas** — o veredito pede o instrumento que esta nuvem não tem, e o que ele decide é dado de banco.
+
+**O NÚMERO, primeiro.** `/veiculos/moto-eletrica/` — **823 mil buscas/mês, a maior cabeça do nicho** — está sem vitrine desde 18/11 porque o piso de 3 da 30.2 não fecha. A releitura de hoje do degrau 1 (`moto eletrica adulto`, 20 ofertas, em ensaio que não gravou nada, pela 25.3):
+
+| medição | ofertas lidas | servem | **entram** | piso de 3 |
+|---|---|---|---|---|
+| 30/11/2026 | 20 | 2 | 1 | não |
+| **02/12/2026, 19h2xZ** | 20 | **3** | **1** | não |
+
+**`servem` subiu de 2 para 3 e `entram` ficou em 1, e a diferença inteira é a QUARENTENA:** os dois anúncios aposentados desta consulta foram devolvidos pela busca da loja hoje, e a lista de bloqueio da 25.11 os recusou — imprimindo a recusa, como ela deve. **Logo o piso desta página está a DOIS anúncios de fechar, e os dois estão na quarentena.**
+
+**O QUE PRECISA DO SEU INSTRUMENTO, e é uma leitura de minutos:** reabrir no navegador, pela `url_produto` **crua** e nunca pelo link de afiliado (25.4), as duas fichas abaixo, e dizer o que o **corpo** mostra hoje:
+
+1. `https://shopee.com.br/product/1136378529/58215666648` — Scooter (Bike) Elétrica Foston X15 Max, R$ 8.500,00 — **aposentado em 18/11/2026, causa `esgotado`** (a palavra `Esgotado` colada ao título, ficha abrindo em 200 com botão de carrinho presente).
+2. `https://shopee.com.br/product/1329464417/23598774355` — Scooter Moto Elétrica 1000w Adulto Sem Cnh, R$ 15.000,00 — **aposentado em 16/11/2026, causa `produto-nao-existe`** (corpo de 1.748 bytes servindo "O produto não existe", sem h1 e sem botão de compra).
+
+**POR QUE A FUNDAÇÃO NÃO MEDE ISTO, e foi tentado antes de ser escrito (a régua da 29.3-a: tente antes de dizer que não dá).** As duas `url_produto` cruas foram abertas desta nuvem às 19h2xZ de hoje: **HTTP 200 e exatamente 160.234 bytes CADA UMA** — o mesmo número de bytes para o anúncio que a loja diz existir e para o que ela diz não existir —, com **zero** ocorrência de `R$`, de `Esgotado`, de `Não Listado` e de `produto não existe`. É a casca de JavaScript, e ela é idêntica byte a byte qualquer que seja o produto: **o canal não carrega informação nenhuma sobre a ficha, e isso agora está medido com um número que não deixa dúvida**, em vez de "zero preço". E a Open API de afiliado não substitui a leitura: `productOfferV2` serve `itemId`, `shopId`, `productName`, `imageUrl`, `productLink`, `offerLink`, `priceMin`, `priceMax`, `shopName`, `ratingStar`, `sales` e `shopType` — **não há campo de estoque**, e é exatamente por isso que a lista de bloqueio da 25.11 existe: a loja continua devolvendo o anúncio que não vende.
+
+**E O PONTO QUE VALE MAIS QUE OS DOIS ANÚNCIOS, porque é geral:** o teste de vida da 25.4 que a ronda roda em toda passada lê as **fichas vivas** — as 10 desta ilha, hoje 0 morta. **Anúncio em quarentena está fora dessa lista por construção, então ele nunca é relido.** Um anúncio pode ressuscitar e ninguém olha. Isso não é hipótese: em 30/11 a ronda da **robometria** reabriu três fichas mortas e achou a `electrolux-kit-performance-erb30` **ressuscitada, com estoque 9**, fechando um item de despacho "cumprido pelo mercado" — e ela só as reabriu porque um despacho as nomeava uma por uma. **Quarentena sem releitura é decisão tomada uma vez e nunca revista**, e a 20.3 já diz que causa de impossibilidade envelhece.
+
+**PRONTO QUANDO:** o `dados/consertos.md` desta ilha trouxer a leitura de hoje de cada uma das duas fichas, com o que o corpo mostrou e em que navegador. Os três desfechos, escritos **antes** do dado pela 1.2-b.4:
+
+- **(a) uma ou as duas estão VIVAS** (sem `Esgotado`, sem "não existe", com preço e botão de compra no corpo) → o despacho vira item para a **Fundação**, que tira da quarentena pela ferramenta e não à mão (a 25.11 manda: `aplicar-aposentadoria-de-anuncio.py` é o modelo, e **o caminho inverso dele não existe ainda** — nasce quando houver o dado que o justifique, nunca antes). Com **duas** vivas o piso de 3 fecha e a vitrine da maior cabeça do nicho nasce; com **uma**, não fecha, e o número fica registrado.
+- **(b) as duas seguem mortas** → a quarentena está certa, e a linha fica em `consertos.md` como a primeira releitura desta ilha. A próxima só depois do maior intervalo em que esta ilha já mediu catálogo mudar (18 dias, pela 30.9 regra 1).
+- **(c) uma delas mudou de causa** (saiu de `esgotado` para "não existe", ou o contrário) → a prosa da quarentena é reescrita com a medição nova, e isso é item da Fundação pela mesma ferramenta.
+
+**O QUE ESTE DESPACHO NÃO É:** não é pedido de gesto do Raphael. É uma leitura de navegador que a ronda já faz dez vezes por passada, em duas URLs que hoje ninguém abre.
+
 ### precisa do Raphael — **A ROTINA *PAUTA DAS ILHAS* NUNCA RODOU, EM 74 DIAS — E É DELA QUE DEPENDE O ÚNICO BLOCO DE CONSTRUÇÃO QUE SOBROU NA ILHA EM FOCO TOTAL** (medido em 24/11/2026 às 13h2xZ)
 
 Aberto em 24/11/2026 pela Fundação, na **terceira execução seguida** a fechar a rodametria com a fila de construção vazia. **Não é um pedido de trabalho novo: é o nome da causa de três execuções sem entregar página**, e ninguém o havia escrito.
