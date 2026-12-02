@@ -11881,3 +11881,88 @@ TOTAL DO COMMIT: 16 arquivos alterados, 218 linhas acrescentadas, 4 removidas
 **O que eu NAO fiz, pela regra das maos.** Nao reformatei, nao corrigi, nao "melhorei" e nao acrescentei uma linha que nao estivesse na instrucao: os 16 textos foram gravados byte a byte entre as marcas `<<<INICIO>>>` e `<<<FIM>>>`, cada um passado por arquivo para nao sofrer reinterpretacao de shell. Nao reservei ilha, nao escrevi `executando_desde`, nao executei bloco de fila nenhuma, nao toquei em arquivo que a instrucao nao nomeou (o `MAOS-LOG.md` e a excecao obrigatoria), nao publiquei, nao marquei `publicar: true`, nao acionei Sync e nao verifiquei site. Nao li o `ARQUIPELAGO.md` para decidir nada.
 
 **Esta secao, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.793** para **11.883** linhas, com `git diff --numstat` nele dando `90 0 MAOS-LOG.md` — 90 linhas acrescentadas, zero removidas, nenhuma secao anterior tocada. Ela vai no commit seguinte ao do trabalho, porque o hash que foi ao `main` so existe depois do commit do trabalho.
+
+## Disparo de 2026-12-02 17h27 BRT (20h27Z) — ERRATA da leitura semanal da Sentinela: 16 operacoes em 16 arquivos, num commit so, todas as 20 contagens em 1
+
+**Assunto:** Arquipelago (as quatro ilhas vivas: rodametria, robometria, aquametria, clubedomosaico). Checagem de assunto passou — nada de outro projeto nesta instrucao.
+
+**O que a instrucao mandou:** 16 operacoes — 4x INSERIR-DEPOIS em `dados/indexacao.md`, 4x ACRESCENTAR-NO-FIM em `dados/posicoes.md`, 4x INSERIR-DEPOIS em `PROMPT.md` (apos a linha do DESPACHO DA SENTINELA de 2026-12-02, com uma linha em branco antes e depois) e 4x SUBSTITUIR-LINHA em `ESTADO.md` (a unica linha `ultima_ronda: 2026-12-02T20:05Z`). Texto literal, byte a byte. Nenhum outro arquivo tocado alem deste log.
+
+**Conferencia das ancoras ANTES de escrever (`grep -cF`), todas em 1:**
+
+```
+rodametria      idx-anchor: 1   prompt-anchor: 1   ultima_ronda: 1 (e 1 em 2026-12-02T20:05Z)
+robometria      idx-anchor: 1   prompt-anchor: 1   ultima_ronda: 1 (e 1 em 2026-12-02T20:05Z)
+aquametria      idx-anchor: 1   prompt-anchor: 1   ultima_ronda: 1 (e 1 em 2026-12-02T20:05Z)
+clubedomosaico  idx-anchor: 1   prompt-anchor: 1   ultima_ronda: 1 (e 1 em 2026-12-02T20:05Z)
+```
+
+Nenhuma errata preexistente: as quatro marcas (`ERRATA de 2026-12-02, 20h3xZ`, `ERRATA da leitura de 2026-12-02`, `ERRATA DESTE DESPACHO, ESCRITA AS 20h3xZ`, `com ERRATA das 20h3xZ incorporada`) davam 0 em todos os 16 arquivos antes da escrita.
+
+**`git status --porcelain` (imediatamente antes do commit):**
+
+```
+ M ilhas/aquametria/ESTADO.md
+ M ilhas/aquametria/PROMPT.md
+ M ilhas/aquametria/dados/indexacao.md
+ M ilhas/aquametria/dados/posicoes.md
+ M ilhas/clubedomosaico/ESTADO.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/clubedomosaico/dados/indexacao.md
+ M ilhas/clubedomosaico/dados/posicoes.md
+ M ilhas/robometria/ESTADO.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/robometria/dados/indexacao.md
+ M ilhas/robometria/dados/posicoes.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/indexacao.md
+ M ilhas/rodametria/dados/posicoes.md
+```
+
+**`git diff --stat` do commit:**
+
+```
+ ilhas/aquametria/ESTADO.md              |  2 +-
+ ilhas/aquametria/PROMPT.md              | 14 ++++++++++++++
+ ilhas/aquametria/dados/indexacao.md     |  1 +
+ ilhas/aquametria/dados/posicoes.md      | 11 +++++++++++
+ ilhas/clubedomosaico/ESTADO.md          |  2 +-
+ ilhas/clubedomosaico/PROMPT.md          | 16 ++++++++++++++++
+ ilhas/clubedomosaico/dados/indexacao.md |  1 +
+ ilhas/clubedomosaico/dados/posicoes.md  | 10 ++++++++++
+ ilhas/robometria/ESTADO.md              |  2 +-
+ ilhas/robometria/PROMPT.md              |  4 ++++
+ ilhas/robometria/dados/indexacao.md     |  1 +
+ ilhas/robometria/dados/posicoes.md      |  8 ++++++++
+ ilhas/rodametria/ESTADO.md              |  2 +-
+ ilhas/rodametria/PROMPT.md              |  4 ++++
+ ilhas/rodametria/dados/indexacao.md     |  1 +
+ ilhas/rodametria/dados/posicoes.md      |  6 ++++++
+ 16 files changed, 81 insertions(+), 4 deletions(-)
+```
+
+As unicas 4 remocoes sao as 4 linhas `ultima_ronda:` substituidas, uma por ESTADO.md — exatamente a unica operacao de substituicao autorizada. Nenhum outro texto existente foi apagado, reformatado ou reescrito.
+
+**Commit que foi ao `main`:**
+
+```
+77823fb18f53583c1d9cde11fa5f136a85b56f5a
+Errata da Sentinela 02/12: a leitura pela nuvem NAO falhou — indexacao URL a URL corrigida nas 4 ilhas
+```
+
+`git push origin HEAD:main` aceito de primeira (`8fd20aa..77823fb  HEAD -> main`), sem rebase e sem force. Confirmado com `git fetch origin main && git log -1 origin/main`: 77823fb, 2026-12-02 20:27:11 +0000. Push que aparece em `origin/main`.
+
+**CONTAGEM FINAL, conferida RELENDO os arquivos DEPOIS de gravar (as 20 em 1):**
+
+```
+grep -cF "ERRATA de 2026-12-02, 20h3xZ"          dados/indexacao.md : rodametria 1 | robometria 1 | aquametria 1 | clubedomosaico 1
+grep -cF "ERRATA da leitura de 2026-12-02"       dados/posicoes.md  : rodametria 1 | robometria 1 | aquametria 1 | clubedomosaico 1
+grep -cF "ERRATA DESTE DESPACHO, ESCRITA AS 20h3xZ"  PROMPT.md      : rodametria 1 | robometria 1 | aquametria 1 | clubedomosaico 1
+grep -cF "com ERRATA das 20h3xZ incorporada"     ESTADO.md          : rodametria 1 | robometria 1 | aquametria 1 | clubedomosaico 1
+grep -c  "^ultima_ronda:"                        ESTADO.md          : rodametria 1 | robometria 1 | aquametria 1 | clubedomosaico 1
+```
+
+Nenhuma contagem ficou em 0 nem em 2+. **Zero falha neste disparo.** As barras escapadas (`\|`) das linhas prontas dentro das celulas de tabela sobreviveram literalmente nos quatro `dados/indexacao.md` (1 ocorrencia em cada).
+
+**O que NAO foi feito, de proposito:** nenhum arquivo fora dos 16 nomeados (alem deste log, que e obrigatorio); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado nao nomeado pela instrucao; nenhum bloco de fila; nenhuma publicacao, nenhum Sync, nenhuma verificacao de site; nenhum dado pessoal de terceiro gravado (a instrucao nao trouxe nenhum). O paragrafo "POR QUE ESTA ERRATA EXISTE" da instrucao nao foi gravado em arquivo nenhum, como ela mandou.
