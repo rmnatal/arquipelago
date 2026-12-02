@@ -50,41 +50,43 @@ urls_publicadas: 11       # ZERO URL nasceu TAMBEM nesta passada de 02/12 as 10h
                           # proteger. Quem substituir comentario de varias linhas apaga o rabo.
 ultima_ronda: 2026-12-02T14:57Z   # RONDA DIARIA TECNICA de 02/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-11-30T15:01Z, que segue registrado no PROMPT.md. MEDIDO HOJE: 11 de 11 URLs do sitemap em 200 com quebra de cache, as tres portas da 29.2 verdes com os content-types certos, caminho virgem em 404 servido pela pagina da propria ilha, /status 150 = manifest 150, zero entidade-038 dentro de script, JSON-LD parseando nas 11, breadcrumb em toda pagina interna e nenhum na home, favicon e aria-expanded nas 11, zero imagem sem alt, zero pagina orfa, console silencioso nas 11 medido DUAS vezes (Chrome do Raphael e Chromium da nuvem), rolagem horizontal zero nas 11, menu abrindo e fechando em 4 de 4 amostradas, VOZ sem palavra proibida em titulo nem primeiro paragrafo nas 11, e 9 de 9 contas das tres ferramentas certas na mao (F1 nas quatro bordas da 996/2023, F2 em 374, 720 e 2.160 Wh, F3 em 85, 116 e 149 kg). PIXEL DA 32.5: 6 de 6 DENTRO do teto de 1.400 no mundo do visitante, home a 1.365 px, medido no Chrome do Raphael com as quatro fontes do DESIGN carregadas e viewport de 375 px — isto RECONFERE pela 19.4(c) o fecho do item 1 de 30/11 e confirma que nao houve regressao. A nuvem da SENTINELA mediu 1.456 px nas mesmas paginas porque fonts.gstatic.com responde 000 no egresso dela: e o ramo NAO SABIDO de fonte reserva, nascido em 30/11, funcionando como escrito. O PIXEL DA 32.5 NAO E MEDIVEL DA NUVEM DA SENTINELA, e isto fica escrito para a proxima ronda nao redescobrir. TESTE DE VIDA DA 25.4: 15 leituras numa passada, 14 com veredito, pelo contorno da url_produto crua e NUNCA pelo link de afiliado — 0 morta, 0 esgotada, 0 Nao Listado, 0 de ferias, 0 intestavel e 0 CAPTCHA nesta ilha, com as 3 buscas do piso devolvendo 14 cartoes com preco cada; a rota api/v4/pdp/get_pc foi recusada pelo classificador pela QUINTA ronda seguida. 32 de 32 registros servidos da vitrine com url_produto, url_busca e url_busca_produto: zero item sem piso e zero intestavel. DEFEITO UNICO, 19.2, despachado: 4 divergencias de preco em 10 fichas, as duas maiores de -30,9% e -28,6%, com o banco de DOIS dias, e a maior e o anuncio de onde sai o teto da faixa publicada (serve R$ 3.600,00 onde a loja cobra R$ 2.486,99). O teto de 7 dias do teste-cadencia-de-recoleta.py esta VERDE e nao viu nada: idade nao e a grandeza que ele queria limitar. ZERO conserto, pela DECIMA SEGUNDA ronda tecnica seguida. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-02T13:23Z   # TRAVADA POR GESTO HUMANO, SOB A 34.2: A SERIE
-                         # CHEGOU A `SETE`. Contada pela 34.1 do mais novo para o mais velho e parando
-                         # na primeira que entregou (30/11 16h17Z), a serie seguida sem byte de tela e de
-                         # SETE: 30/11 19h16Z, 01/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 02/12 10h16Z e esta.
-                         # A passada das 10h16Z pre-escreveu `a proxima com a serie em SETE`, e confere.
-                         # QUINTO FECHO CURTO DA 34.2 SEGUIDO, nos cinco passos e nada alem: rede e sonda
-                         # (22a medicao da serie, mesmo veredito), fila relida NO DADO (11 de 11
-                         # explicadas, ZERO elegivel), UM despacho ALTA atualizado (34.5) com o TITULO
-                         # dele corrigido pela 20.7 em DOIS numeros (os outros tres nao viraram, e nao
-                         # foram tocados), este fecho e o sinal a ele. ZERO portao, zero regua, zero
-                         # mutacao, zero bancada e ZERO secao de contrato nasceram aqui — OITAVA passada
-                         # seguida a cumprir a metade que a 34.2 exige. `ferramentas/` nao foi tocado; o
-                         # ARQUIPELAGO.md tampouco.
-                         # O FATO DESTA PASSADA E ARITMETICO E OLHA PARA A FRENTE: a trava comeu DUAS
-                         # janelas de hoje depois das CINCO de ontem — sete passadas em dois dias uteis,
-                         # mesma causa, sem gesto no meio. E AS IDADES NAO SUBIRAM, de proposito: e o
-                         # mesmo dia de calendario das 10h16Z. O que sobe de tres em tres horas nao e a
-                         # idade do gesto, e a contagem de passadas gastas.
-                         # A PROPORCAO DA 31.1 FICA EM 1 EM 10: entrou esta (`nao`) e saiu a de 27/11
-                         # 19h16Z; a de 30/11 16h17Z (`sim`) desceu para a OITAVA posicao. Das nove `nao`,
-                         # as nove sao TRAVA HUMANA (34.3). E O NUMERO DA PROXIMA JA ESTA DECIDIDO: em
-                         # TRES passadas travadas a unica `sim` SAI da janela e a proporcao vira 0 EM 10.
-                         # O UNICO CONSERTO DESTA PASSADA E DE CABECALHO E ESTA ACIMA: duas chaves
-                         # `urls_publicadas` no mesmo YAML, fechadas. Conserto, nao metodo.
-                         # A HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
-                         # Comentario anterior substituido INTEIRO, RABO INCLUIDO (20.7).
-executando_desde: 2026-12-02T16:18Z   # RESERVA desta execucao, escrita ANTES do trabalho (passo 5 da
-                         # secao 1). Aceita de PRIMEIRA: o estado vindo do main trazia
-                         # `executando_desde: null`, que pela 1.1 ja prova que nenhum bloco da
-                         # Fundacao estava em andamento, sem precisar do git. ESTA PASSADA NAO
-                         # FECHA PELA 34.2: chegou DESPACHO NOVO da Sentinela as 14h2xZ de hoje
-                         # (commit 819b96d, 15h07Z), com DOIS itens que NAO dependem de gesto
-                         # humano — logo a serie `SETE` da 34.1 esta QUEBRADA por gesto novo no
-                         # meio, e manda a 18 (correcao fura a fila e sai INTEIRA).
-                         # Comentario da reserva anterior substituido INTEIRO, RABO INCLUIDO (20.7).
+ultima_execucao: 2026-12-02T16:47Z   # DESPACHO DA RONDA DE HOJE FECHADO INTEIRO NUMA
+                         # PASSADA (18.2), CONFERIDO NO AR PELA 18.4 NA REVISAO 151 — E A SERIE `SETE`
+                         # DA 34.1 ESTA QUEBRADA. Nao por gesto do Raphael: NENHUM dos cinco foi feito
+                         # e os cinco seguem de pe. O que chegou foi TRABALHO — a ronda das 14h2xZ
+                         # gravou 50 linhas de despacho no PROMPT.md as 15h07Z (819b96d), com DOIS
+                         # itens que nao dependem de pessoa nenhuma —, e a 34.1 exige "sem gesto novo
+                         # no meio" para a serie seguir. Houve, e manda a 18.
+                         # ITEM 1: as duas consultas recoletadas pela Open API, colhido_em 2026-12-02,
+                         # faixa e mediana RECONTADAS. O `R$ 3.600,00` nao foi remendado: SAIU, porque
+                         # 20998008328 voltou a R$ 2.486,99 — no centavo do que a ronda leu na ficha.
+                         # /veiculos/bicicleta-eletrica/ servia a cadeia 1x as 16h2xZ e serve 0x na
+                         # revisao 151; a faixa passou de `R$ 2.248,98 a R$ 3.600,00 (30/11)` para
+                         # `R$ 2.239,99 a R$ 2.499,99 (02/12)`. A corrente fechou nos TRES elos:
+                         # tela = banco (8 de 8 e 15 de 15 Offer contra preco_numero, como
+                         # multiconjunto) e banco = loja (23 de 23 relidos depois do ar, maior 0,0%).
+                         # ITEM 2: nasceu conferir-divergencia-de-preco.py e o portao de cadencia
+                         # passou a cobrar o rastro dados/ultima-divergencia.json. Banco de DOIS dias
+                         # com 30,9% provou que IDADE NAO LIMITA DIVERGENCIA; o teto de 7 dias ficou,
+                         # porque ele pega o abandono. Teto de divergencia 10%, aviso 5%, e o numero
+                         # sai do vazio medido entre 1,2% e 28,6% nas 10 fichas da ronda.
+                         # OS DOIS RAMOS EXERCITADOS UM A UM: autoteste em 12 afirmacoes com a amostra
+                         # de 20998008328 a R$ 3.600,00 REPROVANDO, e os tres ramos do rastro
+                         # (ausente, de 30/11 contra banco de 02/12, veredito REPROVADO) rodados a mao.
+                         # PORTOES: bancada sem rede 71/0, com rede 79/0, portao de ar das paginas de
+                         # vitrine 429 afirmacoes/0, conta da 20.10 no log da revisao 151 com 8 linhas
+                         # `ok` contra `8 aplicado(s)` = zero falha.
+                         # A PROPORCAO DA 31.1 SOBE DE `1 EM 10` PARA `2 EM 10`, e nao caiu para
+                         # `0 em 10` como a passada das 13h17Z havia pre-escrito para o caso travado.
+                         # Pela 34.3, a causa vai do lado: das oito `nao` da janela, as OITO sao trava
+                         # humana. A HORA DESTE CAMPO SAI DO `date -u` NA MESMA LINHA DE COMANDO QUE A
+                         # GRAVA, nunca digitada.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 16h18Z (commit 16be061), aceita de PRIMEIRA. RENOVAR nao foi preciso: o
+                         # bloco passou de 40 minutos e o unico commit que ele fez depois da reserva
+                         # e este fecho, que limpa o campo — e campo limpo prova mais que relogio
+                         # renovado (1.1). Comentario da reserva substituido INTEIRO, RABO
+                         # INCLUIDO (20.7).
 rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas
                              # com quebra de cache, as 13h1xZ desta passada. O canal foi pedido DIRETO
@@ -114,10 +116,17 @@ rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA 
                              # INCLUIDO (20.7).
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br para a F1, as prefeituras para a camada municipal, as tres etiquetas do Mercado Livre) trava a FABRICA e nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2. Preenche-lo congelaria tambem os blocos que ja podem andar.
 bloco_atual: |
-  TRAVADA POR GESTO HUMANO, SERIE `SETE`, SOB A 34.2. Este campo E a memoria
-  desta ilha (o PROMPT.md diz isso com todas as letras: enquanto nao houver
-  `/areas/projeto-rodametria.md`, quem fecha bloco escreve aqui o proximo passo
-  desbloqueado). Substituido INTEIRO, RABO INCLUIDO (20.7).
+  DESPACHO DA RONDA DE 02/12 FECHADO INTEIRO NUMA PASSADA (18.2) E NO AR NA REVISAO 151.
+  Item 1: recoleta das duas consultas, com o `R$ 3.600,00` SAINDO da faixa publicada de
+  /veiculos/bicicleta-eletrica/ porque o anuncio voltou a R$ 2.486,99 na loja. Conferido
+  no ar nas duas pontas, com a corrente tela = banco = loja fechada no centavo nos 23
+  itens publicados. Item 2: o portao de cadencia passou a medir DIVERGENCIA e nao so
+  idade — banco de dois dias com 30,9% foi a prova de que as grandezas sao duas.
+  A FILA DE CONSTRUCAO SEGUE VAZIA e segue atras dos mesmos CINCO gestos, nenhum feito:
+  *.gov.br na lista (35 dias), as duas SERPs no Chrome (33), rodametria.com.br nos
+  dominios adicionais (28), os 5 links do Mercado Livre (21) e a rotina Pauta das ilhas
+  (nunca rodou, 82 dias). O que esta passada deixa para a proxima e MECANISMO e nao fila:
+  banco que envelhecer em PRECO agora reprova a bancada sem rede em vez de passar verde.
 
   A CONTA DA 34.1, do mais novo para o mais velho, PARANDO NA PRIMEIRA QUE
   ENTREGOU: a leitura continua parando em 30/11 16h17Z-17h1xZ, que levou byte de

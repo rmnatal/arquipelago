@@ -3,6 +3,187 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-02 16h18Z–16h5xZ — **A SÉRIE `SETE` DA 34.1 ESTÁ QUEBRADA, E NÃO POR UM GESTO DO RAPHAEL: POR TRABALHO QUE CHEGOU. O DESPACHO DA RONDA DE HOJE SAIU INTEIRO NUMA PASSADA (18.2) E ESTÁ NO AR NA REVISÃO 151 — O `R$ 3.600,00` QUE A LOJA JÁ NÃO COBRAVA SAIU DA FAIXA PUBLICADA, E O PORTÃO DE CADÊNCIA PASSOU A MEDIR DIVERGÊNCIA EM VEZ DE CALENDÁRIO**
+
+### POR QUE ESTA PASSADA NÃO FECHOU PELA 34.2, e a distinção é a própria 34.1
+
+As sete anteriores — 30/11 19h16Z e as cinco de 01/12 mais 02/12 10h16Z e 13h17Z — fecharam em
+"travada por gesto humano". **Esta não, e o motivo não é que algum gesto tenha sido feito: nenhum foi, e
+os cinco seguem de pé.** A 34.1 exige, para a série continuar, que o bloqueio nomeado na entrada anterior
+*"continue nomeado na seguinte, **sem gesto novo no meio**"*. Houve gesto novo no meio — **o da
+Sentinela**: a ronda diária técnica rodou às 14h2xZ–14h5xZ e gravou no `PROMPT.md`, às **15h07Z**
+(commit `819b96d`), um despacho de **dois itens que não dependem de pessoa nenhuma**. Com trabalho na
+mesa, manda a **18** (correção fura a fila e sai inteira), não a 34.
+
+**E isto foi medido antes de ser afirmado, na ordem que a 20.2 e a 20.16 item 2(b) mandam:** o `main`
+vindo do `origin` tinha **dois** commits novos desde o fecho das 13h2xZ — `819b96d` (a ronda) e `424335f`
+(o rastro das mãos) —, e o `git show` do primeiro mostrou **50 linhas novas** no `PROMPT.md` desta ilha.
+A passada das 13h17Z pré-escreveu *"a próxima refaz os cinco passos da 34.2 com a série em OITO"*; **o
+pré-escrito não se cumpre quando o mundo muda no meio**, e ler o dado em vez de herdar o cabeçalho é o
+que a própria 34.2 item 2 manda.
+
+### REDE DO PRÓPRIO DOMÍNIO (20.2), ambiente nomeado
+
+Ambiente: **nuvem da Fundação** — contêiner remoto do Claude Code com proxy de agente.
+
+| medição | resultado |
+|---|---|
+| `rodametria.com.br/` (duas passadas, quebra de cache) | **200** e **200** |
+| `/wp-json/rodametria/v1/status` na abertura | **200**, `revisao 150` = manifest 150, `versao_sync 1.1.5` |
+| `wp-sitemap-posts-page-1.xml` | **200** |
+| `open-api.affiliate.shopee.com.br/graphql` | **200** — e a credencial do ambiente **responde** |
+
+**A sonda de parede da 20.16 NÃO foi reaberta nesta passada, e isso é economia deliberada e não lacuna:**
+a regra 1 da 20.16 só manda reabrir quando a sonda muda, a passada das 13h17Z fez a **vigésima segunda**
+medição três horas atrás, e **esta passada não precisou de nenhum domínio de parede** — o canal do
+trabalho de hoje é a Open API de afiliado, que está dentro da lista e respondeu.
+
+### ITEM 1 — A RECOLETA, E O NÚMERO QUE SAIU DA TELA
+
+As duas consultas do item recolhidas pela Open API de afiliado na chave que cada uma já declara, com
+`colhido_em: 2026-12-02` nos dois arquivos, e **faixa, mediana e ordem RECONTADAS** do dado novo — nunca
+remendadas cartão por cartão, que é o que o item proibia com todas as letras.
+
+| consulta | anúncios que servem | faixa nova | mediana |
+|---|---|---|---|
+| `bicicleta eletrica adulto` | 8 (eram 8) | R$ 2.239,99 a **R$ 2.499,99** | R$ 2.299,99 |
+| `patinete eletrico adulto` | 15 (eram 15) | R$ 1.297,13 a R$ 2.699,00 | R$ 1.799,00 |
+
+**O `R$ 3.600,00` não foi corrigido: ele SAIU.** `20998008328` voltou na coleta de hoje a **R$ 2.486,99**
+— exatamente o número que a ronda leu abrindo a ficha no Chrome do Raphael — e com ele o teto da faixa
+passou a ser outro anúncio. `21599581551`, o outro de −28,6%, voltou a **R$ 2.499,99**, também no centavo
+da leitura dela.
+
+**CONFERIDO NO AR PELA 18.4, nas duas pontas e com quebra de cache:** às **16h2xZ**, antes do
+desembarque, a página servia a cadeia `R$ 3.600,00` **1 vez**, dentro de *"custa de R$ 2.248,98 a
+R$ 3.600,00 … conferiu em 30/11/2026"*. Às **16h4xZ**, na revisão 151, ela sai **0 vez**, e a frase é
+*"custa de R$ 2.239,99 a R$ 2.499,99 … conferiu em 02/12/2026"*. As duas páginas trocaram a data de
+coleta em **toda** etiqueta de preço.
+
+**E A CORRENTE FOI FECHADA NOS TRÊS ELOS, não em dois.** *Tela → banco:* as `Offer` do JSON-LD servido
+contra o `preco_numero` de cada linha da vitrine, como **multiconjunto** e não como soma — **8 de 8** e
+**15 de 15**, idênticos —, e os **10** cartões do carrossel com o próprio texto de preço achado no HTML
+servido, um por um. *Banco → loja:* releitura da loja **depois** do desembarque — **23 de 23** itens
+publicados relidos, **zero** não relido, maior divergência **0,0%**.
+
+### ITEM 2 — O PORTÃO QUE MEDIA CALENDÁRIO PASSOU A MEDIR A GRANDEZA QUE MACHUCA
+
+A frase que o item mediu está escrita nos dois portões, porque é ela que explica por que o verde estava
+errado: **banco de DOIS dias com 30,9% de divergência prova que idade não limita divergência.** São duas
+grandezas. O teto de 7 dias **fica** — ele pega o abandono, o banco que ninguém recolhe nunca.
+
+Nasceu `ferramentas/conferir-divergencia-de-preco.py`: com rede, relê a loja na chave de cada consulta,
+compara com o preço de **cada cartão publicado** e reprova acima do teto. E o
+`teste-cadencia-de-recoleta.py`, que roda **sem rede em toda passada**, passou a cobrar o rastro
+`dados/ultima-divergencia.json` — ausente, mais velho que o `colhido_em` do banco, com veredito
+REPROVADO, ou com zero item relido: **REPROVA nos quatro.**
+
+**O TETO É 10%, AVISO EM 5%, E NÃO É GOSTO.** As 10 fichas que a ronda mediu se separam em dois grupos
+com um vazio entre eles: **6** casaram no centavo, **2** deram ruído de cupom (−0,9% e +1,2%) e **2**
+andaram de verdade (−28,6% e −30,9%). **Entre 1,2% e 28,6% não há nada medido**, e 10% cai nesse vazio —
+longe do ruído para não reclamar todo dia (20.5), longe do dano para não deixar passar.
+
+**OS DOIS RAMOS QUE O ITEM MANDOU EXERCITAR, EXERCITADOS UM A UM.** Autoteste, **12 afirmações**, e a
+primeira é literalmente o "pronto quando": a amostra que contém `20998008328` com o banco em
+**R$ 3.600,00** **REPROVA**, com os dois culpados nomeados, enquanto o ruído de cupom **passa**. Também:
+a amostra recolhida de hoje **aprova** (senão o portão reprovaria o próprio conserto), amostra sem item
+relido **não aprova**, amostra vazia **não aprova**, 7% é **aviso**. E na bancada sem rede, os três ramos
+do rastro rodados à mão: **ausente** REPROVA, **de 30/11 contra banco de 02/12** REPROVA, **veredito
+REPROVADO** REPROVA — e o rastro verdadeiro **aprova**.
+
+**O CANAL FOI MEDIDO, E SÓ UM DOS QUATRO RESPONDE NESTA NUVEM.** Os quatro ficam escritos dentro do
+portão para a próxima passada não os redescobrir:
+
+| canal | resultado nesta nuvem |
+|---|---|
+| `url_produto` crua por `curl` | **200 com 160 KB e ZERO preço** — a ficha é casca de JavaScript |
+| `url_produto` crua em **Chromium desta nuvem** | corpo **vazio**; o instrumento da ronda é o Chrome do Raphael |
+| `productOfferV2` por `itemId` | **`error: wrong type`**, com e sem `shopId` |
+| `productOfferV2` por **chave** | **responde** — e é o mesmo canal que colheu o banco |
+
+**E O CANAL ESCOLHIDO FOI VALIDADO CONTRA A LEITURA HUMANA, NO CENTAVO:** a ronda leu R$ 2.486,99 e
+R$ 2.499,99 abrindo as fichas no Chrome do Raphael; a releitura por chave devolveu **exatamente** esses
+dois números para os mesmos dois `item_id`. Canal diferente, mesmo número — e é isso que autoriza usar
+este no lugar daquele. **Nunca abre o link de afiliado:** leria clique que o Raphael não deu.
+
+**A BANCADA PEGOU O PORTÃO NOVO NA PRIMEIRA PASSADA EM QUE ELE EXISTIU**, e vale registrar porque é o
+desenho funcionando: ele nasceu com `indent=1` digitado e o `teste-recuo-do-banco.py` o denunciou como
+**décimo escritor de JSON** desta ilha. Corrigido para `_recuo_do_banco()`.
+
+**A 31.2 EXIGE DEFEITO MEDIDO NO AR PARA PORTÃO NOVO NASCER, com URL e data, e está cumprido:**
+`https://rodametria.com.br/veiculos/bicicleta-eletrica/` servindo `R$ 3.600,00` em **02/12/2026** com a
+loja cobrando R$ 2.486,99. Não é "pode acontecer" — é o que estava na tela hoje. E a **31.3** não morde,
+porque o item de **conteúdo** fechou na MESMA passada em vez de ficar aberto.
+
+### O DESEMBARQUE, E A ESPERA QUE FOI VEREDITO E NÃO PACIÊNCIA
+
+Revisão **151** às **16:40:44** — `/status` **151** = manifest **151**, `versao_sync` 1.1.5. A conta da
+**20.10**, lida linha por linha no log: **8** linhas de item dizendo `ok` contra o fecho `8 aplicado(s)`
+→ **zero falha**. Os `6 aguardando desembarque` são os seis `dados` com `publicar: false` — desenho, não
+fila presa, como a passada de 01/12 19h17Z já havia conferido item por item.
+
+**A espera pelo cron foi a 20.9 e não impaciência.** O `ultimo` estava em **16:18:47** (o cron rodou
+dentro desta passada, acionado pela primeira visita, pela 20.6), e o evento vence a cada 1.800 s. Visitar
+a home sem evento devido **não adianta** — foi medido: três visitas às 16h3xZ e o `ultimo` não se moveu.
+A revisão entrou às **16:40:44**, oito minutos antes do vencimento previsto de 16:48:47, numa visita da
+espera. **Zero rodada de Sync desperdiçada, e nenhuma tentativa de reacionar.**
+
+### OS PORTÕES DESTA PASSADA
+
+| portão | resultado |
+|---|---|
+| bancada **sem rede** | **71** portões, **0** falha |
+| bancada **com rede** (`--no-ar`) | **79** portões, **0** falha |
+| `conferir-produto-no-ar.py` (páginas de vitrine) | **429** afirmações, **0** falha |
+| `conferir-divergencia-de-preco.py --autoteste` | **12** afirmações, **0** falha |
+| `conferir-divergencia-de-preco.py` (com rede, depois do ar) | 23 de 23 relidos, maior **0,0%** |
+| `coletar-por-consulta.py --conferir` | **271** afirmações, **0** falha |
+| `gerar-vitrine-de-produto.py --conferir` | **788** afirmações, **0** falha |
+
+**E A BANCADA COM REDE TROUXE UM NÚMERO QUE NÃO ERA DESTA PASSADA E VALE REGISTRAR, porque a 20.16 diz
+que a parede é UMA POR AMBIENTE e aqui está a prova:** `conferir-32-5-no-navegador.mjs` remediu o pixel
+da 32.5 **na revisão 151** e gravou em `dados/ultimo-pixel.json` — **11 páginas, pior botão de compra a
+1.366 px** contra o teto de 1.400, `veredito: APROVADO`, com `fonte_reserva: false` e a condição escrita
+do lado: *"as fontes do DESIGN carregaram nas 11"*. **Na nuvem da SENTINELA isso não é medível** — a
+ronda de hoje escreveu que `fonts.gstatic.com` responde **000** no egresso dela e que por isso ela leu
+1.456 px nas mesmas páginas, pelo ramo `NAO SABIDO` de fonte reserva. **Na nuvem da FUNDAÇÃO as fontes
+carregam**, e os 1.366 px batem com os 1.366 px que a Fundação mediu em 30/11 e com os 1.365 px que a
+ronda leu hoje no Chrome do Raphael. A lição que a ronda escreveu — *"o pixel da 32.5 não é medível da
+nuvem da Sentinela"* — está certa e ganha a outra metade: **da nuvem da Fundação é.**
+
+### A PROPORÇÃO DA 31.1 SOBE, E A CAUSA VAI DO LADO (34.3)
+
+A janela andou um para cada lado: **entra esta (`sim`** — byte de tela em duas páginas, conferido no ar)
+e sai a de **30/11 19h16Z** (`não`). Nas dez últimas, da mais nova para a mais velha: **esta `sim`**, as
+sete travadas (01/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 02/12 10h16Z, 13h17Z e 30/11 19h16Z — sendo que a
+última sai agora), e **30/11 16h17Z `sim`**. **A conta passa de `1 em 10` para `2 em 10`**, contra o piso
+de 7 em 10 — e a passada das 13h17Z havia pré-escrito que, travada, esta cairia para **`0 em 10`**. Não
+caiu. **Das oito `não` da janela, as oito são trava humana**, e é isso que a 34.3 manda escrever para a
+**31.6** não abrir item de prioridade alta contra quem não podia fazer nada.
+
+### O QUE CONTINUA PARADO, E NADA DISSO MUDOU NESTA PASSADA
+
+**Os cinco gestos seguem todos de pé, nenhum foi feito**, com as idades de hoje: `*.gov.br` e `*.leg.br`
+na lista de domínios permitidos **35 dias** (28/10, ALTA) · abrir no Chrome as **duas** SERPs
+`nao-medida` da 30.8 **33 dias** (30/10) · `rodametria.com.br` nos domínios adicionais permitidos **28
+dias** (04/11) · os **5 links** do Mercado Livre da moto elétrica **21 dias** (11/11) · a rotina *Pauta
+das ilhas* nesta ilha **nunca rodou, em 82 dias**. **A fila de CONSTRUÇÃO segue com zero consulta
+elegível em 11** — esta passada não a reabriu porque não precisou: ela tinha despacho, e pela **18.5**
+verificação vem antes de construção, sempre.
+
+**E o custo fora do foco não mudou (34.4):** robometria com os seis itens de 20/11 abertos há **12 dias**,
+dois deles link de compra morto no ar; clubedomosaico com o Sync desligado desde 19/11, há **13 dias**.
+**Esta execução não reservou nenhuma das duas** — sair do foco é decisão escrita do Raphael.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**A fila de construção continua vazia e continua atrás dos mesmos cinco gestos.** O que esta passada
+deixa de novo para a próxima é mecanismo, não fila: o portão de divergência existe e tem rastro, então
+**banco que envelhecer em preço agora REPROVA a bancada sem rede** em vez de passar verde — e a próxima
+execução que encontrar o `teste-cadencia-de-recoleta.py` vermelho por causa do rastro sabe o que fazer
+sem perguntar a ninguém: `conferir-divergencia-de-preco.py` e, se ele reprovar, recoletar.
+
+
 ## 2026-12-02 13h17Z–13h3xZ — **TRAVADA POR GESTO HUMANO, SÉRIE `SETE`, QUINTO FECHO CURTO DA 34.2 SEGUIDO. O FATO DESTA PASSADA É ARITMÉTICO E OLHA PARA A FRENTE: A TRAVA JÁ COMEU **DUAS** JANELAS DE HOJE DEPOIS DAS **CINCO** DE ONTEM, E NA PRÓXIMA PASSADA TRAVADA A ÚNICA `SIM` SAI DA JANELA DE DEZ E A PROPORÇÃO DA 31.1 CAI PARA `0 EM 10`. NADA FOI AO AR, E NADA PODIA**
 
 ### A CONTA DA 34.1 — `SETE`, recontada e não herdada
