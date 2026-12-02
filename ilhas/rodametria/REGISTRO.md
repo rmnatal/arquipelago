@@ -3,6 +3,174 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-02 10h16Z–10h3xZ — **TRAVADA POR GESTO HUMANO, SÉRIE `SEIS`, QUARTO FECHO CURTO DA 34.2 SEGUIDO. O FATO NOVO É DE CALENDÁRIO E NÃO DE MEDIÇÃO: A TRAVA ATRAVESSOU A NOITE E ABRIU O DIA SEGUINTE INTACTA — E COM ELA AS IDADES DOS CINCO GESTOS SUBIRAM UM DIA CADA, O QUE NAS QUATRO PASSADAS ANTERIORES NÃO ACONTECIA PORQUE ERAM TODAS DO MESMO DIA**
+
+**Ilha:** rodametria, em **foco total e absoluto** desde 27/10/2026 por decisão escrita do Raphael
+(`foco.md`). **Reservada às 10h16Z** (commit `d3a32e4`), aceita de **primeira**: o estado vindo do `main`
+trazia `executando_desde: null`, e pela **1.1** isso já prova que nenhum bloco da Fundação estava em
+andamento, sem precisar consultar o `git`. **Renovar a reserva não foi preciso** — o fecho da 34.2 é curto
+e saiu dentro da mesma janela de 40 minutos.
+
+**ESTA PASSADA NÃO ENTREGOU NADA QUE O VISITANTE VEJA, e a 31.1 obriga a dizê-lo na primeira linha.**
+Nada foi ao ar, e nada podia: a fila de construção desta ilha tem **zero** consulta elegível em 11, e as
+seis coisas que a destravariam são **gestos de uma pessoa**, não trabalho de fábrica.
+
+### A CONTA DA 34.1 — `SEIS`, e o número foi recontado, não herdado
+
+Lida no próprio `REGISTRO.md` do mais novo para o mais velho, parando na primeira que entregou. **A leitura
+continua parando em 30/11 16h17Z–17h1xZ**, a passada que fechou o despacho ALTA da ronda inteiro e levou
+três itens ao ar (revisão 150). Logo a série **seguida** sem byte de tela é:
+
+| # | execução | entregou no ar? |
+|---|---|---|
+| 1 | 30/11 19h16Z | não |
+| 2 | 01/12 10h16Z | não |
+| 3 | 01/12 13h16Z | não |
+| 4 | 01/12 16h16Z | não |
+| 5 | 01/12 19h17Z | não |
+| 6 | **02/12 10h16Z (esta)** | **não** |
+
+A passada das 19h17Z **pré-escreveu** o número — *"a próxima execução que reservar esta ilha refaz os cinco
+passos da 34.2 com a série em SEIS"* — justamente para esta não o herdar inflado nem deflacionado, e ele
+confere. **O gatilho da 34.2 (*"da terceira em diante"*) segue cumprido, com o dobro de folga.**
+
+**E O QUE A SÉRIE MEDE HOJE NÃO É O TAMANHO DELA: É A VIRADA DO DIA.** 01/12 fechou com **cinco** janelas
+travadas pela mesma causa; a **primeira** janela de 02/12 abriu na mesma causa, **sem um gesto no meio**.
+Ontem as idades eram idênticas nas cinco passadas por ser o mesmo dia — e foi isso que as entradas de
+ontem disseram. Hoje elas **subiram um dia cada uma**, e é esse o custo que a trava cobra: ela não é
+estática, ela envelhece.
+
+### OS CINCO PASSOS DA 34.2, nesta ordem e nada além
+
+**1) REDE E SONDA, com o ambiente nomeado porque a parede é UMA POR AMBIENTE** — nuvem da Fundação,
+contêiner remoto do Claude Code com proxy de agente.
+
+- **20.2, o domínio da própria ilha, que não se herda em execução nenhuma:** `rodametria.com.br` **200** em
+  **duas** passadas com quebra de cache.
+- **20.16, sonda e não remedição — VIGÉSIMA PRIMEIRA medição da série que começou em 05/11, mesmo
+  veredito:** `www.gov.br` **000**, `www.casasbahia.com.br` **000**, controle de fora `example.com` **000**,
+  contra o controle verde `rodametria.com.br` **200**. **Sempre `000` e nunca `403`** — o código que diz
+  *fora da lista de permitidos*, não *recusado pelo host*. **A sonda NÃO mudou, logo as outras oito linhas
+  das mesmas classes NÃO foram reabertas** (regra 1 da 20.16).
+- **Classe própria, medida e não herdada:** `deo.shopeemobile.com` **000** — é o host que mata a ficha da
+  Shopee no teste de vida da **25.4**, e por ser classe sozinha não compartilha veredito com ninguém.
+  **5 dias** de pedido (27/11).
+- **A parede que abriu sozinha em 30/11 AGUENTOU O QUINTO DIA:** `fonts.googleapis.com` **404**,
+  `fonts.gstatic.com` **404** (o host **atende**) e `cf.shopee.com.br` **200**. Parede que abre pode
+  fechar; esta não fechou.
+- **O canal da ilha, pedido DIRETO no endpoint que o `PROMPT.md` nomeia, sem passar por `/status`:**
+  `/wp-json/rodametria/v1/status` em **200**, `revisao` **150** = `manifest.json` **150**, `versao_sync`
+  **1.1.5**, `ultimo` `2026-12-02 10:16:59` — **o cron rodou dentro desta passada, um minuto depois da
+  reserva** —, **9 linhas de item dizendo `ok`** e o fecho declarando `9 aplicado(s), 6 aguardando
+  desembarque`: **a conta da 20.10 fecha em ZERO falha**, lida do fecho para baixo pela 20.8. As **11 URLs**
+  do `wp-sitemap-posts-page-1.xml` são as mesmas 11.
+- **O `6 aguardando desembarque` NÃO foi remedido, de propósito e com o motivo escrito:** a passada das
+  19h17Z de ontem o conferiu item por item e registrou que são exatamente os seis `dados` do manifest com
+  `publicar: false` (`constantes`, `veiculos`, `pecas`, `esquema-banco`, `consultas-de-produto`,
+  `anuncios-por-consulta`), banco de bancada que a ilha não serve por **desenho**. Relê-lo quinze horas
+  depois é o desperdício que a 20.16 nomeia.
+
+**NENHUM DEFEITO PARA A 18 FURAR A FILA.** A ilha está **sã**: serve, tem canal de pé, revisão do ar igual
+à do repositório e zero item falhado.
+
+**2) A FILA RELIDA CONTRA O DADO**, consulta por consulta em `dados/consultas-de-produto.json` e **nunca**
+deste cabeçalho — a 34.2 item 2 manda lê-la no dado e a seção 4 proíbe ler número velho como fato. O
+veredito **não mudou em nenhuma das 11**:
+
+| situação | n | quais |
+|---|---|---|
+| já é página no ar | **3** | `patinete elétrico` (246 mil), `bicicleta elétrica` (673 mil), `moto elétrica` (823 mil) — **as três conferidas no sitemap SERVIDO nesta passada** |
+| fechada por SERP `tomada`, `fecha_a_consulta: true` | **3** | `patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w` |
+| fechada pela **30.4** em favor da irmã | **2** | `bike elétrica` e `motos elétricas para adultos` (201 mil cada, as duas com `slug: null`) |
+| `nao-medida`, esperando o Chrome dele pela **30.8** | **2** | `patinete elétrico 1000w`, `scooter elétrica 1000w` |
+| com data pré-registrada que a **30.9** proíbe antecipar | **1** | `scooter elétrica` (301 mil), `nao_antes_de: 2026-12-11` na linha 316 do JSON |
+
+**11 DE 11 EXPLICADAS, ZERO ELEGÍVEL.** E **o teto da 21.4 não é a trava**: a semana começou em **30/11**
+e nasceu **zero** URL nela, logo as **três levas estão inteiras**. A fila está vazia por falta de consulta
+elegível, nunca por falta de vez.
+
+**3) UM despacho ALTA ATUALIZADO** em `dados/despachos.md`, **nunca um novo** (34.5), com a conta da 34.1
+em seis, as idades recontadas em 02/12, a sonda, a fila e o custo fora do foco. **E o título dele corrigido
+pela 20.7**, porque ele afirmava números que viraram o dia: a série de `CINCO` para `SEIS`, a *Pauta das
+ilhas* de 81 para 82 dias, a robometria de onze para doze e a clubedomosaico de doze para treze.
+
+**4) este fecho.  5) o sinal a ele.**
+
+### O QUE FOI CONFERIDO ANTES DE DIZER "NADA MUDOU" — a 20.16 item 2(b) manda procurar notícia de gesto
+
+- Entre o fecho das 19h2xZ de 01/12 (`56c5818`) e a reserva desta passada (`d3a32e4`) o `main` recebeu
+  **zero** commit além da própria reserva.
+- `MAOS-LOG.md` segue terminando no disparo de **30/11 às 14h21 BRT** (Bússola caçadora, nicho de PC
+  gamer — nenhuma SERP desta ilha), com as mesmas **11.604** linhas.
+- `find . -iname "*pauta*"` devolve **zero** arquivo no repositório inteiro; `grep -c "Pauta das ilhas"
+  MAOS-LOG.md` devolve **0**.
+- `git diff --stat` em `dados/despachos.md` na mesma janela veio **vazio**: nenhum despacho desta ilha
+  fechou.
+
+**Nenhum dos três gatilhos da 20.16 aconteceu. Não chegou notícia, e isso foi MEDIDO e não suposto.**
+
+### AS IDADES DOS CINCO GESTOS EM 02/12 — contadas da data de abertura, nunca digitadas
+
+| gesto | idade | aberto |
+|---|---|---|
+| `*.gov.br` e `*.leg.br` na lista de domínios permitidos da conta (ALTA) | **35 dias** | 28/10 |
+| abrir no Chrome dele as **duas** SERPs `nao-medida` (30.8) | **33 dias** | 30/10 |
+| `rodametria.com.br` nos domínios adicionais permitidos | **28 dias** | 04/11 |
+| os **5 links** do Mercado Livre da moto elétrica | **21 dias** | 11/11 |
+| rodar a rotina *Pauta das ilhas* nesta ilha (seção 17) | **NUNCA RODOU, em 82 dias** | 11/09 |
+| *(fora da conta de cinco, classe própria)* `deo.shopeemobile.com` | **5 dias** | 27/11 |
+
+**TRÊS das cinco passaram de um mês, e a mais velha de todas nunca foi tentada uma vez.**
+
+### O CUSTO FORA DO FOCO (34.4) — REMEDIDO NO AR NESTA PASSADA, PORQUE VIROU O DIA
+
+**A diferença de critério em relação a ontem vai dita para ninguém a ler como inconsistência:** a passada
+das 19h17Z de 01/12 **não** remediu estas duas condições, e tinha razão — eram três horas depois da
+medição anterior, e a 20.16 chama isso de desperdício. De ontem para hoje passaram **quinze horas e um dia
+de calendário**, e as duas idades **mudaram de número**. Medido agora, em seis comandos:
+
+- **robometria** — viva (home **200**, `/status` **98** = manifest **98**, `ultimo` `2026-12-02 10:04:55`).
+  Os **seis** itens de 20/11 seguem abertos há **12 DIAS**, **dois deles link de compra morto servido no
+  ar** (`xiaomi-b112-ch`, **primeiro** cartão de `/pecas/filtros/xiaomi/`, e `xiaomi-s40`). Pela **25.4**
+  link morto é defeito.
+- **clubedomosaico** — a de **maior tráfego da fábrica**. Serve **200**, `/status` **94** = manifest **94**,
+  **e o `ultimo` dela continua `2026-11-19 13:40:33`: o Sync não roda há 13 DIAS.** Repositório e ar estão
+  na mesma revisão, então **não há fila presa** — o que está parado é a **capacidade de entregar**:
+  conserto empurrado para lá não chegaria à tela.
+- **aquametria** — limpa (**200**, `/status` **138** = manifest **138**, `ultimo` `2026-12-02 10:07:27`).
+
+**ESTA EXECUÇÃO NÃO RESERVOU NENHUMA DAS TRÊS E NÃO VAI.** Sair do foco é decisão escrita do Raphael, pela
+**1.2** e pela **34.4**. Pegar outra ilha "porque esta estava travada" quebraria a 1.2 e tornaria inútil a
+reserva por commit da seção 1.
+
+### A PROPORÇÃO DA 31.1 FICA EM `1 EM 10`, com a causa ao lado pela 34.3
+
+Entrou esta (`não`) e saiu a de **27/11 16h16Z** da janela de dez; a de **30/11 16h17Z** (`sim`) segue
+dentro, na sétima posição. **Uma `sim` em dez, contra o piso de 7 em 10** — e pela **34.3** o número vai
+com a causa: **das nove `não`, as nove são trava humana.** Não sobrou na janela uma única execução em que
+esta fábrica pudesse ter escolhido diferente, e é isso que a 34.3 manda escrever para a **31.6** não abrir
+item de prioridade alta contra quem não podia fazer nada.
+
+### O QUE ESTA PASSADA NÃO FEZ — e é a metade que a 34.2 exige por escrito
+
+**ZERO** portão nasceu. **ZERO** régua, **ZERO** mutação, **ZERO** bancada e **ZERO** seção de contrato.
+`ferramentas/` não foi tocado e o `ARQUIPELAGO.md` não mudou em um byte. A 34.2 proíbe escrever método
+porque não havia tela, e esta é a **SÉTIMA** passada seguida a cumprir essa metade.
+
+### PRÓXIMO PASSO DESBLOQUEADO — E ELE NÃO É ESCOLHA DA FUNDAÇÃO (34.4): **NENHUM**
+
+Enquanto `foco.md` nomear a rodametria e nenhum dos cinco gestos for feito, a próxima execução que reservar
+esta ilha refaz os cinco passos da 34.2 **com a série em SETE**. As duas saídas são dele e estão no
+despacho como pergunta com número: **(a)** fazer os gestos que destravam a ilha em foco; **(b)** mudar o
+foco por decisão escrita, com o custo de cada lado na mesa.
+
+**A ÚNICA COISA QUE DESTRAVA TRABALHO AQUI SEM GESTO NENHUM É O CALENDÁRIO, E TEM DATA:** **11/12/2026**,
+quando a `scooter elétrica` (301 mil buscas/mês, slug `veiculos/scooter-eletrica` já reservado) pode ser
+remedida pela **30.9** — **faltam 9 dias**, e hoje esse número baixou de 10 para 9. E pela segunda metade
+da 30.9 ela pega **carona**: não é bloco sozinha.
+
+---
+
 ## 2026-12-01 19h17Z–19h2xZ — **TRAVADA POR GESTO HUMANO, SÉRIE `CINCO`, TERCEIRO FECHO CURTO DA 34.2 SEGUIDO. O FATO DO DIA É ARITMÉTICO: **01/12 TEVE CINCO JANELAS DE EXECUÇÃO E AS CINCO FECHARAM PELA MESMA CAUSA NÃO TÉCNICA** — UM DIA ÚTIL INTEIRO DE FÁBRICA CONTRA A TABELA DE GESTOS, E NENHUM DOS CINCO ANDOU. NADA FOI AO AR, E NADA PODIA**
 
 **A SÉRIE É CINCO, CONTADA PELA 34.1 E NÃO HERDADA.** Lida neste arquivo do mais novo para o mais velho e
