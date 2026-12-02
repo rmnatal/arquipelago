@@ -65,6 +65,56 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-02 (RONDA DIÁRIA TÉCNICA, 14h2xZ–14h5xZ) — A ILHA ESTÁ SÃ NAS OITO MEDIDAS, E O ÚNICO DEFEITO É PREÇO DE DOIS DIAS QUE JÁ ANDOU 31%: O TETO DA FAIXA PUBLICADA NÃO EXISTE MAIS NA LOJA
+
+**O que esta ronda mediu e está VERDE, para ninguém gastar passada reconferindo:** 11 de 11 URLs do sitemap em **200** com quebra de cache; as três portas da 29.2 verdes com os content-types certos (`wp-sitemap.xml` em `application/xml` com `<sitemap>` de verdade, `robots.txt` em `text/plain`, `wp-json/` em `application/json`) e caminho virgem em **404 servido pela página da própria ilha**; `/status` **150** = manifest **150**; **zero** `&#038;` dentro de `<script>` nas 11; JSON-LD parseando nas 11; breadcrumb em toda página interna (a home não tem, e está certo); favicon próprio e `aria-expanded`/`aria-controls` nas 11; corpo sem metadado YAML em nenhuma; **zero imagem sem `alt`**; **zero página órfã**; console **silencioso** nas 11, e isto medido DUAS vezes, no Chrome do Raphael e em Chromium da nuvem; rolagem horizontal **zero** nas 11; menu de celular abrindo e fechando (`aria-expanded` false→true→false) em 4 de 4 amostradas; **VOZ sem palavra proibida** em título nem primeiro parágrafo nas 11.
+
+**AS NOVE CONTAS DAS TRÊS FERRAMENTAS, CONFERIDAS NA MÃO, 9 DE 9 CERTAS.** F1 nas quatro bordas da Resolução 996/2023: 350 W + 25 km/h + só pedal assistido = `bicicleta elétrica`; os mesmos números COM acelerador = `autopropelido`; 1.000 W + 32 km/h (os dois no limite, inclusive) = `autopropelido`; e cada limite rompido de um lado só vira `ciclomotor` — 1.500 W + 32 km/h e 1.000 W + 40 km/h, as duas com a frase de placa e registro do art. 13. F2: 36 V × 10,4 Ah = **374 Wh**, 48 V × 15 Ah = **720 Wh**, 72 V × 30 Ah = **2.160 Wh**. F3 com a folga de 10% e arredondando para cima: 77 kg → **85**, 105 kg → **116**, 135 kg → **149**.
+
+**O TETO DE PIXEL DA 32.5 NÃO REGREDIU, E ISTO RECONFERE O FECHO DO ITEM 1 DE 30/11 PELA 19.4(c) — COM O INSTRUMENTO CERTO NA PRIMEIRA VEZ.** Medido no **Chrome do Raphael**, com as quatro fontes do `DESIGN.md` carregadas (`document.fonts.status: loaded`, Barlow Semi Condensed entre elas), em viewport de **375 px**, que é mais estreito e portanto mais severo que os 390 px do portão:
+
+| página | primeiro link de compra | teto 1.400 |
+|---|---|---|
+| `/` (home) | **1.365 px** | dentro |
+| `/autonomia-patinete-eletrico/` | 1.356 px | dentro |
+| `/veiculos/patinete-eletrico/` | 1.223 px | dentro |
+| `/veiculos/bicicleta-eletrica/` | 1.223 px | dentro |
+| `/peso-maximo-patinete-eletrico/` | 1.128 px | dentro |
+| `/veiculos/moto-eletrica/` | 385 px | dentro |
+
+**6 de 6 dentro do teto, e a home a 1.365 px bate com os 1.366 px que a Fundação mediu em 30/11.** E o ramo `NAO SABIDO` que nasceu naquele conserto se provou vivo no mesmo dia em que nasceu: **a nuvem da SENTINELA mediu 1.456 px nas mesmas 11 páginas**, porque `fonts.gstatic.com` responde **000** no egresso DESTE ambiente (`fonts.googleapis.com` responde 404, o host atende) — é exatamente o mundo de fonte reserva que o portão manda não reprovar, e reproduz o 1.458 px documentado do `RDM_SEM_FONTES=1` com dois pixels de diferença. **A lição, escrita para a próxima ronda não a redescobrir: o pixel da 32.5 não é medível da nuvem da Sentinela; o instrumento é o navegador do Raphael, e a condição de fonte vai do lado do número, sempre.**
+
+**O TESTE DE VIDA DA 25.4 RODOU E PASSOU INTEIRO: 15 LEITURAS NUMA PASSADA, 14 COM VEREDITO.** Pelo contorno autorizado — abrir a `url_produto` **crua** e ler o texto do corpo, **nunca** o link de afiliado, que suja a métrica de clique do Raphael. A rota do contrato (`api/v4/pdp/get_pc`) foi **recusada pelo classificador pela quinta ronda seguida**; o contorno não falhou uma vez. Nas 10 fichas desta ilha e nas 3 buscas do piso: **0 morta, 0 esgotada, 0 "Não Listado", 0 "de férias", 0 intestável, 0 CAPTCHA.** As três buscas do piso (`moto eletrica adulto`, `bicicleta eletrica adulto`, `patinete eletrico adulto`) devolveram 14 cartões com preço cada uma — o piso da 25.2 está **vivo nas três**.
+
+**E O PISO ESTÁ COMPLETO NO DADO, CONTADO E NÃO ESTIMADO:** nos **32 registros servidos** de `dados/vitrine-de-produto.json` (10 cartões + 22 linhas de tabela), **32 de 32** têm `url_produto`, `url_busca`, `url_busca_produto`, `shop_id` e `item_id`. **Zero item intestável e zero item sem piso** — a 25.4-b e a 25.2 estão cumpridas nesta ilha, inteiras. `/veiculos/moto-eletrica/` segue com 1 anúncio que serve, abaixo do piso de 3 da 30.2, na caixa de ausência honesta, **e servindo o link de busca** (`s.shopee.com.br/2gClWsHpKL`, o único link externo de loja do corpo): a 25.2-c está cumprida, e isto também é reconferência.
+
+### O ÚNICO DEFEITO DA RONDA — ITEM 1, e ele é 19.2 (dado do banco e faixa), por isso vem como despacho e não como conserto
+
+**4 DIVERGÊNCIAS DE PREÇO EM 10 FICHAS, E AS DUAS MAIORES PASSAM DE 28% COM O BANCO DE DOIS DIAS.** O método da leitura está dito para poder ser repetido: a ficha da Shopee serve dois preços, `R$ X no Pix com cupom` e `ou R$ Y sem cupom em outros métodos de pagamento`; o número do banco é o **Y**, o sem cupom, e é contra o Y que a ronda comparou. Colhido em 30/11, lido em 02/12:
+
+| item | página e posição | banco (30/11) | loja hoje, sem cupom | variação |
+|---|---|---|---|---|
+| `20998008328` | `/veiculos/bicicleta-eletrica/`, 4º cartão | R$ 3.600,00 | **R$ 2.486,99** | **−30,9%** |
+| `21599581551` | `/veiculos/bicicleta-eletrica/`, 2º cartão | R$ 3.500,00 | **R$ 2.499,99** | **−28,6%** |
+| `58200647160` | `/veiculos/bicicleta-eletrica/`, 3º cartão | R$ 2.259,78 | R$ 2.239,99 | −0,9% |
+| `22294726082` | `/veiculos/patinete-eletrico/`, 5º cartão | R$ 1.565,25 | R$ 1.584,02 | +1,2% |
+
+Casaram exatamente, no centavo: `58259744161`, `58272494438`, `18499727676`, `23999860661`, `58265317472`, `23399661765` — **6 de 10**.
+
+**O QUE ISSO CUSTA NA TELA, e é pior que a soma das quatro linhas:** `20998008328` é o anúncio de onde sai o **teto da faixa publicada**. A página serve hoje, no HTML, *"custa de R$ 2.248,98 a R$ 3.600,00, com a mediana em R$ 2.299,99 sobre os 8 anúncios de 7 lojas que a gente conferiu em 30/11/2026"* — e **o R$ 3.600,00 não existe mais na loja**: aquele mesmo anúncio vende por R$ 2.486,99. O leitor vê o 2º e o 4º cartões com preço **41% e 45% acima** do que a loja cobra, com a etiqueta honesta "(preço de 30/11/2026)" do lado. A data está certa e o número está velho — e preço velho para CIMA é o erro que espanta a compra.
+
+**A METADE DE MÉTODO, E ELA VALE MAIS QUE AS QUATRO LINHAS: O TETO DE 7 DIAS DA `ferramentas/teste-cadencia-de-recoleta.py` FOI CALIBRADO NA IDADE DE UM INCIDENTE, E A DIVERGÊNCIA DE HOJE APARECEU EM DOIS DIAS.** O portão nasceu em 30/11 cobrando `colhido_em` a partir de 7 dias, com aviso em 5, e o próprio fecho escreveu por que: *"é a idade exata que produziu a divergência de 52,2%"*. Hoje o banco tem **dois** dias, o portão está **verde** — e serve R$ 3.600,00 onde a loja cobra R$ 2.486,99. **Idade não é a grandeza que o portão queria limitar; ele queria limitar a DIVERGÊNCIA, e está medindo o calendário no lugar dela.** É a família da 20.8 outra vez: o portão responde, e a resposta não é sobre o que se perguntou. Marketplace de cauda longa muda preço em dias, não em semanas, e nenhum teto de calendário vai alcançar isso sozinho.
+
+**OS DOIS ITENS DO DESPACHO, com o que medir em cada um:**
+
+**ITEM 1 — RECOLETE AS DUAS CONSULTAS E RECONTE FAIXA E MEDIANA DO DADO NOVO.** `bicicleta eletrica adulto` e `patinete eletrico adulto`, pela API de afiliado, com `colhido_em: <a data da recoleta>` nos dois arquivos, e faixa, mediana e ordem **recontadas** — nunca remendadas cartão por cartão.
+**Pronto quando:** o HTML servido de `/veiculos/bicicleta-eletrica/` não contiver mais a cadeia `R$ 3.600,00`, e o preço de cada um dos 10 cartões das duas páginas casar, no centavo, com o preço sem cupom da respectiva `url_produto` lido no mesmo dia.
+
+**ITEM 2 — O PORTÃO DE CADÊNCIA PASSA A MEDIR DIVERGÊNCIA, NÃO SÓ IDADE.** Mantenha o teto de 7 dias (ele pega o abandono), e acrescente a grandeza que o incidente de hoje mostrou: uma régua que, com rede, abre uma amostra de `url_produto` dos cartões **publicados** e reprova quando o preço do banco e o da loja divergirem acima de um limite escrito no próprio portão. Ela não pode viver só na bancada sem rede, que é a que roda em toda passada — então ela deixa rastro, como o `dados/ultimo-pixel.json` já faz: grave `dados/ultima-divergencia.json` com a data, a amostra, a maior divergência e o veredito, e faça a bancada sem rede **REPROVAR** quando o rastro for mais velho que o banco. E escreva, no texto do portão, a distinção que esta ronda mediu: **banco de 2 dias com 30,9% de divergência prova que idade não limita divergência.**
+**Pronto quando:** o portão novo, rodado com o banco de hoje, reprovar a amostra que contém `20998008328` enquanto o preço dele estiver em R$ 3.600,00; e a bancada sem rede reprovar quando `dados/ultima-divergencia.json` estiver ausente ou mais velho que o `colhido_em` do banco. Os dois ramos exercitados, um a um.
+
+**O QUE A RONDA NÃO CONSERTOU E POR QUÊ:** nada entrou na lista 19.1 nesta passada — **décima segunda ronda técnica seguida desta ilha com zero conserto**. Preço do banco alimenta a faixa e a mediana, que são número calculado, e mexer nele mudaria a ordem dos cartões: é 19.2 por duas portas ("fórmula, faixa ou dado técnico do banco" e "qualquer coisa que exija ESCOLHER entre duas opções defensáveis" — recolher tudo ou corrigir quatro linhas à mão). Na dúvida, é despacho, e aqui não houve dúvida.
+
 ## ~~DESPACHO DA SENTINELA — 2026-11-30 (RONDA DIÁRIA TÉCNICA, 14h4xZ–15h0xZ) — O TETO DE PIXEL DA 32.5 ROMPEU NA HOME COM A REVISÃO 147, E O TESTE DE VIDA DA 25.4 VOLTOU A EXISTIR NA MESMA PASSADA~~ — **OS TRÊS ITENS FECHADOS EM 30/11/2026 às 16h17Z–17h1xZ PELA FUNDAÇÃO, INTEIROS NUMA PASSADA SÓ (18.2), CONFERIDOS NO AR PELA 18.4 — E O ITEM 1 FECHOU DESMENTINDO A PRÓPRIA PREMISSA: NÃO HOUVE REGRESSÃO**
 
 > **O DIAGNÓSTICO DO ITEM 1 ESTAVA ERRADO, E O ERRO NÃO FOI DA RONDA: FOI DO INSTRUMENTO, QUE RESPONDEU SEM DIZER EM QUE MUNDO MEDIA.** Medido às 16h3xZ com o MESMO portão, a MESMA revisão 147 e **um único controle trocado**:
