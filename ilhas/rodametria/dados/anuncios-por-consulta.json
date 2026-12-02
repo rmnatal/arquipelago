@@ -2,7 +2,7 @@
  "id": "anuncios-por-consulta",
  "ilha": "rodametria",
  "bloco": "5b",
- "gerado_em": "2026-11-30",
+ "gerado_em": "2026-12-02",
  "gerado_por": "ferramentas/coletar-por-consulta.py",
  "o_que_este_arquivo_e": "O dado COMERCIAL das consultas de produto da secao 30: os anuncios lidos na Open API de afiliados da Shopee, com o veredito da regua de relevancia por anuncio, a escada de chaves medida, o numero proprio contado e a contagem do rotulo de potencia. Dado TECNICO nao entra aqui: titulo de anuncio e nivel 6 e o `niveis_minimos_por_campo` do esquema exige nivel 5 ou melhor em watt, velocidade, acelerador e carga maxima.",
  "abre_o_portao_NAO_e_o_mesmo_que_publica": "`abre_o_portao_da_30_2` diz que a consulta tem tres anuncios que servem COM link de afiliado e um numero proprio contado. Quem decide se a pagina nasce e a declaracao (`publicar_declarado`) mais este portao, os dois.",
@@ -13,7 +13,7 @@
    "consulta": "bicicleta elétrica",
    "slug": "veiculos/bicicleta-eletrica",
    "publicar_declarado": true,
-   "colhido_em": "2026-11-30",
+   "colhido_em": "2026-12-02",
    "canal": "API de afiliado da Shopee (productOfferV2), credencial no ambiente",
    "chave_escolhida": "bicicleta eletrica adulto",
    "degrau_escolhido": 1,
@@ -25,7 +25,7 @@
      "ofertas_que_servem": 8,
      "ofertas_que_entram": 8,
      "alcancou_o_piso": true,
-     "medido_em": "2026-11-30"
+     "medido_em": "2026-12-02"
     }
    ],
    "resumo": {
@@ -40,19 +40,19 @@
     "abre_o_portao_da_30_2": true,
     "numero_proprio_pedido": "faixa_de_preco",
     "numero_proprio": {
-     "de": 2248.98,
-     "ate": 3600.0,
+     "de": 2239.99,
+     "ate": 2499.99,
      "mediana": 2299.99,
      "sobre_quantas_ofertas": 8
     },
     "motivo_sem_numero_proprio": null,
     "contagem_de_rotulo_de_potencia": {
-     "sem_watt": 6,
-     "watt_sem_rotulo": 2,
+     "sem_watt": 7,
+     "watt_sem_rotulo": 1,
      "nominal": 0,
      "pico": 0,
      "os_dois": 0,
-     "declaram_watt": 2,
+     "declaram_watt": 1,
      "dizem_qual_watt": 0
     },
     "ofertas_aposentadas_nesta_coleta": 0,
@@ -78,7 +78,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -103,7 +103,7 @@
       "altura": 1024,
       "alt": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Lítio",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -113,7 +113,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "bicicletaeletrica",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -125,7 +125,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 58259744161,
@@ -143,7 +143,7 @@
       "altura": 800,
       "alt": "Bicicleta elétrica dobrável para adultos NUDA, pedal tripulado, compras ao ar livre, viagem",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -153,7 +153,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "bicicletaeletrica",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -165,13 +165,13 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 51969986515,
      "shop_id": 1937402412,
      "titulo": "IEM Capacete De Segurança Para Bicicleta , Masculino E Feminino , Adulto , Crianças , Desenho Animado , Elétrica , Motoc",
-     "preco": 85.43,
+     "preco": 86.92,
      "moeda": "BRL",
      "loja": "IEM.BR",
      "nota": "0",
@@ -185,7 +185,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -218,7 +218,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -247,7 +247,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -278,7 +278,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -305,7 +305,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -322,7 +322,7 @@
      "item_id": 24893502433,
      "shop_id": 1346312028,
      "titulo": "Capacete De Bicicleta Seguro E Confortável Adulto Leve Com Óculos Para Motocicleta Veículo Elétrico Mountain Bike",
-     "preco": 124.86,
+     "preco": 124.87,
      "moeda": "BRL",
      "loja": "Wanhe Outdoor Center",
      "nota": "4.2",
@@ -338,7 +338,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -355,7 +355,7 @@
      "item_id": 21599581551,
      "shop_id": 1373244943,
      "titulo": "Bicicleta elétrica dobrável NIUDA para adultos, ideal para viagens e deslocamentos diários.",
-     "preco": 3500.0,
+     "preco": 2499.99,
      "moeda": "BRL",
      "loja": "3B LOJA",
      "nota": "4.7",
@@ -369,7 +369,7 @@
       "altura": 800,
       "alt": "Bicicleta elétrica dobrável NIUDA para adultos, ideal para viagens e deslocamentos diários.",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -379,7 +379,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "bicicletaeletrica",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -391,17 +391,17 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 20998008328,
      "shop_id": 1392831928,
      "titulo": "Bicicleta elétrica dobrável para adultos, pedal tripulado, compras ao ar livre, viagem",
-     "preco": 3600.0,
+     "preco": 2486.99,
      "moeda": "BRL",
      "loja": "Boa sorte vem",
      "nota": "4.7",
-     "vendas": 2,
+     "vendas": 1,
      "tipo_de_loja": [
       2
      ],
@@ -411,7 +411,7 @@
       "altura": 727,
       "alt": "Bicicleta elétrica dobrável para adultos, pedal tripulado, compras ao ar livre, viagem",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -421,7 +421,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "bicicletaeletrica",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -433,7 +433,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 28691724801,
@@ -455,7 +455,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -467,6 +467,46 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt"
+    },
+    {
+     "item_id": 22295188137,
+     "shop_id": 1800811941,
+     "titulo": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Lítio",
+     "preco": 2299.99,
+     "moeda": "BRL",
+     "loja": "3G MAX",
+     "nota": "4",
+     "vendas": 4,
+     "tipo_de_loja": [],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/br-11134207-820lr-muvpvz3vq7lsde",
+      "largura": 1024,
+      "altura": 1024,
+      "alt": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Lítio",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-02",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/1800811941/22295188137",
+     "url_afiliado": "https://s.shopee.com.br/4VepDIFkw3",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "bicicletaeletrica",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-02",
+     "chave_que_achou": "bicicleta eletrica adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "bicicleta",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "sem_watt",
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 58215248915,
@@ -486,7 +526,7 @@
       "altura": 1024,
       "alt": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Lítio",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -496,7 +536,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "bicicletaeletrica",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -508,7 +548,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 57769731299,
@@ -528,7 +568,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -559,7 +599,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -590,7 +630,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -621,7 +661,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -634,11 +674,11 @@
      "item_id": 58200647160,
      "shop_id": 1120912863,
      "titulo": "Bicicleta Elétrica Dobrável para Adultos com Pedalada Assistida e Suporte de Celular com Carregamento  Pepe_Shop",
-     "preco": 2259.78,
+     "preco": 2239.99,
      "moeda": "BRL",
      "loja": "Pepe_Shop",
      "nota": "4.7",
-     "vendas": 5,
+     "vendas": 4,
      "tipo_de_loja": [],
      "imagem": {
       "url": "https://cf.shopee.com.br/file/sg-11134201-82594-mvnzcr8nxd6sc0",
@@ -646,7 +686,7 @@
       "altura": 1024,
       "alt": "Bicicleta Elétrica Dobrável para Adultos com Pedalada Assistida e Suporte de Celular com Carregamento  Pepe_Shop",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -656,7 +696,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "bicicletaeletrica",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -668,13 +708,13 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 22694816995,
      "shop_id": 1120912863,
      "titulo": "Bicicleta Elétrica Dobrável NUDA 400W Motor Potente Para Adultos Mobilidade Urbana Trabalho e Compras",
-     "preco": 2259.99,
+     "preco": 2239.99,
      "moeda": "BRL",
      "loja": "Pepe_Shop",
      "nota": "4.7",
@@ -686,7 +726,7 @@
       "altura": 1024,
       "alt": "Bicicleta Elétrica Dobrável NUDA 400W Motor Potente Para Adultos Mobilidade Urbana Trabalho e Compras",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -696,7 +736,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "bicicletaeletrica",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "bicicleta eletrica adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -708,47 +748,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
-    },
-    {
-     "item_id": 58272494438,
-     "shop_id": 1809798832,
-     "titulo": "Bicicleta Elétrica Dobrável Adulto 400W 48V Alta Autonomia Pedal Assistido Display LED Suporta 160kg",
-     "preco": 2248.98,
-     "moeda": "BRL",
-     "loja": "PandaImport Store",
-     "nota": "0",
-     "vendas": 0,
-     "tipo_de_loja": [],
-     "imagem": {
-      "url": "https://cf.shopee.com.br/file/sg-11134201-8259r-mv8rr7979dl674",
-      "largura": 1024,
-      "altura": 1024,
-      "alt": "Bicicleta Elétrica Dobrável Adulto 400W 48V Alta Autonomia Pedal Assistido Display LED Suporta 160kg",
-      "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
-      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
-     },
-     "motivo_sem_imagem": null,
-     "url_produto": "https://shopee.com.br/product/1809798832/58272494438",
-     "url_afiliado": "https://s.shopee.com.br/AKcYybERcT",
-     "motivo_sem_link": null,
-     "sub_id_1": "rodametria",
-     "sub_id_2": "bicicletaeletrica",
-     "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
-     "chave_que_achou": "bicicleta eletrica adulto",
-     "degrau_da_escada": 1,
-     "serve": true,
-     "recusado_por": null,
-     "exigencia_que_faltou": null,
-     "exigencias_atendidas": [
-      "bicicleta",
-      "eletric",
-      "adulto"
-     ],
-     "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     }
    ],
    "piso_da_busca": {
@@ -1435,7 +1435,7 @@
    "consulta": "patinete elétrico",
    "slug": "veiculos/patinete-eletrico",
    "publicar_declarado": true,
-   "colhido_em": "2026-11-30",
+   "colhido_em": "2026-12-02",
    "canal": "API de afiliado da Shopee (productOfferV2), credencial no ambiente",
    "chave_escolhida": "patinete eletrico adulto",
    "degrau_escolhido": 1,
@@ -1444,39 +1444,38 @@
      "degrau": 1,
      "chave": "patinete eletrico adulto",
      "ofertas_lidas": 20,
-     "ofertas_que_servem": 15,
-     "ofertas_que_entram": 14,
+     "ofertas_que_servem": 16,
+     "ofertas_que_entram": 15,
      "alcancou_o_piso": true,
-     "medido_em": "2026-11-30"
+     "medido_em": "2026-12-02"
     }
    ],
    "resumo": {
     "ofertas_lidas": 20,
-    "ofertas_que_servem": 14,
-    "ofertas_recusadas": 5,
+    "ofertas_que_servem": 15,
+    "ofertas_recusadas": 4,
     "recusas_por_causa": {
      "fora_da_familia": 2,
      "outro_veiculo": 1,
-     "brinquedo": 1,
      "sem_qualificador": 1
     },
-    "ofertas_com_link_de_afiliado": 14,
+    "ofertas_com_link_de_afiliado": 15,
     "abre_o_portao_da_30_2": true,
     "numero_proprio_pedido": "faixa_de_preco",
     "numero_proprio": {
      "de": 1297.13,
      "ate": 2699.0,
      "mediana": 1799.0,
-     "sobre_quantas_ofertas": 14
+     "sobre_quantas_ofertas": 15
     },
     "motivo_sem_numero_proprio": null,
     "contagem_de_rotulo_de_potencia": {
      "sem_watt": 1,
-     "watt_sem_rotulo": 13,
+     "watt_sem_rotulo": 14,
      "nominal": 0,
      "pico": 0,
      "os_dois": 0,
-     "declaram_watt": 13,
+     "declaram_watt": 14,
      "dizem_qual_watt": 0
     },
     "ofertas_aposentadas_nesta_coleta": 1,
@@ -1500,7 +1499,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto 350W 36V | Dobrável 30km/h com Bluetooth, LED Alta Potência",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1510,7 +1509,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1522,13 +1521,13 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 22294726082,
      "shop_id": 945531325,
      "titulo": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg",
-     "preco": 1565.25,
+     "preco": 1584.02,
      "moeda": "BRL",
      "loja": "Auto Home Shop",
      "nota": "5",
@@ -1542,7 +1541,7 @@
       "altura": 500,
       "alt": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1552,7 +1551,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1564,7 +1563,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 20499088152,
@@ -1584,7 +1583,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -1611,7 +1610,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1621,7 +1620,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1633,7 +1632,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 58268853999,
@@ -1653,7 +1652,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -1684,7 +1683,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto,potência 500w Até 140kg Dobrável E Patinete Eletrico Dobrável Controle Via Aplicativo Bluetooth",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1694,7 +1693,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1706,7 +1705,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 22899142088,
@@ -1724,7 +1723,7 @@
       "altura": 1000,
       "alt": "Patinete Elétrico Scooter 350W Adulto Alta Velocidade Bateria Longa Suporta 150kg",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1734,7 +1733,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1746,7 +1745,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 23099370902,
@@ -1766,7 +1765,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -1791,7 +1790,7 @@
       "altura": 1024,
       "alt": "Patinete Scooter Elétrico Dobrável 350W Portátil 30km/h Leve Portátil Adulto",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1801,7 +1800,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1813,7 +1812,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 58208141735,
@@ -1833,7 +1832,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Importway 150W Dobrável IWPEL150 Até 14km/h Adulto Preto",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1843,7 +1842,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1855,38 +1854,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
-    },
-    {
-     "item_id": 58270489911,
-     "shop_id": 325819390,
-     "titulo": "Patinete Elétrico Dobrável Bateria Carregador Bivolt 24v Dobrável Preto Crianças, adolescentes e adultos até 70kg",
-     "preco": 949.9,
-     "moeda": "BRL",
-     "loja": "Shopix Brasil ",
-     "nota": "0",
-     "vendas": 0,
-     "tipo_de_loja": [],
-     "imagem": null,
-     "motivo_sem_imagem": "anuncio recusado: foto nao e medida para quem nao serve",
-     "url_produto": "https://shopee.com.br/product/325819390/58270489911",
-     "url_afiliado": null,
-     "motivo_sem_link": "anuncio recusado: link nao e gerado para quem nao serve",
-     "sub_id_1": "rodametria",
-     "sub_id_2": null,
-     "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
-     "chave_que_achou": "patinete eletrico adulto",
-     "degrau_da_escada": 1,
-     "serve": false,
-     "recusado_por": "brinquedo",
-     "exigencia_que_faltou": "criancas",
-     "exigencias_atendidas": [
-      "patinete",
-      "eletric",
-      "adulto"
-     ],
-     "rotulo_de_potencia": "sem_watt"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 58265317472,
@@ -1904,7 +1872,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motorizado Até 30Km/h Até 100Kl Nakassaki",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1914,7 +1882,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1926,13 +1894,13 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 21797970759,
      "shop_id": 1143387482,
      "titulo": "Patinete Elétrico 350w 10ah 120kg Autonomia 30km Dobravel Preto",
-     "preco": 1297.24,
+     "preco": 1308.3,
      "moeda": "BRL",
      "loja": "masterferramenta",
      "nota": "0",
@@ -1946,7 +1914,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -1976,7 +1944,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobravel Com Bluetooth Com Bolsa",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -1986,7 +1954,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -1998,7 +1966,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 58272768414,
@@ -2016,7 +1984,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Safe Drop Go-x06 250w Dobrável Adulto Preto",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -2026,7 +1994,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -2038,7 +2006,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 47105435520,
@@ -2058,7 +2026,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Dobrável Adulto Keen Scooter Conectividade Bluetooth 350w",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -2068,7 +2036,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -2080,7 +2048,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 23999860661,
@@ -2100,7 +2068,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto Dobrável 23km/h Autonomia 25km com Aplicativo Suporta até 120kg",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -2110,7 +2078,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -2122,7 +2090,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 18499727676,
@@ -2142,7 +2110,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto 550W 36V, Bateria 7.5AH, 40km Alcance, Suporta 150kg, Bluetooth, Portátil, Rodas 17",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -2152,7 +2120,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -2164,7 +2132,49 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
+    },
+    {
+     "item_id": 23994917531,
+     "shop_id": 946220316,
+     "titulo": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
+     "preco": 1695.92,
+     "moeda": "BRL",
+     "loja": "BJ Magazine SC",
+     "nota": "0",
+     "vendas": 0,
+     "tipo_de_loja": [
+      1
+     ],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/sg-11134201-81zul-mmsxakhtphxe12",
+      "largura": 500,
+      "altura": 500,
+      "alt": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-02",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/946220316/23994917531",
+     "url_afiliado": "https://s.shopee.com.br/907EZdnnz5",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "patineteeletrico",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-02",
+     "chave_que_achou": "patinete eletrico adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "patinete",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-02"
     },
     {
      "item_id": 58259203469,
@@ -2184,7 +2194,7 @@
       "altura": 800,
       "alt": "Patinete Elétrico Adulto 650W Scooter Dobrável Suporta 150Kg COM AMORTECEDOR",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-11-30",
+      "coletado_em": "2026-12-02",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -2194,7 +2204,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-11-30",
+     "coletado_em": "2026-12-02",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -2206,7 +2216,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-11-30"
+     "url_afiliado_gerada_em": "2026-12-02"
     }
    ],
    "anuncios_aposentados": [
