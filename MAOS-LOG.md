@@ -11669,3 +11669,64 @@ TOTAL DO COMMIT: 4 arquivos, 95 linhas acrescentadas, 43 removidas
 **O que eu NÃO fiz, pela regra das mãos.** Não reformatei nem corrigi nada do texto recebido, mesmo onde o conteúdo fala de defeito. Não reservei ilha, não escrevi `executando_desde` nem toquei em cabeçalho de estado além da linha `ultima_ronda` que a instrução mandou substituir. Não executei bloco de fila de ilha nenhuma, não recoletei consulta, não mexi na `ferramentas/teste-cadencia-de-recoleta.py` nem criei `dados/ultima-divergencia.json` — os dois itens do despacho são trabalho da Fundação, e as mãos só gravaram o despacho. Não mexi em arquivo que a instrução não nomeou, fora este log, que é obrigatório. Não publiquei nada, não marquei `publicar: true`, não acionei Sync, não verifiquei site nenhum, não criei conta em plataforma nenhuma e não li o `ARQUIPELAGO.md` para decidir coisa alguma: a decisão veio inteira na instrução do disparo.
 
 **Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.604** para **11.671** linhas, com `git diff --numstat` nele dando `67	0` — **67 linhas acrescentadas, zero removida**, sem nenhuma seção de disparo anterior apagada, reescrita ou resumida — append puro no fim do arquivo. O log vai num commit próprio, logo depois do commit do trabalho, porque o hash `819b96d` só existia depois de o trabalho estar confirmado em `origin/main`.
+
+## DISPARO — 2026-12-02, 16h58 (horário de Brasília) (19h58 UTC)
+
+**O que a instrução mandou.** Para cada ilha em `[rodametria robometria aquametria clubedomosaico]`: rodar `python3 ferramentas/search-console.py <ilha> 2>&1 | grep -v '^\[notice\]\|WARNING: Running pip'` e gravar a saída INTEIRA em `ilhas/<ilha>/dados/search-console-2026-12-02.md` (criando a pasta se faltasse), conferir `grep -c PRIVATE` = 0 em cada arquivo (e, se não fosse 0, apagar e responder "vazou"), commitar com a mensagem `Leitura Search Console pela nuvem — 2026-12-02`, dar `git push origin HEAD:main` e confirmar com `git log -1 origin/main`. A instrução proibia imprimir, gravar ou commitar o valor de `GOOGLE_SA_B64`, e isso foi respeitado: a credencial nunca saiu da variável de ambiente, não aparece em nenhum arquivo deste commit e não foi ecoada em comando nenhum (a única checagem feita sobre ela foi o comprimento, 3156 caracteres, sem exibir conteúdo).
+
+**Checagem de assunto, antes do `git fetch`.** Leitura da Search Console das ilhas é assunto do Arquipélago. As quatro pastas `ilhas/<ilha>/dados` já existiam no `main` (nenhuma precisou ser criada), e `ilhas/rodametria` existe no repositório — o commit que estava na ponta do `main` quando este disparo começou (`b3c9b2b`) é da própria rodametria. Nada de outro projeto entrou neste disparo.
+
+```
+$ git status --porcelain
+(vazio — nada fora do commit, nada pendente)
+```
+
+```
+$ git diff --stat
+(vazio — tudo o que mudou está commitado)
+
+$ git show --numstat --format= origin/main
+74	0	ilhas/aquametria/dados/search-console-2026-12-02.md
+72	0	ilhas/clubedomosaico/dados/search-console-2026-12-02.md
+30	0	ilhas/robometria/dados/search-console-2026-12-02.md
+20	0	ilhas/rodametria/dados/search-console-2026-12-02.md
+```
+
+```
+HASH DO COMMIT QUE FOI AO main:
+171dda904853555b5608b1b33c3809f622c111d2
+confirmado em origin/main por `git fetch origin main && git log -1 origin/main`:
+171dda9 Leitura Search Console pela nuvem — 2026-12-02
+```
+
+**A CONTAGEM DO QUE MUDOU, CONFERIDA RELENDO OS ARQUIVOS DEPOIS DE GRAVAR — nunca pelo que eu achava que havia escrito:**
+
+```
+ilhas/rodametria/dados/search-console-2026-12-02.md       20 linhas,  1.712 bytes; grep -c PRIVATE = 0
+ilhas/robometria/dados/search-console-2026-12-02.md       30 linhas,  1.655 bytes; grep -c PRIVATE = 0
+ilhas/aquametria/dados/search-console-2026-12-02.md       74 linhas,  4.886 bytes; grep -c PRIVATE = 0
+ilhas/clubedomosaico/dados/search-console-2026-12-02.md   72 linhas,  4.281 bytes; grep -c PRIVATE = 0
+TOTAL DO COMMIT: 4 arquivos novos, 196 linhas acrescentadas, 0 removida, 12.534 bytes
+```
+
+Além do `PRIVATE`, um `grep -ril 'BEGIN RSA\|BEGIN PRIVATE\|service_account\|GOOGLE_SA'` nos quatro arquivos não casou com nenhum. Nenhum arquivo foi apagado e a resposta não é "vazou".
+
+**UM DOS QUATRO FALHOU, E O ARQUIVO DELE É A FALHA.** A clubedomosaico não produziu leitura nenhuma: o script rodou por volta de treze minutos e morreu na URL Inspection, de modo que o arquivo `ilhas/clubedomosaico/dados/search-console-2026-12-02.md` tem 72 linhas de *traceback* e zero linha de markdown — nenhum total de propriedade, nenhuma linha de indexação, nenhuma linha de posição. A cauda do erro, como entrou no arquivo:
+
+```
+File "/home/user/arquipelago/ferramentas/search-console.py", line 561, in main
+  ins = sess.post(f"{API}/v1/urlInspection/index:inspect",
+...
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=120)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=120)
+```
+
+Isso é timeout de leitura de UMA chamada da `urlInspection/index:inspect` (120s), não erro de credencial e não erro de permissão: as outras três ilhas autenticaram e responderam com a mesma credencial, no mesmo disparo. O `search-console.py` não tem repetição nessa chamada — uma chamada que estoura o tempo derruba a leitura inteira da ilha, inclusive as partes que já tinham sido lidas com sucesso antes dela. Quem for consertar isso é a Fundação; as mãos só registram. **Eu NÃO repeti o comando por conta própria:** a instrução mandava rodar uma vez e gravar a saída inteira, e foi o que está gravado — o arquivo no `main` é fiel ao que aconteceu, não a uma segunda tentativa que a instrução não pediu.
+
+As três leituras que saíram inteiras, para quem for ler o log antes dos arquivos: rodametria **0 clique, 0 impressão** (e o sitemap não foi lido — os dois caminhos tentados bateram em `403 Forbidden` do proxy do ambiente, que não tem regra para `rodametria.com.br`); robometria **0 clique, 8 impressões**, posição média 6.0, 10 de 14 URLs do sitemap indexadas; aquametria **1 clique, 344 impressões**, CTR 0.3%, posição média 6.3.
+
+**O que eu NÃO fiz, pela regra das mãos.** Não reformatei, não resumi nem "melhorei" saída nenhuma — nem a da clubedomosaico, que é um traceback feio e entrou byte a byte como veio. Não repeti chamada, não mexi no `ferramentas/search-console.py`, não reservei ilha, não escrevi `executando_desde` nem toquei em cabeçalho de estado, não atualizei `dados/indexacao.md`, `dados/posicoes.md`, `ESTADO.md`, `PROMPT.md` nem `dados/PAINEL.md` de ilha nenhuma — a instrução nomeou os quatro arquivos `search-console-2026-12-02.md` e só eles foram escritos, fora este log, que é obrigatório. Não executei bloco de fila, não publiquei nada, não marquei `publicar: true`, não acionei Sync, não verifiquei site nenhum, não criei conta em plataforma nenhuma e não li o `ARQUIPELAGO.md` para decidir coisa alguma.
+
+**Sobre o push.** O primeiro `git push origin HEAD:main` foi recusado por não-fast-forward (o `main` tinha andado de `b3c9b2b` para `b0c9486` enquanto as leituras rodavam). `git fetch origin main && git rebase origin/main` passou limpo e o segundo push entrou: `b0c9486..171dda9 HEAD -> main`. Nenhum force push, nenhum PR foi necessário.
+
+**Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.671** para **11.732** linhas, com `git diff --numstat` nele dando `61	0` — **61 linhas acrescentadas, zero removida** (esta frase, contada depois de gravada, inclui a si mesma), sem nenhuma seção de disparo anterior apagada, reescrita ou resumida: append puro no fim do arquivo. O log vai num commit próprio, depois do commit do trabalho, porque o hash `171dda9` só existia depois de o trabalho estar confirmado em `origin/main`.
