@@ -61,12 +61,13 @@ ultima_execucao: 2026-12-01T19:23Z   # TRAVADA POR GESTO HUMANO, SOB A 34.2: A S
                          # 13h16Z; a de 30/11 16h17Z (`sim`) segue dentro. Das nove `nao`, as nove sao
                          # TRAVA HUMANA (34.3).
                          # A HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 19h17Z (commit 3900c0a), aceita de PRIMEIRA — pela 1.1, `executando_desde:
-                         # null` no estado vindo do main ja prova que nenhum bloco da Fundacao estava em
-                         # andamento, sem precisar do git. RENOVAR nao foi preciso: o fecho da 34.2 e
-                         # curto e saiu dentro da mesma janela de 40 minutos.
-                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
+executando_desde: 2026-12-02T10:16Z   # RESERVA desta execucao (passo 5 da secao 1, via
+                         # 1.2 item 2: a ilha e esta porque foco.md a nomeia, nao por rotacao).
+                         # Aceita de PRIMEIRA: o estado vindo do main trazia
+                         # `executando_desde: null`, e pela 1.1 isso JA prova que nenhum bloco da
+                         # Fundacao estava em andamento, sem precisar consultar o git. A hora saiu
+                         # do `date -u` na mesma linha que a grava.
+                         # Comentario da reserva anterior substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-01   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 as 19h1xZ desta
                              # passada. O canal foi pedido DIRETO no endpoint desta ilha, que esta no
