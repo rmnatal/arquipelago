@@ -1,0 +1,241 @@
+{
+ "id": "ultima-divergencia",
+ "ilha": "rodametria",
+ "publicar": false,
+ "o_que_este_arquivo_e": "O RASTRO do portao `conferir-divergencia-de-preco.py`, que precisa de rede. A bancada SEM rede (`teste-cadencia-de-recoleta.py`) REPROVA quando este arquivo esta ausente ou mais velho que o `colhido_em` do banco — rastro mais velho que o dado e rastro sobre outro dado. Mesma funcao que `dados/ultimo-pixel.json` cumpre para o teto da 32.5.",
+ "medido_em": "2026-12-02T16:29Z",
+ "medido_em_data": "2026-12-02",
+ "colhido_em_do_banco": "2026-12-02",
+ "canal": "Open API de afiliado da Shopee, productOfferV2 por palavra-chave (nunca o link de afiliado)",
+ "por_que_este_canal": "Medido em 02/12/2026 nesta nuvem: a `url_produto` crua devolve 200 com 160 KB e ZERO preco (a ficha e casca de JavaScript); em Chromium desta nuvem o corpo vem vazio; e a rota `productOfferV2` por `itemId` devolve `wrong type`. A releitura por CHAVE responde, e foi validada no centavo contra a leitura humana da ronda de 02/12 nos item_id 20998008328 (R$ 2.486,99) e 21599581551 (R$ 2.499,99).",
+ "teto_pct": 10.0,
+ "aviso_pct": 5.0,
+ "de_onde_sai_o_teto": "As 10 fichas medidas em 02/12/2026 se separam em dois grupos com um vazio entre eles: 6 casaram no centavo, 2 deram ruido de cupom (-0,9% e +1,2%) e 2 andaram de verdade (-28,6% e -30,9%). Entre 1,2% e 28,6% nao ha nada medido, e 10% cai nesse vazio.",
+ "amostra": 23,
+ "relidos": 23,
+ "nao_relidos": 0,
+ "maior_divergencia": {
+  "item_id": 58259744161,
+  "shop_id": 1737092100,
+  "nome": "Bicicleta elétrica dobrável para adultos NUDA, pedal tripulado, compra",
+  "preco_banco": 2299.99,
+  "preco_na_tela": "R$ 2.299,99",
+  "url_produto": "https://shopee.com.br/product/1737092100/58259744161",
+  "no_carrossel": true,
+  "preco_loja": 2299.99,
+  "divergencia_pct": 0.0,
+  "veredito": "ok"
+ },
+ "reprovados": [],
+ "avisos": [],
+ "veredito": "APROVADO",
+ "itens": [
+  {
+   "item_id": 58259744161,
+   "nome": "Bicicleta elétrica dobrável para adultos NUDA, pedal tripulado, compra",
+   "preco_banco": 2299.99,
+   "preco_loja": 2299.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 21599581551,
+   "nome": "Bicicleta elétrica dobrável NIUDA para adultos, ideal para viagens e d",
+   "preco_banco": 2499.99,
+   "preco_loja": 2499.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 58200647160,
+   "nome": "Bicicleta Elétrica Dobrável para Adultos com Pedalada Assistida e Supo",
+   "preco_banco": 2239.99,
+   "preco_loja": 2239.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 22295188137,
+   "nome": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Líti",
+   "preco_banco": 2299.99,
+   "preco_loja": 2299.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 58215248915,
+   "nome": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Líti",
+   "preco_banco": 2299.99,
+   "preco_loja": 2299.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 20998008328,
+   "nome": "Bicicleta elétrica dobrável para adultos, pedal tripulado, compras ao ",
+   "preco_banco": 2486.99,
+   "preco_loja": 2486.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 22694816995,
+   "nome": "Bicicleta Elétrica Dobrável NUDA 400W Motor Potente Para Adultos Mobil",
+   "preco_banco": 2239.99,
+   "preco_loja": 2239.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58215248310,
+   "nome": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Líti",
+   "preco_banco": 2299.99,
+   "preco_loja": 2299.99,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 18499727676,
+   "nome": "Patinete Elétrico Adulto 550W 36V, Bateria 7.5AH, 40km Alcance, Suport",
+   "preco_banco": 1799.0,
+   "preco_loja": 1799.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 22899142088,
+   "nome": "Patinete Elétrico Scooter 350W Adulto Alta Velocidade Bateria Longa Su",
+   "preco_banco": 1799.0,
+   "preco_loja": 1799.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 23999860661,
+   "nome": "Patinete Elétrico Adulto Dobrável 23km/h Autonomia 25km com Aplicativo",
+   "preco_banco": 1425.59,
+   "preco_loja": 1425.59,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 58253809160,
+   "nome": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobra",
+   "preco_banco": 1799.0,
+   "preco_loja": 1799.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58265317472,
+   "nome": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motor",
+   "preco_banco": 1297.13,
+   "preco_loja": 1297.13,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 23399661765,
+   "nome": "Patinete Elétrico Adulto 350W 36V | Dobrável 30km/h com Bluetooth, LED",
+   "preco_banco": 1399.9,
+   "preco_loja": 1399.9,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 22294726082,
+   "nome": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg",
+   "preco_banco": 1584.02,
+   "preco_loja": 1584.02,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 23994917531,
+   "nome": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
+   "preco_banco": 1695.92,
+   "preco_loja": 1695.92,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58259203469,
+   "nome": "Patinete Elétrico Adulto 650W Scooter Dobrável Suporta 150Kg COM AMORT",
+   "preco_banco": 1799.0,
+   "preco_loja": 1799.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58272768414,
+   "nome": "Patinete Elétrico Safe Drop Go-x06 250w Dobrável Adulto Preto",
+   "preco_banco": 1999.0,
+   "preco_loja": 1999.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 47105435520,
+   "nome": "Patinete Elétrico Dobrável Adulto Keen Scooter Conectividade Bluetooth",
+   "preco_banco": 2299.0,
+   "preco_loja": 2299.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58271461235,
+   "nome": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
+   "preco_banco": 2349.0,
+   "preco_loja": 2349.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58208141735,
+   "nome": "Patinete Elétrico Importway 150W Dobrável IWPEL150 Até 14km/h Adulto P",
+   "preco_banco": 2362.9,
+   "preco_loja": 2362.9,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58258339520,
+   "nome": "Patinete Scooter Elétrico Dobrável 350W Portátil 30km/h Leve Portátil ",
+   "preco_banco": 2647.02,
+   "preco_loja": 2647.02,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 42628605214,
+   "nome": "Patinete Elétrico Adulto,potência 500w Até 140kg Dobrável E Patinete E",
+   "preco_banco": 2699.0,
+   "preco_loja": 2699.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  }
+ ]
+}

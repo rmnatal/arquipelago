@@ -41,6 +41,22 @@ O TETO DE DIAS, e de onde ele sai
 divergencia de 52,2% medida em 30/11/2026 contra o banco de 23/11. O aviso comeca
 em **5**, para a cobranca chegar antes do defeito e nao junto com ele.
 
+A IDADE NAO LIMITA A DIVERGENCIA, E ISSO FOI MEDIDO EM 02/12/2026
+----------------------------------------------------------------
+**Este portao estava VERDE e a tela estava errada.** O banco tinha **dois** dias,
+bem dentro do teto de 7, e a ronda daquele dia achou **4 divergencias de preco em
+10 fichas**, as duas maiores de **-30,9%** e **-28,6%** — e a maior era o anuncio
+de onde saia o **teto da faixa publicada**: a pagina servia `R$ 3.600,00` onde a
+loja cobrava `R$ 2.486,99`.
+
+**Banco de 2 dias com 30,9% de divergencia prova que idade nao limita
+divergencia.** Sao duas grandezas, e este portao mede a que NAO machuca a tela
+sozinha. O teto de 7 dias FICA — ele pega o abandono, o banco que ninguem recolhe
+nunca. A grandeza que faltava mora em `ferramentas/conferir-divergencia-de-preco.py`,
+que precisa de rede, e por isso deixa rastro em `dados/ultima-divergencia.json`:
+**este portao, que roda em toda passada sem rede, cobra o rastro.** Portao de rede
+sem rastro cobrado e portao que depende de alguem lembrar.
+
 **E A COMPARACAO E `>=` E NAO `>`, POR UM DEFEITO QUE ESTE PORTAO TEVE NA PRIMEIRA
 VERSAO, achado ao exercita-lo minutos depois de escrito:** com `>` o teto de 7
 APROVAVA o banco de 23/11 lido em 30/11 — sete dias exatos —, que e **exatamente o
@@ -56,6 +72,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 BANCO = RAIZ / "dados" / "anuncios-por-consulta.json"
+RASTRO = RAIZ / "dados" / "ultima-divergencia.json"
 
 TETO_DIAS = 7
 AVISO_DIAS = 5
@@ -122,6 +139,61 @@ def main():
         if idade < 0:
             falhas.append("a consulta %r diz ter sido colhida em %s, que e no FUTURO: "
                           "data digitada ou relogio errado" % (ident, colhido))
+
+    # ----------------------------------------------------------------------
+    # O RASTRO DO PORTAO DE DIVERGENCIA — a outra grandeza, cobrada de ca
+    # ----------------------------------------------------------------------
+    # Item 2 do despacho da Sentinela de 02/12/2026. O portao que mede divergencia
+    # precisa de rede; a bancada que roda em TODA passada e esta. Entao ela cobra o
+    # RASTRO que ele deixa, exatamente como a regua da 32.5 cobra `ultimo-pixel.json`.
+    # Rastro mais velho que o banco e rastro sobre OUTRO dado: ele mediu precos que
+    # a tela nao serve mais.
+    colhido_mais_novo = max(
+        [c.get("colhido_em") for c in consultas if c.get("colhido_em")] or [None])
+
+    afirmacoes += 1
+    if not RASTRO.exists():
+        falhas.append(
+            "dados/ultima-divergencia.json NAO EXISTE: a divergencia de preco nunca foi "
+            "medida contra este banco, e idade nao limita divergencia (banco de 2 dias com "
+            "30,9% em 02/12/2026). Rode "
+            "`python3 ferramentas/conferir-divergencia-de-preco.py`")
+    else:
+        try:
+            rastro = json.loads(RASTRO.read_text(encoding="utf-8"))
+        except ValueError as e:
+            rastro = None
+            falhas.append("dados/ultima-divergencia.json nao e JSON valido: %s" % e)
+
+        if rastro is not None:
+            medido = rastro.get("medido_em_data")
+            afirmacoes += 1
+            if not medido:
+                falhas.append("o rastro de divergencia nao declara `medido_em_data`: sem essa "
+                              "data nao ha como saber se ele e deste banco")
+            elif colhido_mais_novo and medido < colhido_mais_novo:
+                falhas.append(
+                    "o rastro de divergencia e de %s e o banco foi colhido em %s: rastro MAIS "
+                    "VELHO que o dado e rastro sobre outro dado — ele mediu precos que a tela "
+                    "nao serve mais. Rode "
+                    "`python3 ferramentas/conferir-divergencia-de-preco.py`"
+                    % (medido, colhido_mais_novo))
+            else:
+                print("  . rastro de divergencia medido em %s, banco de %s — do mesmo dado ou "
+                      "mais novo" % (medido, colhido_mais_novo))
+
+            afirmacoes += 1
+            veredito = rastro.get("veredito")
+            if veredito != "APROVADO":
+                falhas.append("o rastro de divergencia diz %r, nao APROVADO: a tela publica preco "
+                              "que a loja ja nao cobra. Maior divergencia registrada: %r"
+                              % (veredito, (rastro.get("maior_divergencia") or {}).get("divergencia_pct")))
+
+            afirmacoes += 1
+            if not rastro.get("relidos"):
+                falhas.append("o rastro de divergencia diz `relidos: %r`: o portao de rede nao "
+                              "releu nenhum item, logo nao mediu nada — e isso nao e aprovacao"
+                              % rastro.get("relidos"))
 
     print()
     print("%d afirmacao(oes), %d falha(s), %d aviso(s)." % (afirmacoes, len(falhas), len(avisos)))
