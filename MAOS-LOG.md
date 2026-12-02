@@ -11791,3 +11791,93 @@ TOTAL DO MEU COMMIT: 1 arquivo alterado, 113 linhas acrescentadas, 68 removidas
 **Sobre o push.** O primeiro `git push origin HEAD:main` foi recusado por não-fast-forward: enquanto as leituras rodavam, o `main` andou de `b0c9486` para `da20233` com os dois commits da outra sessão. `git fetch origin main && git rebase origin/main` deu conflito `add/add` em dois dos quatro arquivos (clubedomosaico e robometria), resolvidos à mão como descrito acima — `--theirs` na clubedomosaico, `--ours` na robometria — e o push seguinte entrou: `da20233..69284bc HEAD -> main`. Nenhum force push, nenhum PR foi necessário. Confirmado com `git log -1 origin/main` antes de escrever esta seção.
 
 **Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11732** para **11793** linhas, com `git diff --numstat` nele dando `61	0` — **61 linhas acrescentadas, zero removida** (esta frase, contada depois de gravada, inclui a si mesma), sem nenhuma seção de disparo anterior apagada, reescrita ou resumida: append puro no fim do arquivo. O log vai num commit próprio, depois do commit do trabalho, porque o hash `69284bc` só existia depois de o trabalho estar confirmado em `origin/main`.
+
+---
+
+## Disparo de 2026-12-02, 17h15 BRT (20h15 UTC) — Sentinela, leitura semanal das quatro ilhas: 16 operacoes em 16 arquivos, num commit so
+
+**Assunto conferido ANTES do `git fetch`, pela trava da secao de assunto:** a instrucao e do ARQUIPELAGO — as quatro ilhas vivas (rodametria, robometria, aquametria, clubedomosaico), seus `dados/indexacao.md`, `dados/posicoes.md`, `PROMPT.md` e `ESTADO.md`. Nada de outro projeto entrou. Nenhum contato pessoal de terceiro aparecia na instrucao, e nada foi omitido por esse motivo.
+
+**As ancoras foram conferidas ANTES de escrever, uma por uma, e todas as 12 deram exatamente 1 ocorrencia** (8 ancoras literais de INSERIR-DEPOIS/INSERIR-ANTES mais as 4 linhas `^ultima_ronda:` das SUBSTITUIR-LINHA). Nenhuma operacao foi abortada por ancora de 0 ou 2+ ocorrencias.
+
+```
+$ git status --porcelain   (depois do commit e do push: arvore limpa)
+
+```
+
+```
+$ git diff --stat   (do commit do trabalho, HEAD~1..HEAD)
+ ilhas/aquametria/ESTADO.md              |  2 +-
+ ilhas/aquametria/PROMPT.md              | 21 +++++++++++++
+ ilhas/aquametria/dados/indexacao.md     |  1 +
+ ilhas/aquametria/dados/posicoes.md      | 45 +++++++++++++++++++++++++++
+ ilhas/clubedomosaico/ESTADO.md          |  2 +-
+ ilhas/clubedomosaico/PROMPT.md          | 21 +++++++++++++
+ ilhas/clubedomosaico/dados/indexacao.md |  1 +
+ ilhas/clubedomosaico/dados/posicoes.md  | 54 +++++++++++++++++++++++++++++++++
+ ilhas/robometria/ESTADO.md              |  2 +-
+ ilhas/robometria/PROMPT.md              | 12 ++++++++
+ ilhas/robometria/dados/indexacao.md     |  1 +
+ ilhas/robometria/dados/posicoes.md      | 20 ++++++++++++
+ ilhas/rodametria/ESTADO.md              |  2 +-
+ ilhas/rodametria/PROMPT.md              | 17 +++++++++++
+ ilhas/rodametria/dados/indexacao.md     |  1 +
+ ilhas/rodametria/dados/posicoes.md      | 20 ++++++++++++
+ 16 files changed, 218 insertions(+), 4 deletions(-)
+```
+
+As **4 remocoes** sao exatamente as 4 linhas `ultima_ronda:` antigas das operacoes 4, 8, 12 e 16 — a unica operacao de SUBSTITUIR-LINHA de cada `ESTADO.md`. Nenhum outro texto existente foi apagado, reescrito nem resumido em arquivo nenhum.
+
+```
+HASH DO COMMIT QUE FOI AO main:
+972a5ffc3af5b864c9c1f5517974d4afb5caf2e2
+confirmado em origin/main por `git fetch origin main && git log -1 origin/main`:
+972a5ff Sentinela 02/12: leitura semanal das 4 ilhas — indexacao, posicoes, despachos e ultima_ronda
+data do commit em origin/main: 2026-12-02 20:14:50 +0000
+```
+
+**AS CONTAGENS QUE A INSTRUCAO PEDIU, CONFERIDAS RELENDO OS ARQUIVOS DEPOIS DE GRAVAR E DEPOIS DO PUSH — nunca pelo que eu achava que havia escrito. TODAS AS 20 DERAM 1. Nenhuma falhou.**
+
+```
+grep -c '^| 2026-12-02 |' em dados/indexacao.md
+  rodametria = 1    robometria = 1    aquametria = 1    clubedomosaico = 1
+
+grep -c '## Leitura semanal de 2026-12-02' em dados/posicoes.md
+  rodametria = 1    robometria = 1    aquametria = 1    clubedomosaico = 1
+
+grep -c '^## DESPACHO DA SENTINELA — 2026-12-02 (LEITURA SEMANAL' em PROMPT.md
+  rodametria = 1    robometria = 1    aquametria = 1    clubedomosaico = 1
+
+grep -c '^ultima_ronda: 2026-12-02T20:05Z' em ESTADO.md
+  rodametria = 1    robometria = 1    aquametria = 1    clubedomosaico = 1
+grep -c '^ultima_ronda:' em ESTADO.md  (tem de continuar 1, ou seja, nenhuma linha duplicada)
+  rodametria = 1    robometria = 1    aquametria = 1    clubedomosaico = 1
+```
+
+**Os 16 arquivos tocados, medidos depois de gravar:**
+
+```
+ilhas/rodametria/dados/indexacao.md            11 linhas,     9.041 bytes   (OP 1, INSERIR-DEPOIS, +1 linha)
+ilhas/rodametria/dados/posicoes.md            108 linhas,    13.174 bytes   (OP 2, ACRESCENTAR-NO-FIM, +20 linhas)
+ilhas/rodametria/PROMPT.md                  2.124 linhas,   324.224 bytes   (OP 3, INSERIR-ANTES, +17 linhas = 16 de texto + 1 em branco)
+ilhas/rodametria/ESTADO.md                    341 linhas,    33.143 bytes   (OP 4, SUBSTITUIR-LINHA, 1 por 1)
+ilhas/robometria/dados/indexacao.md            18 linhas,    15.778 bytes   (OP 5, INSERIR-DEPOIS, +1 linha)
+ilhas/robometria/dados/posicoes.md            230 linhas,    28.862 bytes   (OP 6, ACRESCENTAR-NO-FIM, +20 linhas)
+ilhas/robometria/PROMPT.md                  2.042 linhas,   323.529 bytes   (OP 7, INSERIR-ANTES, +12 linhas = 11 de texto + 1 em branco)
+ilhas/robometria/ESTADO.md                    751 linhas,    56.881 bytes   (OP 8, SUBSTITUIR-LINHA, 1 por 1)
+ilhas/aquametria/dados/indexacao.md           271 linhas,    41.122 bytes   (OP 9, INSERIR-DEPOIS, +1 linha)
+ilhas/aquametria/dados/posicoes.md            361 linhas,    49.183 bytes   (OP 10, ACRESCENTAR-NO-FIM, +45 linhas)
+ilhas/aquametria/PROMPT.md                    849 linhas,   201.183 bytes   (OP 11, INSERIR-ANTES, +21 linhas = 20 de texto + 1 em branco)
+ilhas/aquametria/ESTADO.md                    601 linhas,   117.539 bytes   (OP 12, SUBSTITUIR-LINHA, 1 por 1)
+ilhas/clubedomosaico/dados/indexacao.md       138 linhas,    45.651 bytes   (OP 13, INSERIR-DEPOIS, +1 linha)
+ilhas/clubedomosaico/dados/posicoes.md        474 linhas,    53.931 bytes   (OP 14, ACRESCENTAR-NO-FIM, +54 linhas)
+ilhas/clubedomosaico/PROMPT.md              3.632 linhas,   397.729 bytes   (OP 15, INSERIR-ANTES, +21 linhas = 20 de texto + 1 em branco)
+ilhas/clubedomosaico/ESTADO.md                855 linhas,    87.307 bytes   (OP 16, SUBSTITUIR-LINHA, 1 por 1)
+TOTAL DO COMMIT: 16 arquivos alterados, 218 linhas acrescentadas, 4 removidas
+```
+
+**Sobre o push, e ele foi recusado uma vez.** O primeiro `git push origin HEAD:main` voltou com `Updates were rejected because the remote contains work that you do not have locally`: enquanto eu escrevia, o `main` andou de `da20233` para `4c3df89` (uma seccao de `MAOS-LOG.md` de outra sessao de maos do mesmo disparo). Fiz `git fetch origin main && git rebase origin/main`, que rebaseou sem conflito nenhum — o commit de la tocou somente o `MAOS-LOG.md`, nenhum dos meus 16 arquivos —, e o segundo push passou (`4c3df89..972a5ff`). **Nunca houve force push.** Nao foi preciso abrir PR.
+
+**O que eu NAO fiz, pela regra das maos.** Nao reformatei, nao corrigi, nao "melhorei" e nao acrescentei uma linha que nao estivesse na instrucao: os 16 textos foram gravados byte a byte entre as marcas `<<<INICIO>>>` e `<<<FIM>>>`, cada um passado por arquivo para nao sofrer reinterpretacao de shell. Nao reservei ilha, nao escrevi `executando_desde`, nao executei bloco de fila nenhuma, nao toquei em arquivo que a instrucao nao nomeou (o `MAOS-LOG.md` e a excecao obrigatoria), nao publiquei, nao marquei `publicar: true`, nao acionei Sync e nao verifiquei site. Nao li o `ARQUIPELAGO.md` para decidir nada.
+
+**Esta secao, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.793** para **11.883** linhas, com `git diff --numstat` nele dando `90 0 MAOS-LOG.md` — 90 linhas acrescentadas, zero removidas, nenhuma secao anterior tocada. Ela vai no commit seguinte ao do trabalho, porque o hash que foi ao `main` so existe depois do commit do trabalho.
