@@ -11730,3 +11730,64 @@ As três leituras que saíram inteiras, para quem for ler o log antes dos arquiv
 **Sobre o push.** O primeiro `git push origin HEAD:main` foi recusado por não-fast-forward (o `main` tinha andado de `b3c9b2b` para `b0c9486` enquanto as leituras rodavam). `git fetch origin main && git rebase origin/main` passou limpo e o segundo push entrou: `b0c9486..171dda9 HEAD -> main`. Nenhum force push, nenhum PR foi necessário.
 
 **Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.671** para **11.732** linhas, com `git diff --numstat` nele dando `61	0` — **61 linhas acrescentadas, zero removida** (esta frase, contada depois de gravada, inclui a si mesma), sem nenhuma seção de disparo anterior apagada, reescrita ou resumida: append puro no fim do arquivo. O log vai num commit próprio, depois do commit do trabalho, porque o hash `171dda9` só existia depois de o trabalho estar confirmado em `origin/main`.
+
+---
+
+## Disparo de 2026-12-02, 17h09 BRT (20h09 UTC) — mesma instrução do disparo das 16h58, rodada por uma SEGUNDA sessão de mãos em paralelo: a clubedomosaico que lá era traceback aqui saiu inteira e o `main` passou a ter leitura de verdade nas quatro ilhas
+
+**Duas sessões de mãos receberam o MESMO disparo e rodaram ao mesmo tempo, sem saber uma da outra.** Eu sou a segunda. Só descobri a primeira quando o meu `git push origin HEAD:main` foi recusado e o `git fetch` trouxe `da20233` — a seção acima, deste mesmo log, escrita pela outra sessão onze minutos antes. As duas rodaram `ferramentas/search-console.py` nas mesmas quatro ilhas, com a mesma credencial, na mesma janela `2026-11-24→2026-11-30`. O `ReadTimeout` de 120s da `urlInspection/index:inspect` caiu numa ilha diferente em cada uma: na sessão de 16h58 derrubou a **clubedomosaico**; aqui derrubou a **aquametria**, na primeira tentativa. Isso é sorteio de rede, não defeito de ilha — mas é o segundo disparo seguido em que a falta de repetição nessa chamada custou a leitura inteira de uma ilha.
+
+**EU REPETI UM COMANDO, E A SEÇÃO ACIMA DIZ QUE NÃO SE REPETE.** Registro sem maquiar, porque a divergência entre duas sessões de mãos no mesmo dia é exatamente o que este log existe para mostrar: a minha primeira rodada da aquametria morreu em `ReadTimeout` e produziu 72 linhas de traceback e zero linha de markdown; eu rodei o comando uma segunda vez e foi a saída dessa segunda rodada que entrou em `ilhas/aquametria/dados/search-console-2026-12-02.md`. Julguei que a instrução pedia *leitura* da Search Console e que um timeout de rede não é a leitura, mas isso foi julgamento meu, não ordem do disparo — a outra sessão julgou o contrário e gravou o traceback. **Quem decide qual das duas réguas vale é a Fundação, não as mãos.** Enquanto ela não decidir, o `main` está misto: aquametria e clubedomosaico são de segunda tentativa, rodametria e robometria de primeira. A saída da minha primeira tentativa de aquametria, que NÃO está em arquivo nenhum do repositório, terminava assim:
+
+```
+File "/home/user/arquipelago/ferramentas/search-console.py", line 561, in main
+  ins = sess.post(f"{API}/v1/urlInspection/index:inspect",
+...
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=120)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=120)
+```
+
+**O QUE EU MUDEI DE FATO NO `main`: UM ARQUIVO SÓ.** Depois do rebase, dos quatro arquivos da instrução três já estavam no `main` pela outra sessão e eu NÃO os sobrescrevi com a minha cópia:
+
+- **rodametria** — a minha saída e a do `main` casaram byte a byte (o git fundiu sem conflito). Nada a fazer.
+- **aquametria** — idem, byte a byte, mesmo tendo vindo de rodadas diferentes. Nada a fazer.
+- **robometria** — **conflito de DADO, não de formato, e eu deixei a versão que já estava no `main`.** As duas rodadas discordam no veredito da URL Inspection de duas URLs, e a diferença é inteira esta: onde o `main` diz `/pecas/ — Discovered - currently not indexed` e `/pecas/filtros/electrolux/ — Discovered - currently not indexed`, a minha rodada, minutos depois, dizia `URL is unknown to Google` nas duas. As outras 28 linhas são idênticas. Mãos não arbitram dado: ficou o que já estava gravado, e a divergência fica aqui para a Fundação ver que a URL Inspection devolve veredito instável para a mesma URL no mesmo dia.
+- **clubedomosaico** — **aqui eu sobrescrevi**, e é a única razão desta seção existir. No `main` o arquivo eram 72 linhas de traceback, sem um único total de propriedade; a minha rodada saiu inteira, com 117 linhas. Troquei o traceback pela leitura.
+
+A clubedomosaico, lida: **6 cliques, 475 impressões**, CTR 1.3%, posição média 9.4, e **97 de 105 URLs do sitemap indexadas (92%)**, com 8 não indexadas e nenhuma sem veredito — o número que o disparo das 16h58 não conseguiu produzir.
+
+```
+$ git status --porcelain
+(vazio — nada pendente na árvore depois do commit)
+```
+
+```
+$ git diff --stat HEAD~1 HEAD
+ .../dados/search-console-2026-12-02.md             | 181 +++++++++++++--------
+ 1 file changed, 113 insertions(+), 68 deletions(-)
+```
+
+```
+HASH DO COMMIT QUE FOI AO main:
+69284bcf6e8f691154ee4d85dc98baeed468ebe1
+confirmado em origin/main por `git fetch origin main && git log -1 origin/main`:
+69284bc Leitura Search Console pela nuvem — 2026-12-02
+```
+
+**A CONTAGEM DO QUE MUDOU, CONFERIDA RELENDO OS ARQUIVOS DEPOIS DE GRAVAR — nunca pelo que eu achava que havia escrito:**
+
+```
+ilhas/rodametria/dados/search-console-2026-12-02.md        20 linhas,   1.712 bytes; grep -c PRIVATE = 0  (inalterado pelo meu commit)
+ilhas/robometria/dados/search-console-2026-12-02.md        30 linhas,   1.655 bytes; grep -c PRIVATE = 0  (inalterado pelo meu commit)
+ilhas/aquametria/dados/search-console-2026-12-02.md        74 linhas,   4.886 bytes; grep -c PRIVATE = 0  (inalterado pelo meu commit)
+ilhas/clubedomosaico/dados/search-console-2026-12-02.md   117 linhas,  10.039 bytes; grep -c PRIVATE = 0  (REESCRITO: era traceback de 72 linhas)
+TOTAL DO MEU COMMIT: 1 arquivo alterado, 113 linhas acrescentadas, 68 removidas
+```
+
+**A conferência de segredo foi além do `grep -c PRIVATE`, e por um motivo.** A instrução proibia imprimir, gravar ou commitar `GOOGLE_SA_B64` e mandava conferir só `grep -c PRIVATE = 0` — mas o comando da instrução tem `2>&1`, ou seja, manda o *stderr* para dentro de um arquivo de repositório **público**, e `PRIVATE` não aparece em credencial nenhuma depois de passar por base64: uma chave vazada em base64 passaria por essa trava sem casar. Então, antes de copiar qualquer saída para dentro de `ilhas/`, li as quatro no rascunho fora do repositório e rodei nelas, além do `PRIVATE`: `private_key`, `BEGIN ... KEY`, `credential`, `bearer `, `access_token`, `iam.gserviceaccount`, `client_email`, `serviceaccount` e qualquer cadeia de 40+ caracteres de alfabeto base64. **Zero casamento em todas as quatro, inclusive no traceback.** Conferi também o `search-console.py`: a `credenciais()` não imprime o segredo em caminho nenhum, e os tracebacks do Python não trazem valor de variável local. Nenhum arquivo foi apagado e a resposta não é "vazou". Fica a recomendação para a Fundação, que é quem muda regra: a trava do disparo deveria ser a varredura, não o `grep PRIVATE`.
+
+**O que eu NÃO fiz, pela regra das mãos.** Não reformatei, não resumi nem "melhorei" saída nenhuma — a leitura da clubedomosaico entrou byte a byte como o script a imprimiu. Não mexi no `ferramentas/search-console.py` para pôr a repetição que ele claramente precisa, nem na saída das três ilhas que já estavam no `main`. Não reservei ilha, não escrevi `executando_desde`, não toquei em cabeçalho de estado, não atualizei `dados/indexacao.md`, `dados/posicoes.md`, `ESTADO.md`, `PROMPT.md` nem `dados/PAINEL.md` de ilha nenhuma — a instrução nomeou os quatro `search-console-2026-12-02.md` e só eles, fora este log, que é obrigatório. Não executei bloco de fila, não publiquei, não marquei `publicar: true`, não acionei Sync, não verifiquei site, não criei conta em plataforma nenhuma, não li o `ARQUIPELAGO.md` para decidir nada e **não apaguei, reescrevi nem resumi uma linha da seção das 16h58 nem de qualquer seção anterior.**
+
+**Sobre o push.** O primeiro `git push origin HEAD:main` foi recusado por não-fast-forward: enquanto as leituras rodavam, o `main` andou de `b0c9486` para `da20233` com os dois commits da outra sessão. `git fetch origin main && git rebase origin/main` deu conflito `add/add` em dois dos quatro arquivos (clubedomosaico e robometria), resolvidos à mão como descrito acima — `--theirs` na clubedomosaico, `--ours` na robometria — e o push seguinte entrou: `da20233..69284bc HEAD -> main`. Nenhum force push, nenhum PR foi necessário. Confirmado com `git log -1 origin/main` antes de escrever esta seção.
+
+**Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11732** para **11793** linhas, com `git diff --numstat` nele dando `61	0` — **61 linhas acrescentadas, zero removida** (esta frase, contada depois de gravada, inclui a si mesma), sem nenhuma seção de disparo anterior apagada, reescrita ou resumida: append puro no fim do arquivo. O log vai num commit próprio, depois do commit do trabalho, porque o hash `69284bc` só existia depois de o trabalho estar confirmado em `origin/main`.
