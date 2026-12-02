@@ -18,7 +18,8 @@ urls_publicadas: 11       # ZERO URL nasceu TAMBEM nesta passada de 02/12 as 10h
                           # INTEIRAS. As TRES que sao pagina no ar sairam do wp-sitemap-posts-page-1.xml
                           # SERVIDO nesta passada, nunca deste campo.
                           # O comentario anterior segue INTEIRO:
-urls_publicadas: 11       # ZERO URL nasceu TAMBEM nesta passada de 01/12 as 10h16Z, e a fila
+                          # <<< RABO ORFAO FECHADO em 02/12/2026 as 13h3xZ: esta linha era uma SEGUNDA chave `urls_publicadas: 11`, deixada de pe pela passada das 10h16Z quando ela substituiu o comentario de varias linhas. Duas chaves no mesmo YAML; as duas diziam 11, e o yaml.safe_load ficava calado com a MAIS VELHA. Nenhum numero mentia — a armadilha era a proxima passada atualizar a primeira e ser lida pela segunda. E o defeito que a nota de 17/11 DESTE MESMO CAMPO manda apagar. O texto dela segue abaixo como comentario, pela 28.4. >>>
+                          # (era) urls_publicadas: 11 — ZERO URL nasceu TAMBEM nesta passada de 01/12 as 10h16Z, e a fila
                           # das 11 consultas foi RELIDA NO DADO nela, consulta por consulta: o veredito nao
                           # mudou em NENHUMA. ZERO ELEGIVEL. E O TETO DA 21.4 NAO E A TRAVA: a semana comecou
                           # em 30/11 e nasceu ZERO URL nela, logo as TRES levas estao INTEIRAS. O EIXO QUE
@@ -49,66 +50,68 @@ urls_publicadas: 11       # ZERO URL nasceu TAMBEM nesta passada de 01/12 as 10h
                           # proteger. Quem substituir comentario de varias linhas apaga o rabo.
 ultima_ronda: 2026-11-30T15:01Z   # RONDA DIARIA TECNICA de 30/11/2026 (secao 12.2, item 3). SUBSTITUI o valor anterior 2026-11-25T20:15Z, que era da LEITURA SEMANAL de 25/11 e segue registrada no PROMPT.md. MEDIDO HOJE: 11 de 11 URLs do sitemap em 200 com quebra de cache, as tres portas da 29.2 verdes, caminho virgem em 404 na pagina da propria ilha, /status 147 = manifest 147, zero entidade-038 dentro de script, 35 blocos de JSON-LD que parseiam, console limpo nas 11, menu abrindo nas 11, rolagem horizontal zero nas 11, 9 de 9 contas das tres ferramentas certas na mao, zero pagina orfa. ACHADO DE ALTA: a home a 1.456 px contra o teto de 1.400 da 32.5 — regressao entrada com a revisao 147, que desembarcou DEPOIS da ronda de 25/11. <<< A ORACAO ANTERIOR FOI DESMENTIDA NA MESMA TARDE, as 16h3xZ, PELA EXECUCAO DA FUNDACAO DAS 16h17Z, E FICA DE PE PELA 28.4 PORQUE E A MEDICAO QUE PAGOU O CONSERTO: NAO HOUVE REGRESSAO. Mesmo portao, MESMA revisao 147, UM unico controle trocado — 1.366 px com as fontes do DESIGN carregadas e 1.457 px com fonts.gstatic.com abortado, 91 px contra um teto de 1.400. O 1.456 px desta ronda e o segundo caso com UM pixel de diferenca, e nada no repositorio tocou a home entre a revisao 145 e 30/11: o commit desta propria ronda (c6e766e) mexeu em ESTADO, PROMPT, PAINEL e consertos.md, e zero byte de casca. O que mudou foi a LISTA DE DOMINIOS PERMITIDOS da nuvem. O numero do visitante e 1.366 px, e o defeito nao era da ronda: era do PORTAO, que dava veredito sem dizer em que mundo media (familia da 20.8). Consertado na mesma passada: a condicao de fonte vai impressa em toda pagina e pagina que passa do teto em fonte reserva sai NAO SABIDO, nunca REPROVADO. >>> E O TESTE DE VIDA DA 25.4 VOLTOU: 16 leituras numa passada (13 fichas e 3 buscas), 0 morta, 0 esgotada, 0 intestavel, 1 em 'Nao Listado' e 4 divergencias de preco. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-02T10:22Z   # TRAVADA POR GESTO HUMANO, SOB A 34.2: A SERIE
-                         # CHEGOU A `SEIS`. Contada pela 34.1 do mais novo para o mais velho e parando
-                         # na primeira que entregou (30/11 16h17Z), a serie seguida sem byte de tela e
-                         # de SEIS: 30/11 19h16Z, 01/12 10h16Z, 13h16Z, 16h16Z, 19h17Z e esta. A passada
-                         # das 19h17Z pre-escreveu `a proxima com a serie em SEIS`, e confere.
-                         # QUARTO FECHO CURTO DA 34.2 SEGUIDO, nos cinco passos e nada alem: rede e
-                         # sonda (21a medicao da serie, mesmo veredito), fila relida NO DADO (11 de 11
+ultima_execucao: 2026-12-02T13:23Z   # TRAVADA POR GESTO HUMANO, SOB A 34.2: A SERIE
+                         # CHEGOU A `SETE`. Contada pela 34.1 do mais novo para o mais velho e parando
+                         # na primeira que entregou (30/11 16h17Z), a serie seguida sem byte de tela e de
+                         # SETE: 30/11 19h16Z, 01/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 02/12 10h16Z e esta.
+                         # A passada das 10h16Z pre-escreveu `a proxima com a serie em SETE`, e confere.
+                         # QUINTO FECHO CURTO DA 34.2 SEGUIDO, nos cinco passos e nada alem: rede e sonda
+                         # (22a medicao da serie, mesmo veredito), fila relida NO DADO (11 de 11
                          # explicadas, ZERO elegivel), UM despacho ALTA atualizado (34.5) com o TITULO
-                         # dele corrigido pela 20.7 em QUATRO numeros, este fecho e o sinal a ele. ZERO
-                         # portao, zero regua, zero mutacao, zero bancada e ZERO secao de contrato
-                         # nasceram aqui — SETIMA passada seguida a cumprir a metade que a 34.2 exige.
-                         # `ferramentas/` nao foi tocado; o ARQUIPELAGO.md tampouco.
-                         # O FATO NOVO E DE CALENDARIO E NAO DE MEDICAO: a trava ATRAVESSOU A NOITE e
-                         # abriu o dia seguinte intacta. 01/12 fechou com cinco janelas travadas pela
-                         # mesma causa; a PRIMEIRA janela de 02/12 abriu na mesma causa, sem gesto no
-                         # meio. E as idades, que ontem eram iguais nas cinco passadas por ser o mesmo
-                         # dia, hoje SUBIRAM UM DIA cada uma — a trava nao e estatica, ela envelhece.
+                         # dele corrigido pela 20.7 em DOIS numeros (os outros tres nao viraram, e nao
+                         # foram tocados), este fecho e o sinal a ele. ZERO portao, zero regua, zero
+                         # mutacao, zero bancada e ZERO secao de contrato nasceram aqui — OITAVA passada
+                         # seguida a cumprir a metade que a 34.2 exige. `ferramentas/` nao foi tocado; o
+                         # ARQUIPELAGO.md tampouco.
+                         # O FATO DESTA PASSADA E ARITMETICO E OLHA PARA A FRENTE: a trava comeu DUAS
+                         # janelas de hoje depois das CINCO de ontem — sete passadas em dois dias uteis,
+                         # mesma causa, sem gesto no meio. E AS IDADES NAO SUBIRAM, de proposito: e o
+                         # mesmo dia de calendario das 10h16Z. O que sobe de tres em tres horas nao e a
+                         # idade do gesto, e a contagem de passadas gastas.
                          # A PROPORCAO DA 31.1 FICA EM 1 EM 10: entrou esta (`nao`) e saiu a de 27/11
-                         # 16h16Z; a de 30/11 16h17Z (`sim`) segue dentro. Das nove `nao`, as nove sao
-                         # TRAVA HUMANA (34.3).
+                         # 19h16Z; a de 30/11 16h17Z (`sim`) desceu para a OITAVA posicao. Das nove `nao`,
+                         # as nove sao TRAVA HUMANA (34.3). E O NUMERO DA PROXIMA JA ESTA DECIDIDO: em
+                         # TRES passadas travadas a unica `sim` SAI da janela e a proporcao vira 0 EM 10.
+                         # O UNICO CONSERTO DESTA PASSADA E DE CABECALHO E ESTA ACIMA: duas chaves
+                         # `urls_publicadas` no mesmo YAML, fechadas. Conserto, nao metodo.
                          # A HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
                          # Comentario anterior substituido INTEIRO, RABO INCLUIDO (20.7).
-executando_desde: 2026-12-02T13:17Z   # RESERVA desta execucao (passo 5 da secao 1), aceita de
-                         # PRIMEIRA: o estado vindo do main trazia `executando_desde: null`, que pela
-                         # 1.1 ja prova que nenhum bloco da Fundacao estava em andamento, sem precisar
-                         # do git. A hora saiu do `date -u` na MESMA linha de comando que a grava.
-                         # Comentario da reserva anterior substituido INTEIRO, RABO INCLUIDO (20.7).
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 13h17Z (commit fdcc81c), aceita de PRIMEIRA — pela 1.1, `executando_desde:
+                         # null` no estado vindo do main ja prova que nenhum bloco da Fundacao estava em
+                         # andamento, sem precisar do git. RENOVAR nao foi preciso: o fecho da 34.2 e
+                         # curto e saiu dentro da mesma janela de 40 minutos.
+                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas
-                             # com quebra de cache, as 10h1xZ desta passada. O canal foi pedido DIRETO
+                             # com quebra de cache, as 13h1xZ desta passada. O canal foi pedido DIRETO
                              # no endpoint desta ilha, que esta no PROMPT.md, sem passar por /status:
                              # /wp-json/rodametria/v1/status em 200, revisao 150 = manifest 150,
-                             # versao_sync 1.1.5, ultimo 2026-12-02 10:16:59 (o cron rodou DENTRO desta
-                             # passada, um minuto depois da reserva), 9 linhas de item em `ok` e o fecho
-                             # declarando `9 aplicado(s), 6 aguardando desembarque` — a conta da 20.10
-                             # em ZERO falha. O `6 aguardando desembarque` NAO foi remedido de
-                             # proposito: a passada de 01/12 19h17Z o conferiu item por item e e
-                             # DESENHO (os seis `dados` do manifest com publicar: false), e rele-lo em
-                             # quinze horas e o desperdicio que a 20.16 nomeia.
-                             # E as 11 URLs do wp-sitemap-posts-page-1.xml, as mesmas 11.
-                             # A PAREDE NAO MUDOU, e por isso foi SONDADA em duas linhas e NAO reaberta
+                             # versao_sync 1.1.5, ultimo 2026-12-02 13:17:28 (o cron rodou DENTRO desta
+                             # passada, um minuto depois da reserva — ele roda por VISITA, 20.6), 9
+                             # linhas de item em `ok` contra o fecho `9 aplicado(s), 6 aguardando
+                             # desembarque` — a conta da 20.10 em ZERO falha. O `6 aguardando` NAO foi
+                             # remedido de proposito: a passada de 01/12 19h17Z o conferiu item por item
+                             # e e DESENHO (os seis `dados` do manifest com publicar: false).
+                             # E as 11 URLs do wp-sitemap-posts-page-1.xml, as mesmas 11, CONTADAS no
+                             # sitemap servido e nunca no campo acima.
+                             # A PAREDE NAO MUDOU, e por isso foi SONDADA em tres linhas e NAO reaberta
                              # (regra 1 da 20.16). Ambiente nomeado, porque a parede e UMA POR AMBIENTE:
                              # nuvem da Fundacao (conteiner remoto do Claude Code, proxy de agente).
-                             # SONDA, VIGESIMA PRIMEIRA medicao da serie que comecou em 05/11:
-                             # www.gov.br 000, www.casasbahia.com.br 000, controle de fora example.com
-                             # 000, contra rodametria.com.br 200 — sempre 000 e nunca 403.
-                             # A PAREDE QUE ABRIU SOZINHA EM 30/11 AGUENTOU O QUINTO DIA:
-                             # fonts.googleapis.com 404, fonts.gstatic.com 404 (o host ATENDE) e
-                             # cf.shopee.com.br 200. Parede que abre pode fechar; esta nao fechou.
-                             # deo.shopeemobile.com SEGUE FECHADO (000), e foi MEDIDO e nao herdado
-                             # porque e CLASSE PROPRIA de parede (o teste de vida por ficha da 25.4).
-                             # 5 dias de pedido.
+                             # SONDA, VIGESIMA SEGUNDA medicao da serie que comecou em 05/11:
+                             # www.gov.br 000, www.casasbahia.com.br 000, deo.shopeemobile.com 000
+                             # (CLASSE PROPRIA de parede, o teste de vida por ficha da 25.4, 5 dias de
+                             # pedido), contra rodametria.com.br 200 — sempre 000 e nunca 403.
+                             # NAO CHEGOU NOTICIA DE GESTO, e isso foi MEDIDO e nao suposto (20.16 item
+                             # 2b): zero commit no main entre 68f150d e a reserva desta, MAOS-LOG.md nas
+                             # mesmas 11.604 linhas terminando em 30/11 14h21 BRT, zero arquivo de Pauta
+                             # no repositorio e despachos.md sem um byte de diferenca.
                              # NENHUMA das 5 linhas do despacho ALTA foi atendida, e ele foi ATUALIZADO
-                             # num despacho so (34.5), com o TITULO dele corrigido pela 20.7 em QUATRO
-                             # numeros que viraram o dia: a serie de CINCO para SEIS, a Pauta das ilhas
-                             # de 81 para 82 dias, a robometria de onze para doze e a clubedomosaico de
-                             # doze para treze. Comentario anterior substituido INTEIRO, RABO INCLUIDO.
+                             # num despacho so (34.5). Comentario anterior substituido INTEIRO, RABO
+                             # INCLUIDO (20.7).
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br para a F1, as prefeituras para a camada municipal, as tres etiquetas do Mercado Livre) trava a FABRICA e nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2. Preenche-lo congelaria tambem os blocos que ja podem andar.
 bloco_atual: |
-  TRAVADA POR GESTO HUMANO, SERIE `SEIS`, SOB A 34.2. Este campo E a memoria
+  TRAVADA POR GESTO HUMANO, SERIE `SETE`, SOB A 34.2. Este campo E a memoria
   desta ilha (o PROMPT.md diz isso com todas as letras: enquanto nao houver
   `/areas/projeto-rodametria.md`, quem fecha bloco escreve aqui o proximo passo
   desbloqueado). Substituido INTEIRO, RABO INCLUIDO (20.7).
@@ -116,91 +119,75 @@ bloco_atual: |
   A CONTA DA 34.1, do mais novo para o mais velho, PARANDO NA PRIMEIRA QUE
   ENTREGOU: a leitura continua parando em 30/11 16h17Z-17h1xZ, que levou byte de
   tela ao ar (despacho ALTA da ronda inteiro numa passada, tres itens conferidos
-  no ar, revisao 150). Logo a serie seguida sem tela e de SEIS: 30/11 19h16Z,
-  01/12 10h16Z, 13h16Z, 16h16Z, 19h17Z e esta. A passada das 19h17Z pre-escreveu
-  `a proxima com a serie em SEIS`, e o numero confere. O gatilho da 34.2 segue
-  cumprido; esta foi o QUARTO fecho curto seguido.
+  no ar, revisao 150). Logo a serie seguida sem tela e de SETE: 30/11 19h16Z,
+  01/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 02/12 10h16Z e esta. A passada das 10h16Z
+  pre-escreveu `a proxima com a serie em SETE`, e o numero confere. O gatilho da
+  34.2 segue cumprido; esta foi o QUINTO fecho curto seguido.
 
-  O FATO NOVO E DE CALENDARIO E NAO DE MEDICAO: A TRAVA ATRAVESSOU A NOITE E
-  ABRIU O DIA SEGUINTE INTACTA. 01/12 teve cinco janelas e as cinco fecharam pela
-  mesma causa nao tecnica; a PRIMEIRA janela de 02/12 abriu na mesma causa, sem um
-  gesto no meio. E a diferenca em relacao a ontem e que AS IDADES SUBIRAM UM DIA
-  CADA UMA — ontem elas eram iguais nas cinco passadas porque era o mesmo dia.
-  A trava nao e estatica: ela envelhece.
+  O FATO DESTA PASSADA E ARITMETICO E OLHA PARA A FRENTE, nao para tras: a trava
+  ja comeu DUAS janelas de hoje depois de comer as CINCO de ontem — SETE passadas
+  em DOIS dias uteis, pela mesma causa, sem um gesto no meio. E AS IDADES DOS
+  CINCO GESTOS NAO SUBIRAM nesta passada, de proposito: e o mesmo dia de
+  calendario das 10h16Z, e remedi-las de tres em tres horas e o desperdicio que a
+  20.16 nomeia. O que sobe de tres em tres horas nao e a idade do gesto — e a
+  contagem de passadas gastas, e ela foi de SEIS para SETE.
 
-  O QUE ELA FEZ, os cinco passos da 34.2 e nada alem:
-  1) REDE E SONDA, ambiente nomeado (nuvem da Fundacao, conteiner remoto do
-     Claude Code com proxy de agente): rodametria.com.br 200 em DUAS passadas com
-     quebra de cache; sonda em duas linhas de classe com controle verde e controle
-     de fora — VIGESIMA PRIMEIRA medicao da serie que comecou em 05/11, MESMO
-     veredito, sempre 000 e nunca 403 (www.gov.br 000, www.casasbahia.com.br 000,
-     example.com 000, contra rodametria.com.br 200). A sonda NAO mudou, logo as
-     outras oito linhas das mesmas classes NAO foram reabertas (regra 1 da 20.16).
-     deo.shopeemobile.com 000, classe propria, 5 dias, segue necessario. A parede
-     que abriu sozinha em 30/11 AGUENTOU O QUINTO DIA: fonts.googleapis.com 404,
-     fonts.gstatic.com 404 (o host atende), cf.shopee.com.br 200.
-     O canal foi pedido DIRETO em /wp-json/rodametria/v1/status, o endpoint que o
-     PROMPT.md nomeia — 200, revisao 150 = manifest 150, versao_sync 1.1.5,
-     ultimo 2026-12-02 10:16:59 (o cron rodou DENTRO desta passada, um minuto
-     depois da reserva), 9 linhas em `ok`, fecho em `9 aplicado(s), 6 aguardando
-     desembarque`: a conta da 20.10 em ZERO falha. O `6 aguardando desembarque`
-     NAO foi remedido de proposito — a passada de 01/12 19h17Z o conferiu item por
-     item e e DESENHO (os seis `dados` do manifest com publicar: false), e rele-lo
-     em quinze horas e o desperdicio que a 20.16 nomeia.
-  2) FILA RELIDA NO DADO, consulta por consulta em consultas-de-produto.json e
-     NUNCA deste cabecalho: 3 sao pagina no ar (conferidas no sitemap SERVIDO);
-     3 fechadas por SERP `tomada` com fecha_a_consulta true; 2 fechadas pela
-     30.4 em favor da irma (slug: null nas duas); 2 em `nao-medida` esperando o
-     Chrome dele pela 30.8; 1 — a `scooter eletrica`, 301 mil buscas — com
-     nao_antes_de 2026-12-11 na linha 316 do JSON, que a 30.9 proibe antecipar.
-     11 DE 11 EXPLICADAS, ZERO ELEGIVEL. O teto da 21.4 NAO e a trava: a semana
-     comecou em 30/11 e nasceu ZERO URL nela, logo as tres levas estao inteiras.
-  3) UM despacho ALTA ATUALIZADO (34.5), nunca um novo, com a conta da 34.1 em
-     seis, as idades recontadas em 02/12, a sonda, a fila e o custo fora do foco.
-     E o TITULO dele corrigido pela 20.7 em QUATRO numeros que viraram o dia: a
-     serie de CINCO para SEIS, a Pauta das ilhas de 81 para 82 dias, a robometria
-     de onze para doze e a clubedomosaico de doze para treze.
-  4) este fecho.  5) o sinal a ele.
+  E O NUMERO DA PROXIMA JA ESTA DECIDIDO, escrito antes de acontecer: a unica
+  `sim` da janela de dez (30/11 16h17Z) desceu para a OITAVA posicao. Em TRES
+  passadas travadas ela SAI da janela e a proporcao da 31.1 vira `0 EM 10`. Zero
+  nao vai medir a Fundacao: vai medir dois dias e meio de fabrica contra uma
+  tabela de cinco gestos que ninguem fez, e e exatamente a leitura que a 34.3
+  existe para proteger.
 
-  O QUE ELA NAO FEZ, e e a metade que a 34.2 exige por escrito: ZERO portao,
-  zero regua, zero mutacao, zero bancada e ZERO secao de contrato.
-  `ferramentas/` nao foi tocado e o ARQUIPELAGO.md nao mudou em um byte. SETIMA
-  passada seguida a cumprir essa metade.
+  OS CINCO PASSOS DA 34.2, nesta ordem e nada alem.
+  1. REDE E SONDA, ambiente nomeado (nuvem da Fundacao, conteiner remoto do
+     Claude Code com proxy de agente): rodametria.com.br 200 em duas passadas,
+     /status 200 com revisao 150 = manifest 150, versao_sync 1.1.5, ultimo
+     2026-12-02 13:17:28, 9 linhas `ok` contra `9 aplicado(s)` (20.10 em zero
+     falha), 11 URLs no sitemap servido. SONDA, 22a medicao da serie de 05/11:
+     www.gov.br 000, www.casasbahia.com.br 000, deo.shopeemobile.com 000, contra
+     o controle rodametria.com.br 200. Sempre 000 e nunca 403. Parede NAO
+     reaberta (regra 1 da 20.16) porque a sonda nao mudou.
+  2. FILA RELIDA NO DADO, consulta por consulta em dados/consultas-de-produto.json
+     e nunca deste cabecalho: 3 sao pagina no ar (conferidas no sitemap servido),
+     3 fechadas por SERP `tomada` com veredito final, 2 fechadas pela 30.4 em
+     favor da irma, 2 em `nao-medida` esperando o Chrome dele, e 1 — a `scooter
+     eletrica`, 301 mil buscas — com `nao_antes_de: 2026-12-11` pela 30.9.
+     11 de 11 explicadas, ZERO ELEGIVEL. E o teto da 21.4 NAO e a trava: a semana
+     comecou em 30/11 e nasceu zero URL nela, logo as TRES levas estao INTEIRAS.
+  3. UM despacho ALTA atualizado (34.5), com o titulo corrigido pela 20.7 em DOIS
+     numeros — a serie de SEIS para SETE e `a primeira de 02/12` para `as duas
+     primeiras de 02/12`. Os outros tres numeros do titulo (82 dias da Pauta, 12
+     da robometria, 13 da clubedomosaico) NAO viraram e nao foram tocados.
+     Despacho novo nao nasceu.
+  4. Este fecho.  5. O sinal a ele.
 
-  AS IDADES DOS CINCO GESTOS EM 02/12, contadas da data de abertura e nunca
-  digitadas: *.gov.br e *.leg.br na lista de dominios permitidos da conta 35
-  DIAS (28/10, ALTA) · abrir no Chrome dele as DUAS SERPs `nao-medida` 33 DIAS
-  (30/10) · rodametria.com.br nos dominios adicionais permitidos 28 DIAS (04/11)
-  · os 5 links do Mercado Livre da moto eletrica 21 DIAS (11/11) · a rotina
-  `Pauta das ilhas` nesta ilha NUNCA RODOU, EM 82 DIAS (secao 17, de 11/09).
-  TRES das cinco passaram de um mes, e a mais velha nunca foi tentada uma vez.
-  A sexta, deo.shopeemobile.com, 5 dias (27/11).
+  O QUE NAO NASCEU AQUI, e e a metade que a 34.2 exige por escrito: ZERO portao,
+  ZERO regua, ZERO mutacao, ZERO bancada e ZERO secao de contrato. `ferramentas/`
+  nao foi tocado e o ARQUIPELAGO.md nao mudou em um byte. OITAVA passada seguida
+  a cumprir essa metade.
 
-  O CUSTO FORA DO FOCO (34.4), REMEDIDO NO AR NESTA PASSADA PORQUE VIROU O DIA —
-  e a diferenca de criterio em relacao a ontem vai dita: a passada das 19h17Z nao
-  remediu e tinha razao (tres horas depois da medicao anterior, pela licao da
-  20.16); de ontem para hoje passaram quinze horas e um dia de calendario, e as
-  duas idades MUDARAM DE NUMERO. Medido agora, em seis comandos: robometria viva
-  (200, /status 98 = manifest 98, ultimo 2026-12-02 10:04:55) com os SEIS itens de
-  20/11 abertos ha 12 DIAS, DOIS deles link de compra morto servido no ar
-  (xiaomi-b112-ch, primeiro cartao de /pecas/filtros/xiaomi/, e xiaomi-s40);
-  clubedomosaico — a de maior trafego da fabrica — 200, /status 94 = manifest 94,
-  e o `ultimo` dela continua 2026-11-19 13:40:33: o SYNC NAO RODA HA 13 DIAS.
-  Nada esta preso na fila dela porque repositorio e ar estao na mesma revisao — o
-  que esta parado e a CAPACIDADE DE ENTREGAR. aquametria limpa (200, /status 138 =
-  manifest 138, ultimo 2026-12-02 10:07:27). ESTA EXECUCAO NAO RESERVOU NENHUMA
-  DAS TRES E NAO VAI: sair do foco e decisao escrita dele, pela 1.2 e pela 34.4.
+  O UNICO CONSERTO DESTA PASSADA E DE CABECALHO, e ele foi achado lendo o proprio
+  cabecalho para o passo 4 — nao procurado: havia DUAS chaves `urls_publicadas`
+  neste YAML, porque a passada das 10h16Z substituiu o comentario de varias linhas
+  e deixou a LINHA DE CHAVE antiga de pe. E o rabo orfao que a nota de 17/11
+  DESTE MESMO CAMPO manda apagar com todas as letras. Nenhum numero mentia (as
+  duas diziam 11) e o yaml.safe_load aceitava calado ficando com a MAIS VELHA; a
+  armadilha era a proxima passada atualizar a primeira e ser lida pela segunda.
+  Fechado. Isto e conserto de cabecalho, nao metodo.
 
-  PROXIMO PASSO DESBLOQUEADO — E ELE NAO E ESCOLHA DA FUNDACAO (34.4): NENHUM.
+  PROXIMO PASSO DESBLOQUEADO: NENHUM, e nao e escolha da Fundacao (34.4).
   Enquanto foco.md nomear a rodametria e nenhum dos cinco gestos for feito, a
-  proxima execucao que reservar esta ilha refaz os cinco passos da 34.2 com a
-  serie em SETE. As duas saidas sao dele e estao no despacho como pergunta com
-  numero: (a) fazer os gestos; (b) mudar o foco por decisao escrita.
-  A UNICA COISA QUE DESTRAVA TRABALHO AQUI SEM GESTO NENHUM E O CALENDARIO, E
-  TEM DATA: 11/12/2026, quando a `scooter eletrica` (301 mil buscas/mes, slug
-  ja reservado veiculos/scooter-eletrica) pode ser remedida pela 30.9 — FALTAM
-  9 DIAS, e hoje esse numero baixou de 10 para 9. E pela segunda metade da 30.9
-  ela pega CARONA: nao e bloco sozinha.
+  proxima execucao que reservar esta ilha refaz os cinco passos da 34.2 COM A
+  SERIE EM OITO. As duas saidas sao dele e estao no despacho como pergunta com
+  numero: (a) fazer os gestos que destravam a ilha em foco; (b) mudar o foco por
+  decisao escrita, com o custo de cada lado na mesa.
+
+  A UNICA COISA QUE DESTRAVA TRABALHO AQUI SEM GESTO NENHUM E O CALENDARIO, E TEM
+  DATA: 11/12/2026, quando a `scooter eletrica` (301 mil buscas/mes, slug
+  veiculos/scooter-eletrica ja reservado) pode ser remedida pela 30.9 — FALTAM 9
+  DIAS, o mesmo numero das 10h16Z porque e o mesmo dia. E pela segunda metade da
+  30.9 ela pega CARONA: nao e bloco sozinha.
 ---
 
 # Estado da ilha RODAMETRIA
