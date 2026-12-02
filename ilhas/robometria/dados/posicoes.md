@@ -228,3 +228,11 @@ variação vira ruído.
 - `/quantos-pa-o-robo-aspirador-precisa/` acumula **zero clique pela NONA leitura seguida** e piorou de 7,2 para 10,0 com 2 impressões. Fica registrado e não se mexe: 2 impressões não sustentam decisão de CTR.
 - **O QUE VALE MAIS QUE POSIÇÃO NESTA ILHA, e é o mesmo de 12 dias atrás:** o item 2 do despacho de 20/11 segue sendo **link de compra morto servido no ar** — `58212272304` (`xiaomi-b112-ch`), o primeiro cartão de `/pecas/filtros/xiaomi/`, servindo "Não Listado" e "de férias" desde 20/11. Pela 25.4 link morto é defeito; ele está de pé há 12 dias porque a 1.2 proíbe construir fora do foco. Isto é número para a decisão de foco do Raphael, e está no despacho de hoje.
 - Rampa: **MANTÉM** — `piso: abaixo` (14 de 40), 21.8.
+
+### ERRATA da leitura de 2026-12-02, escrita as 20h3xZ do mesmo dia
+
+**A SECAO ACIMA DIZ QUE A NUVEM FALHOU. E FALSO** — commit `171dda9` as 19h58Z, quatro minutos depois da ultima conferencia. Quarta ocorrencia do mesmo erro (07/10, 14/10, 11/11, hoje); **a leitura leva ~17 min e nao se declara falha antes de 20 min do PRIMEIRO disparo.**
+
+**E a nuvem CONFIRMOU a tabela acima linha por linha**, com as mesmas cinco paginas e as mesmas posicoes: `/` 6,5 (2 imp) · `/pecas/filtros/wap/` 4,5 (2) · `/quantos-pa-o-robo-aspirador-precisa/` 10,0 (2) · `/filtro-universal-de-robo-aspirador/` 1,0 (1) · `/quantos-m2-o-robo-aspirador-limpa-por-carga/` 5,0 (1). Totais iguais: 8 impressoes, 0 clique, posicao 6,0. **E a dimensao `query` voltou vazia nos DOIS instrumentos** — a 11a semana seguida de 100% de anonimizacao esta confirmada por dois caminhos independentes, e com ela a decisao de nao fazer proposta de posicao nesta ilha (12.1: proposta sem consulta nomeada e opiniao).
+
+**O que a nuvem acrescentou e a tela nao da:** as quatro nao indexadas nomeadas com o motivo do Google — `/pecas/`, `/pecas/filtros/`, `/pecas/filtros/electrolux/`, `/pecas/filtros/xiaomi/`, as quatro em "Discovered - currently not indexed", **72 dias**, quinta leitura seguida no mesmo estado.
