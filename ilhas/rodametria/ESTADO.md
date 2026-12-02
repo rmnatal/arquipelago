@@ -71,12 +71,11 @@ ultima_execucao: 2026-12-02T10:22Z   # TRAVADA POR GESTO HUMANO, SOB A 34.2: A S
                          # TRAVA HUMANA (34.3).
                          # A HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA QUE A GRAVA.
                          # Comentario anterior substituido INTEIRO, RABO INCLUIDO (20.7).
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 10h16Z (commit d3a32e4), aceita de PRIMEIRA — pela 1.1, `executando_desde:
-                         # null` no estado vindo do main ja prova que nenhum bloco da Fundacao estava em
-                         # andamento, sem precisar do git. RENOVAR nao foi preciso: o fecho da 34.2 e
-                         # curto e saiu dentro da mesma janela de 40 minutos.
-                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
+executando_desde: 2026-12-02T13:17Z   # RESERVA desta execucao (passo 5 da secao 1), aceita de
+                         # PRIMEIRA: o estado vindo do main trazia `executando_desde: null`, que pela
+                         # 1.1 ja prova que nenhum bloco da Fundacao estava em andamento, sem precisar
+                         # do git. A hora saiu do `date -u` na MESMA linha de comando que a grava.
+                         # Comentario da reserva anterior substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas
                              # com quebra de cache, as 10h1xZ desta passada. O canal foi pedido DIRETO
