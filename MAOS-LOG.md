@@ -11602,3 +11602,70 @@ $ git diff --stat HEAD~1 HEAD
 **O que eu NÃO fiz, pela regra das mãos.** Não reformatei nem "melhorei" byte nenhum do que veio — gravei os arquivos como o tar os entregou, e é por isso que os sha256 ainda batem dentro do repositório. Não reservei ilha, não escrevi `executando_desde` nem toquei em cabeçalho de estado, não executei bloco de fila de ilha nenhuma, não mexi em arquivo que a instrução não nomeou (fora este log, que é obrigatório), não publiquei nada, não marquei `publicar: true`, não acionei Sync, não verifiquei site nenhum, não criei conta em plataforma nenhuma e não li o `ARQUIPELAGO.md` para decidir coisa alguma — a decisão veio inteira na instrução do disparo.
 
 **Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.558** para **11.604** linhas, com `git diff --numstat` nele dando `46	0` — **46 linhas acrescentadas, zero removida**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O log vai num commit próprio, logo depois do commit do trabalho, porque o trabalho já estava confirmado em `origin/main` quando esta seção foi escrita.
+
+---
+
+## DISPARO DE 2026-12-02, 12h08 BRT (15h08 UTC) — SENTINELA, RONDA DIÁRIA TÉCNICA DA RODAMETRIA: QUATRO EDIÇÕES EM QUATRO ARQUIVOS, AS QUATRO ÂNCORAS CASARAM, UM COMMIT SÓ, PUSH DE PRIMEIRA
+
+**Assunto conferido ANTES do `git fetch`, como a trava manda:** a instrução é da ilha `rodametria` (`ilhas/rodametria/PROMPT.md`, `ESTADO.md`, `dados/consertos.md`) e do `dados/PAINEL.md` da raiz, escrita pela Sentinela. É Arquipélago por dentro e por fora — ilha, Sentinela, painel do Arquipélago —, e a pasta `ilhas/rodametria/` já existia no `main`. **Nada de outro projeto apareceu neste disparo.** Nenhum contato pessoal de terceiros vinha no conteúdo recebido, então nada foi deixado de fora: o único link externo citado é link de busca de loja de uma ilha (`s.shopee.com.br/2gClWsHpKL`), que é dado da própria ilha.
+
+**AS QUATRO ÂNCORAS FORAM CONFERIDAS UMA A UMA ANTES DE QUALQUER ESCRITA, E AS QUATRO CASARAM EXATAMENTE — nenhuma falhou, logo não houve edição deixada de fora:**
+
+```
+ANCORA 1 — ilhas/rodametria/PROMPT.md
+  linha 68 comeca com: ## ~~DESPACHO DA SENTINELA — 2026-11-30 (RONDA DIÁRIA TÉCNICA
+  ocorrencias: 1 (unica)
+ANCORA 2 — ilhas/rodametria/dados/consertos.md
+  primeira linha exatamente |---|---|---|---| : linha 6
+ANCORA 3 — ilhas/rodametria/ESTADO.md
+  linha 51 comeca com: ultima_ronda: 2026-11-30T15:01Z
+  ocorrencias: 1 (unica)
+ANCORA 4 — dados/PAINEL.md
+  arquivo existia, 15239 bytes, substituido por inteiro
+```
+
+**O que foi gravado, byte a byte como veio, sem reformatar, sem "melhorar" e sem acrescentar uma linha que não estava na instrução:** o bloco novo de 49 linhas inserido **imediatamente antes** da linha 68 do `PROMPT.md`, seguido de uma linha em branco (o despacho de 30/11 continua logo depois, intacto); a linha única de `2026-12-02` inserida **imediatamente depois** da linha 6 do `consertos.md`, acima da linha de `2026-11-30`; a linha 51 do `ESTADO.md` substituída inteira por `ultima_ronda: 2026-12-02T14:57Z   # ...`; e o `dados/PAINEL.md` apagado e regravado inteiro.
+
+```
+$ git status --porcelain
+ M dados/PAINEL.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+```
+$ git diff --stat
+ dados/PAINEL.md                     | 85 +++++++++++++++++++------------------
+ ilhas/rodametria/ESTADO.md          |  2 +-
+ ilhas/rodametria/PROMPT.md          | 50 ++++++++++++++++++++++
+ ilhas/rodametria/dados/consertos.md |  1 +
+ 4 files changed, 95 insertions(+), 43 deletions(-)
+```
+
+```
+COMMIT QUE FOI AO main: 819b96dfd1cf3f4dbfed197ffd746dd67222e871
+mensagem: Sentinela 02/12: ronda tecnica rodametria, despacho de divergencia de preco, ultima_ronda, consertos.md, PAINEL.md
+push: git push origin HEAD:main -> a392a29..819b96d  HEAD -> main (aceito de PRIMEIRA, sem rebase, sem force, sem PR)
+confirmacao: git fetch origin main && git log -1 origin/main mostra 819b96d
+```
+
+**A CONTAGEM DO QUE MUDOU, CONFERIDA RELENDO OS ARQUIVOS DEPOIS DE GRAVAR — nunca pelo que eu achava que havia escrito:**
+
+```
+ilhas/rodametria/PROMPT.md           2084 linhas no total; 50 acrescentadas, 0 removida
+  cabecalhos "## DESPACHO DA SENTINELA — 2026-12-02" no arquivo: 1
+ilhas/rodametria/dados/consertos.md  1 acrescentada, 0 removida
+  linhas que comecam com "| 2026-12-02 |": 1
+ilhas/rodametria/ESTADO.md           1 acrescentada, 1 removida (a troca da linha 51)
+  linhas "ultima_ronda: 2026-12-02T14:57Z": 1
+dados/PAINEL.md                      79 linhas, 14.326 bytes (eram 15.239); 42 acrescentadas, 42 removidas
+  ocorrencias de "2026-12-02, 14h5xZ": 1
+TOTAL DO COMMIT: 4 arquivos, 95 linhas acrescentadas, 43 removidas
+```
+
+**Nenhum passo falhou neste disparo.** As quatro âncoras casaram na primeira conferência, as quatro edições foram aplicadas com verificação de unicidade da âncora em cada uma (a escrita abortaria se qualquer âncora aparecesse zero ou duas vezes), o commit saiu num só e o push passou de primeira. Não houve escrita parcial.
+
+**O que eu NÃO fiz, pela regra das mãos.** Não reformatei nem corrigi nada do texto recebido, mesmo onde o conteúdo fala de defeito. Não reservei ilha, não escrevi `executando_desde` nem toquei em cabeçalho de estado além da linha `ultima_ronda` que a instrução mandou substituir. Não executei bloco de fila de ilha nenhuma, não recoletei consulta, não mexi na `ferramentas/teste-cadencia-de-recoleta.py` nem criei `dados/ultima-divergencia.json` — os dois itens do despacho são trabalho da Fundação, e as mãos só gravaram o despacho. Não mexi em arquivo que a instrução não nomeou, fora este log, que é obrigatório. Não publiquei nada, não marquei `publicar: true`, não acionei Sync, não verifiquei site nenhum, não criei conta em plataforma nenhuma e não li o `ARQUIPELAGO.md` para decidir coisa alguma: a decisão veio inteira na instrução do disparo.
+
+**Esta seção, medida relendo o arquivo depois de gravar:** o `MAOS-LOG.md` passou de **11.604** para **11.671** linhas, com `git diff --numstat` nele dando `67	0` — **67 linhas acrescentadas, zero removida**, sem nenhuma seção de disparo anterior apagada, reescrita ou resumida — append puro no fim do arquivo. O log vai num commit próprio, logo depois do commit do trabalho, porque o hash `819b96d` só existia depois de o trabalho estar confirmado em `origin/main`.
