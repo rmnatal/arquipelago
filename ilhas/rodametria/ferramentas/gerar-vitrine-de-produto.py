@@ -1235,11 +1235,42 @@ def gerar():
             # teria de formatar a data, que e a segunda declaracao do mesmo
             # fato: a filha com vitrine ja recebe `colhido_em_br` daqui, e duas
             # formatacoes da mesma data comecam iguais e so uma sobe.
+            # E A CAUSA DA QUARENTENA VIAJA COM ELA, PELO MESMO MOTIVO DAS TRES
+            # DE CIMA E PELA QUARTA VEZ NESTA MESMA PAGINA (02/12/2026). A
+            # caixa de ausencia de `/veiculos/moto-eletrica/` afirmava, EM
+            # LITERAL ESCRITO NO PHP, que *"a loja parou de devolver um dos
+            # anuncios que sustentavam a faixa"* — e o dado desmente a frase:
+            # medido as 19h3xZ de 02/12, a busca do degrau 1 devolveu os DOIS
+            # anuncios aposentados desta consulta entre as 20 primeiras
+            # (`servem 3 · entram 1`), contra UM em 30/11 (`servem 2 · entram
+            # 1`). A loja nao parou de devolver nada: quem os tira e a
+            # QUARENTENA desta ilha (25.11), porque eles nao vendem — um serve
+            # "O produto nao existe" na ficha e o outro serve "Esgotado".
+            #
+            # A causa em palavras ja existia no repositorio e ja tinha dono:
+            # `causas_em_quarentena()`, no coletor, cuja propria docstring diz
+            # *"e daqui que sai a contagem que a tela usa para dizer a causa EM
+            # PALAVRAS (25.11)"*. Ela chegava a tela da pagina COM vitrine
+            # (`rdm_produto_recusas_html()`) e nunca a da pagina DEGRADADA,
+            # que e precisamente a pagina que perdeu a vitrine POR
+            # aposentadoria. E a 32.9 outra vez, na mesma URL de 823 mil
+            # buscas/mes: o que a pagina devia dizer estava no repositorio e
+            # nao chegava a tela — com o agravante de que aqui ela nao ficava
+            # calada, ela dizia outra coisa.
+            #
+            # `nao_nasceram` mora na VITRINE, que e publicada;
+            # `anuncios-por-consulta` tem `publicar: false` e NAO existe como
+            # option no ar — entao a contagem tem de viajar por aqui, como a
+            # data, o piso e a consulta ja viajam. A contagem e LIDA do coletor
+            # por `rel_quarentena()` e nunca refeita aqui (20.7).
+            quarentena = rel_quarentena(bloco)
             recusadas.append({'id': bloco['id'], 'causa': causa,
                               'consulta': bloco.get('consulta'),
                               'colhido_em': bloco.get('colhido_em'),
                               'colhido_em_br': data_br(bloco['colhido_em'])
                               if bloco.get('colhido_em') else None,
+                              'aposentadas': len(_coletor().aposentados_de(bloco)),
+                              'aposentadas_por_causa': quarentena or None,
                               'piso_da_busca': bloco.get('piso_da_busca') or None})
             continue
         paginas.append(v)

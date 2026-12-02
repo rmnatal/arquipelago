@@ -22,7 +22,7 @@
       ]
     },
     "bicicleta-eletrica": {
-      "data": "2026-11-30",
+      "data": "2026-12-02",
       "itens": [
         {
           "id": "rodametria-casca",
@@ -31,8 +31,8 @@
         },
         {
           "id": "rodametria-produto",
-          "versao": "1.23.0",
-          "mudou_em": "2026-11-30"
+          "versao": "1.24.0",
+          "mudou_em": "2026-12-02"
         }
       ]
     },
@@ -82,7 +82,7 @@
       ]
     },
     "moto-eletrica": {
-      "data": "2026-11-30",
+      "data": "2026-12-02",
       "itens": [
         {
           "id": "rodametria-casca",
@@ -91,13 +91,13 @@
         },
         {
           "id": "rodametria-produto",
-          "versao": "1.23.0",
-          "mudou_em": "2026-11-30"
+          "versao": "1.24.0",
+          "mudou_em": "2026-12-02"
         }
       ]
     },
     "patinete-eletrico": {
-      "data": "2026-11-30",
+      "data": "2026-12-02",
       "itens": [
         {
           "id": "rodametria-casca",
@@ -106,8 +106,8 @@
         },
         {
           "id": "rodametria-produto",
-          "versao": "1.23.0",
-          "mudou_em": "2026-11-30"
+          "versao": "1.24.0",
+          "mudou_em": "2026-12-02"
         }
       ]
     },
@@ -157,7 +157,7 @@
       ]
     },
     "veiculos": {
-      "data": "2026-11-30",
+      "data": "2026-12-02",
       "itens": [
         {
           "id": "rodametria-casca",
@@ -166,8 +166,8 @@
         },
         {
           "id": "rodametria-produto",
-          "versao": "1.23.0",
-          "mudou_em": "2026-11-30"
+          "versao": "1.24.0",
+          "mudou_em": "2026-12-02"
         }
       ]
     }

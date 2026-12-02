@@ -118,7 +118,7 @@
    do primeiro cartao comecava por `11.11`. A regra mora no coletor; o que muda
    aqui e a frase: sem ela a conta do leitor nao fecha com o tamanho da tabela. */
 if ( ! defined( 'RODAMETRIA_PRODUTO_VERSAO' ) ) {
-	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.23.0' );
+	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.24.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -641,15 +641,54 @@ function rdm_produto_pagina_sem_vitrine_html() {
 	$recusada = isset( $recusada[ $slug ] ) ? $recusada[ $slug ] : array();
 	$data_br  = isset( $recusada['colhido_em_br'] )
 		? trim( (string) $recusada['colhido_em_br'] ) : '';
+	/* A CAUSA DESTA CAIXA SAI DO DADO, E ATE 02/12/2026 ELA SAIA DE UM LITERAL
+	   QUE O DADO DESMENTIA. A frase dizia *"a loja parou de devolver um dos
+	   anuncios que sustentavam a faixa"* — e nenhuma das tres oracoes dela se
+	   sustentava: a loja NAO parou de devolver (medido as 19h3xZ de 02/12, a
+	   busca do degrau 1 devolveu os DOIS aposentados desta consulta entre as 20
+	   primeiras, `servem 3 · entram 1`, contra UM em 30/11), nao era "um" (sao
+	   dois nesta pagina), e a causa de verdade e a oposta da que a frase sugere:
+	   os anuncios continuam na vitrine da loja e NAO VENDEM — um serve "O
+	   produto nao existe" na ficha, o outro serve "Esgotado" —, e quem os tira
+	   e a QUARENTENA desta ilha (25.11).
+	   A 25.11 ja escrevia a frase certa, e com todas as letras: *"outra saiu da
+	   lista depois dessa leitura: a loja mostrava o produto como esgotado — e
+	   ela e honesta porque e verdade"*. Causa inventada na tela e pior que tela
+	   calada, pelo mesmo argumento com que a 25.11 manda a frase existir: ela
+	   ensina a desconfiar do que esta certo.
+	   E SEM QUARENTENA NO DADO A FRASE NAO PROMETE CAUSA NENHUMA, do mesmo jeito
+	   que ela nao promete data quando `colhido_em_br` falta: piso que nao fecha
+	   por catalogo pobre nao tem culpado, e inventar um seria o defeito de hoje
+	   com o sinal trocado. */
+	$aposentadas = isset( $recusada['aposentadas'] ) ? (int) $recusada['aposentadas'] : 0;
+	$causa_dita  = rdm_produto_causa_da_quarentena(
+		isset( $recusada['aposentadas_por_causa'] ) ? $recusada['aposentadas_por_causa'] : array() );
+	if ( 1 === $aposentadas ) {
+		$porque = sprintf(
+			': um dos anúncios que sustentavam a faixa saiu da lista porque não vende%s '
+			. '— a loja continua com esse anúncio no ar, e é por isso que ele não '
+			. 'entra aqui —, e os que sobraram não dão base para um preço de ponta a '
+			. 'ponta. ',
+			$causa_dita );
+	} elseif ( $aposentadas > 1 ) {
+		$porque = sprintf(
+			': %d dos anúncios que sustentavam a faixa saíram da lista porque não '
+			. 'vendem%s — a loja continua com esses anúncios no ar, e é por isso que '
+			. 'eles não entram aqui —, e os que sobraram não dão base para um preço de '
+			. 'ponta a ponta. ',
+			$aposentadas, $causa_dita );
+	} else {
+		$porque = ': os anúncios que ela achou não dão base para um preço de ponta a '
+			. 'ponta. ';
+	}
 	$html .= '<p>Esta página compara os anúncios de adulto que estão à venda agora, e '
 		. 'ela só publica a faixa de preço quando a leitura do dia alcança pelo menos '
 		. 'três anúncios que sirvam. '
 		. ( '' === $data_br
 			? 'A leitura mais recente não alcançou'
 			: 'A leitura de ' . esc_html( $data_br ) . ' não alcançou' )
-		. ': a loja parou de '
-		. 'devolver um dos anúncios que sustentavam a faixa, e os que sobraram não dão '
-		. 'base para um preço de ponta a ponta. Preferimos não publicar faixa nenhuma '
+		. esc_html( $porque )
+		. 'Preferimos não publicar faixa nenhuma '
 		. 'a publicar uma que a leitura já não sustenta — o preço que você veria aqui '
 		. 'seria mais velho que a loja.</p>';
 	$html .= '<p>Nenhum número desta página é estimado, e nenhum preço daqui é '
@@ -1400,6 +1439,58 @@ function rdm_produto_pagina_html() {
 }
 }
 
+if ( ! function_exists( 'rdm_produto_causa_da_quarentena' ) ) {
+/**
+ * A CAUSA DA APOSENTADORIA EM PALAVRAS DE LEITOR — UM DONO, DOIS CAMINHOS.
+ *
+ * Nasceu em 02/12/2026 porque havia DOIS caminhos de tela para o mesmo fato e
+ * so um deles dizia a verdade. A pagina COM vitrine lia a causa do banco desde
+ * 16/11 (`rdm_produto_recusas_html()`); a pagina DEGRADADA — a que perdeu a
+ * vitrine POR aposentadoria — afirmava, em literal escrito aqui, que *"a loja
+ * parou de devolver um dos anuncios que sustentavam a faixa"*, e o dado
+ * desmente a frase: a busca segue devolvendo os anuncios, e quem os tira e a
+ * QUARENTENA desta ilha (25.11), porque eles nao vendem.
+ *
+ * Por isso o mapa `$frases` mora AQUI e em mais nenhum lugar: ele e a metade de
+ * TELA de `CAUSAS_DE_APOSENTADORIA` (em `ferramentas/coletar-por-consulta.py`),
+ * e `ferramentas/teste-causa-de-aposentadoria.py` reprova as duas em desacordo
+ * — porque o `continue` abaixo SALTA CALADO a causa que este mapa nao conhece,
+ * e causa que a tela engole e a 25.11 nao cumprida sem ninguem ver.
+ *
+ * AS DUAS ULTIMAS LINHAS DO MAPA entraram em 30/11/2026, com o teste de vida
+ * que achou os estados que a regua nao sabia nomear: "Nao Listado" servido
+ * junto de estoque 14 e botao ativo, e "de ferias".
+ *
+ * SEM ROTULO NAO SE INVENTA CAUSA: a funcao devolve string VAZIA, e quem a
+ * chama diz que a oferta saiu e para ali. Causa suposta na tela e exatamente o
+ * que o conserto de 02/12 desfez.
+ *
+ * @param array $por_causa {rotulo: quantos}, como o coletor o conta.
+ * @return string O pedaco pronto para colar numa frase, ja com o `: ` na
+ *                frente, ou '' quando nao ha causa com rotulo conhecido.
+ */
+function rdm_produto_causa_da_quarentena( $por_causa ) {
+	$frases = array(
+		'esgotado'           => 'a loja mostrava o produto como esgotado',
+		'produto-nao-existe' => 'a página do produto já não existia na loja',
+		'nao-listado'        => 'a loja marcava o anúncio como não listado',
+		'vendedor-de-ferias' => 'o vendedor estava de férias',
+	);
+	$por_causa = is_array( $por_causa ) ? $por_causa : array();
+	$ditas     = array();
+	foreach ( $por_causa as $causa => $quantos ) {
+		if ( ! isset( $frases[ $causa ] ) || (int) $quantos < 1 ) {
+			continue;
+		}
+		$ditas[] = ( 1 === count( $por_causa ) && 1 === (int) $quantos )
+			? $frases[ $causa ]
+			: (int) $quantos . ' porque ' . $frases[ $causa ];
+	}
+
+	return $ditas ? ( ': ' . implode( ' · ', $ditas ) ) : '';
+}
+}
+
 if ( ! function_exists( 'rdm_produto_recusas_html' ) ) {
 /**
  * O QUE A LOJA DEVOLVEU E NAO ENTROU, com a causa CONTADA.
@@ -1459,32 +1550,14 @@ function rdm_produto_recusas_html( $pagina ) {
 	if ( $aposentadas > 0 ) {
 		$por_causa = isset( $n['aposentadas_por_causa'] ) && is_array( $n['aposentadas_por_causa'] )
 			? $n['aposentadas_por_causa'] : array();
-		/* AS DUAS ULTIMAS ENTRARAM EM 30/11/2026, com o teste de vida que achou
-		   os estados que a regua nao sabia nomear: "Nao Listado" servido junto
-		   de estoque 14 e botao ativo, e "de ferias". Este mapa e a metade de
-		   TELA de `CAUSAS_DE_APOSENTADORIA` (em `ferramentas/coletar-por-consulta.py`),
-		   e `ferramentas/teste-causa-de-aposentadoria.py` reprova as duas em
-		   desacordo — porque o `continue` logo abaixo SALTA CALADO a causa que
-		   este mapa nao conhece, e causa que a tela engole e a 25.11 nao
-		   cumprida sem ninguem ver. */
-		$frases = array(
-			'esgotado'           => 'a loja mostrava o produto como esgotado',
-			'produto-nao-existe' => 'a página do produto já não existia na loja',
-			'nao-listado'        => 'a loja marcava o anúncio como não listado',
-			'vendedor-de-ferias' => 'o vendedor estava de férias',
-		);
-		$ditas = array();
-		foreach ( $por_causa as $causa => $quantos ) {
-			if ( ! isset( $frases[ $causa ] ) || (int) $quantos < 1 ) {
-				continue;
-			}
-			$ditas[] = ( 1 === count( (array) $por_causa ) && 1 === (int) $quantos )
-				? $frases[ $causa ]
-				: (int) $quantos . ' porque ' . $frases[ $causa ];
-		}
-		/* SEM ROTULO NAO SE INVENTA CAUSA: a frase diz que a oferta saiu e para
-		   ali. Causa suposta na tela e exatamente o que esta correcao desfez. */
-		$causa_dita = $ditas ? ( ': ' . implode( ' · ', $ditas ) ) : '';
+		/* A FRASE DA CAUSA SAIU DAQUI EM 02/12/2026 e passou a ter UM dono,
+		   `rdm_produto_causa_da_quarentena()`, porque a pagina DEGRADADA
+		   precisava da mesma frase e estava inventando outra. Duas funcoes
+		   montando o mesmo dado a partir de dois caminhos comecam iguais e so
+		   uma e corrigida (20.7, e a 32.9 regra 5 com todas as letras). O mapa
+		   `$frases` e o comentario que o explica mudaram de lugar, nao de
+		   conteudo. */
+		$causa_dita = rdm_produto_causa_da_quarentena( $por_causa );
 		$frase .= ' ' . ( 1 === $aposentadas
 			? sprintf( 'Outra saiu da lista depois dessa leitura, quando fomos abrir a '
 				. 'página dela%s — e oferta que não vende não entra na tabela nem nas '

@@ -186,9 +186,14 @@ if (!carregar_funcao($src, 'rdm_produto_declaradas_fora_da_vitrine')) {
    grafo de irmas fechar nas duas direcoes (16.9). A metade 6, que chama
    `pagina_sem_vitrine_html()`, morria de funcao indefinida sem elas — e quem
    acusou foi o `bancada.py`, chamando este portao de INERTE. */
+/* `causa_da_quarentena` ENTRA AQUI EM 02/12/2026, pela MESMA licao escrita duas
+   vezes acima: a metade 6 chama `pagina_sem_vitrine_html()`, que desde hoje diz
+   a causa da aposentadoria em palavras, e sem esta linha a metade 6 morre de
+   funcao indefinida. Terceira vez que este foreach cresce por isso — e e sinal
+   de que a pagina degradada esta deixando de ser escrita a mao. */
 foreach (array('rdm_produto_sem_molde', 'rdm_produto_voz_sem_vitrine',
                'rdm_produto_faq_mainentity', 'rdm_produto_paginas_no_ar',
-               'rdm_produto_irmas') as $f) {
+               'rdm_produto_irmas', 'rdm_produto_causa_da_quarentena') as $f) {
 	if (!carregar_funcao($src, $f)) {
 		echo "  FALHA  `$f()` nao existe no snippet\n";
 		exit(1);
@@ -366,9 +371,17 @@ $MUNDO['nao_nasceram'] = array(
 	   O gerador passou a grava-la em `nao_nasceram` na mesma passada, e a metade
 	   6 deste portao mediu a falta no minuto em que ela nasceu: as duas irmas
 	   deixaram de ser linkadas na pagina sem vitrine. */
+	/* `aposentadas` E `aposentadas_por_causa` ENTRARAM EM 02/12/2026, e pelo
+	   mesmo motivo das tres de cima: a caixa de ausencia desta pagina afirmava
+	   uma CAUSA em literal escrito no PHP — "a loja parou de devolver um dos
+	   anuncios" — e o dado a desmentia. A loja segue devolvendo os dois; quem os
+	   tira e a quarentena da 25.11, porque eles nao vendem. O mundo fabrica a
+	   quarentena de verdade desta pagina: duas aposentadorias, uma por causa. */
 	array('id' => 'moto-eletrica', 'colhido_em' => '2026-11-18',
 	      'colhido_em_br' => '18/11/2026',
 	      'consulta' => 'consulta moto-eletrica',
+	      'aposentadas' => 2,
+	      'aposentadas_por_causa' => array('esgotado' => 1, 'produto-nao-existe' => 1),
 	      'causa' => 'menos de 3 anuncios que servem COM link e preco: 2'),
 );
 
@@ -504,6 +517,97 @@ vale(false !== strpos($corpo_sem_data, 'A leitura mais recente não alcançou'),
 vale(0 === preg_match('#\b\d{2}/\d{2}/\d{4}\b#u', $corpo_sem_data),
 	'e nenhuma data aparece no corpo nesse mundo');
 $MUNDO['nao_nasceram'] = $guardado_br;
+
+/* ---------------------------------------------------------------------------
+ * A METADE 9 — A CAUSA DA CAIXA DE AUSENCIA SAI DO DADO, E O LITERAL QUE ELA
+ * SUBSTITUI ESTA PROIBIDO POR NOME (02/12/2026).
+ *
+ * O DEFEITO MEDIDO NO AR: `/veiculos/moto-eletrica/`, 823 mil buscas/mes, na
+ * revisao 151 de 02/12/2026, servia *"a loja parou de devolver um dos anuncios
+ * que sustentavam a faixa"*. As TRES oracoes eram falsas: a busca do degrau 1
+ * devolveu os DOIS aposentados desta consulta entre as 20 primeiras naquela
+ * mesma hora (`servem 3 · entram 1`, contra `servem 2 · entram 1` em 30/11),
+ * nao era "um" e a causa de verdade e a oposta — os anuncios estao no ar e NAO
+ * VENDEM, e quem os tira e a quarentena da 25.11.
+ *
+ * E ERA INVISIVEL PARA TODO PORTAO DESTA ILHA: a frase e literal, entao
+ * nenhuma regua que compare tela com dado a alcancava — nao havia dado do lado
+ * dela para comparar. E a 32.9 na mesma URL pela QUARTA vez (data 18/11, piso
+ * 19/11, consulta 23/11, causa hoje), com o agravante de que aqui a pagina nao
+ * ficava calada: ela dizia outra coisa.
+ * ------------------------------------------------------------------------- */
+vale(false === strpos($corpo, 'parou de devolver'),
+	'a tela NAO diz mais "a loja parou de devolver"',
+	'a regua e sobre o CORPO SERVIDO e nao sobre o texto do snippet: o comentario '
+	. 'que guarda a causa do defeito cita a frase velha, e a 28.4 manda guarda-la');
+vale(false !== strpos($corpo, 'saíram da lista porque não vendem'),
+	'a caixa de ausencia diz que os anuncios SAIRAM DA LISTA por nao vender',
+	'e e a frase que a 25.11 manda a tela dizer, com todas as letras');
+vale(false !== strpos($corpo, 'a loja mostrava o produto como esgotado')
+	&& false !== strpos($corpo, 'a página do produto já não existia na loja'),
+	'e nomeia CADA causa em palavras de leitor, lida de `aposentadas_por_causa`');
+vale(false !== strpos($corpo, '2 dos anúncios'),
+	'a CONTAGEM e a do dado (2), nunca o "um" que o literal afirmava');
+vale(false !== strpos($corpo, 'a loja continua com esses anúncios no ar'),
+	'e a pagina diz que a loja SEGUE anunciando, que e o fato que o literal negava');
+
+/* O RAMO DE UMA SO, exercitado — a frase tem de concordar no singular e nao
+   pode dizer "2" quando o dado diz 1. */
+$MUNDO['nao_nasceram'] = array(
+	array('id' => 'moto-eletrica', 'colhido_em' => '2026-11-18',
+	      'colhido_em_br' => '18/11/2026', 'consulta' => 'consulta moto-eletrica',
+	      'aposentadas' => 1,
+	      'aposentadas_por_causa' => array('esgotado' => 1),
+	      'causa' => 'menos de 3 anuncios que servem COM link e preco: 2'),
+);
+$corpo_1 = trim(preg_replace('/\s+/u', ' ',
+	strip_tags(rdm_produto_pagina_sem_vitrine_html())));
+vale(false !== strpos($corpo_1, 'um dos anúncios que sustentavam a faixa saiu da lista'),
+	'com UMA aposentadoria no dado a frase concorda no singular');
+vale(false === strpos($corpo_1, '2 dos anúncios'),
+	'e nao afirma duas');
+vale(false !== strpos($corpo_1, ': a loja mostrava o produto como esgotado'),
+	'com uma causa so, ela e dita sem contador na frente (nao "1 porque ...")');
+
+/* O RAMO SEM QUARENTENA, E ELE E A TRAVA QUE IMPEDE O DEFEITO DE HOJE COM O
+   SINAL TROCADO: piso que nao fecha por catalogo pobre NAO TEM culpado, e
+   inventar um seria exatamente o que este conserto desfez. */
+$MUNDO['nao_nasceram'] = array(
+	array('id' => 'moto-eletrica', 'colhido_em' => '2026-11-18',
+	      'colhido_em_br' => '18/11/2026', 'consulta' => 'consulta moto-eletrica',
+	      'causa' => 'menos de 3 anuncios que servem COM link e preco: 2'),
+);
+$corpo_0 = trim(preg_replace('/\s+/u', ' ',
+	strip_tags(rdm_produto_pagina_sem_vitrine_html())));
+vale(false === strpos($corpo_0, 'saiu da lista')
+	&& false === strpos($corpo_0, 'saíram da lista'),
+	'SEM quarentena no dado a pagina nao afirma que nenhum anuncio saiu');
+vale(false === strpos($corpo_0, 'esgotado')
+	&& false === strpos($corpo_0, 'já não existia na loja'),
+	'e nao nomeia causa nenhuma');
+vale(false !== strpos($corpo_0, 'os anúncios que ela achou não dão base para um preço'),
+	'ela diz o que mediu — o piso nao fechou — e para ali');
+
+/* CAUSA QUE O MAPA DA TELA NAO CONHECE NAO VIRA JARGAO NA TELA: o `continue` de
+   `rdm_produto_causa_da_quarentena()` a salta, e a frase fica sem a causa em vez
+   de imprimir o slug da regua. E o mesmo defeito que a revisao 99 pagou com o
+   `4 outra_familia_na_cabeca` servido ao leitor. */
+$MUNDO['nao_nasceram'] = array(
+	array('id' => 'moto-eletrica', 'colhido_em' => '2026-11-18',
+	      'colhido_em_br' => '18/11/2026', 'consulta' => 'consulta moto-eletrica',
+	      'aposentadas' => 1,
+	      'aposentadas_por_causa' => array('causa-que-ninguem-traduziu' => 1),
+	      'causa' => 'menos de 3 anuncios que servem COM link e preco: 2'),
+);
+$corpo_x = trim(preg_replace('/\s+/u', ' ',
+	strip_tags(rdm_produto_pagina_sem_vitrine_html())));
+vale(false === strpos($corpo_x, 'causa-que-ninguem-traduziu'),
+	'rotulo de maquina que a tela nao sabe dizer NAO chega ao leitor');
+vale(false !== strpos($corpo_x, 'saiu da lista porque não vende'),
+	'e a frase segue dizendo que o anuncio saiu, sem inventar a causa');
+$MUNDO['nao_nasceram'] = $guardado_br;
+$corpo = trim(preg_replace('/\s+/u', ' ',
+	strip_tags(rdm_produto_pagina_sem_vitrine_html())));
 
 /* A CLASSE DO QUANTIFICADOR POR EXTENSO, E ELA ESTA AQUI PORQUE ESTE PORTAO A
    PEGOU EM MIM. A primeira versao do corpo, escrita minutos antes nesta mesma

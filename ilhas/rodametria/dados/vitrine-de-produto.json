@@ -1320,6 +1320,11 @@
    "consulta": "moto elétrica",
    "colhido_em": "2026-11-30",
    "colhido_em_br": "30/11/2026",
+   "aposentadas": 2,
+   "aposentadas_por_causa": {
+    "produto-nao-existe": 1,
+    "esgotado": 1
+   },
    "piso_da_busca": {
     "chave": "moto eletrica adulto",
     "url_busca_produto": "https://shopee.com.br/search?keyword=moto%20eletrica%20adulto",

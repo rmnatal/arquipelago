@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 151,
+  "revisao": 153,
   "atualizado_em": "2026-12-02",
   "estado": "nascendo",
   "desembarque": {
@@ -80,9 +80,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "ed2e7480950bccd5937259f1343fbba6170166ed581c773ee4cc03ad36a2dd63",
-      "versao": "1.23.0",
-      "mudou_em": "2026-11-30",
+      "sha256": "2bf3e3c0a70146425b2103357c2ef423fcfbe866880018b93b80017a8c06c01f",
+      "versao": "1.24.0",
+      "mudou_em": "2026-12-02",
       "renderiza": [
         "veiculos",
         "patinete-eletrico",
@@ -171,7 +171,7 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "610427a5c32a4c6c3e4fb68f62120426d0e8fc40ef842ebfe3ba5addcdedd59e",
+      "sha256": "a2b2fe5a2199a4324fcea27d9b5169cd60d415d5259d32670638d7b75b695992",
       "mudou_em": "2026-12-02",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
@@ -234,8 +234,8 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "96e4e4116a913f17121fca38d17492473f1ed36fb97820226a2eca8929489043",
-      "mudou_em": "2026-11-30",
+      "sha256": "b4059e1aa45ebdd9e16cc4724d14329233a5e0089be6acea11a95a6fdab9c25d",
+      "mudou_em": "2026-12-02",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     }
   ]
