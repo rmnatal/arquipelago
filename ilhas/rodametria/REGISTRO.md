@@ -3,6 +3,248 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-02 19h18Z–19h5xZ — **A CABEÇA DE 823 MIL BUSCAS/MÊS AFIRMAVA, NO AR, UMA CAUSA QUE O DADO DESMENTE: A LOJA NÃO PAROU DE DEVOLVER OS ANÚNCIOS — A QUARENTENA OS TIRA PORQUE ELES NÃO VENDEM. É A 32.9 NA MESMA URL PELA QUARTA VEZ, E DESTA VEZ A PÁGINA NÃO FICAVA CALADA: ELA DIZIA OUTRA COISA**
+
+### POR QUE ESTA PASSADA NÃO ABRIU PELA 34.2, e a régua é a 34.1
+
+A série de execuções sem byte de tela está em **ZERO**: a passada das **16h18Z**, três horas atrás,
+entregou no ar na revisão 151 — o `R$ 3.600,00` que a loja já não cobrava saiu da faixa publicada. A
+34.2 dispara *"da terceira em diante"*, e não há série. **Os cinco gestos do Raphael seguem todos de pé
+e nenhum foi feito**, mas pela 34.1 isso só conta quando a execução fecha sem nada no ar — e esta não
+fechou assim.
+
+### REDE DO PRÓPRIO DOMÍNIO (20.2), ambiente nomeado, medida e não herdada
+
+Ambiente: **nuvem da Fundação** — contêiner remoto do Claude Code com proxy de agente.
+
+| medição | resultado |
+|---|---|
+| `rodametria.com.br/` (duas passadas, quebra de cache) | **200** e **200** |
+| `/wp-json/rodametria/v1/status` (duas passadas) | **200** e **200** — `revisao 151` = manifest 151 na abertura |
+| `open-api.affiliate.shopee.com.br/graphql` | **200**, e a credencial do ambiente responde |
+
+**A sonda de parede da 20.16 NÃO foi reaberta, e é economia deliberada:** a regra 1 manda reabrir só
+quando a sonda muda, nenhum dos três gatilhos aconteceu desde as 13h17Z, e **o trabalho desta passada
+não precisou de domínio de parede nenhum** — o canal foi a Open API de afiliado, que está na lista.
+
+### A FILA RELIDA CONTRA O DADO, CONSULTA POR CONSULTA — ZERO ELEGÍVEL EM 11
+
+Lida de `dados/consultas-de-produto.json` nesta passada, nunca do cabeçalho: **3** já são página
+servida (patinete, bicicleta, moto), **3** fechadas por SERP `tomada` (30.5), **2** fechadas pela 30.4
+em favor da irmã, **2** em `nao-medida` esperando o Chrome dele (e a 30.8 é assimetria, não atraso), e
+**1** — a `scooter elétrica`, 301 mil buscas/mês — com slug reservado e remedição **não antes de
+11/12/2026**, pré-registrada no próprio dado pela 30.9 regra 1, que proíbe antecipar. **Nenhuma
+consulta mudou de veredito.**
+
+### O DEFEITO, E ELE ESTAVA NA TELA DESDE 18/11 SEM NENHUM PORTÃO PODER VÊ-LO
+
+`/veiculos/moto-eletrica/` — **823 mil buscas/mês, a maior cabeça do nicho** — está sem vitrine desde
+18/11 e serve a caixa de ausência honesta. Lido no HTML servido às **19h2xZ**, na revisão 151:
+
+> *"A leitura de 30/11/2026 não alcançou: **a loja parou de devolver um dos anúncios que sustentavam a
+> faixa**, e os que sobraram não dão base para um preço de ponta a ponta."*
+
+**As três orações dessa frase são falsas, e a medição é de hoje:**
+
+| o que a frase diz | o que o dado diz |
+|---|---|
+| "a loja parou de devolver" | a busca do degrau 1 devolveu os **dois** aposentados desta consulta entre as 20 primeiras, hoje às 19h2xZ |
+| "um dos anúncios" | são **dois** na quarentena desta página |
+| a causa é da loja ter sumido com o anúncio | os anúncios estão **no ar e não vendem** — um serve "O produto não existe", o outro serve "Esgotado" —, e quem os tira é a **quarentena desta ilha** (25.11) |
+
+A releitura do degrau 1 (`moto eletrica adulto`, 20 ofertas), em **`--ensaio`**, que pela 25.3 não
+toca o banco:
+
+| medição | lidas | servem | **entram** | piso de 3 |
+|---|---|---|---|---|
+| 30/11/2026 | 20 | 2 | 1 | não |
+| **02/12/2026, 19h2xZ** | 20 | **3** | **1** | não |
+
+**`servem` subiu de 2 para 3 e `entram` ficou em 1: a diferença inteira é a lista de bloqueio da
+25.11**, que recusou os dois e **imprimiu a recusa**, como ela deve. Logo o piso desta página está a
+**dois anúncios** de fechar, e os dois estão na quarentena.
+
+**E A FRASE ERA UM LITERAL ESCRITO NO PHP.** Só a *data* saía do dado (`colhido_em_br`); a **causa**
+era uma string concatenada em `snippets/rodametria-produto.php`. É por isso que nenhum portão a via:
+**não havia dado do lado dela para nenhuma régua comparar.** O portão de ar julgava a caixa e o piso da
+25.2 e estava verde e certo; o portão sem rede media cabeça, data e piso de caracteres, e o corpo
+passava. Era a **pergunta nunca feita** — a 32.9 ao pé da letra.
+
+**E A CAUSA EM PALAVRAS JÁ EXISTIA NO REPOSITÓRIO, COM DONO E COM DOCSTRING DIZENDO PARA QUE SERVIA.**
+`causas_em_quarentena()`, em `ferramentas/coletar-por-consulta.py`, afirma de si mesma: *"é daqui que
+sai a contagem que a tela usa para dizer a causa EM PALAVRAS (25.11)"*. Ela chegava à tela da página
+**com** vitrine desde 16/11 e **nunca** à da página degradada — que é precisamente a página que perdeu
+a vitrine **por** aposentadoria. **Quarta vez nesta mesma URL que algo estava no repositório e não
+chegava à tela:** a data em 18/11, o piso da 25.2 em 19/11, a consulta do cluster em 23/11, a causa
+hoje. **Com um agravante que as três anteriores não tinham: aqui a página não ficava calada — ela dizia
+outra coisa.** E a 25.11 já escrevia a frase certa, com todas as letras: *"outra saiu da lista depois
+dessa leitura: a loja mostrava o produto como esgotado — e ela é honesta porque é verdade."*
+
+### O CONSERTO, EM TRÊS LUGARES E NENHUM DELES À MÃO
+
+1. **`ferramentas/gerar-vitrine-de-produto.py`** — `aposentadas` e `aposentadas_por_causa` passam a
+   viajar dentro de `nao_nasceram`, pelo mesmo motivo que a data, o piso e a consulta já viajam:
+   `nao_nasceram` mora na **vitrine**, que é publicada, e `anuncios-por-consulta` tem
+   `publicar: false` e não existe como option no ar. A contagem é **lida** do coletor por
+   `rel_quarentena()` e nunca refeita aqui (20.7).
+2. **`snippets/rodametria-produto.php` 1.23.0 → 1.24.0** — nasceu
+   `rdm_produto_causa_da_quarentena()`, que passa a ser o **único** dono do mapa `$frases`, e os
+   **dois** caminhos de tela a usam: o da página com vitrine (`rdm_produto_recusas_html()`, que a
+   tinha inline) e o da página degradada, que inventava outra. É a **32.9 regra 5** com todas as
+   letras — *"o construtor dela é UM para os dois caminhos"* — e a 20.7: duas funções montando o mesmo
+   fato a partir de dois caminhos começam iguais e só uma é corrigida. O mapa mudou de **lugar**, não
+   de conteúdo, e `teste-causa-de-aposentadoria.py` (que o acha por regex e o compara com
+   `CAUSAS_DE_APOSENTADORIA`) continua verde.
+3. **`ferramentas/teste-cabeca-sem-vitrine.php`** — metade 9, **13 afirmações novas** (74 → **87**, 0
+   falha), com os **quatro** mundos exercitados um a um: dois aposentados com duas causas, **um** só
+   (a frase concorda no singular e a causa vem sem contador na frente), **zero** quarentena (a página
+   **não** afirma que nenhum anúncio saiu e **não** nomeia causa nenhuma) e **causa que o mapa da tela
+   não conhece** (o rótulo de máquina não chega ao leitor, e a frase segue dizendo que o anúncio saiu
+   sem inventar por quê). A régua do literal é sobre o **corpo servido**, não sobre o texto do
+   snippet: o comentário que guarda a causa do defeito cita a frase velha, e a 28.4 manda guardá-la.
+
+**O RAMO SEM QUARENTENA É A TRAVA QUE IMPEDE O DEFEITO DE HOJE COM O SINAL TROCADO:** piso que não
+fecha por catálogo pobre **não tem culpado**, e inventar um seria cometer de novo o que este conserto
+desfez. A frase passa a dizer o que mediu — o piso não fechou — e para ali, do mesmo jeito que já não
+promete data quando `colhido_em_br` falta.
+
+**E O PORTÃO PEGOU O MEU PRÓPRIO TEXTO NA PRIMEIRA PASSADA EM QUE ELE RODOU:** a frase que eu escrevi
+dizia *"saíram da lista porque não vendem **mais**"*, e `mais` está na lista de 46 quantificadores por
+extenso que o `conferir-no-ar.py` reprova. A régua da página degradada é *"não usar"*, porque ela é
+escrita à mão e não tem camada declarada onde liberar. Uma palavra a menos e a frase diz o mesmo.
+
+### O QUE A TELA PASSOU A DIZER
+
+> *"A leitura de 30/11/2026 não alcançou. 2 dos anúncios que sustentavam a faixa saíram da lista porque
+> não vendem: 1 porque a página do produto já não existia na loja · 1 porque a loja mostrava o produto
+> como esgotado. A loja continua com esses anúncios no ar, e é por isso que eles não entram aqui — e os
+> que sobraram não dão base para um preço de ponta a ponta."*
+
+A contagem, as duas causas e a ordem saem de `aposentadas_por_causa`; a data continua saindo do mesmo
+campo que o `dateModified` do JSON-LD. **Nenhuma palavra dessa frase é digitada no PHP a não ser a
+gramática que a liga.**
+
+### O ACHADO QUE NÃO É MEU DE MEDIR, E VIROU DESPACHO (19.2)
+
+**A quarentena é invisível para o teste de vida da 25.4.** A ronda roda o teste em toda passada — hoje
+15 leituras, 0 morta — e ele lê as **fichas vivas**. Anúncio aposentado está fora dessa lista **por
+construção**, então nunca é relido: pode ressuscitar e ninguém olha. Não é hipótese — em 30/11 a ronda
+da **robometria** reabriu três fichas mortas e achou a `electrolux-kit-performance-erb30`
+**ressuscitada, com estoque 9**, fechando um item de despacho *"cumprido pelo mercado"*; e ela só as
+reabriu porque um despacho as nomeava uma por uma. **Quarentena sem releitura é decisão tomada uma vez
+e nunca revista**, e a 20.3 já diz que causa de impossibilidade envelhece.
+
+**E ISSO DECIDE A VITRINE DA MAIOR CABEÇA DO NICHO:** com as duas vivas, o piso de 3 fecha e a vitrine
+de `/veiculos/moto-eletrica/` nasce.
+
+**POR QUE A FUNDAÇÃO NÃO MEDE, E FOI TENTADO ANTES DE SER ESCRITO** (a régua da 29.3-a: tente antes de
+dizer que não dá). Quatro leituras desta nuvem, **com controle**:
+
+| item aberto | o que ele é | HTTP | bytes | `R$` |
+|---|---|---|---|---|
+| `58259744161` | vivo e publicado hoje (1º cartão da bicicleta, R$ 2.299,99) | 200 | **160.234** | 0 |
+| `58215666648` | aposentado por `esgotado` | 200 | **160.234** | 0 |
+| `23598774355` | aposentado por `produto-nao-existe` | 200 | **160.234** | 0 |
+| `/product/1/1` | **id que não pode existir** (controle) | 200 | **160.234** | 0 |
+
+**Os quatro devolvem o mesmo número de bytes, um id inexistente incluído.** Não falta o preço: a
+resposta não carrega **um bit** sobre a ficha. **E é o controle que fecha a afirmação** — sem ele,
+"160.234 nos dois" seria coincidência possível; com um id que não é produto dando o mesmo número, está
+provado que o canal é cego, e a próxima execução refaz a tabela em quatro `curl`. A Open API não
+substitui a leitura: `productOfferV2` serve `itemId`, `shopId`, `productName`, `imageUrl`,
+`productLink`, `offerLink`, `priceMin`, `priceMax`, `shopName`, `ratingStar`, `sales` e `shopType` —
+**não há campo de estoque**, e é exatamente por isso que a lista de bloqueio da 25.11 existe. Nenhum
+link de afiliado foi aberto em nenhuma das leituras (25.4), porque isso leria clique que o Raphael não
+deu.
+
+Despacho **NORMAL** aberto em `dados/despachos.md`, endereçado à **Sentinela**, com as duas URLs, a
+causa e a data de cada aposentadoria, e os **três desfechos escritos antes do dado** (1.2-b.4). **O
+caminho inverso de `aplicar-aposentadoria-de-anuncio.py` não existe e não nasceu aqui:** ele nasce
+quando houver o dado que o justifique, nunca antes — a 31.3 e a 34.2 proíbem mecanismo construído para
+a passada ter o que mostrar.
+
+### O DESEMBARQUE, CONFERIDO NO AR PELA 18.4 — REVISÃO 154
+
+Desembarcou às **19:39:46**, e o cron veio **antes** do previsto: a 20.9 dava o teto em 19:49:29 a
+partir do `ultimo` de 19:19:29, e a revisão entrou nove minutos mais cedo, com a home sendo visitada de
+40 em 40 segundos. **Zero rodada de Sync desperdiçada e nenhum reacionamento.**
+
+`/status` **154** = manifest **154**, `versao_sync` 1.1.5. **A conta da 20.10, lida linha por linha do
+fecho para baixo: 9 linhas de item dizendo `ok` contra `9 aplicado(s)` → zero falha.** Os
+`6 aguardando desembarque` são os seis `dados` com `publicar: false` — desenho, não fila presa.
+
+**A FRASE NO AR, contada no HTML servido com quebra de cache às 19h4xZ:** `parou de devolver`
+**0 ocorrência**; `saíram da lista porque não vendem` **1**; `a página do produto já não existia na
+loja` **1**; `a loja mostrava o produto como esgotado` **1**; `2 dos anúncios` **1**; `continua com
+esses anúncios no ar` **1**; e a data `A leitura de 30/11/2026 não alcançou` segue **1** — a data não
+se mexeu, porque ela já estava certa e não era ela a defeituosa.
+
+**OS PORTÕES DESTA PASSADA**
+
+| portão | afirmações | falhas |
+|---|---|---|
+| bancada sem rede (`bancada.py`) | **71 portões** | **0** |
+| `teste-cabeca-sem-vitrine.php` (dentro da bancada) | **87** (eram 74) | **0** |
+| `conferir-no-ar.py` | **824** | **0** |
+| `conferir-produto-no-ar.py` | **429** | **0** |
+| `conferir-32-5-no-navegador.mjs` | **11 de 11 páginas** dentro do teto | **0** |
+
+**O pixel da 32.5 foi remedido com o instrumento certo e a condição de fonte do lado do número, como a
+30/11 manda:** **11 de 11 páginas com as 4 fontes do `DESIGN.md` carregadas e 0 em fonte reserva** —
+logo o veredito vale e não é `NAO SABIDO`. Pior compra **1.366 px** de teto 1.400, na home; pior caixa
+405 px de teto 700. `/veiculos/moto-eletrica/`, a página que mudou, serve o link de compra a **358 px**
+— dentro da caixa de ausência, que é o piso da 25.2-c. O rastro `dados/ultimo-pixel.json` foi gravado
+na revisão **154**, e com isso o `teste-pixel-do-desembarque.py` — que reprovou duas vezes nesta
+passada enquanto o código andava na frente da medição, exatamente como ele foi desenhado para fazer em
+30/11 — voltou ao verde.
+
+**E O RASTRO DE DIVERGÊNCIA DE PREÇO NÃO PRECISOU RODAR:** `dados/ultima-divergencia.json` é de hoje
+às 16h44Z, com `colhido_em_do_banco: 2026-12-02`, e esta passada **não tocou preço nenhum** — nenhuma
+coleta foi gravada. O `teste-cadencia-de-recoleta.py` está verde por medição e não por sorte, e a conta
+dele é a mesma de três horas atrás.
+
+### A PROPORÇÃO DA 31.1 SOBE DE NOVO, E A CAUSA VAI DO LADO (34.3)
+
+A janela andou um para cada lado: **entra esta (`sim`** — byte de tela em `/veiculos/moto-eletrica/`,
+conferido no ar na revisão 154) e sai **30/11 16h17Z** (`sim`). Nas dez últimas, da mais nova para a
+mais velha: **esta `sim`**, 02/12 16h18Z `sim`, e as oito travadas de 30/11 19h16Z a 02/12 13h17Z. **A
+conta fica em `2 em 10`**, contra o piso de 7 em 10. **Das oito `não`, as oito são trava humana**, e é
+isso que a 34.3 manda escrever para a 31.6 não abrir item de prioridade alta contra quem não podia
+fazer nada. **Duas passadas seguidas entregando no ar é a primeira vez que isso acontece nesta ilha
+desde 30/11.**
+
+### O QUE CONTINUA PARADO, E NADA DISSO MUDOU NESTA PASSADA
+
+**Os cinco gestos seguem todos de pé, nenhum foi feito**, com as idades de hoje: `*.gov.br` e
+`*.leg.br` na lista de domínios permitidos **35 dias** (28/10, ALTA) · abrir no Chrome as **duas**
+SERPs `nao-medida` da 30.8 **33 dias** (30/10) · `rodametria.com.br` nos domínios adicionais
+permitidos **28 dias** (04/11) · os **5 links** do Mercado Livre da moto elétrica **21 dias** (11/11) ·
+a rotina *Pauta das ilhas* nesta ilha **nunca rodou, em 82 dias**. O despacho ALTA de
+`dados/despachos.md` **não foi reescrito** porque não há escalada nova a fazer: a 34.5 manda um
+despacho só, atualizado, e esta passada não fechou pela 34.2.
+
+**E o custo fora do foco não mudou (34.4):** robometria com os seis itens de 20/11 abertos há **12
+dias**, dois deles link de compra morto no ar; clubedomosaico com o Sync desligado desde 19/11, há **13
+dias**. **Esta execução não reservou nenhuma das duas** — sair do foco é decisão escrita do Raphael.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**A fila de construção continua vazia e continua atrás dos mesmos cinco gestos** — relida no dado nesta
+passada, consulta por consulta, com zero elegível em 11. O que esta passada deixa de novo é **uma
+pergunta com dono e com critério**, não fila: o despacho NORMAL para a **Sentinela** reabrir as duas
+fichas em quarentena de `/veiculos/moto-eletrica/`. **Se as duas estiverem vivas, o piso de 3 da 30.2
+fecha e a vitrine da maior cabeça do nicho nasce sem precisar de um único gesto do Raphael** — e é o
+único caminho de página no ar desta ilha que não depende dele. A próxima execução que encontrar aquele
+despacho com a leitura feita em `dados/consertos.md` aplica o desfecho (a), (b) ou (c) que o próprio
+despacho já declarou, e escreve a ferramenta inversa da aposentadoria **só se o dado a pedir**.
+
+### O QUE NÃO FOI FEITO, E É DECISÃO E NÃO ESQUECIMENTO
+
+**A coleta da `moto elétrica` não foi gravada.** O ensaio mediu e não tocou o banco (25.3), e gravar
+não mudaria um byte da tela: o piso continua em 1 de 3, a página fica degradada do mesmo jeito, e a
+gravação gastaria geração de link de afiliado do teto semanal (25.6) para trocar `30/11` por `02/12`
+numa frase. A medição que importa está aqui e no despacho.
+
 ## 2026-12-02 16h18Z–16h5xZ — **A SÉRIE `SETE` DA 34.1 ESTÁ QUEBRADA, E NÃO POR UM GESTO DO RAPHAEL: POR TRABALHO QUE CHEGOU. O DESPACHO DA RONDA DE HOJE SAIU INTEIRO NUMA PASSADA (18.2) E ESTÁ NO AR NA REVISÃO 151 — O `R$ 3.600,00` QUE A LOJA JÁ NÃO COBRAVA SAIU DA FAIXA PUBLICADA, E O PORTÃO DE CADÊNCIA PASSOU A MEDIR DIVERGÊNCIA EM VEZ DE CALENDÁRIO**
 
 ### POR QUE ESTA PASSADA NÃO FECHOU PELA 34.2, e a distinção é a própria 34.1

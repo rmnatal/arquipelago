@@ -50,42 +50,46 @@ urls_publicadas: 11       # ZERO URL nasceu TAMBEM nesta passada de 02/12 as 10h
                           # proteger. Quem substituir comentario de varias linhas apaga o rabo.
 ultima_ronda: 2026-12-02T14:57Z   # RONDA DIARIA TECNICA de 02/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-11-30T15:01Z, que segue registrado no PROMPT.md. MEDIDO HOJE: 11 de 11 URLs do sitemap em 200 com quebra de cache, as tres portas da 29.2 verdes com os content-types certos, caminho virgem em 404 servido pela pagina da propria ilha, /status 150 = manifest 150, zero entidade-038 dentro de script, JSON-LD parseando nas 11, breadcrumb em toda pagina interna e nenhum na home, favicon e aria-expanded nas 11, zero imagem sem alt, zero pagina orfa, console silencioso nas 11 medido DUAS vezes (Chrome do Raphael e Chromium da nuvem), rolagem horizontal zero nas 11, menu abrindo e fechando em 4 de 4 amostradas, VOZ sem palavra proibida em titulo nem primeiro paragrafo nas 11, e 9 de 9 contas das tres ferramentas certas na mao (F1 nas quatro bordas da 996/2023, F2 em 374, 720 e 2.160 Wh, F3 em 85, 116 e 149 kg). PIXEL DA 32.5: 6 de 6 DENTRO do teto de 1.400 no mundo do visitante, home a 1.365 px, medido no Chrome do Raphael com as quatro fontes do DESIGN carregadas e viewport de 375 px — isto RECONFERE pela 19.4(c) o fecho do item 1 de 30/11 e confirma que nao houve regressao. A nuvem da SENTINELA mediu 1.456 px nas mesmas paginas porque fonts.gstatic.com responde 000 no egresso dela: e o ramo NAO SABIDO de fonte reserva, nascido em 30/11, funcionando como escrito. O PIXEL DA 32.5 NAO E MEDIVEL DA NUVEM DA SENTINELA, e isto fica escrito para a proxima ronda nao redescobrir. TESTE DE VIDA DA 25.4: 15 leituras numa passada, 14 com veredito, pelo contorno da url_produto crua e NUNCA pelo link de afiliado — 0 morta, 0 esgotada, 0 Nao Listado, 0 de ferias, 0 intestavel e 0 CAPTCHA nesta ilha, com as 3 buscas do piso devolvendo 14 cartoes com preco cada; a rota api/v4/pdp/get_pc foi recusada pelo classificador pela QUINTA ronda seguida. 32 de 32 registros servidos da vitrine com url_produto, url_busca e url_busca_produto: zero item sem piso e zero intestavel. DEFEITO UNICO, 19.2, despachado: 4 divergencias de preco em 10 fichas, as duas maiores de -30,9% e -28,6%, com o banco de DOIS dias, e a maior e o anuncio de onde sai o teto da faixa publicada (serve R$ 3.600,00 onde a loja cobra R$ 2.486,99). O teto de 7 dias do teste-cadencia-de-recoleta.py esta VERDE e nao viu nada: idade nao e a grandeza que ele queria limitar. ZERO conserto, pela DECIMA SEGUNDA ronda tecnica seguida. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-02T16:47Z   # DESPACHO DA RONDA DE HOJE FECHADO INTEIRO NUMA
-                         # PASSADA (18.2), CONFERIDO NO AR PELA 18.4 NA REVISAO 151 — E A SERIE `SETE`
-                         # DA 34.1 ESTA QUEBRADA. Nao por gesto do Raphael: NENHUM dos cinco foi feito
-                         # e os cinco seguem de pe. O que chegou foi TRABALHO — a ronda das 14h2xZ
-                         # gravou 50 linhas de despacho no PROMPT.md as 15h07Z (819b96d), com DOIS
-                         # itens que nao dependem de pessoa nenhuma —, e a 34.1 exige "sem gesto novo
-                         # no meio" para a serie seguir. Houve, e manda a 18.
-                         # ITEM 1: as duas consultas recoletadas pela Open API, colhido_em 2026-12-02,
-                         # faixa e mediana RECONTADAS. O `R$ 3.600,00` nao foi remendado: SAIU, porque
-                         # 20998008328 voltou a R$ 2.486,99 — no centavo do que a ronda leu na ficha.
-                         # /veiculos/bicicleta-eletrica/ servia a cadeia 1x as 16h2xZ e serve 0x na
-                         # revisao 151; a faixa passou de `R$ 2.248,98 a R$ 3.600,00 (30/11)` para
-                         # `R$ 2.239,99 a R$ 2.499,99 (02/12)`. A corrente fechou nos TRES elos:
-                         # tela = banco (8 de 8 e 15 de 15 Offer contra preco_numero, como
-                         # multiconjunto) e banco = loja (23 de 23 relidos depois do ar, maior 0,0%).
-                         # ITEM 2: nasceu conferir-divergencia-de-preco.py e o portao de cadencia
-                         # passou a cobrar o rastro dados/ultima-divergencia.json. Banco de DOIS dias
-                         # com 30,9% provou que IDADE NAO LIMITA DIVERGENCIA; o teto de 7 dias ficou,
-                         # porque ele pega o abandono. Teto de divergencia 10%, aviso 5%, e o numero
-                         # sai do vazio medido entre 1,2% e 28,6% nas 10 fichas da ronda.
-                         # OS DOIS RAMOS EXERCITADOS UM A UM: autoteste em 12 afirmacoes com a amostra
-                         # de 20998008328 a R$ 3.600,00 REPROVANDO, e os tres ramos do rastro
-                         # (ausente, de 30/11 contra banco de 02/12, veredito REPROVADO) rodados a mao.
-                         # PORTOES: bancada sem rede 71/0, com rede 79/0, portao de ar das paginas de
-                         # vitrine 429 afirmacoes/0, conta da 20.10 no log da revisao 151 com 8 linhas
-                         # `ok` contra `8 aplicado(s)` = zero falha.
-                         # A PROPORCAO DA 31.1 SOBE DE `1 EM 10` PARA `2 EM 10`, e nao caiu para
-                         # `0 em 10` como a passada das 13h17Z havia pre-escrito para o caso travado.
-                         # Pela 34.3, a causa vai do lado: das oito `nao` da janela, as OITO sao trava
-                         # humana. A HORA DESTE CAMPO SAI DO `date -u` NA MESMA LINHA DE COMANDO QUE A
+ultima_execucao: 2026-12-02T19:45Z   # A CABECA DE 823 MIL BUSCAS/MES AFIRMAVA NO AR UMA
+                         # CAUSA QUE O DADO DESMENTE, e o conserto esta na revisao 154.
+                         # /veiculos/moto-eletrica/ servia `a loja parou de devolver um dos
+                         # anuncios que sustentavam a faixa` — as TRES oracoes falsas: a busca do
+                         # degrau 1 devolveu os DOIS aposentados desta consulta hoje as 19h2xZ
+                         # (`servem 3 · entram 1`, contra `servem 2 · entram 1` em 30/11), nao era
+                         # `um`, e a causa e a OPOSTA — os anuncios estao NO AR e NAO VENDEM, e quem
+                         # os tira e a QUARENTENA desta ilha (25.11).
+                         # A FRASE ERA LITERAL NO PHP, e e por isso que nenhum portao a via: nao
+                         # havia dado do lado dela para nenhuma regua comparar. So a DATA saia do
+                         # dado. A causa em palavras JA EXISTIA no repositorio, com dono e com
+                         # docstring dizendo para que servia — `causas_em_quarentena()` —, e chegava
+                         # a tela da pagina COM vitrine desde 16/11 e NUNCA a da degradada, que e
+                         # justamente a que perdeu a vitrine POR aposentadoria. QUARTA vez nesta
+                         # mesma URL (data 18/11, piso 19/11, consulta 23/11, causa hoje), e a
+                         # primeira em que a pagina nao ficava calada: ela dizia OUTRA COISA.
+                         # CONSERTO EM TRES LUGARES: o gerador passa a levar `aposentadas` e
+                         # `aposentadas_por_causa` dentro de `nao_nasceram` (que mora na vitrine, que
+                         # e publicada); nasceu `rdm_produto_causa_da_quarentena()`, UNICO dono do
+                         # mapa `$frases`, usada pelos DOIS caminhos de tela (32.9 regra 5 e 20.7);
+                         # e o portao ganhou a metade 9, de 74 para 87 afirmacoes, com os QUATRO
+                         # mundos exercitados — duas causas, uma so, ZERO quarentena (a pagina nao
+                         # afirma que ninguem saiu e nao nomeia causa) e rotulo que a tela nao
+                         # conhece (nao chega ao leitor como jargao).
+                         # NO AR: `parou de devolver` 0 ocorrencia; `saíram da lista porque não
+                         # vendem` 1; as DUAS causas em palavras 1 cada; `2 dos anúncios` 1.
+                         # PORTOES: bancada sem rede 71/0, conferir-no-ar 824/0,
+                         # conferir-produto-no-ar 429/0, pixel da 32.5 em 11 de 11 paginas DENTRO do
+                         # teto com as 4 fontes do DESIGN carregadas nas 11 (pior compra 1.366 px de
+                         # 1.400), conta da 20.10 com 9 linhas `ok` contra `9 aplicado(s)` = zero
+                         # falha. O cron veio NOVE MINUTOS antes do teto da 20.9, sem reacionar.
+                         # A 31.1 FICA EM `2 EM 10`: entra esta `sim` e sai a de 30/11 16h17Z `sim`.
+                         # Das oito `nao` da janela, as OITO sao trava humana (34.3). DUAS passadas
+                         # seguidas entregando no ar, a primeira vez desde 30/11.
+                         # A HORA DESTE CAMPO SAI DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-02T19:31Z   # RESERVA RENOVADA pela 1.1: o bloco passou de 40
-                         # minutos (reservado as 19h18Z) e renovar e o que faz a proxima
-                         # execucao nao precisar do git para saber que esta ilha esta VIVA.
-                         # A hora saiu do `date -u` na MESMA linha de comando que a grava.
-                         # Comentario anterior substituido INTEIRO, RABO INCLUIDO (20.7).
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 19h18Z, aceita de PRIMEIRA, e RENOVADA as 19h31Z pela 1.1 porque o bloco
+                         # passou de 40 minutos — a espera do cron de 30 minutos e sozinha metade
+                         # disso. Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas
                              # com quebra de cache, as 13h1xZ desta passada. O canal foi pedido DIRETO
@@ -115,17 +119,82 @@ rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA 
                              # INCLUIDO (20.7).
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br para a F1, as prefeituras para a camada municipal, as tres etiquetas do Mercado Livre) trava a FABRICA e nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2. Preenche-lo congelaria tambem os blocos que ja podem andar.
 bloco_atual: |
-  DESPACHO DA RONDA DE 02/12 FECHADO INTEIRO NUMA PASSADA (18.2) E NO AR NA REVISAO 151.
-  Item 1: recoleta das duas consultas, com o `R$ 3.600,00` SAINDO da faixa publicada de
-  /veiculos/bicicleta-eletrica/ porque o anuncio voltou a R$ 2.486,99 na loja. Conferido
-  no ar nas duas pontas, com a corrente tela = banco = loja fechada no centavo nos 23
-  itens publicados. Item 2: o portao de cadencia passou a medir DIVERGENCIA e nao so
-  idade — banco de dois dias com 30,9% foi a prova de que as grandezas sao duas.
-  A FILA DE CONSTRUCAO SEGUE VAZIA e segue atras dos mesmos CINCO gestos, nenhum feito:
-  *.gov.br na lista (35 dias), as duas SERPs no Chrome (33), rodametria.com.br nos
-  dominios adicionais (28), os 5 links do Mercado Livre (21) e a rotina Pauta das ilhas
-  (nunca rodou, 82 dias). O que esta passada deixa para a proxima e MECANISMO e nao fila:
-  banco que envelhecer em PRECO agora reprova a bancada sem rede em vez de passar verde.
+  A CAIXA DE AUSENCIA DA CABECA DE 823 MIL BUSCAS/MES AFIRMAVA UMA CAUSA QUE O DADO
+  DESMENTE, E O CONSERTO ESTA NO AR NA REVISAO 154.
+  O DEFEITO, lido no HTML servido as 19h2xZ: /veiculos/moto-eletrica/ dizia `a loja
+  parou de devolver um dos anuncios que sustentavam a faixa`. As TRES oracoes falsas,
+  medidas e nao supostas: (1) a busca do degrau 1 (`moto eletrica adulto`) devolveu os
+  DOIS aposentados desta consulta entre as 20 primeiras hoje — `lidas 20 · servem 3 ·
+  entram 1`, contra `servem 2 · entram 1` em 30/11 —, logo a loja NAO parou de devolver
+  nada; (2) nao era `um`, sao DOIS na quarentena desta pagina; (3) a causa e a OPOSTA da
+  que a frase sugere: os anuncios seguem NO AR e NAO VENDEM — um serve `O produto nao
+  existe`, o outro serve `Esgotado` —, e quem os tira e a QUARENTENA da 25.11.
+  POR QUE NENHUM PORTAO VIA: a frase era um LITERAL concatenado no PHP. So a DATA saia
+  do dado (`colhido_em_br`). Sem dado do lado dela, nao havia o que nenhuma regua
+  comparasse — a pergunta nunca feita, que e a 32.9 ao pe da letra.
+  E A CAUSA EM PALAVRAS JA ESTAVA NO REPOSITORIO, com dono e com docstring dizendo para
+  que servia: `causas_em_quarentena()`, no coletor, afirma de si mesma que `e daqui que
+  sai a contagem que a tela usa para dizer a causa EM PALAVRAS (25.11)`. Ela chegava a
+  tela da pagina COM vitrine desde 16/11 e NUNCA a da pagina DEGRADADA — que e
+  precisamente a que perdeu a vitrine POR aposentadoria. QUARTA vez nesta mesma URL que
+  algo estava no repositorio e nao chegava a tela (data 18/11, piso da 25.2 19/11,
+  consulta do cluster 23/11, causa hoje), e a PRIMEIRA em que a pagina nao ficava
+  calada: ela dizia outra coisa.
+  O CONSERTO, em tres lugares e nenhum a mao. (1) `gerar-vitrine-de-produto.py` leva
+  `aposentadas` e `aposentadas_por_causa` dentro de `nao_nasceram`, pelo mesmo motivo que
+  a data, o piso e a consulta ja viajam: `nao_nasceram` mora na VITRINE, que e publicada,
+  e `anuncios-por-consulta` tem `publicar: false`. A contagem e LIDA do coletor por
+  `rel_quarentena()`, nunca refeita (20.7). (2) Nasceu `rdm_produto_causa_da_quarentena()`,
+  UNICO dono do mapa `$frases`, e os DOIS caminhos de tela a usam — a 32.9 regra 5 com
+  todas as letras, `o construtor dela e UM para os dois caminhos`. O mapa mudou de LUGAR,
+  nao de conteudo, e `teste-causa-de-aposentadoria.py` segue verde. Snippet produto
+  1.23.0 -> 1.24.0. (3) `teste-cabeca-sem-vitrine.php` ganhou a metade 9: 74 -> 87
+  afirmacoes, 0 falha, com os QUATRO mundos exercitados um a um — duas causas, UMA so (a
+  frase concorda no singular e a causa vem sem contador na frente), ZERO quarentena (a
+  pagina NAO afirma que ninguem saiu e NAO nomeia causa nenhuma) e causa que o mapa da
+  tela nao conhece (o rotulo de maquina nao chega ao leitor).
+  O RAMO SEM QUARENTENA E A TRAVA CONTRA O MESMO DEFEITO COM O SINAL TROCADO: piso que
+  nao fecha por catalogo pobre NAO TEM culpado, e inventar um seria refazer o que hoje
+  foi desfeito.
+  E O PORTAO PEGOU O MEU PROPRIO TEXTO na primeira passada em que rodou: eu escrevi
+  `saíram da lista porque não vendem MAIS`, e `mais` esta na lista de 46 quantificadores
+  por extenso que o conferir-no-ar.py reprova.
+  O ACHADO QUE NAO E MEU DE MEDIR, E VIROU DESPACHO NORMAL PARA A SENTINELA (19.2): a
+  QUARENTENA E INVISIVEL PARA O TESTE DE VIDA DA 25.4. A ronda roda o teste em toda
+  passada e ele le as FICHAS VIVAS; anuncio aposentado esta fora dessa lista POR
+  CONSTRUCAO, entao nunca e relido — pode ressuscitar e ninguem olha. Nao e hipotese: em
+  30/11 a ronda da robometria reabriu tres fichas mortas e achou a
+  electrolux-kit-performance-erb30 RESSUSCITADA, com estoque 9, e so as reabriu porque um
+  despacho as nomeava uma por uma. E ISSO DECIDE A VITRINE DESTA PAGINA: o piso de 3 da
+  30.2 esta a DOIS anuncios de fechar, e os DOIS estao na quarentena.
+  POR QUE A FUNDACAO NAO MEDE, e foi TENTADO antes de ser escrito: quatro leituras desta
+  nuvem, COM CONTROLE — o anuncio vivo e publicado hoje (58259744161), os dois aposentados
+  (58215666648 e 23598774355) e um id que NAO PODE EXISTIR (/product/1/1) — devolvem
+  HTTP 200 e EXATAMENTE 160.234 BYTES CADA UM, com zero `R$`, zero `Esgotado` e zero
+  `produto nao existe`. Nao falta o preco: a resposta nao carrega UM BIT sobre a ficha. E
+  E O CONTROLE QUE FECHA A AFIRMACAO — sem ele, `160.234 nos dois` seria coincidencia
+  possivel. A Open API nao substitui a leitura: `productOfferV2` NAO TEM campo de estoque,
+  e e por isso que a lista de bloqueio da 25.11 existe. Nenhum link de afiliado foi
+  aberto (25.4).
+  A FILA RELIDA NO DADO, consulta por consulta, nunca do cabecalho: ZERO ELEGIVEL EM 11.
+  3 sao pagina servida, 3 fechadas por SERP `tomada`, 2 pela 30.4, 2 em `nao-medida`
+  esperando o Chrome dele, e 1 — a `scooter eletrica`, 301 mil buscas — com remedicao NAO
+  ANTES DE 11/12/2026, pre-registrada no proprio dado pela 30.9 regra 1. Nenhuma mudou de
+  veredito.
+  A COLETA DA MOTO NAO FOI GRAVADA, e e decisao: o ensaio mediu sem tocar o banco (25.3),
+  e gravar nao mudaria um byte de tela — o piso continua 1 de 3 — e gastaria geracao de
+  link de afiliado do teto semanal (25.6) para trocar 30/11 por 02/12 numa frase.
+  OS CINCO GESTOS DO RAPHAEL SEGUEM TODOS DE PE, nenhum feito: `*.gov.br` 35 dias, as duas
+  SERPs `nao-medida` 33, `rodametria.com.br` nos dominios adicionais 28, os 5 links do
+  Mercado Livre 21, e a Pauta das ilhas NUNCA rodou em 82 dias. O despacho ALTA nao foi
+  reescrito: a 34.5 manda um so, atualizado, e esta passada nao fechou pela 34.2 — a serie
+  esta em ZERO, porque a de 16h18Z entregou.
+  O PROXIMO PASSO DESBLOQUEADO: o despacho NORMAL da quarentena, com os tres desfechos
+  escritos ANTES do dado (1.2-b.4). Se as duas fichas estiverem vivas, o piso fecha e a
+  vitrine da maior cabeca do nicho nasce SEM UM UNICO GESTO DO RAPHAEL — e e o unico
+  caminho de pagina no ar desta ilha que nao depende dele. A ferramenta inversa de
+  `aplicar-aposentadoria-de-anuncio.py` NAO existe e NAO nasceu aqui: ela nasce quando
+  houver o dado que a justifique, nunca antes (31.3 e 34.2).
 
   A CONTA DA 34.1, do mais novo para o mais velho, PARANDO NA PRIMEIRA QUE
   ENTREGOU: a leitura continua parando em 30/11 16h17Z-17h1xZ, que levou byte de
