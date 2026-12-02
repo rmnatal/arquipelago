@@ -81,11 +81,12 @@ ultima_execucao: 2026-12-02T16:47Z   # DESPACHO DA RONDA DE HOJE FECHADO INTEIRO
                          # Pela 34.3, a causa vai do lado: das oito `nao` da janela, as OITO sao trava
                          # humana. A HORA DESTE CAMPO SAI DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 16h18Z (commit 16be061), aceita de PRIMEIRA. RENOVAR nao foi preciso: o
-                         # bloco passou de 40 minutos e o unico commit que ele fez depois da reserva
-                         # e este fecho, que limpa o campo — e campo limpo prova mais que relogio
-                         # renovado (1.1). Comentario da reserva substituido INTEIRO, RABO
+executando_desde: 2026-12-02T19:18Z   # RESERVA desta execucao da Fundacao, escrita ANTES do trabalho
+                         # (passo 5 da secao 1, por forca da 1.2: `foco.md` nomeia esta ilha).
+                         # A hora saiu do `date -u` na MESMA linha de comando que a grava, nunca
+                         # digitada. O campo estava `null` as 19h17Z e a ultima execucao fechou
+                         # as 16h47Z, logo nao havia bloco vivo (1.1) e nao houve reserva vencida
+                         # para o git desempatar. Comentario anterior substituido INTEIRO, RABO
                          # INCLUIDO (20.7).
 rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas
