@@ -86,3 +86,23 @@ Uma linha por leitura semanal, por consulta ou por página. **Nunca sobrescrever
 - **ZERO PROPOSTA DE ACELERAÇÃO, de propósito:** a única linha é banda 11-20 com **1 impressão e nenhuma consulta nomeada**, e proposta sem consulta nomeada é opinião (12.1). `/veiculos/moto-eletrica/` (823 mil buscas/mês) e `/veiculos/patinete-eletrico/` seguem **sem impressão nenhuma**, e pela 12.1 é proibido trabalhar texto de página que o Google ainda não viu.
 - `/veiculos/bicicleta-eletrica/` ficou **parada em 11,0** por sete dias. Não subiu e não caiu: não há o que aprovar nem o que consertar.
 - Rampa: **MANTÉM O RITMO NORMAL** — `piso: abaixo` (11 de 40) e pela 21.1 impressão baixa não trava leva nenhuma.
+
+---
+
+## Leitura semanal de 2026-12-02 — janela 24→30/11 (7 dias), medida no Chrome do Raphael porque a nuvem falhou nos dois disparos
+
+**SEM IMPRESSÃO NENHUMA NA ILHA INTEIRA, E PELA 12.1 ISTO NÃO É RANQUEAMENTO.** Zero impressão e zero clique nas 11 URLs. A banda é "sem impressão": a página não entrou na disputa, e a 12.1 é explícita — **não se mexe no texto de uma página que o Google ainda não viu.** Nenhuma linha de posição a registrar, nenhuma proposta de aceleração possível, e isso não é falta de trabalho: é a resposta honesta.
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /veiculos/bicicleta-eletrica/ | sem impressão | 11,0 | 0 | 0 | sem impressão |
+| /veiculos/ | sem impressão | sem impressão | 0 | 0 | sem impressão |
+| /veiculos/patinete-eletrico/ | sem impressão | sem impressão | 0 | 0 | sem impressão |
+| /veiculos/moto-eletrica/ | sem impressão | sem impressão | 0 | 0 | sem impressão |
+| as outras 7 URLs do sitemap | sem impressão | sem impressão | 0 | 0 | sem impressão |
+
+- **A LINHA QUE ESTAVA NA BANDA DO DINHEIRO SAIU DELA PARA BAIXO, NÃO PARA CIMA:** `/veiculos/bicicleta-eletrica/` esteve em **11,0 por duas leituras seguidas** (18/11 e 25/11) e hoje não tomou impressão nenhuma. Pela 12.1 isso volta a ser assunto de indexação, não de conteúdo — e **continua proibido mexer no texto dela**.
+- **A SÉRIE DE QUATRO SEMANAS DA ILHA EM FOCO TOTAL: 8 → 2 → 1 → 0 impressões.** Nenhuma URL nasceu desde 16/11. A causa não é ranqueamento e não é a rampa: a ilha está travada por gesto humano pela seção 34, e a conta da 31.1 nas dez últimas execuções é **3 em 10** contra o piso de 7 em 10, com **7 das 10 fechadas em "travada por gesto humano"** pela 34.2. Pela **34.3**, essa proporção carrega a causa e portanto **não** abre item de prioridade alta contra a Fundação: é leitura sobre a fábrica.
+- **O QUE FOI RECONFERIDO NO AR E FECHOU, pela 19.4(c) e por uma passada que não é a que consertou:** o item 1 do despacho da ronda técnica de hoje. O teto publicado de **R$ 3.600,00 não existe mais** em `/veiculos/bicicleta-eletrica/` — zero ocorrência de "3.600" no HTML servido —, e a página serve hoje **de R$ 2.239,99 até R$ 2.499,99, mediana R$ 2.299,99**, com `colhido_em: 2026-12-02` no `dados/vitrine-de-produto.json` e `/status` na revisão **154** (desembarque de hoje às 19h39:46Z). A divergência de −30,9% que a ronda achou às 14h5xZ estava fora do ar antes das 20h.
+- **PISO DA 25.2 NESTA ILHA, contado e não estimado:** 10 cartões servidos em 2 páginas, **10 de 10 com `url_produto`, `url_busca` e `url_busca_produto` — zero sem piso**. `/veiculos/moto-eletrica/`, a página de 823 mil buscas/mês, segue em `nao_nasceram` por 1 anúncio contra o piso de 3 da 30.2, **e o piso da busca dela está gravado com os três campos** (`moto eletrica adulto`), que é a 25.2-c cumprida.
+- Rampa: **MANTÉM O RITMO NORMAL** — `piso: abaixo` (11 de 40), 21.1 e 21.8.

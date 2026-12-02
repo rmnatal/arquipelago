@@ -208,3 +208,23 @@ variação vira ruído.
 - `/quantos-pa-o-robo-aspirador-precisa/` acumula **zero clique pela OITAVA leitura seguida**, agora com 9 impressões em 7,2. A reversão do título continua **CANCELADA** pela decisão de 04/11, e o zero segue sem causa medida.
 - **A leva de 21/09 completa 65 dias sem uma única página no índice**, as quatro em "Discovered" pela quarta leitura seguida no mesmo estado. O padrão de ir-e-voltar entre "Discovered" e "unknown" sem ninguém tocar no site **parou**: hoje elas estão estáveis no estado ruim, o que é diferente de ruído e é motivo para a alavanca da 14.7, não para bloco de código.
 - Rampa: **MANTÉM** — `piso: abaixo` (14 de 40), 21.8.
+
+---
+
+## Leitura semanal de 2026-12-02 — janela 24→30/11 (7 dias), medida no Chrome do Raphael porque a nuvem falhou nos dois disparos
+
+**8 impressões, 0 clique, posição média 6,0.** Cinco páginas com impressão, contra três em 25/11.
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /pecas/filtros/wap/ | 4,5 | 11,0 | 2 | 0 | 4-10 |
+| / | 6,5 | sem impressão | 2 | 0 | 4-10 |
+| /quantos-pa-o-robo-aspirador-precisa/ | 10,0 | 7,2 | 2 | 0 | 4-10 |
+| /filtro-universal-de-robo-aspirador/ | 1,0 | sem impressão | 1 | 0 | 1-3 — NÃO TOQUE |
+| /quantos-m2-o-robo-aspirador-limpa-por-carga/ | 5,0 | 4,5 | 1 | 0 | 4-10 |
+
+- **NENHUMA LINHA NA BANDA 11-20 NESTA SEMANA, e a que estava lá subiu:** `/pecas/filtros/wap/` saiu de **11,0 para 4,5** sem ninguém tocar no site. Pela 12.1, página que melhorou em relação à semana passada **fica como está por mais uma semana** — mexer no meio da subida troca um sinal que funciona por um palpite.
+- **ZERO PROPOSTA DE ACELERAÇÃO, e o motivo é de instrumento, não de preguiça:** a tabela de consultas desta propriedade voltou **vazia** pela **décima primeira semana seguida** (100% anonimizada). A 12.1 diz que proposta sem consulta nomeada não vale — é opinião. Não há consulta nomeada nesta ilha, logo não há proposta legítima a fazer.
+- `/quantos-pa-o-robo-aspirador-precisa/` acumula **zero clique pela NONA leitura seguida** e piorou de 7,2 para 10,0 com 2 impressões. Fica registrado e não se mexe: 2 impressões não sustentam decisão de CTR.
+- **O QUE VALE MAIS QUE POSIÇÃO NESTA ILHA, e é o mesmo de 12 dias atrás:** o item 2 do despacho de 20/11 segue sendo **link de compra morto servido no ar** — `58212272304` (`xiaomi-b112-ch`), o primeiro cartão de `/pecas/filtros/xiaomi/`, servindo "Não Listado" e "de férias" desde 20/11. Pela 25.4 link morto é defeito; ele está de pé há 12 dias porque a 1.2 proíbe construir fora do foco. Isto é número para a decisão de foco do Raphael, e está no despacho de hoje.
+- Rampa: **MANTÉM** — `piso: abaixo` (14 de 40), 21.8.

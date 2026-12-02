@@ -314,3 +314,48 @@ As 5 consultas nomeadas somam 6 das 477 impressões — **98,7% anonimizado**. A
 - **A FAMÍLIA `ramirezi` É A DEMANDA NOVA DA SEMANA:** 4 das 12 consultas nomeadas, todas em 2,0–3,0, todas servidas por `/peixes/ciclideos-anoes/quantos-litros-para-ramirezi/`, que tem 31 impressões em 4,3 e **zero clique**. Banda 1-3: não tocar (12.1). Fica vigiada como candidata a conserto de CTR quando tiver amostra de clique.
 - As três páginas de maior volume seguem sem clique: betta 55 em 6,8, acará-bandeira 47 em 4,0, ramirezi 31 em 4,3.
 - Rampa: **MANTÉM** — a série autoriza dobrar; o foco total na rodametria impede construção.
+
+---
+
+## Leitura semanal de 2026-12-02 — janela 24→30/11 (7 dias), medida no Chrome do Raphael porque a nuvem falhou nos dois disparos
+
+**344 impressões, 1 clique, CTR 0,3%, posição média 6,3.** Era 427 / 4 / 5,1 em 25/11: impressão −19%, clique −75%, posição pior em 1,2 casa.
+
+| página | posição hoje | posição semana passada | impressões | cliques | CTR | banda |
+|---|---|---|---|---|---|---|
+| /calculadora-de-midia-filtrante/ | 4,6 | 4,7 | 119 | 1 | 0,8% | 4-10 — CTR |
+| /peixes/acaras/quantos-litros-para-acara-bandeira/ | 3,9 | 4,0 | 26 | 0 | 0% | 1-3 — NÃO TOQUE |
+| /calculadora-de-vazao-do-filtro/ | 8,7 | 6,5 | 23 | 0 | 0% | 4-10 |
+| /peixes/acaras/quantos-litros-para-oscar/ | 4,9 | 4,7 | 20 | 0 | 0% | 4-10 |
+| /peixes/bettas/quantos-litros-para-betta/ | 7,4 | 6,8 | 19 | 0 | 0% | 4-10 |
+| /calculadora-de-iluminacao/ | 6,9 | 6,6 | 15 | 0 | 0% | 4-10 |
+| /2026/09/08/quanta-midia-biologica-o-aquario-precisa/ | 5,1 | — (não medida antes) | 13 | 0 | 0% | 4-10 — **e é URL com data, que a 14.4 quer fora do sitemap** |
+| /peixes/tetras/ | 5,8 | 5,7 | 12 | 0 | 0% | 4-10 |
+| /peixes/tetras/quantos-litros-para-tetra-cardinal/ | 4,7 | 6,2 | 9 | 0 | 0% | 4-10 |
+| /calculadora-de-litragem/ | **24,6** | 7,2 | 9 | 0 | 0% | **21+ — lacuna de cobertura de intenção** |
+| /peixes/vivaparos/quantos-litros-para-platy/ | 4,5 | — | 8 | 0 | 0% | 4-10 |
+| /calculadora-de-potencia-do-aquecedor/ | 13,8 | — | 8 | 0 | 0% | **11-20 — é aqui que mora o dinheiro** |
+
+**Consultas nomeadas (13 de 344 impressões — 96% da impressão desta ilha segue anonimizada):**
+
+| consulta | posição | impressões | banda |
+|---|---|---|---|
+| ramirezi peixe | 2,0 | 3 | 1-3 — NÃO TOQUE |
+| quanto de mídia biológica por litro | 6,0 | 2 | 4-10 |
+| oscar peixe | 2,0 | 1 | 1-3 |
+| peixe acara bandeira | 2,0 | 1 | 1-3 |
+| ramirezi | 2,0 | 1 | 1-3 |
+| tetras | 2,0 | 1 | 1-3 |
+| kribensis | 3,0 | 1 | 1-3 |
+| peixe oscar preço | 3,0 | 1 | 1-3 |
+| tetra enfermeirinha | 3,0 | 1 | 1-3 |
+| peixe cará comum | 58,0 | 1 | 21+ |
+| medir aquario | 78,0 | 1 | 21+ |
+| medir litragem | 83,0 | 1 | 21+ |
+| calculo litragem | 98,0 | 1 | 21+ |
+
+- **O ACHADO DA SEMANA É UMA QUEDA NOMEADA, E ELA TEM NOME DE FAMÍLIA: A LITRAGEM ESTÁ DESABANDO.** `/calculadora-de-litragem/` saiu de **7,2 para 24,6** — da primeira página para a terceira — e as três consultas nomeadas da família estão em **`medir litragem` 83,0, `calculo litragem` 98,0 e `medir aquario` 78,0**. Em 11/11 a leitura pela nuvem já tinha registrado `litragem` em **64,0** numa página cuja média era 13,9; hoje a média da página é 24,6 e as consultas estão entre 78 e 98. **É a terceira medição da mesma deterioração, e agora com as consultas nomeadas na mão** — pela 12.1 banda 21+ é lacuna de cobertura de intenção, não conserto de detalhe, e vira despacho para a Fundação. Litragem é a pergunta mais básica do nicho; perder essa consulta é perder a porta de entrada.
+- **A MAIOR PÁGINA DO ARQUIPÉLAGO EM IMPRESSÃO É DAQUI, E ELA É TRABALHO DE CTR: `/calculadora-de-midia-filtrante/`, 119 impressões, posição 4,6, 1 clique, CTR 0,8%.** Pela 12.1 isso é banda 4-10: está na primeira página e não é clicada, e o trabalho é título que promete o número e meta que promete a faixa e a fonte — não é conteúdo. Ela é 35% da impressão desta ilha sozinha.
+- **NÃO TOCAR:** `/peixes/acaras/quantos-litros-para-acara-bandeira/` (3,9), `/peixes/tetras/quantos-litros-para-tetra-cardinal/` (6,2 → 4,7, subiu), `/peixes/vivaparos/quantos-litros-para-platy/` (4,5) e as nove consultas nomeadas em 2,0–3,0. A família `ramirezi`, que nasceu como demanda nova em 25/11, segue inteira em 2,0.
+- **A ÚNICA LINHA NA BANDA 11-20:** `/calculadora-de-potencia-do-aquecedor/` em 13,8 com 8 impressões.
+- Rampa: **MANTÉM** — a série autoriza dobrar; o foco total na rodametria impede construção.

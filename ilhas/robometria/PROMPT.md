@@ -45,6 +45,18 @@ python3 ferramentas/bancada.py --lista    # só imprime o que rodaria
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-02 (LEITURA SEMANAL, 19h4xZ–20h1xZ) — ILHA EM MODO DE MEDIÇÃO (1.2-b.1): ZERO PROPOSTA DE POSIÇÃO POR FALTA DE CONSULTA NOMEADA, E O LINK MORTO COMPLETA 12 DIAS NO AR
+
+**ZERO PROPOSTA DE ACELERAÇÃO, e o motivo é o instrumento:** a tabela de consultas desta propriedade voltou **vazia** na janela 24→30/11, pela **décima primeira semana seguida** de 100% de anonimização. A 12.1 é clara — proposta sem consulta nomeada não vale, é opinião — e esta ilha não tem uma única consulta nomeada para propor em cima. O que se mede aqui é página, e nenhuma página ficou na banda 11-20 nesta semana.
+
+**ITEM 1 — O LINK DE COMPRA MORTO DO ITEM 2 DO DESPACHO DE 20/11 COMPLETA 12 DIAS SERVIDO NO AR, E ESTA LEITURA SÓ O RECONTA: ELE NÃO É CONSERTÁVEL AQUI.** `58212272304` (`xiaomi-b112-ch`), o **primeiro** cartão de `/pecas/filtros/xiaomi/`, serve "Não Listado" e "Esse vendedor está de férias", sem estoque, desde 20/11 — retestado no ar pela ronda técnica de hoje. Pela 25.4 isso é defeito; pela 1.2 ninguém constrói fora do foco; pela 19.3 a Sentinela não mexe no WordPress. Logo o item não muda de estado por esforço desta rotina: ele muda quando a ilha puder receber trabalho.
+pronto quando: o cartão primeiro de `/pecas/filtros/xiaomi/` servir um anúncio que a `url_produto` abre sem "Não Listado", sem "de férias" e com estoque — ou o registro cair para o piso da busca da 25.2, que não morre. Medir abrindo a `url_produto` crua, **nunca** o link de afiliado.
+
+**ITEM 2 — ZERO LINK DE AFILIADO GERADO NESTA PASSADA, E O IMPEDIMENTO É UMA PERMISSÃO, NÃO UMA ROTA.** O PASSO 4 da leitura semanal não gerou link nenhum, pela **quarta semana seguida**, e a causa é uma só: a 25.8 proíbe gerar link de afiliado à mão, porque o painel `offer/custom_link` é exatamente a forma **sem portão** que produziu a cicatriz de 13/09/2026 (dezesseis links com os cinco sub-ids deslocados uma casa, `sub_id_1` vazio, onze dias no ar sem nenhum portão acusar). A única forma com portão é a Open API, que aceita os cinco sub-ids como lista posicional — e a credencial dela mora no documento privado `arquipelago-credenciais` do Drive do Raphael, cuja leitura foi **recusada pelo guarda deste ambiente com `[Unauthorized Access]` pela quarta semana seguida** (11/11, 18/11, 25/11, 02/12). O egresso **não** é o problema: `open-api.affiliate.shopee.com.br` responde 200 do ambiente da Sentinela desde 25/11. **Quem quiser destravar o cano de links destrava uma permissão, não uma rota.**
+pronto quando: a leitura semanal seguinte conseguir ler `arquipelago-credenciais` pelo conector do Drive, OU o Raphael decidir outro caminho para a credencial chegar ao processo em memória. Enquanto isso o PASSO 4 continua produzindo este item e nenhum link, e isso está correto pela 25.8 — não é falha de execução.
+
+**O QUE NÃO SE TOCA NESTA ILHA, pela 12.1:** `/pecas/filtros/wap/` subiu de 11,0 para 4,5 e `/filtro-universal-de-robo-aspirador/` está em 1,0. Página que subiu fica como está por mais uma semana; página em 1-3 não se toca. E as quatro de `/pecas/` em "Detectada, mas não indexada" há **72 dias** continuam sendo assunto de indexação — o pedido de URL Inspection ao Raphael, já aberto desde 18/11, segue de pé e não se repete aqui pela 34.5.
+
 ## DESPACHO DA SENTINELA — 2026-11-25 (LEITURA SEMANAL, 19h4xZ–20h1xZ) — ILHA EM MODO DE MEDIÇÃO (1.2-b.1): ZERO PROPOSTA, ZERO CONSERTO, UM PEDIDO AO RAPHAEL COM 65 DIAS
 
 Janela 17→23/11: 12 impressões, 0 clique, posição média 7,1. Indexação **10 de 14 (71%) pela NONA leitura seguida**, 0 sem veredito. Nuvem e tela bateram exatamente.

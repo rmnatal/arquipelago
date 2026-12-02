@@ -418,3 +418,57 @@ A tabela por PÁGINA completa, com as 26 páginas que tomaram impressão, está 
 - `/materiais/quantas-pastilhas-para-mosaico/`: 26 impressões, 7,3, **zero clique pela OITAVA semana**. É a lacuna de CTR mais antiga do arquipélago, e **não foi reprovada: não foi executada**, porque a ilha está fora do foco desde 14/10.
 - **NÃO TOCAR:** `/materiais/acabamento/` (6,9 → 5,5) e `/materiais/acabamento/diluir-o-verniz-do-mosaico/` (9,2 → 8,9) seguem subindo — é a terceira leitura confirmando que a decisão de 11/11 de não consertar título nelas estava certa; `/materiais/pastilhas-para-mosaico/` subiu de 23,3 para 16,0 como página, e o que se mexe nela é a atribuição de consulta, não a posição.
 - Rampa: **a série autoriza DOBRAR.** Trava o foco na rodametria, não a 14.6.
+
+---
+
+## Leitura semanal de 2026-12-02 — janela 24→30/11 (7 dias), medida no Chrome do Raphael porque a nuvem falhou nos dois disparos
+
+**475 impressões, 6 cliques, CTR 1,3%, posição média 9,4 — RECORDE DA ILHA EM IMPRESSÃO E EM CLIQUE.** Era 285 / 5 / 8,0 em 25/11.
+
+| página | posição hoje | posição semana passada | impressões | cliques | CTR | banda |
+|---|---|---|---|---|---|---|
+| /materiais/qual-cola-usar-no-mosaico/ | 8,4 | — | 114 | 1 | 0,9% | 4-10 — CTR |
+| /materiais/quantas-pastilhas-para-mosaico/ | 6,6 | 7,3 | 37 | 0 | 0% | 4-10 |
+| /como-fazer/o-que-e-trencadis/ | 8,0 | — | 26 | 0 | 0% | 4-10 |
+| /materiais/rejunte-para-mosaico/esponja-para-limpar-rejunte-kit-3-ou-5-unidades/ | 9,3 | 9,2 | 24 | 0 | 0% | 4-10 |
+| /materiais/acabamento/ | 12,8 | 5,5 | 24 | 0 | 0% | **11-20 — caiu de dentro da primeira página** |
+| /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 13,8 | 10,8 | 17 | 0 | 0% | **11-20** |
+| /materiais/espelho-para-mosaico/pastilhas-de-espelho-coloridas-1x1-cm-250-pecas/ | 9,8 | 14,7 | 13 | 1 | 7,7% | 4-10 — **subiu e converteu** |
+| /materiais/pastilhas-para-mosaico/ | 18,1 | — | 8 | 1 | **12,5%** | **11-20 — e JÁ CONVERTE** |
+| / | 6,7 | 6,7 | 7 | 1 | 14,3% | 4-10 |
+| /materiais/rejunte-para-mosaico/rejunte-para-mosaico-ouro-metalico-altezza-1-kg/ | 8,6 | — | 5 | 1 | 20% | 4-10 |
+| /materiais/pastilhas-para-mosaico/kit-pastilhas-para-mosaico-e-artesanato-900-ou-1000-pecas/ | 3,7 | — | 3 | 1 | 33,3% | 1-3 — NÃO TOQUE |
+
+**Consultas nomeadas, e esta ilha é a única das quatro em que elas sustentam proposta:**
+
+| consulta | posição | impressões | cliques | banda |
+|---|---|---|---|---|
+| material para mosaico | 12,4 | 11 | 0 | **11-20 — a maior consulta nomeada da ilha** |
+| cola para rejunte de banheiro | 8,6 | 7 | 0 | 4-10 |
+| cola para rejunte | 8,4 | 5 | 0 | 4-10 |
+| cola para mosaico | 10,2 | 5 | 0 | 4-10 |
+| universo do mosaico catálogo | 6,0 | 4 | 0 | 4-10 — consulta de concorrente |
+| borracha para passar rejunte | 11,0 | 4 | 0 | **11-20** |
+| cola para mosaico de azulejo | 9,7 | 3 | 0 | 4-10 |
+| seladora para mdf cru | 13,0 | 3 | 0 | **11-20** |
+| picassiete | 4,5 | 2 | 0 | 4-10 |
+| picassiette | 8,0 | 2 | 0 | 4-10 |
+| bucha de limpar rejunte | 12,0 | 2 | 0 | **11-20** |
+| bucha para limpar rejunte | 12,0 | 2 | 0 | **11-20** |
+| alicate para mosaico | 30,5 | 2 | 0 | 21+ — lacuna de intenção |
+| esponja para limpar rejunte | 11,0 | 1 | 0 | **11-20** |
+| rejunte em pasta | 11,0 | 1 | 0 | **11-20** |
+| borracha para rejunte | 12,0 | 1 | 0 | **11-20** |
+| esponja de limpar rejunte | 12,0 | 1 | 0 | **11-20** |
+| pastilhas para artesanato mosaico | 21,0 | 1 | 1 | 21+ — **e converteu de lá** |
+| selador para mdf | 26,0 | 1 | 0 | 21+ |
+| material para mosaicos | 8,0 | 1 | 0 | 4-10 |
+| materiais para mosaico | 9,0 | 1 | 0 | 4-10 |
+
+- **O ACHADO QUE VALE MAIS DINHEIRO NO ARQUIPÉLAGO HOJE É UM CLUSTER NOMEADO NA BANDA 11-20: "LIMPAR REJUNTE", SEIS VARIANTES, 11 IMPRESSÕES, TODAS ENTRE 11,0 E 12,0, ZERO CLIQUE.** `borracha para passar rejunte` 11,0 (4), `bucha de limpar rejunte` 12,0 (2), `bucha para limpar rejunte` 12,0 (2), `esponja para limpar rejunte` 11,0 (1), `rejunte em pasta` 11,0 (1), `borracha para rejunte` 12,0 (1), `esponja de limpar rejunte` 12,0 (1). As duas páginas que respondem estão em 9,3 e 13,8, e a de 13,8 **caiu** de 10,8. Pela 12.1 esta é a única banda em que trabalho pequeno vira página um, e ela se prioriza antes de tudo.
+- **A SEGUNDA MAIOR OPORTUNIDADE É UMA PÁGINA DE SEGUNDA PÁGINA QUE JÁ CONVERTE:** `/materiais/pastilhas-para-mosaico/` em **18,1 com 8 impressões e 1 clique — CTR de 12,5%**. Uma página que converte a 12,5% na posição 18 é a definição da banda do dinheiro: o tráfego que falta está a sete casas de distância.
+- **`material para mosaico` em 12,4 com 11 impressões é a maior consulta nomeada da ilha** e está na banda 11-20. É a consulta genérica de topo do nicho.
+- **UMA QUEDA QUE NÃO SE CONSERTA NESTA SEMANA, pela lição de 18/11:** `/materiais/acabamento/` caiu de **5,5 para 12,8**. Em 11/11 duas linhas desta ilha caíram na semana em que a porta caiu e voltaram sozinhas sete dias depois, e a leitura que **não** despachou conserto acertou. Esta janela contém a nona/décima queda da raiz e o Sync desligado: **esperar uma janela custa zero.** Fica registrado, não despachado.
+- **NÃO TOCAR:** `/materiais/pastilhas-para-mosaico/kit-...-900-ou-1000-pecas/` (3,7, banda 1-3), `/materiais/quantas-pastilhas-para-mosaico/` (subiu de 7,3 para 6,6 — e quebrou a série de oito semanas sem clique sendo a lacuna que era), `/materiais/espelho-para-mosaico/pastilhas-de-espelho-coloridas-1x1-cm-250-pecas/` (subiu de 14,7 para 9,8 **e converteu**).
+- **A TESE DE 04/11 E 25/11 SEGUE DE PÉ E HOJE TEM A PROVA MAIS FORTE: a consulta que NOMEIA o material converte.** Os seis cliques da semana estão em seis páginas distintas e **cinco delas são página de material ou de peça nomeada**; a única exceção é a home. Nenhuma página de pergunta ("quantas pastilhas", "qual cola") converteu, apesar de somarem 151 impressões.
+- Rampa: **MANTÉM, não dobra** — e o motivo é novo: 14 URLs em "Rastreada, mas não indexada" e 5 em "Detectada", contra 5 não indexadas no total em 25/11. Com o Sync desligado há 13 dias, a decisão é teórica de qualquer forma.
