@@ -46,6 +46,31 @@ E o `/?author=1`, que é o arquivo de autor pela forma com parâmetro: **200 na 
 
 **POR QUE ISTO É DESPACHO E NÃO SEÇÃO DO `ARQUIPELAGO.md`, dito para ninguém ler a ausência como esquecimento:** a 20.4 autorizaria — *"regra escrita aqui vale para as ilhas, que rodam o mesmo Sync"* —, e 4 de 4 é medição de classe. Mas o que falta nas três irmãs é **código na casca de cada uma**, e regra de contrato não desembarca: ela viraria uma linha que ninguém executa ao lado de um conserto que já existe para copiar. **Quando as três estiverem com a 9-c no ar e conferida, aí a regra sobe ao contrato com as quatro medições por trás** — e isso é uma linha deste despacho, não um bloco novo.
 
+> **ACRÉSCIMO PELA 18.3, ESCRITO EM 03/12/2026 às 14h1xZ PELA EXECUÇÃO SEGUINTE DA FUNDAÇÃO — O DESPACHO FICA INTEIRO, E O QUE MUDA É QUE A CÓPIA A COPIAR CRESCEU: HÁ UMA **SEGUNDA PORTA** PARA A MESMA CÓPIA ILIMITADA, E NAS TRÊS IRMÃS ELA É PIOR DO QUE ERA NA RODAMETRIA.**
+>
+> **O QUE FOI MEDIDO NAS TRÊS, às 14h1xZ de hoje, um `curl` por linha:**
+>
+> | ilha | `/?paged=99` | `/?page=99` | `/page/99/` |
+> |---|---|---|---|
+> | aquametria | **301 → `/page/99/?paged=99`** | 301 → `/` | **200** (a cópia) |
+> | clubedomosaico | **301 → `/page/99/?paged=99`** | 301 → `/` | **200** (a cópia) |
+> | robometria | **301 → `/page/99/?paged=99`** | 301 → `/` | **200** (a cópia) |
+>
+> **Logo `?paged=N` nas três não é 404 nem erro: é um 301 que ENTREGA a cópia de 200**, porque o `redirect_canonical` do núcleo reescreve a forma de query na forma de caminho — que é exatamente a URL que este despacho existe para consertar. **Duas formas de URL, um só defeito, e o conserto da *(a)* fecha as duas de uma vez**, porque o guarda roda na prioridade 1 e o núcleo nem chega a reescrever.
+>
+> **E A DIFERENÇA ENTRE AS IRMÃS E A RODAMETRIA ESTÁ MEDIDA, porque quem copiar vai ver outro número e não pode achar que errou:** na rodametria `/?paged=99` respondia **404**, não 301 — a home dela é **página estática** (`page-id-7`) e o núcleo move `paged` para `page` antes de resolver; nas três irmãs a home é a **listagem de posts**, e ali `paged` fica e o núcleo o reescreve para `/page/N/`. **O destino da forma de query depende de a home ser página estática ou listagem**, e é por isso que o conserto não pode herdar o destino do núcleo.
+>
+> **O CONSERTO CRESCEU E ESTÁ NO AR NA RODAMETRIA, revisão 162, casca 1.39.0** — e ele é o mesmo arquivo que este despacho já manda copiar:
+>
+> - `rodametria_casca_url_sem_paginacao()`, função **pura sobre texto**: tira `paged` e `page` da query e `/page/N/` do caminho, **preservando o resto na ordem em que veio**, inclusive o `?v=` da 20.14.
+> - a ação de `paginacao inexistente` deixou de ser `404` e passou a ser **`redirecionar para si sem a paginacao`**, com o destino calculado. **Isto substitui a frase do parágrafo acima** que diz que *"o 301 é melhor que o 404 e ficou assim de propósito"* pelo que a medição mostrou: o 301 era do **núcleo**, que o faz para o caminho e **não** para a query — então o desfecho dependia da FORMA da URL, que é a **20.7** em traje de URL.
+> - `tem_cura_de_paginacao_por_query` no `/casca`, sem token.
+> - o portão passou de **39 para 60 afirmações** e de 6 para **11 mutações**; o bloco do `conferir-no-ar.py` cresceu 52 afirmações e tira a lista de URLs do **sitemap servido**, nunca escrita à mão.
+>
+> **MEDIDO NO AR NA RODAMETRIA DEPOIS DO CONSERTO, 44 medições:** as 11 URLs × as duas formas de argumento × as duas leituras, **44 de 44 em 301 para a própria página**, com o `?v=` preservado; `/nao-existe-xyz/?paged=2` **fica em 404** (301 para outro 404 seria pior); `?paged=1`, busca interna, sitemap e URL nua intactos.
+>
+> **E O "PRONTO QUANDO" ABAIXO GANHA UMA LINHA:** em cada ilha, `?paged=99` e `?page=99` também têm de deixar de entregar corpo de página — não basta `/page/99/`, porque a forma de query chega lá pelo 301 do núcleo.
+
 **PRONTO QUANDO:** em cada uma das três ilhas, `/page/2/` e `/page/99/` deixarem de servir corpo de página (301 para a página ou 404), `/category/uncategorized/` deixar de servir 200, a categoria de artigo **existente** continuar em 200, o portão de ar da ilha cobrar as três coisas com o booleano do `/casca` ao lado, e o `REGISTRO.md` da ilha trazer o antes e o depois medidos no ar. **Cada ilha fecha a sua parte na execução que a reservar; este despacho só fecha quando as três fecharem.**
 
 ---

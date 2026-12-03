@@ -3,172 +3,138 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 10 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 11       # ZERO URL nasceu nesta passada de 03/12 as 10h17Z TAMBEM, e a fila
+urls_publicadas: 11       # ZERO URL nasceu nesta passada de 03/12 as 13h18Z TAMBEM, e a fila
                           # das 11 consultas foi RELIDA NO DADO nela, consulta por consulta: o veredito
                           # nao mudou em NENHUMA. ZERO ELEGIVEL. E o teto da 21.4 NAO e a trava: a
                           # semana comecou em 30/11 e nasceu ZERO URL nela, logo as TRES levas estao
                           # INTEIRAS. As TRES que sao pagina no ar sairam do wp-sitemap-posts-page-1.xml
                           # SERVIDO nesta passada, nunca deste campo.
-                          # O QUE MUDOU HOJE NAO E O NUMERO DE URL PUBLICADA, E O DE URL FRACA: a ilha
-                          # servia em 200 um conjunto ILIMITADO de copias da propria home (/page/N/ para
-                          # qualquer N, corpo identico byte a byte, canonica apontando para /N/, que e
-                          # 404) mais a categoria de fabrica e o arquivo de autor, este publicando o
-                          # login da conta. As seis classes sairam do 200 na casca 1.38.0 (secao 9-c).
-                          # As 11 PUBLICADAS nao mudaram, e a data da 30.9 da `scooter eletrica` baixou
-                          # de 9 para 8 dias (11/12), que segue sendo a UNICA coisa capaz de destravar
-                          # PAGINA NOVA aqui sem gesto.
+                          # O QUE A RELEITURA DE HOJE ACRESCENTA, e nao e o numero: as DUAS cabecas de
+                          # 201 MIL BUSCAS/MES cada que ainda nao tem URL — `bike eletrica` e `motos
+                          # eletricas para adultos`, as duas com veredito `alvo` — nao a tem DE
+                          # PROPOSITO, pela 30.4, e nao por falta de produto ou de SERP: sao sinonimos
+                          # de `bicicleta eletrica` e de `moto eletrica`, com o mesmo produto e a mesma
+                          # intencao de compra, e viajam na ancora de sinonimo desde a revisao 134.
+                          # Quem reler esta fila procurando pagina nova nao gaste passada nelas.
+                          # O QUE MUDOU HOJE AS 13h18Z NAO E O NUMERO DE URL PUBLICADA, E A SEGUNDA
+                          # PORTA DA URL FRACA: `?paged=N` servia 404 com o `<title>` da pagina de
+                          # verdade nas 11, com N sem teto, enquanto `page/N/` ja saia em 301. Fechado
+                          # na casca 1.39.0, revisao 162, com 44 de 44 medidas no ar.
+                          # As 11 PUBLICADAS nao mudaram, e a data da 30.9 da `scooter eletrica` segue
+                          # em 11/12 (8 dias), que e a UNICA coisa capaz de destravar PAGINA NOVA aqui
+                          # sem gesto.
 ultima_ronda: 2026-12-02T20:05Z   # LEITURA SEMANAL de 02/12/2026 (secao 12.2, item 3), com ERRATA das 20h3xZ incorporada nesta linha. SUBSTITUI o valor 2026-12-02T14:57Z, da RONDA DIARIA TECNICA de hoje, que segue registrado inteiro no PROMPT.md, no dados/PAINEL.md e no REGISTRO.md — nada daquela medicao se perde. ERRATA, E ELA E O PRIMEIRO FATO DESTA LINHA: a versao anterior deste campo dizia que a leitura pela nuvem FALHOU nos dois disparos, e isso e FALSO — o commit 171dda9 gravou os quatro arquivos as 19h58Z, quatro minutos depois da ultima conferencia da Sentinela, e a regra nova e de calendario (a leitura leva ~17 min; nao se declara falha antes de 20 min do PRIMEIRO disparo). E a quarta ocorrencia do mesmo erro nesta fabrica: 07/10, 14/10, 11/11 e hoje. MEDIDO HOJE, janela 24→30/11 de 7 dias, PELOS DOIS INSTRUMENTOS, que bateram exatamente: ZERO impressao e ZERO clique nas 11 URLs, quarta semana de queda monotonica (8 em 11/11, 2 em 18/11, 1 em 25/11, 0 hoje), e a dimensao page da nuvem nao devolveu pagina nenhuma. INDEXACAO: a nuvem gravou n/d porque o sitemap NAO foi lido — os DOIS caminhos tentados deram ProxyError 403 Forbidden em rodametria.com.br, pela QUINTA leitura seguida, e a causa tem dono: falta rodametria.com.br nos Dominios adicionais permitidos da conta no ambiente das MAOS, gesto do Raphael aberto desde 04/11. Pela tela, numeros de PROPRIEDADE (41 URLs conhecidas contra 11 no sitemap): 13 indexadas, 28 nao, 10 em Rastreada-nao-indexada — sem atribuicao URL a URL. Rampa: MANTEM O RITMO NORMAL, piso abaixo (11 de 40), 21.1 e 21.8. PISO DA 25.2: 10 de 10 cartoes com url_produto, url_busca e url_busca_produto, zero sem piso; a moto-eletrica foi para nao_nasceram com 1 anuncio contra o piso de 3 da 30.2 e o piso_da_busca dela esta gravado com os tres campos (25.2-c cumprida). ITEM 1 DO DESPACHO DA RONDA DE HOJE RECONFERIDO NO AR E FECHADO pela 19.4(c): zero ocorrencia de 3.600 no HTML servido de /veiculos/bicicleta-eletrica/, a pagina serve de R$ 2.239,99 a R$ 2.499,99 com mediana R$ 2.299,99 e colhido_em 2026-12-02, /status na revisao 154. PROPORCAO DA 31.1 PELA 31.6: 3 em 10, com 7 das 10 fechadas em travada por gesto humano — pela 34.3 isso NAO abre item de prioridade alta contra a Fundacao. ZERO proposta de aceleracao, de proposito, porque sem impressao a 12.1 proibe mexer no texto. ZERO correcao de Sentinela. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-03T11:4xZ   # A ILHA SERVIA UM CONJUNTO ILIMITADO DE COPIAS DA
-                         # PROPRIA HOME, cada uma declarando canonica para uma URL em 404, e o conserto
-                         # esta no ar na revisao 159 (casca 1.38.0, secao 9-c). O numero que dava causa a
-                         # isso estava na leitura semanal de ONTEM, sem dono: 41 URLs conhecidas pela
-                         # propriedade contra 11 no sitemap, 10 em Rastreada-nao-indexada, numa ilha com
-                         # primeira_indexacao null. A VERIFICACAO NO AR DERRUBOU O CONSERTO DUAS VEZES, e
-                         # as duas correcoes estao no REGISTRO.md: a paginacao sai em 301 para a pagina
-                         # CERTA (e nao 404, e e melhor) e o arquivo vazio tambem passou a 301, porque o
-                         # 404 dele virou SOFT 404 — o cache do hospedeiro repondo o corpo da pagina de
-                         # erro com codigo 200, medido com TRES instrumentos. A HORA DESTE CAMPO SAI DO
-                         # `date -u`, nunca digitada.
-executando_desde: 2026-12-03T13:33Z   # RESERVA RENOVADA pela 1.1: reservada as 13h18Z,
-                         # aceita de PRIMEIRA, e o bloco passou de 40 minutos — a casca mudou, dois
-                         # portoes nasceram mundos novos e o desembarque ainda espera o cron. Renovar e
-                         # uma linha, e e o que faz a proxima execucao nao precisar do git para saber.
-                         # Comentario substituido INTEIRO, RABO INCLUIDO (20.7).
+ultima_execucao: 2026-12-03T14:16Z   # A MESMA PAGINACAO PELA FORMA DE QUERY SERVIA
+                         # OUTRO DESFECHO EM 11 DE 11 URLs — `?paged=N` em 404 com o `<title>` da
+                         # pagina de verdade, N sem teto — e o conserto esta no ar na revisao 162,
+                         # casca 1.39.0. O PRIMEIRO CONSERTO FOI AO AR COM A CAUSA ERRADA e quem o
+                         # desmentiu foi a revisao 161: ela subiu com a ordem do guarda trocada e a
+                         # forma por `paged` SEGUIU em 404, enquanto a forma por `page` respondia
+                         # 301. A causa verdadeira e que o 301 vinha do `redirect_canonical` do
+                         # NUCLEO, que trata o caminho e nao a query — desfecho que depende da FORMA
+                         # da URL e a 20.7 em traje de URL. A HORA DESTE CAMPO SAI DO `date -u`,
+                         # nunca digitada.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 13h18Z, aceita de PRIMEIRA, e RENOVADA UMA vez pela 1.1 (13h33Z) porque o
+                         # bloco passou de 40 minutos: foram DOIS desembarques e duas esperas de cron
+                         # de 30 minutos, e a segunda espera existiu porque a medicao no ar derrubou a
+                         # causa do primeiro conserto. Comentario da reserva substituido INTEIRO, RABO
+                         # INCLUIDO (20.7).
 rede: aberta em 2026-12-03   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em TODA
                              # execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas com
-                             # quebra de cache, as 10h17Z desta passada, e o canal pedido DIRETO no
-                             # endpoint desta ilha, sem passar por /status: /wp-json/rodametria/v1/status
-                             # em 200. Ao ABRIR: revisao 154 = manifest 154. Ao FECHAR: revisao 159 =
-                             # manifest 159, versao_sync 1.1.5, e o /casca servindo versao_casca 1.38.0
-                             # com tem_cura_de_url_fraca: true. TRES desembarques nesta passada (156, 157
-                             # e 159) porque a verificacao no ar derrubou o conserto duas vezes.
-                             # SONDA (20.16) NAO reaberta em trinta linhas pela regra 1: a sonda nao
-                             # mudou e o trabalho desta passada nao precisou de dominio de parede nenhum
-                             # — mediu-se o PROPRIO dominio. A UNICA linha de parede tocada foi
-                             # deo.shopeemobile.com, e por uma PORTA NOVA: o Chromium desta nuvem, nas
-                             # duas fichas do despacho da quarentena mais os dois controles. 23
-                             # requisicoes falhadas, TODAS para aquele host, TODAS
-                             # ERR_TUNNEL_CONNECTION_FAILED, zero resposta >= 400 e zero CAPTCHA. E
-                             # CONFIRMACAO e nao descoberta: o ponteiro de 27/11 ja nomeava o host.
+                             # quebra de cache as 13h18Z desta passada, e o canal pedido DIRETO no
+                             # endpoint desta ilha, sem passar por /status:
+                             # /wp-json/rodametria/v1/status em 200. Ao ABRIR: revisao 159 = manifest
+                             # 159. Ao FECHAR: revisao 162 = manifest 162, versao_sync
+                             # 1.1.5, e o /casca servindo versao_casca 1.39.0 com
+                             # tem_cura_de_paginacao_por_query: true. DOIS desembarques nesta passada
+                             # (161 e 162) porque a medicao no ar derrubou a CAUSA do primeiro
+                             # conserto, nao o conserto.
+                             # SONDA (20.16) NAO reaberta pela regra 1: a sonda nao mudou e o trabalho
+                             # desta passada nao precisou de dominio de parede nenhum — mediu-se o
+                             # PROPRIO dominio e, para o despacho das irmas, os TRES dominios da
+                             # fabrica (aquametria, clubedomosaico, robometria), todos em 200/301 e
+                             # nenhum deles parede.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br para a F1, as prefeituras para a camada municipal, as tres etiquetas do Mercado Livre) trava a FABRICA e nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2. Preenche-lo congelaria tambem os blocos que ja podem andar.
 bloco_atual: |
-  A ILHA SERVIA UM CONJUNTO ILIMITADO DE COPIAS DA PROPRIA HOME, CADA UMA
-  DECLARANDO CANONICA PARA UMA URL EM 404 — E O CONSERTO ESTA NO AR NA REVISAO
-  159, CASCA 1.38.0, SECAO 9-c.
+  A MESMA PAGINACAO PELA FORMA DE QUERY SERVIA OUTRO DESFECHO EM 11 DE 11 URLs —
+  `?paged=N` em 404 COM O `<title>` DA PAGINA DE VERDADE, N SEM TETO — E O
+  CONSERTO ESTA NO AR NA REVISAO 162, CASCA 1.39.0.
 
-  POR QUE ESTA PASSADA NAO FECHOU PELA 34.2, e o cabecalho mandava o contrario:
-  a serie da 34.1 esta em ZERO. Lida do mais novo para o mais velho, a primeira
-  entrada do REGISTRO.md e 02/12 19h18Z, que levou a revisao 154 ao ar. A 34.2
-  dispara `da terceira em diante` e nao ha serie. O texto que estava AQUI dizia
-  `a proxima execucao refaz os cinco passos da 34.2 COM A SERIE EM OITO`: era da
-  passada das 13h3xZ de 02/12 e foi VENCIDO pelas duas entregas que vieram
-  depois, as 16h18Z e as 19h18Z. E a secao 4 acontecendo dentro do campo que a
-  propria 34.2 manda nao herdar — e ali nao era a fila, era o GATILHO. Obedecer
-  o cabecalho teria fechado uma nona passada curta numa ilha que tinha trabalho.
+  POR QUE ESTA PASSADA NAO FECHOU PELA 34.2: a serie da 34.1 esta em ZERO. Lida
+  do mais novo para o mais velho, a primeira entrada do REGISTRO.md e 03/12
+  10h17Z, que levou a revisao 159 ao ar, e antes dela 02/12 19h18Z e 16h18Z, as
+  duas com entrega. A 34.2 dispara `da terceira em diante` e nao ha serie. Logo
+  esta passada PROCUROU trabalho, como devia — e achou.
 
-  O DEFEITO, medido no ar as 10h2xZ e com os controles que o separam de `fato do
-  WordPress`: /page/N/ em 200 para QUALQUER N nas 11 paginas, e na home o corpo
-  e a home BYTE A BYTE — o diff de /page/7/ contra / devolve DUAS linhas, a
-  classe do <body> e a canonica, e a canonica declarada e /7/, que responde 404.
-  Mais /category/uncategorized/ em 200 com ZERO post, sem canonica e com <h1>
-  vazio, e /author/rodametria_gestor/ e /?author=1 em 200 com ZERO post,
-  PUBLICANDO O LOGIN da conta de administracao no <title> e na URL.
-  OS DOIS CONTROLES: (1) as outras DEZ paginas canonicalizam a propria paginacao
-  CERTO (/veiculos/page/99/ -> /veiculos/) — 10 certas e 1 errada no mesmo site
-  e na mesma passada, logo e defeito e nao motor; (2) /tag/teste/, /2026/11/03/,
-  /?m=202611 e o caminho virgem JA respondiam 404, logo categoria e autor vazios
-  eram as DUAS classes que nao fechavam sozinhas.
+  A FILA DE CONSTRUCAO FOI RELIDA CONTRA O DADO E SEGUE VAZIA, consulta por
+  consulta em dados/consultas-de-produto.json: 3 sao pagina servida, 3 caudas
+  estao `tomada`, 2 caudas esperam o Chrome do Raphael (34 dias), a `scooter
+  eletrica` espera 11/12 pela 30.9 (8 dias), e as DUAS que sobram — `bike
+  eletrica` e `motos eletricas para adultos`, 201 mil buscas/mes CADA e veredito
+  `alvo` — nao recebem URL DE PROPOSITO, pela 30.4: sao sinonimos de `bicicleta
+  eletrica` e de `moto eletrica`, mesmo produto e mesma intencao, e ja viajam na
+  ancora de sinonimo desde a revisao 134. ZERO ELEGIVEL, e o teto da 21.4 nao e
+  a trava: a semana comecou em 30/11 com ZERO URL nascida, logo as TRES levas
+  estao inteiras.
 
-  E A CAUSA DO NUMERO QUE A LEITURA SEMANAL DE ONTEM DEIXOU SEM DONO: 41 URLs
-  conhecidas pela propriedade contra 11 no sitemap, 10 em Rastreada-nao-indexada,
-  numa ilha com primeira_indexacao null e ZERO impressao em quatro semanas. As
-  30 de diferenca eram as copias paginadas, os dois arquivos vazios e os 12
-  feeds. A 14.1 e literal: `cada URL fraca gasta orcamento que uma pagina boa
-  precisaria`.
+  O DEFEITO, medido as 13h2xZ ANTES de uma linha ser escrita, e com o controle
+  que o separa de `fato do WordPress`: `?paged=99` em 404 nas 11 URLs do
+  sitemap, servindo o corpo da pagina de erro (923 caracteres de texto contra os
+  11.449 da home) debaixo do `<title>` da pagina de verdade; `page/99/` na MESMA
+  URL em 301 para o lugar certo. O CONTROLE: `?page=99` ja respondia 301 nas
+  mesmas 11, antes de qualquer conserto — duas formas do MESMO argumento, dois
+  desfechos, logo nao era o WordPress. E o que isto NAO era, dito porque o
+  tamanho importa: nao era defeito de indexacao. O codigo era 404, os cabecalhos
+  sao `no-store, private` e o cache do hospedeiro NAO repunha isto com 200 —
+  diferente do arquivo vazio de 11h1xZ.
 
-  A DIVIDA ERA DE 29/10 E ESTAVA ESCRITA POR QUEM A DEIXOU: a secao 9-b removeu
-  naquele dia os provedores de sitemap de autor e de taxonomia, e fez certo. O
-  comentario da secao 9, tres linhas acima, diz `Nada aqui mexe em robots,
-  sitemap ou canonica`. Remover do INVENTARIO nao e a URL deixar de EXISTIR — e
-  as duas que aquele comentario nomeia como lixo de fabrica seguiram servidas em
-  200 por 35 DIAS.
+  O PRIMEIRO CONSERTO FOI AO AR COM A CAUSA ERRADA, E QUEM O DESMENTIU FOI A
+  REVISAO 161. A hipotese das 13h2xZ era de ORDEM: que o nucleo resolvia
+  `?paged=N` como 404 antes do `template_redirect` e o guarda saia na linha do
+  `is_404` antes de testar a paginacao. A 161 subiu com a ordem trocada, e a
+  forma por `paged` SEGUIU em 404 nas 11 enquanto a forma por `page` respondia
+  301. Se a causa fosse a suposta, as duas teriam mudado juntas. A CAUSA
+  VERDADEIRA: quem poe `?paged=N` em 404 e o PROPRIO guarda, pelo motivo
+  `paginacao inexistente`, cuja acao era `404`; e o 301 da forma de caminho
+  vinha do `redirect_canonical` do NUCLEO, que faz esse trabalho para o caminho
+  e nao para a query. Desfecho que depende da FORMA da URL nao e desfecho: e
+  duas contas do mesmo numero, a 20.7 em traje de URL.
 
-  O CONSERTO: duas travas num guarda de template_redirect na prioridade 1, e
-  NENHUMA reescrita (a porta da secao 29 desta ilha ja caiu SEIS vezes). (a)
-  paginacao PEDIDA sem nada para paginar, com o `ha o que paginar` medido na
-  propria consulta e nunca suposto; (b) arquivo de categoria, etiqueta,
-  taxonomia, autor ou data com ZERO registro — arquivo COM registro passa
-  intacto, porque no dia em que o bloco 5 trouxer artigo a categoria dele nao
-  pode virar 404.
+  O CONSERTO, na revisao 162: a acao de `paginacao inexistente` passou a ser
+  `redirecionar para si sem a paginacao`, com o destino de
+  `rodametria_casca_url_sem_paginacao()` — funcao PURA sobre texto, as duas
+  formas, preservando o resto da query inclusive o `?v=` da 20.14. O motivo
+  separado para "ja 404" foi REMOVIDO porque nunca disparava no caso que o
+  justificava, e a linha do `is_404` voltou ao lugar de origem:
+  `/nao-existe-xyz/?paged=2` sai por ela e FICA em 404, porque 301 para outro
+  404 e corrente que nao termina em 200. O que autoriza nao herdar o destino do
+  nucleo e o CONFRONTO, afirmacao por afirmacao: as quatro primeiras linhas do
+  mundo M cobram que a funcao devolve, na forma de caminho, exatamente o que o
+  nucleo devolvia (`/veiculos/page/99/` -> `/veiculos/`, nunca `/`).
 
-  A VERIFICACAO NO AR DERRUBOU O CONSERTO DUAS VEZES, E A SEGUNDA VEZ ERA
-  DEFEITO MEU SERVIDO AO GOOGLE. (1) As 10h4xZ: a 9-c previa 404 na paginacao e
-  o ar deu 301 — o guarda marca 404 na prioridade 1 e o redirect_canonical, na
-  10, responde 301 para a PAGINA CERTA. Ficou assim: 301 consolida, 404
-  descarta. (2) As 11h1xZ: o arquivo vazio em 404 virou SOFT 404. Tres
-  instrumentos — curl na URL nua em 200 com X-Server-Cache: true,
-  Cache-Control: max-age=7200 e <title> `Pagina nao encontrada` no corpo;
-  Last-Modified ONZE SEGUNDOS depois da purga; e a mesma URL com cookie de
-  sessao, que o cache ignora, em 404. A origem decidia certo e o CACHE mentia, e
-  nocache_headers() NAO resolve (foi chamado e o hospedeiro devolveu max-age por
-  cima). A saida nao foi lutar com o cache: arquivo vazio passou a 301 para a
-  home, porque redirecionamento e cacheavel SEM mentir.
+  MEDIDO NO AR NO FECHO, 44 medicoes: as 11 URLs x as DUAS formas de argumento x
+  as DUAS leituras, 44 de 44 em 301 para a propria pagina com o `?v=`
+  preservado; destino em 200; `/nao-existe-xyz/?paged=2` em 404; `?paged=1`,
+  busca interna, sitemap e URL nua intactos. Bancada 72 de 72. Portao de ar 861
+  -> 913 afirmacoes, 0 falha. Portao da 9-c 43 -> 60 afirmacoes e 7 -> 11
+  mutacoes, as quatro novas reprovando NA AFIRMACAO CERTA. Pixel da 32.5 11 de
+  11, pior compra 1366 px de 1400 — igual a da passada anterior, sem regressao.
 
-  O DESFECHO, conferido nas DUAS leituras (com e sem quebra de cache):
-  /page/N/ -> 301 para /; /<pagina>/page/N/ -> 301 para a pagina; os tres
-  arquivos vazios -> 301 para /. Zero 200 nas seis.
+  A PREMISSA DOS FEEDS FOI REMEDIDA EM VEZ DE HERDADA, E ELA ESTA CERTA: `/feed/`
+  869 bytes, `/comments/feed/` 769, `/veiculos/moto-eletrica/feed/` 844,
+  `/feed/rdf/` 837, `/feed/atom/` 621, e ZERO `<item>` em todas. A divida segue
+  sendo decisao de produto. E a remedicao achou DUAS URLs que a contagem de
+  11h40Z nao tinha — `/feed/rdf/` e `/feed/atom/` tambem em 200, e `/feed/rss/`
+  em 301 —, vazias igualmente, contadas para a contagem nao envelhecer de novo.
 
-  AS TRAVAS: ferramentas/teste-url-fraca.php, 43 afirmacoes e 7 mutacoes
-  cobradas, sobre DUAS funcoes puras — a do veredito e a da ACAO de cada motivo.
-  Doze mundos, e os que importam sao os que a trava NAO pode matar: paginacao de
-  verdade, a borda pedida==existem, arquivo COM registro, feed, robots, sitemap,
-  folha do sitemap e busca interna. A M2 cobra que o sitemap — que e paginado
-  por `paged` — nao entre na trava; a M7 cobra que arquivo vazio nao volte ao
-  404 que o cache converte em soft 404.
-  E O PORTAO DE AR GANHOU A AFIRMACAO CONJUNTA, que e a licao da secao 29 com o
-  sinal trocado: o veredito desta trava e um 404, e 404 e INDISTINGUIVEL de `a
-  reescrita caiu`. Entao a casca publica tem_cura_de_url_fraca no /casca (sem
-  token, pela regra de tem_purga_de_cache) e o portao cobra o booleano ligado E
-  o destino do 301 E o destino em 200 E as 11 em 200 E a busca interna em 200 E
-  o sitemap inteiro. Mais UMA afirmacao separada, hoje redundante de proposito:
-  nenhuma das seis URLs fracas pode responder 200. Ela sobrevive a troca de 301
-  por 404 e e a unica que pega a classe de defeito que custou a segunda
-  correcao. Bancada: 72 portoes sem rede. Portao de ar: 846 afirmacoes.
-  Pixel 32.5: 11 de 11 na revisao 159, pior compra 1366 px de 1400, fontes do
-  DESIGN nas 11. Bancada 72 de 72 sem falha, portao de ar 861 afirmacoes e 0
-  falha, manifest em dia na 159 com as 6 constantes de versao espelhadas.
+  O PROXIMO PASSO DESBLOQUEADO: nada ficou pendente de conferencia nesta ilha. A
+  fila de construcao segue VAZIA e relida no dado, e o que a destrava sem gesto
+  nenhum continua sendo o calendario — 11/12/2026, quando a `scooter eletrica`
+  (301 mil buscas) pode ser remedida pela 30.9, faltando 8 dias. Os CINCO gestos
+  da lista ALTA da 34.5 seguem de pe, com as idades de hoje.
 
-  O QUE FOI MEDIDO E DELIBERADAMENTE NAO MEXIDO: os 11 /feed/ e o
-  /comments/feed/ respondem 200 e FICAM. Feed vazio nao e copia de pagina e nao
-  disputa canonica; matar feed e decisao de produto, nao conserto de indexacao.
-
-  O QUE NAO NASCEU AQUI: ZERO regua sem dado que a peca, ZERO bancada de enfeite
-  e ZERO secao de contrato — o ARQUIPELAGO.md nao mudou em um byte. A 20.4
-  autorizaria subir a regra, e 4 de 4 ilhas e medicao de classe, mas o que falta
-  nas tres irmas e CODIGO na casca de cada uma e regra de contrato nao
-  desembarca. A regra sobe quando as tres estiverem com a 9-c no ar, e isso e
-  uma linha do despacho e nao um bloco. E a canonica errada da home paginada NAO
-  foi consertada: ela deixou de ser servida porque a URL deixou de servir
-  pagina. No dia em que houver paginacao de verdade na home ela TEM de ser
-  remedida — escrever o conserto hoje seria codigo para um caso que nao existe
-  (31.3).
-
-  PROXIMO PASSO DESBLOQUEADO: as outras TRES ilhas rodam a mesma casca e o
-  defeito esta nelas, medido em 4 de 4 nesta passada e nao suposto desta ilha —
-  /page/2/ e /page/99/ em 200 nas tres, as duas com canonica para /2/ e /99/ e
-  esse destino em 404, e /category/uncategorized/ em 200 com zero post nas tres.
-  Despacho NORMAL aberto, com o conserto pronto para copiar trocando o prefixo e
-  com O AVISO QUE IMPORTA: a trava (b) dispara em arquivo VAZIO, e a
-  clubedomosaico e a robometria TEM post — quem copiar como `404 em arquivo de
-  categoria` derruba a categoria dos artigos daquelas ilhas. NAO e bloco desta
-  ilha e NAO fura o foco.
-  E o que esta ilha espera continua sendo dele: os CINCO gestos da lista ALTA da
-  34.5, com as idades de hoje — *.gov.br 36 dias, as duas SERPs nao-medida 34,
-  rodametria.com.br nos dominios adicionais 29, os 5 links do Mercado Livre 22,
-  e a Pauta das ilhas NUNCA rodou, em 83 dias. A unica coisa que destrava PAGINA
-  NOVA sem gesto nenhum segue sendo o calendario: 11/12/2026, quando a `scooter
-  eletrica` (301 mil buscas) pode ser remedida pela 30.9 — faltam 8 DIAS.
 ---
 
 # Estado da ilha RODAMETRIA

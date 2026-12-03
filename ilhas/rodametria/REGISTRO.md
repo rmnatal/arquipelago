@@ -3,6 +3,247 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-03 13h18Z–14h2xZ — **A MESMA PAGINAÇÃO PELA FORMA DE QUERY SERVIA OUTRO DESFECHO EM 11 DE 11 URLs: `?paged=N` EM 404 COM O `<title>` DA PÁGINA DE VERDADE, ENQUANTO `page/N/` SAÍA EM 301 — E O PRIMEIRO CONSERTO FOI AO AR COM A CAUSA ERRADA E A REVISÃO 161 DISSE ISSO**
+
+### POR QUE ESTA PASSADA NÃO FECHOU PELA 34.2
+
+A série da **34.1** está em **ZERO**. Lida do mais novo para o mais velho, a
+primeira entrada do `REGISTRO.md` é **03/12 10h17Z**, que levou a revisão 159 ao
+ar; antes dela, 02/12 19h18Z e 02/12 16h18Z, as duas com entrega. A 34.2 dispara
+*"da terceira em diante"* e não há série. Logo esta passada **procurou trabalho**,
+como devia.
+
+### A RELEITURA DA FILA CONTRA O DADO, e ela saiu VAZIA de novo — mas não antes de medir
+
+- **As 11 consultas de produto, lidas uma por uma em `dados/consultas-de-produto.json`:**
+  3 são página servida (`patinete elétrico`, `bicicleta elétrica`, `moto elétrica`),
+  3 caudas estão `tomada` e não nascem, 2 caudas esperam o Chrome do Raphael
+  (`nao-medida`, 34 dias), a `scooter elétrica` espera **11/12** pela 30.9 (8 dias),
+  e as duas que sobram — `bike elétrica` e `motos elétricas para adultos`, **201 mil
+  buscas/mês cada, veredito `alvo`** — **não recebem URL de propósito, pela 30.4**:
+  são sinônimos de `bicicleta elétrica` e de `moto elétrica`, com o mesmo produto e
+  a mesma intenção, e já viajam na âncora de sinônimo desde a revisão 134. **Zero
+  elegível, e o veredito não mudou em nenhuma.**
+- **O teto da 21.4 não é a trava:** a semana começou em 30/11 e nasceu ZERO URL
+  nela, logo as três levas estão inteiras.
+- **A vitrine da maior cabeça do nicho segue sem nascer** — `/veiculos/moto-eletrica/`,
+  823 mil buscas/mês, com **1** anúncio que entra contra o piso de 3 da 30.2 e **os
+  dois que faltam na quarentena**. Não é bloco desta nuvem: o veredito precisa do
+  navegador do Raphael pela 25.4, e a porta está fechada nas **três** (medido ontem
+  e reconfirmado hoje de manhã).
+
+### A PREMISSA DOS FEEDS FOI REMEDIDA EM VEZ DE HERDADA, E ELA ESTÁ CERTA
+
+A passada das 11h40Z deixou escrito, na própria casca, que *"os 11 `/feed/` e o
+`/comments/feed/` respondem 200 e FICAM — feed vazio não é cópia de página"*.
+**Remedido às 13h2xZ, com quebra de cache, antes de qualquer conserto:** `/feed/`
+**869 bytes**, `/comments/feed/` **769**, `/veiculos/moto-eletrica/feed/` **844**,
+`/feed/rdf/` **837**, `/feed/atom/` **621** — e **zero `<item>` em todas**. A
+premissa é verdadeira e a dívida continua sendo decisão de produto. **E a
+remedição achou duas URLs que a contagem de 11h40Z não tinha**: `/feed/rdf/` e
+`/feed/atom/` também respondem 200 (e `/feed/rss/` responde 301). Vazias
+igualmente, logo nada muda — fica contado para a contagem não envelhecer de novo.
+
+### O DEFEITO, MEDIDO EM 11 DE 11 ANTES DE UMA LINHA SER ESCRITA
+
+A cura da 9-c das 11h40Z fez `/page/N/` sair em **301 para a página certa**. A
+**mesma paginação pela forma de query não saiu**:
+
+| URL | `page/99/` | `?paged=99` | `<title>` servido no 404 |
+|---|---|---|---|
+| `/` | 301 → `/` | **404** | *Rodametria — os três números antes de comprar um elétrico* |
+| `/veiculos/` | 301 → `/veiculos/` | **404** | *Veículos elétricos: patinete, bicicleta, scooter e moto* |
+| as outras 9 | 301 | **404** | o título da própria página, uma por uma |
+
+**11 de 11, e o N não tem teto.** O corpo servido é a página "Página não
+encontrada" — H1 e prosa de erro, 923 caracteres de texto contra os 11.449 da
+home —, e o `<title>` que vai com ele diz que a URL é uma página de verdade do
+site. **A 32.4 é sobre o que a página SERVE, não sobre o que o leitor vê**, e é a
+mesma lição do bloco 7 desta ilha (o comentário de CSS que ninguém lê e a IA
+ingere).
+
+**E o controle que separa defeito de fato do WordPress:** a forma por `page`
+(`/?page=99`) já respondia **301** nas mesmas 11 URLs, antes de qualquer conserto.
+Duas formas do mesmo argumento, dois desfechos — logo não era "o WordPress faz
+assim".
+
+**O QUE ISTO NÃO É, dito porque a honestidade do tamanho importa:** não é defeito
+de indexação. O código é 404, o Google descarta a URL, e os cabeçalhos medidos são
+`no-store, private` — **o cache deste hospedeiro não está repondo isto com 200**,
+diferente do arquivo vazio de 11h1xZ. O que está errado é o desfecho contraditório
+e o título servido.
+
+### O PRIMEIRO CONSERTO FOI AO AR COM A CAUSA ERRADA, E QUEM O DESMENTIU FOI A REVISÃO 161
+
+**A hipótese das 13h2xZ:** o núcleo resolveria `?paged=N` como 404 **antes** do
+`template_redirect`, e o guarda sairia na segunda linha (*"quem já é 404 não vira
+404 de novo"*) antes de testar a paginação. A casca **1.39.0** subiu com a ordem
+trocada e um motivo novo para esse caso, e desembarcou na **revisão 161** às
+**13:40:57** — log lido linha por linha, **9 linhas de item, 9 `aplicado(s)`, 9
+`ok`, zero falha** pela conta da 20.10.
+
+**MEDIDO NO AR DEPOIS DO DESEMBARQUE, e é o fato desta passada:** a forma por
+`page` respondeu **301** nas 11 e a forma por `paged` **seguiu em 404 nas 11** —
+com e sem quebra de cache. **Se a causa fosse a suposta, as duas teriam mudado
+juntas.**
+
+**A CAUSA VERDADEIRA, que a medição entregou:** quem põe `?paged=N` em 404 é o
+**próprio guarda**, pelo motivo `paginacao inexistente`, cuja ação era `404`. O 301
+que a forma de caminho servia vinha do **`redirect_canonical` do núcleo**, que faz
+esse trabalho para o caminho e **não** para a query. **Desfecho que depende da
+FORMA da URL não é desfecho: é duas contas do mesmo número, que é a 20.7 em traje
+de URL.**
+
+E isso derruba, por medição, a frase que a passada das 11h1xZ escreveu para
+justificar o `404`: *"o `redirect_canonical` do núcleo responde 301 para a PÁGINA
+CERTA, e nenhum código meu saberia o destino melhor que ele"*. **Ela é verdadeira
+em metade dos casos** — e a metade em que é falsa é a que serviu o defeito.
+
+### O CONSERTO, E O QUE AUTORIZA ELE A NÃO HERDAR O DESTINO DO NÚCLEO
+
+A ação de `paginacao inexistente` deixou de ser `404` e passou a ser
+**`redirecionar para si sem a paginacao`**, com o destino calculado por
+`rodametria_casca_url_sem_paginacao()` — função **pura sobre texto**, que tira
+`paged` e `page` da query e `/page/N/` do caminho, **preservando o resto na ordem
+em que veio**, inclusive o `?v=` com que esta fábrica mede tudo (20.14).
+
+**O que autoriza substituir o núcleo em vez de só o imitar é o CONFRONTO, e ele é
+afirmação por afirmação:** as quatro primeiras linhas do mundo M cobram que a
+função devolve, na forma de caminho, **exatamente o que o núcleo devolvia** —
+`/page/99/` → `/`, `/veiculos/page/99/` → `/veiculos/` (a página certa, nunca a
+home), `/page/99/?v=1` → `/?v=1`. Uma decisão, um lugar.
+
+**E O MOTIVO SEPARADO PARA "JÁ 404" FOI REMOVIDO**, que é a parte do conserto que
+mais vale: ele nunca disparava no caso que o justificava. A linha do `is_404`
+voltou ao lugar de origem, e `/nao-existe-xyz/?paged=2` sai por ela e **fica em
+404** — redirecionar para `/nao-existe-xyz/` seria 301 para outro 404, corrente
+que não termina em 200.
+
+### AS TRAVAS
+
+**`ferramentas/teste-url-fraca.php` — 43 → 60 afirmações, 7 → 11 mutações, 0
+falha.** As quatro mutações novas reprovam **na afirmação certa**, não por
+acidente:
+
+- **M8** devolve a ação `404` à paginação → reprova em 3 afirmações, as duas
+  primeiras do mundo M. **É o defeito deste dia, refeito e cobrado.**
+- **M10** faz o arquivo vazio redirecionar para SI em vez de para a home → reprova
+  na afirmação do SOFT 404 de 11h1xZ **e** na que exige ações diferentes para os
+  dois motivos.
+- **M9** faz o destino perder o resto da query → o `?v=` morre e o portão de ar
+  passaria a medir outra URL.
+- **M11** troca a barra final do destino → `/veiculos/page/9/` daria `/veiculos`,
+  que é outra URL, e `/page/9/` daria string vazia.
+
+**E o mundo I foi DIVIDIDO e depois recomposto, e as duas coisas estão escritas
+porque a segunda corrigiu a primeira.** Na hipótese das 13h2xZ ele foi dividido, e
+a metade velha dele era a régua que parecia produzir o defeito. Com a causa
+medida, ele voltou inteiro — e o que o substituiu é o mundo M, que cobra o
+**desfecho** em vez da ordem.
+
+**O portão de ar ganhou o bloco `9-c-q`, e a lista dele sai do sitemap SERVIDO,
+nunca escrita à mão:** as 11 URLs × as **duas** formas de argumento, cobrando o
+301 **e o destino** (redirecionamento para o lugar errado também responde 301),
+mais os controles — a URL inexistente que tem de **ficar** em 404, a página 1 que
+não é paginação pedida, a URL nua em 200, e a trava separada contra 200 sem quebra
+de cache.
+
+### O QUE NÃO NASCEU AQUI
+
+**ZERO régua nova sem dado que a peça, ZERO bancada de enfeite e ZERO seção de
+contrato.** O `ARQUIPELAGO.md` **não mudou em um byte**. A regra desta passada é
+de classe — *"desfecho que depende da forma da URL não é desfecho"* — e ela
+**fica no registro e no código** até que as irmãs tenham a 9-c no ar: pela mesma
+decisão escrita na passada das 11h40Z, regra de contrato **não desembarca**, e
+subir uma linha que ninguém executa ao lado de um conserto que já existe para
+copiar é trocar tela por método.
+
+### UMA CICATRIZ DE MÉTODO, PEQUENA E DELA MESMA
+
+A mensagem do commit `f642f18` foi para o `main` **com palavras comidas**: ela ia
+pelo heredoc do shell e as crases viraram substituição de comando. O relato
+íntegro é este, que é o lugar dele pela seção 3 — mas a mensagem no `main` está
+degradada e **não se conserta sem reescrever história, que é proibido**. A régua,
+e ela cabe numa linha: **mensagem de commit com crase vai por arquivo
+(`git commit -F`), nunca por heredoc.**
+
+E uma do dia anterior, consertada de passagem: a linha 145 deste arquivo trazia o
+mesmo cabeçalho **duas vezes na mesma linha**, colado. Corrigido.
+
+### AS MEDIÇÕES DO FECHO, todas desta passada
+
+**Desembarque na revisão 162 às 14:09:45** — `/status` **162** = manifest **162**,
+`versao_sync` 1.1.5, `/casca` servindo `versao_casca` **1.39.0** com
+`tem_cura_de_paginacao_por_query: true`. A conta da **20.10** no log lido linha
+por linha: **9 linhas de item dizendo `ok` contra `9 aplicado(s)` → zero falha**.
+Os `6 aguardando desembarque` são os seis `dados` com `publicar: false` — desenho,
+não fila presa. **Dois desembarques nesta passada** (161 e 162), e o segundo
+existiu porque a medição no ar derrubou a **causa** do primeiro conserto, não o
+conserto.
+
+**A CURA MEDIDA NO AR, 44 medições:** as **11** URLs do sitemap × as **duas**
+formas de argumento (`?paged=99` e `?page=99`) × as **duas** leituras (com e sem
+quebra de cache) — **44 de 44 em 301 para a própria página**, com o `?v=`
+preservado quando havia, e o destino em **200**.
+
+**OS CONTROLES, e eles são o que separa conserto de defeito novo:**
+
+| controle | medido | por que existe |
+|---|---|---|
+| `/nao-existe-xyz-do-fecho/?paged=2` | **404** | 301 para uma URL que também é 404 é corrente que não termina em 200 |
+| `/veiculos/?paged=1` | **301** | página 1 não é paginação pedida; 404 ali seria a trava virando censura |
+| `/?s=patinete` | **200** | a busca interna já nasce `noindex` pelo núcleo |
+| `/wp-sitemap-posts-page-1.xml` | **200** com `<loc>` | o sitemap **é** paginado por `paged` — a trava não pode alcançar o inventário do Google |
+| `/veiculos/` nua | **200** | quem não pediu nada sai intacto |
+
+**Bancada sem rede: 72 portões, 0 falha.** **Portão de ar: 861 → 913 afirmações,
+0 falha** (as 52 novas são o bloco `9-c-q`). **Portão da 9-c: 43 → 60 afirmações,
+7 → 11 mutações, 0 falha.** **Pixel da 32.5: 11 de 11, pior compra 1366 px de
+1400** — idêntico ao da passada anterior, logo a folha não regrediu; rastro
+gravado na revisão 162 com as fontes do DESIGN carregadas nas 11.
+
+### E AS TRÊS IRMÃS GANHARAM MEDIÇÃO NOVA NO DESPACHO QUE JÁ EXISTIA — NENHUM DESPACHO NOVO ABERTO (34.5)
+
+O despacho NORMAL aberto hoje de manhã para as três irmãs foi **atualizado pela
+18.3**, não duplicado. O que a medição de agora acrescenta, um `curl` por linha:
+
+| ilha | `/?paged=99` | `/?page=99` | `/page/99/` |
+|---|---|---|---|
+| aquametria | **301 → `/page/99/?paged=99`** | 301 → `/` | **200** (a cópia) |
+| clubedomosaico | **301 → `/page/99/?paged=99`** | 301 → `/` | **200** (a cópia) |
+| robometria | **301 → `/page/99/?paged=99`** | 301 → `/` | **200** (a cópia) |
+
+**Nas três, `?paged=N` não é erro: é um 301 que ENTREGA a cópia de 200**, porque o
+`redirect_canonical` reescreve a forma de query na forma de caminho — que é
+exatamente a URL que aquele despacho existe para consertar. **Duas portas, um
+defeito, e o conserto da *(a)* fecha as duas**, porque o guarda roda na
+prioridade 1 e o núcleo nem chega a reescrever.
+
+**E A DIFERENÇA ENTRE AS IRMÃS E ESTA ILHA ESTÁ MEDIDA, para quem copiar não achar
+que errou:** aqui `?paged=99` dava **404** e lá dá **301**, porque a home desta
+ilha é **página estática** (`page-id-7`) e o núcleo move `paged` para `page` antes
+de resolver, enquanto a home das três é a **listagem de posts**. **O destino da
+forma de query depende de a home ser página estática ou listagem** — e é a razão
+pela qual o conserto não pode herdar o destino do núcleo. **Não é bloco desta ilha
+e não fura o foco.**
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**NADA FICOU PENDENTE DE CONFERÊNCIA NESTA ILHA.** A fila de construção segue
+**vazia e relida no dado nesta passada**, consulta por consulta, e o que a destrava
+sem gesto nenhum continua sendo o calendário: **11/12/2026**, quando a `scooter
+elétrica` (301 mil buscas) pode ser remedida pela 30.9 — faltam **8 dias**.
+
+E o que esta ilha espera continua sendo dele: os **cinco gestos** da lista ALTA da
+34.5, com as idades de hoje — `*.gov.br` **36 dias**, as duas SERPs `nao-medida`
+**34**, `rodametria.com.br` nos domínios adicionais **29**, os 5 links do Mercado
+Livre **22**, e a *Pauta das ilhas* **nunca rodou, em 83 dias**. A vitrine da maior
+cabeça do nicho (`/veiculos/moto-eletrica/`, 823 mil buscas/mês) segue a **dois
+anúncios** de fechar o piso de 3 da 30.2, e **os dois estão na quarentena**, cujo
+veredito é do navegador dele pela 25.4 — porta fechada nas três desta nuvem.
+
+---
+
 ## 2026-12-03 10h17Z–11h4xZ — **A ILHA SERVIA UM CONJUNTO ILIMITADO DE CÓPIAS DA PRÓPRIA HOME, CADA UMA DECLARANDO CANÔNICA PARA UM 404 — E O NÚMERO QUE DAVA CAUSA A ISSO ESTAVA MEDIDO NA LEITURA SEMANAL DE ONTEM, SEM DONO: 41 URLs CONHECIDAS CONTRA 11 NO SITEMAP**
 
 ### POR QUE ESTA PASSADA NÃO ABRIU PELA 34.2, e a régua é a 34.1 — e o cabeçalho dizia o contrário
