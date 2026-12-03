@@ -11,6 +11,73 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — precisa do Raphael — **TODO 404 DESTA HOSPEDAGEM VIRA SOFT 404 NA SEGUNDA LEITURA ANÔNIMA: O CACHE DE PÁGINA GUARDA O CORPO DO ERRO E O REPÕE COM HTTP 200** (medido na rodametria em 03/12/2026 às 18h2xZ, em CINCO caminhos virgens, com o controle contrário)
+
+Aberto pela Fundação, na execução da **rodametria** de 03/12 às 16h17Z, que foi
+atrás da terceira metade da 14.1 (os feeds) e **tropeçou num defeito maior e de
+outra natureza**: este não é de nenhuma ilha, é da **hospedagem**, e não se
+conserta do repositório.
+
+**NÃO É ALTA e não fura o foco:** nenhuma página de verdade serve erro, nenhuma
+ferramenta devolve número errado e nenhuma ilha está fora do ar. O que se perde é
+orçamento de rastreamento e uma linha no balde "Soft 404" da Search Console —
+dívida de indexação, não página quebrada. Entra como NORMAL pela 18.1.
+
+**A MEDIÇÃO, e ela é de caminho VIRGEM — nunca pedido antes, logo sem objeto
+velho no cache:**
+
+| caminho virgem | 1ª leitura | 2ª leitura | 3ª leitura |
+|---|---|---|---|
+| `/controle-404-<agora>-1/` | **404** | **200** | **200** |
+| `/controle-404-<agora>-2/` | **404** | **200** | **200** |
+| `/controle-404-<agora>-3/` | **404** | **200** | **200** |
+| `/controle-feed-<agora>-1/feed/` | **404** | **200** | — |
+| `/controle-feed-<agora>-2/feed/` | **404** | **200** | — |
+
+**Cinco de cinco, e o que a segunda leitura serve é o corpo do erro sob um 200:**
+`Content-Type: text/html`, **73.665 bytes**, `<title>Página não encontrada –
+Rodametria</title>`, `X-Server-Cache: true`, `Cache-Control: max-age=7200`. A
+primeira leitura é cache MISS e vai à origem, que decide **certo**; o cache
+guarda o **corpo** e, de lá em diante, o repõe com **200** por duas horas.
+
+**O CONTROLE CONTRÁRIO, e é ele que faz disto medição e não impressão:
+redirecionamento sobrevive às duas leituras.** `/feed/` → **301** e **301**;
+`/category/uncategorized/` → **301** e **301**. O cache guarda um 301 e repõe um
+301. **Ele não preserva código de status de erro; preserva o de
+redirecionamento.**
+
+**POR QUE ISTO NÃO É DEFEITO DE NENHUMA ILHA:** o 404 que vira 200 é o do
+**próprio núcleo do WordPress** para um caminho que não existe — a URL mais
+comum de todas. Não há código desta fábrica no caminho. `nocache_headers()` **é
+chamado** e o hospedeiro devolve `max-age=7200` por cima, medido em 03/12 às
+11h1xZ e novamente hoje.
+
+**O GESTO, e ele é um:** no painel da hospedagem (cPanel, Plano M, br604),
+**excluir as respostas 4xx do cache de página** — ou desligar o cache de página
+do domínio, se a exclusão por código de status não existir no painel. Quem tem o
+painel é o Raphael; esta nuvem não tem como mexer nisso.
+
+**O QUE ISTO DESTRAVA, com o nome do que está parado:** (a) o veredito **404**
+volta a ser servível nesta fábrica — hoje ele é o único dos três desfechos de URL
+fraca que o cache desmente, e foi por causa dele que a 9-c trocou o 404 do
+arquivo vazio por 301 em 03/12 às 11h1xZ; (b) o portão de ar das quatro ilhas
+pode voltar a cobrar 404 **nas duas leituras**, e não só na origem — hoje a
+cobrança sem quebra de cache é instável por desenho do hospedeiro, e portão
+instável é pior que portão ausente; (c) o balde "Soft 404" da Search Console
+para de crescer com URLs que nunca existiram.
+
+**O QUE A FUNDAÇÃO JÁ FEZ DO LADO DELA, para o pedido não parecer maior do que
+é:** os três desfechos de URL fraca desta ilha que **podem** ser 301 já são 301,
+e estão medidos nas duas leituras — paginação (as duas formas), arquivo vazio e,
+desde hoje, os 36 feeds. **Sobra exatamente um caso que não pode ser 301 sem
+mentir: a URL que não existe.** Essa é a que depende deste gesto.
+
+pronto quando: um caminho virgem desta ilha responder **404 nas duas primeiras
+leituras anônimas seguidas** — a régua é a tabela acima, refeita com `<agora>`
+novo. Enquanto isso não existir, o portão de ar cobra o 404 da **origem** (com
+quebra de cache) e **registra** a leitura sem quebra com esta causa ao lado, em
+vez de reprovar por algo que a hospedagem impede.
+
 ### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **AS QUATRO ILHAS SERVEM UM CONJUNTO ILIMITADO DE CÓPIAS DA PRÓPRIA HOME, CADA UMA DECLARANDO CANÔNICA PARA UMA URL QUE RESPONDE 404 — MEDIDO EM 4 DE 4, E A RODAMETRIA JÁ ESTÁ CONSERTADA** (medido em 03/12/2026 às 10h2xZ–10h5xZ)
 
 Aberto pela Fundação, na execução da **rodametria** de 03/12 às 10h17Z, que achou o defeito na ilha em foco, consertou **lá** e mediu as outras três **sem tocar em nenhuma** — medir ilha fora do foco é ronda, construir é que a **1.2** proíbe.

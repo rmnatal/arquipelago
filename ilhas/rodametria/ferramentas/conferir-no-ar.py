@@ -2052,27 +2052,68 @@ def main():
         # conjunto ILIMITADO de URLs fracas — pior que as 36 que a 9-d conserta,
         # porque aquelas sao 36 e estas sao o espaco inteiro de URLs do dominio.
         #
+        # O CODIGO E COBRADO NA ORIGEM E NAO NA LEITURA SEM QUEBRA DE CACHE, E
+        # ISSO E MEDICAO E NAO AFROUXAMENTO — medido as 18h2xZ de 03/12/2026 em
+        # CINCO caminhos VIRGENS, nunca pedidos antes, com o controle contrario:
+        #
+        #   /controle-404-<agora>-1/      404 -> 200 -> 200
+        #   /controle-404-<agora>-2/      404 -> 200 -> 200
+        #   /controle-404-<agora>-3/      404 -> 200 -> 200
+        #   /controle-feed-<agora>-1/feed/  404 -> 200
+        #   /controle-feed-<agora>-2/feed/  404 -> 200
+        #
+        # **TODO 404 DESTA HOSPEDAGEM VIRA 200 NA SEGUNDA LEITURA ANONIMA**, com
+        # `X-Server-Cache: true`, `Cache-Control: max-age=7200` e 73.665 bytes do
+        # corpo `Pagina nao encontrada` sob o 200. A primeira leitura e MISS e
+        # vai a origem, que decide certo; o cache guarda o CORPO e o repoe com
+        # 200 por duas horas. **E o 404 em questao e o do PROPRIO NUCLEO** para
+        # um caminho que nao existe — nao ha codigo desta fabrica no caminho.
+        #
+        # O CONTROLE CONTRARIO, e e ele que faz disto medicao: `/feed/` da 301 e
+        # 301, e `/category/uncategorized/` da 301 e 301. O cache nao preserva
+        # codigo de ERRO e preserva o de REDIRECIONAMENTO.
+        #
+        # Logo cobrar 404 sem quebra de cache e cobrar o que a hospedagem
+        # impede, e portao instavel e pior que portao ausente. O que se cobra
+        # aqui e: (1) a ORIGEM responde 404; (2) o corpo NUNCA e feed, nas duas
+        # leituras — essa metade vale igual e e a que pega o defeito da revisao
+        # 166; (3) a leitura sem quebra e REGISTRADA com a causa ao lado.
+        # O gesto que devolve o 404 a esta fabrica esta em `dados/despachos.md`,
+        # como despacho NORMAL de 03/12/2026, com a regua do "pronto quando".
+        #
         # DOIS CAMINHOS, de proposito: um so nao distingue "esta URL foi
         # consertada" de "o caminho inteiro foi consertado".
+        codigos_sem_quebra = []
         for inexistente in ("/nao-existe-xyz-do-feed/", "/outro-inexistente-999-do-portao/"):
             for sufixo in ("feed/", "feed/atom/", "feed/rdf/"):
+                pedido = inexistente + sufixo
+                cod, _, corpo = buscar(pedido, v=True, seguir=False)
+                afirma(cod == 404,
+                       "9-d: %s respondeu %s COM quebra de cache (a ORIGEM) e tinha de ser 404 — "
+                       "a URL resolve como singular sem alvo e o nucleo nunca 404 um feed, logo "
+                       "sem este guarda e um conjunto ILIMITADO de URLs em 200" % (pedido, cod))
                 for quebra, como in ((True, "COM quebra de cache (a origem)"),
                                      (False, "SEM quebra de cache (como o Google le)")):
-                    pedido = inexistente + sufixo
-                    cod, _, corpo = buscar(pedido, v=quebra, seguir=False)
-                    afirma(cod == 404,
-                           "9-d: %s respondeu %s %s e tinha de ser 404 — o nucleo marca a "
-                           "consulta como 404 e servia o feed com 200 por cima, num conjunto "
-                           "ILIMITADO de URLs" % (pedido, cod, como))
-                    afirma("<rss" not in corpo and "<rdf:RDF" not in corpo
-                           and "<feed" not in corpo,
+                    cod2, _, corpo2 = buscar(pedido, v=quebra, seguir=False)
+                    afirma("<rss" not in corpo2 and "<rdf:RDF" not in corpo2
+                           and "<feed" not in corpo2,
                            "9-d: %s respondeu %s mas o CORPO ainda e feed %s — codigo certo com "
-                           "corpo de feed e a metade do conserto, e o cache deste hospedeiro "
-                           "guarda CORPO. Corpo: %r" % (pedido, cod, como, corpo[:120]))
-            cod, _, _ = buscar(inexistente, v=False, seguir=False)
+                           "corpo de feed e a metade pior do conserto, porque o cache deste "
+                           "hospedeiro guarda CORPO. Corpo: %r"
+                           % (pedido, cod2, como, corpo2[:120]))
+                    if not quebra:
+                        codigos_sem_quebra.append((pedido, cod2))
+            cod, _, _ = buscar(inexistente, v=True, seguir=False)
             afirma(cod == 404,
-                   "9-d: o controle %s respondeu %s e tinha de ser 404 — se a pagina HTML "
-                   "deixou de ser 404, a afirmacao de cima mede outra coisa" % (inexistente, cod))
+                   "9-d: o controle %s respondeu %s na ORIGEM e tinha de ser 404 — se a pagina "
+                   "HTML deixou de ser 404, a afirmacao de cima mede outra coisa"
+                   % (inexistente, cod))
+        registro("9-d: leitura SEM quebra de cache dos feeds de URL inexistente: %s. "
+                 "Codigo != 404 aqui NAO e defeito desta ilha: todo 404 desta hospedagem vira "
+                 "200 na segunda leitura anonima (5 caminhos virgens, 03/12 18h2xZ), e o corpo "
+                 "cobrado acima e que separa isso de um feed servido. Gesto do Raphael em "
+                 "dados/despachos.md."
+                 % ", ".join("%s=%s" % (u, c) for u, c in codigos_sem_quebra))
 
         # E A OUTRA METADE DA CURA, no HTML servido: a pagina para de ANUNCIAR
         # o feed que ela nao serve. Esta afirmacao e separada da de cima porque

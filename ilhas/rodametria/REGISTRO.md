@@ -3,6 +3,272 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-03 16h17Z–18h3xZ — **36 URLs DE FEED EM 200 SEM UM ITEM ÚTIL, E A 9-c DE HOJE DE MANHÃ AS NOMEOU E DEIXOU ABERTAS POR ESCRITO: 26 ESTÃO VAZIAS E **10 SERVEM A CÓPIA INTEIRA DA PÁGINA EM XML**, DE ATÉ 22.586 BYTES**
+
+### POR QUE ESTA PASSADA PROCUROU TRABALHO, e a régua é a 34.1
+
+A série da **34.1** está em **ZERO**. Lida do mais novo para o mais velho, as três
+entradas anteriores entregaram no ar: **03/12 13h18Z** (revisão 162, a paginação
+pela forma de query), **03/12 10h17Z** (revisão 159, a 9-c) e **02/12 19h18Z**
+(revisão 154). A 34.2 dispara *"da terceira em diante"* e não há série — logo
+esta passada **devia** procurar trabalho, e achou.
+
+### REDE DO PRÓPRIO DOMÍNIO (20.2), ambiente nomeado, medida e não herdada
+
+Ambiente: **nuvem da Fundação** — contêiner remoto do Claude Code com proxy de agente.
+
+| medição | resultado |
+|---|---|
+| `rodametria.com.br/` (duas passadas, quebra de cache) | **200** e **200** |
+| `/wp-json/rodametria/v1/status` (duas passadas) | **200** e **200** — `revisao 162` = manifest 162 na abertura |
+| `/wp-sitemap-posts-page-1.xml` servido | **11** URLs, lidas do ar e nunca do cabeçalho |
+| `/wp-json/rodametria/v1/casca` | casca **1.39.0** na abertura |
+
+**A sonda de parede da 20.16 não foi reaberta** (regra 1: só quando a sonda muda).
+O trabalho desta passada não precisou de domínio de parede nenhum — mediu-se o
+**próprio** domínio e os endpoints REST do próprio WordPress.
+
+### A FILA RELIDA CONTRA O DADO — e ela não mudou, e não foi ela que deu trabalho
+
+Nenhuma das 11 consultas de produto virou elegível nesta passada: o veredito de
+cada uma está relido e inteiro na entrada das 13h18Z, e **o calendário da 30.9 da
+`scooter elétrica` segue em 11/12** (8 dias). A fila de construção continua
+**vazia**. O que esta passada entregou **não é página nova**: é a terceira metade
+da 14.1, e ela não precisou de nenhum dos cinco gestos do Raphael.
+
+### O DEFEITO, MEDIDO URL A URL ANTES DE UMA LINHA SER ESCRITA
+
+A **9-c**, escrita hoje de manhã nesta mesma ilha, nomeou este grupo e o deixou
+aberto **por escrito**, com três afirmações:
+
+> *"os 11 `/feed/` e o `/comments/feed/` respondem 200 e FICAM. Feed vazio não é
+> cópia de página, não disputa canônica com ninguém e matar feed é decisão de
+> produto, não conserto de indexação."*
+
+**A primeira é FALSA em 10 URLs. A segunda é verdadeira e irrelevante. A terceira
+cai quando a regra para de matar feed.** O inventário, medido às 16h2xZ com
+quebra de cache:
+
+| grupo | URLs em 200 | o que serve |
+|---|---|---|
+| feeds globais (`/feed/`, `/feed/atom/`, `/feed/rdf/`, `/comments/feed/` e as duas formas dele) | 6 | 612 a 860 bytes de XML, **zero item** |
+| `/<pagina>/feed/` e `/<pagina>/feed/atom/`, nas 10 filhas | 20 | 702 a 835 bytes, **zero item** |
+| **`/<pagina>/feed/rdf/`, nas 10 filhas** | **10** | **um `<item>` com `<content:encoded>` carregando o corpo INTEIRO daquela página — 5.813 a 22.586 bytes** |
+| **total** | **36** | nenhuma no sitemap |
+
+**A causa das 10 é do núcleo:** `do_feed_rdf()` não honra `is_comment_feed`, então
+onde o RSS serve o feed de comentários (vazio) o RDF serve a consulta principal,
+que numa página singular é **a própria página**.
+
+**E A MINHA PRIMEIRA CONTAGEM ESTAVA ERRADA**, dito porque o instrumento é o
+mesmo: ela procurava `<item>` **fechado**, e o RDF escreve `<item rdf:about="…">`.
+As 10 cópias apareceram na tabela como *"vazias com 22 KB"* — uma contradição que
+só não gritou porque ninguém olhou as duas colunas juntas.
+
+**O CAMINHO DE DESCOBERTA ESTÁ MEDIDO, não suposto:** as **11** páginas anunciavam
+`/feed/` e `/comments/feed/` no próprio `<head>`, em
+`<link rel="alternate" type="application/rss+xml">`. A ilha não era achada por
+acidente nessas URLs: **ela convidava o rastreador a elas, 11 vezes.**
+
+**O NÚMERO QUE DÁ CAUSA é o mesmo que pagou a 9-c:** a propriedade conhece **41**
+URLs contra as **11** do sitemap, com 13 indexadas, 28 não e **10 em "Rastreada,
+mas não indexada"**; `primeira_indexacao: null` há **37 dias** e **0 impressão** em
+quatro semanas, série 8 → 2 → 1 → 0. A **14.1** é literal na metade que manda
+aqui: *"cada URL fraca gasta orçamento que uma página boa precisaria, e ainda
+ENSINA AO GOOGLE que este site produz coisa que não vale voltar para buscar"*.
+**36 feeds vazios contra 11 páginas de verdade — mais de três para uma.**
+
+### A REGRA É A (b) DA 9-c APLICADA AO MESMO VAZIO
+
+Arquivo de categoria com zero registro deixou de ser servido hoje de manhã, e
+arquivo **com** registro passa intacto. **Feed sem nada para sindicar é o mesmo
+caso, no mesmo site, medido no mesmo dia** — e com isso a terceira afirmação da
+9-c se dissolve: **não há produto num feed com zero item.**
+
+**AS DUAS CONTAS, medidas no REST e nunca supostas:** `/wp-json/wp/v2/posts` e
+`/wp-json/wp/v2/comments` devolveram `X-WP-Total: 0` as duas, e
+`/wp-json/wp/v2/types` não traz tipo próprio nenhum. Com as duas em zero, nenhum
+feed desta ilha carrega item que não seja uma página que a URL dela já serve.
+**Com qualquer uma acima de zero o guarda para de alcançar feed e os 36 voltam
+inteiros, sem gesto** — é por isso que a condição é "sem sindicação" e não "é
+feed".
+
+**POR QUE AS CONTAS SÃO DO SITE E NÃO DA CONSULTA**, e é a escolha que sustenta a
+regra: a consulta de `/<pagina>/feed/rdf/` tem `post_count: 1` (a própria página),
+e ler a consulta deixaria passar **exatamente as 10 cópias**.
+
+**O DESFECHO É UM TERCEIRO**, diferente dos dois de hoje de manhã por medição:
+não **404** (o cache deste hospedeiro converte 404 em soft 404 — achado das
+11h1xZ, e vale igual para XML), não **a home** (o sinal das 10 cópias consolida na
+página **delas**) e não **"para si sem a paginação"** (que devolve a própria URL
+fraca). Feed de página singular → o permalink dela; feed global e de comentários
+→ a home.
+
+**A OUTRA METADE:** a página parou de **anunciar** o feed que não serve, pela
+**mesma função pura** do guarda (20.7) — os anúncios voltam no mesmo instante em
+que os feeds voltam.
+
+### E A CAUSA DO ÚLTIMO GRUPO LEVOU **TRÊS** MEDIÇÕES, COM AS DUAS PRIMEIRAS CULPANDO O NÚCLEO
+
+Esta é a parte da passada que vale mais que o conserto, e ela é contra mim.
+
+**PRIMEIRA, às 16h2xZ — premissa escrita como se fosse medida.** O guarda nasceu
+com a linha do `is_404()` **acima** do feed, e a justificativa estava no
+comentário do código, no cabeçalho do portão e na mensagem de commit, as três com
+cara de medição: *"`/nao-existe-xyz/feed/` já é 404 pelo núcleo, e um 301 dali
+para a home seria dar 200 a um pedido sem destino"*. **Nenhuma das três foi
+medida.** O mundo R do portão cobrava que aquela URL **passasse**.
+
+**O QUE MEDIU FOI A AFIRMAÇÃO QUE EU ESCREVI PARA O AR COBRAR — e ela cobrou de
+mim.** O portão de ar, rodado depois do desembarque da revisão 164, reprovou numa
+afirmação só:
+
+| URL | medido |
+|---|---|
+| `/nao-existe-xyz-do-feed/` | **404** (a página HTML, correta) |
+| `/nao-existe-xyz-do-feed/feed/` | **200**, 765 bytes de RSS com `<title>Comentários sobre </title>` vazio e **zero item** |
+| `/outro-inexistente-999/feed/` | **200**, igual — **e o caminho é livre** |
+
+**Conjunto ILIMITADO de URLs fracas** — pior que as 36 que a 9-d conserta, porque
+aquelas são 36 e estas são o espaço inteiro de URLs do domínio.
+
+**SEGUNDA, às 16h5xZ — causa errada, e o ar a derrubou de novo.** Escrevi que o
+núcleo marcava a consulta como 404 e servia o feed com 200 por cima, e pus o
+veredito atrás de `is_404()`. Desembarcou na revisão 165. **O ar respondeu 200 de
+novo**, e a medição que separou as hipóteses é esta:
+
+| medição | resultado | o que ela elimina |
+|---|---|---|
+| `/nao-existe-xyz-do-feed/feed/` com cookie de forma `logged_in`, com `X-Server-Cache: false` | **200** com RSS vazio | **não é cache: é a ORIGEM** |
+| `/veiculos/feed/`, mesmo cookie | **301** | o guarda está carregado e FUNCIONA |
+| `/nao-existe-xyz-do-feed/`, mesmo cookie | **404** | a página HTML está certa |
+| `/caminho-virgem-<agora>/feed/`, nunca pedido antes | **200**, igual | não é objeto velho no cache |
+
+**TERCEIRA, às 17h1xZ — a causa, lida no código do núcleo e não deduzida.**
+`WP::handle_404()` diz, com todas as letras, *"Don't 404 for these queries
+either"* e zera o `$set_404` para `is_home() || is_search() || is_feed()`.
+**Feed NUNCA chega em 404 pelo núcleo.** Um guarda que espera `is_404()` num feed
+espera uma coisa que o WordPress decidiu, por escrito, nunca fazer.
+
+**E O VAZAMENTO ERA MEU:** `/nao-existe/feed/` resolve como **singular** — o
+`name` entra na consulta mesmo sem post atrás dele — com `get_queried_object()`
+em `null`. O guarda calculava destino vazio e saía calado **pela linha que eu
+escrevi para não redirecionar para lugar nenhum**. A guarda estava certa; o
+veredito, errado.
+
+**A pergunta certa não é "o núcleo já disse 404?", e sim "a URL deste feed tem
+alvo?".** Singular, categoria, etiqueta, taxonomia e autor **precisam** de alvo;
+o feed da home e o de comentários **não**, porque o alvo deles é o site — e o
+portão tem a afirmação que impede a trava de matar `/feed/` e `/comments/feed/`
+por essa confusão. O `is_404()` fica de **cinto**: se o núcleo mudar de ideia, o
+veredito não depende só da minha leitura dele.
+
+### O QUE A HOSPEDAGEM FAZ COM TODO 404 DESTA FÁBRICA, e este é o achado maior da passada
+
+A quinta medição não era sobre feeds. Com o veredito 404 no ar, a leitura **sem**
+quebra de cache devolvia 200 — e o controle de caminho **virgem**, nunca pedido
+antes, mostrou que o problema não é da 9-d nem desta ilha:
+
+| caminho virgem | 1ª leitura | 2ª leitura | 3ª leitura |
+|---|---|---|---|
+| `/controle-404-<agora>-1/` | **404** | **200** | **200** |
+| `/controle-404-<agora>-2/` | **404** | **200** | **200** |
+| `/controle-404-<agora>-3/` | **404** | **200** | **200** |
+| `/controle-feed-<agora>-1/feed/` | **404** | **200** | — |
+| `/controle-feed-<agora>-2/feed/` | **404** | **200** | — |
+
+**Cinco de cinco. Todo 404 desta hospedagem vira soft 404 na segunda leitura
+anônima** — `Content-Type: text/html`, 73.665 bytes, `<title>Página não
+encontrada – Rodametria</title>`, `X-Server-Cache: true`,
+`Cache-Control: max-age=7200`. E o 404 em questão é o do **próprio núcleo** para
+um caminho que não existe: não há código desta fábrica no caminho.
+
+**O CONTROLE CONTRÁRIO, e é ele que faz disto medição e não impressão:** `/feed/`
+dá **301 e 301**; `/category/uncategorized/` dá **301 e 301**. O cache **não
+preserva código de erro e preserva o de redirecionamento.** É a generalização, em
+cinco caminhos virgens, do que a passada das 11h1xZ mediu numa URL só — e ali a
+causa foi atribuída ao guarda que inventava o 404; **é do hospedeiro, e alcança o
+404 do núcleo.**
+
+**O QUE ISSO MUDOU NO PORTÃO, e não é afrouxamento:** a cobrança do código do
+feed inexistente passou a ser sobre a **ORIGEM** (com quebra de cache), a
+cobrança do **CORPO** continua nas **duas** leituras — é ela que separa "404 com
+corpo de erro" de "feed servido", e é ela que pegou o defeito da revisão 166 —, e
+a leitura sem quebra é **registrada com a causa ao lado**. Portão que cobra o que
+a hospedagem impede é portão instável, e portão instável é pior que portão
+ausente.
+
+**E O GESTO ESTÁ ABERTO COMO DESPACHO NORMAL** em `dados/despachos.md`: excluir as
+respostas 4xx do cache de página no painel (cPanel, Plano M, br604). O "pronto
+quando" é a tabela acima refeita com `<agora>` novo, dando 404 nas duas primeiras
+leituras. **Sobra exatamente um desfecho de URL fraca que não pode ser 301 sem
+mentir — a URL que não existe —, e é esse que depende do gesto.**
+
+### AS MEDIÇÕES DO FECHO, todas desta passada
+
+**QUATRO DESEMBARQUES**: revisões **164, 165, 166 e 167**, cada um esperando o
+vencimento do cron de 30 minutos. Os três extras existem porque a medição no ar
+derrubou a **causa** do conserto três vezes, **nunca o conserto**. O log da
+**20.4** lido linha por linha nos quatro: **9 linhas de item dizendo `ok` contra
+`9 aplicado(s)` → zero falha** em cada. Os `6 aguardando desembarque` são os seis
+`dados` com `publicar: false` — desenho, não fila presa.
+
+**A CURA MEDIDA NO AR, 72 de 72:** os **6** feeds globais × 2 leituras (com e sem
+quebra de cache) = 12, mais os **30** feeds das 10 páginas filhas × 2 leituras =
+60. **72 de 72 em 301 para o destino certo** — os globais para a home, os de cada
+página para **ela** —, e o destino em 200.
+
+**O FEED DE URL QUE NÃO EXISTE:** **404 na origem** em 2 caminhos × 3 formas, e o
+**corpo nunca é feed** nas duas leituras. A leitura sem quebra devolve 200 com o
+corpo do erro, pela causa da hospedagem acima.
+
+**OS 11 `<head>`:** zero `<link rel="alternate">` de RSS, Atom ou RDF, nas 11
+páginas, construído do sitemap servido e nunca de lista escrita à mão.
+
+**Portão de ar: 913 → 1042 afirmações, 0 falha.** **Bancada sem rede: 72 portões,
+0 falha.** **`teste-url-fraca`: 43 → 91 afirmações e 7 → 19 mutações nesta
+passada, 0 falha.** **Pixel da 32.5: 11 de 11, pior compra 1.366 px de 1.400** —
+idêntico ao da passada anterior, logo a folha não regrediu; rastro gravado na
+revisão 167 com as fontes do DESIGN carregadas nas 11.
+
+### UMA CICATRIZ DE MÉTODO, E ELA É A MESMA TRÊS VEZES
+
+As três causas erradas desta passada têm a mesma assinatura: **dedução a partir do
+código do núcleo, escrita com a gramática de medição.** "O núcleo já responde 404
+ali"; "o núcleo marca 404 e serve o feed por cima"; "`set_404()` zera `is_feed`,
+logo o `template_loader` para de entregar feed". As três são leituras plausíveis
+do WordPress e as três estavam erradas neste WordPress (7.1.5, lido no
+`generatorAgent` do próprio RDF).
+
+**A régua, e ela cabe numa linha: afirmação sobre o que o núcleo faz é
+HIPÓTESE até o ar responder — e quem a escreve no comentário já a escreve como
+fato.** As três foram derrubadas pelo mesmo instrumento: a afirmação que eu
+escrevi no portão de ar para o ar cobrar. **Ele cobrou de mim, três vezes, e é
+por isso que ele existe.**
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**NADA FICOU PENDENTE DE CONFERÊNCIA NESTA ILHA.** A fila de construção segue
+**vazia**, relida no dado na entrada das 13h18Z e inalterada nesta, e o que a
+destrava sem gesto nenhum continua sendo o calendário: **11/12/2026**, quando a
+`scooter elétrica` (301 mil buscas) pode ser remedida pela 30.9 — faltam **8
+dias**.
+
+**O QUE ESTA PASSADA ACRESCENTA À LISTA DELE** é um despacho **NORMAL** novo, e
+ele **não** é da lista ALTA da 34.5 nem a toca: excluir 4xx do cache de página.
+Os cinco gestos da lista ALTA seguem com as idades de hoje — `*.gov.br` **36
+dias**, as duas SERPs `nao-medida` **34**, `rodametria.com.br` nos domínios
+adicionais **29**, os 5 links do Mercado Livre **22**, e a *Pauta das ilhas*
+**nunca rodou, em 83 dias**.
+
+**E A TERCEIRA METADE DA 14.1 ESTÁ FECHADA NESTA ILHA:** paginação (as duas
+formas), arquivo vazio e feed. As **três** são 301 e as três estão medidas nas
+duas leituras. A quarta porta — a URL que não existe — é a única que sobra, e ela
+não é desta nuvem.
+
+---
+
+
 ## 2026-12-03 13h18Z–14h2xZ — **A MESMA PAGINAÇÃO PELA FORMA DE QUERY SERVIA OUTRO DESFECHO EM 11 DE 11 URLs: `?paged=N` EM 404 COM O `<title>` DA PÁGINA DE VERDADE, ENQUANTO `page/N/` SAÍA EM 301 — E O PRIMEIRO CONSERTO FOI AO AR COM A CAUSA ERRADA E A REVISÃO 161 DISSE ISSO**
 
 ### POR QUE ESTA PASSADA NÃO FECHOU PELA 34.2
