@@ -1825,6 +1825,82 @@ def main():
                    "9-c: o destino %s do redirecionamento de %s respondeu %s — corrente que nao termina em 200 e pior que a copia"
                    % (destino, caminho, cod_final))
 
+        # A MESMA PAGINACAO PELA FORMA DE QUERY — O CONSERTO DE 03/12/2026 as
+        # 13h2xZ, E ELE E A METADE QUE A PASSADA DAS 11h40Z NAO TINHA.
+        #
+        # MEDIDO NO AR as 13h2xZ, nas ONZE URLs do sitemap, duas leituras cada:
+        # `?paged=99` respondia **404** servindo o `<title>` DA PAGINA DE
+        # VERDADE — 11 de 11, com N sem teto —, enquanto `page/99/` na MESMA
+        # URL respondia **301** para o lugar certo. Dois desfechos para o mesmo
+        # pedido, e o corpo servido (a pagina "Pagina nao encontrada")
+        # contradizendo o titulo que ia com ele. A causa era uma linha de ORDEM:
+        # o nucleo resolve `?paged=N` como 404 ANTES do `template_redirect`, e o
+        # guarda saia na linha do `is_404` antes de testar a paginacao.
+        #
+        # A LISTA SAI DO SITEMAP SERVIDO, nunca escrita aqui: URL nova entra
+        # nesta cobranca no dia em que entra no sitemap, sem ninguem lembrar.
+        cod_sm, _, corpo_sm_q = buscar("/wp-sitemap-posts-page-1.xml", v=False)
+        caminhos_sitemap = [u[len(DOMINIO):] or "/"
+                            for u in re.findall(r"<loc>([^<]+)</loc>", corpo_sm_q)
+                            if u.startswith(DOMINIO)]
+        afirma(cod_sm == 200 and len(caminhos_sitemap) >= 1,
+               "9-c-q: o sitemap de paginas respondeu %s com %d URL(s) — sem ele esta "
+               "cobranca mediria uma lista escrita a mao"
+               % (cod_sm, len(caminhos_sitemap)))
+
+        tem_q = False
+        try:
+            tem_q = bool(json.loads(bruto_casca).get("tem_cura_de_paginacao_por_query"))
+        except Exception:
+            tem_q = False
+        afirma(tem_q,
+               "9-c-q: o `/casca` nao declara `tem_cura_de_paginacao_por_query` — o veredito "
+               "desta cura e um 301, e 301 sozinho nao distingue o conserto de um "
+               "redirecionamento qualquer do hospedeiro")
+
+        for caminho_base in caminhos_sitemap:
+            for arg in ("paged", "page"):
+                pedido = "%s?%s=99" % (caminho_base, arg)
+                cod, _, corpo = buscar(pedido, v=False, seguir=False)
+                alvo = DOMINIO + caminho_base
+                afirma(cod == 301,
+                       "9-c-q: %s respondeu %s e tinha de ser 301 para %s — a forma de "
+                       "CAMINHO da mesma paginacao ja responde 301, e dois desfechos para o "
+                       "mesmo pedido e a 20.7 em traje de URL"
+                       % (pedido, cod, caminho_base))
+                afirma(("LOCATION: %s" % alvo) in corpo,
+                       "9-c-q: %s redirecionou para fora de %r — tem de voltar para SI, nunca "
+                       "para a home: 301 para o lugar errado tambem responde 301. Corpo: %r"
+                       % (pedido, alvo, corpo[:120]))
+
+        # E A TRAVA CONTRA O CONSERTO VIRAR DEFEITO NOVO: `?paged=N` numa URL
+        # que NAO existe tambem chega ao guarda em 404, e um 301 ali seria 301
+        # para um 404 — corrente que nao termina em 200, pior que o 404 que ja
+        # estava. O destino so e redirecionado quando e pagina de verdade.
+        cod, _, _ = buscar("/nao-existe-xyz-do-portao/?paged=2", v=False, seguir=False)
+        afirma(cod == 404,
+               "9-c-q: `?paged=2` numa URL inexistente respondeu %s e tinha de ficar em 404 — "
+               "301 para uma URL que tambem e 404 e pior que o 404" % cod)
+
+        # E OS CONTROLES QUE IMPEDEM A CURA DE PEGAR PAGINACAO DE VERDADE: a
+        # pagina 1 nao e paginacao pedida, e a URL nua nao se mexe.
+        cod, _, _ = buscar("/veiculos/?paged=1", v=False, seguir=False)
+        afirma(cod in (200, 301),
+               "9-c-q: `/veiculos/?paged=1` respondeu %s — pagina 1 nao e paginacao "
+               "inexistente, e 404 ali seria a trava virando censura" % cod)
+        cod, _, _ = buscar("/veiculos/", v=False)
+        afirma(cod == 200,
+               "9-c-q: `/veiculos/` nua respondeu %s — a cura alcancou quem nao pediu nada" % cod)
+
+        # E A TRAVA DO SOFT 404 PELA PORTA NOVA: nenhuma forma por query pode
+        # responder 200 com corpo de erro. Ela sobrevive a troca de 301 por 404.
+        for caminho_base in caminhos_sitemap[:3]:
+            pedido = "%s?paged=99" % caminho_base
+            cod, _, _ = buscar(pedido, v=False, seguir=False)
+            afirma(cod != 200,
+                   "9-c-q: %s respondeu 200 SEM quebra de cache — se o corpo for a pagina de "
+                   "erro e SOFT 404, medido nesta ilha em 03/12/2026" % pedido)
+
         # O ARQUIVO VAZIO SAI EM 301 PARA A HOME, E A SEGUNDA CORRECAO DO DIA
         # ESTA INTEIRA AQUI. Em 03/12/2026 as 10h5xZ a primeira versao da 9-c
         # marcava 404 nestas URLs, e o cache do hospedeiro converteu isso em

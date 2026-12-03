@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.38.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.39.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -2874,6 +2874,12 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provedor, $nome ) {
  *
  *   `/page/N/`          -> **301** para `/`            (a 9-c previa 404)
  *   `/veiculos/page/N/` -> **301** para `/veiculos/`   (a 9-c previa 404)
+ *
+ * E A MESMA PAGINACAO PELA FORMA DE QUERY FICOU FORA DO GUARDA, medida em
+ * 03/12/2026 as 13h2xZ nas ONZE URLs do sitemap: `?paged=N` respondia **404
+ * servindo o `<title>` da pagina de verdade**, para N sem teto — dois desfechos
+ * para o mesmo pedido. A causa e uma linha de ORDEM e esta inteira em
+ * `rodametria_casca_url_sem_paginacao()`, com o conserto e os controles.
  *   `/category/uncategorized/`, `/author/<login>/`, `/?author=1`
  *                       -> **301** para `/`            (a 9-c previa 404, e o
  *                          404 produziu SOFT 404; ver `acao_da_url_fraca`)
@@ -2981,6 +2987,67 @@ function rodametria_casca_arquivo_vazio( $consulta ) {
 }
 }
 
+if ( ! function_exists( 'rodametria_casca_url_sem_paginacao' ) ) {
+/**
+ * A MESMA URL SEM A PAGINACAO, nas DUAS formas — e ela existe porque a 9-c
+ * curou UMA das duas (03/12/2026, 13h2xZ).
+ *
+ * MEDIDO NO AR as 13h2xZ, nas 11 URLs do sitemap, com e sem quebra de cache:
+ *
+ *   `/page/99/`           -> **301** para `/`           (curado as 11h40Z)
+ *   `/?paged=99`          -> **404** com o `<title>` DA HOME
+ *   `/veiculos/page/99/`  -> **301** para `/veiculos/`  (curado as 11h40Z)
+ *   `/veiculos/?paged=99` -> **404** com o `<title>` de `/veiculos/`
+ *
+ * **11 de 11, e o N nao tem teto.** Dois desfechos para o MESMO pedido, e o
+ * corpo servido na forma por query contradiz o `<title>` que vai com ele: o
+ * corpo e a pagina "Pagina nao encontrada" e o titulo diz que a URL e uma
+ * pagina de verdade do site. A 32.4 e sobre o que a pagina SERVE, nao sobre o
+ * que o leitor ve.
+ *
+ * A CAUSA, e ela e UMA LINHA de ordem: o nucleo ja resolve `?paged=N` como 404
+ * ANTES do `template_redirect`, e o guarda da 9-c saia na segunda linha —
+ * *"quem ja e 404 nao vira 404 de novo"* —, entao a paginacao nunca era
+ * testada e o `redirect_canonical` nunca recebia a deixa que produz o 301. Na
+ * forma de CAMINHO o nucleo nao 404 sozinho, o guarda marca, e o 301 sai. A
+ * mesma trava, duas portas, e so uma tinha guarda.
+ *
+ * Devolve a URI com `paged` e `page` fora da query e `/page/N/` fora do
+ * caminho, PRESERVANDO o resto na ordem em que veio — inclusive o `?v=` com
+ * que esta fabrica mede tudo (20.14). Funcao PURA sobre texto: o portao
+ * `teste-url-fraca.php` a exercita sem WordPress e sem rede.
+ */
+function rodametria_casca_url_sem_paginacao( $uri ) {
+	$uri    = (string) $uri;
+	$partes = explode( '?', $uri, 2 );
+	$caminho = $partes[0];
+	$query   = isset( $partes[1] ) ? $partes[1] : '';
+
+	/* A forma de CAMINHO. */
+	$caminho = preg_replace( '#/page/\d+/?$#', '/', $caminho );
+	if ( '' === $caminho ) {
+		$caminho = '/';
+	}
+
+	/* A forma de QUERY. Os dois nomes saem pelo mesmo motivo que
+	   `rodametria_casca_pagina_pedida()` le os dois. */
+	$ficam = array();
+	foreach ( explode( '&', $query ) as $par ) {
+		if ( '' === $par ) {
+			continue;
+		}
+		$pedaco = explode( '=', $par, 2 );
+		$nome   = rawurldecode( $pedaco[0] );
+		if ( 'paged' === $nome || 'page' === $nome ) {
+			continue;
+		}
+		$ficam[] = $par;
+	}
+
+	return $caminho . ( $ficam ? '?' . implode( '&', $ficam ) : '' );
+}
+}
+
 if ( ! function_exists( 'rodametria_casca_curar_url_fraca' ) ) {
 /**
  * O guarda da 9-c. Devolve o motivo do 404, ou '' quando a URL passa.
@@ -3004,18 +3071,37 @@ function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem ) {
 		return '';
 	}
 
-	/* Quem ja e 404 nao vira 404 de novo, e busca interna ja nasce `noindex`
-	   pelo nucleo (medido em 03/12: `/?s=patinete` serve `noindex`). */
-	if ( $consulta->is_404() || $consulta->is_search() ) {
+	/* Busca interna ja nasce `noindex` pelo nucleo (medido em 03/12:
+	   `/?s=patinete` serve `noindex`). */
+	if ( $consulta->is_search() ) {
 		return '';
 	}
 
+	/* O ARQUIVO VAZIO VEM ANTES DA PAGINACAO, e a ordem NAO e livre: os dois
+	   motivos tem acoes DIFERENTES (`acao_da_url_fraca`), e
+	   `/category/uncategorized/page/4/` cai nos dois. Arquivo vazio tem de
+	   ganhar, senao aquela URL volta ao 404 que o cache deste hospedeiro
+	   converte em SOFT 404. E o mundo K do portao. */
 	if ( rodametria_casca_arquivo_vazio( $consulta ) ) {
 		return 'arquivo vazio';
 	}
 
+	/* A PAGINACAO E TESTADA ANTES DE `is_404`, E ESSA ORDEM E O CONSERTO DE
+	   03/12/2026 as 13h2xZ — ver `rodametria_casca_url_sem_paginacao()` para o
+	   que foi medido. O nucleo resolve `?paged=N` como 404 sozinho; a linha que
+	   ficava aqui ("quem ja e 404 nao vira 404 de novo") saia antes deste teste
+	   e deixava a forma por query INTEIRA fora do guarda. O motivo e OUTRO de
+	   proposito: quem ja chegou em 404 nao tem 301 do nucleo para herdar, logo
+	   o destino tem de ser calculado aqui. */
 	if ( $pedida > 1 && $pedida > $existem ) {
-		return 'paginacao inexistente';
+		return $consulta->is_404()
+			? 'paginacao inexistente em consulta ja 404'
+			: 'paginacao inexistente';
+	}
+
+	/* Quem ja e 404 por QUALQUER OUTRO motivo nao vira 404 de novo. */
+	if ( $consulta->is_404() ) {
+		return '';
 	}
 
 	return '';
@@ -3067,6 +3153,15 @@ function rodametria_casca_acao_da_url_fraca( $motivo ) {
 	if ( 'paginacao inexistente' === $motivo ) {
 		return '404';
 	}
+	/* A FORMA POR QUERY DA MESMA PAGINACAO, 03/12/2026 as 13h2xZ. Ela NAO pode
+	   ser `404`: o nucleo JA respondeu 404 nela e o desfecho medido foi 404 com
+	   o `<title>` da pagina de verdade. E nao pode ser `redirecionar`, que
+	   manda para a HOME e perderia a pagina certa — `/veiculos/?paged=9` tem de
+	   voltar para `/veiculos/`, nao para `/`. Desfecho proprio, destino
+	   calculado de `rodametria_casca_url_sem_paginacao()`. */
+	if ( 'paginacao inexistente em consulta ja 404' === $motivo ) {
+		return 'redirecionar para si sem a paginacao';
+	}
 
 	return '';
 }
@@ -3093,6 +3188,26 @@ add_action( 'template_redirect', function () {
 	if ( 'redirecionar' === $acao ) {
 		wp_safe_redirect( home_url( '/' ), 301 );
 		exit;
+	}
+
+	if ( 'redirecionar para si sem a paginacao' === $acao ) {
+		$uri     = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/';
+		$destino = rodametria_casca_url_sem_paginacao( $uri );
+		$pedacos = explode( '?', $destino, 2 );
+		$so_caminho = $pedacos[0];
+
+		/* O DESTINO TEM DE SER PAGINA DE VERDADE, e esta guarda e o que separa
+		   conserto de defeito novo: `/nao-existe-xyz/?paged=2` tambem chega
+		   aqui em 404, e um 301 para `/nao-existe-xyz/` seria 301 para um 404 —
+		   corrente que nao termina em 200, pior que o 404 que ja estava. Sem
+		   pagina no destino, o 404 do nucleo fica, e ele esta certo. */
+		$e_home = ( '/' === $so_caminho );
+		if ( $e_home || url_to_postid( home_url( $so_caminho ) ) > 0 ) {
+			wp_safe_redirect( home_url( $destino ), 301 );
+			exit;
+		}
+
+		return;
 	}
 
 	if ( '404' === $acao ) {
@@ -3636,6 +3751,7 @@ add_action( 'rest_api_init', function () {
 				   porta no chao, sem precisar do token. A ausencia e o
 				   sinal (20.7). */
 				'tem_cura_de_url_fraca' => function_exists( 'rodametria_casca_curar_url_fraca' ),
+				'tem_cura_de_paginacao_por_query' => function_exists( 'rodametria_casca_url_sem_paginacao' ),
 				/* A CURA DA PORTA (secao 14), PELA MESMA REGRA DO CAMPO ACIMA.
 				   `tem_cura_da_porta` diz se a excecao da 29.4 esta carregada
 				   nesta ilha, e `fonte_do_log_da_cura` diz POR ONDE a linha

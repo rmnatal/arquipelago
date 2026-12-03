@@ -30,10 +30,11 @@ ultima_execucao: 2026-12-03T11:4xZ   # A ILHA SERVIA UM CONJUNTO ILIMITADO DE CO
                          # 404 dele virou SOFT 404 — o cache do hospedeiro repondo o corpo da pagina de
                          # erro com codigo 200, medido com TRES instrumentos. A HORA DESTE CAMPO SAI DO
                          # `date -u`, nunca digitada.
-executando_desde: 2026-12-03T13:18Z   # RESERVA desta execucao (passo 5 da secao 1), escrita ANTES
-                         # do trabalho. A passada anterior fechou as 11h4xZ e limpou o campo; logo nao ha
-                         # reserva vencida a desempatar pela 1.1. Comentario substituido INTEIRO, RABO
-                         # INCLUIDO (20.7). A hora saiu do `date -u` na mesma linha de comando que grava.
+executando_desde: 2026-12-03T13:33Z   # RESERVA RENOVADA pela 1.1: reservada as 13h18Z,
+                         # aceita de PRIMEIRA, e o bloco passou de 40 minutos — a casca mudou, dois
+                         # portoes nasceram mundos novos e o desembarque ainda espera o cron. Renovar e
+                         # uma linha, e e o que faz a proxima execucao nao precisar do git para saber.
+                         # Comentario substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-03   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em TODA
                              # execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas com
                              # quebra de cache, as 10h17Z desta passada, e o canal pedido DIRETO no
