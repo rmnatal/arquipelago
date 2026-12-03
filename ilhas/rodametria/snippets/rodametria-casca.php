@@ -2875,11 +2875,14 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provedor, $nome ) {
  *   `/page/N/`          -> **301** para `/`            (a 9-c previa 404)
  *   `/veiculos/page/N/` -> **301** para `/veiculos/`   (a 9-c previa 404)
  *
- * E A MESMA PAGINACAO PELA FORMA DE QUERY FICOU FORA DO GUARDA, medida em
+ * E A MESMA PAGINACAO PELA FORMA DE QUERY SERVIA OUTRO DESFECHO, medida em
  * 03/12/2026 as 13h2xZ nas ONZE URLs do sitemap: `?paged=N` respondia **404
- * servindo o `<title>` da pagina de verdade**, para N sem teto — dois desfechos
- * para o mesmo pedido. A causa e uma linha de ORDEM e esta inteira em
- * `rodametria_casca_url_sem_paginacao()`, com o conserto e os controles.
+ * servindo o `<title>` da pagina de verdade**, para N sem teto, enquanto
+ * `page/N/` na MESMA URL respondia 301 — dois desfechos para o mesmo pedido,
+ * porque o 301 vinha do `redirect_canonical` do nucleo, que trata o CAMINHO e
+ * nao a QUERY. Desde a casca 1.39.0 o destino e calculado por
+ * `rodametria_casca_url_sem_paginacao()`, igual nas duas formas, e e la que
+ * estao a medicao, o conserto e os controles.
  *   `/category/uncategorized/`, `/author/<login>/`, `/?author=1`
  *                       -> **301** para `/`            (a 9-c previa 404, e o
  *                          404 produziu SOFT 404; ver `acao_da_url_fraca`)
@@ -3005,12 +3008,22 @@ if ( ! function_exists( 'rodametria_casca_url_sem_paginacao' ) ) {
  * pagina de verdade do site. A 32.4 e sobre o que a pagina SERVE, nao sobre o
  * que o leitor ve.
  *
- * A CAUSA, e ela e UMA LINHA de ordem: o nucleo ja resolve `?paged=N` como 404
- * ANTES do `template_redirect`, e o guarda da 9-c saia na segunda linha —
- * *"quem ja e 404 nao vira 404 de novo"* —, entao a paginacao nunca era
- * testada e o `redirect_canonical` nunca recebia a deixa que produz o 301. Na
- * forma de CAMINHO o nucleo nao 404 sozinho, o guarda marca, e o 301 sai. A
- * mesma trava, duas portas, e so uma tinha guarda.
+ * A CAUSA, MEDIDA NO DESEMBARQUE DA REVISAO 161 E NAO DEDUZIDA — e a primeira
+ * explicacao, escrita as 13h2xZ, ESTAVA ERRADA: ela supunha que o nucleo
+ * resolvia `?paged=N` como 404 antes do `template_redirect` e que o guarda saia
+ * na linha do `is_404`. **Nao e isso.** Quem poe `?paged=N` em 404 e o PROPRIO
+ * guarda, pelo motivo `paginacao inexistente`, cuja acao era `404`; e o 301 que
+ * a forma de CAMINHO servia vinha do `redirect_canonical` do nucleo, que faz
+ * esse trabalho para o caminho e **nao faz para a query**.
+ *
+ * Como se soube: a revisao 161 subiu com o motivo separado para "ja 404" e a
+ * forma por `paged` SEGUIU EM 404 nas 11 URLs, enquanto a forma por `page` — que
+ * o nucleo ja tratava — respondia 301. Se a causa fosse a suposta, as duas
+ * teriam mudado juntas.
+ *
+ * LOGO O CONSERTO NAO E DE ORDEM, E DE DESFECHO: a acao de `paginacao
+ * inexistente` deixou de ser `404` e passou a ser o redirecionamento calculado
+ * por esta funcao, igual para as duas formas. Uma decisao, um lugar.
  *
  * Devolve a URI com `paged` e `page` fora da query e `/page/N/` fora do
  * caminho, PRESERVANDO o resto na ordem em que veio — inclusive o `?v=` com
@@ -3077,6 +3090,13 @@ function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem ) {
 		return '';
 	}
 
+	/* Quem ja e 404 nao vira 404 de novo. `/nao-existe-xyz/?paged=2` chega aqui
+	   assim, e sai por esta linha: o 404 do nucleo esta certo e redirecionar
+	   para `/nao-existe-xyz/` seria 301 para outro 404. */
+	if ( $consulta->is_404() ) {
+		return '';
+	}
+
 	/* O ARQUIVO VAZIO VEM ANTES DA PAGINACAO, e a ordem NAO e livre: os dois
 	   motivos tem acoes DIFERENTES (`acao_da_url_fraca`), e
 	   `/category/uncategorized/page/4/` cai nos dois. Arquivo vazio tem de
@@ -3086,22 +3106,8 @@ function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem ) {
 		return 'arquivo vazio';
 	}
 
-	/* A PAGINACAO E TESTADA ANTES DE `is_404`, E ESSA ORDEM E O CONSERTO DE
-	   03/12/2026 as 13h2xZ — ver `rodametria_casca_url_sem_paginacao()` para o
-	   que foi medido. O nucleo resolve `?paged=N` como 404 sozinho; a linha que
-	   ficava aqui ("quem ja e 404 nao vira 404 de novo") saia antes deste teste
-	   e deixava a forma por query INTEIRA fora do guarda. O motivo e OUTRO de
-	   proposito: quem ja chegou em 404 nao tem 301 do nucleo para herdar, logo
-	   o destino tem de ser calculado aqui. */
 	if ( $pedida > 1 && $pedida > $existem ) {
-		return $consulta->is_404()
-			? 'paginacao inexistente em consulta ja 404'
-			: 'paginacao inexistente';
-	}
-
-	/* Quem ja e 404 por QUALQUER OUTRO motivo nao vira 404 de novo. */
-	if ( $consulta->is_404() ) {
-		return '';
+		return 'paginacao inexistente';
 	}
 
 	return '';
@@ -3150,16 +3156,40 @@ function rodametria_casca_acao_da_url_fraca( $motivo ) {
 	if ( 'arquivo vazio' === $motivo ) {
 		return 'redirecionar';
 	}
+	/* A PAGINACAO REDIRECIONA PARA SI SEM A PAGINACAO, E ISTO SUBSTITUI O `404`
+	   QUE ESTAVA AQUI ATE AS 13h4xZ DE 03/12/2026 — trocado por MEDICAO, e a
+	   medicao desmentiu a frase que justificava o `404`.
+	 *
+	 * O QUE ESTAVA ESCRITO AQUI, e era a decisao das 11h1xZ do mesmo dia: *"a
+	 * paginacao continua em `set_404()` de proposito, porque o
+	 * `redirect_canonical` do nucleo responde 301 para a PAGINA CERTA e nenhum
+	 * codigo meu saberia o destino melhor que ele"*.
+	 *
+	 * O QUE FOI MEDIDO as 13h2xZ, nas ONZE URLs do sitemap, com e sem quebra de
+	 * cache: **o nucleo faz isso para a forma de CAMINHO e nao faz para a forma
+	 * de QUERY.** `/page/99/` saia em 301 para `/`; `/?paged=99` saia em **404
+	 * servindo o `<title>` da pagina de verdade**, 11 de 11 e com N sem teto. A
+	 * cadeia e a mesma — este guarda marca 404 na prioridade 1, o
+	 * `redirect_canonical` roda na 10 —, e o desfecho dela depende da FORMA da
+	 * URL. Logo a frase acima e verdadeira em metade dos casos e o `404` era um
+	 * desfecho herdado de um comportamento do nucleo que so vale numa das duas
+	 * portas.
+	 *
+	 * E A PREVISAO DAS 13h2xZ TAMBEM ESTAVA ERRADA, e fica escrita porque
+	 * previsao corrigida por medicao e a unica que vale guardar: ela supunha que
+	 * `?paged=N` chegava ao guarda JA em 404 pelo nucleo, e abriu um motivo
+	 * separado para esse caso. Nao chega — quem o poe em 404 e este guarda
+	 * mesmo, pelo motivo `paginacao inexistente`. O desembarque que provou isso
+	 * foi a revisao 161: a forma por `page` 301, a forma por `paged` seguiu 404.
+	 *
+	 * O DESTINO AGORA E CALCULADO AQUI, por `rodametria_casca_url_sem_paginacao()`,
+	 * e o que autoriza nao herdar o do nucleo e que as duas respostas foram
+	 * CONFRONTADAS: o portao cobra, afirmacao por afirmacao, que a funcao devolve
+	 * para a forma de caminho exatamente o que o nucleo devolvia
+	 * (`/veiculos/page/99/` -> `/veiculos/`, `/page/99/?v=1` -> `/?v=1`). Uma
+	 * decisao, um lugar — e nao duas contas do mesmo numero, que e o defeito que
+	 * a 20.7 nomeia. */
 	if ( 'paginacao inexistente' === $motivo ) {
-		return '404';
-	}
-	/* A FORMA POR QUERY DA MESMA PAGINACAO, 03/12/2026 as 13h2xZ. Ela NAO pode
-	   ser `404`: o nucleo JA respondeu 404 nela e o desfecho medido foi 404 com
-	   o `<title>` da pagina de verdade. E nao pode ser `redirecionar`, que
-	   manda para a HOME e perderia a pagina certa — `/veiculos/?paged=9` tem de
-	   voltar para `/veiculos/`, nao para `/`. Desfecho proprio, destino
-	   calculado de `rodametria_casca_url_sem_paginacao()`. */
-	if ( 'paginacao inexistente em consulta ja 404' === $motivo ) {
 		return 'redirecionar para si sem a paginacao';
 	}
 

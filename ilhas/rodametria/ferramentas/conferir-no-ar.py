@@ -1796,11 +1796,14 @@ def main():
         # A PAGINACAO SAI EM 301 PARA A PROPRIA PAGINA, E NAO EM 404 — MEDIDO NO
         # AR EM 03/12/2026 as 10h4xZ, E NAO FOI O QUE A 9-c PREVIU.
         #
-        # O guarda da 9-c roda em `template_redirect` na prioridade 1 e marca a
-        # consulta como 404. O `redirect_canonical` do WordPress roda na 10, ve
-        # o 404 e responde **301 para a pagina sem a paginacao**: `/page/2/` ->
-        # `/` e `/veiculos/page/99/` -> `/veiculos/`. Medido com controle: as
-        # mesmas URLs serviam **200** com corpo de copia antes da casca 1.37.0.
+        # ATE AS 13h4xZ DE 03/12 ESSE 301 ERA DO NUCLEO: o guarda marcava 404 na
+        # prioridade 1 e o `redirect_canonical` respondia 301 na 10. Desde a
+        # casca 1.39.0 o destino e CALCULADO pelo guarda, porque o do nucleo so
+        # valia para a forma de caminho (ver o bloco 9-c-q abaixo). O destino
+        # cobrado aqui NAO mudou, e isso e deliberado: estas afirmacoes sao o
+        # confronto entre a resposta nova e a que o nucleo dava.
+        # Medido com controle: as mesmas URLs serviam **200** com corpo de copia
+        # antes da casca 1.37.0.
         #
         # ISTO FICA ASSIM DE PROPOSITO, e e melhor do que o 404 que a 9-c
         # pretendia: 301 para a pagina de verdade CONSOLIDA o sinal na pagina
@@ -1833,9 +1836,16 @@ def main():
         # VERDADE — 11 de 11, com N sem teto —, enquanto `page/99/` na MESMA
         # URL respondia **301** para o lugar certo. Dois desfechos para o mesmo
         # pedido, e o corpo servido (a pagina "Pagina nao encontrada")
-        # contradizendo o titulo que ia com ele. A causa era uma linha de ORDEM:
-        # o nucleo resolve `?paged=N` como 404 ANTES do `template_redirect`, e o
-        # guarda saia na linha do `is_404` antes de testar a paginacao.
+        # contradizendo o titulo que ia com ele.
+        #
+        # A CAUSA, medida no desembarque da revisao 161 e nao deduzida: a acao de
+        # `paginacao inexistente` era `404`, e o 301 que a forma de CAMINHO
+        # servia vinha do `redirect_canonical` do NUCLEO — que faz esse trabalho
+        # para o caminho e NAO para a query. Desde a casca 1.39.0 o destino e
+        # calculado por `rodametria_casca_url_sem_paginacao()`, igual nas duas
+        # formas. (A primeira explicacao, de 13h2xZ, culpava a ordem do `is_404`
+        # dentro do guarda, e a revisao 161 a desmentiu: ela subiu com a ordem
+        # trocada e a forma por `paged` seguiu em 404.)
         #
         # A LISTA SAI DO SITEMAP SERVIDO, nunca escrita aqui: URL nova entra
         # nesta cobranca no dia em que entra no sitemap, sem ninguem lembrar.

@@ -44,15 +44,18 @@
  *      nao pode derrubar a porta que o Google usa.
  *   H. busca interna                               -> PASSA (ja nasce
  *      `noindex` pelo nucleo, medido em 03/12 em `/?s=patinete`)
- *   I. consulta que ja e 404 SEM paginacao pedida  -> PASSA (nao se 404 duas
- *      vezes)
- *   M. consulta que ja e 404 COM paginacao pedida  -> `paginacao inexistente em
- *      consulta ja 404`, cuja acao e redirecionar para SI SEM a paginacao. E o
- *      conserto de 03/12/2026 as 13h2xZ: o nucleo resolve `?paged=N` como 404
- *      sozinho, o guarda saia na linha do `is_404` ANTES de testar a paginacao,
- *      e as 11 URLs do sitemap serviam `?paged=N` em 404 com o `<title>` da
- *      pagina de verdade, para N sem teto. A forma de CAMINHO da MESMA
- *      paginacao ja saia em 301 — dois desfechos para o mesmo pedido.
+ *   I. consulta que ja e 404                       -> PASSA (nao se 404 duas
+ *      vezes, e `/nao-existe/?paged=2` sai por aqui: redirecionar para
+ *      `/nao-existe/` seria 301 para outro 404)
+ *   M. O DESTINO DA PAGINACAO, e e o conserto de 03/12/2026 as 13h4xZ. A acao
+ *      de `paginacao inexistente` era `404` e o 301 vinha do
+ *      `redirect_canonical` do nucleo — que trata a forma de CAMINHO e NAO a
+ *      forma de QUERY. Medido nas 11 URLs do sitemap as 13h2xZ: `page/99/` em
+ *      301 e `?paged=99` em **404 servindo o `<title>` da pagina de verdade**,
+ *      com N sem teto. Agora o destino e calculado por
+ *      `rodametria_casca_url_sem_paginacao()`, igual nas duas formas — e o que
+ *      autoriza nao herdar o do nucleo e que as duas respostas sao
+ *      CONFRONTADAS aqui, caso por caso, na forma de caminho.
  *   J. consulta nula                               -> PASSA (nunca derruba por
  *      falta de estado)
  *   K. arquivo vazio E paginacao inexistente       -> um motivo SO, e o mesmo
@@ -122,9 +125,9 @@ $MUTACOES = array(
 		'o_que' => 'arquivo vazio voltaria ao 404 que o cache do hospedeiro converte em SOFT 404 — 200 com corpo de erro',
 	),
 	'M8' => array(
-		'de'    => "		return \$consulta->is_404()\n\t\t\t? 'paginacao inexistente em consulta ja 404'\n\t\t\t: 'paginacao inexistente';",
-		'para'  => "		return 'paginacao inexistente';",
-		'o_que' => 'a forma por query voltaria ao desfecho `404` do nucleo — o defeito de 03/12 13h2xZ de volta, 11 URLs servindo `?paged=N` em 404 com o titulo da pagina de verdade (mundo M)',
+		'de'    => "	if ( 'paginacao inexistente' === \$motivo ) {\n\t\treturn 'redirecionar para si sem a paginacao';\n\t}",
+		'para'  => "	if ( 'paginacao inexistente' === \$motivo ) {\n\t\treturn '404';\n\t}",
+		'o_que' => 'a paginacao voltaria ao `404` que depende do `redirect_canonical` do nucleo — e o nucleo trata a forma de CAMINHO e NAO a de QUERY: e o defeito medido em 11 de 11 URLs em 03/12 as 13h2xZ (mundo M)',
 	),
 	'M9' => array(
 		'de'    => "	return \$caminho . ( \$ficam ? '?' . implode( '&', \$ficam ) : '' );",
@@ -132,9 +135,9 @@ $MUTACOES = array(
 		'o_que' => 'o destino perderia o RESTO da query — inclusive o `?v=` com que esta fabrica mede tudo (20.14), e com ele a afirmacao do portao de ar mediria outra URL (mundo M)',
 	),
 	'M10' => array(
-		'de'    => "	if ( 'paginacao inexistente em consulta ja 404' === \$motivo ) {\n\t\treturn 'redirecionar para si sem a paginacao';\n\t}",
-		'para'  => "	if ( 'paginacao inexistente em consulta ja 404' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}",
-		'o_que' => '`/veiculos/?paged=9` iria para a HOME em vez de voltar para `/veiculos/` — redirecionamento para o lugar errado tambem responde 301 (mundo M)',
+		'de'    => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}\n\t/* A PAGINACAO REDIRECIONA PARA SI SEM A PAGINACAO",
+		'para'  => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn 'redirecionar para si sem a paginacao';\n\t}\n\t/* A PAGINACAO REDIRECIONA PARA SI SEM A PAGINACAO",
+		'o_que' => 'arquivo vazio redirecionaria para SI em vez de para a home — e `/category/uncategorized/` para si mesma e a propria URL fraca de volta (mundo L)',
 	),
 	'M11' => array(
 		'de'    => "	\$caminho = preg_replace( '#/page/\\d+/?\$#', '/', \$caminho );",
@@ -306,48 +309,42 @@ $busca->post_count = 0;
 afirma( '' === veredito( $busca, 7, 0 ),
 	'MUNDO H: a busca interna PASSA — ela ja nasce `noindex` pelo nucleo, medido em 03/12 em `/?s=patinete`' );
 
-/* --- MUNDO I: ja e 404, e NADA foi pedido de paginacao -------------------- */
+/* --- MUNDO I: ja e 404 ---------------------------------------------------- */
 $morta = new ConsultaFabricada( array( '404' => true ) );
-afirma( '' === veredito( $morta, 0, 0 ),
-	'MUNDO I: consulta que ja e 404 e nao pediu paginacao nenhuma nao vira 404 de novo — e o comportamento de antes de 03/12 13h2xZ, e ele tem de sobreviver ao conserto' );
-afirma( '' === veredito( $morta, 1, 0 ),
-	'MUNDO I: `?paged=1` e `pedida == 1`, que nao e paginacao pedida — o nucleo ja 301 isso sozinho (medido no ar em 03/12: `/veiculos/moto-eletrica/?paged=1` -> 301)' );
+afirma( '' === veredito( $morta, 5, 0 ),
+	'MUNDO I: consulta que ja e 404 nao vira 404 de novo — e `/nao-existe-xyz/?paged=2` sai por esta linha: um 301 para `/nao-existe-xyz/` seria 301 para outro 404, corrente que nao termina em 200' );
 
-/* --- MUNDO M: ja e 404 E PEDIU PAGINACAO — o conserto de 03/12 13h2xZ -----
-   Esta era a METADE QUE FALTAVA. A afirmacao do mundo I dizia, ao pe da letra,
-   que consulta ja em 404 PASSA — e passava com `paged=5` pendurado, que e
-   exatamente a URL que serviu 404 com o titulo da pagina de verdade nas 11 URLs
-   do sitemap. A regua que decidia era a que produzia o defeito. */
-afirma( 'paginacao inexistente em consulta ja 404' === veredito( $morta, 99, 0 ),
-	'MUNDO M: `?paged=99` numa consulta que o nucleo ja 404 tem de dar motivo PROPRIO — foi medido no ar em 11 de 11 URLs servindo 404 com o `<title>` da pagina de verdade, deu %r'
-	);
-afirma( 'paginacao inexistente em consulta ja 404' === veredito( $morta, 0, 7 ),
-	'MUNDO M: a forma por `page` (pagina singular) tem de cair no mesmo motivo — ler so `paged` e a mutacao M6 com outro nome' );
-
-/* E A ACAO, que e o que separa este motivo dos outros DOIS: nem `404` (o nucleo
-   ja respondeu 404 e o desfecho medido foi o defeito), nem `redirecionar` (que
-   manda para a HOME e perderia `/veiculos/`). */
-$acao_m = rodametria_casca_acao_da_url_fraca( 'paginacao inexistente em consulta ja 404' );
-afirma( 'redirecionar para si sem a paginacao' === $acao_m,
-	'MUNDO M: a acao deste motivo tem de ser `redirecionar para si sem a paginacao`, deu ' . var_export( $acao_m, true ) );
-afirma( 'redirecionar' !== $acao_m,
-	'MUNDO M: `redirecionar` manda para a home — `/veiculos/?paged=9` tem de voltar para `/veiculos/`, e 301 para o lugar errado tambem responde 301' );
-afirma( '404' !== $acao_m,
-	'MUNDO M: `404` e o desfecho que FOI medido como defeito nesta URL, nao o conserto' );
+/* --- MUNDO M: O DESTINO DA PAGINACAO — o conserto de 03/12 as 13h4xZ -------
+   A acao deste motivo era `404`, e o 301 que a tela servia vinha do
+   `redirect_canonical` do nucleo. Medido nas 11 URLs do sitemap as 13h2xZ: o
+   nucleo faz isso para a forma de CAMINHO e NAO para a forma de QUERY —
+   `page/99/` em 301 e `?paged=99` em 404 servindo o `<title>` da pagina de
+   verdade, com N sem teto. Desfecho que depende da FORMA da URL nao e desfecho:
+   e duas contas do mesmo numero (20.7). */
+$acao_pag = rodametria_casca_acao_da_url_fraca( 'paginacao inexistente' );
+afirma( 'redirecionar para si sem a paginacao' === $acao_pag,
+	'MUNDO M: a acao da paginacao inexistente tem de ser `redirecionar para si sem a paginacao`, deu ' . var_export( $acao_pag, true ) );
+afirma( '404' !== $acao_pag,
+	'MUNDO M: `404` era o desfecho antigo, e ele dependia do `redirect_canonical` do nucleo, que trata o CAMINHO e nao a QUERY — foi assim que 11 de 11 URLs serviram `?paged=N` em 404 com o titulo da pagina de verdade' );
+afirma( 'redirecionar' !== $acao_pag,
+	'MUNDO M: `redirecionar` manda para a HOME — `/veiculos/?paged=9` tem de voltar para `/veiculos/`, e 301 para o lugar errado tambem responde 301' );
 
 /* E O DESTINO, funcao pura sobre texto. As DUAS formas saem, e o RESTO da query
-   fica — inclusive o `?v=` com que esta fabrica mede tudo (20.14). */
+   fica — inclusive o `?v=` com que esta fabrica mede tudo (20.14). As quatro
+   primeiras linhas de CAMINHO sao o CONFRONTO com o nucleo: e o que autoriza
+   esta funcao a substituir o `redirect_canonical` em vez de so o imitar. */
 foreach ( array(
-	array( '/?paged=99',                 '/',                    'a home paginada por query' ),
-	array( '/?paged=99&v=123',           '/?v=123',              'o `?v=` da quebra de cache tem de SOBREVIVER, senao o portao de ar mede outra URL' ),
+	array( '/page/99/',                  '/',                    'CONFRONTO: o nucleo devolvia `/` para esta, medido no ar em 03/12 as 10h4xZ' ),
+	array( '/veiculos/page/99/',         '/veiculos/',           'CONFRONTO: o nucleo devolvia `/veiculos/`, nunca `/` — a pagina CERTA' ),
+	array( '/page/99/?v=1',              '/?v=1',                'CONFRONTO: o nucleo preservava o `?v=` da quebra de cache' ),
+	array( '/page/99',                   '/',                    'sem a barra final tambem' ),
+	array( '/?paged=99',                 '/',                    'a home paginada por query — a forma que servia 404' ),
+	array( '/?paged=99&v=123',           '/?v=123',              'o `?v=` tem de SOBREVIVER, senao o portao de ar mede outra URL' ),
 	array( '/veiculos/?paged=99&v=1',    '/veiculos/?v=1',       'a pagina filha volta para SI, nunca para a home' ),
 	array( '/veiculos/?page=3',          '/veiculos/',           'a forma por `page` tambem sai' ),
 	array( '/?paged=2&page=3&v=9',       '/?v=9',                'os DOIS nomes saem na mesma URL' ),
-	array( '/veiculos/page/99/',         '/veiculos/',           'a forma de CAMINHO, que o nucleo ja cura — a funcao tem de concordar com ele' ),
-	array( '/page/99/?v=1',              '/?v=1',                'a forma de caminho na home, com quebra de cache' ),
 	array( '/veiculos/',                 '/veiculos/',           'quem nao pediu paginacao sai intacto — a funcao e idempotente' ),
 	array( '/?s=patinete&paged=2',       '/?s=patinete',         'o termo da busca interna nao pode ser perdido' ),
-	array( '/page/99',                   '/',                    'sem a barra final tambem' ),
 ) as $caso ) {
 	list( $uri, $esperado, $oque ) = $caso;
 	$deu = rodametria_casca_url_sem_paginacao( $uri );
@@ -374,8 +371,10 @@ afirma( 'arquivo vazio' === veredito( $ambos, 4, 0 ),
    dois motivos num desfecho so. */
 afirma( 'redirecionar' === rodametria_casca_acao_da_url_fraca( 'arquivo vazio' ),
 	'MUNDO L: arquivo vazio tem de REDIRECIONAR, nunca 404 — 404 ali virou 200 com corpo de erro no ar, medido em 03/12 as 11h1xZ' );
-afirma( '404' === rodametria_casca_acao_da_url_fraca( 'paginacao inexistente' ),
-	'MUNDO L: paginacao inexistente fica em `404`, e e o nucleo que a converte em 301 para a PAGINA CERTA — redirecionamento escrito a mao aqui mandaria tudo para a home' );
+afirma( 'redirecionar para si sem a paginacao' === rodametria_casca_acao_da_url_fraca( 'paginacao inexistente' ),
+	'MUNDO L: paginacao inexistente redireciona para SI SEM a paginacao — e o desfecho e DIFERENTE do arquivo vazio, que vai para a home: `/veiculos/?paged=9` nao pode cair em `/`' );
+afirma( rodametria_casca_acao_da_url_fraca( 'arquivo vazio' ) !== rodametria_casca_acao_da_url_fraca( 'paginacao inexistente' ),
+	'MUNDO L: os DOIS motivos tem de continuar com acoes DIFERENTES — e a trava contra alguem "simplificar" os dois num desfecho so' );
 afirma( '' === rodametria_casca_acao_da_url_fraca( '' ),
 	'MUNDO L: sem motivo, nenhuma acao' );
 afirma( '' === rodametria_casca_acao_da_url_fraca( 'motivo que nao existe' ),
