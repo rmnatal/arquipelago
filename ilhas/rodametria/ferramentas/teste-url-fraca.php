@@ -109,6 +109,11 @@ $MUTACOES = array(
 		'para'  => "		return (int) preg_match_all( '/<!--nextpage-->/', \$alvo->post_content );",
 		'o_que' => 'N marcas de `<!--nextpage-->` dao N+1 pedacos: sem o +1, o ULTIMO pedaco de toda pagina paginada vira 404',
 	),
+	'M7' => array(
+		'de'    => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}",
+		'para'  => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn '404';\n\t}",
+		'o_que' => 'arquivo vazio voltaria ao 404 que o cache do hospedeiro converte em SOFT 404 — 200 com corpo de erro',
+	),
 	'M6' => array(
 		'de'    => "	\$maior = \$paged > \$page ? \$paged : \$page;",
 		'para'  => "	\$maior = \$paged;",
@@ -124,7 +129,8 @@ if ( '' !== $MUTACAO ) {
 }
 
 foreach ( array( 'rodametria_casca_pagina_pedida', 'rodametria_casca_paginas_que_existem',
-	'rodametria_casca_arquivo_vazio', 'rodametria_casca_curar_url_fraca' ) as $f ) {
+	'rodametria_casca_arquivo_vazio', 'rodametria_casca_curar_url_fraca',
+	'rodametria_casca_acao_da_url_fraca' ) as $f ) {
 	if ( ! carregar_funcao( $casca, $f ) ) {
 		echo "teste-url-fraca: a funcao $f nao existe na casca — a 9-c nao esta carregada\nREPROVADO\n";
 		exit( 1 );
@@ -285,6 +291,21 @@ $ambos = new ConsultaFabricada( array( 'category' => true ) );
 $ambos->post_count = 0;
 afirma( 'arquivo vazio' === veredito( $ambos, 4, 0 ),
 	'MUNDO K: arquivo vazio E paginacao inexistente dao UM motivo so, e sempre o mesmo — motivo que varia por acidente e log que nao se compara' );
+
+/* --- MUNDO L: A ACAO DE CADA MOTIVO, E ELA E A SEGUNDA CORRECAO DO DIA ----
+   O arquivo vazio em 404 virou SOFT 404 no ar — 200 com o corpo da pagina de
+   erro, porque o cache de pagina do hospedeiro guarda HTML e o repoe com 200.
+   Entao arquivo vazio REDIRECIONA e paginacao inexistente fica em 404. Estas
+   quatro afirmacoes sao o que impede a proxima passada de "simplificar" os
+   dois motivos num desfecho so. */
+afirma( 'redirecionar' === rodametria_casca_acao_da_url_fraca( 'arquivo vazio' ),
+	'MUNDO L: arquivo vazio tem de REDIRECIONAR, nunca 404 — 404 ali virou 200 com corpo de erro no ar, medido em 03/12 as 11h1xZ' );
+afirma( '404' === rodametria_casca_acao_da_url_fraca( 'paginacao inexistente' ),
+	'MUNDO L: paginacao inexistente fica em `404`, e e o nucleo que a converte em 301 para a PAGINA CERTA — redirecionamento escrito a mao aqui mandaria tudo para a home' );
+afirma( '' === rodametria_casca_acao_da_url_fraca( '' ),
+	'MUNDO L: sem motivo, nenhuma acao' );
+afirma( '' === rodametria_casca_acao_da_url_fraca( 'motivo que nao existe' ),
+	'MUNDO L: motivo desconhecido nao age — desfecho novo tem de ser escrito, nunca herdado por acidente' );
 
 /* --- a trava do booleano do /casca --------------------------------------- */
 afirma( false !== strpos( $casca, "'tem_cura_de_url_fraca' => function_exists( 'rodametria_casca_curar_url_fraca' )" ),

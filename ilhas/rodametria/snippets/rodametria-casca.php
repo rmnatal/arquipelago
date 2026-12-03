@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.37.1' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.38.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -2868,19 +2868,29 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provedor, $nome ) {
  * feed e decisao de produto, nao conserto de indexacao. Fica medido aqui para
  * a proxima execucao nao o redescobrir como novidade.
  *
- * O QUE ACONTECE DE VERDADE NA PAGINACAO, MEDIDO NO AR AS 10h4xZ DE 03/12/2026,
- * E NAO FOI O QUE ESTA SECAO PREVIU — fica escrito porque previsao corrigida por
- * medicao e o unico tipo de previsao que vale guardar:
+ * O QUE ACONTECE DE VERDADE, MEDIDO NO AR EM DUAS RODADAS DE 03/12/2026, E
+ * NENHUMA DAS DUAS FOI O QUE ESTA SECAO PREVIU — fica escrito porque previsao
+ * corrigida por medicao e o unico tipo de previsao que vale guardar:
  *
- *   `/page/N/`          -> **301** para `/`            (e nao 404)
- *   `/veiculos/page/N/` -> **301** para `/veiculos/`   (e nao 404)
- *   `/category/uncategorized/`, `/author/<login>/`, `/?author=1` -> **404**
+ *   `/page/N/`          -> **301** para `/`            (a 9-c previa 404)
+ *   `/veiculos/page/N/` -> **301** para `/veiculos/`   (a 9-c previa 404)
+ *   `/category/uncategorized/`, `/author/<login>/`, `/?author=1`
+ *                       -> **301** para `/`            (a 9-c previa 404, e o
+ *                          404 produziu SOFT 404; ver `acao_da_url_fraca`)
  *
- * A CAUSA, e ela e de ordem de prioridade: este guarda roda em
+ * A CAUSA DO 301 NA PAGINACAO e de ordem de prioridade: este guarda roda em
  * `template_redirect` na prioridade **1** e marca a consulta como 404; o
  * `redirect_canonical` do nucleo roda na **10**, ve o 404 e responde **301 para
- * a pagina sem a paginacao**. O arquivo vazio nao tem para onde ir, entao ele
- * fica em 404 mesmo.
+ * a pagina sem a paginacao** — e para a pagina CERTA, que nenhum codigo meu
+ * saberia melhor. Isso ficou.
+ *
+ * A CAUSA DA SEGUNDA CORRECAO, as 11h1xZ, esta inteira em
+ * `rodametria_casca_acao_da_url_fraca()` e em uma frase: o arquivo vazio em 404
+ * virou **200 com o corpo da pagina de erro**, porque o cache de pagina deste
+ * hospedeiro guarda HTML e o repoe com 200 sem preservar o codigo de status.
+ * `nocache_headers()` foi chamado e o hospedeiro devolveu `max-age=7200` por
+ * cima. Arquivo vazio passou a **301 para a home**: redirecionamento e
+ * cacheavel sem mentir.
  *
  * E ISTO FICA ASSIM DE PROPOSITO, em vez de ser forcado a 404: 301 para a
  * pagina de verdade CONSOLIDA o sinal na pagina certa, e 404 so o descarta. O
@@ -3012,6 +3022,56 @@ function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem ) {
 }
 }
 
+if ( ! function_exists( 'rodametria_casca_acao_da_url_fraca' ) ) {
+/**
+ * O QUE SE FAZ COM CADA MOTIVO, e os dois sao diferentes POR MEDICAO e nao por
+ * gosto. Devolve 'redirecionar', '404' ou '' (nada a fazer).
+ *
+ * MEDIDO NO AR EM 03/12/2026 as 11h1xZ, e e o achado que esta funcao existe
+ * para carregar: a primeira versao da 9-c marcava 404 nos DOIS motivos, e no
+ * arquivo vazio isso produziu um SOFT 404 — o cache do hospedeiro guardou o
+ * CORPO da pagina "Pagina nao encontrada" e passou a replica-lo com
+ * **HTTP 200**. Medido com tres instrumentos na mesma passada:
+ *
+ *   - `curl` na URL nua: **200**, `X-Server-Cache: true`,
+ *     `Cache-Control: max-age=7200`, e o `<title>` do corpo e
+ *     `Pagina nao encontrada - Rodametria`;
+ *   - `Last-Modified: 11:09:58`, ONZE SEGUNDOS depois da purga das 11:09:47 —
+ *     a purga funcionou, e foi a requisicao seguinte que encheu o cache com o
+ *     corpo do 404 sob um 200;
+ *   - a MESMA URL com cookie de sessao, que o cache do hospedeiro ignora:
+ *     **404**. Logo a origem decide certo e o cache e que mente.
+ *
+ * `nocache_headers()` NAO resolve: ele foi chamado e o hospedeiro devolveu
+ * `max-age=7200` por cima. O cache de pagina desta hospedagem guarda HTML e o
+ * repoe com 200; ele nao preserva o codigo de status, e isso nao se conserta do
+ * repositorio.
+ *
+ * A SAIDA NAO E LUTAR COM O CACHE, E SIM NAO DEPENDER DELE: arquivo vazio passa
+ * a **301 para a home**. Redirecionamento e cacheavel sem mentir — o cache
+ * guarda um 301 e replica um 301 —, carrega o sinal mais forte que existe para
+ * consolidar, e e exatamente o que a paginacao JA faz e que foi medido
+ * funcionando nas duas leituras. **Soft 404 e pior que os dois desfechos
+ * possiveis**: ele fica no indice dizendo 200 com corpo de erro.
+ *
+ * A PAGINACAO CONTINUA EM `set_404()`, de proposito, e NAO foi trocada por
+ * redirecionamento escrito a mao: o `redirect_canonical` do nucleo responde
+ * 301 para a PAGINA CERTA (`/veiculos/page/9/` -> `/veiculos/`, nao -> `/`), e
+ * nenhum codigo meu saberia o destino melhor que ele. Medido nas duas leituras,
+ * com e sem quebra de cache: 301 nas duas.
+ */
+function rodametria_casca_acao_da_url_fraca( $motivo ) {
+	if ( 'arquivo vazio' === $motivo ) {
+		return 'redirecionar';
+	}
+	if ( 'paginacao inexistente' === $motivo ) {
+		return '404';
+	}
+
+	return '';
+}
+}
+
 add_action( 'template_redirect', function () {
 	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
@@ -3028,13 +3088,18 @@ add_action( 'template_redirect', function () {
 		rodametria_casca_paginas_que_existem( $wp_query )
 	);
 
-	if ( '' === $motivo ) {
-		return;
+	$acao = rodametria_casca_acao_da_url_fraca( $motivo );
+
+	if ( 'redirecionar' === $acao ) {
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
 	}
 
-	$wp_query->set_404();
-	status_header( 404 );
-	nocache_headers();
+	if ( '404' === $acao ) {
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
 }, 1 );
 
 /* ===========================================================================

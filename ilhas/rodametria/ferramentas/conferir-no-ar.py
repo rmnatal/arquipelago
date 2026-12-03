@@ -1825,43 +1825,48 @@ def main():
                    "9-c: o destino %s do redirecionamento de %s respondeu %s — corrente que nao termina em 200 e pior que a copia"
                    % (destino, caminho, cod_final))
 
-        # O ARQUIVO VAZIO SAI EM 404 DE VERDADE: nao ha pagina para onde
-        # consolidar, e e por isso que os dois desfechos sao diferentes.
+        # O ARQUIVO VAZIO SAI EM 301 PARA A HOME, E A SEGUNDA CORRECAO DO DIA
+        # ESTA INTEIRA AQUI. Em 03/12/2026 as 10h5xZ a primeira versao da 9-c
+        # marcava 404 nestas URLs, e o cache do hospedeiro converteu isso em
+        # **SOFT 404**: `curl` na URL nua devolvia **200**, com
+        # `X-Server-Cache: true`, `Cache-Control: max-age=7200` e o `<title>` do
+        # corpo em `Pagina nao encontrada`. Medido com tres instrumentos: o
+        # `Last-Modified` era de ONZE SEGUNDOS depois da purga, e a MESMA URL com
+        # cookie de sessao (que o cache ignora) devolvia **404**. A origem decidia
+        # certo e o cache mentia — e `nocache_headers()` nao resolve, porque o
+        # hospedeiro devolve `max-age=7200` por cima.
         #
-        # E AQUI A MEDICAO E DUPLA, POR UMA CAUSA MEDIDA NO AR EM 03/12/2026 as
-        # 10h5xZ: estas duas URLs responderam **404 com quebra de cache e 200
-        # SEM ela**, na mesma passada e na mesma revisao. O 404 e a DECISAO do
-        # servidor; o 200 e uma entrada VELHA no cache do hospedeiro, anterior a
-        # casca 1.37.0 — e e o 200 que o visitante e o Google recebem.
-        #
-        # AS DUAS SAO MEDIDAS E SO UMA REPROVA, de proposito:
-        #   - COM quebra de cache a afirmacao e DURA. E a decisao da ilha, e ela
-        #     nao depende de hospedeiro nenhum: 200 ali e defeito de codigo.
-        #   - SEM quebra de cache a linha e REGISTRADA com o numero. Reprovar
-        #     aqui seria reprovar a ilha por uma entrada de cache que esta nuvem
-        #     nao esvazia sem o token do Sync, e portao que reclama do que nao se
-        #     conserta e portao que alguem desliga (20.5). A purga desta ilha
-        #     dispara em gravacao de option, logo o PROXIMO desembarque a
-        #     resolve — e e isso que a linha registrada manda conferir.
+        # Entao arquivo vazio passou a **301 para a home** na casca 1.38.0:
+        # redirecionamento e cacheavel sem mentir, o cache guarda um 301 e repoe
+        # um 301. E POR ISSO A AFIRMACAO AQUI E NAS DUAS LEITURAS, com e sem
+        # quebra de cache: o desfecho novo nao depende do cache, logo nao ha o
+        # que registrar em vez de cobrar.
         for caminho, oque in (
             ("/category/uncategorized/", "a categoria de fabrica, ZERO post, slug em ingles"),
             ("/author/rodametria_gestor/", "o arquivo de autor, que PUBLICAVA o login da conta"),
             ("/?author=1", "o mesmo arquivo de autor pela forma com parametro"),
         ):
-            cod_decisao, _, _ = buscar(caminho, v=True)
-            afirma(cod_decisao == 404,
-                   "9-c: %s respondeu %s COM quebra de cache e tinha de ser 404 — %s"
-                   % (caminho, cod_decisao, oque))
+            for quebra, como in ((True, "COM quebra de cache (a origem)"),
+                                 (False, "SEM quebra de cache (como o Google le)")):
+                cod, _, corpo = buscar(caminho, v=quebra, seguir=False)
+                afirma(cod == 301,
+                       "9-c: %s respondeu %s %s e tinha de ser 301 para a home — %s"
+                       % (caminho, cod, como, oque))
+                afirma(("LOCATION: %s/" % DOMINIO.rstrip("/")) in corpo,
+                       "9-c: %s redirecionou para fora da home %s. Corpo: %r"
+                       % (caminho, como, corpo[:120]))
 
-            cod_visitante, _, _ = buscar(caminho, v=False)
-            if cod_visitante == 404:
-                registro("9-c: %s em 404 nas DUAS leituras — decisao e cache de acordo" % caminho)
-            else:
-                registro("9-c: %s responde %s SEM quebra de cache e 404 COM ela — e o cache do "
-                         "hospedeiro servindo a versao anterior a casca 1.37.0, e e ESTA que o "
-                         "visitante e o Google recebem. A purga desta ilha dispara em gravacao de "
-                         "option: o proximo desembarque a esvazia. Conferir na passada seguinte."
-                         % (caminho, cod_visitante))
+        # E A TRAVA CONTRA O SOFT 404 VOLTAR POR OUTRA PORTA: nenhuma das URLs
+        # fracas pode responder 200. A afirmacao e separada de proposito — ela
+        # sobrevive a troca de 301 por 404 ou vice-versa, e e a unica que pega o
+        # defeito que custou a segunda correcao deste dia.
+        for caminho in ("/page/2/", "/page/99/", "/veiculos/page/2/",
+                        "/category/uncategorized/", "/author/rodametria_gestor/", "/?author=1"):
+            cod, _, corpo = buscar(caminho, v=False, seguir=False)
+            afirma(cod != 200,
+                   "9-c: %s respondeu 200 SEM quebra de cache. Se o corpo for a pagina de erro, "
+                   "e SOFT 404 — o cache de pagina do hospedeiro repondo HTML de 404 com codigo "
+                   "200, medido nesta ilha em 03/12/2026" % caminho)
 
         # E O CONTROLE QUE IMPEDE A TRAVA DE VIRAR CENSURA: a busca interna
         # continua servindo (ela ja nasce `noindex` pelo nucleo) e o sitemap,
