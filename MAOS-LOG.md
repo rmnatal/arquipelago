@@ -12029,3 +12029,47 @@ nichos no bloco de volumes (separadores ·)                        : 38 volumes
 ```
 
 **O que NÃO foi feito, de propósito:** nenhum arquivo fora dos 2 nomeados (além deste log, que é obrigatório); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma verificação de site; nenhum dado pessoal de terceiro gravado (a instrução não trouxe nenhum). Nenhuma linha reformatada, "melhorada" ou acrescentada além das 20 + o arquivo novo.
+
+---
+
+## 03/12/2026, 14h30 de Brasília (17h30 UTC) — Bússola caçadora de 03/12: disparo REPETIDO, nada regravado
+
+A mesma instrução "Bússola caçadora — 03/12/2026" chegou uma segunda vez, com o mesmo tar.gz em base64 e os mesmos dois sha256 esperados. O trabalho já estava no `main` desde o disparo anterior (commit `3ae81f4`, registrado na seção acima deste log). Não houve o que aplicar: nenhum byte dos dois arquivos mudou.
+
+**Assunto:** Bússola do Arquipélago. Passou na checagem de assunto. Nenhum dado pessoal de terceiros no payload (o único nome é "conta Raphael", dono do repositório, já presente no texto da medição).
+
+**Estado da árvore depois de copiar os dois arquivos extraídos sobre os do `main` — limpa, porque já eram idênticos:**
+
+```
+$ git status --porcelain
+(vazio)
+
+$ git diff --stat
+(vazio)
+```
+
+**Sha256 dos arquivos como estão no `main`, conferidos RELENDO do disco:**
+
+```
+346a159d061d462a5eaa9e36135b24d1384d72ea706ce69c08c285f25b24125f  bussola/cacados.md       (esperado 346a159d...25b24125f  OK)
+ae84492c81d070fd8653b81b006bfeaaa5c236dcecd70e56b99af275acce772d  bussola/medicoes/volume-cacada-2026-12-03.md  (esperado ae84492c...acce772d  OK)
+```
+
+**Commit do trabalho, que continua sendo o do disparo anterior:**
+
+```
+3ae81f4625cc9c350af675a067808d903dbd9731
+Bússola caçadora — 03/12/2026
+```
+
+**Contagem, conferida RELENDO os arquivos:**
+
+```
+grep -c '^| 03/12/2026 |' bussola/cacados.md                      : 20
+wc -l bussola/cacados.md                                          : 283
+wc -l bussola/medicoes/volume-cacada-2026-12-03.md                : 29
+```
+
+**Um problema no canal de entrega, que vale guardar:** o base64 deste segundo disparo chegou com UM caractere corrompido (posição 8228 da string limpa, `6` onde devia ser `2`). O `base64 -d` passou, mas o gzip morreu em "invalid literal/lengths set" depois de 23.126 bytes descomprimidos, e o `tar xzf` não extraiu nada. Foi preciso localizar a quebra e reparar o caractere antes de extrair; com o reparo, o CRC32 do gzip fechou e os dois sha256 bateram, o que confirma que o conteúdo pretendido era exatamente o que já estava no `main`. Lição: conferir os sha256 só funciona se a extração acontecer, e uma corrupção de um caractere no base64 derruba a extração inteira — se um disparo futuro trouxer payload maior ou mais corrupção, a instrução pode se perder sem jeito de reconstruir. Vale mandar hash do .tar.gz também, não só dos arquivos de dentro.
+
+**O que NÃO foi feito, de propósito:** nenhum commit de trabalho (não havia diferença para commitar — commit vazio não entra); nenhum arquivo além deste log; nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma verificação de site.
