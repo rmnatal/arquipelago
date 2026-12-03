@@ -3,6 +3,244 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-03 10h17Z–11h4xZ — **A ILHA SERVIA UM CONJUNTO ILIMITADO DE CÓPIAS DA PRÓPRIA HOME, CADA UMA DECLARANDO CANÔNICA PARA UM 404 — E O NÚMERO QUE DAVA CAUSA A ISSO ESTAVA MEDIDO NA LEITURA SEMANAL DE ONTEM, SEM DONO: 41 URLs CONHECIDAS CONTRA 11 NO SITEMAP**
+
+### POR QUE ESTA PASSADA NÃO ABRIU PELA 34.2, e a régua é a 34.1 — e o cabeçalho dizia o contrário
+
+A série de execuções sem byte de tela está em **ZERO**: lida do mais novo para o mais velho, a primeira
+entrada do `REGISTRO.md` é **02/12 19h18Z**, que levou a revisão 154 ao ar. A 34.2 dispara *"da terceira
+em diante"*, e não há série — logo esta passada **devia procurar trabalho**, e procurou.
+
+**E O `bloco_atual` DO CABEÇALHO MANDAVA O CONTRÁRIO, com todas as letras:** *"a próxima execução que
+reservar esta ilha refaz os cinco passos da 34.2 COM A SÉRIE EM OITO"*. Aquele texto é da passada das
+**13h3xZ** de 02/12 e foi **vencido pelas duas entregas que vieram depois** (16h18Z e 19h18Z) — as duas
+registradas no mesmo arquivo, três e seis horas depois dele. É a **seção 4** acontecendo dentro do
+campo que a própria 34.2 manda não herdar (*"a releitura da fila contra o dado, nunca herdada do
+cabeçalho"*), e aqui não era a fila: era o **gatilho**. Obedecer o cabeçalho teria fechado uma nona
+passada curta numa ilha que tinha trabalho.
+
+### REDE DO PRÓPRIO DOMÍNIO (20.2), ambiente nomeado, medida e não herdada
+
+Ambiente: **nuvem da Fundação** — contêiner remoto do Claude Code com proxy de agente.
+
+| medição | resultado |
+|---|---|
+| `rodametria.com.br/` (duas passadas, quebra de cache) | **200** e **200** |
+| `/wp-json/rodametria/v1/status` (duas passadas) | **200** e **200** — `revisao 154` = manifest 154 na abertura |
+| `/wp-sitemap-posts-page-1.xml` servido | **11** URLs, lidas do ar e nunca do cabeçalho |
+
+**A sonda de parede da 20.16 não foi reaberta em trinta linhas** (regra 1: só quando a sonda muda), e o
+trabalho desta passada não precisou de domínio de parede nenhum — mediu-se o **próprio** domínio. A
+única linha de parede tocada foi `deo.shopeemobile.com`, e por uma **porta nova**, no item abaixo.
+
+### A FILA RELIDA CONTRA O DADO, CONSULTA POR CONSULTA — ZERO ELEGÍVEL EM 11, E O VEREDITO NÃO MUDOU EM NENHUMA
+
+Lida em `dados/consultas-de-produto.json`, nunca do cabeçalho: **3** são página servida (conferidas no
+sitemap do ar), **3** fechadas por SERP `tomada` com veredito final, **2** fechadas pela 30.4 em favor da
+irmã, **2** em `nao-medida` esperando o Chrome dele, e **1** — a `scooter eletrica`, 301 mil buscas — com
+`nao_antes_de: 2026-12-11` pré-registrado no próprio dado pela 30.9. **11 de 11 explicadas.** O teto da
+21.4 não é a trava: a semana começou em 30/11 e nasceu zero URL nela, logo as três levas estão inteiras.
+
+**E O ÚNICO BLOCO DE CONSTRUÇÃO QUE SOBRA CONTINUA SENDO O 5**, que depende de `pauta.md` — arquivo que
+pela 17.1 não é da Fundação e que a rotina *Pauta das ilhas* nunca escreveu, em **83 dias**.
+
+### O QUE ESTA PASSADA ENTREGOU, E ELE NÃO PRECISOU DE NENHUM DOS CINCO GESTOS
+
+**O DEFEITO, medido no ar e com os controles que o separam de "fato do WordPress":**
+
+| URL | antes (03/12 10h2xZ) | o que era |
+|---|---|---|
+| `/page/N/`, qualquer N | **200** | a home **byte a byte**: o `diff` de `/page/7/` contra `/` devolve **duas** linhas — a classe do `<body>` e a canônica — e a canônica declarada é `https://rodametria.com.br/7/`, que responde **404** |
+| `/<pagina>/page/N/`, nas outras 10 | **200** | o mesmo conjunto ilimitado, com a canônica **certa** (para a própria página) |
+| `/category/uncategorized/` | **200** | zero post, **sem canônica**, `<h1>Categoria: </h1>` vazio, slug em inglês numa ilha que escreve em português |
+| `/author/rodametria_gestor/` e `/?author=1` | **200** | zero post, e **publicando o login da conta de administração** no `<title>` e na URL |
+
+**OS DOIS CONTROLES, e sem eles isto seria opinião:** (1) as outras **dez** páginas canonicalizam a
+própria paginação **certo** — `/veiculos/page/99/` dá canônica `/veiculos/`. Mesmo site, mesmo WordPress,
+mesma passada: **10 certas e 1 errada**, logo é defeito da home paginada e não comportamento do motor.
+(2) `/tag/teste/`, `/2026/11/03/` e `/?m=202611` **já** respondiam **404**, e o caminho virgem também (a
+porta da 29.2 está sã) — logo categoria e autor vazios são as **duas** classes que não fechavam sozinhas,
+e o conserto tem esse tamanho e não o de uma reescrita.
+
+**E A CAUSA DO NÚMERO QUE A LEITURA SEMANAL DE ONTEM DEIXOU SEM DONO.** O despacho de 02/12 registrou
+*"41 URLs conhecidas contra 11 no sitemap, 13 indexadas, 28 não, 10 em Rastreada-não-indexada"* e não
+foi atrás do porquê, porque a leitura pela nuvem não alcança a atribuição URL a URL desta ilha. As 30
+URLs de diferença **não eram mistério**: eram as cópias paginadas, os dois arquivos vazios e os 12
+feeds. A **14.1** é literal — *"cada URL fraca gasta orçamento que uma página boa precisaria, e ainda
+ensina ao Google que este site produz coisa que não vale voltar para buscar"* — e esta ilha tem
+`primeira_indexacao: null` **37 dias** depois de nascer, com **zero** impressão em quatro semanas.
+
+**A DÍVIDA ERA DE 29/10 E ESTAVA ESCRITA POR QUEM A DEIXOU.** A seção **9-b** da casca removeu naquele
+dia os provedores de sitemap de autor e de taxonomia, e fez certo. O comentário da seção **9**, três
+linhas acima dela, diz com todas as letras: *"Nada aqui mexe em robots, sitemap ou canônica"*. **Remover
+do inventário não é a URL deixar de existir** — e as duas que o próprio comentário de 29/10 nomeia como
+lixo de fábrica, `/category/uncategorized/` e `/author/rodametria_gestor/`, seguiram servidas em 200 por
+**35 dias**, fora do sitemap e dentro do orçamento de rastreamento.
+
+### O CONSERTO: CASCA 1.37.1, SEÇÃO 9-c, DUAS TRAVAS E NENHUMA REESCRITA
+
+**(a)** paginação **pedida** sem nada para paginar deixa de servir página. O *"há o que paginar"* é
+medido na própria consulta — `max_num_pages` na listagem e os pedaços de `<!--nextpage-->` na página
+singular — e **nunca suposto**. **(b)** arquivo de categoria, etiqueta, taxonomia, autor ou data com
+**zero** registro deixa de servir página; arquivo **com** registro passa intacto, porque no dia em que o
+bloco 5 trouxer artigo a categoria dele não pode virar 404.
+
+**E ELA NÃO TOCA O `.htaccess` NEM A REESCRITA, de propósito:** a porta de entrada desta ilha já caiu
+**seis** vezes, e trava de indexação não é lugar para mexer nela. É um guarda em `template_redirect`,
+que roda depois de a consulta resolver, e as três URLs da **29.2** saem dele na **primeira linha**.
+
+### O DESFECHO, COMO FICOU DEPOIS DAS DUAS CORREÇÕES
+
+A 9-c foi escrita prevendo **404** na paginação. Medido no ar na revisão 156, uma hora depois:
+
+| URL | depois (casca 1.38.0) | nas duas leituras? |
+|---|---|---|
+| `/page/2/`, `/page/99/` | **301** → `https://rodametria.com.br/` | sim, e o destino em **200** |
+| `/veiculos/page/2/`, `/veiculos/page/99/` | **301** → `https://rodametria.com.br/veiculos/` | sim, e o destino em **200** |
+| `/category/uncategorized/` | **301** → `https://rodametria.com.br/` | sim |
+| `/author/rodametria_gestor/`, `/?author=1` | **301** → `https://rodametria.com.br/` | sim |
+
+**O controle que fecha a afirmação:** as mesmas URLs serviam **200 com corpo de cópia** antes da casca
+1.37.0, e `/tag/teste/` e o caminho virgem respondiam **404** antes e depois — a porta da **29.2** não
+foi tocada.
+
+### E AÍ A VERIFICAÇÃO NO AR DERRUBOU O PRÓPRIO CONSERTO — DUAS VEZES, E A SEGUNDA É O ACHADO QUE VALE MAIS QUE A PRIMEIRA
+
+**PRIMEIRA CORREÇÃO, às 10h4xZ:** a 9-c foi escrita prevendo **404** na paginação, e o ar deu **301**. A
+causa é de ordem de prioridade — o guarda marca 404 na prioridade 1 e o `redirect_canonical` do núcleo,
+na 10, responde 301 **para a página certa** (`/veiculos/page/99/` → `/veiculos/`, não → `/`). **Ficou
+assim:** 301 para a página de verdade **consolida** o sinal, 404 só o descarta, e nenhum código meu
+saberia o destino melhor que o núcleo.
+
+**SEGUNDA CORREÇÃO, às 11h1xZ, e esta não era melhoria: era defeito meu, no ar, servido ao Google.** O
+arquivo vazio em 404 virou **SOFT 404**. Medido com **três** instrumentos na mesma passada:
+
+| instrumento | o que disse |
+|---|---|
+| `curl` na URL nua | **HTTP 200**, `X-Server-Cache: true`, `Cache-Control: max-age=7200` — e o `<title>` do corpo é `Página não encontrada – Rodametria` |
+| `Last-Modified` da resposta | **11:09:58**, **onze segundos** depois da purga das 11:09:47 — a purga funcionou, e foi a requisição seguinte que **encheu o cache com o corpo do 404 sob um 200** |
+| a mesma URL com cookie de sessão, que o cache do hospedeiro ignora | **404** |
+
+**A origem decidia certo e o cache é que mentia** — e `nocache_headers()` não resolve: ele **foi
+chamado** e o hospedeiro devolveu `max-age=7200` por cima. O cache de página desta hospedagem guarda
+**HTML** e o repõe com **200**; ele não preserva o código de status, e isso não se conserta do
+repositório.
+
+**E ISSO É PIOR DO QUE O DEFEITO ORIGINAL NUMA DIMENSÃO:** a cópia da home em 200 pelo menos servia
+conteúdo; o soft 404 serve **200 com corpo de erro**, que é o que faz uma URL ficar no índice sem nunca
+poder ranquear. Eu teria fechado a passada declarando conserto se tivesse medido só **com** quebra de
+cache — que é a leitura que o portão de ar faz em toda URL, e que ele mesmo registra ao final: *"NÃO
+MEDIDO AQUI: a leitura SEM quebra de cache (como o Google lê)"*.
+
+**A SAÍDA NÃO FOI LUTAR COM O CACHE, E SIM NÃO DEPENDER DELE.** Casca **1.38.0**: arquivo vazio passa a
+**301 para a home**. Redirecionamento é cacheável **sem mentir** — o cache guarda um 301 e repõe um 301
+—, carrega o sinal mais forte que existe para consolidar, e é exatamente o que a paginação já fazia e que
+foi medido funcionando nas **duas** leituras. **A paginação continuou em `set_404()`**, de propósito, para
+não trocar o destino certo do núcleo por um redirecionamento escrito à mão que mandaria tudo para a home.
+
+**A DECISÃO PASSOU A MORAR NUMA SEGUNDA FUNÇÃO PURA**, `rodametria_casca_acao_da_url_fraca()`, com o
+**mundo L** no portão (4 afirmações) e a mutação **M7** — que reprova quem "simplificar" os dois motivos
+num desfecho só. **É a trava contra esta exata passada ser desfeita por alguém que a ache redundante.**
+
+### AS DUAS TRAVAS, E A SEGUNDA É A LIÇÃO DA SEÇÃO 29 COM O SINAL TROCADO### AS DUAS TRAVAS, E A SEGUNDA É A LIÇÃO DA SEÇÃO 29 COM O SINAL TROCADO
+
+**`ferramentas/teste-url-fraca.php` — 43 afirmações, 7 mutações cobradas, 0 falha.** Ele mede a função
+**pura** `rodametria_casca_curar_url_fraca` sobre consultas fabricadas, sem WordPress e sem rede: o que
+não se encena num site se encena numa consulta. Doze mundos, e os que importam são os que a trava **não
+pode** matar — paginação de verdade, a **borda** `pedida == existem`, arquivo **com** registro, feed,
+robots, sitemap, folha do sitemap e busca interna. As sete mutações matam sete defeitos diferentes, e
+três delas merecem nome: a que troca `>` por `>=` reprovaria a **última** página de toda paginação de
+verdade, a que remove a saída do sitemap **mataria o inventário que o Google lê** — porque o sitemap é
+paginado por `paged` e entraria na trava —, e a **M7** devolve o arquivo vazio ao 404 que o cache do
+hospedeiro converte em soft 404.
+
+**E O PORTÃO DE AR GANHOU UMA AFIRMAÇÃO CONJUNTA, porque sozinha ela seria perigosa.** O veredito desta
+trava é um 404, e **404 é indistinguível de "a reescrita caiu"** — o defeito que a seção 29 desta ilha já
+pagou seis vezes. Um portão que só cobrasse 404 em `/page/2/` ficaria **verde no dia em que a porta de
+entrada estivesse no chão**. Então a casca publica `tem_cura_de_url_fraca` no `/casca` (campo novo, sem
+token, pela mesma regra de `tem_purga_de_cache` e de `tem_cura_da_porta`), e o portão cobra **o booleano
+ligado E o 301 com o destino certo E o destino em 200 E o 301 dos arquivos nas DUAS leituras E as 11 em
+200 E a busca interna em 200 E o sitemap inteiro**. A afirmação do destino é mais forte que a de código:
+**redirecionamento para o lugar errado também responde 301.**
+
+**E HÁ UMA AFIRMAÇÃO SEPARADA, de uma linha, que é a mais importante das novas:** nenhuma das **seis**
+URLs fracas pode responder **200** sem quebra de cache. Ela é redundante com as outras hoje, e é
+deliberada: ela **sobrevive** à troca de 301 por 404 ou vice-versa, e é a única que pega a classe de
+defeito que custou a segunda correção deste dia — o cache do hospedeiro repondo HTML de erro com código
+200.
+
+### O QUE FOI MEDIDO E DELIBERADAMENTE NÃO MEXIDO, dito porque silêncio parece esquecimento
+
+Os **11** `/feed/` e o `/comments/feed/` respondem **200** e **ficam**. Feed vazio não é cópia de página
+e não disputa canônica com ninguém; matar feed é decisão de produto, não conserto de indexação. Fica
+medido para a próxima passada não o redescobrir como novidade. *(E é o mesmo formato de dívida da 9-b: a
+seção 9 da casca remove o `<link>` do feed de comentários e a URL continua servida. Nomeado, não
+consertado.)*
+
+### A TERCEIRA PORTA DA FICHA DA SHOPEE FOI TENTADA, E ISTO É CONFIRMAÇÃO E NÃO DESCOBERTA
+
+O despacho NORMAL da quarentena, aberto pela passada de ontem, declara que a Fundação não mede a vida
+das duas fichas aposentadas, e sustenta a declaração com **quatro `curl` e um controle**. Pela **29.3-a**
+e pela **33** (*"tente antes de escrever que não dá"*), esta passada tentou a porta que faltava — o
+**Chromium desta nuvem** — nas **duas fichas do despacho** mais os **dois mesmos controles**: `HTTP 200`,
+`<title>` vazio, **zero byte de texto renderizado** nas quatro, **sem CAPTCHA e sem desafio de robô na
+tela**, e sem conduzir aba nenhuma para API protegida (o contorno que o guarda deste ambiente recusa, e
+que a 33 registra).
+
+**A CAUSA SAIU DO CONTADOR DE REQUISIÇÕES, dita pelo instrumento e não deduzida do vazio: 23 requisições
+falhadas, TODAS para `deo.shopeemobile.com`, TODAS `net::ERR_TUNNEL_CONNECTION_FAILED`, e zero resposta
+≥ 400.** A folha de estilo, o `webpack-runtime`, o `entry-modules` e os módulos de React, Redux e
+react-router do aplicativo da loja. O corpo não está vazio por anti-robô: está vazio porque **o
+aplicativo que o desenharia não chega** — e aquele host é exatamente a **sexta linha** da lista ALTA da
+34.5, aberta em 27/11.
+
+**E ESTÁ DITO COMO CONFIRMAÇÃO DE PROPÓSITO:** o ponteiro de 27/11 já nomeava o host e já media zero
+byte renderizado numa ficha real, e o de 02/12 já escrevia *"em Chromium desta nuvem o corpo vem
+vazio"*. **O veredito anterior estava certo**, e o que esta passada acrescenta é a amarração nas duas
+fichas **deste** despacho, com os dois controles e a lista nominal dos 23 recursos — para a próxima
+execução que duvidar não subir navegador de novo. **A porta está fechada nas três.** O despacho fica
+inteiro, com os três desfechos escritos antes do dado, e o veredito segue sendo do navegador dele (25.4).
+
+### O QUE NÃO NASCEU AQUI
+
+**ZERO régua nova sem dado que a peça, ZERO bancada de enfeite e ZERO seção de contrato.** O
+`ARQUIPELAGO.md` **não mudou em um byte**, e a decisão está escrita no despacho em vez de ser silêncio:
+a **20.4** autorizaria subir a regra ao contrato, e 4 de 4 é medição de classe — mas o que falta nas três
+irmãs é **código na casca de cada uma**, e regra de contrato **não desembarca**. Ela viraria uma linha
+que ninguém executa ao lado de um conserto que já existe para copiar. **A regra sobe ao contrato quando
+as três estiverem com a 9-c no ar e conferida**, com as quatro medições por trás — e isso é uma linha
+do despacho, não um bloco novo.
+
+**E a canônica errada da home paginada NÃO foi consertada**, e está pré-registrado por quê: ela deixou
+de ser servida porque a URL deixou de servir página, não porque a canônica foi corrigida. No dia em que
+esta ilha tiver paginação de verdade na home, ela volta a ser calculada pelo núcleo e **tem de ser
+remedida**. Escrever o conserto hoje seria escrever código para um caso que não existe, e a 31.3 proíbe.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**NADA FICOU PENDENTE DE CONFERÊNCIA NESTA ILHA, e é por isso que a terceira revisão existiu.** Conferido
+na revisão **159**, casca **1.38.0**: as **seis** classes de URL fraca em **301 para o lugar certo nas
+duas leituras**, com e sem quebra de cache; os **nove** controles de pé (as 11 URLs e `/veiculos/` em
+200, a busca interna em 200, `/robots.txt`, `/wp-json/`, os dois sitemaps em 200, `/tag/teste/` e o
+caminho virgem em 404). Bancada **72 de 72**, portão de ar **861 afirmações e 0 falha**, pixel da 32.5
+**11 de 11** com a pior compra em 1.366 px de 1.400.
+
+**AS OUTRAS TRÊS ilhas rodam a mesma casca, e o defeito está nelas — medido em 4 de 4 nesta
+passada e não suposto desta ilha.** `/page/2/` e `/page/99/` em **200** nas três, as duas declarando
+canônica para `/2/` e `/99/`, e esse destino em **404**; `/category/uncategorized/` em **200** com zero
+post nas três. Despacho NORMAL aberto nesta passada, com o conserto pronto para copiar trocando o
+prefixo e com **o aviso que importa**: a trava *(b)* dispara em arquivo **vazio**, e a clubedomosaico e a
+robometria **têm** post — quem copiar isto como *"404 em arquivo de categoria"* derruba a categoria dos
+artigos daquelas ilhas. **Não é bloco desta ilha e não fura o foco.**
+
+E o que esta ilha espera continua sendo dele: os **cinco gestos** da lista ALTA da 34.5, com as idades
+de hoje — `*.gov.br` **36 dias**, as duas SERPs `nao-medida` **34**, `rodametria.com.br` nos domínios
+adicionais **29**, os 5 links do Mercado Livre **22**, e a *Pauta das ilhas* **nunca rodou, em 83 dias**.
+**A única coisa que destrava página nova sem gesto nenhum segue sendo o calendário: 11/12/2026**, quando
+a `scooter eletrica` (301 mil buscas) pode ser remedida pela 30.9 — faltam **8 dias**.
+
+---
+
 ## 2026-12-02 19h18Z–19h5xZ — **A CABEÇA DE 823 MIL BUSCAS/MÊS AFIRMAVA, NO AR, UMA CAUSA QUE O DADO DESMENTE: A LOJA NÃO PAROU DE DEVOLVER OS ANÚNCIOS — A QUARENTENA OS TIRA PORQUE ELES NÃO VENDEM. É A 32.9 NA MESMA URL PELA QUARTA VEZ, E DESTA VEZ A PÁGINA NÃO FICAVA CALADA: ELA DIZIA OUTRA COISA**
 
 ### POR QUE ESTA PASSADA NÃO ABRIU PELA 34.2, e a régua é a 34.1
