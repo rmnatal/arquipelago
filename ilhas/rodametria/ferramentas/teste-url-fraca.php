@@ -60,7 +60,12 @@
  *      com a premissa suposta de que o nucleo ja respondia 404 ali. O portao de
  *      ar mediu: `/nao-existe-xyz-do-feed/` da 404 e
  *      `/nao-existe-xyz-do-feed/feed/` dava **200** com RSS vazio, para
- *      QUALQUER caminho. O nucleo marca 404 e serve o feed por cima.
+ *      QUALQUER caminho. **E a causa levou TRES medicoes:** nao e o nucleo
+ *      marcando 404 e servindo feed por cima — `WP::handle_404()` diz *"Don't
+ *      404 for these queries either"* para `is_feed()`, logo feed NUNCA chega
+ *      em 404. A URL resolve como SINGULAR com `get_queried_object()` NULL, e
+ *      quem a deixava passar era a minha propria guarda de destino vazio. A
+ *      pergunta certa e "a URL deste feed tem alvo?".
  *   H. busca interna                               -> PASSA (ja nasce
  *      `noindex` pelo nucleo, medido em 03/12 em `/?s=patinete`)
  *   I. consulta que ja e 404                       -> PASSA (nao se 404 duas
@@ -143,9 +148,19 @@ $MUTACOES = array(
 		'o_que' => 'TODO feed viraria 301, inclusive o do dia em que o bloco 5 publicar o primeiro guia — a trava deixaria de ser curadoria e passaria a ser censura (mundo O)',
 	),
 	'M16' => array(
-		'de'    => "		if ( \$consulta->is_404() ) {\n\t\t\treturn 'feed de url que nao existe';\n\t\t}",
+		'de'    => "		if ( \$consulta->is_404() || ( \$precisa_de_alvo && ! \$consulta->get_queried_object() ) ) {\n\t\t\treturn 'feed de url que nao existe';\n\t\t}",
 		'para'  => "		if ( false ) {\n\t\t\treturn 'feed de url que nao existe';\n\t\t}",
-		'o_que' => 'o feed de QUALQUER caminho inexistente voltaria a servir 200 com RSS vazio — conjunto ILIMITADO de URLs fracas, medido no ar em 03/12 as 16h4xZ (mundo R)',
+		'o_que' => 'o feed de QUALQUER caminho inexistente voltaria a servir 200 com RSS vazio — conjunto ILIMITADO de URLs fracas, medido no ar em 03/12 as 16h4xZ e as 17h0xZ (mundo R)',
+	),
+	'M18' => array(
+		'de'    => "		if ( \$consulta->is_404() || ( \$precisa_de_alvo && ! \$consulta->get_queried_object() ) ) {",
+		'para'  => "		if ( \$consulta->is_404() ) {",
+		'o_que' => 'voltaria a esperar o 404 do nucleo num feed, que o nucleo NUNCA faz — e e assim que /nao-existe/feed/ serviu 200 com RSS vazio da ORIGEM, medido com X-Server-Cache false (mundo R)',
+	),
+	'M19' => array(
+		'de'    => "		\$precisa_de_alvo = \$consulta->is_singular() || \$consulta->is_category()\n\t\t\t|| \$consulta->is_tag() || \$consulta->is_tax() || \$consulta->is_author();",
+		'para'  => "		\$precisa_de_alvo = true;",
+		'o_que' => 'o feed da HOME e o `/comments/feed/` passariam a ser "URL que nao existe", porque eles nao tem objeto consultado — o alvo deles e o site (mundo R)',
 	),
 	'M17' => array(
 		'de'    => "	if ( 'feed de url que nao existe' === \$motivo ) {\n\t\treturn '404';\n\t}",
@@ -386,10 +401,10 @@ $feed_copia = new ConsultaFabricada( array( 'feed' => true, 'singular' => true )
 $feed_copia->post_count = 1;
 afirma( 'feed sem sindicacao' === veredito( $feed_copia, 0, 0, 0, 0 ),
 	'MUNDO N: o feed de pagina singular com `post_count` 1 TAMBEM sai — e exatamente aqui que ler a consulta em vez do site deixaria passar as 10 copias de pagina do `/feed/rdf/`' );
-$feed_vazio_arq = new ConsultaFabricada( array( 'feed' => true, 'author' => true ) );
+$feed_vazio_arq = new ConsultaFabricada( array( 'feed' => true, 'author' => true ), array(), pagina( 'o autor existe e nao tem post' ) );
 $feed_vazio_arq->post_count = 0;
 afirma( 'feed sem sindicacao' === veredito( $feed_vazio_arq, 9, 0, 0, 0 ),
-	'MUNDO N: feed de arquivo vazio com paginacao absurda pedida da UM motivo so, e o do feed — motivo que varia por acidente e log que nao se compara (mesma razao do mundo K)' );
+	'MUNDO N: feed de arquivo COM alvo e sem post, com paginacao absurda pedida, da UM motivo so, e o do feed — motivo que varia por acidente e log que nao se compara (mesma razao do mundo K)' );
 
 /* --- MUNDO O: FEED COM POST PASSA INTACTO --------------------------------- */
 afirma( '' === veredito( $feed_global, 0, 0, 1, 0 ),
@@ -444,10 +459,26 @@ afirma( 4 === count( array_unique( array(
    `is_404()` acima do feed fazia o guarda sair calado num conjunto ILIMITADO de
    feeds vazios em 200 — pior que as 36 URLs que a 9-d conserta, porque aquelas
    sao 36 e estas sao o espaco inteiro de URLs do dominio. */
+/* A FORMA QUE O AR DE VERDADE TEM, E ELA E A TERCEIRA MEDICAO DESTE MESMO
+   DEFEITO: `/nao-existe/feed/` resolve como SINGULAR, com `get_queried_object()`
+   em `null`, e `is_404()` em **false** — porque `WP::handle_404()` do nucleo diz,
+   com todas as letras, *"Don't 404 for these queries either"* para
+   `is_home() || is_search() || is_feed()`. Feed NUNCA chega em 404 pelo nucleo. */
+$feed_sem_alvo = new ConsultaFabricada( array( 'feed' => true, 'singular' => true ), array(), null );
+$feed_sem_alvo->post_count = 0;
+afirma( 'feed de url que nao existe' === veredito( $feed_sem_alvo, 0, 0, 0, 0 ),
+	'MUNDO R: feed SINGULAR sem alvo e a forma real de `/nao-existe/feed/` — `is_404()` e FALSE ali pelo nucleo, e esperar o 404 dele foi a segunda causa errada desta passada' );
+foreach ( array( 'category', 'tag', 'tax', 'author' ) as $flag ) {
+	$f = new ConsultaFabricada( array( 'feed' => true, $flag => true ), array(), null );
+	afirma( 'feed de url que nao existe' === veredito( $f, 0, 0, 0, 0 ),
+		"MUNDO R: feed de $flag sem alvo tambem nao existe — a mesma URL inventada pela forma de arquivo" );
+}
+afirma( 'feed sem sindicacao' === veredito( new ConsultaFabricada( array( 'feed' => true ) ), 0, 0, 0, 0 ),
+	'MUNDO R: o feed da HOME e o de COMENTARIOS nao precisam de alvo — o alvo deles e o site, e cobrar alvo ali mataria `/feed/` e `/comments/feed/`' );
 $feed_morto = new ConsultaFabricada( array( 'feed' => true, '404' => true ) );
 $feed_morto->post_count = 0;
 afirma( 'feed de url que nao existe' === veredito( $feed_morto, 0, 0, 0, 0 ),
-	'MUNDO R: `/nao-existe-xyz/feed/` tem de parar de servir feed — o nucleo ja diz 404 e servia 200 por cima, num conjunto ILIMITADO de URLs' );
+	'MUNDO R: e o `is_404()` fica de CINTO — se um dia o nucleo mudar de ideia, o veredito nao depende so da minha leitura dele' );
 afirma( '404' === rodametria_casca_acao_da_url_fraca( 'feed de url que nao existe' ),
 	'MUNDO R: o desfecho e o 404 que a consulta JA e, nunca redirecionamento — para a pagina daria 301 para um 404, e para a home daria soft 404 por redirecionamento num conjunto ilimitado de URLs' );
 afirma( 'feed de url que nao existe' === veredito( $feed_morto, 0, 0, 40, 7 ),

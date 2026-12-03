@@ -3223,7 +3223,36 @@ function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem, $posts,
 	 * Feed COM o que sindicar passa INTACTO — e e por isso que a condicao de
 	 * baixo esta na sindicacao e nao no `is_feed()`. */
 	if ( $consulta->is_feed() ) {
-		if ( $consulta->is_404() ) {
+		/* O QUE "NAO EXISTE" QUER DIZER AQUI, e a definicao saiu de uma TERCEIRA
+		   medicao, as 17h1xZ, porque a segunda tambem errou a causa.
+		 *
+		 * A versao das 16h5xZ pos este veredito atras de `is_404()` e o ar
+		 * respondeu 200 de novo — com `X-Server-Cache: false`, logo da ORIGEM e
+		 * nao do cache, e com os dois controles verdes na mesma passada
+		 * (`/veiculos/feed/` em 301 e `/nao-existe-xyz-do-feed/` em 404).
+		 *
+		 * A CAUSA ESTA NO NUCLEO, em `WP::handle_404()`, e ela e explicita:
+		 * *"Don't 404 for these queries either"* — `is_home() || is_search() ||
+		 * is_feed()` zera o `$set_404`. **Feed NUNCA chega em 404 pelo nucleo**,
+		 * e um guarda que espera `is_404()` num feed espera uma coisa que o
+		 * WordPress decidiu, por escrito, nunca fazer.
+		 *
+		 * E A MINHA GUARDA DE DESTINO E QUE DEIXAVA PASSAR: `/nao-existe/feed/`
+		 * resolve como SINGULAR (o `name` entra na consulta mesmo sem post
+		 * atras dele) com `get_queried_object()` em `null`, entao o guarda
+		 * calculava destino vazio e saia calado — a linha que eu escrevi para
+		 * nao redirecionar para lugar nenhum.
+		 *
+		 * Logo a pergunta certa nao e "o nucleo ja disse 404?", e sim **"a URL
+		 * deste feed tem alvo?"**. Singular, categoria, etiqueta, taxonomia e
+		 * autor PRECISAM de alvo; feed da home e de comentarios nao precisa,
+		 * porque o alvo dele e o site. O `is_404()` fica de cinto: se um dia o
+		 * nucleo mudar de ideia, o veredito nao depende so da minha leitura
+		 * dele. */
+		$precisa_de_alvo = $consulta->is_singular() || $consulta->is_category()
+			|| $consulta->is_tag() || $consulta->is_tax() || $consulta->is_author();
+
+		if ( $consulta->is_404() || ( $precisa_de_alvo && ! $consulta->get_queried_object() ) ) {
 			return 'feed de url que nao existe';
 		}
 
@@ -3431,6 +3460,14 @@ add_action( 'template_redirect', function () {
 				}
 			}
 			if ( '' === $destino ) {
+				/* ESTA LINHA ERA O VAZAMENTO, e fica de cinto e nao de regra.
+				   Ate as 17h1xZ de 03/12 ela era o caminho por onde
+				   `/nao-existe/feed/` saia calado em 200: feed singular sem
+				   alvo chegava aqui e o destino era vazio. Agora aquele caso
+				   nunca alcanca esta funcao — ele e veredito `feed de url que
+				   nao existe` la em cima, com acao 404. O que sobra aqui e o
+				   mundo em que ha alvo e o permalink nao sai, e nele nao
+				   redirecionar continua certo. */
 				return;
 			}
 		} else {
