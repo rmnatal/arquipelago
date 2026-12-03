@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.36.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.37.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -2804,6 +2804,214 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provedor, $nome ) {
 }, 10, 2 );
 
 /* ===========================================================================
+ * 9-c. CURADORIA NAO E SO O SITEMAP: A URL FRACA TAMBEM TEM DE DEIXAR DE SER
+ *      SERVIDA (14.1, a outra metade da decisao de 29/10/2026)
+ *
+ * MEDIDO NO AR EM 03/12/2026 as 10h2xZ-10h4xZ, pela execucao que foi atras do
+ * numero que a leitura semanal de 02/12 deixou sem dono: o Search Console
+ * conhece 41 URLs desta ilha contra as 11 do sitemap, com 10 em
+ * "Rastreada - nao indexada", numa ilha com `primeira_indexacao: null` e ZERO
+ * impressao em quatro semanas.
+ *
+ * A SECAO 9-b ACIMA REMOVEU OS PROVEDORES DE SITEMAP de autor e de taxonomia em
+ * 29/10, e esta certa. Mas remover do INVENTARIO nao e a URL deixar de EXISTIR:
+ * o proprio comentario da secao 9 diz, com todas as letras, "Nada aqui mexe em
+ * robots, sitemap ou canonica". As URLs continuaram servidas em 200, fora do
+ * sitemap e dentro do orcamento de rastreamento. A 14.1 e literal nas duas
+ * metades: "o sitemap e curadoria, nao inventario — e, quase sempre, [a pagina]
+ * nao deveria existir".
+ *
+ * O QUE FOI MEDIDO, com os controles que fazem disto defeito e nao fato do
+ * WordPress:
+ *
+ *   (1) `/page/N/` responde 200 para QUALQUER N, nas 11 paginas. Na HOME o
+ *       corpo e a home BYTE A BYTE — `diff` de /page/7/ contra / devolve DUAS
+ *       linhas, a classe do <body> e a canonica — e a canonica declarada e
+ *       `https://rodametria.com.br/7/`, que responde 404. Ou seja: um conjunto
+ *       ILIMITADO de copias da home, cada uma apontando a canonica para uma
+ *       pagina que nao existe.
+ *   (2) O CONTROLE QUE FECHA A AFIRMACAO: as outras DEZ paginas canonicalizam
+ *       a propria paginacao CERTO (`/veiculos/page/99/` -> `/veiculos/`).
+ *       Mesmo site, mesmo WordPress, mesma passada: 10 certas e 1 errada, logo
+ *       e defeito da home paginada e nao comportamento do motor.
+ *   (3) `/category/uncategorized/` responde 200 com ZERO post, sem canonica,
+ *       com `<h1>Categoria: </h1>` vazio e com slug em ingles numa ilha que
+ *       escreve em portugues.
+ *   (4) `/author/rodametria_gestor/` e `/?author=1` respondem 200 com ZERO
+ *       post — e PUBLICAM O LOGIN DA CONTA de administracao no <title> e na
+ *       URL. As duas foram nomeadas por escrito em 29/10 como lixo de fabrica
+ *       e as duas seguiram no ar por 35 dias.
+ *   (5) E O SEGUNDO CONTROLE, que diz de que tamanho e o conserto: `/tag/teste/`,
+ *       `/2026/11/03/` e `/?m=202611` JA respondem 404 nesta ilha, e
+ *       `/nao-existe-xyz-controle/` tambem (a porta de entrada da 29.2 esta sa).
+ *       Arquivo vazio de categoria e de autor sao as DUAS classes que nao
+ *       fecham sozinhas.
+ *
+ * O QUE ESTA SECAO FAZ, e sao duas travas e nenhuma reescrita:
+ *   (a) paginacao PEDIDA sem nada para paginar responde 404. O que conta como
+ *       "ha o que paginar" e medido na propria consulta — `max_num_pages` para
+ *       listagem e os pedacos de `<!--nextpage-->` para pagina singular —,
+ *       nunca suposto. Paginacao de verdade continua passando intacta.
+ *   (b) arquivo de categoria, etiqueta, taxonomia, autor ou data com ZERO
+ *       registro responde 404. Arquivo com registro continua passando.
+ *
+ * E ELA NAO TOCA O `.htaccess` NEM A REESCRITA, de proposito: a porta de
+ * entrada da secao 29 e do WordPress, esta ilha ja a viu cair SEIS vezes, e
+ * trava de indexacao nao e lugar para mexer nela. Isto e um guarda em
+ * `template_redirect`, que roda DEPOIS de a consulta resolver e nao participa
+ * de rota virtual nenhuma — e as tres URLs da 29.2 (`/wp-sitemap.xml`,
+ * `/robots.txt`, `/wp-json/`) saem do guarda pela primeira linha dele.
+ *
+ * O QUE FOI MEDIDO E DELIBERADAMENTE NAO MEXIDO, dito porque silencio parece
+ * esquecimento: os 11 `/feed/` e o `/comments/feed/` respondem 200 e FICAM.
+ * Feed vazio nao e copia de pagina, nao disputa canonica com ninguem e matar
+ * feed e decisao de produto, nao conserto de indexacao. Fica medido aqui para
+ * a proxima execucao nao o redescobrir como novidade.
+ *
+ * O QUE ESTA SECAO NAO CONSERTA, pre-registrado para nao virar surpresa: a
+ * canonica errada da home paginada deixa de ser servida porque a URL passa a
+ * ser 404, e NAO porque a canonica foi corrigida. No dia em que esta ilha tiver
+ * paginacao de verdade na home, a canonica dela volta a ser calculada pelo
+ * nucleo e tem de ser REMEDIDA. Nao foi consertada hoje porque hoje nao existe
+ * o caso que a justificaria, e a 31.3 proibe escrever codigo para dado que nao
+ * ha.
+ * ======================================================================== */
+
+if ( ! function_exists( 'rodametria_casca_pagina_pedida' ) ) {
+/**
+ * Qual pagina da paginacao a URL pediu. 1 quando nao pediu nenhuma.
+ *
+ * Os DOIS nomes existem porque o WordPress usa `paged` para listagem e `page`
+ * para os pedacos de `<!--nextpage-->` de uma pagina singular, e `/page/N/`
+ * cai num ou no outro conforme a home seja estatica ou a listagem de posts.
+ * Medido nesta ilha em 03/12/2026: a home e estatica (`page-id-7`) e a classe
+ * do <body> de `/page/7/` traz `paged-7` E `page-paged-7`. Ler os dois e o que
+ * torna o guarda independente dessa escolha de configuracao.
+ */
+function rodametria_casca_pagina_pedida() {
+	$paged = (int) get_query_var( 'paged' );
+	$page  = (int) get_query_var( 'page' );
+	$maior = $paged > $page ? $paged : $page;
+
+	return $maior > 1 ? $maior : 1;
+}
+}
+
+if ( ! function_exists( 'rodametria_casca_paginas_que_existem' ) ) {
+/**
+ * Quantas paginas a consulta atual TEM de verdade. A medida sai da consulta,
+ * nunca de palpite: `max_num_pages` para listagem, e para pagina singular a
+ * contagem de pedacos de `<!--nextpage-->` do proprio conteudo (N marcas = N+1
+ * pedacos).
+ */
+function rodametria_casca_paginas_que_existem( $consulta ) {
+	if ( ! $consulta ) {
+		return 1;
+	}
+
+	if ( $consulta->is_singular() ) {
+		$alvo = $consulta->get_queried_object();
+		if ( ! $alvo || ! isset( $alvo->post_content ) ) {
+			return 1;
+		}
+
+		return 1 + (int) preg_match_all( '/<!--nextpage-->/', $alvo->post_content );
+	}
+
+	$total = (int) $consulta->max_num_pages;
+
+	return $total > 1 ? $total : 1;
+}
+}
+
+if ( ! function_exists( 'rodametria_casca_arquivo_vazio' ) ) {
+/**
+ * A consulta e um arquivo (categoria, etiqueta, taxonomia, autor ou data) com
+ * ZERO registro? So entao e URL que nao deveria existir, pela 14.1.
+ *
+ * Arquivo COM registro nao entra aqui: o dia em que esta ilha tiver artigo
+ * (bloco 5 da fila), a categoria dele passa por este guarda sem ser tocada, e
+ * e por isso que a condicao e "vazio" e nao "e arquivo".
+ */
+function rodametria_casca_arquivo_vazio( $consulta ) {
+	if ( ! $consulta ) {
+		return false;
+	}
+
+	$e_arquivo = $consulta->is_category() || $consulta->is_tag()
+		|| $consulta->is_tax() || $consulta->is_author() || $consulta->is_date();
+
+	return $e_arquivo && 0 === (int) $consulta->post_count;
+}
+}
+
+if ( ! function_exists( 'rodametria_casca_curar_url_fraca' ) ) {
+/**
+ * O guarda da 9-c. Devolve o motivo do 404, ou '' quando a URL passa.
+ *
+ * E funcao PURA sobre a consulta recebida, de proposito: o portao
+ * `teste-url-fraca.php` a exercita com consultas fabricadas, sem WordPress no
+ * ar e sem rede, que e o que a secao 8 manda e o que a bancada desta ilha
+ * descobre sozinha.
+ */
+function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem ) {
+	if ( ! $consulta ) {
+		return '';
+	}
+
+	/* As rotas que nao sao pagina: sitemap, robots, feed e REST. As tres
+	   primeiras URLs da 29.2 saem por aqui, e e a primeira linha do guarda
+	   justamente para nenhuma trava de indexacao poder derrubar a porta que
+	   o Google usa. */
+	if ( $consulta->is_robots() || $consulta->is_feed()
+		|| $consulta->get( 'sitemap' ) || $consulta->get( 'sitemap-stylesheet' ) ) {
+		return '';
+	}
+
+	/* Quem ja e 404 nao vira 404 de novo, e busca interna ja nasce `noindex`
+	   pelo nucleo (medido em 03/12: `/?s=patinete` serve `noindex`). */
+	if ( $consulta->is_404() || $consulta->is_search() ) {
+		return '';
+	}
+
+	if ( rodametria_casca_arquivo_vazio( $consulta ) ) {
+		return 'arquivo vazio';
+	}
+
+	if ( $pedida > 1 && $pedida > $existem ) {
+		return 'paginacao inexistente';
+	}
+
+	return '';
+}
+}
+
+add_action( 'template_redirect', function () {
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return;
+	}
+
+	global $wp_query;
+	if ( ! $wp_query ) {
+		return;
+	}
+
+	$motivo = rodametria_casca_curar_url_fraca(
+		$wp_query,
+		rodametria_casca_pagina_pedida(),
+		rodametria_casca_paginas_que_existem( $wp_query )
+	);
+
+	if ( '' === $motivo ) {
+		return;
+	}
+
+	$wp_query->set_404();
+	status_header( 404 );
+	nocache_headers();
+}, 1 );
+
+/* ===========================================================================
  * 10. A HOME
  *
  * O VOZ.md manda: "Sem manifesto, sem 'bem-vindo', sem parágrafo explicando o
@@ -3327,6 +3535,16 @@ add_action( 'rest_api_init', function () {
 				   booleano sobre a existência de uma função desta ilha: não é
 				   segredo do servidor, que é o que a 29.3 manda não vazar. */
 				'tem_purga_de_cache' => function_exists( 'rodametria_casca_purgar_cache' ),
+				/* A TRAVA DA 9-c, PELA MESMA REGRA DOS DOIS CAMPOS AO LADO
+				   (03/12/2026). `tem_cura_de_url_fraca` diz se o guarda de
+				   URL fraca esta carregado nesta ilha. Ele existe porque o
+				   veredito dele e um 404, e 404 e indistinguivel de "a
+				   reescrita caiu" — que e exatamente o defeito que a secao 29
+				   desta ilha ja pagou SEIS vezes. Com o booleano, o portao
+				   sabe se o 404 de `/page/2/` e a trava funcionando ou a
+				   porta no chao, sem precisar do token. A ausencia e o
+				   sinal (20.7). */
+				'tem_cura_de_url_fraca' => function_exists( 'rodametria_casca_curar_url_fraca' ),
 				/* A CURA DA PORTA (secao 14), PELA MESMA REGRA DO CAMPO ACIMA.
 				   `tem_cura_da_porta` diz se a excecao da 29.4 esta carregada
 				   nesta ilha, e `fonte_do_log_da_cura` diz POR ONDE a linha

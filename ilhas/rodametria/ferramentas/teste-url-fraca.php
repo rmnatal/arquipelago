@@ -1,0 +1,314 @@
+<?php
+/**
+ * A TRAVA DA URL FRACA, MEDIDA NO CHAO — a secao 9-c da casca, que e a outra
+ * metade da decisao de 29/10/2026 e a 14.1 do ARQUIPELAGO.md inteira.
+ *
+ *   php ferramentas/teste-url-fraca.php
+ *
+ * POR QUE ESTE ARQUIVO EXISTE, e a causa esta medida e nao suposta. A secao 9-b
+ * da casca removeu em 29/10 os provedores de sitemap de autor e de taxonomia, e
+ * fez certo. Mas remover do INVENTARIO nao e a URL deixar de EXISTIR: medido no
+ * ar em 03/12/2026, a ilha servia em 200 um conjunto ILIMITADO de copias da
+ * home (`/page/N/` para qualquer N, corpo identico byte a byte, com a canonica
+ * apontando para `/N/`, que e 404), mais a categoria vazia e o arquivo de
+ * autor — este ultimo PUBLICANDO O LOGIN da conta de administracao. A leitura
+ * semanal de 02/12 media 41 URLs conhecidas pela propriedade contra 11 no
+ * sitemap, com 10 em "Rastreada - nao indexada", numa ilha com
+ * `primeira_indexacao: null`. A 14.1 e literal: "cada URL fraca gasta
+ * orcamento que uma pagina boa precisaria".
+ *
+ * O QUE ESTA REGUA NAO E, dito primeiro: ela nao mede o ar. O veredito da 9-c e
+ * um **404**, e 404 e indistinguivel de "a reescrita caiu" — o defeito que a
+ * secao 29 desta ilha ja pagou SEIS vezes. Quem confere no ar le as URLs
+ * COM o booleano `tem_cura_de_url_fraca` do `/casca` ao lado, e isso e o
+ * `conferir-no-ar.py`. Aqui se mede a DECISAO, e por isso a regra inteira mora
+ * numa funcao PURA sobre a consulta (`rodametria_casca_curar_url_fraca`): o que
+ * nao se encena num WordPress se encena numa consulta fabricada.
+ *
+ * POR QUE PHP E NAO PYTHON — o mesmo motivo do `teste-cura-da-porta.php`: a
+ * decisao mora em PHP, entao a regua CHAMA as funcoes de verdade. Regua em
+ * Python sobre o texto do PHP conferiria a FORMA do codigo, nunca a decisao.
+ *
+ * OS MUNDOS, e cada um existe porque um desfecho DIFERENTE tem de sair:
+ *
+ *   A. pagina sem paginacao pedida                 -> PASSA
+ *   B. `/page/N/` sem nada para paginar            -> 404 `paginacao inexistente`
+ *   C. `/page/N/` com paginacao DE VERDADE         -> PASSA (o caso que a trava
+ *      nao pode matar: e o que separa curadoria de censura)
+ *   D. paginacao pedida exatamente igual a que existe -> PASSA (a borda)
+ *   E. arquivo de categoria/etiqueta/taxonomia/autor/data VAZIO -> 404
+ *   F. arquivo COM registro                        -> PASSA (o dia em que o
+ *      bloco 5 trouxer artigo, a categoria dele nao pode virar 404)
+ *   G. feed, robots, sitemap e folha do sitemap    -> PASSAM, mesmo com
+ *      paginacao absurda pedida. Sao as URLs da 29.2 e a trava de indexacao
+ *      nao pode derrubar a porta que o Google usa.
+ *   H. busca interna                               -> PASSA (ja nasce
+ *      `noindex` pelo nucleo, medido em 03/12 em `/?s=patinete`)
+ *   I. consulta que ja e 404                       -> PASSA (nao se 404 duas
+ *      vezes)
+ *   J. consulta nula                               -> PASSA (nunca derruba por
+ *      falta de estado)
+ *   K. arquivo vazio E paginacao inexistente       -> um motivo SO, e o mesmo
+ *      sempre: ordem deterministica, senao o log do defeito varia por acidente
+ */
+
+$falhas     = array();
+$afirmacoes = 0;
+function afirma( $cond, $msg ) {
+	global $falhas, $afirmacoes;
+	$afirmacoes++;
+	if ( ! $cond ) { $falhas[] = $msg; }
+}
+
+/** Carrega UMA funcao de um snippet, equilibrando chaves — o mesmo mecanismo do
+ *  `teste-cura-da-porta.php` e do `teste-rotas.php`: o snippet inteiro registra
+ *  filtros e rotas ao ser lido. */
+function carregar_funcao( $src, $nome ) {
+	$i = strpos( $src, "function $nome(" );
+	if ( false === $i ) { return false; }
+	$j = strpos( $src, '{', $i );
+	$n = 0;
+	for ( $k = $j; $k < strlen( $src ); $k++ ) {
+		if ( '{' === $src[ $k ] ) { $n++; }
+		elseif ( '}' === $src[ $k ] ) { $n--; if ( 0 === $n ) { break; } }
+	}
+	eval( substr( $src, $i, $k - $i + 1 ) );
+	return true;
+}
+
+$RAIZ    = dirname( __DIR__ );
+$MUTACAO = (string) getenv( 'RDM_FRACA_MUTACAO' );
+$casca   = file_get_contents( $RAIZ . '/snippets/rodametria-casca.php' );
+
+/* AS MUTACOES SAO FEITAS NA FONTE, antes do `eval`: e a unica forma de a trava
+   ser refeita COM o defeito e exigir reprovacao. Trava que nunca falhou nao e
+   trava, e o `bancada.py` desta ilha cobra as duas metades do veredito. */
+$MUTACOES = array(
+	'M1' => array(
+		'de'    => "	if ( \$pedida > 1 && \$pedida > \$existem ) {",
+		'para'  => "	if ( \$pedida > 1 && \$pedida >= \$existem ) {",
+		'o_que' => 'a ULTIMA pagina da paginacao de verdade viraria 404 (mundo D, a borda)',
+	),
+	'M2' => array(
+		'de'    => "	if ( \$consulta->is_robots() || \$consulta->is_feed()\n\t\t|| \$consulta->get( 'sitemap' ) || \$consulta->get( 'sitemap-stylesheet' ) ) {\n\t\treturn '';\n\t}",
+		'para'  => "	if ( false ) {\n\t\treturn '';\n\t}",
+		'o_que' => 'as URLs da 29.2 entrariam na trava — o sitemap e o robots do Google viram 404',
+	),
+	'M3' => array(
+		'de'    => "	return \$e_arquivo && 0 === (int) \$consulta->post_count;",
+		'para'  => "	return \$e_arquivo && 0 <= (int) \$consulta->post_count;",
+		'o_que' => 'arquivo COM registro viraria 404 (mundo F: a categoria do artigo do bloco 5)',
+	),
+	'M4' => array(
+		'de'    => "	\$e_arquivo = \$consulta->is_category() || \$consulta->is_tag()\n\t\t|| \$consulta->is_tax() || \$consulta->is_author() || \$consulta->is_date();",
+		'para'  => "	\$e_arquivo = \$consulta->is_category()\n\t\t|| \$consulta->is_tax() || \$consulta->is_author() || \$consulta->is_date();",
+		'o_que' => 'arquivo de ETIQUETA vazio voltaria a ser servido em 200',
+	),
+	'M5' => array(
+		'de'    => "		return 1 + (int) preg_match_all( '/<!--nextpage-->/', \$alvo->post_content );",
+		'para'  => "		return (int) preg_match_all( '/<!--nextpage-->/', \$alvo->post_content );",
+		'o_que' => 'N marcas de `<!--nextpage-->` dao N+1 pedacos: sem o +1, o ULTIMO pedaco de toda pagina paginada vira 404',
+	),
+	'M6' => array(
+		'de'    => "	\$maior = \$paged > \$page ? \$paged : \$page;",
+		'para'  => "	\$maior = \$paged;",
+		'o_que' => 'a paginacao pedida por `page` (pagina singular com `<!--nextpage-->`) deixaria de ser vista, e `/page/N/` da home volta a 200',
+	),
+);
+
+if ( '' !== $MUTACAO ) {
+	if ( ! isset( $MUTACOES[ $MUTACAO ] ) ) { exit( 2 ); }
+	$de = $MUTACOES[ $MUTACAO ]['de'];
+	if ( false === strpos( $casca, $de ) ) { exit( 2 ); }
+	$casca = str_replace( $de, $MUTACOES[ $MUTACAO ]['para'], $casca );
+}
+
+foreach ( array( 'rodametria_casca_pagina_pedida', 'rodametria_casca_paginas_que_existem',
+	'rodametria_casca_arquivo_vazio', 'rodametria_casca_curar_url_fraca' ) as $f ) {
+	if ( ! carregar_funcao( $casca, $f ) ) {
+		echo "teste-url-fraca: a funcao $f nao existe na casca — a 9-c nao esta carregada\nREPROVADO\n";
+		exit( 1 );
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   A CONSULTA FABRICADA. Ela tem a forma que o guarda usa e nada mais: os
+   `is_*()` que ele pergunta, `post_count`, `max_num_pages`, `get()` e
+   `get_queried_object()`. Fabricar a consulta em vez de subir um WordPress e o
+   que torna esta regua um comando sem rede.
+   --------------------------------------------------------------------------- */
+class ConsultaFabricada {
+	public $post_count    = 0;
+	public $max_num_pages = 0;
+	private $flags;
+	private $vars;
+	private $alvo;
+
+	public function __construct( $flags = array(), $vars = array(), $alvo = null ) {
+		$this->flags = $flags;
+		$this->vars  = $vars;
+		$this->alvo  = $alvo;
+	}
+	private function f( $n ) { return ! empty( $this->flags[ $n ] ); }
+	public function is_robots()  { return $this->f( 'robots' ); }
+	public function is_feed()    { return $this->f( 'feed' ); }
+	public function is_404()     { return $this->f( '404' ); }
+	public function is_search()  { return $this->f( 'search' ); }
+	public function is_category(){ return $this->f( 'category' ); }
+	public function is_tag()     { return $this->f( 'tag' ); }
+	public function is_tax()     { return $this->f( 'tax' ); }
+	public function is_author()  { return $this->f( 'author' ); }
+	public function is_date()    { return $this->f( 'date' ); }
+	public function is_singular(){ return $this->f( 'singular' ); }
+	public function get( $n ) { return isset( $this->vars[ $n ] ) ? $this->vars[ $n ] : ''; }
+	public function get_queried_object() { return $this->alvo; }
+}
+
+/* `get_query_var()` e global no WordPress, e `rodametria_casca_pagina_pedida()`
+   a chama. Aqui ela le o que cada mundo pendurou. */
+$GLOBALS['QV'] = array();
+function get_query_var( $n ) { return isset( $GLOBALS['QV'][ $n ] ) ? $GLOBALS['QV'][ $n ] : 0; }
+
+function veredito( $consulta, $paged = 0, $page = 0 ) {
+	$GLOBALS['QV'] = array( 'paged' => $paged, 'page' => $page );
+	return rodametria_casca_curar_url_fraca(
+		$consulta,
+		rodametria_casca_pagina_pedida(),
+		rodametria_casca_paginas_que_existem( $consulta )
+	);
+}
+
+function pagina( $conteudo = '' ) {
+	$o = new stdClass();
+	$o->post_content = $conteudo;
+	return $o;
+}
+
+/* --- a leitura da pagina pedida, antes de qualquer veredito ---------------- */
+$GLOBALS['QV'] = array( 'paged' => 0, 'page' => 0 );
+afirma( 1 === rodametria_casca_pagina_pedida(), 'sem paginacao pedida a pagina pedida tem de ser 1' );
+$GLOBALS['QV'] = array( 'paged' => 7, 'page' => 0 );
+afirma( 7 === rodametria_casca_pagina_pedida(), '`paged=7` tem de dar 7' );
+$GLOBALS['QV'] = array( 'paged' => 0, 'page' => 3 );
+afirma( 3 === rodametria_casca_pagina_pedida(), '`page=3` tem de dar 3 — e o nome que `/page/N/` usa em home ESTATICA, que e o caso desta ilha' );
+$GLOBALS['QV'] = array( 'paged' => 2, 'page' => 5 );
+afirma( 5 === rodametria_casca_pagina_pedida(), 'com os dois nomes preenchidos vale o MAIOR: ler so um e como a trava deixa de ver metade das URLs' );
+$GLOBALS['QV'] = array( 'paged' => 1, 'page' => 1 );
+afirma( 1 === rodametria_casca_pagina_pedida(), '`paged=1` nao e paginacao pedida' );
+
+/* --- quantas paginas existem de verdade ----------------------------------- */
+afirma( 1 === rodametria_casca_paginas_que_existem( null ), 'sem consulta, uma pagina' );
+$lista = new ConsultaFabricada();
+$lista->max_num_pages = 0;
+afirma( 1 === rodametria_casca_paginas_que_existem( $lista ), 'listagem sem paginacao: UMA pagina, nunca zero — zero faria a borda do guarda depender de um numero que nao existe' );
+$lista5 = new ConsultaFabricada();
+$lista5->max_num_pages = 5;
+afirma( 5 === rodametria_casca_paginas_que_existem( $lista5 ), 'listagem com `max_num_pages` 5 tem 5 paginas' );
+$sing0 = new ConsultaFabricada( array( 'singular' => true ), array(), pagina( 'texto sem marca' ) );
+afirma( 1 === rodametria_casca_paginas_que_existem( $sing0 ), 'pagina singular sem `<!--nextpage-->`: UMA pagina' );
+$sing2 = new ConsultaFabricada( array( 'singular' => true ), array(), pagina( 'a<!--nextpage-->b<!--nextpage-->c' ) );
+afirma( 3 === rodametria_casca_paginas_que_existem( $sing2 ), 'DUAS marcas de `<!--nextpage-->` dao TRES pedacos' );
+$semalvo = new ConsultaFabricada( array( 'singular' => true ), array(), null );
+afirma( 1 === rodametria_casca_paginas_que_existem( $semalvo ), 'singular sem objeto na consulta: UMA pagina, sem explodir' );
+
+/* --- MUNDO A: pagina normal, nada pedido ---------------------------------- */
+$home = new ConsultaFabricada( array( 'singular' => true ), array(), pagina( 'a home desta ilha' ) );
+afirma( '' === veredito( $home ), 'MUNDO A: a home sem paginacao pedida tem de PASSAR' );
+
+/* --- MUNDO B: `/page/N/` sem nada para paginar ---------------------------- */
+afirma( 'paginacao inexistente' === veredito( $home, 0, 2 ),
+	'MUNDO B: `/page/2/` na home, que nao tem pedaco nenhum, tem de ser 404 — e a copia ilimitada medida no ar em 03/12' );
+afirma( 'paginacao inexistente' === veredito( $home, 99, 0 ),
+	'MUNDO B: `/page/99/` tem de ser 404 pelo mesmo motivo, e o N nao tem teto' );
+afirma( 'paginacao inexistente' === veredito( $lista, 3, 0 ),
+	'MUNDO B: listagem sem paginacao pedindo a pagina 3 tem de ser 404' );
+
+/* --- MUNDO C: paginacao DE VERDADE passa ---------------------------------- */
+afirma( '' === veredito( $sing2, 0, 2 ),
+	'MUNDO C: a pagina 2 de uma pagina com TRES pedacos tem de PASSAR — a trava que mata esta URL deixa de ser curadoria' );
+afirma( '' === veredito( $lista5, 3, 0 ),
+	'MUNDO C: a pagina 3 de uma listagem de 5 tem de PASSAR' );
+
+/* --- MUNDO D: a borda, pedida == existem ---------------------------------- */
+afirma( '' === veredito( $sing2, 0, 3 ),
+	'MUNDO D: o ULTIMO pedaco (3 de 3) tem de PASSAR — e a borda que separa `>` de `>=`' );
+afirma( '' === veredito( $lista5, 5, 0 ),
+	'MUNDO D: a ULTIMA pagina da listagem (5 de 5) tem de PASSAR' );
+afirma( 'paginacao inexistente' === veredito( $sing2, 0, 4 ),
+	'MUNDO D: o pedaco 4 de 3 tem de ser 404 — o outro lado da mesma borda' );
+
+/* --- MUNDO E: arquivo vazio ----------------------------------------------- */
+foreach ( array( 'category' => 'categoria', 'tag' => 'etiqueta', 'tax' => 'taxonomia',
+	'author' => 'autor', 'date' => 'data' ) as $flag => $nome ) {
+	$arq = new ConsultaFabricada( array( $flag => true ) );
+	$arq->post_count = 0;
+	afirma( 'arquivo vazio' === veredito( $arq ),
+		"MUNDO E: arquivo de $nome com ZERO registro tem de ser 404 (14.1: quase sempre nao deveria existir)" );
+}
+
+/* --- MUNDO F: arquivo COM registro passa ---------------------------------- */
+foreach ( array( 'category' => 'categoria', 'tag' => 'etiqueta', 'tax' => 'taxonomia',
+	'author' => 'autor', 'date' => 'data' ) as $flag => $nome ) {
+	$arq = new ConsultaFabricada( array( $flag => true ) );
+	$arq->post_count = 4;
+	afirma( '' === veredito( $arq ),
+		"MUNDO F: arquivo de $nome COM registro tem de PASSAR — no dia em que o bloco 5 trouxer artigo, a categoria dele nao pode virar 404" );
+}
+
+/* --- MUNDO G: as URLs da 29.2 saem do guarda ------------------------------ */
+$feed = new ConsultaFabricada( array( 'feed' => true, 'author' => true ) );
+$feed->post_count = 0;
+afirma( '' === veredito( $feed, 9, 0 ),
+	'MUNDO G: feed PASSA — e passa mesmo sendo arquivo vazio e mesmo com paginacao absurda pedida' );
+$robots = new ConsultaFabricada( array( 'robots' => true ) );
+afirma( '' === veredito( $robots, 9, 0 ), 'MUNDO G: `/robots.txt` PASSA (29.2)' );
+$sitemap = new ConsultaFabricada( array(), array( 'sitemap' => 'posts' ) );
+afirma( '' === veredito( $sitemap, 9, 0 ), 'MUNDO G: `/wp-sitemap.xml` PASSA (29.2) — e o sitemap E paginado por `paged`, logo sem esta saida a trava mataria o inventario do Google' );
+$folha = new ConsultaFabricada( array(), array( 'sitemap-stylesheet' => 'sitemap' ) );
+afirma( '' === veredito( $folha, 9, 0 ), 'MUNDO G: a folha de estilo do sitemap PASSA' );
+
+/* --- MUNDO H: busca interna ---------------------------------------------- */
+$busca = new ConsultaFabricada( array( 'search' => true ) );
+$busca->post_count = 0;
+afirma( '' === veredito( $busca, 7, 0 ),
+	'MUNDO H: a busca interna PASSA — ela ja nasce `noindex` pelo nucleo, medido em 03/12 em `/?s=patinete`' );
+
+/* --- MUNDO I: ja e 404 ---------------------------------------------------- */
+$morta = new ConsultaFabricada( array( '404' => true ) );
+afirma( '' === veredito( $morta, 5, 0 ), 'MUNDO I: consulta que ja e 404 nao vira 404 de novo' );
+
+/* --- MUNDO J: consulta nula ---------------------------------------------- */
+afirma( '' === veredito( null, 5, 0 ), 'MUNDO J: sem consulta o guarda se cala — trava de indexacao nunca derruba pagina por falta de estado' );
+
+/* --- MUNDO K: ordem deterministica -------------------------------------- */
+$ambos = new ConsultaFabricada( array( 'category' => true ) );
+$ambos->post_count = 0;
+afirma( 'arquivo vazio' === veredito( $ambos, 4, 0 ),
+	'MUNDO K: arquivo vazio E paginacao inexistente dao UM motivo so, e sempre o mesmo — motivo que varia por acidente e log que nao se compara' );
+
+/* --- a trava do booleano do /casca --------------------------------------- */
+afirma( false !== strpos( $casca, "'tem_cura_de_url_fraca' => function_exists( 'rodametria_casca_curar_url_fraca' )" ),
+	'o `/casca` tem de publicar `tem_cura_de_url_fraca`: sem ele, o 404 de `/page/2/` e indistinguivel da porta de entrada no chao, e a secao 29 desta ilha ja caiu SEIS vezes' );
+
+/* --- E AS MUTACOES, cobradas numa passada so ----------------------------- */
+$mortas = array();
+if ( '' === $MUTACAO ) {
+	foreach ( array_keys( $MUTACOES ) as $mut ) {
+		$saida = array();
+		$cod   = 0;
+		exec( 'RDM_FRACA_MUTACAO=' . $mut . ' php ' . escapeshellarg( __FILE__ ) . ' 2>&1', $saida, $cod );
+		if ( 2 === $cod ) {
+			$mortas[] = "$mut: a mutacao nao achou o trecho que ela troca — ela envelheceu junto com a casca";
+		} elseif ( 0 === $cod ) {
+			$mortas[] = "$mut: a mutacao PASSOU, e ela devia reprovar — " . $MUTACOES[ $mut ]['o_que'];
+		}
+	}
+	foreach ( $mortas as $m ) { afirma( false, $m ); }
+}
+
+$rotulo = 'teste-url-fraca' . ( '' === $MUTACAO ? '' : " (mutacao $MUTACAO)" );
+printf( "%s: %d afirmacoes, %d mutacao(oes) cobrada(s), %d falha(s)\n",
+	$rotulo, $afirmacoes, '' === $MUTACAO ? count( $MUTACOES ) : 0, count( $falhas ) );
+foreach ( $falhas as $f ) { echo "  - $f\n"; }
+echo count( $falhas ) ? "REPROVADO\n" : "APROVADO\n";
+exit( count( $falhas ) ? 1 : 0 );

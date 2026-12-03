@@ -1757,6 +1757,66 @@ def main():
     afirma(cod == 404, "29.2: caminho virgem respondeu %s e tinha de ser 404" % cod)
 
     # -------------------------------------------------------------------
+    # 1-a-bis. A TRAVA DA URL FRACA (9-c da casca, 14.1 do contrato), E ELA
+    #          SE MEDE COM O BOOLEANO DO `/casca` AO LADO — NUNCA SO PELO 404.
+    #
+    # MEDIDO NO AR EM 03/12/2026: a ilha servia em 200 um conjunto ILIMITADO
+    # de copias da home (`/page/N/` para qualquer N, corpo identico byte a
+    # byte, canonica apontando para `/N/`, que e 404), mais a categoria vazia
+    # e o arquivo de autor — este ultimo PUBLICANDO O LOGIN da conta de
+    # administracao no <title> e na URL. A leitura semanal de 02/12 media 41
+    # URLs conhecidas pela propriedade contra 11 no sitemap, com 10 em
+    # "Rastreada - nao indexada", numa ilha com `primeira_indexacao: null`.
+    #
+    # POR QUE O BOOLEANO E OBRIGATORIO AQUI, e e a licao que a secao 29 desta
+    # ilha pagou SEIS vezes: o veredito desta trava e um 404, e 404 e
+    # INDISTINGUIVEL de "a reescrita caiu". Um portao que so cobrasse 404 em
+    # `/page/2/` ficaria VERDE no dia em que a porta de entrada estivesse no
+    # chao — exatamente o defeito que a 29.2 existe para impedir, com o sinal
+    # trocado. Entao a afirmacao e conjunta: `tem_cura_de_url_fraca` ligado no
+    # `/casca` E as 11 URLs do sitemap em 200 (medidas no laco de baixo) E o
+    # 404 nas fracas.
+    #
+    # O QUE FICA DE PROPOSITO, dito para a proxima passada nao o redescobrir
+    # como novidade: os 11 `/feed/` e o `/comments/feed/` respondem 200 e
+    # NAO entram nesta trava. Feed vazio nao e copia de pagina e nao disputa
+    # canonica com ninguem; matar feed e decisao de produto, nao conserto de
+    # indexacao.
+    # -------------------------------------------------------------------
+    _, _, bruto_casca = buscar(rest("/rodametria/v1/casca"))
+    try:
+        tem_trava = bool(json.loads(bruto_casca).get("tem_cura_de_url_fraca"))
+    except Exception:
+        tem_trava = False
+    afirma(tem_trava,
+           "9-c: o `/casca` nao declara `tem_cura_de_url_fraca` — sem esse booleano o "
+           "404 das URLs fracas e indistinguivel da porta de entrada no chao")
+
+    if tem_trava:
+        for caminho, oque in (
+            ("/page/2/", "a copia da home paginada, que canonicalizava para `/2/` (404)"),
+            ("/page/99/", "a mesma copia com N arbitrario — o conjunto nao tem teto"),
+            ("/veiculos/page/2/", "a paginacao de uma pagina filha, que nada pagina"),
+            ("/category/uncategorized/", "a categoria de fabrica, ZERO post, slug em ingles"),
+            ("/author/rodametria_gestor/", "o arquivo de autor, que PUBLICAVA o login da conta"),
+            ("/?author=1", "o mesmo arquivo de autor pela forma com parametro"),
+        ):
+            cod, _, _ = buscar(caminho, v=False)
+            afirma(cod == 404,
+                   "9-c: %s respondeu %s e tinha de ser 404 — %s" % (caminho, cod, oque))
+
+        # E O CONTROLE QUE IMPEDE A TRAVA DE VIRAR CENSURA: a busca interna
+        # continua servindo (ela ja nasce `noindex` pelo nucleo) e o sitemap,
+        # que E paginado por `paged`, continua inteiro. As duas afirmacoes
+        # acima falhariam juntas se o guarda tivesse pegado demais.
+        cod, _, _ = buscar("/?s=patinete", v=False)
+        afirma(cod == 200,
+               "9-c: a busca interna respondeu %s e tinha de ser 200 — a trava pegou demais" % cod)
+        cod, _, corpo_sm = buscar("/wp-sitemap-posts-page-1.xml", v=False)
+        afirma(cod == 200 and "<loc>" in corpo_sm,
+               "9-c: o sitemap de paginas respondeu %s — a trava alcancou a URL que o Google usa" % cod)
+
+    # -------------------------------------------------------------------
     # 1-a. O BOTAO DE CADA FORMULARIO TEM DE LEVAR A UMA PAGINA, E ISSO
     #      NASCEU DE UM 404 MEDIDO EM 06/11/2026.
     #
