@@ -3,6 +3,231 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+## 2026-12-03 19h17Z–20h0xZ — **A PÁGINA DE ERRO DESTA ILHA SAÍA SEM `noindex`, E NESTA HOSPEDAGEM ISSO NÃO É UM SOFT 404: É UMA PÁGINA 200 INDEXÁVEL DE 73.665 BYTES EM CADA URL QUE NÃO EXISTE — E O ESPAÇO DELAS NÃO TEM TETO**
+
+### POR QUE ESTA PASSADA PROCUROU TRABALHO, e a régua é a 34.1
+
+A série da **34.1** está em **ZERO**. Lida do mais novo para o mais velho, as
+três entradas anteriores entregaram no ar: **03/12 16h17Z** (revisão 167, os 36
+feeds), **03/12 13h18Z** (revisão 162, a paginação pela forma de query) e
+**03/12 10h17Z** (revisão 159, a 9-c). A 34.2 dispara *"da terceira em diante"* e
+não há série — logo esta passada **devia** procurar trabalho, e achou.
+
+### REDE DO PRÓPRIO DOMÍNIO (20.2), ambiente nomeado, medida e não herdada
+
+Ambiente: **nuvem da Fundação** — contêiner remoto do Claude Code com proxy de agente.
+
+| medição | resultado |
+|---|---|
+| `rodametria.com.br/` (duas passadas, quebra de cache) | **200** e **200** |
+| `/wp-json/rodametria/v1/status` (duas passadas) | **200** e **200** — `revisao 167` = manifest 167 na abertura |
+| `/wp-json/rodametria/v1/casca` | casca **1.40.0** na abertura, **1.41.0** no fecho |
+| `/wp-sitemap-posts-page-1.xml` servido | **11** URLs, lidas do ar e nunca do cabeçalho |
+
+**A sonda de parede da 20.16 não foi reaberta** (regra 1: só quando a sonda
+muda). O trabalho desta passada não precisou de domínio de parede nenhum — ela
+mediu o **próprio** domínio, os endpoints REST do próprio WordPress e caminhos
+virgens dele.
+
+### A FILA RELIDA CONTRA O DADO, e ela não mudou
+
+Nenhuma das **11** consultas de produto virou elegível nesta passada: o veredito
+de cada uma está relido e inteiro na entrada das 13h18Z, e o calendário da
+**30.9** da `scooter elétrica` segue em **11/12/2026** (8 dias). A fila de
+construção continua **vazia**. O que esta passada entregou **não é página nova**:
+é a metade da indexação de um defeito que o despacho da manhã mediu pela metade.
+
+### O QUE FOI MEDIDO ANTES DE UMA LINHA SER ESCRITA, e foram quatro varreduras
+
+Antes de procurar defeito novo, os **três** instrumentos da ilha foram rodados e
+os três estavam **verdes** — e isso está escrito para a próxima passada não
+gastar execução reconferindo:
+
+- **bancada sem rede: 72 portões, 0 falha;**
+- **portão de ar: 1.042 afirmações, 0 falha;**
+- **portão de divergência de preço COM rede: 23 itens publicados, 21 relidos, 2
+  `nao_relido` (saíram das 20 primeiras da chave), maior divergência **0,0%**, 0
+  reprovado, 0 aviso.** O banco é de 02/12 e os preços **não andaram** — logo
+  **não havia recoleta a fazer**, e dizer isso é informação: foi a divergência
+  que deu o bloco de ontem.
+
+**E a varredura de URL fraca que NÃO virou conserto, dita porque silêncio parece
+lacuna.** Medidos com quebra de cache: `/<pagina>/embed/` e `/?embed=true` em
+**200** com ~19,5 KB (cópia da página para incorporação) — **mas com `noindex,
+follow` e canônica para a página**, que é a resposta certa do núcleo; `/?s=` e
+`/search/x/` em **200** com 128 KB — **`noindex, follow`**; `/2026/`, `/2026/12/`,
+`/2026/12/03/`, `/tag/x/`, `/?p=1` e `/?page_id=2` em **404**;
+`/<pagina>/trackback/` em **302** e `/<pagina>/comment-page-1/` em **301**; e as
+formas de **query** do feed — `?feed=rss2`, `?feed=rss`, `?feed=atom`,
+`?feed=rdf`, `?feed=comments-rss2`, e as duas de página — em **301** para o
+destino certo, o que **reconfere a cura de ontem pela forma que a passada das
+13h18Z aprendeu a desconfiar**. `/xmlrpc.php` em **409**. **Nenhuma destas é
+defeito**, e chamar de defeito o que o núcleo já resolve seria inventar trabalho,
+que é o que a 31.3 proíbe.
+
+### O DEFEITO, E ELE É DE UMA LEITURA — NUM CAMINHO VIRGEM
+
+`/sonda-404-corpo-<agora>/`, caminho **nunca pedido antes** (logo sem objeto
+velho no cache), às **19h2xZ**:
+
+| o que | o que respondeu |
+|---|---|
+| código na origem | **404** (correto) |
+| corpo | **73.665 bytes**, `<title>Página não encontrada – Rodametria</title>` |
+| canônica | **nenhuma** — e isso está **certo**: canônica de página de erro apontando para a home seria mentira |
+| `<meta name="robots">` | **um só**, dizendo `max-image-preview:large` |
+| `noindex` | **AUSENTE** |
+
+**E O QUE ISSO CUSTA SÓ CUSTA NESTA HOSPEDAGEM.** Num WordPress qualquer a falta
+de `noindex` na página de erro não custa nada, porque o **404 sozinho** basta
+para o Google não indexar. Aqui o 404 **não sobrevive à segunda leitura**: o
+defeito medido pela passada das 16h17Z em **cinco** caminhos virgens — 404 → 200
+→ 200, com `X-Server-Cache: true` e `max-age=7200` — foi **remedido por esta
+passada** e deu o mesmo desfecho. **O cache guarda o CORPO e repõe o código como
+200.** Então o que decide indexação, aqui, é o corpo.
+
+**LOGO O DESPACHO DE HOJE DE MANHÃ MEDIU O CUSTO PELA METADE, e esta passada é a
+outra metade.** Ele diz, com todas as letras, que o que se perde é *"orçamento de
+rastreamento e uma linha no balde Soft 404 — dívida de indexação, não página
+quebrada"*. **Com o corpo sem `noindex`, o que o Google recebe na segunda leitura
+não é um soft 404: é uma página 200, INDEXÁVEL, de 73.665 bytes, idêntica byte a
+byte em TODA URL que não existe** — e o espaço das URLs que não existem não tem
+teto. É a mesma família das 10 cópias da home que a 9-c matou hoje de manhã, um
+andar mais fundo.
+
+### O CONSERTO, E ELE É O PRÓPRIO DEFEITO VIRADO DO AVESSO
+
+Se o cache guarda o **corpo**, o corpo é o único lugar onde a decisão de
+indexação atravessa o cache. **Seção 9-e da casca, versão 1.41.0, revisão 169:**
+a função **pura** `rodametria_casca_robots_do_erro( $robots, $e_erro )` no filtro
+`wp_robots`, com a condição `is_404()`, acrescentando `noindex` e `follow` ao
+mapa — **sem substituir** o que o núcleo já pôs nele.
+
+- **o desfecho é `noindex, follow`, e o `follow` não é enfeite:** a página de erro
+  desta ilha serve o **menu inteiro**, e `nofollow` ali desperdiçaria os únicos
+  links bons que ela tem. Rastreador que chegou ali por engano deve sair pelas
+  páginas de verdade.
+- **o `/casca` passa a servir `tem_noindex_no_erro`**, pela mesma regra dos três
+  booleanos ao lado — e aqui ele vale mais que neles: o veredito desta cura é uma
+  **palavra dentro do corpo**, e sem o booleano `noindex` ausente no ar seria
+  indistinguível de *"a casca nova não desembarcou"*.
+- **o que esta seção NÃO conserta, e está escrito na primeira linha dela:** o
+  **código**. O 200 é do cache do hospedeiro, não se conserta do repositório, e
+  continua sendo o mesmo gesto do Raphael — **excluir as respostas 4xx do cache
+  de página no painel**. O despacho NORMAL dele foi **atualizado** com esta
+  medição, não substituído, e o item que pedia o portão de ar de volta a cobrar
+  404 nas duas leituras **segue dependendo só dele**.
+
+### A HIPÓTESE ESCRITA COMO HIPÓTESE, E O AR RESPONDENDO A ELA
+
+Esta ilha pagou **três causas erradas numa passada só** hoje de manhã, todas
+deduções sobre o núcleo escritas com a gramática de medição. Por isso a cadeia
+desta seção foi escrita **como hipótese** na própria casca: *"o cache guarda o
+corpo → o corpo passa a ter `noindex` → o 200 do cache carrega `noindex`"*
+depende de o cache guardar o **mesmo** corpo. Os bytes diziam que sim (73.665 na
+origem e 73.665 no `Content-Length` do 200 cacheado), e **o veredito é do ar**.
+
+**O AR RESPONDEU, em TRÊS caminhos virgens × DUAS leituras, às 20h0xZ:**
+
+| leitura | código | bytes | cache | o que o corpo diz |
+|---|---|---|---|---|
+| 1ª (caminho pelado, MISS) | **404** | 73.682 | sem `X-Server-Cache` | `max-image-preview:large, noindex, follow` |
+| 2ª (o MESMO caminho) | **200** | 73.682 | `X-Server-Cache: true` | `max-image-preview:large, noindex, follow` |
+
+**3 de 3 caminhos, 6 de 6 leituras.** E os **73.682** bytes são os 73.665 de
+antes mais **17** — exatamente o comprimento de `, noindex, follow`. **A cadeia
+estava certa, e agora está medida e não deduzida.**
+
+### OS PORTÕES QUE NASCERAM, e a 31.2 está cumprida com URL e data
+
+O defeito que os paga é `https://rodametria.com.br/sonda-404-corpo-<agora>/`
+servindo, em **03/12/2026 às 19h2xZ**, 73.665 bytes sem `noindex` — e o mesmo
+corpo voltando com **200** na segunda leitura. Não é *"pode acontecer"*: é o que
+estava no ar hoje. E a **31.3** não morde, porque não há item de conteúdo aberto
+nesta ilha.
+
+**Sem rede, `teste-url-fraca.php`: mundo S, 91 → 100 afirmações e 19 → 23
+mutações, 0 falha.** As quatro mutações novas foram exercitadas **uma a uma**, e
+cada uma reprova com a mensagem certa:
+
+- **M20** (`noindex` virado em `false`) → reprova: *"a página de erro TEM de sair
+  `noindex`"*;
+- **M21** (a guarda do `$e_erro` desligada) → reprova **duas** afirmações: as 11
+  páginas de verdade sairiam `noindex`. **É a mutação que importa**, porque esse
+  estrago tira a ilha do índice **sem dar sinal nenhum na tela**;
+- **M22** (`follow` virado em `nofollow`) → reprova;
+- **M23** (o filtro pendurado em `is_search()` em vez de `is_404()`) → reprova.
+
+**No ar, `conferir-no-ar.py`: 1.042 → 1.060 afirmações, 0 falha**, com o
+**controle contrário** cobrado nas 11 páginas do sitemap: nenhuma delas pode sair
+`noindex`.
+
+### E O PORTÃO DE AR NASCEU MEDINDO A COISA ERRADA, E DISSE `APROVADO` — A 20.8 NA MESMA PASSADA EM QUE ELE NASCEU
+
+A primeira versão do bloco 9-e do portão de ar, escrita **20 minutos antes** da
+que está no `main`, lia `?v=<agora>` e depois o caminho **pelado**. São **duas
+chaves de cache diferentes, as duas MISS, as duas da origem**: o portão cobrava
+o corpo duas vezes do **mesmo lugar** e **nunca tocava o objeto que o hospedeiro
+guarda** — que é exatamente o único que o Google lê na segunda vez. Ele rodou,
+devolveu **1.058 afirmações, 0 falha** e **APROVADO**, e o registro dele imprimiu
+`=404` na linha da leitura "sem quebra", que é a prova de que ele tinha ido à
+origem outra vez.
+
+**Agora são TRÊS leituras por caminho** — com quebra (a origem, controle), o
+caminho pelado (MISS) e o **mesmo** caminho pelado outra vez (o HIT, 200,
+`X-Server-Cache: true`) —, e o registro imprime os dois códigos das peladas:
+`404` e depois `200`. **É a 20.8 outra vez, e desta vez contra um portão que esta
+passada acabara de escrever: o instrumento responde, e a resposta não é sobre o
+que se perguntou.**
+
+### AS MEDIÇÕES DO FECHO, todas desta passada
+
+**Um desembarque**: revisão **169**, aceita no cron de 30 minutos às **19:40Z**
+(a anterior foi às 18:09Z, e o intervalo bate). O log da **20.4** lido linha por
+linha: **9 linhas de item dizendo `ok` contra `9 aplicado(s)` → zero falha**. Os
+`6 aguardando desembarque` são os seis `dados` com `publicar: false` — desenho,
+não fila presa. **O `/casca` serve `versao_casca 1.41.0` e
+`tem_noindex_no_erro: true`.**
+
+**A ESPERA FOI O VEREDITO DA 20.9, e está medida:** `raw.githubusercontent` já
+servia o manifest **169** enquanto o `/status` dizia **167** — logo não era cache
+do GitHub e não era defeito do Sync: era o evento do cron não ter vencido.
+**Visitar a home e bater no `wp-cron.php` não adiantou** (`409` nas três
+tentativas: já havia cron em andamento), e a revisão entrou sozinha no minuto
+previsto.
+
+**Bancada sem rede: 72 portões, 0 falha.** **Portão de ar: 1.060 afirmações, 0
+falha.** **`teste-url-fraca`: 100 afirmações e 23 mutações, 0 falha.** **Pixel da
+32.5: 11 de 11 dentro, pior compra 1.366 px de 1.400** — idêntico às duas
+passadas anteriores, logo a folha não regrediu; rastro gravado na revisão 169 com
+as quatro fontes do DESIGN carregadas nas 11.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**NADA FICOU PENDENTE DE CONFERÊNCIA NESTA ILHA.** A fila de construção segue
+**vazia**, relida no dado nesta passada, e o que a destrava sem gesto nenhum
+continua sendo o calendário: **11/12/2026**, quando a `scooter elétrica` (301 mil
+buscas) pode ser remedida pela 30.9 — faltam **8 dias**.
+
+**E O QUE ESTA PASSADA DEIXA PARA AS TRÊS ILHAS IRMÃS, sem tocar num byte delas:**
+elas rodam a **mesma** hospedagem (cPanel, Plano M, br604) e o **mesmo**
+WordPress, e **nenhuma foi medida nesta leitura** — a seção 3 proíbe editar ilha
+que esta execução não reservou e a 1.2 proíbe construir fora do foco. A
+conferência é **uma leitura** e está escrita no despacho para quem reservar cada
+uma: `curl -s '<dominio>/sonda-404-<agora>/' | grep -o "<meta[^>]*robots[^>]*>"`.
+Se o corpo não disser `noindex`, a **9-e** desta ilha é a implementação de
+referência — função pura de seis linhas mais um `add_filter`.
+
+**OS CINCO GESTOS DA LISTA ALTA DA 34.5 SEGUEM TODOS DE PÉ**, com as idades de
+hoje: `*.gov.br` **36 dias**, as duas SERPs `nao-medida` **34**,
+`rodametria.com.br` nos domínios adicionais **29**, os 5 links do Mercado Livre
+**22**, e a *Pauta das ilhas* **nunca rodou, em 83 dias**. Esta passada **não
+abriu despacho novo** e **não tocou** naquela lista, pela 34.5: ela **atualizou**
+o despacho NORMAL do cache da hospedagem, que é o dono da outra metade deste
+defeito.
+
+---
+
 ## 2026-12-03 16h17Z–18h3xZ — **36 URLs DE FEED EM 200 SEM UM ITEM ÚTIL, E A 9-c DE HOJE DE MANHÃ AS NOMEOU E DEIXOU ABERTAS POR ESCRITO: 26 ESTÃO VAZIAS E **10 SERVEM A CÓPIA INTEIRA DA PÁGINA EM XML**, DE ATÉ 22.586 BYTES**
 
 ### POR QUE ESTA PASSADA PROCUROU TRABALHO, e a régua é a 34.1
