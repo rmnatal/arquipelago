@@ -3499,7 +3499,34 @@ add_action( 'template_redirect', function () {
 	}
 
 	if ( '404' === $acao ) {
+		/* AS DUAS MARCAS DO FEED SAEM EXPLICITAMENTE, E ISSO FOI MEDIDO E NAO
+		   SUPOSTO (03/12/2026, 17h4xZ — a QUARTA medicao do mesmo defeito).
+		 *
+		 * `set_404()` do nucleo chama `init_query_flags()`, que pela leitura do
+		 * codigo zera TODAS as marcas `is_*`, `is_feed` entre elas. Com isso o
+		 * `template_loader` deveria deixar de entregar feed e cair no gabarito
+		 * de 404. **Nao foi o que o ar respondeu.** Medido na origem, com
+		 * `X-Server-Cache: false` e tambem num caminho virgem:
+		 *
+		 *   `/nao-existe-xyz-do-feed/feed/` -> **HTTP 404** (o codigo mudou, e o
+		 *   `nocache_headers()` pegou: `no-store, private`) **com
+		 *   `Content-Type: application/rss+xml` e 917 bytes de RSS no corpo**.
+		 *
+		 * Codigo certo com corpo de feed e METADE do conserto, e a metade pior:
+		 * o cache deste hospedeiro guarda CORPO, e e exatamente assim que um
+		 * 404 vira soft 404 nesta hospedagem. O WordPress desta ilha e o
+		 * **7.1.5** (lido no `generatorAgent` do proprio RDF), e nele
+		 * `set_404()` NAO impediu o despacho do feed — logo a deducao a partir
+		 * do codigo do nucleo estava errada pela SEGUNDA vez nesta passada, e a
+		 * licao e a mesma: so o ar sabe.
+		 *
+		 * As duas linhas abaixo nao dependem de leitura nenhuma do nucleo: elas
+		 * apagam a marca que o `template_loader` consulta. */
+		$wp_query->is_feed         = false;
+		$wp_query->is_comment_feed = false;
 		$wp_query->set_404();
+		$wp_query->is_feed         = false;
+		$wp_query->is_comment_feed = false;
 		status_header( 404 );
 		nocache_headers();
 	}

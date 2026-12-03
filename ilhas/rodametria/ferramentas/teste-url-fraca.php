@@ -487,6 +487,17 @@ $nao_feed_morto = new ConsultaFabricada( array( '404' => true ) );
 afirma( '' === veredito( $nao_feed_morto, 5, 0, 0, 0 ),
 	'MUNDO R: consulta em 404 que NAO e feed continua passando — `/nao-existe-xyz/?paged=2` sai por aquela linha, e mover o feed para cima dela nao podia trocar esse veredito (mundo I)' );
 
+/* --- a trava das DUAS marcas do feed no desfecho 404 ----------------------
+   Medido no ar as 17h4xZ de 03/12/2026, a QUARTA medicao do mesmo defeito: com
+   `set_404()` sozinho o codigo virou 404 e o CORPO continuou sendo RSS, 917
+   bytes, `Content-Type: application/rss+xml`, na origem e num caminho virgem.
+   Codigo certo com corpo de feed e a metade pior do conserto, porque o cache
+   deste hospedeiro guarda CORPO — e e assim que um 404 vira soft 404 aqui. */
+afirma( false !== strpos( $casca, "\t\t\$wp_query->is_feed         = false;\n\t\t\$wp_query->is_comment_feed = false;\n\t\t\$wp_query->set_404();" ),
+	'o desfecho 404 tem de apagar `is_feed` e `is_comment_feed` ANTES do `set_404()`: medido no ar, `set_404()` sozinho devolveu 404 com 917 bytes de RSS no corpo neste WordPress (7.1.5)' );
+afirma( 2 === preg_match_all( '/\$wp_query->is_comment_feed = false;/', $casca ),
+	'as duas marcas saem ANTES e DEPOIS do `set_404()`: ele reinicia as marcas, e apagar so antes deixaria o desfecho na mao do que o `init_query_flags()` faz ou nao faz' );
+
 /* --- a trava do anuncio no <head>, e ela e a outra metade da 9-d ---------- */
 afirma( false !== strpos( $casca, "remove_action( 'wp_head', 'feed_links', 2 );" )
 	&& false !== strpos( $casca, "remove_action( 'wp_head', 'feed_links_extra', 3 );" ),
