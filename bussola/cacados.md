@@ -261,3 +261,23 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 30/11/2026 | chapinha | volume | 60,5 mil/mês (medido em 19/11) |
 | 30/11/2026 | máquina de sorvete | volume | 60,5 mil/mês (medido em 19/11) |
 | 30/11/2026 | cadeira de alimentação | volume | 40,5 mil/mês (medido em 19/11) |
+| 03/12/2026 | starlink (kit e acessórios) | SERP (navegacional: starlink.com com sitelinks, Wikipédia, notícias, IA) | 823 mil tomada; `kit starlink` 3.600 |
+| 03/12/2026 | kindle e leitor de livro digital | SERP (Amazon: produtos patrocinados e a própria marca) | 673 mil tomada |
+| 03/12/2026 | poltrona | SERP (produtos patrocinados, Casas Bahia, MadeiraMadeira) | 165 mil tomada |
+| 03/12/2026 | cômoda | SERP (produtos patrocinados, MadeiraMadeira, Mobly, Casavee) | 165 mil tomada |
+| 03/12/2026 | autoclave | SERP (produtos + equipamento regulado pela Anvisa) | 74 mil tomada |
+| 03/12/2026 | cozinha industrial (fogão, forno, estufa, fritadeira, chapa) | SERP (Dako, Progás, Leroy, lojas + patrocinados) | cluster 86 mil/mês; `fogao industrial` 40,5 mil tomada |
+| 03/12/2026 | máquina de bordar | volume | 22.200/mês → exigiria ≈ R$ 342 por venda em top-3 |
+| 03/12/2026 | máquina de waffle | volume | 33.100/mês → exigiria ≈ R$ 230 por venda |
+| 03/12/2026 | stand up paddle | volume | 14.800/mês → exigiria ≈ R$ 514 por venda |
+| 03/12/2026 | cadeira de barbeiro | volume | 14.800/mês → exigiria ≈ R$ 514 por venda |
+| 03/12/2026 | corte a laser, CNC e plotter de recorte | volume | 38 mil/mês somados → exigiria ≈ R$ 198 por venda |
+| 03/12/2026 | aquecedor solar | volume | 8.100/mês |
+| 03/12/2026 | máquina de tatuagem | volume | 8.100/mês |
+| 03/12/2026 | barraca de teto | volume | 6.600/mês |
+| 03/12/2026 | escapamento de moto | volume | 4.400/mês |
+| 03/12/2026 | carrinho de golfe | volume | 4.400/mês |
+| 03/12/2026 | kit parabólica | volume | 90/mês |
+| 03/12/2026 | expositor refrigerado | volume | 1.900/mês |
+| 03/12/2026 | motocultivador e mini trator | conta (melhor caso, top-3) | 37,7 mil/mês × R$ 182 por venda (ticket mediano R$ 2.599 × 7%, painel) ≈ R$ 9 mil/mês |
+| 03/12/2026 | mini escavadeira | cobertura Shopee | 0 de 10 (só brinquedo) |
