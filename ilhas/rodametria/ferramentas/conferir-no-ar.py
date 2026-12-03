@@ -2036,12 +2036,43 @@ def main():
                    "vazio, a cura nao alcancou o cache; se for a pagina de erro, e SOFT 404"
                    % caminho)
 
-        # E O CONTROLE CONTRA 301 PARA LUGAR NENHUM: feed de URL que nao existe
-        # ja e 404 pelo nucleo e tem de FICAR em 404.
-        cod, _, _ = buscar("/nao-existe-xyz-do-feed/feed/", v=False, seguir=False)
-        afirma(cod == 404,
-               "9-d: o feed de uma URL inexistente respondeu %s e tinha de ficar em 404 — "
-               "um 301 dali para a home daria 200 a um pedido sem destino" % cod)
+        # O FEED DE URL QUE NAO EXISTE, E ESTA COBRANCA DERRUBOU A PREMISSA DA
+        # PROPRIA 9-d, 20 MINUTOS DEPOIS DE ELA SER ESCRITA. A primeira versao
+        # do guarda saia calado aqui, supondo que o nucleo ja respondia 404.
+        # Medido as 16h4xZ de 03/12/2026, depois do desembarque da revisao 164:
+        #
+        #   /nao-existe-xyz-do-feed/      -> 404 (a pagina HTML, correta)
+        #   /nao-existe-xyz-do-feed/feed/ -> **200**, 765 bytes de RSS com
+        #                                    <title>Comentarios sobre </title>
+        #                                    vazio e ZERO item
+        #   /outro-inexistente-999/feed/  -> **200**, igual, e o caminho e livre
+        #
+        # O nucleo marca a consulta como 404 e SERVE O FEED COM 200 POR CIMA,
+        # porque o `template_loader` entrega feed antes de olhar o 404. Isso e um
+        # conjunto ILIMITADO de URLs fracas — pior que as 36 que a 9-d conserta,
+        # porque aquelas sao 36 e estas sao o espaco inteiro de URLs do dominio.
+        #
+        # DOIS CAMINHOS, de proposito: um so nao distingue "esta URL foi
+        # consertada" de "o caminho inteiro foi consertado".
+        for inexistente in ("/nao-existe-xyz-do-feed/", "/outro-inexistente-999-do-portao/"):
+            for sufixo in ("feed/", "feed/atom/", "feed/rdf/"):
+                for quebra, como in ((True, "COM quebra de cache (a origem)"),
+                                     (False, "SEM quebra de cache (como o Google le)")):
+                    pedido = inexistente + sufixo
+                    cod, _, corpo = buscar(pedido, v=quebra, seguir=False)
+                    afirma(cod == 404,
+                           "9-d: %s respondeu %s %s e tinha de ser 404 — o nucleo marca a "
+                           "consulta como 404 e servia o feed com 200 por cima, num conjunto "
+                           "ILIMITADO de URLs" % (pedido, cod, como))
+                    afirma("<rss" not in corpo and "<rdf:RDF" not in corpo
+                           and "<feed" not in corpo,
+                           "9-d: %s respondeu %s mas o CORPO ainda e feed %s — codigo certo com "
+                           "corpo de feed e a metade do conserto, e o cache deste hospedeiro "
+                           "guarda CORPO. Corpo: %r" % (pedido, cod, como, corpo[:120]))
+            cod, _, _ = buscar(inexistente, v=False, seguir=False)
+            afirma(cod == 404,
+                   "9-d: o controle %s respondeu %s e tinha de ser 404 — se a pagina HTML "
+                   "deixou de ser 404, a afirmacao de cima mede outra coisa" % (inexistente, cod))
 
         # E A OUTRA METADE DA CURA, no HTML servido: a pagina para de ANUNCIAR
         # o feed que ela nao serve. Esta afirmacao e separada da de cima porque

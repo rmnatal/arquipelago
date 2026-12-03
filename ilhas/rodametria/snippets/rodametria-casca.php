@@ -3185,21 +3185,57 @@ function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem, $posts,
 		return '';
 	}
 
-	/* Quem ja e 404 nao vira 404 de novo, e ESTA LINHA SUBIU em 03/12/2026 as
-	   16h2xZ, acima do feed, porque agora ha um motivo que REDIRECIONA feed:
-	   `/nao-existe-xyz/feed/` e 404 pelo nucleo e um 301 dali para a home seria
-	   dar 200 a um pedido que nao tem destino. `/nao-existe-xyz/?paged=2` sai
-	   pela mesma linha e pelo mesmo motivo. Subir a linha nao troca veredito
-	   nenhum de antes: consulta em 404 passava e continua passando. */
-	if ( $consulta->is_404() ) {
-		return '';
-	}
-
-	/* O FEED, pela 9-d. Feed COM o que sindicar passa INTACTO — e e por isso
-	   que a condicao esta na sindicacao e nao no `is_feed()`. */
+	/* O FEED, pela 9-d, E ELE VEM ANTES DO `is_404()` POR MEDICAO — E A MEDICAO
+	   DESMENTIU A PRIMEIRA VERSAO DESTE GUARDA, escrita 20 minutos antes nesta
+	   mesma passada.
+	 *
+	 * O QUE EU SUPUS as 16h2xZ, e estava escrito como se fosse medido:
+	 * *"`/nao-existe-xyz/feed/` e 404 pelo nucleo, e um 301 dali para a home
+	 * seria dar 200 a um pedido que nao tem destino"*. Por isso a linha do
+	 * `is_404()` foi posta ACIMA do feed, e o mundo R do portao cobrava que
+	 * aquela URL PASSASSE.
+	 *
+	 * O QUE O AR RESPONDEU as 16h4xZ, depois do desembarque da revisao 164, e
+	 * quem perguntou foi o portao de ar desta mesma passada:
+	 *
+	 *   `/nao-existe-xyz-do-feed/`      -> **404** (a pagina HTML, correta)
+	 *   `/nao-existe-xyz-do-feed/feed/` -> **200**, 765 bytes de RSS com
+	 *                                      `<title>Comentarios sobre </title>`
+	 *                                      VAZIO e ZERO item
+	 *   `/outro-inexistente-999/feed/`  -> **200**, igual — e o caminho e livre
+	 *
+	 * **Logo o nucleo marca a consulta como 404 E SERVE O FEED COM 200 POR
+	 * CIMA**, porque o `template_loader` entrega feed antes de olhar o 404. A
+	 * minha linha do `is_404()` fazia o guarda sair calado exatamente ali, e o
+	 * desfecho era um conjunto ILIMITADO de feeds vazios em 200 — pior do que
+	 * as 36 URLs que esta secao foi escrita para consertar, porque aquelas sao
+	 * 36 e estas sao o espaco inteiro de URLs do dominio.
+	 *
+	 * E o desfecho CERTO aqui nao e 301: um 301 de `/nao-existe/feed/` para a
+	 * pagina sem o feed seria 301 para um 404, e um 301 para a HOME e o que o
+	 * Google chama de soft 404 por redirecionamento. O desfecho e o **404 que
+	 * a propria consulta ja diz ser** — o mesmo que `/nao-existe-xyz-do-feed/`
+	 * serve hoje, medido em 404 no ar com e sem quebra de cache. O que este
+	 * guarda faz e impedir que o feed seja servido POR CIMA desse 404:
+	 * `set_404()` do nucleo reinicia as marcas da consulta, `is_feed` entre
+	 * elas, e ai o `template_loader` entrega a pagina de erro da ilha.
+	 *
+	 * Feed COM o que sindicar passa INTACTO — e e por isso que a condicao de
+	 * baixo esta na sindicacao e nao no `is_feed()`. */
 	if ( $consulta->is_feed() ) {
+		if ( $consulta->is_404() ) {
+			return 'feed de url que nao existe';
+		}
+
 		return rodametria_casca_feed_sem_sindicacao( $posts, $comentarios )
 			? 'feed sem sindicacao' : '';
+	}
+
+	/* Quem ja e 404 nao vira 404 de novo. `/nao-existe-xyz/?paged=2` chega aqui
+	   assim, e sai por esta linha: o 404 do nucleo esta certo e redirecionar
+	   para `/nao-existe-xyz/` seria 301 para outro 404. */
+	if ( $consulta->is_404() ) {
+		return '';
 	}
 
 	/* Busca interna ja nasce `noindex` pelo nucleo (medido em 03/12:
@@ -3286,6 +3322,18 @@ function rodametria_casca_acao_da_url_fraca( $motivo ) {
 	 * singular -> o permalink DELA; feed global ou de comentarios -> a home. */
 	if ( 'feed sem sindicacao' === $motivo ) {
 		return 'redirecionar para a pagina do feed';
+	}
+	/* E O FEED DE URL QUE NAO EXISTE FICA NO 404 QUE A CONSULTA JA E, com o
+	   feed deixando de ser servido por cima dele. Este desfecho e `404` e NAO
+	   redirecionamento, e isto nao contradiz o achado das 11h1xZ: ali o nucleo
+	   servia 200 e o guarda inventava um 404, que o cache converteu em soft
+	   404. Aqui o 404 e do PROPRIO nucleo — `is_404()` ja e verdadeiro — e a
+	   URL gemea sem `/feed/` serve esse mesmo 404 no ar hoje, medido com e sem
+	   quebra de cache. Redirecionar seria pior nas duas saidas possiveis: para
+	   a pagina da um 301 para um 404, e para a home da o que o Google chama de
+	   soft 404 por redirecionamento, num conjunto ilimitado de URLs. */
+	if ( 'feed de url que nao existe' === $motivo ) {
+		return '404';
 	}
 	/* A PAGINACAO REDIRECIONA PARA SI SEM A PAGINACAO, E ISTO SUBSTITUI O `404`
 	   QUE ESTAVA AQUI ATE AS 13h4xZ DE 03/12/2026 — trocado por MEDICAO, e a

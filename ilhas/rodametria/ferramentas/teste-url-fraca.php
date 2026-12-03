@@ -55,8 +55,12 @@
  *      medicao: nao 404 (soft 404 do cache), nao a home (o sinal das 10 copias
  *      consolida na pagina DELAS) e nao "para si sem a paginacao" (que devolve
  *      a propria URL fraca)
- *   R. feed que JA e 404 pelo nucleo               -> PASSA (`/nao-existe/feed/`
- *      nao pode virar 301 para a home: 200 para pedido sem destino)
+ *   R. feed de URL que NAO EXISTE                  -> 404 `feed de url que nao
+ *      existe`. **Este mundo cobrava o CONTRARIO ate as 16h4xZ de 03/12/2026**,
+ *      com a premissa suposta de que o nucleo ja respondia 404 ali. O portao de
+ *      ar mediu: `/nao-existe-xyz-do-feed/` da 404 e
+ *      `/nao-existe-xyz-do-feed/feed/` dava **200** com RSS vazio, para
+ *      QUALQUER caminho. O nucleo marca 404 e serve o feed por cima.
  *   H. busca interna                               -> PASSA (ja nasce
  *      `noindex` pelo nucleo, medido em 03/12 em `/?s=patinete`)
  *   I. consulta que ja e 404                       -> PASSA (nao se 404 duas
@@ -137,6 +141,16 @@ $MUTACOES = array(
 		'de'    => "	return 0 === (int) \$posts && 0 === (int) \$comentarios;",
 		'para'  => "	return 0 <= (int) \$posts && 0 <= (int) \$comentarios;",
 		'o_que' => 'TODO feed viraria 301, inclusive o do dia em que o bloco 5 publicar o primeiro guia — a trava deixaria de ser curadoria e passaria a ser censura (mundo O)',
+	),
+	'M16' => array(
+		'de'    => "		if ( \$consulta->is_404() ) {\n\t\t\treturn 'feed de url que nao existe';\n\t\t}",
+		'para'  => "		if ( false ) {\n\t\t\treturn 'feed de url que nao existe';\n\t\t}",
+		'o_que' => 'o feed de QUALQUER caminho inexistente voltaria a servir 200 com RSS vazio — conjunto ILIMITADO de URLs fracas, medido no ar em 03/12 as 16h4xZ (mundo R)',
+	),
+	'M17' => array(
+		'de'    => "	if ( 'feed de url que nao existe' === \$motivo ) {\n\t\treturn '404';\n\t}",
+		'para'  => "	if ( 'feed de url que nao existe' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}",
+		'o_que' => 'um conjunto ilimitado de URLs inexistentes passaria a redirecionar para a HOME, que e o que o Google chama de soft 404 por redirecionamento (mundo R)',
 	),
 	'M15' => array(
 		'de'    => "	if ( 'feed sem sindicacao' === \$motivo ) {\n\t\treturn 'redirecionar para a pagina do feed';\n\t}",
@@ -405,17 +419,42 @@ afirma( 'redirecionar' !== $acao_feed,
 	'MUNDO Q: `redirecionar` manda para a HOME, e `/veiculos/moto-eletrica/feed/rdf/` carrega o corpo DAQUELA pagina — o sinal consolida nela, nunca na home' );
 afirma( 'redirecionar para si sem a paginacao' !== $acao_feed,
 	'MUNDO Q: tirar a paginacao de `/veiculos/feed/` devolve `/veiculos/feed/`, que e a propria URL fraca de volta — o defeito que a M10 cobra no arquivo vazio' );
-afirma( 3 === count( array_unique( array(
+afirma( 4 === count( array_unique( array(
 		rodametria_casca_acao_da_url_fraca( 'arquivo vazio' ),
 		rodametria_casca_acao_da_url_fraca( 'paginacao inexistente' ),
+		rodametria_casca_acao_da_url_fraca( 'feed de url que nao existe' ),
 		$acao_feed ) ) ),
-	'MUNDO Q: os TRES motivos tem de ter TRES acoes diferentes — e a trava contra alguem "simplificar" os tres num desfecho so' );
+	'MUNDO Q: os QUATRO motivos tem de ter QUATRO acoes diferentes — e a trava contra alguem "simplificar" os quatro num desfecho so' );
 
-/* --- MUNDO R: A ORDEM DO 404 VEM ANTES DO FEED ---------------------------- */
+/* --- MUNDO R: O FEED DE URL QUE NAO EXISTE, E ELE E A CORRECAO DA PROPRIA
+   9-d, 20 MINUTOS DEPOIS DE ELA SER ESCRITA --------------------------------
+   A primeira versao deste mundo cobrava que `/nao-existe-xyz/feed/` PASSASSE,
+   com a justificativa de que "ja e 404 pelo nucleo". **A premissa era suposta e
+   o ar a desmentiu**, e quem perguntou foi o portao de ar desta mesma passada,
+   as 16h4xZ, depois do desembarque da revisao 164:
+
+     `/nao-existe-xyz-do-feed/`      -> 404 (a pagina HTML, correta)
+     `/nao-existe-xyz-do-feed/feed/` -> **200**, 765 bytes de RSS com
+                                        `<title>Comentarios sobre </title>`
+                                        vazio e ZERO item
+     `/outro-inexistente-999/feed/`  -> **200**, igual, e o caminho e livre
+
+   O nucleo marca a consulta como 404 e SERVE O FEED COM 200 POR CIMA, porque o
+   `template_loader` entrega feed antes de olhar o 404. Logo a linha do
+   `is_404()` acima do feed fazia o guarda sair calado num conjunto ILIMITADO de
+   feeds vazios em 200 — pior que as 36 URLs que a 9-d conserta, porque aquelas
+   sao 36 e estas sao o espaco inteiro de URLs do dominio. */
 $feed_morto = new ConsultaFabricada( array( 'feed' => true, '404' => true ) );
 $feed_morto->post_count = 0;
-afirma( '' === veredito( $feed_morto, 0, 0, 0, 0 ),
-	'MUNDO R: `/nao-existe-xyz/feed/` ja e 404 pelo nucleo e tem de PASSAR — um 301 dali para a home daria 200 a um pedido sem destino, e a linha do `is_404` subiu acima do feed em 03/12 exatamente por isso' );
+afirma( 'feed de url que nao existe' === veredito( $feed_morto, 0, 0, 0, 0 ),
+	'MUNDO R: `/nao-existe-xyz/feed/` tem de parar de servir feed — o nucleo ja diz 404 e servia 200 por cima, num conjunto ILIMITADO de URLs' );
+afirma( '404' === rodametria_casca_acao_da_url_fraca( 'feed de url que nao existe' ),
+	'MUNDO R: o desfecho e o 404 que a consulta JA e, nunca redirecionamento — para a pagina daria 301 para um 404, e para a home daria soft 404 por redirecionamento num conjunto ilimitado de URLs' );
+afirma( 'feed de url que nao existe' === veredito( $feed_morto, 0, 0, 40, 7 ),
+	'MUNDO R: a URL que nao existe nao passa a existir porque a ilha ganhou post e comentario — este veredito e INDEPENDENTE das duas contas, e e por isso que ele vem antes delas' );
+$nao_feed_morto = new ConsultaFabricada( array( '404' => true ) );
+afirma( '' === veredito( $nao_feed_morto, 5, 0, 0, 0 ),
+	'MUNDO R: consulta em 404 que NAO e feed continua passando — `/nao-existe-xyz/?paged=2` sai por aquela linha, e mover o feed para cima dela nao podia trocar esse veredito (mundo I)' );
 
 /* --- a trava do anuncio no <head>, e ela e a outra metade da 9-d ---------- */
 afirma( false !== strpos( $casca, "remove_action( 'wp_head', 'feed_links', 2 );" )
