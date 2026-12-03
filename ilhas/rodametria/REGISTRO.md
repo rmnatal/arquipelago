@@ -142,7 +142,7 @@ não trocar o destino certo do núcleo por um redirecionamento escrito à mão q
 **mundo L** no portão (4 afirmações) e a mutação **M7** — que reprova quem "simplificar" os dois motivos
 num desfecho só. **É a trava contra esta exata passada ser desfeita por alguém que a ache redundante.**
 
-### AS DUAS TRAVAS, E A SEGUNDA É A LIÇÃO DA SEÇÃO 29 COM O SINAL TROCADO### AS DUAS TRAVAS, E A SEGUNDA É A LIÇÃO DA SEÇÃO 29 COM O SINAL TROCADO
+### AS DUAS TRAVAS, E A SEGUNDA É A LIÇÃO DA SEÇÃO 29 COM O SINAL TROCADO
 
 **`ferramentas/teste-url-fraca.php` — 43 afirmações, 7 mutações cobradas, 0 falha.** Ele mede a função
 **pura** `rodametria_casca_curar_url_fraca` sobre consultas fabricadas, sem WordPress e sem rede: o que
