@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.37.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.37.1' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -2867,6 +2867,32 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provedor, $nome ) {
  * Feed vazio nao e copia de pagina, nao disputa canonica com ninguem e matar
  * feed e decisao de produto, nao conserto de indexacao. Fica medido aqui para
  * a proxima execucao nao o redescobrir como novidade.
+ *
+ * O QUE ACONTECE DE VERDADE NA PAGINACAO, MEDIDO NO AR AS 10h4xZ DE 03/12/2026,
+ * E NAO FOI O QUE ESTA SECAO PREVIU — fica escrito porque previsao corrigida por
+ * medicao e o unico tipo de previsao que vale guardar:
+ *
+ *   `/page/N/`          -> **301** para `/`            (e nao 404)
+ *   `/veiculos/page/N/` -> **301** para `/veiculos/`   (e nao 404)
+ *   `/category/uncategorized/`, `/author/<login>/`, `/?author=1` -> **404**
+ *
+ * A CAUSA, e ela e de ordem de prioridade: este guarda roda em
+ * `template_redirect` na prioridade **1** e marca a consulta como 404; o
+ * `redirect_canonical` do nucleo roda na **10**, ve o 404 e responde **301 para
+ * a pagina sem a paginacao**. O arquivo vazio nao tem para onde ir, entao ele
+ * fica em 404 mesmo.
+ *
+ * E ISTO FICA ASSIM DE PROPOSITO, em vez de ser forcado a 404: 301 para a
+ * pagina de verdade CONSOLIDA o sinal na pagina certa, e 404 so o descarta. O
+ * desfecho medido e melhor do que o pretendido, e forcar o 404 agora seria
+ * trocar o melhor pelo previsto. O controle que fecha a afirmacao: as mesmas
+ * URLs serviam **200 com corpo de copia** antes da casca 1.37.0.
+ *
+ * O portao de ar cobra o **destino** do 301, nao so o codigo — redirecionamento
+ * para o lugar errado tambem responde 301 — e cobra que o destino termine em
+ * 200. A funcao pura daqui continua devolvendo `paginacao inexistente`, que e a
+ * DECISAO; o 301 e o que o nucleo faz com ela, e as duas coisas sao medidas em
+ * lugares diferentes de proposito.
  *
  * O QUE ESTA SECAO NAO CONSERTA, pre-registrado para nao virar surpresa: a
  * canonica errada da home paginada deixa de ser servida porque a URL passa a

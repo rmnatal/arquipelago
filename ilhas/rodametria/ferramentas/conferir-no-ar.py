@@ -1793,10 +1793,41 @@ def main():
            "404 das URLs fracas e indistinguivel da porta de entrada no chao")
 
     if tem_trava:
+        # A PAGINACAO SAI EM 301 PARA A PROPRIA PAGINA, E NAO EM 404 — MEDIDO NO
+        # AR EM 03/12/2026 as 10h4xZ, E NAO FOI O QUE A 9-c PREVIU.
+        #
+        # O guarda da 9-c roda em `template_redirect` na prioridade 1 e marca a
+        # consulta como 404. O `redirect_canonical` do WordPress roda na 10, ve
+        # o 404 e responde **301 para a pagina sem a paginacao**: `/page/2/` ->
+        # `/` e `/veiculos/page/99/` -> `/veiculos/`. Medido com controle: as
+        # mesmas URLs serviam **200** com corpo de copia antes da casca 1.37.0.
+        #
+        # ISTO FICA ASSIM DE PROPOSITO, e e melhor do que o 404 que a 9-c
+        # pretendia: 301 para a pagina de verdade CONSOLIDA o sinal na pagina
+        # certa, enquanto 404 so o descarta. E a afirmacao daqui e MAIS FORTE
+        # que a de codigo: ela cobra PARA ONDE a URL vai, nao so que ela saiu
+        # de 200 — redirecionamento para o lugar errado tambem responde 301.
+        for caminho, destino, oque in (
+            ("/page/2/", "/", "a copia da home paginada, que canonicalizava para `/2/` (404)"),
+            ("/page/99/", "/", "a mesma copia com N arbitrario — o conjunto nao tem teto"),
+            ("/veiculos/page/2/", "/veiculos/", "a paginacao de uma pagina filha, que nada pagina"),
+            ("/veiculos/page/99/", "/veiculos/", "a mesma, com N arbitrario"),
+        ):
+            cod, _, corpo = buscar(caminho, v=False, seguir=False)
+            alvo = DOMINIO + destino
+            afirma(cod == 301,
+                   "9-c: %s respondeu %s e tinha de ser 301 — %s" % (caminho, cod, oque))
+            afirma(("LOCATION: %s" % alvo) in corpo,
+                   "9-c: %s redirecionou para fora de %r — 301 para o lugar errado tambem e 301. Corpo: %r"
+                   % (caminho, alvo, corpo[:120]))
+            cod_final, _, _ = buscar(destino, v=False)
+            afirma(cod_final == 200,
+                   "9-c: o destino %s do redirecionamento de %s respondeu %s — corrente que nao termina em 200 e pior que a copia"
+                   % (destino, caminho, cod_final))
+
+        # O ARQUIVO VAZIO SAI EM 404 DE VERDADE: nao ha pagina para onde
+        # consolidar, e e por isso que os dois desfechos sao diferentes.
         for caminho, oque in (
-            ("/page/2/", "a copia da home paginada, que canonicalizava para `/2/` (404)"),
-            ("/page/99/", "a mesma copia com N arbitrario — o conjunto nao tem teto"),
-            ("/veiculos/page/2/", "a paginacao de uma pagina filha, que nada pagina"),
             ("/category/uncategorized/", "a categoria de fabrica, ZERO post, slug em ingles"),
             ("/author/rodametria_gestor/", "o arquivo de autor, que PUBLICAVA o login da conta"),
             ("/?author=1", "o mesmo arquivo de autor pela forma com parametro"),
