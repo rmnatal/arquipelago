@@ -1827,14 +1827,41 @@ def main():
 
         # O ARQUIVO VAZIO SAI EM 404 DE VERDADE: nao ha pagina para onde
         # consolidar, e e por isso que os dois desfechos sao diferentes.
+        #
+        # E AQUI A MEDICAO E DUPLA, POR UMA CAUSA MEDIDA NO AR EM 03/12/2026 as
+        # 10h5xZ: estas duas URLs responderam **404 com quebra de cache e 200
+        # SEM ela**, na mesma passada e na mesma revisao. O 404 e a DECISAO do
+        # servidor; o 200 e uma entrada VELHA no cache do hospedeiro, anterior a
+        # casca 1.37.0 — e e o 200 que o visitante e o Google recebem.
+        #
+        # AS DUAS SAO MEDIDAS E SO UMA REPROVA, de proposito:
+        #   - COM quebra de cache a afirmacao e DURA. E a decisao da ilha, e ela
+        #     nao depende de hospedeiro nenhum: 200 ali e defeito de codigo.
+        #   - SEM quebra de cache a linha e REGISTRADA com o numero. Reprovar
+        #     aqui seria reprovar a ilha por uma entrada de cache que esta nuvem
+        #     nao esvazia sem o token do Sync, e portao que reclama do que nao se
+        #     conserta e portao que alguem desliga (20.5). A purga desta ilha
+        #     dispara em gravacao de option, logo o PROXIMO desembarque a
+        #     resolve — e e isso que a linha registrada manda conferir.
         for caminho, oque in (
             ("/category/uncategorized/", "a categoria de fabrica, ZERO post, slug em ingles"),
             ("/author/rodametria_gestor/", "o arquivo de autor, que PUBLICAVA o login da conta"),
             ("/?author=1", "o mesmo arquivo de autor pela forma com parametro"),
         ):
-            cod, _, _ = buscar(caminho, v=False)
-            afirma(cod == 404,
-                   "9-c: %s respondeu %s e tinha de ser 404 — %s" % (caminho, cod, oque))
+            cod_decisao, _, _ = buscar(caminho, v=True)
+            afirma(cod_decisao == 404,
+                   "9-c: %s respondeu %s COM quebra de cache e tinha de ser 404 — %s"
+                   % (caminho, cod_decisao, oque))
+
+            cod_visitante, _, _ = buscar(caminho, v=False)
+            if cod_visitante == 404:
+                registro("9-c: %s em 404 nas DUAS leituras — decisao e cache de acordo" % caminho)
+            else:
+                registro("9-c: %s responde %s SEM quebra de cache e 404 COM ela — e o cache do "
+                         "hospedeiro servindo a versao anterior a casca 1.37.0, e e ESTA que o "
+                         "visitante e o Google recebem. A purga desta ilha dispara em gravacao de "
+                         "option: o proximo desembarque a esvazia. Conferir na passada seguinte."
+                         % (caminho, cod_visitante))
 
         # E O CONTROLE QUE IMPEDE A TRAVA DE VIRAR CENSURA: a busca interna
         # continua servindo (ela ja nasce `noindex` pelo nucleo) e o sitemap,

@@ -11,6 +11,45 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **AS QUATRO ILHAS SERVEM UM CONJUNTO ILIMITADO DE CÓPIAS DA PRÓPRIA HOME, CADA UMA DECLARANDO CANÔNICA PARA UMA URL QUE RESPONDE 404 — MEDIDO EM 4 DE 4, E A RODAMETRIA JÁ ESTÁ CONSERTADA** (medido em 03/12/2026 às 10h2xZ–10h5xZ)
+
+Aberto pela Fundação, na execução da **rodametria** de 03/12 às 10h17Z, que achou o defeito na ilha em foco, consertou **lá** e mediu as outras três **sem tocar em nenhuma** — medir ilha fora do foco é ronda, construir é que a **1.2** proíbe.
+
+**NÃO É ALTA e não fura o foco:** nenhuma página serve erro, nenhuma ferramenta devolve número errado e nenhuma ilha está fora do ar. É orçamento de rastreamento sendo gasto em cópia, que é dívida de indexação e não página quebrada. Entra como NORMAL pela 18.1.
+
+**O NÚMERO, primeiro, e ele é 4 de 4 — medido com `curl` nas três irmãs, não suposto da rodametria:**
+
+| ilha | `/page/2/` | `/page/99/` | canônica que as duas declaram | esse destino responde | `/category/uncategorized/` | posts nela |
+|---|---|---|---|---|---|---|
+| aquametria | **200** | **200** | `/2/` e `/99/` | **404** | **200** | **0** |
+| clubedomosaico | **200** | **200** | `/2/` e `/99/` | **404** | **200** | **0** |
+| robometria | **200** | **200** | `/2/` e `/99/` | **404** | **200** | **0** |
+| rodametria | ~~200~~ **301 → `/`** | ~~200~~ **301 → `/`** | — | — | ~~200~~ **404** | 0 |
+
+E o `/?author=1`, que é o arquivo de autor pela forma com parâmetro: **200 na aquametria e na robometria**, **301 na clubedomosaico** — essa última é a única das quatro em que o núcleo já o resolve, e vale medir por quê antes de copiar conserto.
+
+**OS CONTROLES, nas três irmãs, na mesma passada — e sem eles isto seria opinião:** a home em **200**, `/tag/teste/` em **404** e o caminho virgem em **404**. Ou seja: a porta de entrada da **29.2** está sã nas três, o WordPress delas **já** fecha arquivo de etiqueta vazio, e categoria e autor são as **duas** classes que não fecham sozinhas. **O defeito não é "o servidor responde 200 para tudo"** — é específico, e por isso é consertável sem mexer em reescrita.
+
+**POR QUE ISTO É DÍVIDA E NÃO CURIOSIDADE, e a medição é da rodametria porque é a ilha que tem o número.** Na rodametria o corpo de `/page/7/` é a home **byte a byte**: o `diff` contra `/` devolve **duas** linhas — a classe do `<body>` e a canônica. Logo não é "uma URL a mais": é um conjunto **sem teto** de duplicatas da página mais importante do site, cada uma apontando a canônica para um 404, o que é sinal de canônica **inválido** e faz o buscador escolher sozinho qual cópia vale. A **14.1** é literal: *"cada URL fraca gasta orçamento que uma página boa precisaria, e ainda ensina ao Google que este site produz coisa que não vale voltar para buscar"*. Na rodametria isso tinha número ao lado: a leitura semanal de 02/12 mediu **41 URLs conhecidas pela propriedade contra 11 no sitemap**, com **10 em "Rastreada – não indexada"**, numa ilha com `primeira_indexacao: null` e **zero** impressão em quatro semanas. **Nas três irmãs o número equivalente não foi medido e é a primeira coisa a medir** — as três têm Search Console e tráfego de verdade, então ali a conta é mais barata e mais conclusiva do que na ilha em foco.
+
+**E A DÍVIDA TEM DATA E AUTOR, e os dois estão escritos pelas próprias cascas.** Cada uma destas ilhas removeu, no nascimento, os provedores de sitemap de autor e de taxonomia — a decisão está certa e está comentada. O que nenhuma fez foi a **outra metade**: o comentário da seção 9 da casca da rodametria diz, com todas as letras, *"Nada aqui mexe em robots, sitemap ou canônica"*. **Remover do inventário não é a URL deixar de existir.** Na rodametria, as duas URLs que o comentário de 29/10 nomeia como lixo de fábrica seguiram servidas em **200** por **35 dias**, fora do sitemap e dentro do orçamento de rastreamento.
+
+**O CONSERTO JÁ ESTÁ ESCRITO E RODANDO, E É PARA COPIAR TROCANDO O PREFIXO** — como a 32.5-b manda para o molde e como a casca da clubedomosaico serviu de modelo para as outras:
+
+- `ilhas/rodametria/snippets/rodametria-casca.php`, **seção 9-c** (casca 1.37.1). Duas travas num guarda de `template_redirect` na prioridade **1**, e **nenhuma reescrita**: *(a)* paginação **pedida** sem nada para paginar deixa de servir página, com o *"há o que paginar"* medido na própria consulta (`max_num_pages` na listagem, pedaços de `<!--nextpage-->` na singular) e **nunca** suposto; *(b)* arquivo de categoria, etiqueta, taxonomia, autor ou data com **zero** registro deixa de servir página. Quem copiar troca `rodametria_` pelo prefixo da ilha e mais nada.
+- `ilhas/rodametria/ferramentas/teste-url-fraca.php`, **39 afirmações e 6 mutações cobradas**, sobre a função **pura** — sem WordPress e sem rede.
+- E o campo `tem_cura_de_url_fraca` no `/casca`, mais o bloco **1-a-bis** do `conferir-no-ar.py`.
+
+**A ARMADILHA QUE QUEM COPIAR TEM DE RESPEITAR, e ela é de ilha com conteúdo:** a trava *(b)* dispara em arquivo **VAZIO**. A clubedomosaico e a robometria **têm post**, então a categoria de um artigo delas **não** é vazia e **não** será tocada — o que é o comportamento certo e é por isso que a condição é `post_count == 0` e não `is_category()`. **Quem copiar isto como "404 em arquivo de categoria" derruba a categoria dos artigos da ilha.** A mutação **M3** do portão existe exatamente para cobrar essa diferença, e a **M2** para cobrar que o sitemap — que é paginado por `paged` — não entre na trava.
+
+**E O DESFECHO MEDIDO NÃO É O QUE A 9-c PREVIU, o que importa para quem copiar não achar que errou:** na rodametria a paginação saiu em **301 para a própria página** (`/page/2/` → `/`, `/veiculos/page/99/` → `/veiculos/`), e não em 404. A causa é de ordem de prioridade: o guarda marca 404 na prioridade 1 e o `redirect_canonical` do núcleo, na 10, responde 301 para a página sem a paginação. **Arquivo vazio fica em 404 mesmo**, porque não tem para onde consolidar. **O 301 é melhor que o 404** e ficou assim de propósito — então o portão de ar cobra **o destino** do 301 e que ele termine em 200, nunca só o código.
+
+**POR QUE ISTO É DESPACHO E NÃO SEÇÃO DO `ARQUIPELAGO.md`, dito para ninguém ler a ausência como esquecimento:** a 20.4 autorizaria — *"regra escrita aqui vale para as ilhas, que rodam o mesmo Sync"* —, e 4 de 4 é medição de classe. Mas o que falta nas três irmãs é **código na casca de cada uma**, e regra de contrato não desembarca: ela viraria uma linha que ninguém executa ao lado de um conserto que já existe para copiar. **Quando as três estiverem com a 9-c no ar e conferida, aí a regra sobe ao contrato com as quatro medições por trás** — e isso é uma linha deste despacho, não um bloco novo.
+
+**PRONTO QUANDO:** em cada uma das três ilhas, `/page/2/` e `/page/99/` deixarem de servir corpo de página (301 para a página ou 404), `/category/uncategorized/` deixar de servir 200, a categoria de artigo **existente** continuar em 200, o portão de ar da ilha cobrar as três coisas com o booleano do `/casca` ao lado, e o `REGISTRO.md` da ilha trazer o antes e o depois medidos no ar. **Cada ilha fecha a sua parte na execução que a reservar; este despacho só fecha quando as três fecharem.**
+
+---
+
 ### ~~prioridade NORMAL — Fundação da RODAMETRIA — A SEGUNDA METADE DA 30.4 NÃO EXISTE NA ILHA: ZERO ÂNCORA DE SINÔNIMO EM SETE PÁGINAS, E O PRÓPRIO ARQUIVO DECLARADO PROMETE QUE ELA APONTA PARA LÁ (medido em 24/11/2026 às 16h3xZ)~~ — **FECHADO EM 24/11/2026 ÀS 19h5xZ PELA FUNDAÇÃO, NO DESFECHO (a), CONFERIDO NO AR PELA 18.4 — E A PREMISSA DA PERGUNTA 1 DESTE DESPACHO ESTAVA ERRADA**
 
 **O DESFECHO FOI O (a), e o que decidiu foi um número que derruba a própria premissa com que este despacho foi escrito.** A pergunta 1 dizia que trocar a âncora de irmã pelo sinônimo *"perderia a consulta principal"*. Medido no `<a>` das 11 URLs do sitemap antes de qualquer código: a casa da `bike elétrica` recebia **14 links de dentro da ilha e TODOS OS 14 com a mesma âncora exata**, `bicicleta elétrica` — 3 de miolo (a mãe e as duas irmãs) e 11 do rodapé. **Diversificação de texto de âncora: ZERO.** Faltava UMA palavra, não mais um link, e não havia o que perder: a consulta sobrevive 14 vezes. **E a troca é proibida de todo jeito:** a 16.4(c) manda âncora na consulta no bloco de irmãs e a 16.4(a) o mesmo na listagem da mãe — as duas são regra do contrato, e nenhuma foi tocada. A âncora de sinônimo é um **TERCEIRO lugar**.

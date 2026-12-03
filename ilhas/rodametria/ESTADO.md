@@ -86,13 +86,13 @@ ultima_execucao: 2026-12-02T19:45Z   # A CABECA DE 823 MIL BUSCAS/MES AFIRMAVA N
                          # seguidas entregando no ar, a primeira vez desde 30/11.
                          # A HORA DESTE CAMPO SAI DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-03T10:30Z   # RESERVA desta execucao, escrita ANTES do trabalho (passo 5 da
+executando_desde: 2026-12-03T10:52Z   # RESERVA desta execucao, escrita ANTES do trabalho (passo 5 da
                          # secao 1 / passo 2 da 1.2). O campo vinha `null`, que pela 1.1 ja prova
                          # que nenhum bloco da Fundacao estava vivo — nao havia reserva vencida
                          # para o git desempatar. A hora saiu do `date -u` na MESMA linha de
                          # comando que grava o campo, nunca digitada. RENOVADA pela 1.1 porque o
                          # bloco passou de 40 minutos: a reserva entrou as 10h17Z e esta linha foi
-                         # reescrita as 10:30Z. Comentario da reserva anterior substituido
+                         # reescrita as 10h30Z e de novo as 10:52Z (duas renovacoes). Comentario da reserva anterior substituido
                          # INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-02   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em
                              # TODA execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas
