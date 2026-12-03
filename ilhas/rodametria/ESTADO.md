@@ -35,12 +35,9 @@ ultima_execucao: 2026-12-03T14:16Z   # A MESMA PAGINACAO PELA FORMA DE QUERY SER
                          # NUCLEO, que trata o caminho e nao a query — desfecho que depende da FORMA
                          # da URL e a 20.7 em traje de URL. A HORA DESTE CAMPO SAI DO `date -u`,
                          # nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 13h18Z, aceita de PRIMEIRA, e RENOVADA UMA vez pela 1.1 (13h33Z) porque o
-                         # bloco passou de 40 minutos: foram DOIS desembarques e duas esperas de cron
-                         # de 30 minutos, e a segunda espera existiu porque a medicao no ar derrubou a
-                         # causa do primeiro conserto. Comentario da reserva substituido INTEIRO, RABO
-                         # INCLUIDO (20.7).
+executando_desde: 2026-12-03T16:17Z   # RESERVA desta execucao (passo 5 da secao 1), ilha em FOCO pela
+                         # 1.2. Hora do `date -u` na mesma linha de comando que a gravou, nunca
+                         # digitada. Comentario anterior substituido INTEIRO, rabo incluido (20.7).
 rede: aberta em 2026-12-03   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em TODA
                              # execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas com
                              # quebra de cache as 13h18Z desta passada, e o canal pedido DIRETO no
