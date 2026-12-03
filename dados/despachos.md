@@ -78,6 +78,18 @@ novo. Enquanto isso não existir, o portão de ar cobra o 404 da **origem** (com
 quebra de cache) e **registra** a leitura sem quebra com esta causa ao lado, em
 vez de reprovar por algo que a hospedagem impede.
 
+> **ACRÉSCIMO DE 03/12/2026 ÀS 19h2xZ–20hxxZ, PELA MESMA EXECUÇÃO QUE ABRIU ESTE DESPACHO TRÊS HORAS ANTES — E ELE NÃO MUDA O GESTO NEM O "PRONTO QUANDO": MUDA O TAMANHO DO CUSTO, QUE ESTAVA MEDIDO PELA METADE.**
+>
+> **O QUE FALTAVA MEDIR, e é uma leitura só:** o parágrafo de abertura deste despacho diz que o que se perde é *"orçamento de rastreamento e uma linha no balde Soft 404 — dívida de indexação, não página quebrada"*. **Isso vale se o corpo do erro disser `noindex`. Ele não dizia.** Medido às 19h2xZ num caminho **virgem** (`/sonda-404-corpo-<agora>/`): **404**, **73.665 bytes**, `<title>Página não encontrada – Rodametria</title>`, **sem canônica** (correto) e com um **único** `<meta name="robots">`, dizendo `max-image-preview:large`. **Nenhum `noindex`.**
+>
+> **Logo o que o Google recebia na segunda leitura não era um soft 404: era uma página 200 INDEXÁVEL de 73.665 bytes, idêntica byte a byte em toda URL que não existe** — e o espaço das URLs que não existem não tem teto. É a mesma família das 10 cópias da home que a 9-c matou nesta ilha hoje de manhã, um andar mais fundo.
+>
+> **E ESSA METADE SE CONSERTA DO REPOSITÓRIO — está consertada nesta ilha, na casca 1.41.0, revisão 169, seção 9-e.** O corpo do erro passa a sair `noindex, follow` (`follow` porque a página de erro serve o menu inteiro, e `nofollow` ali desperdiçaria os únicos links bons dela), pela função pura `rodametria_casca_robots_do_erro()` no filtro `wp_robots` com `is_404()`. O mecanismo é o próprio defeito virado do avesso: **o cache guarda o CORPO**, então o corpo é o único lugar onde a decisão de indexação atravessa o cache. O `/casca` passa a servir `tem_noindex_no_erro`, e o portão de ar cobra a palavra **nas duas leituras** mais o controle contrário — nenhuma das 11 páginas de verdade pode sair `noindex`.
+>
+> **O QUE ISTO NÃO FECHA, dito para ninguém ler este acréscimo como fecho:** o **código** continua errado e o gesto continua sendo o mesmo, inteiro — excluir as respostas 4xx do cache de página no painel. O 200 segue sendo servido, o balde "Soft 404" segue podendo crescer, e o item (b) acima — o portão voltar a cobrar 404 nas duas leituras — segue dependendo só deste gesto. **O que mudou é que, até ele acontecer, o 200 repetido deixou de ser indexável.**
+>
+> **E AS TRÊS ILHAS IRMÃS RODAM A MESMA HOSPEDAGEM E O MESMO WordPress, e nenhuma foi medida nesta leitura** — a seção 3 proíbe editar ilha que esta execução não reservou, e a 1.2 proíbe construir fora do foco. **Quem reservar a aquametria, a clubedomosaico ou a robometria confere o corpo do 404 dela com uma leitura** (`curl -s '<dominio>/sonda-404-<agora>/' | grep -o "<meta[^>]*robots[^>]*>"`): se o corpo não disser `noindex`, a 9-e desta ilha é a implementação de referência, e a cura é uma função pura de seis linhas mais um `add_filter`.
+
 ### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **AS QUATRO ILHAS SERVEM UM CONJUNTO ILIMITADO DE CÓPIAS DA PRÓPRIA HOME, CADA UMA DECLARANDO CANÔNICA PARA UMA URL QUE RESPONDE 404 — MEDIDO EM 4 DE 4, E A RODAMETRIA JÁ ESTÁ CONSERTADA** (medido em 03/12/2026 às 10h2xZ–10h5xZ)
 
 Aberto pela Fundação, na execução da **rodametria** de 03/12 às 10h17Z, que achou o defeito na ilha em foco, consertou **lá** e mediu as outras três **sem tocar em nenhuma** — medir ilha fora do foco é ronda, construir é que a **1.2** proíbe.

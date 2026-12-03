@@ -48,12 +48,12 @@ ultima_execucao: 2026-12-03T18:21Z   # A TERCEIRA METADE DA 14.1 FECHOU NESTA IL
                          # controle contrario diz que 301 sobrevive as duas. E o 404 do PROPRIO
                          # nucleo, nao ha codigo desta fabrica no caminho, e nao se conserta do
                          # repositorio: despacho NORMAL novo em dados/despachos.md.
-executando_desde: 2026-12-03T19:17Z   # RESERVA desta execucao, escrita ANTES do trabalho (passo 5 da
-                         # secao 1). Ilha EM FOCO TOTAL pela 1.2 (foco.md nomeia a rodametria
-                         # desde 27/10). A hora SAIU do `date -u` na MESMA linha de comando que
-                         # a grava, nunca digitada. Comentario da reserva anterior substituido
-                         # INTEIRO, RABO INCLUIDO (20.7): ele falava do fecho das 18h21Z, que
-                         # agora esta no REGISTRO.md e no `ultima_execucao`.
+executando_desde: 2026-12-03T19:34Z   # RESERVA RENOVADA pela 1.1, porque este bloco passou de 40
+                         # minutos: reservada as 19h17Z e renovada aqui. Ilha EM FOCO TOTAL
+                         # pela 1.2. O bloco e a 9-e — o corpo da pagina de erro saia sem
+                         # `noindex` — e ele espera o vencimento do cron de 30 minutos do Sync
+                         # para a revisao 169 chegar ao ar. A hora SAIU do `date -u` na MESMA
+                         # linha de comando que a grava, nunca digitada.
 rede: aberta em 2026-12-03   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em TODA
                              # execucao e NAO e herdada: rodametria.com.br em 200 em DUAS passadas
                              # com quebra de cache as 16h17Z, e o canal pedido DIRETO no endpoint
