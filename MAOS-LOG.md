@@ -11966,3 +11966,66 @@ grep -c  "^ultima_ronda:"                        ESTADO.md          : rodametria
 Nenhuma contagem ficou em 0 nem em 2+. **Zero falha neste disparo.** As barras escapadas (`\|`) das linhas prontas dentro das celulas de tabela sobreviveram literalmente nos quatro `dados/indexacao.md` (1 ocorrencia em cada).
 
 **O que NAO foi feito, de proposito:** nenhum arquivo fora dos 16 nomeados (alem deste log, que e obrigatorio); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado nao nomeado pela instrucao; nenhum bloco de fila; nenhuma publicacao, nenhum Sync, nenhuma verificacao de site; nenhum dado pessoal de terceiro gravado (a instrucao nao trouxe nenhum). O paragrafo "POR QUE ESTA ERRATA EXISTE" da instrucao nao foi gravado em arquivo nenhum, como ela mandou.
+
+---
+
+## Disparo de 03/12/2026, 14:26 de Brasília (17:26 UTC) — Bússola caçadora de 03/12/2026 (segundo disparo)
+
+**Assunto:** Bússola (caçadas e medições de volume) — Arquipélago. Passou a checagem de assunto.
+
+**Instrução:** acrescentar 20 linhas ao fim de `bussola/cacados.md` e criar `bussola/medicoes/volume-cacada-2026-12-03.md`, commit com a mensagem exata "Bússola caçadora — 03/12/2026". O disparo avisou que o primeiro envio (tar.gz em base64) não chegou ao `main` e mandou não duplicar.
+
+**Checagem de duplicata, feita ANTES de escrever:** `grep -c "03/12/2026" bussola/cacados.md` devolveu **0** e `bussola/medicoes/` não tinha `volume-cacada-2026-12-03.md`. O primeiro disparo não aplicou nada. `origin/main` estava em 032b887. Portanto a aplicação foi feita por inteiro, sem risco de duplicar.
+
+**`git status --porcelain` depois de aplicar, antes do commit:**
+
+```
+ M bussola/cacados.md
+?? bussola/medicoes/volume-cacada-2026-12-03.md
+```
+
+**`git diff --stat` (só o arquivo já rastreado; o novo era untracked):**
+
+```
+ bussola/cacados.md | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
+
+**Stat do commit, com os dois arquivos:**
+
+```
+3ae81f4 Bússola caçadora — 03/12/2026
+ bussola/cacados.md                           | 20 +++++++++++++++++++
+ bussola/medicoes/volume-cacada-2026-12-03.md | 29 ++++++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+```
+
+**Commit que foi ao `main`:**
+
+```
+3ae81f4625cc9c350af675a067808d903dbd9731
+Bússola caçadora — 03/12/2026
+```
+
+`git push origin HEAD:main` aceito de primeira (`032b887..3ae81f4  HEAD -> main`), sem rebase e sem force. Confirmado com `git fetch origin main && git log -1 origin/main`: 3ae81f4. Push que aparece em `origin/main`.
+
+**Sha256 depois de aplicar — os dois batem com os esperados pela instrução, sem divergência:**
+
+```
+346a159d061d462a5eaa9e36135b24d1384d72ea706ce69c08c285f25b24125f  bussola/cacados.md       (esperado: 346a159d...25b24125f  OK)
+ae84492c81d070fd8653b81b006bfeaaa5c236dcecd70e56b99af275acce772d  bussola/medicoes/volume-cacada-2026-12-03.md  (esperado: ae84492c...acce772d  OK)
+```
+
+O `bussola/cacados.md` já terminava em quebra de linha, então as 20 linhas entraram logo depois da última linha da tabela, sem linha em branco entre elas. O arquivo 2 termina com uma quebra de linha depois da última linha, como a instrução pediu.
+
+**CONTAGEM, conferida RELENDO os arquivos DEPOIS de gravar:**
+
+```
+grep -c '^| 03/12/2026 |' bussola/cacados.md                      : 20   (as 20 linhas pedidas, nem 19 nem 21)
+wc -l bussola/cacados.md                                          : 283  (263 antes + 20)
+wc -l bussola/medicoes/volume-cacada-2026-12-03.md                : 29
+grep -c '^## ' bussola/medicoes/volume-cacada-2026-12-03.md       : 4    (Volumes medidos, Régua, Painel Shopee, SERP)
+nichos no bloco de volumes (separadores ·)                        : 38 volumes
+```
+
+**O que NÃO foi feito, de propósito:** nenhum arquivo fora dos 2 nomeados (além deste log, que é obrigatório); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma verificação de site; nenhum dado pessoal de terceiro gravado (a instrução não trouxe nenhum). Nenhuma linha reformatada, "melhorada" ou acrescentada além das 20 + o arquivo novo.
