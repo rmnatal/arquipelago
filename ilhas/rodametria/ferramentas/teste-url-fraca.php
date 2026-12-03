@@ -84,6 +84,15 @@
  *      falta de estado)
  *   K. arquivo vazio E paginacao inexistente       -> um motivo SO, e o mesmo
  *      sempre: ordem deterministica, senao o log do defeito varia por acidente
+ *   S. O CORPO DA PAGINA DE ERRO, e ele e a 9-e (03/12/2026 as 19h2xZ). Os
+ *      mundos acima decidem o CODIGO da URL fraca; este decide o que o CORPO
+ *      diz quando o codigo nao sobrevive. Medido no ar num caminho VIRGEM: o
+ *      404 desta ilha serve 73.665 bytes com `max-image-preview:large` e
+ *      **sem `noindex`** — e nesta hospedagem o mesmo corpo volta com **200**
+ *      na segunda leitura anonima. Logo o corpo e o unico lugar onde a decisao
+ *      de indexacao sobrevive ao cache. A funcao pura e
+ *      `rodametria_casca_robots_do_erro()`, e o desfecho e `noindex, follow`
+ *      — `follow` porque a pagina de erro serve o menu inteiro.
  */
 
 $falhas     = array();
@@ -172,6 +181,30 @@ $MUTACOES = array(
 		'para'  => "	if ( 'feed sem sindicacao' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}",
 		'o_que' => 'os 10 `/<pagina>/feed/rdf/` que carregam o corpo daquela pagina iriam para a HOME, jogando nela o peso de 10 paginas filhas (mundo Q)',
 	),
+	/* AS QUATRO MUTACOES DA 9-e. A decisao delas mora no CORPO e nao no codigo,
+	   e por isso cada uma troca um pedaco diferente da mesma funcao pura: a
+	   palavra que nao sai, a palavra que sai em pagina de verdade, o `follow`
+	   virado em `nofollow`, e o filtro pendurado na condicao errada. */
+	'M20' => array(
+		'de'    => "	\$robots['noindex'] = true;",
+		'para'  => "	\$robots['noindex'] = false;",
+		'o_que' => 'a pagina de erro voltaria a sair SEM `noindex`, e o 200 que o cache repoe volta a ser indexavel em toda URL que nao existe (mundo S)',
+	),
+	'M21' => array(
+		'de'    => "	if ( ! \$e_erro ) {\n\t\treturn \$robots;\n\t}",
+		'para'  => "	if ( false ) {\n\t\treturn \$robots;\n\t}",
+		'o_que' => 'as 11 paginas DE VERDADE sairiam `noindex` — matar a ilha inteira para curar uma URL fraca (mundo S)',
+	),
+	'M22' => array(
+		'de'    => "	\$robots['follow']  = true;",
+		'para'  => "	\$robots['nofollow'] = true;",
+		'o_que' => 'a pagina de erro desperdicaria os unicos links bons que ela serve, que e o menu inteiro da ilha (mundo S)',
+	),
+	'M23' => array(
+		'de'    => "	return rodametria_casca_robots_do_erro( \$robots, is_404() );",
+		'para'  => "	return rodametria_casca_robots_do_erro( \$robots, is_search() );",
+		'o_que' => 'o `noindex` iria para a BUSCA, que o nucleo ja marca, e nao para a pagina de erro, que e a unica cujo codigo o cache deste hospedeiro apaga (mundo S)',
+	),
 	'M3' => array(
 		'de'    => "	return \$e_arquivo && 0 === (int) \$consulta->post_count;",
 		'para'  => "	return \$e_arquivo && 0 <= (int) \$consulta->post_count;",
@@ -229,7 +262,8 @@ if ( '' !== $MUTACAO ) {
 foreach ( array( 'rodametria_casca_pagina_pedida', 'rodametria_casca_paginas_que_existem',
 	'rodametria_casca_arquivo_vazio', 'rodametria_casca_curar_url_fraca',
 	'rodametria_casca_acao_da_url_fraca', 'rodametria_casca_url_sem_paginacao',
-	'rodametria_casca_feed_sem_sindicacao' ) as $f ) {
+	'rodametria_casca_feed_sem_sindicacao',
+	'rodametria_casca_robots_do_erro' ) as $f ) {
 	if ( ! carregar_funcao( $casca, $f ) ) {
 		echo "teste-url-fraca: a funcao $f nao existe na casca — a 9-c nao esta carregada\nREPROVADO\n";
 		exit( 1 );
@@ -573,9 +607,42 @@ afirma( '' === rodametria_casca_acao_da_url_fraca( '' ),
 afirma( '' === rodametria_casca_acao_da_url_fraca( 'motivo que nao existe' ),
 	'MUNDO L: motivo desconhecido nao age — desfecho novo tem de ser escrito, nunca herdado por acidente' );
 
+/* --- MUNDO S: O CORPO DA PAGINA DE ERRO, E A 9-e ------------------------
+   Os mundos acima decidem o CODIGO. Este decide o que o CORPO diz quando o
+   codigo nao sobrevive: nesta hospedagem todo 404 volta em 200 na segunda
+   leitura anonima, com o MESMO corpo (73.665 bytes, medido nas duas pontas em
+   03/12 as 18h2xZ e as 19h2xZ). Entao `noindex` no corpo e a unica decisao de
+   indexacao que atravessa o cache. */
+$com_nucleo = array( 'max-image-preview' => 'large' );
+
+$erro = rodametria_casca_robots_do_erro( $com_nucleo, true );
+afirma( isset( $erro['noindex'] ) && true === $erro['noindex'],
+	'MUNDO S: a pagina de erro TEM de sair `noindex` — sem ele, o 200 que o cache deste hospedeiro repoe e uma pagina INDEXAVEL de 73.665 bytes em TODA URL que nao existe, e o espaco delas nao tem teto' );
+afirma( isset( $erro['follow'] ) && true === $erro['follow'],
+	'MUNDO S: o desfecho e `noindex, follow` e nao `noindex, nofollow` — a pagina de erro desta ilha serve o menu inteiro, e `nofollow` ali desperdicaria os unicos links bons dela' );
+afirma( isset( $erro['max-image-preview'] ) && 'large' === $erro['max-image-preview'],
+	'MUNDO S: o que o nucleo ja pos no mapa fica — a 9-e ACRESCENTA, nunca substitui o mapa de `wp_robots`' );
+
+$normal = rodametria_casca_robots_do_erro( $com_nucleo, false );
+afirma( ! isset( $normal['noindex'] ),
+	'MUNDO S: pagina que NAO e erro nunca recebe `noindex` — esta e a afirmacao que impede a 9-e de tirar as 11 paginas de verdade do indice, que seria matar a ilha para curar uma URL fraca' );
+afirma( $normal === $com_nucleo,
+	'MUNDO S: fora do erro, o mapa sai IGUAL ao que entrou — a 9-e nao e dona do `wp_robots` das outras paginas' );
+
+$vazio = rodametria_casca_robots_do_erro( null, true );
+afirma( is_array( $vazio ) && isset( $vazio['noindex'] ),
+	'MUNDO S: mapa nao-array nao derruba a decisao — o filtro `wp_robots` pode chegar com qualquer coisa de outro plugin, e a pagina de erro continua `noindex`' );
+
+afirma( false !== strpos( $casca, "add_filter( 'wp_robots', function ( \$robots ) {" ),
+	'MUNDO S: a funcao pura nao serve de nada sem o filtro `wp_robots` registrado — funcao escrita e nao pendurada e portao ausente com cara de portao' );
+afirma( false !== strpos( $casca, 'rodametria_casca_robots_do_erro( $robots, is_404() )' ),
+	'MUNDO S: a condicao do filtro tem de ser `is_404()`, que e o que marca a pagina de erro desta ilha — qualquer outra condicao decide outro conjunto de URLs' );
+
 /* --- a trava do booleano do /casca --------------------------------------- */
 afirma( false !== strpos( $casca, "'tem_cura_de_paginacao_por_query' => function_exists( 'rodametria_casca_url_sem_paginacao' )" ),
 	'o `/casca` tem de publicar `tem_cura_de_paginacao_por_query`: o veredito da forma por query e um 301, e 301 sozinho nao distingue o conserto de um redirecionamento qualquer do hospedeiro' );
+afirma( false !== strpos( $casca, "'tem_noindex_no_erro' => function_exists( 'rodametria_casca_robots_do_erro' )" ),
+	'o `/casca` tem de publicar `tem_noindex_no_erro`: o veredito da 9-e e uma PALAVRA dentro do corpo, e sem o booleano `noindex` ausente no ar seria indistinguivel de "a casca nova nao desembarcou"' );
 afirma( false !== strpos( $casca, "'tem_cura_de_url_fraca' => function_exists( 'rodametria_casca_curar_url_fraca' )" ),
 	'o `/casca` tem de publicar `tem_cura_de_url_fraca`: sem ele, o 404 de `/page/2/` e indistinguivel da porta de entrada no chao, e a secao 29 desta ilha ja caiu SEIS vezes' );
 

@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.40.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.41.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -3563,6 +3563,87 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 /* ===========================================================================
+ * 9-e. A PAGINA DE ERRO DESTA ILHA SAI SEM `noindex`, E NESTA HOSPEDAGEM ISSO
+ *      E UMA PAGINA INDEXAVEL EM CADA URL QUE NAO EXISTE (03/12/2026, 19h2xZ)
+ *
+ * O ACHADO, e ele e de UMA leitura: `/sonda-404-corpo-<agora>/` — caminho
+ * VIRGEM, nunca pedido antes — responde **404** com **73.665 bytes**,
+ * `<title>Pagina nao encontrada - Rodametria</title>`, e o UNICO
+ * `<meta name="robots">` do corpo e `content='max-image-preview:large'`.
+ * **Nao ha `noindex`.** Nao ha canonica tambem, e isso esta certo: canonica em
+ * pagina de erro apontando para a home seria mentira.
+ *
+ * POR QUE ISTO IMPORTA AQUI E NAO EM QUALQUER WordPress DO MUNDO: nesta
+ * hospedagem todo 404 vira **200 na segunda leitura anonima** — medido em 03/12
+ * as 18h2xZ em CINCO caminhos virgens (404 -> 200 -> 200), com o corpo do erro
+ * sob `X-Server-Cache: true` e `max-age=7200`, e remedido as 19h2xZ por esta
+ * passada no mesmo desfecho. O cache guarda o CORPO e repoe o codigo como 200.
+ * Num WordPress normal a falta de `noindex` na pagina de erro nao custa nada,
+ * porque o 404 sozinho basta para o Google nao indexar. **Aqui o 404 nao
+ * sobrevive a segunda leitura, e o que sobra para decidir indexacao e o
+ * CORPO.**
+ *
+ * E POR ISSO O DESPACHO DE 03/12 MEDIU O CUSTO PELA METADE — esta secao e a
+ * outra metade. Ele diz que o que se perde e *"orcamento de rastreamento e uma
+ * linha no balde Soft 404 — divida de indexacao, nao pagina quebrada"*. Com o
+ * corpo sem `noindex`, o que o Google recebe na segunda leitura e uma pagina
+ * **200, INDEXAVEL, de 73.665 bytes, igual byte a byte em TODA URL que nao
+ * existe** — e o espaco de URLs que nao existem nao tem teto. E a familia das
+ * 10 copias da home que a 9-c matou hoje de manha, um andar mais fundo.
+ *
+ * O QUE ESTA SECAO NAO CONSERTA, dito ANTES do que ela conserta: **o CODIGO.**
+ * O 200 e do cache do hospedeiro, nao se conserta do repositorio, e continua
+ * sendo gesto do Raphael — excluir as respostas 4xx do cache de pagina no
+ * painel (cPanel, Plano M, br604). Ele segue aberto como despacho NORMAL em
+ * `dados/despachos.md`. Esta secao fecha a metade da INDEXACAO, que e a que o
+ * repositorio alcanca: o corpo que o cache guarda passa a dizer `noindex`, e
+ * entao o 200 repetido deixa de ser indexavel.
+ *
+ * E O QUE E HIPOTESE AQUI, escrito como hipotese porque esta ilha pagou TRES
+ * causas erradas numa passada so hoje de manha: a cadeia *"o cache guarda o
+ * corpo -> o corpo passa a ter noindex -> o 200 do cache carrega noindex"*
+ * depende de o cache guardar o MESMO corpo. Os bytes dizem que sim (73.665 na
+ * origem e 73.665 no `Content-Length` do 200 cacheado), e isso e medicao e nao
+ * deducao — mas o veredito e do ar, e o portao de ar desta passada o cobra
+ * **nas DUAS leituras**, com e sem quebra de cache.
+ *
+ * O desfecho e `noindex, follow`, e o `follow` nao e enfeite: a pagina de erro
+ * desta ilha serve o menu inteiro, e rastreador que chegou ali por engano deve
+ * sair pelas paginas de verdade. `nofollow` ali desperdicaria os unicos links
+ * bons da pagina.
+ * ======================================================================== */
+
+if ( ! function_exists( 'rodametria_casca_robots_do_erro' ) ) {
+/**
+ * Devolve o mapa de `wp_robots` com `noindex` quando a resposta e a pagina de
+ * erro desta ilha. Funcao PURA sobre o mapa e um booleano, de proposito: o
+ * portao `teste-url-fraca.php` a exercita sem WordPress e sem rede.
+ *
+ * NAO MEXE no que ja esta no mapa — o `max-image-preview:large` do nucleo fica
+ * onde esta — e NAO poe `nofollow`.
+ */
+function rodametria_casca_robots_do_erro( $robots, $e_erro ) {
+	if ( ! is_array( $robots ) ) {
+		$robots = array();
+	}
+
+	if ( ! $e_erro ) {
+		return $robots;
+	}
+
+	$robots['noindex'] = true;
+	$robots['follow']  = true;
+
+	return $robots;
+}
+}
+
+add_filter( 'wp_robots', function ( $robots ) {
+	return rodametria_casca_robots_do_erro( $robots, is_404() );
+} );
+
+
+/* ===========================================================================
  * 10. A HOME
  *
  * O VOZ.md manda: "Sem manifesto, sem 'bem-vindo', sem parágrafo explicando o
@@ -4102,6 +4183,13 @@ add_action( 'rest_api_init', function () {
 				   conserto de um redirecionamento qualquer do hospedeiro. A
 				   ausencia e o sinal (20.7). */
 				'tem_cura_de_feed_sem_sindicacao' => function_exists( 'rodametria_casca_feed_sem_sindicacao' ),
+				/* A TRAVA DA 9-e (03/12/2026), e aqui o booleano vale mais que
+				   nos campos ao lado: o veredito dela e uma PALAVRA dentro do
+				   corpo, e corpo de pagina de erro e exatamente o que o cache
+				   deste hospedeiro repoe com 200. Sem este campo, `noindex`
+				   ausente no ar seria indistinguivel de "a casca nova nao
+				   desembarcou". A ausencia e o sinal (20.7). */
+				'tem_noindex_no_erro' => function_exists( 'rodametria_casca_robots_do_erro' ),
 				/* A CURA DA PORTA (secao 14), PELA MESMA REGRA DO CAMPO ACIMA.
 				   `tem_cura_da_porta` diz se a excecao da 29.4 esta carregada
 				   nesta ilha, e `fonte_do_log_da_cura` diz POR ONDE a linha

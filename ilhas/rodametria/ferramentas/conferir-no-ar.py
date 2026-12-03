@@ -2141,6 +2141,75 @@ def main():
         afirma(cod == 200 and "<loc>" in corpo_sm,
                "9-c: o sitemap de paginas respondeu %s — a trava alcancou a URL que o Google usa" % cod)
 
+        # ---------------------------------------------------------------
+        # 9-e. O CORPO DA PAGINA DE ERRO TEM DE DIZER `noindex`, E ISSO SE
+        #      MEDE NAS DUAS LEITURAS (03/12/2026, 19h2xZ)
+        #
+        # POR QUE ESTA COBRANCA NAO E A DE CIMA: os blocos da 9-c e da 9-d
+        # cobram o CODIGO de URLs fracas. Este cobra o que o CORPO diz quando o
+        # codigo nao sobrevive — e nesta hospedagem ele nao sobrevive: todo 404
+        # vira 200 na segunda leitura anonima, com o corpo do erro sob
+        # `X-Server-Cache: true` e `max-age=7200` (5 caminhos virgens em 03/12
+        # as 18h2xZ, remedido as 19h2xZ). Medido antes do conserto, num caminho
+        # VIRGEM: o 404 desta ilha servia 73.665 bytes e o unico
+        # `<meta name="robots">` do corpo dizia `max-image-preview:large`, SEM
+        # `noindex` — logo o 200 que o cache repoe era pagina INDEXAVEL, igual
+        # byte a byte em toda URL que nao existe, e o espaco delas nao tem teto.
+        #
+        # O CAMINHO E VIRGEM A CADA PASSADA, de proposito: caminho reusado ja
+        # tem objeto no cache do hospedeiro, e ai a primeira leitura mediria o
+        # cache e nao a origem.
+        #
+        # A LEITURA SEM QUEBRA E COBRADA AQUI, e isto a separa do bloco da 9-d:
+        # la o codigo sem quebra e so REGISTRADO, porque exigir 404 seria exigir
+        # o que o hospedeiro impede. Aqui o que se cobra e a PALAVRA no corpo, e
+        # o corpo e exatamente o que o cache guarda — entao a segunda leitura
+        # tem de trazer `noindex` tambem. Se nao trouxer, a cadeia desta secao
+        # esta errada, e ela esta escrita como hipotese na propria casca.
+        tem_noindex = False
+        try:
+            tem_noindex = bool(json.loads(bruto_casca).get("tem_noindex_no_erro"))
+        except Exception:
+            tem_noindex = False
+        afirma(tem_noindex,
+               "9-e: o `/casca` nao declara `tem_noindex_no_erro` — o veredito desta cura e uma "
+               "PALAVRA dentro do corpo, e sem o booleano `noindex` ausente no ar seria "
+               "indistinguivel de `a casca nova nao desembarcou`")
+
+        agora_virgem = str(int(time.time()))
+        codigos_do_erro = []
+        for n in ("a", "b"):
+            virgem = "/sonda-noindex-%s-%s/" % (agora_virgem, n)
+            for quebra, como in ((True, "COM quebra de cache (a ORIGEM)"),
+                                 (False, "SEM quebra de cache (como o Google le na segunda vez)")):
+                cod_e, _, corpo_e = buscar(virgem, v=quebra, seguir=False)
+                metas = re.findall(r"<meta[^>]*name=['\"]robots['\"][^>]*>", corpo_e, re.I)
+                tem = any("noindex" in m.lower() for m in metas)
+                afirma(tem,
+                       "9-e: %s respondeu %s %s e o corpo NAO diz `noindex` — nesta hospedagem o "
+                       "corpo do erro volta com 200 por duas horas, entao sem `noindex` ele e uma "
+                       "pagina indexavel em toda URL que nao existe. Metas lidas: %r"
+                       % (virgem, cod_e, como, metas[:2]))
+                if not quebra:
+                    codigos_do_erro.append((virgem, cod_e))
+        registro("9-e: leitura SEM quebra de cache de caminho virgem: %s. Codigo != 404 aqui NAO e "
+                 "defeito desta ilha — e o cache de pagina do hospedeiro, e o gesto esta aberto "
+                 "como despacho NORMAL em dados/despachos.md. O que esta cobrado acima e o CORPO, "
+                 "que e o que o cache guarda."
+                 % ", ".join("%s=%s" % (u, c) for u, c in codigos_do_erro))
+
+        # O CONTROLE CONTRARIO, e ele vale mais que as quatro afirmacoes de
+        # cima: nenhuma das 11 paginas DE VERDADE pode sair `noindex`. Uma 9-e
+        # pendurada na condicao errada tiraria a ilha inteira do indice para
+        # curar uma URL fraca — e esse estrago nao da sinal nenhum na tela.
+        for caminho_base in caminhos_sitemap:
+            _, _, corpo_ok = buscar(caminho_base, v=True)
+            metas_ok = re.findall(r"<meta[^>]*name=['\"]robots['\"][^>]*>", corpo_ok, re.I)
+            afirma(not any("noindex" in m.lower() for m in metas_ok),
+                   "9-e: %s serve `noindex` e e pagina DE VERDADE do sitemap — a 9-e pegou demais, "
+                   "e isto tira a ilha do indice sem dar sinal na tela. Metas: %r"
+                   % (caminho_base, metas_ok[:2]))
+
     # -------------------------------------------------------------------
     # 1-a. O BOTAO DE CADA FORMULARIO TEM DE LEVAR A UMA PAGINA, E ISSO
     #      NASCEU DE UM 404 MEDIDO EM 06/11/2026.
