@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.39.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.40.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -3061,6 +3061,100 @@ function rodametria_casca_url_sem_paginacao( $uri ) {
 }
 }
 
+if ( ! function_exists( 'rodametria_casca_feed_sem_sindicacao' ) ) {
+/**
+ * 9-d. O FEED DESTA ILHA NAO SINDICA NADA, E POR ISSO ELE NAO E SERVIDO
+ *      (03/12/2026, 16h2xZ — a TERCEIRA metade da 14.1, que a 9-c nomeou e
+ *      deixou aberta por escrito)
+ *
+ * O QUE A 9-c DEIXOU ESCRITO, e esta funcao e a revisao daquela frase: *"os 11
+ * `/feed/` e o `/comments/feed/` respondem 200 e FICAM. Feed vazio nao e copia
+ * de pagina, nao disputa canonica com ninguem e matar feed e decisao de
+ * produto, nao conserto de indexacao."* Tres afirmacoes. **A primeira foi
+ * medida e e FALSA em 10 URLs**, a segunda e verdadeira e irrelevante, e a
+ * terceira deixa de valer quando a regra para de matar feed.
+ *
+ * O INVENTARIO, MEDIDO URL A URL EM 03/12/2026 as 16h2xZ, com quebra de cache,
+ * contando `<item` e `<entry` COM o atributo — e a primeira contagem desta
+ * passada estava errada justamente por procurar `<item>` fechado, que o RDF
+ * nao escreve (`<item rdf:about="...">`):
+ *
+ *   **36 URLs de feed em 200, nenhuma no sitemap, e ZERO item util em todas.**
+ *
+ *   - **26 em 200 com ZERO item**: `/feed/`, `/feed/atom/`, `/feed/rdf/`,
+ *     `/comments/feed/`, `/comments/feed/atom/`, `/comments/feed/rdf/` e o
+ *     `/feed/` e o `/feed/atom/` de cada uma das 10 paginas filhas. De 612 a
+ *     860 bytes de XML que nunca teve e nunca vai ter um item enquanto a ilha
+ *     nao publicar `post`.
+ *   - **10 em 200 QUE SAO COPIA DA PAGINA**: `/<pagina>/feed/rdf/`, uma por
+ *     pagina, cada uma com **um `<item>` e um `<content:encoded>` carregando o
+ *     corpo inteiro daquela pagina** — de 5.813 a **22.586** bytes. A causa e
+ *     do nucleo: `do_feed_rdf()` nao honra `is_comment_feed`, entao onde o RSS
+ *     serve o feed de comentarios (vazio) o RDF serve a consulta principal, que
+ *     numa pagina singular e a propria pagina. **Logo "feed vazio nao e copia
+ *     de pagina" e verdade nas 26 e MENTIRA nas 10** — e as 10 nao tem canonica
+ *     nem podem ter, porque XML nao carrega canonica.
+ *
+ * E O CAMINHO DE DESCOBERTA ESTA MEDIDO, nao suposto: as **11** paginas
+ * anunciam `/feed/` e `/comments/feed/` no proprio `<head>`, em
+ * `<link rel="alternate" type="application/rss+xml">`. A ilha nao e achada por
+ * acidente nessas URLs: ela CONVIDA o rastreador a elas, 11 vezes.
+ *
+ * O NUMERO QUE DA CAUSA, e e o mesmo que pagou a 9-c: a propriedade conhece
+ * **41** URLs contra as **11** do sitemap, com **13 indexadas**, 28 nao e **10
+ * em "Rastreada, mas nao indexada"** (leitura de 02/12). A ilha tem
+ * `primeira_indexacao: null` **37 dias** depois de nascer e **0 impressao** em
+ * quatro semanas, com a serie 8 -> 2 -> 1 -> 0. A 14.1 e literal nas duas
+ * metades, e a segunda e a que manda aqui: *"cada URL fraca gasta orcamento que
+ * uma pagina boa precisaria, e ainda ENSINA AO GOOGLE que este site produz
+ * coisa que nao vale voltar para buscar"*. **36 URLs de feed vazio contra 11
+ * paginas de verdade e mais de tres para uma.**
+ *
+ * A REGRA, E ELA E A (b) DA 9-c APLICADA AO MESMO VAZIO: arquivo de categoria
+ * com ZERO registro deixou de ser servido e arquivo COM registro passa intacto.
+ * Feed sem NADA para sindicar e o mesmo caso no mesmo site, e foi medido no
+ * mesmo dia. Nada de produto morre aqui, e e isso que derruba a terceira
+ * afirmacao da 9-c: **nao ha produto num feed com zero item.**
+ *
+ * AS DUAS CONTAS, e sao duas e nao uma de proposito:
+ *
+ *   `post` publicados     — medido em 03/12 as 16h2xZ por `/wp-json/wp/v2/posts`:
+ *                           `X-WP-Total: 0`. Esta ilha tem 11 PAGINAS e ZERO
+ *                           post, e o feed principal do WordPress sindica
+ *                           `post`.
+ *   comentarios aprovados — medido na mesma passada por
+ *                           `/wp-json/wp/v2/comments`: `X-WP-Total: 0`. E a
+ *                           conta do `/comments/feed/` e dos feeds de
+ *                           comentario de cada pagina.
+ *
+ * **Com as duas em zero, nenhum feed desta ilha carrega um item que nao seja
+ * uma pagina que a URL dela proprias ja serve.** Com qualquer uma delas acima
+ * de zero, este guarda para de alcancar feed e os 36 voltam INTEIROS, sem gesto
+ * nenhum — e e por isso que a condicao e "sem sindicacao" e nao "e feed".
+ *
+ * POR QUE AS CONTAS SAO DO SITE E NAO DA CONSULTA, e esta e a escolha que
+ * sustenta a regra: a consulta de `/<pagina>/feed/rdf/` tem `post_count: 1` (a
+ * propria pagina), e ler a consulta deixaria passar exatamente as 10 copias.
+ * Contar o SITE torna o veredito independente da divergencia por template do
+ * nucleo, que foi justamente o que produziu os dois desfechos medidos.
+ *
+ * O QUE ESTA REGRA NAO ALCANCA, pre-registrado para nao virar surpresa (31.3
+ * proibe codigo para dado que nao ha): no dia em que esta ilha publicar um TIPO
+ * PROPRIO sindicavel que nao seja `post`, a conta de cima tem de crescer, e o
+ * portao desta trava nomeia esse mundo. Medido hoje em
+ * `/wp-json/wp/v2/types`: so os tipos do nucleo, nenhum tipo proprio. E no dia
+ * em que o bloco 5 publicar o primeiro guia, `/privacidade/feed/rdf/` volta a
+ * servir a copia daquela pagina — comportamento normal de qualquer WordPress do
+ * mundo, e nao o defeito que esta passada mediu.
+ *
+ * Devolve `true` quando nao ha o que sindicar. Funcao PURA sobre dois numeros:
+ * o portao `teste-url-fraca.php` a exercita sem WordPress e sem rede.
+ */
+function rodametria_casca_feed_sem_sindicacao( $posts, $comentarios ) {
+	return 0 === (int) $posts && 0 === (int) $comentarios;
+}
+}
+
 if ( ! function_exists( 'rodametria_casca_curar_url_fraca' ) ) {
 /**
  * O guarda da 9-c. Devolve o motivo do 404, ou '' quando a URL passa.
@@ -3070,30 +3164,47 @@ if ( ! function_exists( 'rodametria_casca_curar_url_fraca' ) ) {
  * ar e sem rede, que e o que a secao 8 manda e o que a bancada desta ilha
  * descobre sozinha.
  */
-function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem ) {
+function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem, $posts, $comentarios ) {
 	if ( ! $consulta ) {
 		return '';
 	}
 
-	/* As rotas que nao sao pagina: sitemap, robots, feed e REST. As tres
-	   primeiras URLs da 29.2 saem por aqui, e e a primeira linha do guarda
-	   justamente para nenhuma trava de indexacao poder derrubar a porta que
-	   o Google usa. */
-	if ( $consulta->is_robots() || $consulta->is_feed()
+	/* AS DUAS ROTAS QUE NENHUMA TRAVA DE INDEXACAO PODE ALCANCAR: o sitemap
+	   (e a folha de estilo dele) e o robots. Sao URLs da 29.2 e isto e a
+	   PRIMEIRA linha do guarda justamente para nenhuma regra desta secao poder
+	   derrubar a porta que o Google usa. O sitemap E paginado por `paged`, logo
+	   sem esta saida a trava mataria o inventario.
+
+	   O `is_feed()` SAIU DESTA LINHA EM 03/12/2026 as 16h2xZ, e saiu por
+	   medicao: feed nunca foi URL da 29.2 — ele estava aqui de carona, pela
+	   frase da 9-c que dizia que feed vazio "nao e copia de pagina", e essa
+	   frase e falsa em 10 das 36 URLs de feed desta ilha. Ver
+	   `rodametria_casca_feed_sem_sindicacao()`. */
+	if ( $consulta->is_robots()
 		|| $consulta->get( 'sitemap' ) || $consulta->get( 'sitemap-stylesheet' ) ) {
 		return '';
+	}
+
+	/* Quem ja e 404 nao vira 404 de novo, e ESTA LINHA SUBIU em 03/12/2026 as
+	   16h2xZ, acima do feed, porque agora ha um motivo que REDIRECIONA feed:
+	   `/nao-existe-xyz/feed/` e 404 pelo nucleo e um 301 dali para a home seria
+	   dar 200 a um pedido que nao tem destino. `/nao-existe-xyz/?paged=2` sai
+	   pela mesma linha e pelo mesmo motivo. Subir a linha nao troca veredito
+	   nenhum de antes: consulta em 404 passava e continua passando. */
+	if ( $consulta->is_404() ) {
+		return '';
+	}
+
+	/* O FEED, pela 9-d. Feed COM o que sindicar passa INTACTO — e e por isso
+	   que a condicao esta na sindicacao e nao no `is_feed()`. */
+	if ( $consulta->is_feed() ) {
+		return rodametria_casca_feed_sem_sindicacao( $posts, $comentarios )
+			? 'feed sem sindicacao' : '';
 	}
 
 	/* Busca interna ja nasce `noindex` pelo nucleo (medido em 03/12:
 	   `/?s=patinete` serve `noindex`). */
 	if ( $consulta->is_search() ) {
-		return '';
-	}
-
-	/* Quem ja e 404 nao vira 404 de novo. `/nao-existe-xyz/?paged=2` chega aqui
-	   assim, e sai por esta linha: o 404 do nucleo esta certo e redirecionar
-	   para `/nao-existe-xyz/` seria 301 para outro 404. */
-	if ( $consulta->is_404() ) {
 		return '';
 	}
 
@@ -3156,6 +3267,26 @@ function rodametria_casca_acao_da_url_fraca( $motivo ) {
 	if ( 'arquivo vazio' === $motivo ) {
 		return 'redirecionar';
 	}
+	/* O FEED SEM SINDICACAO VAI PARA A PAGINA A QUE ELE PERTENCE, e o desfecho
+	   e um TERCEIRO, diferente dos dois de cima por medicao e nao por gosto
+	   (03/12/2026, 16h2xZ):
+	 *
+	 *   - NAO e `404`: o cache deste hospedeiro converte 404 em SOFT 404, que e
+	 *     o achado das 11h1xZ do mesmo dia, uma secao acima. Vale igual para
+	 *     XML.
+	 *   - NAO e `redirecionar` (a home): `/veiculos/moto-eletrica/feed/rdf/`
+	 *     carrega o corpo daquela pagina, e o sinal dele consolida NAQUELA
+	 *     pagina, nunca na home. Mandar os 36 para a home jogaria para a home o
+	 *     peso de 10 paginas filhas.
+	 *   - NAO e `redirecionar para si sem a paginacao`: tirar a paginacao de
+	 *     `/veiculos/feed/` devolve `/veiculos/feed/`, que e a propria URL
+	 *     fraca de volta — o defeito que a M10 cobra no arquivo vazio.
+	 *
+	 * O destino e calculado no guarda, que e quem tem a consulta: pagina
+	 * singular -> o permalink DELA; feed global ou de comentarios -> a home. */
+	if ( 'feed sem sindicacao' === $motivo ) {
+		return 'redirecionar para a pagina do feed';
+	}
 	/* A PAGINACAO REDIRECIONA PARA SI SEM A PAGINACAO, E ISTO SUBSTITUI O `404`
 	   QUE ESTAVA AQUI ATE AS 13h4xZ DE 03/12/2026 — trocado por MEDICAO, e a
 	   medicao desmentiu a frase que justificava o `404`.
@@ -3207,16 +3338,58 @@ add_action( 'template_redirect', function () {
 		return;
 	}
 
+	/* AS DUAS CONTAS DA 9-d, medidas aqui e nunca supostas. Elas custam uma
+	   consulta cada, as duas cacheadas pelo nucleo, e so sao lidas quando a
+	   URL e feed — o `is_feed()` e a condicao, nao o resultado. */
+	$posts       = 0;
+	$comentarios = 0;
+	if ( $wp_query->is_feed() ) {
+		$contagem_de_posts = wp_count_posts( 'post' );
+		$posts             = $contagem_de_posts && isset( $contagem_de_posts->publish )
+			? (int) $contagem_de_posts->publish : 0;
+		$contagem_de_com   = wp_count_comments();
+		$comentarios       = $contagem_de_com && isset( $contagem_de_com->approved )
+			? (int) $contagem_de_com->approved : 0;
+	}
+
 	$motivo = rodametria_casca_curar_url_fraca(
 		$wp_query,
 		rodametria_casca_pagina_pedida(),
-		rodametria_casca_paginas_que_existem( $wp_query )
+		rodametria_casca_paginas_que_existem( $wp_query ),
+		$posts,
+		$comentarios
 	);
 
 	$acao = rodametria_casca_acao_da_url_fraca( $motivo );
 
 	if ( 'redirecionar' === $acao ) {
 		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+
+	if ( 'redirecionar para a pagina do feed' === $acao ) {
+		/* O DESTINO E A PAGINA A QUE O FEED PERTENCE, e so a home quando o feed
+		   nao pertence a pagina nenhuma (`/feed/`, `/comments/feed/`). Mesma
+		   guarda do destino da paginacao: sem pagina de verdade no destino,
+		   nao se redireciona — 301 para um 404 e corrente que nao termina em
+		   200, e ai o feed vazio fica como estava, que e menos pior. */
+		$destino = '';
+		if ( $wp_query->is_singular() ) {
+			$alvo = $wp_query->get_queried_object();
+			if ( $alvo && ! empty( $alvo->ID ) ) {
+				$permalink = get_permalink( $alvo->ID );
+				if ( $permalink ) {
+					$destino = $permalink;
+				}
+			}
+			if ( '' === $destino ) {
+				return;
+			}
+		} else {
+			$destino = home_url( '/' );
+		}
+
+		wp_safe_redirect( $destino, 301 );
 		exit;
 	}
 
@@ -3245,6 +3418,36 @@ add_action( 'template_redirect', function () {
 		status_header( 404 );
 		nocache_headers();
 	}
+}, 1 );
+
+/* A PAGINA PARA DE ANUNCIAR O FEED QUE ELA NAO SERVE (9-d, 03/12/2026 16h2xZ).
+ *
+ * Medido nas ONZE paginas antes de uma linha ser escrita: cada uma trazia no
+ * `<head>` `<link rel="alternate" type="application/rss+xml" href=".../feed/">`
+ * e o mesmo para `/comments/feed/`. Esse e o CAMINHO DE DESCOBERTA das URLs que
+ * o guarda acima passou a redirecionar — a ilha convidava o rastreador a elas,
+ * 11 vezes —, e pagina que anuncia uma URL que responde 301 ensina duas coisas
+ * erradas de uma vez.
+ *
+ * A CONDICAO E A MESMA FUNCAO PURA do guarda, de proposito: uma decisao, um
+ * lugar (20.7). Se o anuncio sumisse por uma conta propria, o dia em que o
+ * bloco 5 publicasse o primeiro guia poderia servir o feed e nao o anunciar —
+ * ou o contrario, que e pior. Com a mesma funcao, os anuncios voltam no MESMO
+ * instante em que os feeds voltam, sem gesto nenhum. */
+add_action( 'wp_head', function () {
+	$contagem_de_posts = wp_count_posts( 'post' );
+	$posts             = $contagem_de_posts && isset( $contagem_de_posts->publish )
+		? (int) $contagem_de_posts->publish : 0;
+	$contagem_de_com   = wp_count_comments();
+	$comentarios       = $contagem_de_com && isset( $contagem_de_com->approved )
+		? (int) $contagem_de_com->approved : 0;
+
+	if ( ! rodametria_casca_feed_sem_sindicacao( $posts, $comentarios ) ) {
+		return;
+	}
+
+	remove_action( 'wp_head', 'feed_links', 2 );
+	remove_action( 'wp_head', 'feed_links_extra', 3 );
 }, 1 );
 
 /* ===========================================================================
@@ -3782,6 +3985,11 @@ add_action( 'rest_api_init', function () {
 				   sinal (20.7). */
 				'tem_cura_de_url_fraca' => function_exists( 'rodametria_casca_curar_url_fraca' ),
 				'tem_cura_de_paginacao_por_query' => function_exists( 'rodametria_casca_url_sem_paginacao' ),
+				/* A TRAVA DA 9-d (03/12/2026), pela mesma regra dos campos ao
+				   lado: o veredito dela e um 301, e 301 sozinho nao distingue o
+				   conserto de um redirecionamento qualquer do hospedeiro. A
+				   ausencia e o sinal (20.7). */
+				'tem_cura_de_feed_sem_sindicacao' => function_exists( 'rodametria_casca_feed_sem_sindicacao' ),
 				/* A CURA DA PORTA (secao 14), PELA MESMA REGRA DO CAMPO ACIMA.
 				   `tem_cura_da_porta` diz se a excecao da 29.4 esta carregada
 				   nesta ilha, e `fonte_do_log_da_cura` diz POR ONDE a linha

@@ -39,9 +39,24 @@
  *   E. arquivo de categoria/etiqueta/taxonomia/autor/data VAZIO -> 404
  *   F. arquivo COM registro                        -> PASSA (o dia em que o
  *      bloco 5 trouxer artigo, a categoria dele nao pode virar 404)
- *   G. feed, robots, sitemap e folha do sitemap    -> PASSAM, mesmo com
+ *   G. robots, sitemap e folha do sitemap          -> PASSAM, mesmo com
  *      paginacao absurda pedida. Sao as URLs da 29.2 e a trava de indexacao
- *      nao pode derrubar a porta que o Google usa.
+ *      nao pode derrubar a porta que o Google usa. **O FEED SAIU DESTE MUNDO
+ *      EM 03/12/2026 as 16h2xZ**: ele estava aqui de carona, e feed nao e
+ *      porta do Google — e conteudo. Ver os mundos N a R.
+ *   N. feed sem NADA para sindicar                 -> 301 `feed sem sindicacao`
+ *      (36 URLs medidas no ar: 26 vazias e 10 servindo a COPIA INTEIRA da
+ *      pagina pelo `/feed/rdf/`, que o nucleo serve ignorando
+ *      `is_comment_feed`)
+ *   O. feed COM post publicado                     -> PASSA (o dia do bloco 5)
+ *   P. feed COM comentario aprovado                -> PASSA (`/comments/feed/`
+ *      e o feed de quem comentou; as duas contas existem separadas por isso)
+ *   Q. a acao do feed e um TERCEIRO desfecho, diferente dos dois antigos por
+ *      medicao: nao 404 (soft 404 do cache), nao a home (o sinal das 10 copias
+ *      consolida na pagina DELAS) e nao "para si sem a paginacao" (que devolve
+ *      a propria URL fraca)
+ *   R. feed que JA e 404 pelo nucleo               -> PASSA (`/nao-existe/feed/`
+ *      nao pode virar 301 para a home: 200 para pedido sem destino)
  *   H. busca interna                               -> PASSA (ja nasce
  *      `noindex` pelo nucleo, medido em 03/12 em `/?s=patinete`)
  *   I. consulta que ja e 404                       -> PASSA (nao se 404 duas
@@ -100,9 +115,33 @@ $MUTACOES = array(
 		'o_que' => 'a ULTIMA pagina da paginacao de verdade viraria 404 (mundo D, a borda)',
 	),
 	'M2' => array(
-		'de'    => "	if ( \$consulta->is_robots() || \$consulta->is_feed()\n\t\t|| \$consulta->get( 'sitemap' ) || \$consulta->get( 'sitemap-stylesheet' ) ) {\n\t\treturn '';\n\t}",
+		'de'    => "	if ( \$consulta->is_robots()\n\t\t|| \$consulta->get( 'sitemap' ) || \$consulta->get( 'sitemap-stylesheet' ) ) {\n\t\treturn '';\n\t}",
 		'para'  => "	if ( false ) {\n\t\treturn '';\n\t}",
 		'o_que' => 'as URLs da 29.2 entrariam na trava — o sitemap e o robots do Google viram 404',
+	),
+	/* AS QUATRO MUTACOES DA 9-d. A `is_feed()` SAIU da linha da M2 em 03/12 as
+	   16h2xZ — ela estava lá de carona e nao e URL da 29.2 —, e as quatro abaixo
+	   sao o que impede que ela volte, que a trava alcance feed de verdade, ou
+	   que o desfecho dela seja herdado de um dos dois motivos antigos. */
+	'M12' => array(
+		'de'    => "		return rodametria_casca_feed_sem_sindicacao( \$posts, \$comentarios )\n\t\t\t? 'feed sem sindicacao' : '';",
+		'para'  => "		return '';",
+		'o_que' => 'o feed voltaria a passar de carona: as 36 URLs de feed desta ilha voltam a 200, 26 vazias e 10 servindo a copia inteira da pagina (mundo N)',
+	),
+	'M13' => array(
+		'de'    => "	return 0 === (int) \$posts && 0 === (int) \$comentarios;",
+		'para'  => "	return 0 === (int) \$posts;",
+		'o_que' => 'o feed de comentarios seria redirecionado num site que TEM comentario aprovado e nenhum post — o `/comments/feed/` deixaria de existir para quem comentou (mundo P)',
+	),
+	'M14' => array(
+		'de'    => "	return 0 === (int) \$posts && 0 === (int) \$comentarios;",
+		'para'  => "	return 0 <= (int) \$posts && 0 <= (int) \$comentarios;",
+		'o_que' => 'TODO feed viraria 301, inclusive o do dia em que o bloco 5 publicar o primeiro guia — a trava deixaria de ser curadoria e passaria a ser censura (mundo O)',
+	),
+	'M15' => array(
+		'de'    => "	if ( 'feed sem sindicacao' === \$motivo ) {\n\t\treturn 'redirecionar para a pagina do feed';\n\t}",
+		'para'  => "	if ( 'feed sem sindicacao' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}",
+		'o_que' => 'os 10 `/<pagina>/feed/rdf/` que carregam o corpo daquela pagina iriam para a HOME, jogando nela o peso de 10 paginas filhas (mundo Q)',
 	),
 	'M3' => array(
 		'de'    => "	return \$e_arquivo && 0 === (int) \$consulta->post_count;",
@@ -135,8 +174,8 @@ $MUTACOES = array(
 		'o_que' => 'o destino perderia o RESTO da query — inclusive o `?v=` com que esta fabrica mede tudo (20.14), e com ele a afirmacao do portao de ar mediria outra URL (mundo M)',
 	),
 	'M10' => array(
-		'de'    => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}\n\t/* A PAGINACAO REDIRECIONA PARA SI SEM A PAGINACAO",
-		'para'  => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn 'redirecionar para si sem a paginacao';\n\t}\n\t/* A PAGINACAO REDIRECIONA PARA SI SEM A PAGINACAO",
+		'de'    => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn 'redirecionar';\n\t}\n\t/* O FEED SEM SINDICACAO VAI PARA A PAGINA",
+		'para'  => "	if ( 'arquivo vazio' === \$motivo ) {\n\t\treturn 'redirecionar para si sem a paginacao';\n\t}\n\t/* O FEED SEM SINDICACAO VAI PARA A PAGINA",
 		'o_que' => 'arquivo vazio redirecionaria para SI em vez de para a home — e `/category/uncategorized/` para si mesma e a propria URL fraca de volta (mundo L)',
 	),
 	'M11' => array(
@@ -160,7 +199,8 @@ if ( '' !== $MUTACAO ) {
 
 foreach ( array( 'rodametria_casca_pagina_pedida', 'rodametria_casca_paginas_que_existem',
 	'rodametria_casca_arquivo_vazio', 'rodametria_casca_curar_url_fraca',
-	'rodametria_casca_acao_da_url_fraca', 'rodametria_casca_url_sem_paginacao' ) as $f ) {
+	'rodametria_casca_acao_da_url_fraca', 'rodametria_casca_url_sem_paginacao',
+	'rodametria_casca_feed_sem_sindicacao' ) as $f ) {
 	if ( ! carregar_funcao( $casca, $f ) ) {
 		echo "teste-url-fraca: a funcao $f nao existe na casca — a 9-c nao esta carregada\nREPROVADO\n";
 		exit( 1 );
@@ -205,12 +245,14 @@ class ConsultaFabricada {
 $GLOBALS['QV'] = array();
 function get_query_var( $n ) { return isset( $GLOBALS['QV'][ $n ] ) ? $GLOBALS['QV'][ $n ] : 0; }
 
-function veredito( $consulta, $paged = 0, $page = 0 ) {
+function veredito( $consulta, $paged = 0, $page = 0, $posts = 0, $comentarios = 0 ) {
 	$GLOBALS['QV'] = array( 'paged' => $paged, 'page' => $page );
 	return rodametria_casca_curar_url_fraca(
 		$consulta,
 		rodametria_casca_pagina_pedida(),
-		rodametria_casca_paginas_que_existem( $consulta )
+		rodametria_casca_paginas_que_existem( $consulta ),
+		$posts,
+		$comentarios
 	);
 }
 
@@ -291,11 +333,12 @@ foreach ( array( 'category' => 'categoria', 'tag' => 'etiqueta', 'tax' => 'taxon
 		"MUNDO F: arquivo de $nome COM registro tem de PASSAR — no dia em que o bloco 5 trouxer artigo, a categoria dele nao pode virar 404" );
 }
 
-/* --- MUNDO G: as URLs da 29.2 saem do guarda ------------------------------ */
-$feed = new ConsultaFabricada( array( 'feed' => true, 'author' => true ) );
-$feed->post_count = 0;
-afirma( '' === veredito( $feed, 9, 0 ),
-	'MUNDO G: feed PASSA — e passa mesmo sendo arquivo vazio e mesmo com paginacao absurda pedida' );
+/* --- MUNDO G: as URLs da 29.2 saem do guarda ------------------------------
+   O FEED SAIU DESTE MUNDO EM 03/12/2026 as 16h2xZ, e saiu por medicao: ele
+   estava aqui de carona, pela frase da 9-c que o chamava de URL da 29.2 junto
+   com o sitemap e o robots. Feed nao e porta do Google: e conteudo, e nesta
+   ilha ele serve 36 URLs em 200 sem um item util. O feed vive agora nos mundos
+   N a Q, onde o que decide e a SINDICACAO e nao o `is_feed()`. */
 $robots = new ConsultaFabricada( array( 'robots' => true ) );
 afirma( '' === veredito( $robots, 9, 0 ), 'MUNDO G: `/robots.txt` PASSA (29.2)' );
 $sitemap = new ConsultaFabricada( array(), array( 'sitemap' => 'posts' ) );
@@ -313,6 +356,75 @@ afirma( '' === veredito( $busca, 7, 0 ),
 $morta = new ConsultaFabricada( array( '404' => true ) );
 afirma( '' === veredito( $morta, 5, 0 ),
 	'MUNDO I: consulta que ja e 404 nao vira 404 de novo — e `/nao-existe-xyz/?paged=2` sai por esta linha: um 301 para `/nao-existe-xyz/` seria 301 para outro 404, corrente que nao termina em 200' );
+
+/* --- MUNDO N: FEED SEM NADA PARA SINDICAR (9-d) ---------------------------
+   Medido no ar em 03/12/2026 as 16h2xZ: 36 URLs de feed em 200, nenhuma no
+   sitemap — 26 com ZERO item e 10 (`/<pagina>/feed/rdf/`) com UM item que e a
+   COPIA INTEIRA daquela pagina, de 5.813 a 22.586 bytes, porque
+   `do_feed_rdf()` do nucleo nao honra `is_comment_feed`. As duas contas que
+   decidem sairam do REST na mesma passada: `/wp-json/wp/v2/posts` e
+   `/wp-json/wp/v2/comments` devolveram `X-WP-Total: 0` as duas. */
+$feed_global = new ConsultaFabricada( array( 'feed' => true ) );
+$feed_global->post_count = 0;
+afirma( 'feed sem sindicacao' === veredito( $feed_global, 0, 0, 0, 0 ),
+	'MUNDO N: feed com ZERO post e ZERO comentario tem de sair do 200 — sao as 26 URLs vazias medidas no ar' );
+$feed_copia = new ConsultaFabricada( array( 'feed' => true, 'singular' => true ), array(), pagina( 'o corpo inteiro da pagina' ) );
+$feed_copia->post_count = 1;
+afirma( 'feed sem sindicacao' === veredito( $feed_copia, 0, 0, 0, 0 ),
+	'MUNDO N: o feed de pagina singular com `post_count` 1 TAMBEM sai — e exatamente aqui que ler a consulta em vez do site deixaria passar as 10 copias de pagina do `/feed/rdf/`' );
+$feed_vazio_arq = new ConsultaFabricada( array( 'feed' => true, 'author' => true ) );
+$feed_vazio_arq->post_count = 0;
+afirma( 'feed sem sindicacao' === veredito( $feed_vazio_arq, 9, 0, 0, 0 ),
+	'MUNDO N: feed de arquivo vazio com paginacao absurda pedida da UM motivo so, e o do feed — motivo que varia por acidente e log que nao se compara (mesma razao do mundo K)' );
+
+/* --- MUNDO O: FEED COM POST PASSA INTACTO --------------------------------- */
+afirma( '' === veredito( $feed_global, 0, 0, 1, 0 ),
+	'MUNDO O: com UM post publicado o feed tem de PASSAR — no dia em que o bloco 5 trouxer o primeiro guia, `/feed/` volta sozinho e sem gesto, e e por isso que a condicao e "sem sindicacao" e nao "e feed"' );
+afirma( '' === veredito( $feed_copia, 0, 0, 40, 0 ),
+	'MUNDO O: o feed de pagina singular tambem volta quando a ilha tem post — a trava nao pode sobreviver ao motivo dela' );
+
+/* --- MUNDO P: FEED COM COMENTARIO APROVADO PASSA -------------------------- */
+afirma( '' === veredito( $feed_global, 0, 0, 0, 1 ),
+	'MUNDO P: com UM comentario aprovado e ZERO post o feed tem de PASSAR — `/comments/feed/` e o feed de quem comentou, e as duas contas existem separadas por isso' );
+afirma( 'feed sem sindicacao' === veredito( $feed_global, 0, 0, 0, 0 ),
+	'MUNDO P: e o outro lado da mesma borda — as DUAS contas em zero e o unico mundo em que o feed sai' );
+afirma( rodametria_casca_feed_sem_sindicacao( 0, 0 ) === true,
+	'MUNDO P: a funcao pura da 9-d devolve `true` so com as duas contas em zero' );
+foreach ( array( array( 1, 0 ), array( 0, 1 ), array( 1, 1 ), array( 40, 7 ) ) as $par ) {
+	afirma( false === rodametria_casca_feed_sem_sindicacao( $par[0], $par[1] ),
+		sprintf( 'MUNDO P: com %d post(s) e %d comentario(s) ha o que sindicar', $par[0], $par[1] ) );
+}
+
+/* --- MUNDO Q: A ACAO DO FEED E UM TERCEIRO DESFECHO ----------------------- */
+$acao_feed = rodametria_casca_acao_da_url_fraca( 'feed sem sindicacao' );
+afirma( 'redirecionar para a pagina do feed' === $acao_feed,
+	'MUNDO Q: a acao do feed sem sindicacao tem de ser `redirecionar para a pagina do feed`, deu ' . var_export( $acao_feed, true ) );
+afirma( '404' !== $acao_feed,
+	'MUNDO Q: `404` esta proibido aqui pelo achado das 11h1xZ de 03/12 — o cache deste hospedeiro guarda HTML e repoe com 200, e soft 404 vale igual para XML' );
+afirma( 'redirecionar' !== $acao_feed,
+	'MUNDO Q: `redirecionar` manda para a HOME, e `/veiculos/moto-eletrica/feed/rdf/` carrega o corpo DAQUELA pagina — o sinal consolida nela, nunca na home' );
+afirma( 'redirecionar para si sem a paginacao' !== $acao_feed,
+	'MUNDO Q: tirar a paginacao de `/veiculos/feed/` devolve `/veiculos/feed/`, que e a propria URL fraca de volta — o defeito que a M10 cobra no arquivo vazio' );
+afirma( 3 === count( array_unique( array(
+		rodametria_casca_acao_da_url_fraca( 'arquivo vazio' ),
+		rodametria_casca_acao_da_url_fraca( 'paginacao inexistente' ),
+		$acao_feed ) ) ),
+	'MUNDO Q: os TRES motivos tem de ter TRES acoes diferentes — e a trava contra alguem "simplificar" os tres num desfecho so' );
+
+/* --- MUNDO R: A ORDEM DO 404 VEM ANTES DO FEED ---------------------------- */
+$feed_morto = new ConsultaFabricada( array( 'feed' => true, '404' => true ) );
+$feed_morto->post_count = 0;
+afirma( '' === veredito( $feed_morto, 0, 0, 0, 0 ),
+	'MUNDO R: `/nao-existe-xyz/feed/` ja e 404 pelo nucleo e tem de PASSAR — um 301 dali para a home daria 200 a um pedido sem destino, e a linha do `is_404` subiu acima do feed em 03/12 exatamente por isso' );
+
+/* --- a trava do anuncio no <head>, e ela e a outra metade da 9-d ---------- */
+afirma( false !== strpos( $casca, "remove_action( 'wp_head', 'feed_links', 2 );" )
+	&& false !== strpos( $casca, "remove_action( 'wp_head', 'feed_links_extra', 3 );" ),
+	'a casca tem de PARAR DE ANUNCIAR o feed no `<head>` enquanto nao houver o que sindicar: as 11 paginas traziam `<link rel="alternate" type="application/rss+xml">` para `/feed/` e `/comments/feed/`, e esse e o caminho de descoberta das URLs que o guarda redireciona' );
+afirma( false !== strpos( $casca, "	if ( ! rodametria_casca_feed_sem_sindicacao( \$posts, \$comentarios ) ) {\n\t\treturn;\n\t}" ),
+	'o anuncio no `<head>` tem de usar a MESMA funcao pura do guarda — duas contas do mesmo numero e o defeito que a 20.7 nomeia, e aqui elas divergiriam no dia em que o bloco 5 publicasse o primeiro guia' );
+afirma( false !== strpos( $casca, "'tem_cura_de_feed_sem_sindicacao' => function_exists( 'rodametria_casca_feed_sem_sindicacao' )" ),
+	'o `/casca` tem de publicar `tem_cura_de_feed_sem_sindicacao`: o veredito da 9-d e um 301, e 301 sozinho nao distingue o conserto de um redirecionamento qualquer do hospedeiro' );
 
 /* --- MUNDO M: O DESTINO DA PAGINACAO — o conserto de 03/12 as 13h4xZ -------
    A acao deste motivo era `404`, e o 301 que a tela servia vinha do

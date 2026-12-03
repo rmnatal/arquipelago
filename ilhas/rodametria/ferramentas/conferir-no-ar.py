@@ -1954,6 +1954,110 @@ def main():
                    "e SOFT 404 — o cache de pagina do hospedeiro repondo HTML de 404 com codigo "
                    "200, medido nesta ilha em 03/12/2026" % caminho)
 
+        # ---------------------------------------------------------------
+        # 9-d. O FEED DESTA ILHA NAO SINDICA NADA, E POR ISSO NAO E SERVIDO
+        #      (03/12/2026, 16h2xZ — a TERCEIRA metade da 14.1)
+        #
+        # MEDIDO NO AR, URL A URL, antes de uma linha ser escrita: **36 URLs
+        # de feed em 200**, nenhuma no sitemap. **26 com ZERO item** (de 612 a
+        # 860 bytes de XML) e **10 QUE SAO COPIA DA PAGINA** — os
+        # `/<pagina>/feed/rdf/`, cada um com um `<item>` e um
+        # `<content:encoded>` carregando o corpo inteiro daquela pagina, de
+        # 5.813 a **22.586** bytes. A causa e do nucleo: `do_feed_rdf()` nao
+        # honra `is_comment_feed`, entao onde o RSS serve o feed de comentarios
+        # (vazio) o RDF serve a consulta principal, que numa pagina singular e
+        # a propria pagina.
+        #
+        # E A PRIMEIRA CONTAGEM DESTA PASSADA ESTAVA ERRADA, e fica dito porque
+        # o instrumento e o mesmo: ela procurava `<item>` FECHADO, e o RDF
+        # escreve `<item rdf:about="...">`. As 10 copias apareceram como
+        # "vazias com 22 KB", que e uma contradicao que so nao gritou porque
+        # ninguem olhou as duas colunas juntas.
+        #
+        # O CAMINHO DE DESCOBERTA ESTA MEDIDO: as 11 paginas anunciavam
+        # `/feed/` e `/comments/feed/` no proprio `<head>`. A ilha CONVIDAVA o
+        # rastreador a elas, 11 vezes — e essa e a outra metade da cura.
+        #
+        # A LISTA SAI DO SITEMAP SERVIDO, igual ao bloco de cima: feed de URL
+        # nova entra nesta cobranca no dia em que a URL entra no sitemap.
+        tem_feed = False
+        try:
+            tem_feed = bool(json.loads(bruto_casca).get("tem_cura_de_feed_sem_sindicacao"))
+        except Exception:
+            tem_feed = False
+        afirma(tem_feed,
+               "9-d: o `/casca` nao declara `tem_cura_de_feed_sem_sindicacao` — o veredito "
+               "desta cura e um 301, e 301 sozinho nao distingue o conserto de um "
+               "redirecionamento qualquer do hospedeiro")
+
+        # OS FEEDS GLOBAIS VAO PARA A HOME; O DE CADA PAGINA VOLTA PARA ELA.
+        # Os dois destinos sao cobrados separados de proposito: mandar os 36
+        # para a home jogaria nela o peso de 10 paginas filhas, e 301 para o
+        # lugar errado tambem responde 301.
+        feeds_globais = ("/feed/", "/feed/atom/", "/feed/rdf/",
+                         "/comments/feed/", "/comments/feed/atom/", "/comments/feed/rdf/")
+        for caminho in feeds_globais:
+            for quebra, como in ((True, "COM quebra de cache (a origem)"),
+                                 (False, "SEM quebra de cache (como o Google le)")):
+                cod, _, corpo = buscar(caminho, v=quebra, seguir=False)
+                afirma(cod == 301,
+                       "9-d: %s respondeu %s %s e tinha de ser 301 para a home — feed global "
+                       "com ZERO item e URL fraca pela 14.1" % (caminho, cod, como))
+                afirma(("LOCATION: %s/" % DOMINIO.rstrip("/")) in corpo,
+                       "9-d: %s redirecionou para fora da home %s. Corpo: %r"
+                       % (caminho, como, corpo[:120]))
+
+        for caminho_base in caminhos_sitemap:
+            if caminho_base == "/":
+                continue
+            alvo = DOMINIO + caminho_base
+            for sufixo in ("feed/", "feed/atom/", "feed/rdf/"):
+                pedido = caminho_base + sufixo
+                cod, _, corpo = buscar(pedido, v=False, seguir=False)
+                afirma(cod == 301,
+                       "9-d: %s respondeu %s e tinha de ser 301 para %s — o `/feed/rdf/` de "
+                       "cada pagina servia a COPIA INTEIRA dela em XML, sem canonica possivel"
+                       % (pedido, cod, caminho_base))
+                afirma(("LOCATION: %s" % alvo) in corpo,
+                       "9-d: %s redirecionou para fora de %r — o feed de uma pagina consolida "
+                       "NELA, nunca na home. Corpo: %r" % (pedido, alvo, corpo[:120]))
+            cod_final, _, _ = buscar(caminho_base, v=False)
+            afirma(cod_final == 200,
+                   "9-d: o destino %s dos feeds de %s respondeu %s — corrente que nao termina "
+                   "em 200 e pior que a copia" % (caminho_base, caminho_base, cod_final))
+
+        # A TRAVA CONTRA O SOFT 404 POR ESTA PORTA, separada de proposito: ela
+        # sobrevive a troca de 301 por 404 e e a unica que pega o defeito que
+        # custou a segunda correcao de 03/12.
+        for caminho in ("/feed/", "/comments/feed/", "/veiculos/feed/rdf/"):
+            cod, _, _ = buscar(caminho, v=False, seguir=False)
+            afirma(cod != 200,
+                   "9-d: %s respondeu 200 SEM quebra de cache — se o corpo for XML de feed "
+                   "vazio, a cura nao alcancou o cache; se for a pagina de erro, e SOFT 404"
+                   % caminho)
+
+        # E O CONTROLE CONTRA 301 PARA LUGAR NENHUM: feed de URL que nao existe
+        # ja e 404 pelo nucleo e tem de FICAR em 404.
+        cod, _, _ = buscar("/nao-existe-xyz-do-feed/feed/", v=False, seguir=False)
+        afirma(cod == 404,
+               "9-d: o feed de uma URL inexistente respondeu %s e tinha de ficar em 404 — "
+               "um 301 dali para a home daria 200 a um pedido sem destino" % cod)
+
+        # E A OUTRA METADE DA CURA, no HTML servido: a pagina para de ANUNCIAR
+        # o feed que ela nao serve. Esta afirmacao e separada da de cima porque
+        # ela pega o caso em que o guarda funciona e o `<head>` continua
+        # convidando o rastreador para um 301.
+        for caminho_base in caminhos_sitemap:
+            _, _, corpo_pagina = buscar(caminho_base, v=True)
+            anuncios = re.findall(
+                r"<link[^>]*rel=['\"]alternate['\"][^>]*application/(?:rss|atom|rdf)\+xml[^>]*>",
+                corpo_pagina, re.I)
+            afirma(not anuncios,
+                   "9-d: %s anuncia %d feed(s) no `<head>` e nenhum deles serve — "
+                   "pagina que convida o rastreador a uma URL em 301 ensina duas coisas "
+                   "erradas de uma vez. Primeiro: %r"
+                   % (caminho_base, len(anuncios), anuncios[0][:160] if anuncios else ""))
+
         # E O CONTROLE QUE IMPEDE A TRAVA DE VIRAR CENSURA: a busca interna
         # continua servindo (ela ja nasce `noindex` pelo nucleo) e o sitemap,
         # que E paginado por `paged`, continua inteiro. As duas afirmacoes
