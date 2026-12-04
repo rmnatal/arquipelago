@@ -12134,3 +12134,80 @@ linhas +/-                                                                      
 **Registro do motivo, como veio na instrução:** `/para-lojas/` foi ao ar em 04/12/2026 (snippet `rodametria-selo.php` 1.1.0, revisão 177) e, medida no ar hoje às 14h4xZ pela ronda, recebe zero link interno de miolo (contados dentro de `<main>`, descartando menu e rodapé globais, pela 16.9(b)). Ela linka `/sobre/` e `/divulgacao-de-afiliados/` e nenhuma das duas linkava de volta, contra a 16.4(f). O slug `para-lojas` já está no mapa de páginas da casca, então `rodametria_casca_link('para-lojas')` resolve e o `rdm_inst_malha_html` imprime o item. Não houve mudança de URL, de pai, de molde nem de snippet.
 
 **O que NÃO foi feito, de propósito:** nenhum arquivo além do nomeado e deste log; nada do disparo 2 (despacho, linha de `dados/consertos.md`, `ultima_ronda` do `ESTADO.md`, `dados/PAINEL.md`); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum `publicar: true`, nenhum Sync, nenhuma verificação de site.
+
+---
+
+## 04/12/2026, 12h02 BRT (15h02 UTC) — manifest da rodametria: sha256 de `paginas-institucionais.json` (disparo 2 de 3 da ronda da Sentinela)
+
+**Assunto:** Arquipélago, ilha `rodametria`. Checado antes do `git fetch`: a pasta `ilhas/rodametria/` existe no `main`, com `manifest.json` e `dados/`. Instrução executada.
+
+**Arquivo alterado (um só):** `ilhas/rodametria/manifest.json`
+
+**PASSO 1 — hash do arquivo de dado já corrigido, medido no clone:**
+
+```
+$ sha256sum ilhas/rodametria/dados/paginas-institucionais.json
+1ee84c085b71d63b0d7695aeab5f09bd4e17b7945ef36762200f69d5d4d7c3f7  ilhas/rodametria/dados/paginas-institucionais.json
+```
+
+O valor do clone é **idêntico** ao que a ronda mediu no `raw` às 14h58Z (`1ee84c08...d4d7c3f7`). Nenhuma divergência a relatar.
+
+**PASSO 2 — a troca, no item `"id": "paginas-institucionais"` (linha 216), ocorrência única no arquivo:**
+
+```
+$ git diff
+diff --git a/ilhas/rodametria/manifest.json b/ilhas/rodametria/manifest.json
+index 9f4b412..4435067 100644
+--- a/ilhas/rodametria/manifest.json
++++ b/ilhas/rodametria/manifest.json
+@@ -213,7 +213,7 @@
+       "arquivo": "dados/paginas-institucionais.json",
+       "formato": "json",
+       "publicar": true,
+-      "sha256": "4c20090c44f077f89fb4f0a1b4660faf99b880f56b60d4f13ffce37d6fe34a0b",
++      "sha256": "1ee84c085b71d63b0d7695aeab5f09bd4e17b7945ef36762200f69d5d4d7c3f7",
+       "mudou_em": null,
+       "descricao": "A camada DECLARADA das quatro paginas do bloco 5d: [...]"
+     },
+```
+
+**CONFERÊNCIA obrigatória antes do commit:**
+
+```
+$ python3 -c "import json,io,hashlib;m=json.load(io.open('ilhas/rodametria/manifest.json',encoding='utf-8'));it=[x for x in m['dados'] if x['id']=='paginas-institucionais'][0];h=hashlib.sha256(open('ilhas/rodametria/dados/paginas-institucionais.json','rb').read()).hexdigest();print('CASA' if it['sha256']==h else 'NAO CASA: manifest '+it['sha256']+' arquivo '+h)"
+CASA
+```
+
+**Commit que foi ao `main`:**
+
+```
+9f431683d9be612a4d5e47352424027b383a9ecd
+Sentinela 04/12: sha256 de paginas-institucionais.json no manifest da rodametria, para o conserto 19.1 de /para-lojas/ passar pelo Sync
+```
+
+```
+$ git push origin HEAD:main
+To https://github.com/rmnatal/arquipelago
+   b4a2b52..9f43168  HEAD -> main
+
+$ git fetch origin main && git log -1 origin/main
+9f431683d9be612a4d5e47352424027b383a9ecd
+Sentinela 04/12: sha256 de paginas-institucionais.json no manifest da rodametria, para o conserto 19.1 de /para-lojas/ passar pelo Sync
+```
+
+```
+$ git status --porcelain
+(vazio)
+```
+
+```
+$ git diff --stat
+ ilhas/rodametria/manifest.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+**Contagem do que mudou:** 1 arquivo de trabalho, 1 linha alterada (1 inserção, 1 remoção), 1 campo (`sha256` do item `paginas-institucionais`), 1 substituição, de ocorrência única. Mais este log.
+
+**Nenhum passo falhou.** Primeiro push aceito; sem rebase, sem retry, sem PR.
+
+**O que NÃO foi tocado, de propósito:** `revisao`, `atualizado_em`, `mudou_em` (segue `null`) e todos os outros itens do manifest; nenhum outro arquivo além do nomeado e deste log; nada do disparo 3 (despacho no `PROMPT.md`, linha de `dados/consertos.md`, `ultima_ronda` do `ESTADO.md`, `dados/PAINEL.md`); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma verificação de site.
