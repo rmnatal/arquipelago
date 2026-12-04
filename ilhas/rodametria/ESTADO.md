@@ -13,19 +13,18 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 04/12 as 13h16Z, e 
                           # sendo o calendario: 11/12/2026, a scooter eletrica pela 30.9.
 ultima_ronda: 2026-12-02T20:05Z   # LEITURA SEMANAL de 02/12/2026 (secao 12.2, item 3), com ERRATA das 20h3xZ incorporada nesta linha. SUBSTITUI o valor 2026-12-02T14:57Z, da RONDA DIARIA TECNICA de hoje, que segue registrado inteiro no PROMPT.md, no dados/PAINEL.md e no REGISTRO.md — nada daquela medicao se perde. ERRATA, E ELA E O PRIMEIRO FATO DESTA LINHA: a versao anterior deste campo dizia que a leitura pela nuvem FALHOU nos dois disparos, e isso e FALSO — o commit 171dda9 gravou os quatro arquivos as 19h58Z, quatro minutos depois da ultima conferencia da Sentinela, e a regra nova e de calendario (a leitura leva ~17 min; nao se declara falha antes de 20 min do PRIMEIRO disparo). E a quarta ocorrencia do mesmo erro nesta fabrica: 07/10, 14/10, 11/11 e hoje. MEDIDO HOJE, janela 24→30/11 de 7 dias, PELOS DOIS INSTRUMENTOS, que bateram exatamente: ZERO impressao e ZERO clique nas 11 URLs, quarta semana de queda monotonica (8 em 11/11, 2 em 18/11, 1 em 25/11, 0 hoje), e a dimensao page da nuvem nao devolveu pagina nenhuma. INDEXACAO: a nuvem gravou n/d porque o sitemap NAO foi lido — os DOIS caminhos tentados deram ProxyError 403 Forbidden em rodametria.com.br, pela QUINTA leitura seguida, e a causa tem dono: falta rodametria.com.br nos Dominios adicionais permitidos da conta no ambiente das MAOS, gesto do Raphael aberto desde 04/11. Pela tela, numeros de PROPRIEDADE (41 URLs conhecidas contra 11 no sitemap): 13 indexadas, 28 nao, 10 em Rastreada-nao-indexada — sem atribuicao URL a URL. Rampa: MANTEM O RITMO NORMAL, piso abaixo (11 de 40), 21.1 e 21.8. PISO DA 25.2: 10 de 10 cartoes com url_produto, url_busca e url_busca_produto, zero sem piso; a moto-eletrica foi para nao_nasceram com 1 anuncio contra o piso de 3 da 30.2 e o piso_da_busca dela esta gravado com os tres campos (25.2-c cumprida). ITEM 1 DO DESPACHO DA RONDA DE HOJE RECONFERIDO NO AR E FECHADO pela 19.4(c): zero ocorrencia de 3.600 no HTML servido de /veiculos/bicicleta-eletrica/, a pagina serve de R$ 2.239,99 a R$ 2.499,99 com mediana R$ 2.299,99 e colhido_em 2026-12-02, /status na revisao 154. PROPORCAO DA 31.1 PELA 31.6: 3 em 10, com 7 das 10 fechadas em travada por gesto humano — pela 34.3 isso NAO abre item de prioridade alta contra a Fundacao. ZERO proposta de aceleracao, de proposito, porque sem impressao a 12.1 proibe mexer no texto. ZERO correcao de Sentinela. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-04T11:14Z   # O SELO EMBUTIVEL NASCEU, E COM ELE A ALAVANCA
-                         # DE LINK QUE A 14.7 CHAMA DE UNICA DO PROJETO E QUE NUNCA TINHA
-                         # EXISTIDO: o bloco 6 entregou a LISTA de dez lojas em 02/11 e o
-                         # widget que ela prospectava nao tinha uma linha de codigo. Casca
-                         # do selo 1.1.0, revisao 175, portao de ar 1.163 afirmacoes e 0
-                         # falha. A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: 2026-12-04T13:42Z   # RENOVADA pela 1.1 — o bloco passou de 40 minutos.
-                         # Reservada as 13h16Z, aceita de PRIMEIRA. A espera que
-                         # alongou o bloco e o evento do cron do Sync: `ultimo`
-                         # 13:17:08 e teto 13:47:08, veredito `evento-nao-vencido`
-                         # da 20.9 — esperar e nao reacionar.
-                         # Comentario da reserva substituido INTEIRO, RABO
-                         # INCLUIDO (20.7).
+ultima_execucao: 2026-12-04T14:17Z   # O RODAPE DEIXOU DE MANDAR O LEITOR A UMA SECAO
+                         # QUE 5 DAS 12 PAGINAS NAO TEM. Conserto de texto no ar nas 12 URLs,
+                         # revisao 177, portao de ar 1.175 afirmacoes e 0 falha (acusava 5
+                         # antes do desembarque), pixel 12 de 12 com os MESMOS numeros de
+                         # antes. A HORA SAIU do `date -u` na MESMA linha que a grava.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 13h16Z, aceita de PRIMEIRA, e RENOVADA pela 1.1 as 13h42Z porque o
+                         # bloco passou de 40 minutos: a espera foi o evento do cron do Sync,
+                         # com `ultimo` 13:41:00 e teto 14:11:00 — veredito `evento-nao-vencido`
+                         # da 20.9, esperar e nao reacionar. A revisao entrou as 14:09:42, sem
+                         # uma rodada de Sync desperdicada.
+                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-04   # 20.2, conferida no comeco DESTA passada: `rodametria.com.br/`
                              # em 200 nas DUAS leituras com quebra de cache as 13h16Z, e
                              # `/wp-json/rodametria/v1/status` em 200 nas duas. Ao ABRIR:

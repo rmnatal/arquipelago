@@ -5,7 +5,7 @@ próximo passo desbloqueado.
 
 ---
 
-## 2026-12-04 13h16Z–14hxxZ — **O RODAPÉ MANDAVA O LEITOR A UMA SEÇÃO QUE 5 DAS 12 PÁGINAS NÃO TÊM, EM TODA PÁGINA DA ILHA — E O MOLDE DO CONSERTO JÁ ESTAVA DENTRO DA MESMA FUNÇÃO, ESCRITO EM 11/11**
+## 2026-12-04 13h16Z–14h1xZ — **O RODAPÉ MANDAVA O LEITOR A UMA SEÇÃO QUE 5 DAS 12 PÁGINAS NÃO TÊM, EM TODA PÁGINA DA ILHA — E O MOLDE DO CONSERTO JÁ ESTAVA DENTRO DA MESMA FUNÇÃO, ESCRITO EM 11/11**
 
 **O QUE ESTA PASSADA ENTREGA, no ar e medido URL por URL:** a última linha de
 toda página desta ilha dizia *"© 2026 Rodametria · Os números desta página vêm
@@ -133,6 +133,25 @@ casca toca `redirect_canonical` — `grep` nos snippets desta ilha devolve só
 comentário — e o núcleo normaliza a barra final (`/sobre` em 301) e não a caixa.
 O despacho traz o conserto proposto e as três armadilhas medidas que ele tem de
 respeitar.
+
+**AS MEDIÇÕES DO FECHO, todas desta passada.** Desembarque na revisão **177** às
+**14:09:42**, com `/status` **177** = manifest **177**, `versao_sync` 1.1.5, e a
+conta da **20.10** no log lido do fecho para baixo (20.8): **9** linhas de item
+dizendo `ok` contra `9 aplicado(s)` → **zero falha**. Os `6 aguardando
+desembarque` são os seis `dados` com `publicar: false` — desenho, não fila
+presa. `/casca` → `versoes` servindo `rodametria-casca: 1.42.0` e
+`rodametria-f1: 1.11.0`, que é prova de **ativação** e não de byte (20.7).
+Portão de ar: **1.175 afirmações, 0 falha** — as mesmas 1.175 que acusavam 5
+antes do desembarque. Pixel da 32.5 num navegador de verdade, a 390 px:
+**12 de 12 aprovadas**, pior caixa **405 px** (teto 700) e pior compra
+**1.366 px** (teto 1.400) — **os mesmos números de antes do conserto**, com as
+quatro fontes do `DESIGN.md` carregadas nas 12. Bancada **sem rede: 72 portões,
+0 falha**; **com rede: 80 portões, 0 falha** — e nesta rodada
+`conferir-divergencia-de-preco.py` disse `APROVADO`, o que fecha a leitura da
+seção 4 sobre a falha dele de 13h3xZ: era intermitência de rede, não defeito.
+A espera do cron foi o veredito da **20.9** e não desperdício: `ultimo` 13:41:00
+com teto 14:11:00, veredito `evento-nao-vencido`, e a revisão entrou às
+**14:09:42** sem uma rodada de Sync reacionada.
 
 **A SEGUNDA FRASE DO MESMO RODAPÉ FOI MEDIDA E DEIXADA DE PÉ DE PROPÓSITO, dito
 aqui para a próxima passada não a "descobrir" e para ninguém mexer nela de
