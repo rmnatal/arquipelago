@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.41.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.42.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -484,6 +484,67 @@ function rodametria_casca_cabecalho_html() {
 }
 }
 
+if ( ! function_exists( 'rodametria_casca_remissao_dos_numeros' ) ) {
+/**
+ * A DECISAO DO CREDITO COMO FUNCAO PURA: entra "a pagina serviu a secao?", sai o
+ * pedaco de frase. Separada do registro de proposito — assim a decisao se
+ * exercita nos dois mundos sem WordPress e sem rede, que e o que a secao 8 manda
+ * e o que um `static` dentro da funcao nunca deixaria fazer no mesmo processo.
+ */
+function rodametria_casca_remissao_dos_numeros( $servido ) {
+	return $servido ? 'citadas em “Como sabemos”' : 'que ela cita';
+}
+}
+
+if ( ! function_exists( 'rodametria_casca_como_sabemos_servido' ) ) {
+/**
+ * ESTA PAGINA SERVIU A SECAO "Como sabemos"? — o registro que o credito do
+ * rodape consulta (medido no ar em 04/12/2026 as 13h2xZ).
+ *
+ * O DEFEITO QUE ELA EXISTE PARA FECHAR, medido nas 12 URLs do sitemap servido:
+ * a ultima linha do rodape dizia, em TODA pagina, *"Os numeros desta pagina vem
+ * das fichas e das medicoes citadas em `Como sabemos`"* — e a secao `Como
+ * sabemos` so existe em SETE delas. Nas outras CINCO
+ * (`/sobre/`, `/contato/`, `/divulgacao-de-afiliados/`, `/privacidade/` e
+ * `/para-lojas/`) o rodape mandava o leitor a uma secao que a pagina nao tem.
+ * As cinco TEM a procedencia dos numeros, com outro nome — `De onde vem cada
+ * numero`, `De onde saem os numeros deste bloco`, `Como estas afirmacoes sao
+ * conferidas` —, entao o que estava errado nao era a pagina: era o rodape
+ * afirmar o NOME de uma secao que ele nao sabia se estava ali.
+ *
+ * E O MOLDE DO CONSERTO JA ESTAVA NESTA MESMA FUNCAO, poucas linhas abaixo: a
+ * remissao do criterio de ordem (item 4 do despacho de 11/11/2026) ja nasce
+ * assim — *"O LINK SO SAI SE A PAGINA EXISTIR ... e a frase continua inteira e
+ * verdadeira sem ele"*. Esta e a mesma regra aplicada a linha vizinha.
+ *
+ * POR QUE UM REGISTRO E NAO UM CAMPO DECLARADO: campo em JSON dizendo quais
+ * paginas tem a secao e a SEGUNDA copia da declaracao, e ela envelhece calada
+ * no dia em que um snippet trocar o titulo (20.7). Quem marca e o CODIGO QUE
+ * EMITE a secao — `rodametria_casca_dobra()` quando o titulo e esse, e a F1 no
+ * `<h2>` que ela imprime a mao. Snippet novo que esqueca de marcar cai na frase
+ * generica, que e VERDADEIRA em toda pagina: o lado seguro do erro.
+ *
+ * O QUE FOI RECUSADO, dito para ninguem o reinventar: fazer o rodape nomear a
+ * secao de procedencia DE CADA pagina (`De onde vem cada numero` e as outras).
+ * Seria mais preciso e exigiria declarar QUAL das dobras de cada pagina e a
+ * procedencia — um campo novo em dois arquivos de dado, que e exatamente a
+ * segunda copia que o paragrafo acima recusa.
+ *
+ * A ORDEM FUNCIONA PORQUE O RODAPE E O ULTIMO: ele sai da `template_part` do
+ * tema de blocos, renderizada DEPOIS do conteudo, ou do `wp_footer` na
+ * prioridade 20 — nos dois caminhos o miolo da pagina ja foi montado, e e o
+ * miolo que marca. Medido no ar depois do desembarque desta passada, nas 12.
+ */
+function rodametria_casca_como_sabemos_servido( $marcar = false ) {
+	static $servido = false;
+	if ( $marcar ) {
+		$servido = true;
+	}
+
+	return $servido;
+}
+}
+
 if ( ! function_exists( 'rodametria_casca_rodape_html' ) ) {
 function rodametria_casca_rodape_html() {
 	$ano   = (int) current_time( 'Y' );
@@ -525,8 +586,15 @@ function rodametria_casca_rodape_html() {
 		. 'que decide essa ordem está escrito '
 		. ( '' !== $onde_esta_a_ordem ? $onde_esta_a_ordem
 			: 'na página que explica como este site ganha dinheiro' ) . '.</p>';
+	/* O CREDITO SO NOMEIA A SECAO QUANDO A PAGINA A SERVIU — ver
+	   `rodametria_casca_como_sabemos_servido()` para o numero que pagou esta
+	   linha (5 das 12 URLs nomeavam uma secao ausente). Sem a secao, a frase diz
+	   o mesmo em prosa e continua verdadeira: as cinco paginas sem `Como
+	   sabemos` CITAM a procedencia dos numeros, cada uma com o nome dela. */
+	$onde_estao_os_numeros = rodametria_casca_remissao_dos_numeros(
+		rodametria_casca_como_sabemos_servido() );
 	$html .= '<p class="rdm-rodape-creditos">© ' . $ano . ' Rodametria · Os números desta página vêm '
-		. 'das fichas e das medições citadas em “Como sabemos”, com a data de cada leitura.</p>';
+		. 'das fichas e das medições ' . $onde_estao_os_numeros . ', com a data de cada leitura.</p>';
 	$html .= '</div></footer>';
 
 	return $html;
@@ -1117,6 +1185,13 @@ function rodametria_casca_noscript( $frases ) {
  */
 if ( ! function_exists( 'rodametria_casca_dobra' ) ) {
 function rodametria_casca_dobra( $titulo, $corpo, $aberta = false ) {
+	/* QUEM EMITE A SECAO E QUEM A REGISTRA (04/12/2026). Seis das sete paginas
+	   que servem `Como sabemos` a servem por aqui; a setima e a F1, que imprime
+	   o <h2> a mao e marca no proprio lugar. */
+	if ( 'Como sabemos' === $titulo ) {
+		rodametria_casca_como_sabemos_servido( true );
+	}
+
 	return '<details class="rdm-molde-dobra"' . ( $aberta ? ' open' : '' ) . '>'
 		. '<summary><span>' . esc_html( $titulo ) . '</span></summary>'
 		. '<div class="rdm-molde-dobra-corpo">' . $corpo . '</div></details>';

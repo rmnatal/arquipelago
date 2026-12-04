@@ -131,9 +131,30 @@ def main():
         diz = veredito_do_texto(saida)
         rotulo = "%s %s" % (f.name, " ".join(args))
         if diz is None:
-            problemas.append("INERTE %s — nao imprime APROVADO, REPROVADO nem 'N falha(s)'. "
-                             "Portao que nao diz o veredito em portugues nao e lido por ninguem."
-                             % rotulo)
+            # MORREU NAO E INERTE, E A BANCADA CONFUNDIA OS DOIS — medido em
+            # 04/12/2026 as 13h3xZ nesta ilha. `conferir-divergencia-de-preco.py`
+            # saiu desta bancada com o rotulo INERTE ("nao imprime o veredito"),
+            # e o portao imprime o veredito: ele MORREU antes de chegar la, numa
+            # chamada de rede que falhou, e a mensagem acusou o DESENHO dele
+            # em vez da falha. Pior: a saida era descartada, e com ela a unica
+            # linha que dizia a causa. Duas passadas seguidas do mesmo portao,
+            # sozinho, deram APROVADO — intermitencia de rede, que a secao 4
+            # manda repetir antes de chamar de bloqueio.
+            #
+            # A REGRA: quem nao diz o veredito E SAI DIFERENTE DE ZERO morreu, e
+            # a bancada mostra o que ele disse antes de morrer. Portao que diz
+            # nada e sai ZERO continua INERTE, que e o defeito de desenho que
+            # esta linha nasceu para pegar.
+            if codigo != 0:
+                problemas.append("MORREU %s — saiu %d sem dizer o veredito. A saida esta "
+                                 "abaixo, e e ela que tem a causa." % (rotulo, codigo))
+                print("%-7s %s" % ("MORREU", rotulo))
+                for linha in (saida.strip().splitlines() or ["(sem uma linha de saida)"])[-12:]:
+                    print("        %s" % linha)
+                continue
+            problemas.append("INERTE %s — nao imprime APROVADO, REPROVADO nem 'N falha(s)' "
+                             "e saiu ZERO. Portao que nao diz o veredito em portugues nao e "
+                             "lido por ninguem." % rotulo)
             continue
         if diz != (codigo == 0):
             problemas.append("INERTE %s — o texto diz %s e o codigo de saida diz %s. As duas metades "

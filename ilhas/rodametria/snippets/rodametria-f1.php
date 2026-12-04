@@ -97,7 +97,7 @@ if ( ! defined( 'RODAMETRIA_F1_VERSAO' ) ) {
 	   SEM o formulario da F1 e SEM a barra fixa, e o `/casca` nao trazia
 	   `rodametria-f1` nenhum — que e exatamente a ausencia que a 20.7 desenhou
 	   para ser o sinal. Tres dos cinco portoes de pagina ficaram verdes. */
-	define( 'RODAMETRIA_F1_VERSAO', '1.10.0' );
+	define( 'RODAMETRIA_F1_VERSAO', '1.11.0' );
 }
 
 if ( ! defined( 'RODAMETRIA_ID_DADOS_F1' ) ) {
@@ -930,6 +930,11 @@ function rodametria_f1_html() {
 	$html .= '<h2>' . esc_html( $d['rotulos']['titulo_tabela_banco'] ) . '</h2>';
 	$html .= rodametria_f1_tabela_banco_html( $d );
 
+	/* A F1 E A UNICA DAS SETE QUE IMPRIME ESTA SECAO COMO <h2> A MAO, e por isso
+	   ela marca no proprio lugar: quem emite a secao e quem a registra, e o
+	   credito do rodape le o registro (04/12/2026). As outras seis passam por
+	   `rodametria_casca_dobra()`, que marca sozinha. */
+	rodametria_casca_como_sabemos_servido( true );
 	$html .= '<h2>Como sabemos</h2>';
 	$html .= rodametria_f1_dobras_html( $d );
 

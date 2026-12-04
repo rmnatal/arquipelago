@@ -454,10 +454,19 @@ function rodametria_casca_paginas() { return mapa_novo(); }
    voz declarada da pagina sem vitrine custa ZERO pixel acima da dobra. Stub
    escrito a mao aqui aprovaria um `<div>` aberto no dia em que a casca mudasse
    — a familia do dublê que sempre responde, da metade 5 deste mesmo portao. */
-if (!carregar_funcao(file_get_contents($RAIZ . '/snippets/rodametria-casca.php'),
-                     'rodametria_casca_dobra')) {
-	echo "  FALHA  `rodametria_casca_dobra()` nao existe na casca\n";
-	exit(1);
+/* E DESDE 04/12/2026 A DOBRA CHAMA UMA VIZINHA: ela REGISTRA que a pagina
+   serviu a secao `Como sabemos`, e e desse registro que o credito do rodape
+   decide se nomeia a secao. Carregar uma funcao por nome deixa de bastar no dia
+   em que ela ganha uma chamada — este portao morreu com `Call to undefined
+   function` as 13h4xZ daquele dia, e a bancada o mostrou com a causa porque o
+   ramo `MORREU` dela nasceu na mesma passada. O conserto e carregar a vizinha
+   DA CASCA tambem, nunca um dublê escrito aqui nem um `function_exists` posto
+   na casca para agradar este portao. */
+foreach (array('rodametria_casca_como_sabemos_servido', 'rodametria_casca_dobra') as $_f) {
+	if (!carregar_funcao(file_get_contents($RAIZ . '/snippets/rodametria-casca.php'), $_f)) {
+		echo "  FALHA  `$_f()` nao existe na casca\n";
+		exit(1);
+	}
 }
 function rodametria_casca_link($slug, $rotulo = '') {
 	$url = rodametria_casca_url_do_slug($slug);

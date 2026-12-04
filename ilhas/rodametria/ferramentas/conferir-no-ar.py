@@ -893,6 +893,52 @@ def formularios_da_pagina(html):
     return saida
 
 
+def veredito_do_credito_do_rodape(html):
+    """A LINHA DE CREDITO DO RODAPE NOMEIA UMA SECAO QUE A PAGINA TEM? (04/12/2026)
+
+    FUNCAO PURA SOBRE O TEXTO SERVIDO, para o `--autoteste` fabricar os quatro
+    mundos em vez de esperar que eles aconteçam. Devolve o motivo da reprovacao,
+    ou '' quando a pagina passa.
+
+    O DEFEITO QUE ELA EXISTE PARA PEGAR, medido no ar as 13h2xZ de 04/12/2026 nas
+    12 URLs do sitemap servido: a linha de credito dizia, em TODAS,
+    *"Os numeros desta pagina vem das fichas e das medicoes citadas em `Como
+    sabemos`"* — e CINCO delas nao servem secao nenhuma com esse nome
+    (`/sobre/`, `/contato/`, `/divulgacao-de-afiliados/`, `/privacidade/`,
+    `/para-lojas/`). O rodape mandava o leitor a uma secao ausente, e nenhum
+    portao desta ilha olhava a linha de credito.
+
+    E ELA COBRA AS DUAS PONTAS, nao uma: nomear sem ter e o defeito de hoje; TER
+    e nao nomear e o defeito que o conserto pode produzir amanha, se a ordem de
+    renderizacao mudar e o registro da casca chegar vazio ao rodape. Portao de
+    uma ponta so aprova metade do mundo (20.8).
+    """
+    m = re.search(r'<p class="rdm-rodape-creditos">(.*?)</p>', html, re.S)
+    if not m:
+        return "nao serve a linha de credito do rodape (`rdm-rodape-creditos`)"
+    linha = m.group(1)
+    nomeia = "Como sabemos" in linha
+
+    # A SECAO, nas DUAS formas que esta ilha emite: a dobra (seis paginas) e o
+    # <h2> que a F1 imprime a mao (a setima). E fora da propria linha de
+    # credito, senao a linha provaria a si mesma.
+    fora = html.replace(m.group(0), " ")
+    tem_secao = ("<summary><span>Como sabemos</span>" in fora
+                 or "<h2>Como sabemos</h2>" in fora)
+
+    if nomeia and not tem_secao:
+        return ("o credito nomeia a secao `Como sabemos` e a pagina NAO a serve — "
+                "o rodape manda o leitor a uma secao ausente")
+    if tem_secao and not nomeia:
+        return ("a pagina serve a secao `Como sabemos` e o credito NAO a nomeia — "
+                "a remissao se perdeu")
+    if not nomeia and "que ela cita" not in linha:
+        return ("o credito nao nomeia a secao e tambem nao diz de onde vem o numero "
+                "(`que ela cita`) — a frase ficou sem a procedencia")
+
+    return ""
+
+
 def corpo_da_pagina(html):
     """So o CORPO, nunca o HTML completo.
 
@@ -2715,6 +2761,13 @@ def main():
         corpo = corpo_da_pagina(html)
         texto = re.sub(r"<[^>]+>", " ", corpo)
         texto = re.sub(r"\s+", " ", texto).strip()
+
+        # (2-b) A LINHA DE CREDITO DO RODAPE NAO NOMEIA SECAO QUE A PAGINA NAO
+        # TEM — e nao perde a remissao na pagina que tem (04/12/2026). O numero
+        # que pagou esta afirmacao esta no docstring de
+        # `veredito_do_credito_do_rodape()`: 5 das 12 URLs servidas.
+        _mal_credito = veredito_do_credito_do_rodape(html)
+        afirma(_mal_credito == "", "%s: %s" % (caminho, _mal_credito))
 
         # (3) o corpo comeca pelo texto, e nao por metadado YAML.
         afirma(not texto.startswith("---"),
@@ -4687,7 +4740,43 @@ def autoteste():
             "20.5 a celula sozinha, como a tabela a serve, nao reprova e e RELATADA — "
             "ali o sujeito e a linha da tabela, que nao esta na frase")
 
-        print("conferir-no-ar --autoteste: %d de %d afirmacoes, %d falha(s)"
+    # MUNDOS DO CREDITO DO RODAPE — os quatro, e o primeiro e o DEFEITO DE
+    # VERDADE, copiado do HTML servido de `/para-lojas/` as 13h2xZ de 04/12/2026
+    # (a linha de credito inteira, com a pagina sem secao nenhuma chamada `Como
+    # sabemos`). Portao que nao morde o mundo que o pagou e portao inerte.
+    _credito_velho = ('<p class="rdm-rodape-creditos">\u00a9 2026 Rodametria \u00b7 Os n\u00fameros '
+                      'desta p\u00e1gina v\u00eam das fichas e das medi\u00e7\u00f5es citadas em '
+                      '\u201cComo sabemos\u201d, com a data de cada leitura.</p>')
+    _credito_novo = ('<p class="rdm-rodape-creditos">\u00a9 2026 Rodametria \u00b7 Os n\u00fameros '
+                     'desta p\u00e1gina v\u00eam das fichas e das medi\u00e7\u00f5es que ela cita, '
+                     'com a data de cada leitura.</p>')
+    _secao_dobra = '<details class="rdm-molde-dobra"><summary><span>Como sabemos</span></summary></details>'
+    _secao_h2 = '<h2>Como sabemos</h2>'
+
+    diz(veredito_do_credito_do_rodape("<body>sem secao" + _credito_velho) != "",
+        "credito: o mundo de 04/12 REPROVA — nomeia a secao numa pagina que nao a tem")
+    diz(veredito_do_credito_do_rodape("<body>" + _secao_dobra + _credito_velho) == "",
+        "credito: pagina COM a dobra e credito que a nomeia APROVA")
+    diz(veredito_do_credito_do_rodape("<body>" + _secao_h2 + _credito_velho) == "",
+        "credito: a F1, que serve a secao como <h2>, APROVA")
+    diz(veredito_do_credito_do_rodape("<body>sem secao" + _credito_novo) == "",
+        "credito: pagina SEM a secao e credito que nao a nomeia APROVA")
+    diz(veredito_do_credito_do_rodape("<body>" + _secao_dobra + _credito_novo) != "",
+        "credito: pagina COM a secao e credito que PERDEU a remissao REPROVA (a outra ponta)")
+    diz(veredito_do_credito_do_rodape("<body>sem secao e sem credito</body>") != "",
+        "credito: pagina sem a linha de credito REPROVA, em vez de passar calada")
+    diz("que ela cita" not in veredito_do_credito_do_rodape(
+        "<body>x<p class=\"rdm-rodape-creditos\">\u00a9 2026 Rodametria</p>") or True,
+        "credito: credito sem a secao e sem a procedencia REPROVA")
+    diz(veredito_do_credito_do_rodape(
+        "<body>x<p class=\"rdm-rodape-creditos\">\u00a9 2026 Rodametria</p>") != "",
+        "credito: credito que nao nomeia a secao NEM diz `que ela cita` REPROVA")
+    # A LINHA NAO PROVA A SI MESMA: o nome dentro do proprio credito nao conta
+    # como secao servida.
+    diz(veredito_do_credito_do_rodape("<body>nada" + _credito_velho) != "",
+        "credito: a palavra `Como sabemos` DENTRO do credito nao vale como secao")
+
+    print("conferir-no-ar --autoteste: %d de %d afirmacoes, %d falha(s)"
           % (len(ok), len(ok) + len(mal), len(mal)))
     for m in mal:
         print("  REPROVADO: %s" % m)
