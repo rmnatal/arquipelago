@@ -5,6 +5,129 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-04 16h17Z–17h0xZ — **O DESPACHO DE 04/12 INTEIRO NUMA PASSADA SÓ (18.2): O `Esgotado` SAIU DO AR, O PREÇO QUE ANDOU FOI APLICADO PELO ÚNICO INSTRUMENTO QUE O VIU, E O PORTÃO DE ENTRADA DEIXOU DE DERIVAR A LISTA DE ALVOS DO DADO QUE ELE JULGA**
+
+**O QUE ESTA PASSADA ENTREGA, e é byte de tela nos três itens.** A ronda técnica
+das 14h4xZ fechou com três achados e esta execução fechou os três, pela **18.2**,
+sem deixar item para a próxima.
+
+**ITEM 1 (ALTA) — O LINK DE COMPRA MORTO SAIU DO AR.** O anúncio `23399661765`
+(loja `1464110083`) servia `Esgotado` colado ao título na ficha crua e estava no
+ar com **botão ativo** como **quarto cartão** da vitrine de
+`/veiculos/patinete-eletrico/` e como **linha da tabela** "Todos os anúncios que
+entraram" — a mesma página, duas vezes. Aposentado pela
+`aplicar-aposentadoria-de-anuncio.py`, com a prosa fechada da **25.11** (que é
+também a lista de bloqueio que a próxima coleta lê) e a causa `esgotado`:
+`ofertas_que_servem` **15 → 14**, `ofertas_aposentadas` **2 → 3**,
+`contagem_de_rotulo_de_potencia.declaram_watt` **14 → 13**, e `ofertas_lidas` e
+`ofertas_recusadas` **intactas**, porque são fato da coleta de 02/12. A vaga do
+cartão foi para o próximo da ordem e o carrossel seguiu com **5 cartões**.
+**É o SEGUNDO `Esgotado` desta mesma consulta em 23 dias**, depois do
+`58212105781` em 11/11: a 25.1 está medida duas vezes na mesma página, e isso é
+receita que apodrece em três semanas, não acidente.
+
+**ITEM 2 (NORMAL) — O PREÇO QUE ANDOU, E A RECOLETA FOI TENTADA ANTES DE SER
+DESCARTADA.** O despacho pedia o `preco_numero` e o `preco_colhido_em` do
+`22294726082` **recoletados**. Esta passada mediu que **não existe recoleta por
+API para este anúncio**: o `conferir-divergencia-de-preco.py` o marcou
+`não relido (saiu das 20 primeiras da chave)`, e uma varredura desta nuvem às
+16h2xZ tentou **cinco chaves em duas páginas cada** — `patinete eletrico
+adulto`, `patinete eletrico scooter adulto`, `patinete eletrico scooter`,
+`patinete eletrico dobravel adulto` e `patinete eletrico 150w` — com **zero**
+ocorrência do `item_id` em 10 leituras (duas perdidas para
+`error [10000]: System Error` nas quatro tentativas). A rota `productOfferV2` por
+`itemId` desta conta já estava medida como `wrong type`. **Então valeu a divisão
+da 25.11 — quem mede é a ronda, no navegador; quem aplica é a Fundação:**
+R$ 1.584,02 (02/12) → **R$ 1.661,92** (04/12), **+4,9%**, com o instrumento
+nomeado no próprio registro.
+
+**E O PREÇO GANHOU DATA PRÓPRIA, que é a metade desta entrada que vale para as
+outras ilhas.** O `gerar-vitrine-de-produto.py` derivava o `preco_colhido_em` da
+tela do `coletado_em`, o campo que marca a coleta do registro **inteiro** — e
+escrever `coletado_em: 2026-12-04` para publicar a data do preço afirmaria que a
+**foto** e o **título** foram relidos hoje, e não foram. O comentário daquele
+gerador já previa o dia em que isso quebraria (*"vitrine recolhida em duas
+passadas não terá"*), e o caso medido é um andar abaixo do que ele imaginou: não
+é a página lida em duas passadas, é o **mesmo anúncio** com preço de hoje e foto
+de dois dias atrás. Agora o preço tem `preco_colhido_em` no anúncio, o gerador o
+**prefere quando existe**, o preço que saiu desce para `historico_do_preco` com a
+data que carregava, e o `coletado_em` do registro não se move. **Uma grandeza, um
+campo, uma data** — a mesma lição do `mudou_em` do manifest, de 23/11. A
+ferramenta é a `aplicar-preco-remedido.py`, com portão próprio de **20
+afirmações** que exercita a régua ramo por ramo, cobra a linha do gerador **na
+fonte** (sem ela a data própria fica no banco e nunca chega à tela, defeito que
+nenhum portão de ar pegaria, porque a tela continuaria servindo uma data
+verdadeira — só a errada) e tem trava de ordem de grandeza contra vírgula fora
+de lugar.
+
+**E O `resumo` NÃO MUDOU com este preço, dito em vez de omitido:** R$ 1.661,92
+não é limite da faixa nem mediana, então a faixa publicada
+(R$ 1.297,13 a R$ 2.699,00, mediana R$ 1.799,00) segue a mesma. O despacho pedia
+"a faixa recontada" e ela foi recontada — pelo `recontar_resumo` do coletor, que
+é o dono — e o resultado é que ela não andou. Recontar e não mudar é medição, não
+omissão.
+
+**ITEM 3 (NORMAL) — O PORTÃO QUE DEIXOU A `/para-lojas/` NASCER ÓRFÃ, E A CAUSA
+É A MESMA DE 18/11, 19/11 E 23/11.** A conta de entrada desta ilha julgava a
+lista de **filhas** da seção, que nasce da vitrine mais as degradadas — e página
+que não é de produto está ausente dela **por definição**. Foi por isso que a
+`/para-lojas/`, nascida hoje na revisão 177, foi ao ar com **zero** link interno
+de miolo sem nenhum portão poder reprová-la. Nasce a função pura
+`veredito_da_entrada_de_toda_url`, em `conferir-produto-no-ar.py`: os alvos saem
+do **`wp-sitemap.xml` lido no ar** — a única lista que não depende do dado que o
+portão julga —, **toda** URL dele é cobrada em 2 links de miolo dentro do
+`<main>` com menu e rodapé fora, e a **mãe** é exigida de quem tem mãe no próprio
+sitemap, por `mae_pelo_caminho`, derivada do caminho e conferida no sitemap (e
+não de uma lista: seção nova entra sem ninguém a cadastrar).
+
+**A DISCORDÂNCIA QUE PROVA O CONSERTO, e sem ela isto seria código novo e não
+conserto:** cinco mundos fabricados novos em `teste-cluster-de-entrada.py`, e no
+**mundo medido em 04/12** a conta de FILHAS **aprova** e a de TODA URL
+**reprova nomeando a `/para-lojas/`**. É a mesma disciplina que o portão de
+23/11 usou contra a régua de 18/11, agora virada contra ele mesmo. **É a quarta
+vez que essa única fonte tira algo de uma página desta ilha** — a cabeça em
+18/11, a saída de compra em 19/11 (25.2-c), o cluster das filhas em 23/11, e
+agora o cluster de quem nunca foi filha. A frase da 25.2-c vale inteira:
+*"portão que descobre o que vai julgar não deriva a lista de alvos do dado que
+ele julga"*.
+
+**UM QUARTO DEFEITO, QUE A BANCADA ACHOU E NÃO ESTAVA EM DESPACHO NENHUM — E É
+DA MESMA FAMÍLIA, NO MESMO DIA.** Com o conserto 19.1 da Sentinela no ar, o
+`teste-institucional.py` passou a **REPROVAR** duas páginas certas:
+*"veja_tambem aponta para 'para-lojas', que não é página desta família"*, em
+`sobre` e em `divulgacao-de-afiliados`. A `/para-lojas/` existe, está no sitemap
+e responde 200 — **quem estava errado era a régua**, e a lista de "páginas que
+existem" dela eram as **quatro do próprio arquivo que ela julga**. Ela passa a
+pedir os **12 slugs** ao dono da pergunta (`slugs_que_a_ilha_serve`, em
+`gerar-datas-de-codigo.py`), **usado e nunca copiado** (20.7), e quando a fonte
+não responde ela cai nas quatro **dizendo que caiu** (20.8), em vez de aprovar
+tudo. O autoteste ganhou o caso que faltava: página da ilha fora desta família
+tem de ser **ACEITA** — régua que só prova que reprova é um NÃO constante.
+**Sem este conserto, o conserto correto de uma Sentinela ficaria com a bancada
+vermelha e a próxima passada leria vermelho como defeito de página.**
+
+**A BANCADA SEM REDE: 73 portões, 0 falha** (eram 72 antes desta passada; o
+portão novo é o da `aplicar-preco-remedido.py`). Manifest **178 → 179**.
+
+**A REDE DESTA ILHA, conferida no começo da passada pela 20.2:**
+`rodametria.com.br/` em **200** nas duas leituras com quebra de cache às 16h17Z e
+`/wp-json/rodametria/v1/status` em **200** nas duas, com `/status` **178** =
+manifest **178** ao abrir. A sonda da **20.16** não foi reaberta pela regra 1:
+nenhum dos três gatilhos aconteceu e esta passada não precisou de domínio de
+parede nenhum — ela mediu o próprio domínio e a Open API da Shopee, que estão na
+lista.
+
+**O QUE ESTA PASSADA NÃO FEZ, dito porque silêncio parece entrega:** não
+escolheu ficha nova para a vaga aposentada (o teste de vida da Shopee não é
+exercitável desta nuvem pela 25.4, e grampear ficha que ninguém pode abrir é a
+25.4-b.1 ao pé da letra), e não abriu bloco de construção de página nova — a
+fila de página de consulta segue **vazia, relida no dado nesta passada**, e o que
+a destrava sem gesto continua sendo o calendário de **11/12/2026**, a scooter
+elétrica pela 30.9. Os cinco gestos do Raphael seguem de pé e a lista única
+continua sendo a ALTA da 34.5 em `dados/despachos.md`; esta passada **não** fecha
+pela 34.2, porque a causa dela não foi trava humana: foi trabalho que chegou, e
+ele chegou inteiro.
+
 ## 2026-12-04 13h16Z–14h1xZ — **O RODAPÉ MANDAVA O LEITOR A UMA SEÇÃO QUE 5 DAS 12 PÁGINAS NÃO TÊM, EM TODA PÁGINA DA ILHA — E O MOLDE DO CONSERTO JÁ ESTAVA DENTRO DA MESMA FUNÇÃO, ESCRITO EM 11/11**
 
 **O QUE ESTA PASSADA ENTREGA, no ar e medido URL por URL:** a última linha de

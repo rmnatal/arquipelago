@@ -18,11 +18,12 @@ ultima_execucao: 2026-12-04T14:17Z   # O RODAPE DEIXOU DE MANDAR O LEITOR A UMA 
                          # revisao 177, portao de ar 1.175 afirmacoes e 0 falha (acusava 5
                          # antes do desembarque), pixel 12 de 12 com os MESMOS numeros de
                          # antes. A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: 2026-12-04T16:17Z   # RESERVA desta execucao (passo 5 da secao 1, pela 1.2:
-                         # ilha em FOCO TOTAL). Comentario da reserva anterior substituido
-                         # INTEIRO, RABO INCLUIDO (20.7). Bloco desta passada: o DESPACHO DA
-                         # SENTINELA de 04/12 (3 itens, 1 ALTA), que fura a fila e sai inteiro
-                         # pela 18.1 e 18.2.
+executando_desde: 2026-12-04T16:31Z   # RENOVADA pela 1.1 porque o bloco passou de 40 minutos:
+                         # reservada as 16h17Z, aceita de PRIMEIRA, e a espera e o evento do
+                         # cron do Sync, com `ultimo` 16:17:30 e teto 16:47:30 — veredito
+                         # `evento-nao-vencido` da 20.9, esperar e NAO reacionar. O despacho de
+                         # 04/12 esta trabalhado inteiro no repositorio (bancada 73/0, manifest
+                         # 179) e falta so o desembarque e a conferencia no ar da 18.4.
 rede: aberta em 2026-12-04   # 20.2, conferida no comeco DESTA passada: `rodametria.com.br/`
                              # em 200 nas DUAS leituras com quebra de cache as 13h16Z, e
                              # `/wp-json/rodametria/v1/status` em 200 nas duas. Ao ABRIR:
