@@ -107,6 +107,16 @@ existe para fazer —, e `atualizar-manifest.py --conferir` teria dito isso na
 bancada que eu não rodei depois da última gravação. Consertado na **revisão
 177**, com o manifest gerado por último e a bancada rodada depois dele.
 
+**E UMA SEGUNDA CICATRIZ DE PROCESSO, barata e que vale uma linha para não voltar:
+mensagem de commit com acento grave passada por `git commit -m "..."` no bash
+PERDE os termos entre acentos graves, em silêncio.** O bash os expande como
+comando, imprime `command not found` no meio do push e **commita a mensagem com
+buracos** — aconteceu no commit `2f963fd` desta passada, que ficou sem quatro
+termos. O commit foi empurrado e a 1.1 proíbe desfazer história empurrada, então
+ele fica como está; o conteúdo inteiro está nesta entrada. **A régua: commit
+desta fábrica se escreve com `git commit -F` (ou sem acento grave na mensagem).**
+É a mesma família do instrumento que responde sem erro e responde outra coisa.
+
 **O QUE ESTA PASSADA MEDIU E NÃO CONSERTOU, com o número e a causa — despacho
 NORMAL novo em `dados/despachos.md`: as QUATRO ilhas servem uma cópia de 200
 para qualquer variação de maiúscula do próprio caminho.** `/SOBRE/` e `/sObRe/`
