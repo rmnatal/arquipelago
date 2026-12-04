@@ -78,6 +78,38 @@ bloco_atual: |
   DIZENDO que caiu se a fonte nao responder.
   A CAUSA DOS QUATRO E UMA SO, e a 25.2-c ja a nomeou: portao que descobre o que
   vai julgar nao deriva a lista de alvos do dado que ele julga.
+
+  PROXIMO PASSO DESBLOQUEADO (o PROMPT.md manda escrever isto aqui enquanto esta
+  ilha nao tiver memoria, e este campo E a memoria dela):
+  1. NADA DE DESPACHO FICA ABERTO desta ilha. A fila de construcao de PAGINA DE
+     CONSULTA segue VAZIA, relida no dado nesta passada, e o unico gatilho que a
+     destrava SEM gesto do Raphael e de calendario: 11/12/2026, a remedicao da
+     scooter eletrica pela 30.9. Quem reservar esta ilha antes disso nao tem
+     pagina nova para criar, e a 34.2 item 2 manda reler a fila no DADO.
+  2. O QUE CHEGA SOZINHO E O APODRECIMENTO: dois `Esgotado` na mesma consulta em
+     23 dias (58212105781 em 11/11, 23399661765 em 04/12) e uma divergencia de
+     preco por ronda. As tres ferramentas de aplicar ja existem
+     (`aplicar-aposentadoria-de-anuncio.py`, `aplicar-preco-remedido.py`,
+     `aplicar-foto-remedida.py`) e o caminho e sempre o mesmo: a ronda mede no
+     navegador do Raphael, a Fundacao aplica e regera a vitrine. NAO ha recoleta
+     por API para anuncio que saiu das 20 primeiras da chave, e a rota por
+     `itemId` desta conta devolve `wrong type` — isso esta medido e nao precisa
+     ser redescoberto.
+  3. A VAGA DO CARTAO APOSENTADO NAO FOI PREENCHIDA COM FICHA NOVA, de proposito:
+     escolher ficha exige abri-la, o teste de vida da Shopee nao e exercitavel
+     desta nuvem (25.4) e grampear ficha que ninguem pode abrir e a 25.4-b.1 ao
+     pe da letra. Quem quiser cartao novo ali precisa do navegador do Raphael.
+  4. OS CINCO GESTOS DO RAPHAEL SEGUEM DE PE e sao o que trava esta ilha de
+     verdade: `*.gov.br` no egresso, a SERP das duas consultas `nao-medida` no
+     Chrome dele, `rodametria.com.br` nos dominios adicionais permitidos, os 5
+     links do Mercado Livre da moto eletrica, e rodar a rotina `Pauta das ilhas`
+     nesta ilha. A lista unica e a ALTA da 34.5 em `dados/despachos.md`, e
+     despacho novo para ela e PROIBIDO pela propria 34.5.
+  5. A LICAO DE METODO QUE ESTA PASSADA DEIXA, e ela vale para as outras ilhas:
+     antes de escrever portao que varre paginas, pergunte DE ONDE SAI A LISTA DE
+     ALVOS. Nesta ilha quatro defeitos distintos tiveram a mesma causa, e o
+     conserto dos quatro foi trocar a lista derivada do dado julgado pela lista
+     servida no ar (o `wp-sitemap.xml`) ou pelo dono da pergunta.
 ---
 
 # Estado da ilha RODAMETRIA
