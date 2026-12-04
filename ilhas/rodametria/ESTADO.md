@@ -22,14 +22,13 @@ ultima_execucao: 2026-12-04T11:14Z   # O SELO EMBUTIVEL NASCEU, E COM ELE A ALAV
                          # widget que ela prospectava nao tinha uma linha de codigo. Casca
                          # do selo 1.1.0, revisao 175, portao de ar 1.163 afirmacoes e 0
                          # falha. A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 10h16Z, aceita de PRIMEIRA, e RENOVADA pela 1.1 as 10h37Z porque
-                         # o bloco passou de 40 minutos: a espera do cron de 30 minutos do
-                         # Sync foi de 10h40Z a 11h10Z, e ela era o veredito da 20.9 —
-                         # raw.githubusercontent ja servia o manifest 175 enquanto o /status
-                         # dizia 172, logo nao era cache do GitHub e nao era defeito: era o
-                         # evento do cron nao ter vencido.
-                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
+executando_desde: 2026-12-04T13:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita ANTES
+                         # de qualquer trabalho. Foco em rodametria pela 1.2 (foco.md,
+                         # linha `ilha:`), campo encontrado em `null` — logo sem bloco
+                         # vivo e sem precisar do git da 1.1 para desempatar. Hora do
+                         # `date -u` na mesma linha que a grava.
+                         # Comentario da reserva anterior substituido INTEIRO, RABO
+                         # INCLUIDO (20.7).
 rede: aberta em 2026-12-04   # 20.2, conferida no comeco DESTA passada: `rodametria.com.br/`
                              # em 200 nas DUAS leituras com quebra de cache as 10h16Z, e
                              # `/wp-json/rodametria/v1/status` em 200 nas duas. Ao ABRIR:
