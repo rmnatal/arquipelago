@@ -12211,3 +12211,85 @@ $ git diff --stat
 **Nenhum passo falhou.** Primeiro push aceito; sem rebase, sem retry, sem PR.
 
 **O que NÃO foi tocado, de propósito:** `revisao`, `atualizado_em`, `mudou_em` (segue `null`) e todos os outros itens do manifest; nenhum outro arquivo além do nomeado e deste log; nada do disparo 3 (despacho no `PROMPT.md`, linha de `dados/consertos.md`, `ultima_ronda` do `ESTADO.md`, `dados/PAINEL.md`); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma verificação de site.
+
+---
+
+## 04/12/2026, 12:18 (horário de Brasília) — 15:18Z — disparo 3 da ronda diária da Sentinela de 04/12 (ilha: rodametria)
+
+**Instrução recebida:** terceira e última parte mecânica do conserto 19.1 (`/para-lojas/` no "Veja também" de `/sobre/` e de `/divulgacao-de-afiliados/`). Trocar `"revisao": 177,` por `"revisao": 178,` em `ilhas/rodametria/manifest.json`, arquivo único, campo único — o Sync só aplica quando `revisao` muda (rodou às 15h09:56Z sem aplicar nada).
+
+**Checagem de assunto (trava anti-Real 21):** assunto é do Arquipélago. `ilhas/rodametria/` existe no repositório como ilha (ao lado de `aquametria`, `clubedomosaico`, `jornadafly`, `ohmetria`, `robometria` e `_modelo`), e o arquivo nomeado é manifest de ilha. Executado.
+
+**Método (27.2):** `git fetch origin main && git checkout -B trabalho origin/main` a partir do `main` real em `2f208ab`; edição em cima do que existia; push direto para `main`. Sem editor web, sem upload.
+
+```
+$ grep -n '"revisao"' ilhas/rodametria/manifest.json   (antes)
+7:  "revisao": 177,
+
+$ grep -n '"revisao"' ilhas/rodametria/manifest.json   (depois)
+7:  "revisao": 178,
+```
+
+**Conferência obrigatória antes de commitar** — imprimiu as duas coisas exigidas:
+
+```
+$ python3 -I -c "import json,io,hashlib;m=json.load(io.open('ilhas/rodametria/manifest.json',encoding='utf-8'));print(m['revisao']);it=[x for x in m['dados'] if x['id']=='paginas-institucionais'][0];h=hashlib.sha256(open('ilhas/rodametria/dados/paginas-institucionais.json','rb').read()).hexdigest();print('CASA' if it['sha256']==h else 'NAO CASA: manifest '+it['sha256']+' arquivo '+h)"
+178
+CASA
+```
+
+**Diff aplicado, por inteiro:**
+
+```
+$ git diff
+diff --git a/ilhas/rodametria/manifest.json b/ilhas/rodametria/manifest.json
+index 4435067..4587469 100644
+--- a/ilhas/rodametria/manifest.json
++++ b/ilhas/rodametria/manifest.json
+@@ -4,7 +4,7 @@
+   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
+   "dominio": "https://rodametria.com.br",
+   "versao_manifest": 1,
+-  "revisao": 177,
++  "revisao": 178,
+   "atualizado_em": "2026-12-04",
+   "estado": "nascendo",
+   "desembarque": {
+```
+
+```
+$ git status --porcelain
+ M ilhas/rodametria/manifest.json
+```
+
+```
+$ git diff --stat
+ ilhas/rodametria/manifest.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+**Commit que foi ao `main`:** `f0a738fa29465b169a485e9acd18e00bd0875450`
+
+```
+Sentinela 04/12: revisao 177 -> 178 no manifest da rodametria, para o Sync aplicar o conserto 19.1 de /para-lojas/
+```
+
+```
+$ git push origin HEAD:main
+To https://github.com/rmnatal/arquipelago
+   2f208ab..f0a738f  HEAD -> main
+
+$ git fetch origin main && git log -1 origin/main
+f0a738fa29465b169a485e9acd18e00bd0875450
+Sentinela 04/12: revisao 177 -> 178 no manifest da rodametria, para o Sync aplicar o conserto 19.1 de /para-lojas/
+
+$ git show --stat --format='' origin/main
+ ilhas/rodametria/manifest.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+**Contagem do que mudou:** 1 arquivo de trabalho, 1 linha alterada (1 inserção, 1 remoção), 1 campo (`revisao`), 1 substituição, de ocorrência única — conferida relendo o arquivo depois de gravar. Mais este log.
+
+**Nenhum passo falhou.** Primeiro push aceito; sem rebase, sem retry, sem PR, sem force push.
+
+**O que NÃO foi tocado, de propósito:** `atualizado_em` (segue `2026-12-04`), `versao_manifest`, todos os `sha256`, todos os `mudou_em`, nenhum snippet; nenhum outro arquivo além do nomeado e deste log; nada do que a ronda deixou para o disparo seguinte (registro do conserto, despacho, `dados/PAINEL.md`); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma espera nem verificação de site.
