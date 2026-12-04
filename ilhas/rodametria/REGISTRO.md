@@ -3,6 +3,207 @@
 Log append-only da Fundação. Cada execução escreve aqui o bloco entregue e o
 próximo passo desbloqueado.
 
+---
+
+## 2026-12-04 10h16Z–11hxxZ — **A 14.7 CHAMA O WIDGET NAS LOJAS DE ÚNICA ALAVANCA DE LINK DO PROJETO, A 12.1 REPETE, O BLOCO 6 ENTREGOU A LISTA DE DEZ LOJAS EM 02/11 — E O WIDGET QUE A LISTA PROSPECTAVA NUNCA EXISTIU. HOJE ELE EXISTE, E ESTÁ NO AR**
+
+**O QUE ESTA PASSADA ENTREGA:** `https://rodametria.com.br/para-lojas/`, a **décima
+segunda** URL desta ilha, e com ela o **selo embutível** — um bloco de HTML que uma
+loja de mobilidade elétrica cola na página de produto dela, com a tabela das quatro
+categorias da Resolução Contran nº 996/2023 e o crédito para esta ilha na última
+linha. `snippets/rodametria-selo.php` **1.0.0**, `dados/widget.json`, revisão **172**
+e depois **173**.
+
+### O NÚMERO QUE ESCOLHEU ESTE BLOCO, E ELE É DO CONTRATO E NÃO DE PALPITE
+
+A fila de construção desta ilha está **vazia** — relida no dado nesta passada, como
+nas quatro de ontem. Página nova de produto está travada pela **30.8** (o veredito
+`alvo` é do Chrome dele), o bloco 5 depende de `pauta.md` que **nunca** foi gravada em
+83 dias, e a vitrine da cabeça de 823 mil buscas está a dois anúncios do piso da 30.2,
+os dois na quarentena. **E havia uma alavanca que o contrato nomeia DUAS vezes e que
+ninguém nunca puxou.**
+
+A **14.7**: *"a prospecção do widget em lojas é a ÚNICA alavanca de link do projeto e
+por isso vale mais no começo do que no fim: backlink é o que faz o robô voltar"*. A
+**12.1**, na lista do que a leitura semanal não pode fazer: *"A única alavanca de link
+do Arquipélago é o widget nas lojas (seção 14.7)"*. O **bloco 6** desta ilha entregou
+em **02/11/2026** a lista de prospecção — **dez** candidatos, um de prioridade 1, com
+régua e portão próprios — e o widget que aquela lista prospectava **não tinha uma
+linha de código**. Medido hoje, varrendo a pasta da ilha: `widget` aparecia em **seis**
+arquivos e **nenhum** era código de selo.
+
+**São 32 dias de uma lista esperando o objeto dela.** E a ilha está em foco total há
+**38 dias**, com **11 URLs** contra as 40 da 21.1, **zero impressão** na janela
+24→30/11 e a quarta semana seguida de queda monotônica — ou seja: o diagnóstico da
+leitura semanal é **indexação**, e a 14.7 é literal sobre qual é o remédio que esta
+fábrica se permite.
+
+### AS QUATRO DECISÕES DE FORMA, E ELAS SÃO O QUE ESTE BLOCO TEM DE MAIS DURÁVEL
+
+Porque o selo é **o único HTML desta ilha que roda fora dela**: depois de colado,
+nenhum portão desta fábrica o revê.
+
+1. **HTML COLADO, NUNCA IFRAME NEM SCRIPT.** Iframe **não dá link** — o conteúdo dele
+   não é da loja, então ele não acrescenta um `<a href>` ao HTML de quem colou, que é a
+   única coisa que vale para busca. E script é a primeira coisa que o editor de uma
+   plataforma de loja remove: selo que depende dele chega quebrado sem ninguém ver.
+   Texto sobrevive ao copiar e colar, aparece igual em qualquer tela e não pesa na
+   página de quem o recebeu.
+2. **ZERO `&` NO MARKUP E ZERO QUERY NO LINK DO CRÉDITO.** É a família do `&#038;` da
+   seção 8 — a que derrubou cinco calculadoras da Aquametria — fechada **do lado de
+   fora**, onde não há portão nenhum. E query no link reabriria a classe de URL fraca
+   que esta ilha passou quatro execuções fechando em 03/12.
+3. **A ÂNCORA DO CRÉDITO É O ENDEREÇO, NUNCA UMA CONSULTA.** A mesma 14.7 que manda
+   buscar o link proíbe o jeito errado de buscá-lo: *"nada de link pago, PBN ou troca
+   em escala — a penalização custa mais do que o ganho"*. Selo distribuído com âncora
+   de palavra-chave, repetido em muitas lojas, é esquema de link com outra roupa;
+   âncora de marca num bloco útil e de graça é o caso normal e defensável. A âncora
+   mora em `selo.credito_ancora` do dado declarado, e o porquê está escrito **dentro
+   do próprio dado**.
+4. **NENHUMA COR DECLARADA.** Cor escrita no selo seria a segunda cópia dos tokens do
+   `DESIGN.md` (22.6 e 20.7), envelheceria calada, e na loja de outro brigaria com a
+   identidade de quem colou. O selo declara só **estrutura** — borda, respiro,
+   alinhamento, tamanho relativo — e herda cor e letra da página que o recebe, que é o
+   que faz ele parecer parte dela. É o **único** estilo inline desta ilha, e o
+   cabeçalho do snippet diz por quê.
+
+### A AMOSTRA E O CÓDIGO PARA COPIAR SAEM DA MESMA CADEIA, E ISSO É COBRADO NO AR
+
+A página mostra o selo renderizado **e** o código dentro de um `<pre>`. As duas
+superfícies vêm da **mesma** cadeia de caracteres do PHP: a amostra imprime crua, o
+`<pre>` imprime escapada. Duas montagens independentes seriam duas verdades (20.7), e
+a divergência seria **invisível** — a loja veria uma coisa e colaria outra, e nada mais
+no mundo mediria isso. **Medido no ar:** as duas com **4.319 bytes**, idênticas depois
+de desescapar as entidades.
+
+**E O MARKUP É MONTADO DE `tabela_regra` DO `f1-respostas.json`**, que é a MESMA fonte
+da tabela que a home já serve. Não existe uma segunda tabela escrita à mão para o selo:
+se existisse, as duas começariam iguais e só uma subiria no dia em que a resolução
+mudasse. **Nenhum número do selo é digitado**, e a prosa da página mora em
+`dados/widget.json` com MOLDES que `rdm_selo_preencher()` conta — `{CATEGORIAS}` é a
+contagem das linhas da tabela, então no dia em que a resolução separar outra categoria
+a frase acompanha sem ninguém reescrever nada.
+
+### A LEGENDA DA TABELA NASCEU NA BANCADA, E ELA É O ACHADO QUE MAIS IMPORTA DESTA PASSADA
+
+A primeira versão do selo foi montada **sem** `<caption>`, com as colunas batizadas
+`Potência nominal` e `Velocidade máxima`. Lida na bancada antes do desembarque, a célula
+saía **`1.000 W`** debaixo de `Potência nominal` — e numa página de loja isso se lê como
+*"este veículo TEM 1.000 W"*, não como *"até 1.000 W"*. **É um teto lido como medida, numa
+tabela de regra de trânsito, dentro do site de um vendedor.**
+
+A tabela da F1 que esta ilha **já serve na home** nunca teve esse problema, e o motivo é
+de uma linha: ela carrega o sentido na `<caption>` dela — *"Os limites que a Resolução
+Contran nº 996/2023 fixa para cada categoria"* — e por isso as colunas de número dela
+podem se chamar só `W` e `km/h`. **O selo copiou a tabela e não copiou a legenda.** O
+conserto é dado declarado (`legenda_da_tabela`), não prosa do PHP, e o portão de ar passou
+a cobrar a presença da `<caption>` no markup servido.
+
+### OS DOIS PORTÕES QUE JÁ EXISTIAM PEGARAM O CÓDIGO NOVO, E ISSO É O SISTEMA FUNCIONANDO
+
+Nenhum dos dois foi escrito hoje; os dois **reprovaram** no minuto em que o snippet novo
+apareceu, e os dois estavam certos:
+
+- **`gerar-datas-de-codigo.py`** tem a trava de **mão dupla** da 20.10 — a união dos
+  `renderiza` do manifest tem de ser **exatamente** os slugs que a ilha serve — e ela
+  reprovou o manifest porque o snippet do selo declarava `para-lojas` e a função que
+  enumera as fontes de slug não conhecia o arquivo novo. Foi ensinada: `widget.json` é a
+  **quarta** fonte de slug, e o comentário diz que essa lista é escrita à mão e que o que
+  a protege é justamente essa trava.
+- **`teste-data-da-pagina.php`** conta os callbacks da cadeia do filtro da data **por
+  arquivo** — eram seis e o ar passou a rodar sete. Foi ensinado, e a esperada de
+  `/para-lojas/` entrou pelo mesmo desenho que a home recebeu em 23/11: a data é a **mais
+  recente** entre as fontes de que a página é feita (a prosa declarada e a tabela da F1),
+  nunca a de uma fonte escolhida à mão.
+- E **`teste-afirmacao-de-tela.py`** reprovou um item do bloco de recusa que eu havia
+  escrito como *"Não respondemos sobre habilitação nesta tabela"*: a frase não casava com
+  nenhum dos marcadores de recusa que a ilha já reconhece. **O conserto foi na frase e não
+  no portão** — acrescentar um marcador novo seria alargar uma trava de segurança para a
+  minha conveniência. A frase passou a dizer *"este site não responde sobre CNH"* e
+  *"habilitação está em outra lei"*, que são os termos que esta ilha já usa no ar.
+
+### A TENSÃO DO CONTRATO QUE ESTA PASSADA ACHOU, E ELA FOI ESCRITA COMO PERGUNTA E NÃO RESOLVIDA EM SILÊNCIO
+
+A **16.1** fecha a lista de páginas soltas na raiz em cinco — home, sobre, contato,
+divulgação de afiliados e privacidade — e a **16.2** diz que *"página sem pai é defeito e
+não publica"*. A **14.7** manda esta fábrica ter um widget nas lojas. **Widget precisa de
+uma página que o entregue**, e essa página não tem mãe possível: o silo desta ilha é
+`/veiculos/`, que é de quem **compra**, e pôr a página do lojista ali faria a malha de
+irmãs da 16.4(c) pedir link de uma página de lojista para páginas de produto.
+
+`/para-lojas/` nasceu na raiz, com pai **nulo** e `no_menu` TRUE, pela **função**: ela não
+responde a consulta nenhuma, não tem bloco de compra, e a **21.7** tira essa família do
+teto de leva exatamente por isso. Os links de entrada da 16.4(f) vêm do **rodapé**, que a
+casca monta do mapa inteiro e serve nas 12 páginas — igual às outras quatro
+institucionais. **Ela é a sexta página da raiz desta ilha e a lista da 16.1 nomeia cinco.**
+
+**POR QUE ISSO NÃO VIROU SEÇÃO NOVA DE CONTRATO:** porque quem escreve regra de contrato
+por conta própria para justificar o que acabou de construir está escrevendo a própria
+licença, e a **34.2** nomeia essa fresta com todas as letras — *"regra de contrato não é
+portão"*. O fato está medido, a escolha está escrita no cabeçalho do snippet (onde o
+código está), e virou **pergunta com dois desfechos** em `dados/despachos.md`. A regra sobe
+quando ele decidir, ou quando a segunda ilha precisar da mesma página — que é quando a
+classe deixa de ser de uma ilha só.
+
+### O QUE NÃO NASCEU AQUI, dito porque silêncio parece esquecimento
+
+**ZERO portão novo de bancada**, pela 31.2: a verificação do selo entrou como o **bloco
+6-b do `conferir-no-ar.py`**, que é portão que já existia e já roda em toda passada. Zero
+régua nova sem dado que a peça, zero mutação nova, e o `ARQUIPELAGO.md` **não mudou em um
+byte** — a decisão que ele precisa tomar está no despacho, que é o canal da 12.2.
+
+**E o selo não tem contador de clique, de propósito:** medir quem chega pelo selo é o
+**referral do GA4** (seção 5), que nomeia a loja de onde a pessoa veio. Parâmetro de
+rastreio no link obrigaria query, e query no link que vai para a página de outro site
+reabre a classe de URL fraca que esta ilha acabou de fechar.
+
+### AS MEDIÇÕES DO FECHO, todas desta passada
+
+**REDE (20.2):** `rodametria.com.br/` e `/wp-json/rodametria/v1/status` em **200** nas
+**duas** leituras com quebra de cache, às 10h16Z. Ao abrir: revisão **169** = manifest
+169, casca 1.41.0.
+
+**SONDA DE PAREDE (20.16): NÃO reaberta, pela regra 1** — a sonda não mudou e o trabalho
+desta passada não precisou de domínio de parede nenhum: ele leu o **próprio** banco do
+repositório e mediu o **próprio** domínio.
+
+**BANCADA, as DUAS contagens que a seção 8 exige:** **72 portões, 0 falha ANTES** de
+construir (18.5) e **72 portões, 0 falha DEPOIS**, antes de empurrar o manifest.
+
+**DESEMBARQUE:** revisão **172** às **10:40:00**, e o log da **20.4** lido linha por
+linha: **10** linhas de item dizendo `ok` contra **10 aplicado(s)** → **zero falha**
+(20.10). Os `6 aguardando desembarque` são os seis `dados` com `publicar: false` —
+desenho, não fila presa. O `/casca` serve `rodametria-selo: 1.0.0`, que é a prova de
+**ativação** e não de byte (20.7): snippet gravado e não ativado não pendura filtro
+nenhum e **não aparece** ali. O mapa do `/casca` passou de 11 para **12** páginas, com
+`para-lojas` e a URL dela.
+
+**PORTÃO DE AR: APROVADO**, com o bloco 6-b registrando o veredito do selo — *amostra e
+código idênticos (4.319 bytes), zero `&`, link de crédito para a raiz, e os tetos das
+**4** categorias batendo com `tabela_regra` do repositório*, teto por teto, categoria por
+categoria. As 12 URLs em 200, zero `&#038;` dentro de `<script>`, e o corpo de
+`/para-lojas/` com folga sobre o piso de 1.500 caracteres da seção 8.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**NADA FICOU PENDENTE DE CONFERÊNCIA NESTA ILHA.**
+
+**A metade que sobra do selo não é de nuvem e está escrita como despacho NORMAL novo:**
+falar com as dez lojas da lista de 02/11, começando pelo único de prioridade 1
+(`bicieletric.com.br`). A lista foi feita **só com busca** e o próprio arquivo diz isso
+(`ninguem_abriu_nenhum_site: true`): o egresso desta nuvem responde `connect_rejected`
+nos dez domínios e **o canal de contato mora no site de cada um**. Os dois desfechos
+estão escritos antes do dado, pela 1.2-b.4.
+
+**ESTE DESPACHO NÃO É DA LISTA ALTA DA 34.5 E NÃO A TOCA.** Os cinco gestos de lá seguem
+todos de pé, com as idades de hoje: `*.gov.br` **37 dias**, as duas SERPs `nao-medida`
+**35**, `rodametria.com.br` nos domínios adicionais **30**, os 5 links do Mercado Livre
+**23**, e a *Pauta das ilhas* **nunca rodou, em 84 dias**.
+
+**E a única coisa que destrava PÁGINA NOVA sem gesto nenhum continua sendo o calendário:
+11/12/2026**, quando a `scooter elétrica` (301 mil buscas) pode ser remedida pela 30.9 —
+faltam **7 dias**.
+
 ## 2026-12-03 19h17Z–20h0xZ — **A PÁGINA DE ERRO DESTA ILHA SAÍA SEM `noindex`, E NESTA HOSPEDAGEM ISSO NÃO É UM SOFT 404: É UMA PÁGINA 200 INDEXÁVEL DE 73.665 BYTES EM CADA URL QUE NÃO EXISTE — E O ESPAÇO DELAS NÃO TEM TETO**
 
 ### POR QUE ESTA PASSADA PROCUROU TRABALHO, e a régua é a 34.1
