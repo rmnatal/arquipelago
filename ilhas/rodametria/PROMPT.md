@@ -2016,6 +2016,36 @@ do `gov.br` em vez de só confirmá-lo: não existe "leitura de mercado" para a 
 
 **6-ORIGINAL (guardado).** LISTA DE PROSPECÇÃO DO WIDGET — lojas brasileiras de mobilidade elétrica com site próprio, `publicar: false`.
 
+**6b. ~~O SELO EMBUTÍVEL, E A PÁGINA QUE O ENTREGA~~ — ENTREGUE EM 04/12/2026 às 10h1xZ–11hxxZ, E O QUE ELE FECHA É UM BURACO DE 32 DIAS ENTRE A LISTA E A COISA QUE A LISTA PROSPECTAVA.**
+`snippets/rodametria-selo.php` (1.0.0), `dados/widget.json` (a camada declarada) e a página
+**`/para-lojas/`**, a décima segunda URL desta ilha. O bloco 6 entregou a LISTA de dez candidatos em
+02/11 e **o widget nunca existiu**: medido em 04/12 varrendo a pasta da ilha, `widget` aparecia em seis
+arquivos e nenhum era código de selo. A 14.7 chama isso de **única alavanca de link do projeto** e a
+12.1 repete a frase.
+
+**AS QUATRO DECISÕES DE FORMA, cada uma com o motivo, porque selo é o único HTML desta ilha que roda
+fora dela e nenhum portão daqui o revê depois de colado:**
+1. **HTML colado, nunca iframe nem script.** Iframe **não dá link** — o conteúdo dele não é da loja —, e
+   script é a primeira coisa que o editor de uma plataforma de loja remove: selo que depende dele chega
+   quebrado sem ninguém ver.
+2. **Zero `&` no markup e zero query no link do crédito.** Fecha a família do `&#038;` da seção 8 do
+   lado de fora, onde não há portão, e não reabre a classe de URL fraca que esta ilha fechou em 03/12.
+3. **A âncora do crédito é o ENDEREÇO, nunca uma consulta.** A mesma 14.7 que manda buscar o link
+   proíbe o jeito errado (*"nada de link pago, PBN ou troca em escala — a penalização custa mais do que
+   o ganho"*), e selo distribuído com âncora de palavra-chave, repetido em muitas lojas, é esquema de
+   link com outra roupa.
+4. **Nenhuma cor declarada.** Cor aqui seria a segunda cópia dos tokens do `DESIGN.md` (22.6 e 20.7),
+   envelheceria calada, e na loja de outro brigaria com a identidade de quem colou. O selo declara só
+   estrutura e herda cor e letra da página que o recebe.
+
+**A AMOSTRA E O CÓDIGO PARA COPIAR SAEM DA MESMA CADEIA**, e o portão de ar cobra isso no ar: se
+divergirem, a loja vê uma coisa e cola outra, e nada mais no mundo mediria isso. O markup é montado de
+`tabela_regra` do `f1-respostas.json` — a MESMA fonte da tabela que a home serve —, então o selo e a
+ferramenta **não podem** discordar sobre o que a resolução diz.
+
+**O QUE FICA PARA O RAPHAEL, e é a outra metade:** falar com as dez lojas. Despacho NORMAL novo em
+`dados/despachos.md`, e ele **não** é da lista ALTA da 34.5 nem a toca.
+
 **7. ~~A FOLHA DA CASCA NÃO SERVE OS PRÓPRIOS COMENTÁRIOS~~ — ENTREGUE EM 04/11/2026 às 19h17Z–19h5xZ,
 E A REGRA VIROU A 32.4-b DO CONTRATO.** No ar na revisão **42**: **9 de 9 URLs com ZERO comentário em folha
 desta ilha**, contra 23–24 e 7.486–7.866 bytes de manhã, e a página encolhendo **7.546 a 7.926 bytes** cada.

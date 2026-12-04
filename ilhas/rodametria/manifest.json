@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 172,
+  "revisao": 173,
   "atualizado_em": "2026-12-04",
   "estado": "nascendo",
   "desembarque": {
@@ -258,7 +258,7 @@
       "arquivo": "dados/widget.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "c5642f0f67574c392aa2a6316b24535d744eb3fa33e31ea8cae7a4b01336351e",
+      "sha256": "816ffc0f0121dc34d06b032be354a448eccd63803fb3785b0fbe50ddec4529bf",
       "mudou_em": "2026-12-04",
       "descricao": "A camada DECLARADA da pagina `/para-lojas/` e os rotulos do SELO: a voz do VOZ.md com MOLDES no lugar de todo numero (`{CATEGORIAS}` e contado das linhas da tabela da F1, `{DATA_DA_LEITURA}` sai do `verificado_em` da constante da resolucao). O MARKUP do selo NAO mora aqui de proposito: ele e montado em `snippets/rodametria-selo.php` a partir de `dados/f1-respostas.json`, porque markup declarado aqui seria a segunda declaracao do mesmo fato (20.7) e envelheceria calado no dia em que a resolucao mudasse. Traz tambem, escritas no proprio dado, as duas decisoes que explicam a forma do selo: por que a ancora do credito e o endereco e nao uma consulta, e por que ele nao declara cor nenhuma."
     }

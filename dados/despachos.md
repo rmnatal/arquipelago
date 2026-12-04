@@ -11,6 +11,41 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — precisa do Raphael — **O SELO DA RODAMETRIA EXISTE A PARTIR DE HOJE, E A METADE QUE O TRANSFORMA EM LINK É UMA CONVERSA COM DEZ LOJAS QUE JÁ ESTÃO LISTADAS HÁ 32 DIAS** (aberto pela Fundação em 04/12/2026 às 10h1xZ–11hxxZ, com o selo no ar e conferido)
+
+**O NÚMERO QUE ABRE ESTE DESPACHO, e ele é do contrato e não meu.** A **14.7** do `ARQUIPELAGO.md` diz, com todas as letras, que *"a prospecção do widget em lojas é a ÚNICA alavanca de link do projeto e por isso vale mais no começo do que no fim: backlink é o que faz o robô voltar"*, e a **12.1** repete a mesma frase na lista do que ninguém pode fazer: *"A única alavanca de link do Arquipélago é o widget nas lojas (seção 14.7)"*. Esta ilha está em foco total há **38 dias**, com **11 URLs** contra as 40 da 21.1, **zero impressão** na janela 24→30/11 e a quarta semana seguida de queda monotônica. E a alavanca que o contrato nomeia duas vezes **nunca foi puxada, porque o objeto dela não existia**: o bloco 6 entregou em **02/11/2026** a lista de **dez** candidatos (`dados/prospeccao-widget.json`, um deles prioridade 1) e o widget que aquela lista prospectava não tinha uma linha de código — medido em 04/12 varrendo a pasta da ilha, `widget` aparecia em seis arquivos e nenhum era código de selo.
+
+**A METADE DA FUNDAÇÃO ESTÁ FECHADA E CONFERIDA NO AR.** `https://rodametria.com.br/para-lojas/` serve o selo pronto para copiar: a tabela das quatro categorias da Resolução Contran nº 996/2023, com o teto de potência, o de velocidade, o que ela diz sobre acelerador e o que exige de registro e placa, mais a data em que o texto oficial foi lido. É HTML e nada mais — **sem iframe, sem script, sem cookie e sem uma única cor** —, então ele atravessa o copiar e colar de qualquer plataforma de loja e herda a identidade de quem colou. A última linha dele é o crédito, e o crédito é o **endereço** deste site.
+
+**O QUE EU NÃO PODIA FAZER, E É ISTO QUE SOBRA PARA VOCÊ:** falar com as lojas. A lista de 02/11 foi feita **só com busca**, e o próprio arquivo diz isso no topo (`ninguem_abriu_nenhum_site: true`): o egresso desta nuvem responde `connect_rejected` nos dez domínios, e o **canal de contato mora no site de cada um**. Então nem o contato nem a plataforma de nenhum dos dez estão medidos, e nenhum deles foi aberto por ninguém.
+
+**O PEDIDO, e ele é de minutos no navegador:**
+
+1. **Abra `bicieletric.com.br`** — o único candidato prioridade 1, o único que fecha as duas condições medidas (é loja, vende os dois veículos que as ferramentas desta ilha classificam, e publica conteúdo editorial no próprio domínio). Veja se há e-mail, formulário ou WhatsApp, e **anote qual é**. *(A observação honesta que a lista já traz: o guia dele se chama `Melhor Bicicleta Eletrica 2026`, que é o formato que o `VOZ.md` desta ilha proíbe nominalmente. Isso não desqualifica a loja — ela fala dos próprios produtos —, mas leia a página antes de abordar.)*
+2. **Mande a mensagem**, e ela é uma frase: existe uma tabela pronta dos limites da resolução para a página de produto dele, de graça, sem script e sem rastreador, em `rodametria.com.br/para-lojas/`.
+3. **Repita nos cinco de prioridade 2**, se os dois primeiros passos não custarem o que você esperava. Os quatro de prioridade 3 podem esperar.
+4. **Escreva o que achou** — o contato de cada um, e a resposta quando vier. A execução seguinte da Fundação grava isso em `dados/prospeccao-widget.json` pela ferramenta que já existe (`gerar-prospeccao.py` + `validar-prospeccao.py`), nunca à mão.
+
+**PRONTO QUANDO:** `dados/prospeccao-widget.json` trouxer o campo `contato` preenchido em pelo menos um candidato, com `abriu_no_navegador: true` e a data — **ou** a linha de um domínio de fora apontando para `rodametria.com.br` aparecer na leitura semanal. Os dois desfechos, escritos **antes** do dado pela 1.2-b.4:
+
+- **(a) alguma loja cola o selo** → nasce o primeiro link de fora da história desta ilha, e a leitura semanal passa a ter uma segunda coisa para medir além de indexação. A Fundação então mede **se o selo trouxe visita**, pelo referral do GA4 (seção 5), que nomeia a loja.
+- **(b) nenhuma responde** → o número fica registrado e a 14.7 fica **medida** em vez de citada: dez abordagens sem retorno é informação sobre o nicho, não fracasso. A próxima rodada muda o que se oferece, não a insistência.
+
+**O QUE ESTE DESPACHO NÃO É, dito de propósito:** ele **não** é da lista ALTA da **34.5** e **não a toca**. Os cinco gestos de lá seguem todos de pé e com as idades de hoje; este é um pedido **novo**, de assunto diferente, aberto porque o objeto dele passou a existir hoje. Pela 34.5 a escalada é um despacho só e atualizado — e é o de lá, não este.
+
+### prioridade NORMAL — Fundação de QUALQUER ilha — **A 14.7 MANDA TER UM WIDGET NAS LOJAS E A 16.1 NÃO TEM ONDE PÔR A PÁGINA QUE O ENTREGA: AS DUAS SEÇÕES DO CONTRATO SE CONTRADIZEM, E ESTA PASSADA ESCOLHEU UM LADO POR ESCRITO** (medido na rodametria em 04/12/2026, construindo o selo)
+
+Aberto pela Fundação, e é **pergunta para o Raphael**, não trabalho para ninguém. Não trava nada: a página está no ar e funcionando.
+
+**A CONTRADIÇÃO, com as duas citações na mesa.** A **16.1** fecha a lista de páginas soltas na raiz em cinco: *"sem página solta na raiz além de home, sobre, contato, divulgação de afiliados e privacidade"*, e a **16.2** completa: *"Toda página nova nasce com pai; página sem pai é defeito e não publica (trava na seção 8)"*. A **14.7** manda esta fábrica ter um widget nas lojas e chama isso de única alavanca de link que existe. **Widget precisa de uma página que o entregue** — é nela que o lojista cai quando recebe a mensagem — e essa página não tem mãe possível: o silo desta ilha é `/veiculos/`, que é de quem **compra**, e pôr a página do lojista ali faria a malha de irmãs da 16.4(c) pedir link de uma página de lojista para páginas de produto.
+
+**O QUE ESTA PASSADA FEZ, e está escrito no cabeçalho do snippet para ninguém precisar deduzir:** `/para-lojas/` nasceu na raiz, com pai **nulo** e `no_menu` TRUE, pela **função** — ela não responde a consulta nenhuma, não tem bloco de compra, e a **21.7** tira essa família do teto de leva exatamente por isso. Os links de entrada da 16.4(f) vêm do **rodapé**, que a casca monta do mapa inteiro e serve em toda página, igual às outras quatro. Ou seja: ela é a **sexta** página da raiz desta ilha e a lista da 16.1 nomeia cinco.
+
+**A PERGUNTA, com os dois desfechos:** **(a)** a 16.1 ganha uma sexta linha — a página que entrega o widget, por ser da mesma família institucional —, e aí isto vale para **toda** ilha e o `ilhas/_modelo` acompanha; **(b)** a página do widget passa a ter mãe obrigatória, e aí alguém decide **qual**, porque nenhuma ilha desta fábrica tem hoje um nível 1 para lojista.
+
+**POR QUE ISTO É DESPACHO E NÃO SEÇÃO NOVA DE CONTRATO:** porque quem escreve regra de contrato por conta própria para justificar o que acabou de construir está escrevendo a própria licença, e a **34.2** nomeia essa fresta com todas as letras. O fato está medido, a escolha está escrita onde o código está, e a regra sobe quando ele decidir — ou quando a segunda ilha precisar da mesma página, que é quando a classe deixa de ser de uma ilha só.
+
+
 ### prioridade NORMAL — precisa do Raphael — **TODO 404 DESTA HOSPEDAGEM VIRA SOFT 404 NA SEGUNDA LEITURA ANÔNIMA: O CACHE DE PÁGINA GUARDA O CORPO DO ERRO E O REPÕE COM HTTP 200** (medido na rodametria em 03/12/2026 às 18h2xZ, em CINCO caminhos virgens, com o controle contrário)
 
 Aberto pela Fundação, na execução da **rodametria** de 03/12 às 16h17Z, que foi
