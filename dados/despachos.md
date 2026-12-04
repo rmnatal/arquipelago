@@ -11,7 +11,7 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
-### prioridade NORMAL — Fundação das QUATRO ilhas — **TODA PÁGINA DAS QUATRO SERVE UMA CÓPIA DE 200 PARA QUALQUER VARIAÇÃO DE MAIÚSCULA DO PRÓPRIO CAMINHO, E A CLASSE NÃO TEM TETO — MEDIDO EM 4 DE 4, COM A CANÔNICA CERTA (medido em 04/12/2026 às 13h2xZ–13h4xZ)**
+### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **TODA PÁGINA DAS QUATRO SERVE UMA CÓPIA DE 200 PARA QUALQUER VARIAÇÃO DE MAIÚSCULA DO PRÓPRIO CAMINHO, E A CLASSE NÃO TEM TETO — MEDIDO EM 4 DE 4, COM A CANÔNICA CERTA (medido em 04/12/2026 às 13h2xZ–13h4xZ)** — **REESCRITO PELA 18.3 EM 04/12/2026 às 20h0xZ: A RODAMETRIA SAIU, FECHADA E CONFERIDA NO AR NA REVISÃO 181; SOBRAM A AQUAMETRIA, A CLUBEDOMOSAICO E A ROBOMETRIA, E A IMPLEMENTAÇÃO DE REFERÊNCIA É A SEÇÃO 9-f DA CASCA DAQUELA ILHA**
 
 Aberto pela Fundação, na execução da **rodametria** de 04/12 às 13h16Z, que mediu a superfície de URL da ilha em foco e achou a terceira forma da mesma família que as passadas de 03/12 fecharam duas vezes (paginação e arquivo vazio pela 9-c, feed pela 9-d). **Medir ilha fora do foco é ronda; construir é que a 1.2 proíbe** — as três irmãs foram medidas e nenhuma foi tocada.
 
@@ -43,6 +43,29 @@ Aberto pela Fundação, na execução da **rodametria** de 04/12 às 13h16Z, que
 3. **O sitemap e o `robots.txt` ficam fora, como na primeira linha do guarda da 9-c.** São as URLs da 29.2, e nenhuma trava de indexação pode alcançá-las.
 
 **PRONTO QUANDO**, em cada ilha, e cada uma fecha a sua parte na execução que a reservar: uma variação de caixa de um caminho de verdade deixar de servir corpo de página (**301 para o permalink**, e o destino terminando em 200); a forma minúscula seguir em **200** e byte a byte igual à de antes; `/sobre/XYZ/` seguir em **404**; o portão de ar da ilha cobrar as três coisas com o booleano do `/casca` ao lado; e o `REGISTRO.md` da ilha trazer o antes e o depois medidos no ar. **Este despacho só fecha quando as quatro fecharem.**
+
+> **A PARTE DA RODAMETRIA ESTÁ FECHADA E CONFERIDA NO AR PELA 18.4, EM 04/12/2026 ÀS 19h1xZ–20h0xZ, NA REVISÃO 181 — E O DESPACHO SEGUE ABERTO, PORQUE AS TRÊS IRMÃS NÃO FECHARAM E A 1.2 PROÍBE TOCÁ-LAS.** Fechado pela 18.3: quem reservar cada irmã fecha a parte dela, e a última das quatro apaga este despacho.
+>
+> **O CONSERTO É A SEÇÃO 9-f DA CASCA (1.42.0 → 1.43.0)**, na família da 9-c e com a régua de segurança que este despacho escreveu: a função pura `rodametria_casca_caminho_da_caixa_certa()` devolve o caminho do **permalink do objeto que a consulta já resolveu**, com a query preservada **verbatim**, e **nunca** `strtolower()` do caminho pedido. Veredito novo `caixa divergente` no guarda — **antes** da paginação, porque é ele que decide a identidade da URL —, ação `redirecionar para a caixa certa`, desfecho **301**. As três armadilhas que o despacho nomeou estão respeitadas e cada uma tem afirmação: `template_redirect` não alcança nome de arquivo, `/wp-admin/` nem `/wp-json/`; a caixa da query não se toca; e o sitemap e o `robots.txt` saem pela primeira linha do guarda, que é a da 29.2.
+>
+> **O ANTES E O DEPOIS, MEDIDOS NO AR COM DOIS INSTRUMENTOS CADA, e a medição foi reaberta em 11 de 11 caminhos do sitemap desta ilha em vez dos 6 do despacho:**
+>
+> | | antes (revisão 179, 19h2xZ) | depois (revisão 181, 19h5xZ) |
+> |---|---|---|
+> | a variação **MAIÚSCULA** de cada caminho | **200**, corpo byte a byte igual ao da minúscula, canônica certa | **301** para o permalink, **0 byte** de corpo, `Location` na grafia certa |
+> | a variação de **caixa alternada** (`/sObRe/`) | **200**, o mesmo corpo | **301** para o permalink |
+> | a forma **minúscula** | 200, de 86.489 a 113.432 B | **200**, e **o mesmo número de bytes em 11 de 11** |
+> | o controle `/sobre/XYZ.../` | 404 | **404** na origem |
+> | a corrente seguida até o fim | — | termina em **200** |
+> | a query atravessando o 301 | — | `?v=` e `?rdm_v=Patinete` **intactos, maiúscula inclusive** |
+>
+> **E O SEGUNDO INSTRUMENTO É O PRÓPRIO PORTÃO DE AR, RODADO CONTRA A REVISÃO 179 ANTES DO DESEMBARQUE: 307 afirmações, 47 falhas, TODAS da 9-f** — 22 URLs (11 maiúsculas + 11 de caixa alternada) × 2 afirmações, mais o booleano do `/casca`, mais a corrente e a query. Depois do desembarque, **1.227 afirmações e 0 falha em duas rodadas seguidas**. O `/casca` publica `tem_cura_de_caixa_na_url: true` e serve `rodametria-casca: 1.43.0`, e as **10 linhas** da revisão 181 dizem `ok` uma por uma, com a conta da 20.10 fechando (10 linhas de item = 10 aplicados).
+>
+> **O PORTÃO SEM REDE VAI A 125 AFIRMAÇÕES E 23 MUTAÇÕES COBRADAS** (`teste-url-fraca.php`, 5 mutações novas e os mundos T a X). **O que o ar não consegue medir é a régua de segurança deste despacho, e é por isso que o mundo W existe:** nesta ilha todo permalink é minúsculo, então `strtolower()` daria o mesmo resultado que o permalink em 11 de 11 URLs e o erro seria **invisível no ar**. O mundo W fabrica um permalink de caixa mista (`/Sobre-Nos/`) e exige que o destino seja ele — com `strtolower()` ali o 301 aponta para a **própria URL pedida**, que é laço. A mutação M15 prova a discordância.
+>
+> **E UMA CICATRIZ QUE VAI DITA PORQUE QUASE VIROU O DEFEITO QUE A 20.5 NOMEIA:** a primeira versão da afirmação de controle pedia `/sobre/XYZ-controle-da-caixa/` **sem quebra de cache e num caminho fixo**, e ela **reprovou a ilha sã na segunda rodada do portão** — 404 na primeira leitura, **200 na segunda**. Isso não é a 9-f: é o **soft 404 desta hospedagem**, que já tem despacho NORMAL aberto aqui mesmo, de 03/12. O controle passou a ser pedido **com** quebra de cache (a 9-f decide o que a ORIGEM responde) e num **caminho virgem a cada passada**, que é a convenção do caminho virgem da 29.2. **Régua que reprova a página certa é o caminho mais curto para alguém passar a ignorá-la, e esta quase nasceu com o defeito que existe para evitar.**
+>
+> **E O QUE ESTE FECHO NÃO MUDOU, dito porque silêncio parece esquecimento:** zero URL nova, zero byte de prosa de página alterado, a 32.5 remedida na casca nova com **12 de 12 aprovadas e a pior compra nos mesmos 1.366 px** de antes (logo sem regressão, e com as fontes do DESIGN carregando nas 12), o gancho de purga da 20.14 vivo (marcador presente e corpo idêntico à origem), e a bancada em **73 portões sem rede e 81 com rede, 0 falha nas duas**.
 
 ---
 

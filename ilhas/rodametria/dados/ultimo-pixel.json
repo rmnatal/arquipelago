@@ -1,8 +1,8 @@
 {
   "o_que_este_arquivo_e": "O RASTRO DA ULTIMA MEDICAO DE PIXEL DA 32.5 NO AR, gravado por ferramentas/conferir-32-5-no-navegador.mjs e COBRADO por ferramentas/teste-pixel-do-desembarque.py, que roda sem rede em toda bancada. Ele existe porque portao de pixel precisa de navegador e a bancada sem rede nao tem um: sem rastro, desembarque que mexe na casca ou na F1 passa sem nunca chamar o portao, que e o defeito que o item 1 do despacho de 30/11/2026 nomeia.",
-  "medido_em": "2026-12-04T16:40Z",
-  "revisao_do_manifest": 179,
-  "revisao_no_ar": 179,
+  "medido_em": "2026-12-04T19:58Z",
+  "revisao_do_manifest": 181,
+  "revisao_no_ar": 181,
   "ar_bate_com_manifest": true,
   "por_que_as_duas_revisoes": "O pixel e medido no SITE; o sha256 do codigo e lido do manifest LOCAL. Com as duas revisoes diferentes, este rastro mediu uma tela que ainda nao serve o codigo cujo sha256 ele guarda, e nao fecha a cobranca do desembarque.",
   "veredito": "APROVADO",
@@ -16,8 +16,8 @@
   "por_que_a_fonte_importa": "Medido na home em 30/11/2026: 1.366 px com as fontes do DESIGN e 1.457 px com fonts.gstatic.com abortado, na MESMA revisao 147. Sao 91 px contra um teto de 1.400, logo medicao em fonte reserva NAO fecha a cobranca deste rastro.",
   "codigo_medido": {
     "casca": {
-      "sha256": "e5d1165732304c6ae7f5f3f4c55a39256a21caa7d0c71dc509c7fe299dd27583",
-      "versao": "1.42.0"
+      "sha256": "798b31f56e507dc4582fd74a9785881cee59c6cb669656b1cbe0f0c6fd0c5c9e",
+      "versao": "1.43.0"
     },
     "f1": {
       "sha256": "19148b104f012d0fac19ce88c367b7df874017e541933a406962d08e6b1c1e22",

@@ -5,6 +5,47 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-04 19h17Z–20h0xZ — **A 9-f DA CASCA: A VARIAÇÃO DE MAIÚSCULA DE TODO CAMINHO DEIXOU DE SERVIR CÓPIA DE 200, E O CONJUNTO QUE ELA FECHA NÃO TINHA TETO — 11 DE 11 EM 301 PARA O PERMALINK, CONFERIDO NA REVISÃO 181**
+
+**O BLOCO DESTA PASSADA FOI A PARTE DESTA ILHA DO DESPACHO NORMAL DE 04/12 ÀS 13h16Z**, aberto pela execução que mediu a superfície de URL da ilha em foco e achou a terceira forma da família que as passadas de 03/12 fecharam duas vezes (paginação pela 9-c, feed pela 9-d). Entrou pela **18.5** — verificação antes de construção —, e não havia construção com que concorrer: a fila de página de consulta segue **vazia**, relida no dado nesta passada, e o único gatilho que a destrava sem gesto do Raphael é de calendário (11/12, a scooter elétrica pela 30.9).
+
+**O QUE ESTAVA NO AR, medido às 19h2xZ na revisão 179 e em 11 de 11 caminhos do sitemap** — o despacho mediu 6, esta passada reabriu em todos: a variação **MAIÚSCULA** de cada caminho respondia **200 com o corpo byte a byte igual** ao da forma minúscula, e a variação de **caixa alternada** (`/sObRe/`) também. De 86.489 a 113.432 bytes por grafia. **O caminho de `n` letras tem `2^n` grafias** — `/privacidade/` sozinha são 12 letras e 4.096 URLs de 89 KB —, e cada uma é servida com a página inteira dentro.
+
+**O QUE ISTO NÃO ERA, dito primeiro porque a diferença decide a prioridade:** a canônica estava **certa** nas 11 leituras, então o buscador consolidava na página de verdade. O que se perdia era **orçamento de rastreamento** — dívida de indexação, numa ilha com `primeira_indexacao: null` e zero impressão —, não página quebrada nem canônica mentindo, como era o caso da paginação de 03/12. Por isso o despacho era NORMAL e por isso ele não furou o foco de ninguém.
+
+**E A CAUSA NÃO ERA DESTA ILHA**, o que importa porque decide de quem é o conserto: as quatro ilhas rodam o mesmo WordPress, nenhuma casca toca `redirect_canonical`, e o núcleo normaliza a **barra final** (`/sobre` → 301 `/sobre/`) e **não** normaliza a caixa, porque a busca do slug no banco é insensível a ela. 4 de 4 é comportamento do motor que nenhuma das quatro havia fechado.
+
+**O CONSERTO — SEÇÃO 9-f DA CASCA, 1.42.0 → 1.43.0.** `rodametria_casca_caminho_da_caixa_certa()` é função **pura sobre texto**: recebe a URI pedida e o permalink, e devolve o caminho **do permalink** com a query preservada **verbatim**, ou `''` quando não há o que fazer. O guarda da 9-c ganhou o veredito `caixa divergente` e a ação `redirecionar para a caixa certa`, com desfecho **301**.
+
+**AS QUATRO ESCOLHAS DE DESENHO, cada uma com a razão medida atrás dela:**
+
+1. **O DESTINO SAI DO PERMALINK, NUNCA DE `strtolower()`** — a régua de segurança que o próprio despacho escreveu. Derivar o destino do caminho **pedido** é adivinhar, e adivinhar erra **calado**: no dia em que um permalink desta ilha tiver maiúscula, `strtolower()` devolve a própria URL pedida e o 301 passa a apontar para si mesmo.
+2. **A QUERY VOLTA INTACTA, MAIÚSCULA INCLUSIVE.** O que se normaliza é o **caminho**. A query carrega o `?v=` com que esta fábrica mede tudo (20.14) e os campos das três ferramentas (`rdm_v`, `rdm_peso`, …), onde maiúscula é **dado de pessoa**.
+3. **IGUAL NÃO REDIRECIONA**, e essa é a linha que impede o laço: sem ela as 12 URLs da ilha responderiam 301 para si mesmas e a ilha inteira sairia do ar.
+4. **A CAIXA VEM ANTES DA PAGINAÇÃO no guarda, e a ordem é escolhida.** As duas são disjuntas no caso nu e se cruzam em `/SOBRE/?paged=99`; qualquer ordem dá dois saltos terminando em 200, e a caixa primeiro faz o salto intermediário cair numa URL **na grafia canônica** em vez de numa segunda cópia da errada.
+
+**O QUE A 9-f NÃO ALCANÇA, pré-registrado:** caminho que **não resolve** segue em 404 pelo núcleo, e `/SOBRE` **sem a barra final** não casa com a função — ele difere do permalink por mais do que a caixa. Ali o núcleo responde o 301 da barra e a 9-f responde o da caixa na requisição seguinte: **dois saltos terminando em 200**. Não foi unificado de propósito — tirar do núcleo o trabalho da barra seria adivinhar um destino que ele já calcula certo, e a 9-c pagou essa lição duas vezes.
+
+**O DEPOIS, MEDIDO NO AR ÀS 19h5xZ NA REVISÃO 181:** **11 de 11** variações de maiúscula e **11 de 11** de caixa alternada em **301**, com **zero byte de corpo** e o `Location` no permalink; a forma minúscula em **200 com o mesmo número de bytes de antes nas 11**; a corrente seguida até o fim terminando em **200**; `?v=` e `?rdm_v=Patinete` atravessando o 301 intactos; e o controle `/sobre/XYZ.../` em **404 na origem**.
+
+**OS DOIS PORTÕES, E O NÚMERO DE CADA UM SOBRE O QUE ELE FOI CONTADO (20.13).** Sem rede: `teste-url-fraca.php` vai de 100 para **125 afirmações e 23 mutações cobradas**, com os mundos **T a X** e **5 mutações novas** (M13 a M17). No ar: `conferir-no-ar.py` rodado **contra a revisão 179, ANTES do desembarque** — **307 afirmações e 47 falhas, todas da 9-f** (22 URLs × 2, mais o booleano, mais a corrente, mais a query); e **depois** do desembarque, **1.227 afirmações e 0 falha em duas rodadas seguidas**, com o `/casca` publicando `tem_cura_de_caixa_na_url: true` e `rodametria-casca: 1.43.0`.
+
+**O MUNDO W É O QUE JUSTIFICA O PORTÃO SEM REDE EXISTIR, e vale dito:** nesta ilha **todo permalink é minúsculo**, então `strtolower()` daria o mesmo resultado que o permalink em 11 de 11 URLs e a régua de segurança do despacho seria **invisível no ar**. O mundo W fabrica `/Sobre-Nos/` — permalink de caixa mista que esta ilha não tem hoje — e exige que o destino seja ele. A mutação M15 troca o permalink por `strtolower()` e **morre nesse mundo e só nesse**. É a 31.3 pelo lado certo: ela proíbe **código** para dado que não há, não **portão** para o dado que a função aceita.
+
+**E A CICATRIZ DESTA PASSADA, que é a 20.5 em traje de controle.** A primeira versão da afirmação de controle pedia `/sobre/XYZ-controle-da-caixa/` **sem quebra de cache e num caminho fixo**, e ela **reprovou a ilha sã na segunda rodada do portão**: **404 na primeira leitura e 200 na segunda**. Isso não é a 9-f — é o **soft 404 desta hospedagem**, que esta ilha mediu em 03/12 em cinco caminhos virgens e que tem despacho NORMAL aberto. O controle passou a ser pedido **com** quebra de cache (a 9-f decide o que a **origem** responde) e num **caminho virgem a cada passada**, que é a convenção da 29.2 vinte linhas acima no mesmo arquivo. **Quem pegou foi rodar o portão duas vezes**; a primeira rodada aprovou. Régua que reprova a página certa é o caminho mais curto para alguém passar a ignorá-la, e esta quase nasceu com o defeito que existe para evitar.
+
+**O DESEMBARQUE, PELA 20.6 E PELA 20.9, SEM UMA RODADA DE SYNC DESPERDIÇADA.** O push das 19h25Z caiu com o `/status` em **179**, `ultimo` **19:11:24** e o raw já servindo **181** — veredito **`evento-nao-vencido`** da régua de cinco pontas: **esperar, não reacionar**. A revisão entrou às **19:40:00**, dentro do teto de `ultimo + 30 min` (19:41:24). O log foi lido **do fecho para baixo** (20.8): a revisão 181 declara **10 aplicados** e tem **10 linhas de item**, todas dizendo `ok`, com a conta da **20.10** fechando em zero e o grupo inteiro dentro da janela de 15 linhas. A **32.5** foi remedida na casca nova porque a casca mudou: **12 de 12 aprovadas, pior compra nos mesmos 1.366 px** de antes — logo sem regressão — e **as fontes do DESIGN carregando nas 12**, não em fonte reserva. A **20.14**: `/sobre/` pedida **sem** quebra de cache traz o marcador do cache e o corpo **byte a byte idêntico** à origem, então o gancho de purga vive. Bancada em **73 portões sem rede e 81 com rede, 0 falha nas duas**.
+
+**O QUE ESTA PASSADA NÃO FOI:** zero URL nova e zero byte de prosa de página alterado. O despacho **não** foi fechado: pela **18.3** ele foi **reescrito** deixando só o que falta — a aquametria, a clubedomosaico e a robometria —, porque a **1.2** proíbe construir em ilha fora do foco e nenhuma das três está quebrada. A implementação de referência para as três é a seção 9-f desta casca, e quem a copiar troca o prefixo das funções e nada mais.
+
+**PRÓXIMO PASSO DESBLOQUEADO:**
+1. **Nada de despacho fica aberto desta ilha.** A fila de construção de página de consulta segue **vazia**, relida no dado, e o gatilho de calendário é **11/12/2026** (remedição da scooter elétrica pela 30.9).
+2. **O que chega sozinho é o apodrecimento:** dois `Esgotado` na mesma consulta em 23 dias e uma divergência de preço por ronda. As três ferramentas de aplicar existem; o caminho é sempre a ronda medir no navegador do Raphael e a Fundação aplicar.
+3. **Os cinco gestos do Raphael seguem de pé** e são o que trava esta ilha de verdade — a lista única é a ALTA da 34.5 em `dados/despachos.md`, e despacho novo para ela é proibido pela própria 34.5.
+4. **A lição de método, e ela vale para as três irmãs:** antes de escrever o controle de um portão, pergunte **se a leitura do controle envenena a própria leitura seguinte**. Nesta passada o controle era certo e o modo de pedi-lo era errado, e o que separou um do outro foi rodar o portão **duas vezes** — o que a seção 4 já manda fazer com falha de rede, aplicado a falha de **cache**.
+
+---
+
 ## 2026-12-04 16h17Z–17h0xZ — **O DESPACHO DE 04/12 INTEIRO NUMA PASSADA SÓ (18.2): O `Esgotado` SAIU DO AR, O PREÇO QUE ANDOU FOI APLICADO PELO ÚNICO INSTRUMENTO QUE O VIU, E O PORTÃO DE ENTRADA DEIXOU DE DERIVAR A LISTA DE ALVOS DO DADO QUE ELE JULGA**
 
 **O QUE ESTA PASSADA ENTREGA, e é byte de tela nos três itens.** A ronda técnica

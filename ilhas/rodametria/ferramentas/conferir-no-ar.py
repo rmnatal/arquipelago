@@ -2029,10 +2029,27 @@ def main():
         # O CONTROLE CONTRARIO, e ele e o que separa conserto de defeito novo:
         # caminho que NAO resolve segue em 404 pelo nucleo. Se ele virasse 301,
         # a trava teria passado a dar destino a URL que nao tem nenhum.
-        cod, _, _ = buscar("/sobre/XYZ-controle-da-caixa/", v=False, seguir=False)
+        #
+        # E ELE E PEDIDO COM QUEBRA DE CACHE E NUM CAMINHO VIRGEM A CADA
+        # PASSADA, as duas coisas por MEDICAO E NAO POR GOSTO — a primeira
+        # versao desta afirmacao, escrita as 19h2xZ de 04/12/2026, nao tinha
+        # nenhuma das duas e REPROVOU A ILHA SA na segunda rodada do portao:
+        # `/sobre/XYZ-controle-da-caixa/` respondeu **404 na primeira leitura e
+        # 200 na segunda**. Isso nao e a 9-f: e o soft 404 desta hospedagem, que
+        # esta ilha mediu em 03/12 em cinco caminhos virgens e que tem despacho
+        # NORMAL aberto em `dados/despachos.md` — o cache de pagina guarda o
+        # CORPO do erro e o repoe com 200. A leitura que diz respeito a 9-f e a
+        # da ORIGEM, porque o que a 9-f decide e o que a origem responde; e o
+        # caminho muda a cada passada para a afirmacao nao ser envenenada pela
+        # sua propria leitura anterior, que e a mesma convencao do caminho
+        # virgem da 29.2 vinte linhas acima. **Regua que reprova a pagina certa
+        # e o caminho mais curto para alguem passar a ignora-la (20.5), e esta
+        # quase nasceu com o defeito que ela existe para evitar.**
+        controle = "/sobre/XYZ-controle-da-caixa-%d/" % int(__import__("time").time())
+        cod, _, _ = buscar(controle, seguir=False)
         afirma(cod == 404,
-               "9-f: `/sobre/XYZ-controle-da-caixa/` respondeu %s e tinha de ser 404 — a 9-f so "
-               "alcanca consulta RESOLVIDA, e caminho sem alvo nao ganha destino" % cod)
+               "9-f: %s respondeu %s na ORIGEM e tinha de ser 404 — a 9-f so alcanca consulta "
+               "RESOLVIDA, e caminho sem alvo nao ganha destino" % (controle, cod))
 
         # E A FORMA JA CERTA NAO SE MEXE: sem esta afirmacao, uma trava que
         # redirecionasse TODA pagina para si mesma (laco infinito nas 12)
