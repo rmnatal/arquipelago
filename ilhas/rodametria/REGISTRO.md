@@ -200,11 +200,23 @@ desenho, não fila presa. O `/casca` serve `rodametria-selo: 1.0.0`, que é a pr
 nenhum e **não aparece** ali. O mapa do `/casca` passou de 11 para **12** páginas, com
 `para-lojas` e a URL dela.
 
-**PORTÃO DE AR: APROVADO**, com o bloco 6-b registrando o veredito do selo — *amostra e
+**PORTÃO DE AR: APROVADO — 1.163 afirmações, 0 falha**, nas **12** URLs do sitemap, com o
+bloco 6-b registrando o veredito do selo — *amostra e
 código idênticos (4.319 bytes), zero `&`, link de crédito para a raiz, e os tetos das
 **4** categorias batendo com `tabela_regra` do repositório*, teto por teto, categoria por
 categoria. As 12 URLs em 200, zero `&#038;` dentro de `<script>`, e o corpo de
-`/para-lojas/` com folga sobre o piso de 1.500 caracteres da seção 8.
+`/para-lojas/` com **10.575** caracteres contra o piso de 1.500 da seção 8 (description com
+127, `dateModified` 2026-12-04). **Console limpo** na página nova, medido em Chromium desta
+nuvem pelo portão da própria ilha. **Rolagem horizontal ZERO** a 375 px e a 1.280 px, na
+remedição depois do conserto. E os dois portões de ar irmãos — institucional e produto —
+**APROVADO** os dois, que é o que diz que a página nova não quebrou as famílias ao lado.
+
+**DESEMBARQUE FINAL:** revisão **175** às **11:10:02**, log lido linha por linha — **10**
+linhas de item dizendo `ok` contra **10 aplicado(s)** → zero falha —, e o `/casca` servindo
+`rodametria-selo: 1.1.0`. A espera entre 10h40Z e 11h10Z foi o veredito da **20.9**:
+`raw.githubusercontent` já servia o manifest 175 enquanto o `/status` dizia 172, logo não era
+cache do GitHub nem defeito do Sync — era o evento do cron não ter vencido, e reacionar seria
+desperdício.
 
 ### PRÓXIMO PASSO DESBLOQUEADO
 
