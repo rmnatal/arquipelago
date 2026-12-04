@@ -88,8 +88,16 @@
 
 /* A VERSAO MORA NUMA CONSTANTE, e `atualizar-manifest.py` a casa com o campo
    `versao` do manifest. */
+/* 1.1.0 (04/12/2026) — A TABELA DO SELO PASSA A ROLAR DENTRO DA PROPRIA CAIXA.
+   Medido no navegador desta nuvem, na pagina SERVIDA, antes de qualquer pessoa de
+   fora abrir: a 375 px `/para-lojas/` tinha 120 px de rolagem horizontal, e a
+   causa era a tabela do selo com largura minima de 435 px. O portao de pixel desta
+   ilha (`conferir-32-5-no-navegador.mjs`, linha da `rolagem_h`) teria pegado na
+   passada seguinte — ele existe e cobra zero rolagem em toda URL do sitemap —, e o
+   que esta medicao comprou foi o dia. O conserto e INLINE porque ele vale mais na
+   LOJA do que aqui. */
 if ( ! defined( 'RODAMETRIA_SELO_VERSAO' ) ) {
-	define( 'RODAMETRIA_SELO_VERSAO', '1.0.0' );
+	define( 'RODAMETRIA_SELO_VERSAO', '1.1.0' );
 }
 
 add_filter( 'rodametria_versoes', function ( $v ) {
@@ -220,6 +228,18 @@ function rdm_selo_estilo( $parte ) {
 		'bloco'   => 'border:1px solid currentColor;border-radius:4px;padding:16px;'
 			. 'margin:24px 0;font-size:15px;line-height:1.45',
 		'titulo'  => 'margin:0 0 12px;font-size:17px;font-weight:700',
+		/* O ENVOLTORIO DA TABELA, E ELE NASCEU DE UM DEFEITO MEDIDO NO NAVEGADOR
+		   EM 04/12/2026, antes de ninguem de fora ver a pagina: a 375 px a pagina
+		   `/para-lojas/` tinha **120 px de rolagem horizontal** e a causa era esta
+		   tabela, que a `width:100%` nao encolhe porque as frases da coluna de
+		   placa fixam uma largura minima de 435 px. Nenhum portao desta ilha
+		   pegaria: o de ar nao mede pixel e o de console nao viu erro nenhum.
+		   O CONSERTO E INLINE DE PROPOSITO, e ele vale mais na LOJA que aqui: o
+		   selo entra em pagina de celular de gente que a gente nunca vai medir, e
+		   folha de estilo nao viaja com o copiar e colar. Tabela que rola DENTRO
+		   da propria caixa e a unica forma de ela caber em qualquer largura sem
+		   cortar frase nenhuma. */
+		'envoltorio' => 'overflow-x:auto;max-width:100%',
 		'tabela'  => 'width:100%;border-collapse:collapse;font-size:14px',
 		/* A LEGENDA E O QUE CARREGA O `TETO`, e sem ela a celula `1.000 W` debaixo
 		   de `Potencia nominal` se le, numa pagina de loja, como a potencia DO
@@ -260,6 +280,7 @@ function rdm_selo_markup() {
 	$h  = '<div style="' . esc_attr( rdm_selo_estilo( 'bloco' ) ) . '">' . $nl;
 	$h .= '  <p style="' . esc_attr( rdm_selo_estilo( 'titulo' ) ) . '">'
 		. esc_html( (string) $selo['titulo_do_bloco'] ) . '</p>' . $nl;
+	$h .= '  <div style="' . esc_attr( rdm_selo_estilo( 'envoltorio' ) ) . '">' . $nl;
 	$h .= '  <table style="' . esc_attr( rdm_selo_estilo( 'tabela' ) ) . '">' . $nl;
 	$h .= '    <caption style="' . esc_attr( rdm_selo_estilo( 'legenda' ) ) . '">'
 		. esc_html( (string) $selo['legenda_da_tabela'] ) . '</caption>' . $nl;
@@ -287,6 +308,7 @@ function rdm_selo_markup() {
 		$h .= '      </tr>' . $nl;
 	}
 	$h .= '    </tbody>' . $nl . '  </table>' . $nl;
+	$h .= '  </div>' . $nl;
 
 	$link = '<a href="' . esc_url( RODAMETRIA_SELO_ENDERECO ) . '">'
 		. esc_html( (string) $selo['credito_ancora'] ) . '</a>';

@@ -3517,6 +3517,18 @@ def main():
                        "para a pagina de outro site reabre a familia da URL fraca que "
                        "esta ilha fechou em 03/12/2026")
 
+                # O ENVOLTORIO QUE FAZ A TABELA ROLAR DENTRO DA PROPRIA CAIXA, e
+                # esta afirmacao nasce de defeito MEDIDO no navegador em 04/12/2026
+                # (31.2): a 375 px a pagina servida tinha 120 px de rolagem
+                # horizontal, porque a tabela do selo nao encolhe abaixo de 435 px.
+                # Ela e cobrada AQUI e nao so no portao de pixel porque o selo vai
+                # para a pagina de outra pessoa, onde o portao de pixel desta ilha
+                # nunca chega — la o envoltorio inline e a unica trava que existe.
+                afirma("overflow-x:auto" in copiado,
+                       "%s: o markup do selo nao traz o envoltorio que faz a tabela rolar "
+                       "dentro da propria caixa, e sem ele ela estoura a largura de um "
+                       "celular — aqui e na pagina de quem colar" % caminho_selo)
+
                 # A LEGENDA, que e o que carrega o `teto` da coluna de numero.
                 afirma("<caption" in copiado,
                        "%s: a tabela do selo nao tem `<caption>`, e sem ela a celula de "
