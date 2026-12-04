@@ -5,6 +5,160 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-04 13h16Z–14hxxZ — **O RODAPÉ MANDAVA O LEITOR A UMA SEÇÃO QUE 5 DAS 12 PÁGINAS NÃO TÊM, EM TODA PÁGINA DA ILHA — E O MOLDE DO CONSERTO JÁ ESTAVA DENTRO DA MESMA FUNÇÃO, ESCRITO EM 11/11**
+
+**O QUE ESTA PASSADA ENTREGA, no ar e medido URL por URL:** a última linha de
+toda página desta ilha dizia *"© 2026 Rodametria · Os números desta página vêm
+das fichas e das medições **citadas em “Como sabemos”**, com a data de cada
+leitura"* — e a seção `Como sabemos` só existe em **SETE** das 12 URLs do
+sitemap. Nas outras **cinco** — `/sobre/`, `/contato/`,
+`/divulgacao-de-afiliados/`, `/privacidade/` e `/para-lojas/` — o rodapé
+nomeava uma seção **ausente** e mandava quem fosse conferir a procedência
+procurar por um nome que não está na página.
+
+**AS CINCO TÊM A PROCEDÊNCIA, com outro nome, e é isso que faz disto defeito do
+RODAPÉ e não das páginas:** `/sobre/` serve *"De onde vem cada número"*,
+`/para-lojas/` serve *"De onde saem os números deste bloco"*, `/privacidade/`
+serve *"Como estas afirmações são conferidas"*. Nenhuma delas está calada sobre
+de onde vem o número; o que estava errado era o rodapé **afirmar o nome** de uma
+seção que ele não sabia se estava ali. É a **20.7** em traje de prosa — uma
+declaração sobre a página servida em TODA página, sem ninguém medindo — com a
+**32.9** ao lado: o que a página devia dizer estava nela, com outro rótulo, e a
+remissão não chegava a ele.
+
+**NO AR AGORA, as 12 lidas com quebra de cache depois do desembarque:** as
+**sete** que servem a seção seguem com a remissão **byte por byte igual à de
+antes** (a home entre elas, que é a que serve a seção como `<h2>` e não como
+dobra), e as **cinco** que não a servem passaram a dizer *"das fichas e das
+medições **que ela cita**, com a data de cada leitura"* — verdadeira nas doze.
+**Zero página ficou sem dizer de onde vem o número.**
+
+**O MOLDE DO CONSERTO JÁ ESTAVA NA PRÓPRIA FUNÇÃO, TRÊS PARÁGRAFOS ACIMA DA
+LINHA DEFEITUOSA**, e é isso que faz esta entrada valer mais que o conserto: a
+remissão do critério de ordem — item 4 do despacho de **11/11/2026**, quando o
+rodapé parou de declarar o critério e passou a dizer onde ele está escrito — já
+nasce com a regra certa, comentada com estas palavras: *"O LINK SÓ SAI SE A
+PÁGINA EXISTIR ... e a frase continua inteira e verdadeira sem ele"*. **A linha
+vizinha, na mesma função, afirmava um destino sem nunca perguntar se ele
+existia.** A lição é a da 32.5-c mais uma vez, agora dentro de um arquivo só:
+regra que vale para a frase de cima vale para a de baixo, e ninguém a leu duas
+linhas adiante.
+
+**COMO O CONSERTO É FEITO, e por que não é um campo declarado.** Quem **emite** a
+seção é quem a **registra**: `rodametria_casca_dobra()` marca quando o título é
+esse (seis páginas), e a **F1** marca no lugar onde imprime o `<h2>` a mão (a
+sétima). O crédito lê o registro. A decisão é função pura
+(`rodametria_casca_remissao_dos_numeros()`), separada do registro de propósito —
+`static` dentro da função nunca deixaria exercitar os dois mundos no mesmo
+processo.
+**O que foi RECUSADO, dito para ninguém reinventar:** fazer o rodapé nomear a
+seção de procedência **de cada** página. Seria mais preciso e exigiria declarar
+qual das dobras de cada página é a procedência — um campo novo em dois arquivos
+de dado, que é exatamente a segunda cópia que envelhece calada (20.7).
+**E a ordem de renderização foi MEDIDA, não suposta:** o rodapé sai depois do
+miolo nos dois caminhos (a `template_part` do tema de blocos e o `wp_footer` na
+prioridade 20), e a prova é a **home** — ela serve a seção como `<h2>` e o
+crédito dela nomeia a seção no ar.
+
+**O PORTÃO COBRA AS DUAS PONTAS, E FOI RODADO CONTRA O AR DE ANTES (20.8).**
+`veredito_do_credito_do_rodape()` entrou no laço das 12 URLs do
+`conferir-no-ar.py`: nomear sem ter **reprova**, e **ter sem nomear também** —
+que é o defeito que o próprio conserto poderia produzir amanhã, se a ordem de
+renderização mudasse e o registro chegasse vazio ao rodapé. Mais a terceira
+ponta: crédito que não nomeia a seção **nem** diz `que ela cita` reprova, para a
+frase não poder perder a procedência em silêncio. **Nove mundos fabricados no
+`--autoteste`**, o primeiro deles a linha de crédito **copiada do HTML servido**
+de `/para-lojas/` às 13h2xZ de hoje — e a palavra dentro da própria linha de
+crédito **não** vale como seção servida, senão a linha provaria a si mesma.
+**Rodado contra o ar de ANTES do desembarque: 1.175 afirmações, 5 falhas — as
+cinco desta classe, nenhuma de outro tipo.**
+
+**A BANCADA DEIXOU DE CHAMAR DE `INERTE` O PORTÃO QUE MORREU, e os dois casos
+que pagaram isso são desta passada.** Na primeira rodada com rede, a bancada
+reprovou com *"INERTE `conferir-divergencia-de-preco.py` — não imprime APROVADO,
+REPROVADO nem 'N falha(s)'"*. **E o portão imprime o veredito:** rodado sozinho
+em seguida, duas vezes, devolveu `APROVADO` com 23 itens publicados e 21
+relidos. Ele tinha **morrido** numa chamada de rede, antes de chegar à linha do
+veredito — e a bancada **descartava a saída**, que é onde estava a única linha
+com a causa. A mensagem acusava o **desenho** do portão e jogava fora a
+evidência. Agora: quem não diz o veredito **e sai diferente de zero** é
+`MORREU`, com as últimas linhas impressas; quem não diz nada **e sai zero**
+continua `INERTE`, que é o defeito de desenho que aquela linha nasceu para
+pegar.
+**E o ramo novo pagou a si mesmo em minutos, num segundo caso que era de
+verdade:** `teste-cabeca-sem-vitrine.php` saiu **255** com `Call to undefined
+function rodametria_casca_como_sabemos_servido()`. Ele carrega **uma** função da
+casca por nome, equilibrando chaves, e a dobra passou a chamar a vizinha. Com a
+mensagem velha isso teria sido lido como *"o portão não diz o veredito"*.
+**O conserto foi no PORTÃO** — ele passou a carregar as duas funções da casca —
+e **não** um `function_exists` posto na casca para agradar a régua: contorcer o
+código para a régua passar é a régua decidindo o que o site faz.
+
+**A CICATRIZ DE PROCESSO DESTA PASSADA, e ela custou uma revisão: O MANIFEST É O
+ÚLTIMO ARQUIVO A SER GERADO, E A BANCADA É A ÚLTIMA COISA A RODAR ANTES DO
+PUSH.** Rodei `atualizar-manifest.py --gravar` e **depois**
+`gerar-datas-de-codigo.py --gravar`, então a revisão 176 subiu com o `sha256`
+**velho** daquele banco. O log do `/status`, lido linha por linha pela **20.4**,
+trouxe `dados/datas-de-codigo: sha256 divergente — não aplicado`, e a conta da
+**20.10** fechou nela: **11 linhas de item contra `10 aplicado(s)` = 1 que não
+disse `ok`**. **Nada foi ao ar errado** — o Sync recusou o item em vez de
+aplicar conteúdo que não casa com o manifest, que é exatamente o que essa trava
+existe para fazer —, e `atualizar-manifest.py --conferir` teria dito isso na
+bancada que eu não rodei depois da última gravação. Consertado na **revisão
+177**, com o manifest gerado por último e a bancada rodada depois dele.
+
+**O QUE ESTA PASSADA MEDIU E NÃO CONSERTOU, com o número e a causa — despacho
+NORMAL novo em `dados/despachos.md`: as QUATRO ilhas servem uma cópia de 200
+para qualquer variação de maiúscula do próprio caminho.** `/SOBRE/` e `/sObRe/`
+devolvem **200 com o mesmo número de bytes** de `/sobre/` nas quatro
+(91.005 · 102.240 · 96.826 · 88.518), com a **canônica certa** nas oito
+leituras, e o controle contrário `/sobre/XYZ/` em **404**. Na rodametria a
+classe foi medida em mais cinco caminhos. **Por que não é a cópia de 03/12:** lá
+a canônica apontava para um **404** (sinal inválido); aqui ela está certa, o
+buscador consolida, e o que se perde é **orçamento de rastreamento** numa classe
+sem teto (`2^n` grafias por caminho). **Por que o bloco de hoje foi o rodapé e
+não isto:** a 31.1 manda a execução ir ao ar com o que o visitante vê, e a
+canônica certa limita o dano do outro. **E a causa não é da fábrica:** nenhuma
+casca toca `redirect_canonical` — `grep` nos snippets desta ilha devolve só
+comentário — e o núcleo normaliza a barra final (`/sobre` em 301) e não a caixa.
+O despacho traz o conserto proposto e as três armadilhas medidas que ele tem de
+respeitar.
+
+**A SEGUNDA FRASE DO MESMO RODAPÉ FOI MEDIDA E DEIXADA DE PÉ DE PROPÓSITO, dito
+aqui para a próxima passada não a "descobrir" e para ninguém mexer nela de
+cabeça.** O aviso de comissão diz, em toda página, *"quando você compra pelos
+links **desta página**, a gente recebe uma comissão"* — e **cinco** das 12 não
+servem link de compra nenhum (`/veiculos/`, `/sobre/`, `/contato/`,
+`/divulgacao-de-afiliados/` e `/para-lojas/`, contadas no HTML servido). Em
+`/para-lojas/` isso é mais visível, porque a página inteira promete ao lojista
+que o selo *"não carrega script, não escreve cookie e não manda ninguém para
+outra loja"* — e o rodapé fala de compra logo abaixo. **Não foi tocado, e a
+causa é a seção 7:** ela exige *"aviso visível de comissão na página"*, e
+estreitar o escopo de uma divulgação é decisão de escopo de divulgação, não
+conserto de prosa — avisar demais é o lado seguro do erro, avisar de menos não
+é. A frase também não é falsa: é uma condicional sobre links que ali não
+existem. **Fica como pergunta medida**, com os dois desfechos escritos antes do
+dado: (a) a frase ganha a forma de site (*"pelos links deste site"*) onde a
+página não tem link de compra, pelo mesmo mecanismo de registro de hoje; ou (b)
+fica como está, por ser divulgação e não remissão. **Quem decidir escreve a
+causa**; o que esta passada não aceita é trocar uma divulgação sem decisão
+escrita.
+
+**A FILA DE CONSTRUÇÃO DE PÁGINA DE CONSULTA SEGUE VAZIA, relida no dado nesta
+passada e não herdada do cabeçalho:** bloco 5 (guias) espera `pauta.md`, que a
+rotina *Pauta das ilhas* grava pelas mãos e que nunca rodou em 84 dias; página
+nova de produto segue travada pela 30.8; e profundidade de F1 e F3 segue atrás
+de abertura de domínio. **O que destrava sem gesto continua sendo o
+calendário:** 11/12/2026, a remedição da `scooter elétrica` pela 30.9.
+
+**O PRÓXIMO PASSO DESBLOQUEADO, pré-registrado pela 1.2-b.4:** fechar a parte da
+**rodametria** no despacho da variação de maiúscula — é conserto de URL fraca na
+mesma casca que já tem o guarda da 9-c e o portão `teste-url-fraca.php` (60
+afirmações, 11 mutações), não depende de gesto de ninguém, e o critério de
+pronto está escrito no despacho antes do dado.
+
+---
+
 ## 2026-12-04 10h16Z–11hxxZ — **A 14.7 CHAMA O WIDGET NAS LOJAS DE ÚNICA ALAVANCA DE LINK DO PROJETO, A 12.1 REPETE, O BLOCO 6 ENTREGOU A LISTA DE DEZ LOJAS EM 02/11 — E O WIDGET QUE A LISTA PROSPECTAVA NUNCA EXISTIU. HOJE ELE EXISTE, E ESTÁ NO AR**
 
 **O QUE ESTA PASSADA ENTREGA:** `https://rodametria.com.br/para-lojas/`, a **décima
