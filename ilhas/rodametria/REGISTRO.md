@@ -99,6 +99,28 @@ podem se chamar só `W` e `km/h`. **O selo copiou a tabela e não copiou a legen
 conserto é dado declarado (`legenda_da_tabela`), não prosa do PHP, e o portão de ar passou
 a cobrar a presença da `<caption>` no markup servido.
 
+### E O SEGUNDO DEFEITO FOI ACHADO NO NAVEGADOR, NA PÁGINA JÁ SERVIDA: 120 PX DE ROLAGEM HORIZONTAL A 375 PX
+
+Medido na página **no ar**, depois do primeiro desembarque e antes de qualquer pessoa de
+fora abri-la: a 375 px, `/para-lojas/` servia **120 px de rolagem lateral**. A causa é a
+tabela do selo, que a `width:100%` **não encolhe** abaixo de **435 px** porque as frases
+da coluna de registro e placa fixam a largura mínima. A 1.280 px a rolagem era zero — o
+defeito só existe na largura em que a maior parte das pessoas abre uma loja.
+
+**E ISTO FICA DITO SEM INFLAR O ACHADO:** o portão de pixel desta ilha
+(`conferir-32-5-no-navegador.mjs`) **existe, cobra zero rolagem horizontal em toda URL do
+sitemap** e teria pegado na passada seguinte. O que esta medição comprou foi **o dia**,
+não a trava. O que nenhum portão pegaria é a outra metade, e é por ela que o conserto tem
+a forma que tem.
+
+**O CONSERTO É UM ENVOLTÓRIO `overflow-x:auto`, INLINE, E ELE VALE MAIS NA LOJA DO QUE
+AQUI.** O selo vai para a página de celular de gente que esta fábrica nunca vai medir, e
+folha de estilo **não viaja com o copiar e colar**: na página de outra pessoa o estilo
+inline é a única trava que existe. Tabela que rola dentro da própria caixa é a única forma
+de ela caber em qualquer largura sem cortar frase nenhuma — e cortar frase, numa tabela de
+regra de trânsito, seria o defeito pior. Casca do selo **1.1.0**, e o portão de ar passou
+a cobrar o envoltório no markup servido, pela mesma razão.
+
 ### OS DOIS PORTÕES QUE JÁ EXISTIAM PEGARAM O CÓDIGO NOVO, E ISSO É O SISTEMA FUNCIONANDO
 
 Nenhum dos dois foi escrito hoje; os dois **reprovaram** no minuto em que o snippet novo
