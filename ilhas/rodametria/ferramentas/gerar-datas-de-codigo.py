@@ -127,6 +127,23 @@ def slugs_que_a_ilha_serve():
         problemas.append("dados/paginas-institucionais.json nao existe — as quatro "
                          "paginas da 16.1 nao puderam ser contadas")
 
+    # A QUARTA FONTE DE SLUG, e ela entrou em 04/12/2026 com a pagina `/para-lojas/`
+    # (bloco 6b, o selo embutivel). ESTA LISTA DE FONTES E ESCRITA A MAO, e isso esta
+    # dito aqui porque e a familia que esta fabrica mais paga: fonte nova que ninguem
+    # acrescenta nao aparece em lugar nenhum, e o verde das outras ocupa o espaco do
+    # que faltou. O que impede isso aqui e a trava de MAO DUPLA do proprio portao —
+    # a uniao dos `renderiza` do manifest tem de ser EXATAMENTE esta lista —, e ela
+    # funcionou: ela REPROVOU o manifest no minuto em que o snippet do selo declarou
+    # `para-lojas` e esta funcao ainda nao sabia do arquivo.
+    selo = os.path.join(ILHA, "dados", "widget.json")
+    if os.path.exists(selo):
+        for p in (carregar(selo).get("paginas") or []):
+            if p.get("slug"):
+                slugs.append(p["slug"])
+    else:
+        problemas.append("dados/widget.json nao existe — a pagina do selo nao pudo ser "
+                         "contada, e o snippet rodametria-selo declara renderiza-la")
+
     repetidos = [s for s, n in collections.Counter(slugs).items() if n > 1]
     if repetidos:
         problemas.append("slug repetido nas fontes: %s" % ", ".join(sorted(repetidos)))

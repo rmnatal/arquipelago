@@ -31,11 +31,10 @@ ultima_execucao: 2026-12-03T19:48Z   # A METADE DA INDEXACAO DO DEFEITO DA HOSPE
                          # isso era pagina INDEXAVEL em toda URL que nao existe. Casca 1.41.0,
                          # revisao 169, secao 9-e. A HORA SAIU do `date -u` na MESMA linha de
                          # comando que a grava, nunca digitada.
-executando_desde: 2026-12-04T10:16Z   # RESERVA desta execucao (passo 5 da secao 1), ilha em FOCO
-                         # TOTAL pelo foco.md (1.2). Reservada de PRIMEIRA: o campo estava
-                         # `null` e o ultimo commit da pasta era 6e0ce26 de 03/12 as 19h49Z,
-                         # logo nenhuma execucao da Fundacao viva (1.1). A hora saiu do
-                         # `date -u` na MESMA linha de comando que a grava, nunca digitada.
+executando_desde: 2026-12-04T10:37Z   # RESERVA RENOVADA pela 1.1 porque o bloco passou de 40
+                         # minutos: reservada as 10h16Z, aceita de PRIMEIRA, e este e o
+                         # commit do desembarque do bloco 6b (o selo). A hora saiu do
+                         # `date -u` na MESMA linha de comando que a grava.
                          # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-03   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em TODA
                              # passada: `rodametria.com.br/` em 200 nas DUAS leituras com quebra

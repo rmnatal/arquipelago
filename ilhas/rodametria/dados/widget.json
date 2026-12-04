@@ -1,0 +1,111 @@
+{
+  "id": "widget",
+  "ilha": "rodametria",
+  "bloco": "6b",
+  "gerado_em": "2026-12-04",
+  "publicar": true,
+  "o_que_este_arquivo_e": "A camada DECLARADA da pagina `/para-lojas/`, que entrega o SELO embutivel desta ilha — o bloco de HTML que uma loja de mobilidade eletrica cola na pagina de produto dela e que devolve o unico tipo de link que a 14.7 do ARQUIPELAGO.md permite a este projeto. E a voz do VOZ.md, e toda a prosa daqui traz MOLDES no lugar de numero: nenhum digito e escrito nesta prosa fora de `digitos_permitidos`, e quem preenche os moldes e `rdm_selo_preencher()`, contando no banco da F1 que o Sync grava. O MARKUP DO SELO NAO MORA AQUI de proposito: ele e MONTADO em `snippets/rodametria-selo.php` a partir de `dados/f1-respostas.json`, que e a MESMA fonte da tabela que a home serve. Declarar o markup aqui seria a segunda declaracao do mesmo fato que a 20.7 proibe nesta ilha, e ela envelheceria calada no dia em que a resolucao mudasse.",
+  "por_que_esta_pagina_existe": "A 14.7 do ARQUIPELAGO.md diz, com todas as letras, que `a prospeccao do widget em lojas e a unica alavanca de link do projeto e por isso vale mais no comeco do que no fim: backlink e o que faz o robo voltar`, e a 12.1 repete: `A unica alavanca de link do Arquipelago e o widget nas lojas`. O bloco 6 desta ilha entregou em 02/11/2026 a LISTA de prospeccao — dez candidatos, um deles prioridade 1 — e o widget que a lista prospectava NUNCA EXISTIU: medido em 04/12/2026 por varredura da pasta da ilha, a palavra `widget` aparecia em seis arquivos e nenhum deles era codigo de selo. Esta pagina e a metade que a Fundacao pode construir sem gesto de ninguem; a outra metade, falar com as lojas, e do Raphael e esta no despacho.",
+  "digitos_permitidos": [
+    "996/2023",
+    "art. 2\u00ba",
+    "arts. 12 e 13"
+  ],
+  "paginas": [
+    {
+      "slug": "para-lojas",
+      "nome": "Para lojas",
+      "titulo": "A tabela de categoria da Rodametria na pagina da sua loja",
+      "h1": "Ponha esta tabela na página da sua loja",
+      "description": "O bloco da Resolução Contran nº 996/2023 pronto para colar na sua loja: HTML sem script, sem rastreador e sem cookie, de graça.",
+      "caixa": {
+        "rotulo": "Categorias que a resolução separa",
+        "numero": "{CATEGORIAS}",
+        "unidade": "categorias",
+        "tom": "neutro",
+        "frases": [
+          "O bloco abaixo traz as {CATEGORIAS} com o teto de potência, o de velocidade, o que a resolução diz sobre acelerador e o que ela exige de registro e placa.",
+          "É HTML e nada mais: não carrega script, não escreve cookie e não pede nada da sua página."
+        ]
+      },
+      "linha_mestra": "Quem vende elétrico ouve a mesma pergunta todo dia — esse aqui precisa de placa? A resposta está numa resolução de trânsito, e ninguém quer transcrever resolução para dentro de uma ficha de produto.",
+      "secoes": [
+        {
+          "titulo": "O que este bloco responde na sua página",
+          "paragrafos": [
+            "A pessoa está com o seu anúncio aberto e quer saber se o veículo pede placa e registro. Hoje ela sai da sua loja para procurar isso, e o que ela acha é texto de portal que cita a resolução de memória — a gente mediu um publicador afirmando dois tetos de potência diferentes em duas páginas do próprio site, citando a mesma resolução.",
+            "O bloco responde ali mesmo, com o teto de cada categoria do jeito que a resolução escreve, e com a data em que a gente leu o texto oficial. Quem fica na página é quem compra de você."
+          ]
+        },
+        {
+          "titulo": "Como colar, e é um gesto só",
+          "paragrafos": [
+            "Copie o bloco inteiro abaixo e cole no editor de HTML da página de produto, da ficha técnica ou do seu guia. Em loja de plataforma, o lugar é o campo de descrição no modo código; em site próprio, qualquer lugar do corpo.",
+            "Não há passo seguinte. O bloco não busca nada fora da sua página, então ele aparece igual no celular, no computador e no e-mail, e não deixa a sua página mais lenta."
+          ]
+        },
+        {
+          "titulo": "As regras de uso, e elas são curtas",
+          "paragrafos": [
+            "Deixe o crédito no lugar. Ele é a última linha do bloco e é o endereço deste site — é o que paga a tabela, e é a única coisa que a gente pede.",
+            "Não troque os números. Se a resolução mudar, a gente muda a tabela aqui e você copia de novo; o bloco carrega a data da leitura dentro dele justamente para que uma cópia atrasada diga isso na sua página em vez de parecer nova.",
+            "Fora isso o bloco é seu: pode entrar em quantas páginas você quiser, e não precisa avisar ninguém."
+          ]
+        }
+      ],
+      "recusa": {
+        "titulo": "O que a gente não pede e não faz",
+        "itens": [
+          "Não pedimos link com a palavra que a gente quer ranquear: o crédito é o endereço do site, escrito como endereço, e é assim de propósito.",
+          "Não pagamos por espaço e não aceitamos pagar: link comprado é o que a gente evita, não o que a gente quer.",
+          "Não colocamos script, pixel nem cookie no bloco: ele é texto, e não mede ninguém que chega à sua página.",
+          "Não espere veredito de CNH nesta tabela: este site não responde sobre CNH, porque a resolução que a gente leu decide categoria, registro, licenciamento, placa e capacete — habilitação está em outra lei, e essa a gente ainda não leu na fonte oficial.",
+          "Não mexemos no seu catálogo: o bloco não puxa produto, não compara preço e não manda ninguém para outra loja."
+        ]
+      },
+      "dobras": [
+        {
+          "titulo": "De onde saem os números deste bloco",
+          "paragrafos": [
+            "Da Resolução Contran nº 996/2023, lida no PDF oficial do Ministério dos Transportes em {DATA_DA_LEITURA}, artigo por artigo — a categoria sai do art. 2º, e o que cada uma exige de registro, licenciamento, placa e capacete sai dos arts. 12 e 13.",
+            "O bloco é montado do mesmo arquivo que alimenta a calculadora da primeira página deste site. Não existe uma segunda tabela escrita à mão para o selo: se a daqui mudar, a sua muda no dia em que você copiar de novo, e as duas nunca podem discordar porque são a mesma."
+          ]
+        },
+        {
+          "titulo": "Por que o bloco não tem script",
+          "paragrafos": [
+            "Porque script é a primeira coisa que o editor de uma plataforma de loja remove, e bloco que depende dele chega quebrado sem ninguém ver.",
+            "E porque script nosso rodando na sua página faria este site decidir o que carrega na sua loja. Uma tabela de texto não decide nada: ela aparece e pronto."
+          ]
+        },
+        {
+          "titulo": "Quem fez, e como falar com a gente",
+          "paragrafos": [
+            "A Rodametria é um site de leitura de ficha: a gente lê anúncio e ficha de fabricante, calcula o que decide compra de elétrico e cita a fonte com a data. A página Sobre conta o método, e a de divulgação de afiliados diz como o site se paga.",
+            "Se a tabela estiver errada, a correção vale mais que a nossa primeira versão e entra — e a página de contato diz o que vale a pena contestar."
+          ]
+        }
+      ],
+      "veja_tambem": [
+        "sobre",
+        "divulgacao-de-afiliados"
+      ]
+    }
+  ],
+  "selo": {
+    "titulo_do_bloco": "Esse elétrico precisa de placa?",
+    "legenda_da_tabela": "Os limites que a resolução fixa para cada categoria: a coluna de potência e a de velocidade são tetos, não medidas de um modelo.",
+    "por_que_a_legenda_existe": "A tabela da F1 que esta ilha ja serve na home diz o que a coluna significa numa `<caption>` — `Os limites que a Resolucao Contran no 996/2023 fixa para cada categoria` — e as colunas de numero dela se chamam so `W` e `km/h`. O selo foi montado primeiro SEM legenda, com as colunas batizadas `Potencia nominal` e `Velocidade maxima`, e lido na bancada em 04/12/2026 a celula saia `1.000 W` debaixo de `Potencia nominal`: numa pagina de loja isso se le como `este veiculo TEM 1.000 W` e nao como `ate 1.000 W`. A legenda e o que carrega o `teto`, igual a home, e e por isso que ela e dado declarado e nao prosa do PHP.",
+    "colunas": [
+      "Categoria",
+      "Potência nominal",
+      "Velocidade máxima",
+      "Acelerador",
+      "Registro e placa"
+    ],
+    "credito_molde": "Limites da Resolução Contran nº 996/2023, lida em {DATA_DA_LEITURA}. Tabela de {CREDITO_LINK}, que calcula a categoria pelos três campos.",
+    "credito_ancora": "rodametria.com.br",
+    "por_que_a_ancora_e_o_endereco": "A ancora do credito e o ENDERECO do site e nunca uma consulta de dinheiro, e isto e decisao desta ilha e nao estetica. Link de selo distribuido com ancora de palavra-chave, repetido em muitas lojas, e exatamente a forma que a 14.7 proibe quando diz `nada de link pago, PBN ou troca em escala — a penalizacao custa mais do que o ganho`. Ancora de marca num bloco util e de graca e o caso normal e defensavel; ancora de consulta no mesmo bloco seria esquema de link com outra roupa.",
+    "por_que_sem_cor": "O selo NAO declara cor nenhuma, e isto tambem e decisao: cor escrita aqui seria a segunda copia dos tokens do DESIGN.md (22.6 e 20.7), envelheceria calada, e numa loja de fora ela brigaria com a identidade de quem colou. O selo declara so estrutura — borda, respiro, alinhamento e tamanho relativo — e herda a cor e a letra da pagina que o recebe, que e o que faz ele parecer parte dela."
+  }
+}

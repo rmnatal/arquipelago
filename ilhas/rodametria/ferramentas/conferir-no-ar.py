@@ -3448,6 +3448,112 @@ def main():
         afirma("comiss" in texto.lower(), "a F2 nao serve o aviso de comissao")
 
     # -------------------------------------------------------------------
+    # 6-b. O SELO DE `/para-lojas/` — A UNICA ALAVANCA DE LINK DO PROJETO
+    #      (04/12/2026, bloco 6b)
+    # -------------------------------------------------------------------
+    #
+    # O QUE ESTE BLOCO EXISTE PARA PEGAR, e nao e a aparencia do selo: e a
+    # DIVERGENCIA entre o que a pagina MOSTRA e o que ela manda COPIAR. As duas
+    # superficies saem da mesma cadeia no PHP de proposito (20.7), e esta
+    # afirmacao e a prova disso no ar — no dia em que alguem montar o `<pre>`
+    # por outro caminho "para ficar mais bonito", a loja vai colar uma coisa e
+    # ver outra, e nada mais no mundo mediria isso.
+    #
+    # E ELE COBRA O NUMERO CONTRA O NUMERO (20.10): os tetos servidos no selo
+    # contra `tabela_regra` do `f1-respostas.json` DO REPOSITORIO. Selo que
+    # publicasse limite legal velho, colado na pagina de uma loja, e o pior
+    # defeito que esta ilha pode produzir: ele sai do dominio dela e continua
+    # afirmando.
+    caminho_selo = "/para-lojas/"
+    url_selo = DOMINIO + caminho_selo
+    afirma(url_selo in todas,
+           "o sitemap SERVIDO nao traz %s, e o snippet do selo declara renderizar essa "
+           "pagina — pagina que nao entra no sitemap nao e achada e nao recebe link"
+           % caminho_selo)
+
+    if url_selo in todas:
+        cod_selo, _ct_selo, html_selo = buscar(caminho_selo)
+        afirma(cod_selo == 200, "%s respondeu %s" % (caminho_selo, cod_selo))
+        if cod_selo == 200:
+            corpo_selo = corpo_da_pagina(html_selo)
+
+            # A AMOSTRA (markup cru) e O CODIGO (markup escapado), as duas servidas.
+            m_amostra = re.search(
+                r'<div class="rdm-selo-moldura">(.*?)</div>\s*</section>',
+                corpo_selo, re.S)
+            m_codigo = re.search(r'<pre class="rdm-selo-pre"><code>(.*?)</code></pre>',
+                                 corpo_selo, re.S)
+            afirma(m_amostra is not None,
+                   "%s nao serve a amostra do selo (`rdm-selo-moldura`)" % caminho_selo)
+            afirma(m_codigo is not None,
+                   "%s nao serve o codigo do selo (`rdm-selo-pre`)" % caminho_selo)
+
+            if m_amostra and m_codigo:
+                amostra = m_amostra.group(1).strip()
+                # O `<code>` traz o markup ESCAPADO; desescapar e o unico jeito de
+                # comparar as duas superficies pelo que elas REPRESENTAM.
+                copiado = desescapar_entidades(m_codigo.group(1)).strip()
+                afirma(amostra == copiado,
+                       "%s: a amostra do selo e o codigo para copiar NAO sao o mesmo "
+                       "markup (%d contra %d bytes) — a loja veria uma coisa e colaria "
+                       "outra" % (caminho_selo, len(amostra), len(copiado)))
+
+                # ZERO `&` NO MARKUP: e o que fecha a familia do `&#038;` da secao 8
+                # fora deste dominio. O selo vai para dentro do HTML de outro site,
+                # onde nenhum portao desta fabrica alcanca.
+                afirma(copiado.count("&") == 0,
+                       "%s: o markup do selo leva %d `&`, e selo colado na pagina de uma "
+                       "loja e o unico HTML desta ilha que nenhum portao dela reve"
+                       % (caminho_selo, copiado.count("&")))
+
+                # O LINK DO CREDITO, que e a alavanca inteira da 14.7.
+                esperado_href = '<a href="https://rodametria.com.br/">'
+                afirma(esperado_href in copiado,
+                       "%s: o markup do selo nao traz o link de credito para a raiz "
+                       "deste dominio, e ele e a unica coisa que o selo pede em troca "
+                       "(14.7)" % caminho_selo)
+                afirma("?" not in esperado_href,
+                       "o link de credito do selo leva query, e query no link que vai "
+                       "para a pagina de outro site reabre a familia da URL fraca que "
+                       "esta ilha fechou em 03/12/2026")
+
+                # A LEGENDA, que e o que carrega o `teto` da coluna de numero.
+                afirma("<caption" in copiado,
+                       "%s: a tabela do selo nao tem `<caption>`, e sem ela a celula de "
+                       "potencia se le como a potencia DO MODELO e nao como o teto da "
+                       "categoria" % caminho_selo)
+
+                # NUMERO CONTRA NUMERO: os tetos do selo contra o banco da F1 do
+                # REPOSITORIO. A regua de qual texto esperar e escrita AQUI; o FATO
+                # externo (qual e o teto) vem de um lugar so, que e o banco.
+                try:
+                    with open(os.path.join(ILHA, "dados", "f1-respostas.json"),
+                              encoding="utf-8") as fh:
+                        _f1 = json.load(fh)
+                    _linhas = _f1.get("tabela_regra") or []
+                except Exception as e:  # noqa: BLE001
+                    _linhas = []
+                    registro("6-b: nao li `dados/f1-respostas.json` (%s), entao os tetos do "
+                             "selo NAO foram cobrados contra o banco" % e)
+                afirma(len(_linhas) >= 4,
+                       "o banco da F1 do repositorio tem %d linha(s) de `tabela_regra` e o "
+                       "selo publica uma linha por categoria" % len(_linhas))
+                for _l in _linhas:
+                    for _campo, _unidade in (("potencia_w", "W"), ("velocidade_kmh", "km/h")):
+                        _v = str(_l.get(_campo, "")).strip()
+                        _esperada = "—" if _v in ("", "—", "-") else "%s %s" % (_v, _unidade)
+                        afirma(_esperada in copiado,
+                               "%s: o selo nao serve %r para `%s` da categoria %r, e e o que "
+                               "o banco da F1 deste repositorio declara"
+                               % (caminho_selo, _esperada, _campo, _l.get("nome")))
+                    afirma(str(_l.get("placa", "")) in copiado,
+                           "%s: o selo nao serve o que a resolucao exige da categoria %r"
+                           % (caminho_selo, _l.get("nome")))
+                registro("6-b: selo conferido — amostra e codigo identicos (%d bytes), zero `&`, "
+                         "link de credito para a raiz, e os tetos das %d categorias batendo com "
+                         "`tabela_regra` do repositorio" % (len(copiado), len(_linhas)))
+
+    # -------------------------------------------------------------------
     # 7. O QUE ESTE PORTAO NAO MEDIU — dito, nunca aprovado em silencio
     # -------------------------------------------------------------------
     # Esta linha dizia "que esta ilha ainda nao tem", e envelheceu em UMA HORA:

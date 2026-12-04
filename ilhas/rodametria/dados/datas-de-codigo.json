@@ -96,6 +96,21 @@
         }
       ]
     },
+    "para-lojas": {
+      "data": "2026-12-04",
+      "itens": [
+        {
+          "id": "rodametria-casca",
+          "versao": "1.41.0",
+          "mudou_em": "2026-12-03"
+        },
+        {
+          "id": "rodametria-selo",
+          "versao": "1.0.0",
+          "mudou_em": "2026-12-04"
+        }
+      ]
+    },
     "patinete-eletrico": {
       "data": "2026-12-03",
       "itens": [

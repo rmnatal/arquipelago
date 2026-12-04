@@ -4,8 +4,8 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 169,
-  "atualizado_em": "2026-12-03",
+  "revisao": 172,
+  "atualizado_em": "2026-12-04",
   "estado": "nascendo",
   "desembarque": {
     "aprovado": true,
@@ -108,6 +108,21 @@
         "privacidade"
       ],
       "descricao": "AS QUATRO PAGINAS DA 16.1 (versao corrente no campo `versao` deste item), em `/sobre/`, `/contato/`, `/divulgacao-de-afiliados/` e `/privacidade/`. Pai NULO nas quatro, porque a 16.1 as nomeia como as unicas paginas soltas na raiz fora da home; `no_menu` TRUE, porque o VOZ.md manda um menu curto de assunto e pagina institucional no menu de cima rouba o lugar do que a pessoa veio procurar — elas aparecem no RODAPE, que a casca monta do mapa inteiro e serve em toda pagina, o que tambem fecha a 16.4(f) para as quatro de uma vez. Ordem da 32.2: trilha e H1, caixa de resposta, linha mestra, secoes visiveis, bloco de recusa, dobras, malha. SEM bloco de compra, porque nao ha o que comprar nelas. NENHUM numero e digitado: a prosa mora em dados/paginas-institucionais.json com 16 moldes, e `rdm_inst_numeros()` os CONTA na hora de servir, lendo as options que o Sync grava e o mapa de paginas da casca — a 'pagina que fala de si' e justamente o caso em que numero digitado passa a mentir calado (secao 8). O BLOCO DE RECUSA e marcado no markup (`rdm-inst-recusa`) e todo item dele ABRE negando: a cicatriz da clubedomosaico de 11/09/2026 e que perdoar por presenca de palavra e adivinhar. A folha sai no wp_footer e nao redecora nada da casca (32.5-c); o portao mede isso por SELETOR, nunca por palavra solta. A VERSAO SAIU DESTA PROSA EM 02/11/2026, e ela estava VELHA nos QUATRO snippets (a casca dizia 1.4.0 servindo 1.6.0; os outros tres diziam 1.0.0) — e isso e a prova de que o campo `versao` faltava. Quem declara a versao agora e o campo, espelhado da constante do arquivo por `ferramentas/atualizar-manifest.py` e cobrado por `ferramentas/teste-versao-dos-snippets.php`; prosa que repete o mesmo fato e a segunda declaracao que sobe sozinha de um lado so."
+    },
+    {
+      "id": "rodametria-selo",
+      "nome": "Rodametria Selo — o bloco que uma loja cola, e a pagina /para-lojas/ que o entrega",
+      "arquivo": "snippets/rodametria-selo.php",
+      "escopo": "global",
+      "ativo": true,
+      "publicar": true,
+      "sha256": "52e3e1c7de0020c4df82937ea5de2effa05ab5d50cbda32dfaf1e95c90c5616d",
+      "versao": "1.0.0",
+      "mudou_em": "2026-12-04",
+      "renderiza": [
+        "para-lojas"
+      ],
+      "descricao": "O SELO EMBUTIVEL DESTA ILHA (bloco 6b) e a pagina `/para-lojas/` que o entrega. A 14.7 do ARQUIPELAGO.md chama a prospeccao do widget em lojas de UNICA alavanca de link do projeto, e a 12.1 repete; o bloco 6 entregou a LISTA de dez candidatos em 02/11/2026 e o widget que ela prospectava NUNCA EXISTIU — medido em 04/12/2026 varrendo a pasta da ilha. O selo e HTML COLADO, nunca iframe nem script: iframe nao da link porque o conteudo dele nao e da loja, e script e a primeira coisa que o editor de uma plataforma remove. Ele NAO leva um `&` e o link do credito nao tem query, o que fecha a familia do `&#038;` da secao 8 nas duas pontas. A ancora do credito e o ENDERECO do site e nunca uma consulta: selo distribuido com ancora de palavra-chave e o esquema de link que a propria 14.7 proibe. O selo nao declara COR nenhuma — cor aqui seria a segunda copia dos tokens do DESIGN.md (22.6) e brigaria com a identidade de quem colou —, so estrutura, e herda cor e letra da pagina que o recebe; e o unico estilo inline desta ilha, porque e o unico HTML dela que roda fora dela. O MARKUP e montado de `dados/f1-respostas.json` (`tabela_regra`), que e a MESMA fonte da tabela que a home serve: amostra e codigo saem da MESMA cadeia, entao nunca podem discordar (20.7). A prosa mora em `dados/widget.json` com MOLDES e `rdm_selo_preencher()` os CONTA. A pagina fica na raiz com `no_menu` TRUE e pai NULO: pela FUNCAO ela e da familia institucional (nao responde consulta, nao tem bloco de compra, 21.7), e a tensao com a lista fechada da 16.1 esta escrita no cabecalho do snippet, no REGISTRO.md e no despacho, em vez de resolvida em silencio."
     }
   ],
   "conteudo": [],
@@ -234,9 +249,18 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "106a8cd09b581abf77ad0bebf96fcb5eb7179a381c86d57aeecfb4d59bd3afba",
-      "mudou_em": "2026-12-03",
+      "sha256": "277f8beccc6790a902675a32a25e5e8838f0572bede1923ae62fc53669523d80",
+      "mudou_em": "2026-12-04",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
+    },
+    {
+      "id": "widget",
+      "arquivo": "dados/widget.json",
+      "formato": "json",
+      "publicar": true,
+      "sha256": "c5642f0f67574c392aa2a6316b24535d744eb3fa33e31ea8cae7a4b01336351e",
+      "mudou_em": "2026-12-04",
+      "descricao": "A camada DECLARADA da pagina `/para-lojas/` e os rotulos do SELO: a voz do VOZ.md com MOLDES no lugar de todo numero (`{CATEGORIAS}` e contado das linhas da tabela da F1, `{DATA_DA_LEITURA}` sai do `verificado_em` da constante da resolucao). O MARKUP do selo NAO mora aqui de proposito: ele e montado em `snippets/rodametria-selo.php` a partir de `dados/f1-respostas.json`, porque markup declarado aqui seria a segunda declaracao do mesmo fato (20.7) e envelheceria calado no dia em que a resolucao mudasse. Traz tambem, escritas no proprio dado, as duas decisoes que explicam a forma do selo: por que a ancora do credito e o endereco e nao uma consulta, e por que ele nao declara cor nenhuma."
     }
   ]
 }

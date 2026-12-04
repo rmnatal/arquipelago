@@ -259,6 +259,12 @@ $f2      = file_get_contents( $RAIZ . '/snippets/rodametria-f2.php' );
 $f3      = file_get_contents( $RAIZ . '/snippets/rodametria-f3.php' );
 $produto = file_get_contents( $RAIZ . '/snippets/rodametria-produto.php' );
 $inst    = file_get_contents( $RAIZ . '/snippets/rodametria-institucional.php' );
+/* O SELO ENTROU EM 04/12/2026 com a pagina `/para-lojas/` (bloco 6b). Ele pendura
+   UM callback neste filtro e a pagina dele e feita de DOIS bancos — a prosa
+   declarada e a tabela da F1 —, entao sem ele aqui esta regua mediria uma cadeia
+   de seis onde o ar roda uma de sete: exatamente a cegueira que a nota de 23/11
+   acima descreve, com a F1 e a F3 fora da conta. */
+$selo    = file_get_contents( $RAIZ . '/snippets/rodametria-selo.php' );
 
 /* As CONSTANTES saem dos snippets, uma por uma, nunca copiadas para ca: a
    derivacao de cabeca erra calada (a licao do `RODAMETRIA_INST_VERSAO`). */
@@ -273,6 +279,8 @@ foreach ( array(
 	array( 'RODAMETRIA_F3_SLUG', $f3 ),
 	array( 'RODAMETRIA_ID_DADOS_F3', $f3 ),
 	array( 'RODAMETRIA_ID_DADOS_INST', $inst ),
+	array( 'RODAMETRIA_ID_DADOS_SELO', $selo ),
+	array( 'RODAMETRIA_ID_DADOS_F1_SELO', $selo ),
 	/* ACRESCENTADA EM 23/11/2026 (segunda metade do item 2): o banco da data do
 	   CODIGO, que e a TERCEIRA fonte da data de uma pagina. */
 	array( 'RODAMETRIA_ID_DADOS_CODIGO', $casca ),
@@ -306,6 +314,10 @@ foreach ( array(
 	array( 'rodametria_f1_banco', $f1 ),
 	array( 'rdm_inst_declarado', $inst ),
 	array( 'rdm_inst_paginas', $inst ),
+	/* ACRESCENTADAS EM 04/12/2026, com a pagina do selo. */
+	array( 'rdm_selo_declarado', $selo ),
+	array( 'rdm_selo_f1', $selo ),
+	array( 'rdm_selo_paginas', $selo ),
 ) as $par ) {
 	$ok = carregar_funcao( $par[1], $par[0] );
 	afirma( $ok, sprintf( 'nao achei a funcao %s nos snippets', $par[0] ) );
@@ -339,6 +351,7 @@ $POR_SNIPPET = array(
 	array( 'f3', $f3, 1 ),
 	array( 'produto', $produto, 1 ),
 	array( 'institucional', $inst, 1 ),
+	array( 'selo', $selo, 1 ),
 );
 $esperados_na_cadeia = 0;
 foreach ( $POR_SNIPPET as $par ) {
@@ -362,6 +375,7 @@ $dados_vit  = rodametria_casca_banco( RODAMETRIA_ID_DADOS_VITRINE );
 
 $dados_f1   = rodametria_casca_banco( RODAMETRIA_ID_DADOS_F1 );
 $dados_f3   = rodametria_casca_banco( RODAMETRIA_ID_DADOS_F3 );
+$dados_selo = rodametria_casca_banco( RODAMETRIA_ID_DADOS_SELO );
 
 /* A TERCEIRA FONTE: A DATA DO CODIGO (23/11/2026, a segunda metade do item 2 do
    despacho da ronda deste dia).
@@ -405,6 +419,16 @@ $esperado[ RODAMETRIA_F2_SLUG ]  = (string) $dados_f2['gerado_em'];
 $esperado[ RODAMETRIA_F3_SLUG ]  = (string) $dados_f3['gerado_em'];
 foreach ( $dados_inst['paginas'] as $pg ) {
 	$esperado[ (string) $pg['slug'] ] = (string) $dados_inst['gerado_em'];
+}
+/* A PAGINA DO SELO E FEITA DE DOIS BANCOS, e por isso a esperada dela e o MAIS
+   RECENTE dos dois e nao o `gerado_em` de um escolhido a mao — a mesma correcao
+   que a home recebeu em 23/11/2026. A prosa vem de `widget.json` e a TABELA que
+   ela entrega vem de `f1-respostas.json`: trocar a tabela sem trocar a prosa
+   muda o que a pagina SERVE, logo muda a data dela. */
+foreach ( (array) ( isset( $dados_selo['paginas'] ) ? $dados_selo['paginas'] : array() ) as $pg ) {
+	if ( empty( $pg['slug'] ) ) { continue; }
+	$esperado[ (string) $pg['slug'] ] = max( (string) $dados_selo['gerado_em'],
+	                                         (string) $dados_f1['gerado_em'] );
 }
 $datas_das_filhas = array();
 foreach ( $dados_vit['paginas'] as $pg ) {
