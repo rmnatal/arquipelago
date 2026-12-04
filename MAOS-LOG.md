@@ -12073,3 +12073,64 @@ wc -l bussola/medicoes/volume-cacada-2026-12-03.md                : 29
 **Um problema no canal de entrega, que vale guardar:** o base64 deste segundo disparo chegou com UM caractere corrompido (posição 8228 da string limpa, `6` onde devia ser `2`). O `base64 -d` passou, mas o gzip morreu em "invalid literal/lengths set" depois de 23.126 bytes descomprimidos, e o `tar xzf` não extraiu nada. Foi preciso localizar a quebra e reparar o caractere antes de extrair; com o reparo, o CRC32 do gzip fechou e os dois sha256 bateram, o que confirma que o conteúdo pretendido era exatamente o que já estava no `main`. Lição: conferir os sha256 só funciona se a extração acontecer, e uma corrupção de um caractere no base64 derruba a extração inteira — se um disparo futuro trouxer payload maior ou mais corrupção, a instrução pode se perder sem jeito de reconstruir. Vale mandar hash do .tar.gz também, não só dos arquivos de dentro.
 
 **O que NÃO foi feito, de propósito:** nenhum commit de trabalho (não havia diferença para commitar — commit vazio não entra); nenhum arquivo além deste log; nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma verificação de site.
+
+## 04/12/2026, 11h55 de Brasília (14h55 UTC) — Sentinela 04/12, disparo 1 de 2: conserto 19.1 na rodametria (/para-lojas/ no "Veja também" de /sobre/ e /divulgacao-de-afiliados/)
+
+**Assunto:** ilha rodametria, do Arquipélago (`ilhas/rodametria/` já existe no `main`). Passou na checagem de assunto. Nenhum dado pessoal de terceiros no payload.
+
+Disparo cirúrgico em um arquivo só: `ilhas/rodametria/dados/paginas-institucionais.json`. Duas substituições de texto, cada uma com ocorrência única conferida ANTES de gravar (1 e 1 — se qualquer uma viesse diferente de 1, o script abortava sem gravar). Método 27.2 cumprido: `git fetch origin main && git checkout -B trabalho origin/main`, edição por script Python que lê o arquivo do disco, troca os dois trechos, valida o JSON em memória e grava em cima. Sem editor web, sem upload, sem reescrever o arquivo a partir de cópia.
+
+**Estado da árvore e diff, ANTES do commit:**
+
+```
+$ git status --porcelain
+ M ilhas/rodametria/dados/paginas-institucionais.json
+
+$ git diff --stat
+ ilhas/rodametria/dados/paginas-institucionais.json | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+```
+
+**Conferência obrigatória do JSON, rodada antes do commit (saída literal):**
+
+```
+$ python3 -c "import json,io;d=json.load(io.open('ilhas/rodametria/dados/paginas-institucionais.json',encoding='utf-8'));print([ (p['slug'], p.get('veja_tambem')) for p in d['paginas'] ])"
+[('sobre', ['divulgacao-de-afiliados', 'privacidade', 'contato', 'para-lojas']), ('contato', ['sobre', 'privacidade', 'divulgacao-de-afiliados']), ('divulgacao-de-afiliados', ['sobre', 'privacidade', 'contato', 'para-lojas']), ('privacidade', ['divulgacao-de-afiliados', 'sobre', 'contato'])]
+```
+
+JSON parseou. `para-lojas` está no FIM do `veja_tambem` de `sobre` e no de `divulgacao-de-afiliados`; `contato` e `privacidade` INALTERADOS.
+
+**Commit que foi ao `main`:**
+
+```
+1e3b27e0580601fd10be1b64f6aa097dabc07e5b
+Sentinela 04/12: conserto 19.1 na rodametria — /para-lojas/ entra no "Veja também" de /sobre/ e /divulgacao-de-afiliados/ (pagina orfa, 16.4f)
+```
+
+**Push confirmado em `origin/main`, não só local:**
+
+```
+$ git push origin HEAD:main
+   edfe595..1e3b27e  HEAD -> main
+
+$ git fetch origin main && git log -1 --format='%H %s' origin/main
+1e3b27e0580601fd10be1b64f6aa097dabc07e5b Sentinela 04/12: conserto 19.1 na rodametria — /para-lojas/ entra no "Veja também" de /sobre/ e /divulgacao-de-afiliados/ (pagina orfa, 16.4f)
+
+$ git status --porcelain
+(vazio)
+```
+
+**Contagem, conferida RELENDO o arquivo do disco DEPOIS de gravar:**
+
+```
+ocorrências de "para-lojas" em ilhas/rodametria/dados/paginas-institucionais.json : 2
+linhas do arquivo                                                                 : 356
+arquivos alterados neste disparo                                                  : 1
+linhas +/-                                                                        : +4 / -2
+```
+
+**Nenhum passo falhou.** As duas substituições casaram exatamente, com ocorrência única cada.
+
+**Registro do motivo, como veio na instrução:** `/para-lojas/` foi ao ar em 04/12/2026 (snippet `rodametria-selo.php` 1.1.0, revisão 177) e, medida no ar hoje às 14h4xZ pela ronda, recebe zero link interno de miolo (contados dentro de `<main>`, descartando menu e rodapé globais, pela 16.9(b)). Ela linka `/sobre/` e `/divulgacao-de-afiliados/` e nenhuma das duas linkava de volta, contra a 16.4(f). O slug `para-lojas` já está no mapa de páginas da casca, então `rodametria_casca_link('para-lojas')` resolve e o `rdm_inst_malha_html` imprime o item. Não houve mudança de URL, de pai, de molde nem de snippet.
+
+**O que NÃO foi feito, de propósito:** nenhum arquivo além do nomeado e deste log; nada do disparo 2 (despacho, linha de `dados/consertos.md`, `ultima_ronda` do `ESTADO.md`, `dados/PAINEL.md`); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum `publicar: true`, nenhum Sync, nenhuma verificação de site.
