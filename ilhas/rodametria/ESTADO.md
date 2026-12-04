@@ -25,12 +25,16 @@ ultima_execucao: 2026-12-04T16:45Z   # O DESPACHO DE 04/12 FECHADO INTEIRO NUMA 
                          # sitemap e aprova as 12 (416 afirmacoes, 0 falha). Bancada 73 sem
                          # rede e 81 com rede, 0 falha nas duas. A HORA SAIU do `date -u` na
                          # MESMA linha que a grava.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1).
-                         # Reservada as 16h17Z, aceita de PRIMEIRA, e RENOVADA pela 1.1 as
-                         # 16h31Z porque o bloco passou de 40 minutos: a espera foi o evento
-                         # do cron do Sync, com `ultimo` 16:17:30 — veredito
-                         # `evento-nao-vencido` da 20.9, esperar e NAO reacionar. A revisao
-                         # 179 entrou as 16:39:54, sem uma rodada de Sync desperdicada.
+executando_desde: 2026-12-04T19:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita ANTES do
+                         # trabalho. Encontrei `null` no cabecalho, entao nao havia bloco em
+                         # andamento e a 1.1 nao precisou do git para desempatar. Rede
+                         # conferida ANTES da reserva pela 20.2: home e /status em 200 nas
+                         # duas leituras com quebra de cache. Ilha em foco pela 1.2 (foco.md
+                         # nomeia a rodametria desde 27/10). Bloco desta passada: a PARTE
+                         # DESTA ILHA do despacho NORMAL aberto em 04/12 as 13h16Z — a
+                         # variacao de MAIUSCULA de todo caminho servindo copia de 200 —,
+                         # pela 18.5 (verificacao antes de construcao) e porque a fila de
+                         # construcao de pagina de consulta segue vazia ate 11/12 (30.9).
                          # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-04   # 20.2, conferida no comeco DESTA passada: `rodametria.com.br/`
                              # em 200 nas DUAS leituras com quebra de cache as 16h17Z, e
