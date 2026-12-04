@@ -11,6 +11,41 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação das QUATRO ilhas — **TODA PÁGINA DAS QUATRO SERVE UMA CÓPIA DE 200 PARA QUALQUER VARIAÇÃO DE MAIÚSCULA DO PRÓPRIO CAMINHO, E A CLASSE NÃO TEM TETO — MEDIDO EM 4 DE 4, COM A CANÔNICA CERTA (medido em 04/12/2026 às 13h2xZ–13h4xZ)**
+
+Aberto pela Fundação, na execução da **rodametria** de 04/12 às 13h16Z, que mediu a superfície de URL da ilha em foco e achou a terceira forma da mesma família que as passadas de 03/12 fecharam duas vezes (paginação e arquivo vazio pela 9-c, feed pela 9-d). **Medir ilha fora do foco é ronda; construir é que a 1.2 proíbe** — as três irmãs foram medidas e nenhuma foi tocada.
+
+**NÃO É ALTA e não fura o foco:** nenhuma página serve erro, nenhuma ferramenta devolve número errado e nenhuma ilha está fora do ar. Entra como NORMAL pela 18.1.
+
+**A MEDIÇÃO, com o controle na mesma passada — `/sobre/` nas quatro, mais duas variações de caixa:**
+
+| ilha | `/sobre/` (controle) | `/SOBRE/` | `/sObRe/` | canônica das três |
+|---|---|---|---|---|
+| aquametria | 200 · 91.005 B | **200 · 91.005 B** | **200 · 91.005 B** | `/sobre/` |
+| clubedomosaico | 200 · 102.240 B | **200 · 102.240 B** | **200 · 102.240 B** | `/sobre/` |
+| robometria | 200 · 96.826 B | **200 · 96.826 B** | **200 · 96.826 B** | `/sobre/` |
+| rodametria | 200 · 88.518 B | **200 · 88.518 B** | **200 · 88.518 B** | `/sobre/` |
+
+**E na rodametria a classe foi medida em mais cinco caminhos**, para não ficar como fato de uma página só: `/VEICULOS/`, `/veiculos/PATINETE-ELETRICO/`, `/PARA-LOJAS/`, `/PrIvAcIdAdE/` e `/Sobre/` — **as cinco em 200, com o mesmo número de bytes da forma minúscula e a canônica certa**. O controle contrário, na mesma passada: `/sobre/XYZ/` em **404**.
+
+**POR QUE A CLASSE NÃO TEM TETO:** o caminho de `n` letras tem `2^n` grafias, e cada uma é uma URL servida com o corpo inteiro da página. `/privacidade/` sozinha são 12 letras, 4.096 grafias de 89 KB. É a mesma aritmética que pagou o conserto de 03/12 — *"não é uma URL a mais: é um conjunto sem teto de duplicatas"*.
+
+**E O QUE ISTO NÃO É, dito primeiro para ninguém o ler como maior do que é.** Na paginação de 03/12 a cópia declarava **canônica para uma URL que responde 404**, que é sinal inválido e faz o buscador escolher sozinho qual cópia vale. **Aqui a canônica está CERTA nas quatro ilhas e nas oito leituras**: o buscador consolida na página de verdade, e o que se perde é **orçamento de rastreamento** — dívida de indexação, não página quebrada nem canônica mentindo. É por isso que isto é NORMAL e não ALTA, e é por isso que a execução de hoje gastou o bloco na linha de rodapé que **o visitante lê** (a 31.1 manda ir ao ar) em vez de aqui.
+
+**E A CAUSA NÃO É DA FÁBRICA, o que muda quem tem de consertar.** As quatro ilhas rodam o mesmo WordPress e nenhuma casca toca `redirect_canonical` — medido: `grep redirect_canonical` nos snippets da rodametria devolve só **comentário**, nenhuma linha de código. O núcleo normaliza a barra final (`/sobre` → 301 `/sobre/`, medido hoje) e **não** normaliza a caixa, porque a busca do slug no banco é insensível a ela. Ou seja: 4 de 4 não é dívida que uma ilha contraiu, é comportamento do WordPress que nenhuma das quatro fechou — e por isso o conserto é **código na casca de cada uma**, como a 9-c.
+
+**O CONSERTO QUE ESTE DESPACHO PROPÕE, e a régua de segurança dele é a mesma da 9-c: o destino sai do DADO, nunca de palpite.** Em `template_redirect`, prioridade 1, para consulta **resolvida** (`is_singular()` / `is_page()` com objeto): se o caminho pedido for **igual ao do permalink a menos de caixa** e **diferente dele**, responda **301 para o permalink**. Nunca `strtolower()` do caminho pedido — isso adivinharia o destino; quem diz qual é a grafia certa é o permalink do objeto que a consulta já resolveu. Caminho que **não** resolve segue em 404 pelo núcleo, e é o que o controle `/sobre/XYZ/` mede.
+
+**AS TRÊS ARMADILHAS MEDIDAS QUE QUEM ESCREVER ISSO TEM DE RESPEITAR:**
+
+1. **`template_redirect` não roda para arquivo estático** (`/wp-content/uploads/FOTO.JPG`), para `/wp-admin/` nem para `/wp-json/` — então a trava não alcança nome de arquivo, onde a caixa é significativa. Isto é o que a torna segura, e é medição e não suposição: as rotas REST desta ilha respondem fora do `template_redirect`, e é por lá que o `/status` e o `/casca` são servidos.
+2. **A caixa da QUERY não se toca.** O que se normaliza é o **caminho**; `?s=Patinete` e os campos das três ferramentas (`rdm_v`, `rdm_peso`, …) carregam valor de pessoa e maiúscula neles é dado.
+3. **O sitemap e o `robots.txt` ficam fora, como na primeira linha do guarda da 9-c.** São as URLs da 29.2, e nenhuma trava de indexação pode alcançá-las.
+
+**PRONTO QUANDO**, em cada ilha, e cada uma fecha a sua parte na execução que a reservar: uma variação de caixa de um caminho de verdade deixar de servir corpo de página (**301 para o permalink**, e o destino terminando em 200); a forma minúscula seguir em **200** e byte a byte igual à de antes; `/sobre/XYZ/` seguir em **404**; o portão de ar da ilha cobrar as três coisas com o booleano do `/casca` ao lado; e o `REGISTRO.md` da ilha trazer o antes e o depois medidos no ar. **Este despacho só fecha quando as quatro fecharem.**
+
+---
+
 ### prioridade NORMAL — precisa do Raphael — **O SELO DA RODAMETRIA EXISTE A PARTIR DE HOJE, E A METADE QUE O TRANSFORMA EM LINK É UMA CONVERSA COM DEZ LOJAS QUE JÁ ESTÃO LISTADAS HÁ 32 DIAS** (aberto pela Fundação em 04/12/2026 às 10h1xZ–11hxxZ, com o selo no ar e conferido)
 
 **O NÚMERO QUE ABRE ESTE DESPACHO, e ele é do contrato e não meu.** A **14.7** do `ARQUIPELAGO.md` diz, com todas as letras, que *"a prospecção do widget em lojas é a ÚNICA alavanca de link do projeto e por isso vale mais no começo do que no fim: backlink é o que faz o robô voltar"*, e a **12.1** repete a mesma frase na lista do que ninguém pode fazer: *"A única alavanca de link do Arquipélago é o widget nas lojas (seção 14.7)"*. Esta ilha está em foco total há **38 dias**, com **11 URLs** contra as 40 da 21.1, **zero impressão** na janela 24→30/11 e a quarta semana seguida de queda monotônica. E a alavanca que o contrato nomeia duas vezes **nunca foi puxada, porque o objeto dela não existia**: o bloco 6 entregou em **02/11/2026** a lista de **dez** candidatos (`dados/prospeccao-widget.json`, um deles prioridade 1) e o widget que aquela lista prospectava não tinha uma linha de código — medido em 04/12 varrendo a pasta da ilha, `widget` aparecia em seis arquivos e nenhum era código de selo.

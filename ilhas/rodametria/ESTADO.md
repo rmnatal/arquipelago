@@ -22,12 +22,12 @@ ultima_execucao: 2026-12-04T11:14Z   # O SELO EMBUTIVEL NASCEU, E COM ELE A ALAV
                          # widget que ela prospectava nao tinha uma linha de codigo. Casca
                          # do selo 1.1.0, revisao 175, portao de ar 1.163 afirmacoes e 0
                          # falha. A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: 2026-12-04T13:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita ANTES
-                         # de qualquer trabalho. Foco em rodametria pela 1.2 (foco.md,
-                         # linha `ilha:`), campo encontrado em `null` — logo sem bloco
-                         # vivo e sem precisar do git da 1.1 para desempatar. Hora do
-                         # `date -u` na mesma linha que a grava.
-                         # Comentario da reserva anterior substituido INTEIRO, RABO
+executando_desde: 2026-12-04T13:42Z   # RENOVADA pela 1.1 — o bloco passou de 40 minutos.
+                         # Reservada as 13h16Z, aceita de PRIMEIRA. A espera que
+                         # alongou o bloco e o evento do cron do Sync: `ultimo`
+                         # 13:17:08 e teto 13:47:08, veredito `evento-nao-vencido`
+                         # da 20.9 — esperar e nao reacionar.
+                         # Comentario da reserva substituido INTEIRO, RABO
                          # INCLUIDO (20.7).
 rede: aberta em 2026-12-04   # 20.2, conferida no comeco DESTA passada: `rodametria.com.br/`
                              # em 200 nas DUAS leituras com quebra de cache as 10h16Z, e
