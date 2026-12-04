@@ -12293,3 +12293,76 @@ $ git show --stat --format='' origin/main
 **Nenhum passo falhou.** Primeiro push aceito; sem rebase, sem retry, sem PR, sem force push.
 
 **O que NÃO foi tocado, de propósito:** `atualizado_em` (segue `2026-12-04`), `versao_manifest`, todos os `sha256`, todos os `mudou_em`, nenhum snippet; nenhum outro arquivo além do nomeado e deste log; nada do que a ronda deixou para o disparo seguinte (registro do conserto, despacho, `dados/PAINEL.md`); nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado; nenhum bloco de fila; nenhuma publicação, nenhum Sync, nenhuma espera nem verificação de site.
+
+---
+
+## 2026-12-04, 12h47 de Brasília (15h47 UTC) — DISPARO 4 (FINAL) DA RONDA DIÁRIA DA SENTINELA DE 04/12/2026, ilha `rodametria`: QUATRO MUDANÇAS EM QUATRO ARQUIVOS, NUM COMMIT SÓ, TODAS APLICADAS — NENHUMA FALHOU
+
+**Assunto conferido ANTES do `git fetch`:** é do Arquipélago — ilha `rodametria` (existe em `ilhas/rodametria/`), despacho de Sentinela, `dados/consertos.md`, `ESTADO.md` e o painel da raiz. Nada de outro projeto na instrução, e nenhum contato pessoal de terceiro para deixar de fora.
+
+**As quatro mudanças pedidas, e o que foi feito em cada uma:**
+
+1. `ilhas/rodametria/PROMPT.md` — bloco NOVO do DESPACHO DA SENTINELA de 2026-12-04 (RONDA DIÁRIA TÉCNICA, 3 itens: o 1 ALTA, link de compra morto `23399661765` servindo no ar; o 2, divergência de preço de +4,9% em `22294726082`; o 3, o portão de cluster que não varre página fora da vitrine) inserido IMEDIATAMENTE ANTES da linha `## DESPACHO DA SENTINELA — 2026-12-02 (LEITURA SEMANAL`, com UMA linha em branco entre o fim do bloco e essa linha. Âncora conferida como de ocorrência única antes de gravar. Nada apagado, nada alterado no resto do arquivo. **APLICADA.**
+2. `ilhas/rodametria/dados/consertos.md` — UMA linha nova, de uma vez e sem quebra no meio, inserida IMEDIATAMENTE DEPOIS de `|---|---|---|---|` (ocorrência única), ficando como PRIMEIRA linha de dados, acima da de `| 2026-12-02 |`. **APLICADA.**
+3. `ilhas/rodametria/ESTADO.md` — linha inteira `ultima_ronda:` (ocorrência única) substituída pela nova, sem aspas duplas e sem barra invertida, como a instrução exigiu. **APLICADA**, e o teste de YAML da instrução imprimiu `YAML ok`.
+4. `dados/PAINEL.md` (raiz) — arquivo substituído INTEIRO pelo conteúdo dado, da primeira à última linha (seção 23.1). **APLICADA.**
+
+**`git status --porcelain` (depois de gravar, antes do commit):**
+
+```
+ M dados/PAINEL.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+**`git diff --stat`:**
+
+```
+ dados/PAINEL.md                     | 103 +++++++++++++++++-------------------
+ ilhas/rodametria/ESTADO.md          |   2 +-
+ ilhas/rodametria/PROMPT.md          |  10 ++++
+ ilhas/rodametria/dados/consertos.md |   1 +
+ 4 files changed, 62 insertions(+), 54 deletions(-)
+```
+
+**Hash do commit que foi ao `main`:**
+
+```
+cd2d826c90a2e345767b1470688cd9183c22197c
+Sentinela 04/12: despacho rodametria (3 itens, 1 ALTA: link morto 23399661765), consertos.md, ultima_ronda, PAINEL.md
+```
+
+**`git log -1 origin/main` depois de `git fetch origin main` — o commit É o meu, push confirmado em `origin/main`:**
+
+```
+cd2d826c90a2e345767b1470688cd9183c22197c
+Sentinela 04/12: despacho rodametria (3 itens, 1 ALTA: link morto 23399661765), consertos.md, ultima_ronda, PAINEL.md
+```
+
+**Contagem do que mudou, conferida RELENDO os arquivos DEPOIS de gravar e não pelo que eu achei que escrevi:**
+
+```
+git show --numstat (por arquivo, inserções/remoções):
+  50	53	dados/PAINEL.md
+  1	1	ilhas/rodametria/ESTADO.md
+  10	0	ilhas/rodametria/PROMPT.md
+  1	0	ilhas/rodametria/dados/consertos.md
+
+PROMPT.md:      2168 linhas no total; 1 ocorrência do título "## DESPACHO DA SENTINELA — 2026-12-04 (RONDA DIÁRIA TÉCNICA";
+                o bloco novo começa na linha 68 e o despacho de 2026-12-02 (LEITURA SEMANAL) passou para a linha 78
+                (eram 10 linhas inseridas: 9 do bloco + 1 em branco); ITEM 1, ITEM 2 e ITEM 3 presentes no bloco novo.
+consertos.md:   21 linhas de dados começando com "| 2026-" (eram 20); a nova é a linha 7 do arquivo, a PRIMEIRA de dados,
+                logo abaixo de |---|---|---|---| (linha 6) e acima de | 2026-12-02 | (linha 8); 5 pipes = 4 colunas, 1 linha só.
+ESTADO.md:      1 ocorrência de "^ultima_ronda:", com valor "2026-12-04T15:42Z"; a única ocorrência restante de
+                "2026-12-02T20:05Z" no arquivo é a do próprio comentário novo, que diz SUBSTITUI aquele valor;
+                teste de YAML da instrução: "YAML ok"; cabeçalho intacto no resto — ilha: rodametria, estado: viva,
+                prioridade: 1, urls_publicadas: 12, e `ultima_execucao`, `executando_desde` e `bloco_atual` não tocados
+                (o numstat mostra 1 linha alterada neste arquivo, e é só a `ultima_ronda:`).
+PAINEL.md:      76 linhas, 13.782 bytes; primeira linha "# PAINEL DO ARQUIPÉLAGO", última a linha da tabela de consertos
+                da rodametria; arquivo inteiro substituído, como a instrução mandou.
+```
+
+**NENHUM PASSO FALHOU, e nenhuma das quatro mudanças falhou.** Primeiro push aceito; sem rebase, sem retry, sem PR, sem force push. As quatro âncoras (a linha do despacho de 02/12 no `PROMPT.md`, o `|---|---|---|---|` do `consertos.md`, a `ultima_ronda:` do `ESTADO.md`) foram todas conferidas como de ocorrência única antes de gravar.
+
+**O que NÃO foi tocado, de propósito:** nenhum arquivo além dos quatro nomeados e deste log; no `ESTADO.md`, nenhum campo além da `ultima_ronda:` — nem `ultima_execucao`, nem `executando_desde`, nem `urls_publicadas`, nem `bloco_atual`; nenhuma reserva de ilha, nenhum cabeçalho de estado que a instrução não mandou tocar; nenhum bloco de fila de ilha nenhuma; nada publicado, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada; nenhum arquivo reformatado, nenhuma linha acrescentada que não estivesse na instrução, nenhuma seção anterior deste log apagada, reescrita ou resumida.
