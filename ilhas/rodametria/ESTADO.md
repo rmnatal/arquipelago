@@ -31,12 +31,11 @@ ultima_execucao: 2026-12-03T19:48Z   # A METADE DA INDEXACAO DO DEFEITO DA HOSPE
                          # isso era pagina INDEXAVEL em toda URL que nao existe. Casca 1.41.0,
                          # revisao 169, secao 9-e. A HORA SAIU do `date -u` na MESMA linha de
                          # comando que a grava, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 19h17Z, aceita de PRIMEIRA, e RENOVADA uma vez pela 1.1 (19h34Z)
-                         # porque o bloco passou de 40 minutos: a espera do cron de 30 minutos
-                         # do Sync foi de 19h31Z a 19h40Z, e ela era o veredito da 20.9 —
-                         # raw.githubusercontent ja servia o manifest 169 enquanto o /status
-                         # dizia 167, e o wp-cron.php devolveu 409 nas tres tentativas.
+executando_desde: 2026-12-04T10:16Z   # RESERVA desta execucao (passo 5 da secao 1), ilha em FOCO
+                         # TOTAL pelo foco.md (1.2). Reservada de PRIMEIRA: o campo estava
+                         # `null` e o ultimo commit da pasta era 6e0ce26 de 03/12 as 19h49Z,
+                         # logo nenhuma execucao da Fundacao viva (1.1). A hora saiu do
+                         # `date -u` na MESMA linha de comando que a grava, nunca digitada.
                          # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
 rede: aberta em 2026-12-03   # 20.2, e a conferencia do DOMINIO DA PROPRIA ILHA se faz em TODA
                              # passada: `rodametria.com.br/` em 200 nas DUAS leituras com quebra
