@@ -35,6 +35,21 @@ uma medicao em vez de uma intencao (secao 8, e a mesma disciplina do
 `teste-piso-na-tela.py`): no mundo de 23/11 a velha APROVA — porque conta 10
 entradas de navegacao — e a nova REPROVA, porque conta ZERO de miolo.
 
+A SEGUNDA METADE, DE 04/12/2026, E ELA E O ITEM 3 DO DESPACHO DAQUELE DIA: a
+conta acima julga a lista de FILHAS da secao, e `/para-lojas/` nasceu naquele dia
+— snippet `rodametria-selo.php` 1.1.0, revisao 177 — com ZERO link de miolo
+apontando para ela, SEM QUE NENHUM PORTAO PUDESSE REPROVA-LA. A causa nao foi
+cegueira de regua: a lista de filhas nasce da vitrine mais as degradadas, e
+pagina que nao e de produto esta ausente dela POR DEFINICAO. E a quarta vez que
+essa mesma fonte tira algo de uma pagina desta ilha (cabeca em 18/11, saida de
+compra em 19/11, cluster das filhas em 23/11), e a frase da 25.2-c vale inteira:
+*"portao que descobre o que vai julgar nao deriva a lista de alvos do dado que ele
+julga"*. A funcao nova — `veredito_da_entrada_de_toda_url` — recebe os caminhos do
+`wp-sitemap.xml` LIDO NO AR e cobra os 2 links de miolo de TODA URL, com a mae
+exigida de quem tem mae no proprio sitemap. A discordancia que prova o conserto
+esta nos mundos de sitemap abaixo: no mundo de 04/12 a conta de FILHAS aprova e a
+de TODA URL reprova nomeando a `/para-lojas/`.
+
 O QUE ELE NAO MEDE, e a linha esta aqui para ninguem ler verde a mais: a
 EXTRACAO do miolo (`miolo_da_pagina`) e do conjunto de caminhos
 (`caminhos_internos`) e exercitada aqui sobre HTML fabricado, mas o grafo de
@@ -209,6 +224,118 @@ def main():
     veredito(MAE, filhas, aponta)
     diz(copia == {k: set(v) for k, v in aponta.items()},
         'o veredito MEXEU no mapa de quem aponta que recebeu')
+
+    # =====================================================================
+    # A SEGUNDA CONTA: TODA URL DO SITEMAP (04/12/2026, item 3 do despacho)
+    # =====================================================================
+    # O MUNDO QUE PAGOU ESTA METADE: `/para-lojas/` nasceu em 04/12 na revisao
+    # 177 com ZERO link de miolo apontando para ela, e o portao da conta de
+    # cluster NAO PODIA reprova-la — ele julga `filhas`, que nasce da vitrine
+    # mais as degradadas, e pagina que nao e de produto esta ausente dessa lista
+    # por definicao. A prova de que a conta velha e cega nao e um argumento: e o
+    # primeiro mundo abaixo, em que ela APROVA e a nova REPROVA.
+    toda_url = mod.veredito_da_entrada_de_toda_url
+    mae_de = mod.mae_pelo_caminho
+
+    SELO = '/para-lojas/'
+    SOBRE = '/sobre/'
+    DIVULGACAO = '/divulgacao-de-afiliados/'
+
+    SITEMAP = {HOME, MAE, PATINETE, BICICLETA, MOTO, F2, SELO, SOBRE, DIVULGACAO}
+
+    # (sitemap, quem aponta no MIOLO, reprova?, nome do mundo)
+    MUNDOS_DE_SITEMAP = [
+        (SITEMAP,
+         {HOME: {SELO, SOBRE, DIVULGACAO, MAE, PATINETE}, MAE: {PATINETE, BICICLETA, MOTO},
+          PATINETE: {MAE, BICICLETA, MOTO}, BICICLETA: {MAE, PATINETE, MOTO},
+          MOTO: {MAE, PATINETE, BICICLETA}, F2: {HOME, PATINETE, MAE},
+          SELO: set(), SOBRE: {SELO, DIVULGACAO}, DIVULGACAO: {SELO, SOBRE}},
+         True,
+         'O MUNDO MEDIDO EM 04/12/2026: a `/para-lojas/` nascida naquele dia com ZERO '
+         'entrada de miolo, e as de produto todas sas'),
+        (SITEMAP,
+         {HOME: {SELO, SOBRE, DIVULGACAO, MAE, PATINETE}, MAE: {PATINETE, BICICLETA, MOTO},
+          PATINETE: {MAE, BICICLETA, MOTO}, BICICLETA: {MAE, PATINETE, MOTO},
+          MOTO: {MAE, PATINETE, BICICLETA}, F2: {HOME, PATINETE, MAE},
+          SELO: {SOBRE, DIVULGACAO}, SOBRE: {SELO, DIVULGACAO}, DIVULGACAO: {SELO, SOBRE}},
+         False,
+         'o mundo consertado pela Sentinela em 04/12: a `/para-lojas/` recebendo os 2 da '
+         '16.4(f), e e o mundo do ar de hoje'),
+        (SITEMAP,
+         {HOME: {SELO, SOBRE, DIVULGACAO, MAE, PATINETE}, MAE: {PATINETE, BICICLETA, MOTO},
+          PATINETE: {BICICLETA, MOTO, F2}, BICICLETA: {MAE, PATINETE, MOTO},
+          MOTO: {MAE, PATINETE, BICICLETA}, F2: {HOME, PATINETE, MAE},
+          SELO: {SOBRE, DIVULGACAO}, SOBRE: {SELO, DIVULGACAO}, DIVULGACAO: {SELO, SOBRE}},
+         True,
+         'o patinete recebe DOIS links e nenhum da mae: a 16.4(a) pede a mae, e aqui ela '
+         'e cobrada de quem TEM mae no proprio sitemap'),
+        (SITEMAP,
+         {HOME: {SELO, SOBRE, DIVULGACAO, MAE, PATINETE}, MAE: {PATINETE, BICICLETA, MOTO},
+          PATINETE: {MAE, BICICLETA, MOTO}, BICICLETA: {MAE, PATINETE, MOTO},
+          MOTO: {MAE, PATINETE, BICICLETA}, F2: {HOME, PATINETE, MAE},
+          SELO: {SOBRE, SELO}, SOBRE: {SELO, DIVULGACAO}, DIVULGACAO: {SELO, SOBRE}},
+         True,
+         'a `/para-lojas/` aponta para SI MESMA e recebe uma de verdade: auto-aponte nao '
+         'e link de entrada, e 1 < 2'),
+        (set(),
+         {},
+         True,
+         'SITEMAP VAZIO: portao cego nao e site sao (20.8)'),
+    ]
+
+    for sitemap, aponta, deve_reprovar, nome in MUNDOS_DE_SITEMAP:
+        try:
+            saida = toda_url(sitemap, aponta)
+        except Exception as e:                                 # noqa: BLE001
+            diz(False, 'MUNDO DE SITEMAP %s: estourou %s' % (nome, type(e).__name__))
+            continue
+        diz(isinstance(saida, list), 'MUNDO DE SITEMAP %s: nao devolveu lista' % nome)
+        diz(bool(saida) == deve_reprovar,
+            'MUNDO DE SITEMAP %s: esperava %s e a funcao disse %s (%r)'
+            % (nome, 'REPROVAR' if deve_reprovar else 'APROVAR',
+               'REPROVAR' if saida else 'APROVAR', saida))
+        for linha in saida:
+            diz(len(linha.strip()) > 30 and not linha.strip().startswith('('),
+                'MUNDO DE SITEMAP %s: a falha %r nao diz em palavras o que esta errado'
+                % (nome, linha))
+
+    # A DISCORDANCIA QUE PROVA O CONSERTO, e ela nao e com a regua de 18/11: e com
+    # a conta de CLUSTER de 23/11, que estava verde no ar de 04/12 enquanto a
+    # `/para-lojas/` servia zero entrada de miolo.
+    sitemap_04, aponta_04, _d, _n = MUNDOS_DE_SITEMAP[0]
+    conta_de_filhas = veredito(MAE, [PATINETE, BICICLETA, MOTO], aponta_04)
+    conta_de_sitemap = toda_url(sitemap_04, aponta_04)
+    diz(not conta_de_filhas and bool(conta_de_sitemap),
+        'NO MUNDO DE 04/12 A CONTA DE FILHAS TINHA DE APROVAR E A DE SITEMAP DE REPROVAR, e '
+        'elas dizem filhas=%r sitemap=%r — sem essa discordancia este portao novo nao prova '
+        'conserto nenhum' % (conta_de_filhas, conta_de_sitemap))
+    diz(any('/para-lojas/' in l for l in conta_de_sitemap),
+        'a conta de sitemap reprovou o mundo de 04/12 mas nao NOMEOU a `/para-lojas/`: '
+        'reprovacao que nao diz qual URL manda procurar em 12')
+    notas.append('mundo medido em 04/12 (`/para-lojas/` com 0 entrada de miolo): a conta de '
+                 'CLUSTER, que julga as filhas da vitrine, APROVA; a conta de TODA URL do '
+                 'sitemap REPROVA e nomeia a pagina — e e por isso que a lista de alvos sai '
+                 'do sitemap no ar e nunca do dado que o portao julga (25.2-c)')
+
+    # A MAE, DERIVADA DO CAMINHO E CONFERIDA NO SITEMAP.
+    diz(mae_de(PATINETE, SITEMAP) == MAE,
+        'a mae de %s tinha de ser %s' % (PATINETE, MAE))
+    diz(mae_de(SOBRE, SITEMAP) is None,
+        '%s nao tem mae: o pai dela e a home, e a home nao e mae de secao' % SOBRE)
+    diz(mae_de(HOME, SITEMAP) is None, 'a home nao tem mae')
+    diz(mae_de('/veiculos/patinete-eletrico/', {'/veiculos/patinete-eletrico/'}) is None,
+        'pai que NAO esta no sitemap nao e mae de ninguem: pagina nao e cobrada de link '
+        'de uma URL que nao existe no ar')
+    diz(mae_de('/a/b/c/', {'/a/b/c/', '/a/b/'}) == '/a/b/',
+        'a mae e o pai IMEDIATO, nunca a raiz da secao')
+
+    # A FUNCAO E PURA, e nao mexe no que recebe.
+    diz(toda_url(sitemap_04, aponta_04) == toda_url(sitemap_04, aponta_04),
+        'o veredito de toda URL nao e deterministico')
+    copia_04 = {k: set(v) for k, v in aponta_04.items()}
+    toda_url(sitemap_04, aponta_04)
+    diz(copia_04 == {k: set(v) for k, v in aponta_04.items()},
+        'o veredito de toda URL MEXEU no mapa de quem aponta que recebeu')
 
     # =====================================================================
     # A EXTRACAO: o `<main>` e os caminhos internos, sobre HTML fabricado

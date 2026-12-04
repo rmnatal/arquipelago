@@ -687,6 +687,79 @@ def veredito_do_cluster_de_entrada(mae, filhas_no_ar, quem_aponta):
     return falhas
 
 
+def mae_pelo_caminho(caminho, urls_no_ar):
+    """A MAE DE UM CAMINHO, DERIVADA DO CAMINHO E CONFERIDA NO SITEMAP — nunca de
+    uma lista do repositorio (04/12/2026, item 3 do despacho daquele dia).
+
+    `/veiculos/patinete-eletrico/` -> `/veiculos/` se `/veiculos/` estiver no ar;
+    `/sobre/` -> None, porque o pai dela e a home e a home nao e mae de secao;
+    `/` -> None.
+
+    POR QUE DERIVADA E NAO LISTADA, e e a frase da 25.2-c um andar acima:
+    *"portao que descobre o que vai julgar nao deriva a lista de alvos do dado que
+    ele julga"*. A mae sai da FORMA do caminho servido e so vale se o pai estiver
+    ele mesmo no sitemap — assim secao nova entra sem ninguem a cadastrar, e pai
+    que nao existe no ar nao e cobrado de ninguem.
+    """
+    pedacos = [x for x in (caminho or "/").split("/") if x]
+    if len(pedacos) < 2:
+        return None
+    pai = "/" + "/".join(pedacos[:-1]) + "/"
+    return pai if pai in urls_no_ar else None
+
+
+def veredito_da_entrada_de_toda_url(urls_no_ar, quem_aponta):
+    """A 16.4(f) MEDIDA EM **TODA** URL DO SITEMAP, como funcao pura — a irma que
+    faltava de `veredito_do_cluster_de_entrada` (04/12/2026).
+
+    O DEFEITO QUE ELA EXISTE PARA FECHAR, medido na ronda tecnica de 04/12/2026:
+    `/para-lojas/` nasceu naquele dia (snippet `rodametria-selo.php` 1.1.0,
+    revisao 177) e foi ao ar com **ZERO** link interno de miolo contra os 2 da
+    16.4(f). Ela linkava `/sobre/` e `/divulgacao-de-afiliados/` e nenhuma das
+    duas a linkava de volta. **E nenhum portao desta ilha podia reprova-la**: a
+    conta de entrada julgava a lista de FILHAS, que nasce da vitrine mais as
+    degradadas — e pagina que nao e de produto esta ausente dessa lista POR
+    DEFINICAO. A Sentinela consertou a pagina pela 19.1 na mesma passada; o
+    portao e o que faltava, e e 19.2.
+
+    E E A TERCEIRA VEZ QUE ESTA MESMA FONTE TIRA ALGO DE UMA PAGINA DESTA ILHA: a
+    cabeca em 18/11, a saida de compra em 19/11 (25.2-c), o cluster das filhas em
+    23/11 — e agora o cluster de quem nunca foi filha. A causa nao e a lista: e
+    derivar a lista de alvos do dado que se julga.
+
+    O QUE ENTRA: `urls_no_ar` e o conjunto dos caminhos do `wp-sitemap.xml` LIDO
+    NO AR, e `quem_aponta` e `{caminho: conjunto de caminhos que apontam para ele
+    NO MIOLO}`, com menu e rodape JA FORA. Sai a lista de falhas em palavras.
+    Sem rede, sem arquivo: a bancada FABRICA o mundo (secao 8).
+
+    A REGRA, e ela e a do despacho: menos de 2 entradas de miolo REPROVA, e uma
+    delas tem de ser da mae QUANDO HOUVER MAE. A regra das IRMAS fica na irma
+    desta funcao, porque irma e conceito de secao e nao de sitemap: `/sobre/` e
+    `/veiculos/` nao sao irmas de nada.
+    """
+    falhas = []
+    if not urls_no_ar:
+        # POSITIVA DE PROPOSITO (20.8): sitemap vazio e portao cego, nao site sao.
+        falhas.append("nenhuma URL no sitemap lido no ar: este portao esta cego, e "
+                      "portao que nao mediu nada e diz APROVADO e pior que portao ausente")
+        return falhas
+    for caminho in sorted(urls_no_ar):
+        aponta = set(quem_aponta.get(caminho, set()))
+        aponta.discard(caminho)
+        mae = mae_pelo_caminho(caminho, urls_no_ar)
+        if len(aponta) < 2:
+            falhas.append("%s recebe %d link(s) de entrada de miolo e a 16.4(f) exige ao "
+                          "menos 2 — quem aponta hoje: %s. Pagina nasce com as duas entradas "
+                          "ou nao nasce: orfa de miolo e pagina que o visitante so acha pelo "
+                          "menu, e o menu nao e cluster (16.9(b))"
+                          % (caminho, len(aponta), ", ".join(sorted(aponta)) or "ninguem"))
+        if mae is not None and mae not in aponta:
+            falhas.append("%s nao recebe link de miolo da mae %s: a 16.4(a) manda a mae "
+                          "listar TODAS as filhas, e esta pagina tem mae no proprio sitemap"
+                          % (caminho, mae))
+    return falhas
+
+
 def substantivos_com_url_propria(consultas):
     """OS SUBSTANTIVOS DE FAMILIA QUE JA TEM, OU VAO TER, URL PROPRIA — funcao
     pura, e e ela que torna a escolha da ancora de sinonimo DECIDIVEL em vez de
@@ -1174,6 +1247,23 @@ def conferir_o_cluster_de_entrada(urls, fonte):
 
     for falha in veredito_do_cluster_de_entrada(mae, sorted(filhas), quem_aponta):
         afirma(False, "cluster: %s" % falha)
+
+    # =====================================================================
+    # TODA URL DO SITEMAP, E NAO SO AS FILHAS (04/12/2026, item 3 do despacho)
+    # =====================================================================
+    # A conta acima julga `filhas`, que nasce da vitrine mais as degradadas — e
+    # `/para-lojas/` nasceu orfa em 04/12 sem nenhum portao poder reprova-la,
+    # porque pagina que nao e de produto esta ausente daquela lista por
+    # definicao. Os ALVOS desta segunda conta saem do `wp-sitemap.xml` NO AR,
+    # que e a unica lista que nao depende do dado que o portao julga.
+    caminhos_no_ar = {(u.replace(DOMINIO, "") or "/") for u in urls}
+    for falha in veredito_da_entrada_de_toda_url(caminhos_no_ar, quem_aponta):
+        afirma(False, "cluster (toda URL do sitemap): %s" % falha)
+
+    registro("entrada de miolo medida em TODA URL do sitemap (%d), menu e rodape FORA: %s"
+             % (len(caminhos_no_ar),
+                " · ".join("%s recebe %d" % (c, len(quem_aponta.get(c, set()) - {c}))
+                           for c in sorted(caminhos_no_ar))))
 
     registro("cluster de entrada medido no `<main>` de %d URL(s) (menu e rodape FORA): "
              "%s" % (len(aponta_de),

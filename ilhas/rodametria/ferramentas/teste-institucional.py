@@ -32,6 +32,7 @@ A DECISAO MORA EM FUNCAO PURA, e nao dentro da varredura: e o que torna o
 esperar que o dado real o produza algum dia (secao 8, a cicatriz das 270 colas).
 O autoteste roda SEMPRE, junto com a passada normal.
 """
+import importlib.util
 import json
 import re
 import unicodedata
@@ -46,6 +47,52 @@ PHP = ILHA / "snippets" / "rodametria-institucional.php"
 
 # A 16.1 nomeia estas cinco como as UNICAS da raiz. A home nao e desta familia.
 AS_QUATRO = ("sobre", "contato", "divulgacao-de-afiliados", "privacidade")
+
+
+def slugs_que_a_ilha_serve():
+    """TODOS os slugs que a ilha serve, pedidos ao DONO da pergunta (04/12/2026).
+
+    O DEFEITO QUE ISTO FECHA, e ele apareceu na bancada e nao no ar: em 04/12 a
+    Sentinela consertou pela 19.1 a `/para-lojas/`, que nasceu orfa de link de
+    miolo, acrescentando-a ao `veja_tambem` de `sobre` e de
+    `divulgacao-de-afiliados` — o conserto CERTO, conferido no ar. E este portao
+    REPROVOU as duas, com *"veja_tambem aponta para 'para-lojas', que nao e
+    pagina desta familia"*, porque a lista de "paginas que existem" dele eram as
+    QUATRO do proprio arquivo que ele julga. **A `/para-lojas/` existe, esta no
+    sitemap e responde 200: quem estava errado era a regua.**
+
+    E e a MESMA causa do item 3 do despacho do mesmo dia, um andar ao lado:
+    *"portao que descobre o que vai julgar nao deriva a lista de alvos do dado
+    que ele julga"* (25.2-c). Lá a lista de alvos vinha da vitrine; aqui a lista
+    de paginas existentes vinha do `paginas-institucionais.json`.
+
+    O DONO DA PERGUNTA e `slugs_que_a_ilha_serve()`, em
+    `gerar-datas-de-codigo.py`: ele monta a lista das MESMAS fontes de que o site
+    sai (a casca para a home, as constantes de slug dos snippets, os bancos de
+    pagina) e ja cobra slug repetido e slug sem quem o renderize. Ele e USADO
+    aqui, nunca copiado (20.7) — copia-lo faria as duas metades envelhecerem
+    separadas, e pagina nova voltaria a ser recusada calada.
+
+    QUANDO A FONTE NAO RESPONDE, A REGUA NAO AFROUXA: ela cai nas quatro da
+    familia e DIZ que caiu (20.8), em vez de aprovar tudo. Aprovar `veja_tambem`
+    sem lista e deixar passar link para pagina que nao existe, que e o defeito
+    oposto e tao caro quanto.
+    """
+    caminho = AQUI / "gerar-datas-de-codigo.py"
+    try:
+        espec = importlib.util.spec_from_file_location("gerar_datas_de_codigo", caminho)
+        mod = importlib.util.module_from_spec(espec)
+        espec.loader.exec_module(mod)
+        slugs, problemas = mod.slugs_que_a_ilha_serve()
+    except Exception as e:                                          # noqa: BLE001
+        return set(AS_QUATRO), ["nao consegui pedir os slugs a %s (%s: %s) — esta regua "
+                                "caiu nas quatro da familia, e por isso ela nao sabe de "
+                                "pagina nova nenhuma"
+                                % (caminho.name, type(e).__name__, e)]
+    if not slugs:
+        return set(AS_QUATRO), ["%s devolveu ZERO slug — esta regua caiu nas quatro da "
+                                "familia" % caminho.name]
+    return set(slugs), list(problemas or [])
 
 PISO_DE_CORPO = 1500
 # 200 -> 160 pelo item 5 do despacho de 30/10/2026, junto com o portao de ar:
@@ -291,6 +338,9 @@ def defeitos_de_forma(pg, slugs_conhecidos):
 # A PASSADA NORMAL
 # ---------------------------------------------------------------------------
 
+SLUGS_DA_ILHA, PROBLEMAS_DOS_SLUGS = slugs_que_a_ilha_serve()
+
+
 def passada(declarado, texto_php):
     paginas = declarado.get("paginas") or []
     por_slug = {p.get("slug"): p for p in paginas}
@@ -319,11 +369,19 @@ def passada(declarado, texto_php):
            "o PHP so declarou %d molde(s) — ou o preenchedor encolheu, ou esta regua "
            "deixou de achar o array dele (e ai ela nao mede nada)" % len(conhecidos))
     nota("o preenchedor do PHP conhece %d molde(s)" % len(conhecidos))
+    # DE ONDE SAI A LISTA DE PAGINAS QUE EXISTEM, dito em vez de suposto: sem
+    # esta nota ninguem sabe se a regua do `veja_tambem` mediu a ilha inteira ou
+    # caiu nas quatro da familia.
+    nota("`veja_tambem` conferido contra os %d slug(s) que a ilha serve, pedidos a "
+         "gerar-datas-de-codigo.py: %s"
+         % (len(SLUGS_DA_ILHA), ", ".join(sorted(SLUGS_DA_ILHA))))
+    for problema in PROBLEMAS_DOS_SLUGS:
+        afirma(False, "a lista de slugs da ilha veio com problema: %s" % problema)
 
     for slug in sorted(por_slug):
         pg = por_slug[slug]
 
-        for d in defeitos_de_forma(pg, set(AS_QUATRO)):
+        for d in defeitos_de_forma(pg, SLUGS_DA_ILHA):
             afirma(False, "%s: %s" % (slug, d))
 
         for onde, achados in digitos_soltos(pg, permitidos):
@@ -489,7 +547,7 @@ def autoteste(declarado, texto_php):
     casos.append(("o mundo real passa: molde conhecido",
                   lambda: not (moldes_usados(base) - conhecidos)))
     casos.append(("o mundo real passa: forma",
-                  lambda: not defeitos_de_forma(base, set(AS_QUATRO))))
+                  lambda: not defeitos_de_forma(base, SLUGS_DA_ILHA)))
 
     # (2) digito plantado na prosa
     com_digito = copy.deepcopy(base)
@@ -533,13 +591,26 @@ def autoteste(declarado, texto_php):
     caixa_literal = copy.deepcopy(base)
     caixa_literal["caixa"]["numero"] = "17"
     casos.append(("numero literal na caixa e ACHADO",
-                  lambda: bool(defeitos_de_forma(caixa_literal, set(AS_QUATRO)))))
+                  lambda: bool(defeitos_de_forma(caixa_literal, SLUGS_DA_ILHA))))
 
     # (9) veja_tambem apontando para fora da familia
     malha_torta = copy.deepcopy(base)
     malha_torta["veja_tambem"] = ["metodologia"]
-    casos.append(("veja_tambem para fora da familia e ACHADO",
-                  lambda: bool(defeitos_de_forma(malha_torta, set(AS_QUATRO)))))
+    casos.append(("veja_tambem para pagina que a ilha NAO serve e ACHADO",
+                  lambda: bool(defeitos_de_forma(malha_torta, SLUGS_DA_ILHA))))
+
+    # (9-b) E O OUTRO LADO DA MESMA REGUA, DE 04/12/2026: pagina da ILHA que nao
+    #       e desta FAMILIA tem de ser ACEITA. Este caso e o mundo que a regua
+    #       velha reprovava — `/para-lojas/` no `veja_tambem` de `sobre` e de
+    #       `divulgacao-de-afiliados`, o conserto 19.1 da Sentinela, conferido no
+    #       ar. Regra que so prova que REPROVA e um NAO constante (secao 8).
+    malha_de_fora_da_familia = copy.deepcopy(base)
+    malha_de_fora_da_familia["veja_tambem"] = ["para-lojas"]
+    casos.append(("veja_tambem para pagina da ILHA fora desta familia e ACEITO",
+                  lambda: "para-lojas" not in SLUGS_DA_ILHA
+                  or not [d for d in defeitos_de_forma(malha_de_fora_da_familia,
+                                                       SLUGS_DA_ILHA)
+                          if "veja_tambem" in d]))
 
     # (10) pagina fina
     fina = copy.deepcopy(base)

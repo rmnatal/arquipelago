@@ -983,7 +983,20 @@ def montar(bloco, editorial_da_pagina):
             # existir". O campo e por LINHA e nao da pagina, porque e o anuncio
             # que tem data de leitura; hoje as 21 linhas das duas paginas foram
             # lidas no mesmo dia, e vitrine recolhida em duas passadas nao tera.
-            'preco_colhido_em': a['coletado_em'],
+            #
+            # O PRECO GANHOU DATA PROPRIA EM 04/12/2026, e a oracao acima ja
+            # previa o dia: *"vitrine recolhida em duas passadas nao tera"*. O
+            # caso medido e um andar abaixo do que ela imaginou — nao e a
+            # PAGINA lida em duas passadas, e o MESMO anuncio com preco de hoje
+            # e foto de dois dias atras. O item 2 do despacho de 04/12 pediu o
+            # `preco_colhido_em` do `22294726082` recoletado, e recoletar o
+            # preco sozinho pela `aplicar-preco-remedido.py` nao autoriza
+            # afirmar que a foto e o titulo foram relidos no mesmo dia.
+            # Entao: data propria quando ela existe, `coletado_em` quando nao.
+            # Uma grandeza, um campo, uma data — a mesma licao do `mudou_em` do
+            # manifest, de 23/11: campo que carrega duas grandezas publica a
+            # errada, e publica calado.
+            'preco_colhido_em': a.get('preco_colhido_em') or a['coletado_em'],
             'preco_nota': '',
             'especificacao': o_que_o_anuncio_declara(a),
             # A CARGA QUE O TITULO DECLARA, E `carga_porque` E UMA DE DUAS
