@@ -765,6 +765,26 @@ class _SemSeguir(urllib.request.HTTPRedirectHandler):
 _ABRIDOR_SEM_SEGUIR = urllib.request.build_opener(_SemSeguir)
 
 
+def _caixa_alternada(caminho):
+    """A grafia de caixa MISTA do mesmo caminho — `/sobre/` -> `/sObRe/`.
+
+    Existe porque a classe da 9-f nao e "a forma MAIUSCULA": e o conjunto das
+    `2^n` grafias de um caminho de `n` letras, e medir so a maiuscula mediria
+    duas URLs de um conjunto sem teto. A alternancia e deterministica de
+    proposito — portao que sorteia a URL nao e comparavel entre duas passadas,
+    e o censo por sitio de chamada da 20.13 depende dessa comparacao.
+    """
+    saida = []
+    letras = 0
+    for ch in caminho:
+        if ch.isalpha():
+            saida.append(ch.upper() if letras % 2 else ch.lower())
+            letras += 1
+        else:
+            saida.append(ch)
+    return "".join(saida)
+
+
 def buscar(caminho, v=True, seguir=True):
     url = DOMINIO + caminho
     if v:
@@ -1956,6 +1976,83 @@ def main():
             afirma(cod != 200,
                    "9-c-q: %s respondeu 200 SEM quebra de cache — se o corpo for a pagina de "
                    "erro e SOFT 404, medido nesta ilha em 03/12/2026" % pedido)
+
+        # 1-a-ter. A 9-f: A VARIACAO DE MAIUSCULA DO CAMINHO (04/12/2026)
+        #
+        # MEDIDO NO AR as 13h2xZ-13h4xZ de 04/12/2026 nas QUATRO ilhas, e
+        # RELIDO as 19h2xZ nos 11 caminhos do sitemap desta: `/SOBRE/` e
+        # `/sObRe/` respondiam **200 com o corpo byte a byte igual** ao de
+        # `/sobre/`, com a canonica CERTA — logo o que se perdia era orcamento
+        # de rastreamento, e o caminho de `n` letras tem `2^n` grafias.
+        #
+        # AS TRES COBRANCAS SAO AS DO "PRONTO QUANDO" DO DESPACHO, e a quarta e
+        # o booleano, pelo motivo da 9-c-q: o veredito aqui e um 301, e 301
+        # sozinho nao distingue o conserto de um redirecionamento qualquer do
+        # hospedeiro.
+        #
+        # A LISTA SAI DO SITEMAP SERVIDO (a mesma de cima), nunca escrita aqui.
+        tem_caixa = False
+        try:
+            tem_caixa = bool(json.loads(bruto_casca).get("tem_cura_de_caixa_na_url"))
+        except Exception:
+            tem_caixa = False
+        afirma(tem_caixa,
+               "9-f: o `/casca` nao declara `tem_cura_de_caixa_na_url` — sem o booleano o 301 "
+               "da variacao de maiuscula e indistinguivel de um redirecionamento do hospedeiro")
+
+        for caminho_base in caminhos_sitemap:
+            if caminho_base == "/":
+                continue  # a home nao tem caixa para divergir
+            for variacao in (caminho_base.upper(), _caixa_alternada(caminho_base)):
+                if variacao == caminho_base:
+                    continue
+                cod, _, corpo = buscar(variacao, v=False, seguir=False)
+                alvo = DOMINIO + caminho_base
+                afirma(cod == 301,
+                       "9-f: %s respondeu %s e tinha de ser 301 para %s — variacao de maiuscula "
+                       "servindo corpo de pagina e uma copia de um conjunto SEM TETO (2^n grafias)"
+                       % (variacao, cod, caminho_base))
+                afirma(("LOCATION: %s" % alvo) in corpo,
+                       "9-f: %s redirecionou para fora de %r — o destino sai do PERMALINK, e 301 "
+                       "para o lugar errado tambem responde 301. Corpo: %r"
+                       % (variacao, alvo, corpo[:120]))
+
+        # A CORRENTE TEM DE TERMINAR EM 200, e isto se mede UMA vez: o destino e
+        # o permalink, que e o mesmo para as 11 e ja esta medido em 200 no laco
+        # das URLs do sitemap. O que falta medir e a corrente INTEIRA, seguindo
+        # o redirecionamento como o buscador faz.
+        cod, _, _ = buscar(caminhos_sitemap[-1].upper(), v=False)
+        afirma(cod == 200,
+               "9-f: seguindo o 301 de %s a corrente terminou em %s — corrente que nao termina "
+               "em 200 e pior que a copia" % (caminhos_sitemap[-1].upper(), cod))
+
+        # O CONTROLE CONTRARIO, e ele e o que separa conserto de defeito novo:
+        # caminho que NAO resolve segue em 404 pelo nucleo. Se ele virasse 301,
+        # a trava teria passado a dar destino a URL que nao tem nenhum.
+        cod, _, _ = buscar("/sobre/XYZ-controle-da-caixa/", v=False, seguir=False)
+        afirma(cod == 404,
+               "9-f: `/sobre/XYZ-controle-da-caixa/` respondeu %s e tinha de ser 404 — a 9-f so "
+               "alcanca consulta RESOLVIDA, e caminho sem alvo nao ganha destino" % cod)
+
+        # E A FORMA JA CERTA NAO SE MEXE: sem esta afirmacao, uma trava que
+        # redirecionasse TODA pagina para si mesma (laco infinito nas 12)
+        # passaria pelas cobrancas de cima. E o mundo V do portao sem rede,
+        # medido no ar.
+        for caminho_base in caminhos_sitemap[:4]:
+            cod, _, _ = buscar(caminho_base, v=False, seguir=False)
+            afirma(cod == 200,
+                   "9-f: %s na grafia JA certa respondeu %s sem seguir redirecionamento — a 9-f "
+                   "alcancou quem nao divergiu, e 301 para si mesmo e laco" % (caminho_base, cod))
+
+        # E A CAIXA DA QUERY NAO SE TOCA: ela carrega valor de pessoa (os campos
+        # das tres ferramentas) e o `?v=` com que esta fabrica mede tudo (20.14).
+        cod, _, corpo = buscar("%s?rdm_v=Patinete" % caminhos_sitemap[-1].upper(),
+                               v=False, seguir=False)
+        afirma(cod == 301 and "rdm_v=Patinete" in corpo,
+               "9-f: a query nao atravessou o 301 de %s (codigo %s) — o destino preserva a query "
+               "VERBATIM, maiuscula inclusive: normalizar o caminho nao autoriza mexer no valor "
+               "que alguem digitou. Corpo: %r"
+               % (caminhos_sitemap[-1].upper(), cod, corpo[:120]))
 
         # O ARQUIVO VAZIO SAI EM 301 PARA A HOME, E A SEGUNDA CORRECAO DO DIA
         # ESTA INTEIRA AQUI. Em 03/12/2026 as 10h5xZ a primeira versao da 9-c

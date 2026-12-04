@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.42.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.43.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -3230,6 +3230,119 @@ function rodametria_casca_feed_sem_sindicacao( $posts, $comentarios ) {
 }
 }
 
+if ( ! function_exists( 'rodametria_casca_caminho_da_caixa_certa' ) ) {
+/**
+ * 9-f. TODA PAGINA DESTA ILHA SERVIA UMA COPIA DE 200 PARA QUALQUER VARIACAO
+ *      DE MAIUSCULA DO PROPRIO CAMINHO, E A CLASSE NAO TEM TETO
+ *      (04/12/2026 — a TERCEIRA forma da mesma familia que a 9-c e a 9-d
+ *      fecharam, e a primeira que foi medida nas QUATRO ilhas de uma vez)
+ *
+ * O QUE FOI MEDIDO, as 13h2xZ-13h4xZ de 04/12/2026 pela execucao que abriu o
+ * despacho, com o controle na mesma passada, e RELIDO as 19h2xZ de 04/12 pela
+ * execucao que escreveu esta secao — a segunda leitura foi em 11 de 11 dos
+ * caminhos do sitemap desta ilha, nao em seis:
+ *
+ *   `/SOBRE/` e `/sObRe/`   -> **200 · 88.518 B**, o MESMO corpo de `/sobre/`
+ *   `/VEICULOS/`, `/VEICULOS/PATINETE-ELETRICO/`, `/PARA-LOJAS/`,
+ *   `/PRIVACIDADE/`, `/CONTATO/`, `/DIVULGACAO-DE-AFILIADOS/`,
+ *   `/AUTONOMIA-PATINETE-ELETRICO/`, `/PESO-MAXIMO-PATINETE-ELETRICO/`,
+ *   `/VEICULOS/BICICLETA-ELETRICA/`, `/VEICULOS/MOTO-ELETRICA/`
+ *                           -> **200**, byte a byte igual a forma minuscula
+ *   o controle contrario    -> `/sobre/XYZ/` em **404**
+ *
+ * **11 de 11, e o numero de grafias nao tem teto:** o caminho de `n` letras tem
+ * `2^n` grafias, e cada uma e uma URL servida com o corpo INTEIRO da pagina.
+ * `/privacidade/` sozinha sao 12 letras, 4.096 grafias de 89 KB.
+ *
+ * O QUE ISTO NAO E, dito primeiro para ninguem o ler como maior do que e. Na
+ * paginacao da 9-c a copia declarava canonica para uma URL que responde 404,
+ * que e sinal invalido. **Aqui a canonica esta CERTA nas 11 leituras** — o
+ * buscador consolida na pagina de verdade, e o que se perde e **orcamento de
+ * rastreamento**: divida de indexacao, nao pagina quebrada nem canonica
+ * mentindo. E por isso o despacho entrou NORMAL e nao ALTA.
+ *
+ * E A CAUSA NAO E DA FABRICA, o que decide de quem e o conserto: as quatro
+ * ilhas rodam o mesmo WordPress, nenhuma casca toca `redirect_canonical`
+ * (medido: `grep` nos snippets desta ilha devolve so comentario) e o nucleo
+ * normaliza a barra final (`/sobre` -> 301 `/sobre/`) e **nao** normaliza a
+ * caixa, porque a busca do slug no banco e insensivel a ela. 4 de 4 nao e
+ * divida que uma ilha contraiu: e comportamento do motor que nenhuma das
+ * quatro fechou, e por isso o conserto e codigo na casca de cada uma.
+ *
+ * A REGUA, E ELA E A LINHA DE SEGURANCA DESTA SECAO: **o destino sai do DADO,
+ * nunca de palpite.** Esta funcao NAO faz `strtolower()` do caminho pedido —
+ * isso adivinharia o destino e produziria um redirecionamento para SI MESMO no
+ * dia em que um permalink desta ilha tiver maiuscula. Quem diz qual e a grafia
+ * certa e o **permalink do objeto que a consulta ja resolveu**, e so ele. E a
+ * mesma exigencia que a 9-c pos sobre `rodametria_casca_url_sem_paginacao()`,
+ * e o mundo W do portao prova a diferenca com um permalink de caixa mista.
+ *
+ * AS TRES ARMADILHAS MEDIDAS QUE ESTA TRAVA RESPEITA, e as tres sao o que a
+ * torna segura:
+ *
+ *   1. `template_redirect` **nao roda** para arquivo estatico
+ *      (`/wp-content/uploads/FOTO.JPG`), para `/wp-admin/` nem para
+ *      `/wp-json/` — entao a trava nao alcanca NOME DE ARQUIVO, onde a caixa e
+ *      significativa. As rotas REST desta ilha (`/status`, `/casca`, `/rotas`)
+ *      respondem fora do `template_redirect`, e o gancho tambem sai por
+ *      `REST_REQUEST`.
+ *   2. **A caixa da QUERY nao se toca.** O que se normaliza e o CAMINHO; a
+ *      query volta VERBATIM, inclusive o `?v=` com que esta fabrica mede tudo
+ *      (20.14) e os campos das tres ferramentas (`rdm_v`, `rdm_peso`, ...),
+ *      que carregam valor de pessoa e onde maiuscula e DADO.
+ *   3. **O sitemap e o `robots.txt` ficam fora**, pela primeira linha do guarda
+ *      da 9-c. Sao URLs da 29.2 e nenhuma trava de indexacao pode alcanca-las.
+ *
+ * E O QUE ELA NAO ALCANCA, pre-registrado para nao virar surpresa: caminho que
+ * **nao resolve** segue em 404 pelo nucleo (o controle `/sobre/XYZ/`), e
+ * `/SOBRE` sem a barra final nao casa com esta funcao — ele difere do
+ * permalink por mais do que a caixa. Nesse caso o nucleo responde o 301 da
+ * barra e esta trava responde o da caixa na requisicao seguinte: **dois saltos
+ * terminando em 200**, medidos no ar, e nao um. Nao foi unificado de proposito:
+ * tirar do nucleo o trabalho da barra final seria adivinhar um destino que ele
+ * ja calcula certo, e a 9-c ja pagou essa licao duas vezes.
+ *
+ * Devolve o caminho de destino com a query PRESERVADA, ou '' quando nao ha o
+ * que fazer. Funcao PURA sobre texto: o portao `teste-url-fraca.php` a
+ * exercita sem WordPress e sem rede.
+ */
+function rodametria_casca_caminho_da_caixa_certa( $uri, $permalink ) {
+	$uri       = (string) $uri;
+	$permalink = (string) $permalink;
+
+	if ( '' === $uri || '' === $permalink ) {
+		return '';
+	}
+
+	$partes = explode( '?', $uri, 2 );
+	$pedido = $partes[0];
+	$query  = isset( $partes[1] ) ? $partes[1] : '';
+
+	/* O DESTINO SAI DO PERMALINK, e e por isso que esta linha le o permalink e
+	   nao o pedido. `parse_url` e texto puro e nao chama WordPress. */
+	$certo = (string) parse_url( $permalink, PHP_URL_PATH );
+
+	if ( '' === $pedido || '' === $certo ) {
+		return '';
+	}
+
+	/* IGUAL NAO REDIRECIONA. Sem esta linha a trava responderia 301 para a
+	   PROPRIA URL em toda pagina da ilha, que e um laco infinito — o mundo V
+	   do portao e a mutacao M13 cobram exatamente isto. */
+	if ( $pedido === $certo ) {
+		return '';
+	}
+
+	/* DIFERENTE POR MAIS DO QUE A CAIXA e outra URL, e outra URL nao e assunto
+	   desta trava: quem decide o destino dela e o nucleo. */
+	if ( 0 !== strcasecmp( $pedido, $certo ) ) {
+		return '';
+	}
+
+	return $certo . ( '' !== $query ? '?' . $query : '' );
+}
+}
+
 if ( ! function_exists( 'rodametria_casca_curar_url_fraca' ) ) {
 /**
  * O guarda da 9-c. Devolve o motivo do 404, ou '' quando a URL passa.
@@ -3239,7 +3352,7 @@ if ( ! function_exists( 'rodametria_casca_curar_url_fraca' ) ) {
  * ar e sem rede, que e o que a secao 8 manda e o que a bancada desta ilha
  * descobre sozinha.
  */
-function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem, $posts, $comentarios ) {
+function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem, $posts, $comentarios, $caixa = '' ) {
 	if ( ! $consulta ) {
 		return '';
 	}
@@ -3355,6 +3468,20 @@ function rodametria_casca_curar_url_fraca( $consulta, $pedida, $existem, $posts,
 	   converte em SOFT 404. E o mundo K do portao. */
 	if ( rodametria_casca_arquivo_vazio( $consulta ) ) {
 		return 'arquivo vazio';
+	}
+
+	/* A CAIXA DIVERGENTE VEM ANTES DA PAGINACAO, e a ordem e escolhida e nao
+	   livre. As duas sao disjuntas no caso nu (`/SOBRE/` nao pede paginacao
+	   nenhuma), e se cruzam nas DUAS formas de paginacao: `/SOBRE/?paged=99` e
+	   `/SOBRE/page/99/`. Nessas, qualquer das duas ordens da uma corrente de
+	   dois saltos terminando em 200 — a diferenca e qual salto vem primeiro.
+	   A caixa vem antes porque ela decide a IDENTIDADE da URL: assim o salto
+	   intermediario e uma URL na grafia canonica, e nao uma segunda copia da
+	   URL errada. O `$caixa` so chega preenchido para consulta RESOLVIDA com
+	   objeto, e quem o calcula e `rodametria_casca_caminho_da_caixa_certa()`:
+	   este guarda nao conhece texto de URL, de proposito. */
+	if ( '' !== (string) $caixa ) {
+		return 'caixa divergente';
 	}
 
 	if ( $pedida > 1 && $pedida > $existem ) {
@@ -3475,6 +3602,17 @@ function rodametria_casca_acao_da_url_fraca( $motivo ) {
 	if ( 'paginacao inexistente' === $motivo ) {
 		return 'redirecionar para si sem a paginacao';
 	}
+	/* A CAIXA DIVERGENTE E O QUARTO DESFECHO, E ELE E `301` PELO MESMO MOTIVO
+	   MEDIDO QUE FEZ O ARQUIVO VAZIO SAIR DO `404` AS 11h1xZ DE 03/12: o cache
+	   de pagina desta hospedagem guarda CORPO e o repoe com 200, entao 404
+	   inventado aqui viraria SOFT 404 — e seria pior do que a copia, porque
+	   soft 404 fica no indice dizendo 200 com corpo de erro. E 301 e o desfecho
+	   CERTO e nao so o seguro: a pagina de verdade existe, responde 200 e e
+	   exatamente onde o sinal das 2^n grafias tem de consolidar. O destino e
+	   calculado pela funcao pura da 9-f, nunca por `strtolower()`. */
+	if ( 'caixa divergente' === $motivo ) {
+		return 'redirecionar para a caixa certa';
+	}
 
 	return '';
 }
@@ -3504,18 +3642,48 @@ add_action( 'template_redirect', function () {
 			? (int) $contagem_de_com->approved : 0;
 	}
 
+	/* O CAIXA DA 9-f. Ele e calculado AQUI e nao dentro do guarda porque exige
+	   duas coisas que o guarda nao tem por desenho: o texto da URL pedida e o
+	   permalink do objeto resolvido. So consulta SINGULAR com objeto entra —
+	   arquivo, busca, feed e 404 nao tem permalink proprio para servir de
+	   verdade, e inventar um seria adivinhar o destino. */
+	$caixa = '';
+	if ( $wp_query->is_singular() && ! $wp_query->is_404() ) {
+		$alvo = $wp_query->get_queried_object();
+		if ( $alvo && ! empty( $alvo->ID ) ) {
+			$permalink = get_permalink( $alvo->ID );
+			if ( $permalink ) {
+				$caixa = rodametria_casca_caminho_da_caixa_certa(
+					isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '',
+					$permalink
+				);
+			}
+		}
+	}
+
 	$motivo = rodametria_casca_curar_url_fraca(
 		$wp_query,
 		rodametria_casca_pagina_pedida(),
 		rodametria_casca_paginas_que_existem( $wp_query ),
 		$posts,
-		$comentarios
+		$comentarios,
+		$caixa
 	);
 
 	$acao = rodametria_casca_acao_da_url_fraca( $motivo );
 
 	if ( 'redirecionar' === $acao ) {
 		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+
+	if ( 'redirecionar para a caixa certa' === $acao ) {
+		/* O DESTINO JA FOI CALCULADO E JA FOI CONFERIDO: ele e o caminho do
+		   PERMALINK do objeto que a consulta resolveu, logo e pagina de verdade
+		   por construcao — nao precisa da guarda de `url_to_postid` que a
+		   paginacao precisa, porque la o destino e derivado da URL PEDIDA e
+		   aqui ele e derivado do objeto. */
+		wp_safe_redirect( home_url( $caixa ), 301 );
 		exit;
 	}
 
@@ -4253,6 +4421,11 @@ add_action( 'rest_api_init', function () {
 				   sinal (20.7). */
 				'tem_cura_de_url_fraca' => function_exists( 'rodametria_casca_curar_url_fraca' ),
 				'tem_cura_de_paginacao_por_query' => function_exists( 'rodametria_casca_url_sem_paginacao' ),
+				/* `tem_cura_de_caixa_na_url` e da 9-f. O veredito dela no ar e
+				   um 301, e 301 sozinho nao distingue o conserto de um
+				   redirecionamento qualquer do hospedeiro — e e a mesma razao
+				   pela qual a linha de cima existe. */
+				'tem_cura_de_caixa_na_url' => function_exists( 'rodametria_casca_caminho_da_caixa_certa' ),
 				/* A TRAVA DA 9-d (03/12/2026), pela mesma regra dos campos ao
 				   lado: o veredito dela e um 301, e 301 sozinho nao distingue o
 				   conserto de um redirecionamento qualquer do hospedeiro. A

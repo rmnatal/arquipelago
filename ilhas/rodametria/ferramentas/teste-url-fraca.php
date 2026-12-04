@@ -132,6 +132,31 @@ $MUTACOES = array(
 		'para'  => "	if ( \$pedida > 1 && \$pedida >= \$existem ) {",
 		'o_que' => 'a ULTIMA pagina da paginacao de verdade viraria 404 (mundo D, a borda)',
 	),
+	'M13' => array(
+		'de'    => "	if ( \$pedido === \$certo ) {\n\t\treturn '';\n\t}",
+		'para'  => "	if ( false ) {\n\t\treturn '';\n\t}",
+		'o_que' => 'TODA pagina da ilha passaria a responder 301 para a PROPRIA URL — laco infinito nas 12, e a trava da 9-f matando a ilha em vez de curar a copia (mundo V)',
+	),
+	'M14' => array(
+		'de'    => "	if ( 0 !== strcasecmp( \$pedido, \$certo ) ) {",
+		'para'  => "	if ( 0 !== strcmp( \$pedido, \$certo ) ) {",
+		'o_que' => 'a 9-f pararia de ver variacao de maiuscula: `/SOBRE/` volta a servir a copia de 200, e o conjunto de 2^n grafias volta inteiro (mundo T)',
+	),
+	'M15' => array(
+		'de'    => "	return \$certo . ( '' !== \$query ? '?' . \$query : '' );",
+		'para'  => "	return strtolower( \$pedido ) . ( '' !== \$query ? '?' . \$query : '' );",
+		'o_que' => 'o destino passaria a ser ADIVINHADO por `strtolower()` em vez de lido do permalink — e num permalink de caixa mista isso e 301 para a propria URL pedida, que e laco (mundo W, a regua de seguranca do despacho)',
+	),
+	'M16' => array(
+		'de'    => "	return \$certo . ( '' !== \$query ? '?' . \$query : '' );",
+		'para'  => "	return \$certo;",
+		'o_que' => 'o destino perderia a query — e com ela o `?v=` com que esta fabrica mede tudo (20.14) e os campos das tres ferramentas, onde maiuscula e DADO da pessoa (mundo U)',
+	),
+	'M17' => array(
+		'de'    => "	if ( '' !== (string) \$caixa ) {\n\t\treturn 'caixa divergente';\n\t}",
+		'para'  => "	if ( false ) {\n\t\treturn 'caixa divergente';\n\t}",
+		'o_que' => 'a funcao pura da 9-f ficaria escrita e nao PENDURADA no guarda — portao ausente com cara de portao, que e o defeito que o mundo S ja nomeia no `wp_robots` (mundo X)',
+	),
 	'M2' => array(
 		'de'    => "	if ( \$consulta->is_robots()\n\t\t|| \$consulta->get( 'sitemap' ) || \$consulta->get( 'sitemap-stylesheet' ) ) {\n\t\treturn '';\n\t}",
 		'para'  => "	if ( false ) {\n\t\treturn '';\n\t}",
@@ -263,6 +288,7 @@ foreach ( array( 'rodametria_casca_pagina_pedida', 'rodametria_casca_paginas_que
 	'rodametria_casca_arquivo_vazio', 'rodametria_casca_curar_url_fraca',
 	'rodametria_casca_acao_da_url_fraca', 'rodametria_casca_url_sem_paginacao',
 	'rodametria_casca_feed_sem_sindicacao',
+	'rodametria_casca_caminho_da_caixa_certa',
 	'rodametria_casca_robots_do_erro' ) as $f ) {
 	if ( ! carregar_funcao( $casca, $f ) ) {
 		echo "teste-url-fraca: a funcao $f nao existe na casca — a 9-c nao esta carregada\nREPROVADO\n";
@@ -308,14 +334,15 @@ class ConsultaFabricada {
 $GLOBALS['QV'] = array();
 function get_query_var( $n ) { return isset( $GLOBALS['QV'][ $n ] ) ? $GLOBALS['QV'][ $n ] : 0; }
 
-function veredito( $consulta, $paged = 0, $page = 0, $posts = 0, $comentarios = 0 ) {
+function veredito( $consulta, $paged = 0, $page = 0, $posts = 0, $comentarios = 0, $caixa = '' ) {
 	$GLOBALS['QV'] = array( 'paged' => $paged, 'page' => $page );
 	return rodametria_casca_curar_url_fraca(
 		$consulta,
 		rodametria_casca_pagina_pedida(),
 		rodametria_casca_paginas_que_existem( $consulta ),
 		$posts,
-		$comentarios
+		$comentarios,
+		$caixa
 	);
 }
 
@@ -637,6 +664,85 @@ afirma( false !== strpos( $casca, "add_filter( 'wp_robots', function ( \$robots 
 	'MUNDO S: a funcao pura nao serve de nada sem o filtro `wp_robots` registrado — funcao escrita e nao pendurada e portao ausente com cara de portao' );
 afirma( false !== strpos( $casca, 'rodametria_casca_robots_do_erro( $robots, is_404() )' ),
 	'MUNDO S: a condicao do filtro tem de ser `is_404()`, que e o que marca a pagina de erro desta ilha — qualquer outra condicao decide outro conjunto de URLs' );
+
+/* ===========================================================================
+   MUNDOS T a X — A 9-f: A VARIACAO DE MAIUSCULA DO CAMINHO (04/12/2026)
+
+   O que se mede aqui e a funcao PURA que decide o destino, e ela e pura de
+   proposito: o conserto da 9-f e um 301, e 301 se confere no ar; o que NAO se
+   confere no ar e a regua de seguranca do despacho — *"nunca `strtolower()` do
+   caminho pedido"* —, porque nesta ilha TODO permalink e minusculo e o erro
+   seria invisivel. O mundo W e quem o pega, com um permalink de caixa mista
+   que esta ilha nao tem hoje: regua que so sabe reprovar o dado de hoje nao
+   mede desenho nenhum (31.3 proibe codigo para dado que nao ha, e nao proibe
+   PORTAO para o dado que a funcao aceita).
+   ======================================================================== */
+
+/* --- MUNDO T: a variacao de caixa que o despacho mediu em 4 de 4 ---------- */
+afirma( '/sobre/' === rodametria_casca_caminho_da_caixa_certa( '/SOBRE/', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO T: `/SOBRE/` tem de apontar para `/sobre/` — e a copia de 200 medida em 11 de 11 caminhos desta ilha em 04/12/2026' );
+afirma( '/sobre/' === rodametria_casca_caminho_da_caixa_certa( '/sObRe/', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO T: a caixa MISTA conta igual — o conjunto e de 2^n grafias, nao de duas' );
+afirma( '/veiculos/patinete-eletrico/' === rodametria_casca_caminho_da_caixa_certa( '/VEICULOS/PATINETE-ELETRICO/', 'https://rodametria.com.br/veiculos/patinete-eletrico/' ),
+	'MUNDO T: arvore de dois niveis sai CERTA num salto so — o permalink carrega os dois segmentos, e e por isso que o destino sai dele' );
+afirma( '/privacidade/' === rodametria_casca_caminho_da_caixa_certa( '/PRIVACIDADE/', 'https://rodametria.com.br/privacidade/' ),
+	'MUNDO T: `/privacidade/` sozinha sao 12 letras e 4.096 grafias de 89 KB — e a aritmetica que faz desta classe uma sem teto' );
+
+/* --- MUNDO U: a query volta VERBATIM, e a caixa dela nao se toca ---------- */
+afirma( '/sobre/?v=123' === rodametria_casca_caminho_da_caixa_certa( '/SOBRE/?v=123', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO U: o `?v=` com que esta fabrica mede tudo (20.14) tem de ATRAVESSAR o 301 — sem ele a afirmacao do portao de ar mediria outra URL' );
+afirma( '/sobre/?rdm_v=Patinete&rdm_peso=108' === rodametria_casca_caminho_da_caixa_certa( '/SOBRE/?rdm_v=Patinete&rdm_peso=108', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO U: a MAIUSCULA DA QUERY e dado de pessoa e fica INTACTA — normalizar o caminho nao autoriza mexer no valor que alguem digitou' );
+afirma( '/veiculos/' === rodametria_casca_caminho_da_caixa_certa( '/VEICULOS/', 'https://rodametria.com.br/veiculos/?nada=1' ),
+	'MUNDO U: a query do PERMALINK nao viaja — o que o destino carrega e a query de quem PEDIU' );
+
+/* --- MUNDO V: igual nao redireciona, e esta e a afirmacao que impede o laco */
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/sobre/', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO V: a grafia JA certa nao redireciona — sem esta linha as 12 URLs da ilha respondem 301 para si mesmas, que e laco infinito e a ilha inteira fora do ar' );
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/sobre/?v=9', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO V: query nao torna a URL divergente — o que a 9-f julga e o CAMINHO' );
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/', 'https://rodametria.com.br/' ),
+	'MUNDO V: a HOME nao tem caixa para divergir, e tem de passar calada' );
+
+/* --- MUNDO W: O DESTINO SAI DO PERMALINK, NUNCA DE `strtolower()` --------- */
+afirma( '/Sobre-Nos/' === rodametria_casca_caminho_da_caixa_certa( '/sobre-nos/', 'https://rodametria.com.br/Sobre-Nos/' ),
+	'MUNDO W: com permalink de caixa MISTA o destino e o PERMALINK, e a forma minuscula e que redireciona — `strtolower()` aqui devolveria a propria URL pedida, que e um 301 para si mesma. E a regua de seguranca que o despacho escreveu com todas as letras' );
+afirma( '/Sobre-Nos/' === rodametria_casca_caminho_da_caixa_certa( '/SOBRE-NOS/', 'https://rodametria.com.br/Sobre-Nos/' ),
+	'MUNDO W: e a forma MAIUSCULA tambem vai para o permalink, nao para a minuscula' );
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/Sobre-Nos/', 'https://rodametria.com.br/Sobre-Nos/' ),
+	'MUNDO W: e a propria grafia do permalink passa calada, mesmo tendo maiuscula' );
+
+/* --- MUNDO X: o que a 9-f NAO alcanca, e cada linha e uma porta fechada --- */
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/CONTATO/', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO X: caminho que difere do permalink por MAIS do que a caixa nao e assunto desta trava — quem decide o destino dele e o nucleo' );
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/SOBRE', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO X: sem a barra final a URL difere do permalink por mais do que a caixa — a barra e trabalho do `redirect_canonical` do nucleo, e tirar isso dele seria adivinhar um destino que ele ja calcula certo' );
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '', 'https://rodametria.com.br/sobre/' ),
+	'MUNDO X: sem URL pedida nao ha o que decidir' );
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/SOBRE/', '' ),
+	'MUNDO X: sem permalink nao ha destino — e a funcao cala em vez de inventar um' );
+afirma( '' === rodametria_casca_caminho_da_caixa_certa( '/SOBRE/', 'nao-e-url' ),
+	'MUNDO X: permalink sem caminho nao produz destino' );
+
+/* --- MUNDO X: e o veredito do GUARDA, porque funcao pura sem o guarda e portao ausente */
+$pag_caixa = new ConsultaFabricada( array( 'singular' => true ), array(), pagina() );
+afirma( 'caixa divergente' === veredito( $pag_caixa, 0, 0, 0, 0, '/sobre/' ),
+	'MUNDO X: com o caixa preenchido o guarda tem de emitir `caixa divergente` — a funcao pura escrita e nao pendurada no guarda e exatamente o defeito que o mundo S nomeia no `wp_robots`' );
+afirma( '' === veredito( $pag_caixa, 0, 0, 0, 0, '' ),
+	'MUNDO X: com o caixa vazio o guarda passa calado — a 9-f nao alcanca quem nao divergiu' );
+afirma( 'caixa divergente' === veredito( $pag_caixa, 99, 0, 0, 0, '/sobre/' ),
+	'MUNDO X: a caixa GANHA da paginacao inexistente, e a ordem e escolhida: o salto intermediario fica numa URL na grafia canonica em vez de numa segunda copia da URL errada' );
+$morta_caixa = new ConsultaFabricada( array( 'singular' => true, '404' => true ), array(), pagina() );
+afirma( '' === veredito( $morta_caixa, 0, 0, 0, 0, '/sobre/' ),
+	'MUNDO X: quem JA e 404 nao vira 301 — `/sobre/XYZ/` e o controle contrario medido em 404, e ele tem de FICAR em 404' );
+$arq_caixa = new ConsultaFabricada( array( 'category' => true ), array(), null );
+afirma( 'arquivo vazio' === veredito( $arq_caixa, 0, 0, 0, 0, '/sobre/' ),
+	'MUNDO X: arquivo vazio continua ganhando da caixa — os dois desfechos sao diferentes e a 9-c ja mediu que inverter isso devolve o arquivo vazio ao 404 que o cache converte em SOFT 404' );
+
+afirma( false !== strpos( $casca, "'tem_cura_de_caixa_na_url' => function_exists( 'rodametria_casca_caminho_da_caixa_certa' )" ),
+	'MUNDO X: o `/casca` tem de publicar `tem_cura_de_caixa_na_url` — o veredito da 9-f no ar e um 301, e 301 sozinho nao distingue o conserto de um redirecionamento qualquer do hospedeiro' );
+afirma( false !== strpos( $casca, 'rodametria_casca_caminho_da_caixa_certa(' ) && false !== strpos( $casca, "'redirecionar para a caixa certa' === \$acao" ),
+	'MUNDO X: a 9-f tem de estar CHAMADA no gancho e ter desfecho no `template_redirect` — decisao sem desfecho nao chega a URL nenhuma' );
 
 /* --- a trava do booleano do /casca --------------------------------------- */
 afirma( false !== strpos( $casca, "'tem_cura_de_paginacao_por_query' => function_exists( 'rodametria_casca_url_sem_paginacao' )" ),
