@@ -31,7 +31,15 @@ ultima_execucao: 2026-12-07T13:17Z   # A ESCADA DESTA ILHA LIA A PRIMEIRA PAGINA
                          # CATALOGO, nao a janela. Bancada: 73 sem rede e 81 com rede, 0 falha
                          # nas duas; 82 de 82 itens publicados relidos na loja, 0 nao relido.
                          # A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1).
+executando_desde: 2026-12-07T16:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita pelo
+                         # `date -u` na MESMA linha de comando que a grava, nunca
+                         # digitada. Ilha EM FOCO pelo foco.md (1.2), com despacho
+                         # NORMAL de tres itens aberto no topo do PROMPT.md (ronda de
+                         # 07/12, 15h19Z) — a 18.5 manda conserto antes de construcao e
+                         # a 18.2 manda o despacho sair INTEIRO. Rede conferida ANTES da
+                         # reserva pela 20.2: TRES passadas, rodametria.com.br em 200 nas
+                         # tres com aquametria.com.br em 200 nas MESMAS tres.
+                         # O comentario anterior, do fecho de 13h17Z:
                          # Reservada as 13h17Z e aceita de PRIMEIRA. A reserva foi RENOVADA de
                          # fato pelo commit do desembarque, as 13h44Z, que e commit de bloco da
                          # Fundacao na pasta desta ilha — o que a 1.1 mede. A espera do
