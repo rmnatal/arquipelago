@@ -77,27 +77,23 @@ ultima_execucao: 2026-12-07T16:47Z   # O DESPACHO NORMAL DE TRES ITENS DA RONDA 
                          # CATALOGO, nao a janela. Bancada: 73 sem rede e 81 com rede, 0 falha
                          # nas duas; 82 de 82 itens publicados relidos na loja, 0 nao relido.
                          # A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 16h17Z e aceita de PRIMEIRA. A reserva NAO foi renovada porque nao
-                         # precisou: o commit de fecho e o primeiro commit de trabalho desta
-                         # passada, e a 1.1 cobra renovacao de quem passa de 40 minutos SEM
-                         # commitar. O comentario da reserva, de 16h17Z:
-                         # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita pelo
-                         # `date -u` na MESMA linha de comando que a grava, nunca
-                         # digitada. Ilha EM FOCO pelo foco.md (1.2), com despacho
-                         # NORMAL de tres itens aberto no topo do PROMPT.md (ronda de
-                         # 07/12, 15h19Z) — a 18.5 manda conserto antes de construcao e
-                         # a 18.2 manda o despacho sair INTEIRO. Rede conferida ANTES da
-                         # reserva pela 20.2: TRES passadas, rodametria.com.br em 200 nas
-                         # tres com aquametria.com.br em 200 nas MESMAS tres.
-                         # O comentario anterior, do fecho de 13h17Z:
-                         # Reservada as 13h17Z e aceita de PRIMEIRA. A reserva foi RENOVADA de
-                         # fato pelo commit do desembarque, as 13h44Z, que e commit de bloco da
-                         # Fundacao na pasta desta ilha — o que a 1.1 mede. A espera do
-                         # desembarque foi o cron por visita: esta ilha NAO tem o token do Sync
-                         # no repositorio, entao nao ha o que reacionar; a home foi visitada e a
-                         # revisao 184 entrou as 13:44:53, com 9 aplicados e 9 linhas dizendo
-                         # `ok` uma por uma, e a conta da 20.10 fechando em zero.
+executando_desde: 2026-12-07T19:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita pelo
+                         # `date -u` na MESMA linha de comando que a grava, nunca digitada.
+                         # Ilha EM FOCO pelo foco.md (1.2): rodametria desde 27/10/2026, foco
+                         # TOTAL e ABSOLUTO. NADA FUROU O FOCO nesta passada e isso foi
+                         # conferido no dado, nao suposto: em dados/despachos.md as duas
+                         # entradas ALTA abertas sao as duas de "precisa do Raphael" (os dois
+                         # campos de configuracao da 34.5 e o detalhe da conta de servico) —
+                         # nenhuma e "ilha no ar e quebrada", que e a UNICA excecao da 1.2, e
+                         # pela 34.4 a Fundacao nunca pega outra ilha por conta propria.
+                         # REDE CONFERIDA ANTES DA RESERVA pela 20.2: TRES passadas as
+                         # 19h17Z, rodametria.com.br em 200 nas tres, com aquametria.com.br
+                         # em 200 nas MESMAS tres como controle.
+                         # RESERVA ANTERIOR LIMPA E SEM ORFA: o campo estava `null` no fecho
+                         # de 16h47Z, e com `null` a 1.1 nao precisa do git para desempatar.
+                         # O comentario do fecho anterior, de 16h47Z, fica abaixo pela 28.4:
+                         # LIMPO no fecho daquela execucao (passo 7 da secao 1). Reservada as
+                         # 16h17Z e aceita de PRIMEIRA.
 rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada das 16h17Z:
                              # TRES passadas, rodametria.com.br em 200 nas tres com
                              # aquametria.com.br de controle em 200 nas MESMAS tres.
