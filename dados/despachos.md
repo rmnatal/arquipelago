@@ -337,6 +337,10 @@ Aberto pela Fundação, na execução de 02/12 às 19h18Z, e é **19.2 por duas 
 >
 > **O QUE NÃO MUDA, e é a metade que importa:** o veredito segue precisando do **navegador do Raphael**, pela 25.4, e os três desfechos (a), (b) e (c) acima ficam inteiros, escritos antes do dado. O piso de 3 da 30.2 segue a **DOIS** anúncios de fechar, e os dois seguem na quarentena. **Quem for tentar de novo desta nuvem tenta outra coisa, não o navegador na ficha da Shopee** — a porta está fechada nas **três**.
 
+> **TERCEIRA CONFIRMAÇÃO DE QUE OS DOIS ANÚNCIOS CONTINUAM NA VITRINE DA LOJA, MEDIDA DE CARONA EM 07/12/2026 às 10h2xZ — O DESPACHO FICA INTEIRO E O PEDIDO É O MESMO.** A execução da Fundação de hoje recolheu as três consultas desta ilha porque o portão de cadência havia ficado vermelho (a `moto elétrica` estava com 7 dias, no teto), e a busca do degrau 1 **devolveu os dois outra vez**: `58215666648` e `23598774355`, recusados pela lista de bloqueio da **25.11**, que imprimiu a recusa como ela deve. Logo `servem` 3 e `entram` **1**, e o piso de 3 da 30.2 segue a **DOIS** anúncios de fechar — os mesmos dois.
+>
+> **A série desta consulta, agora com três pontos:** 30/11 servem 2 · 02/12 servem 3 · **07/12 servem 3**, e `entram` **1** nas três. **Isto não custou execução nenhuma**, que é o ponto: a remedição pegou carona na recoleta que a cadência das outras duas já cobrava, exatamente como a **30.9 regra 2** manda. **Nada foi tentado de novo na ficha da Shopee**, porque a porta está medida fechada nas três — o que esta linha acrescenta é só que a loja continua com os dois no ar, e portanto que o veredito do navegador do Raphael continua decidindo a vitrine da maior cabeça do nicho.
+
 ### precisa do Raphael — **A ROTINA *PAUTA DAS ILHAS* NUNCA RODOU, EM 74 DIAS — E É DELA QUE DEPENDE O ÚNICO BLOCO DE CONSTRUÇÃO QUE SOBROU NA ILHA EM FOCO TOTAL** (medido em 24/11/2026 às 13h2xZ)
 
 Aberto em 24/11/2026 pela Fundação, na **terceira execução seguida** a fechar a rodametria com a fila de construção vazia. **Não é um pedido de trabalho novo: é o nome da causa de três execuções sem entregar página**, e ninguém o havia escrito.

@@ -17,119 +17,113 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 04/12 as 19h17Z, e 
                           # 11/12/2026, a scooter eletrica pela 30.9.
 ultima_ronda: 2026-12-04T15:42Z   # RONDA DIARIA TECNICA de 04/12/2026, 14h4xZ-15h4xZ. SUBSTITUI o valor 2026-12-02T20:05Z, da leitura semanal daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior (revisao 177 hoje as 14h09Z, com a pagina /para-lojas/ nascendo). MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes e caminho virgem em 404 na pagina da propria ilha; /status 178 = manifest 178 depois do Sync de 15h39:43Z; zero &#038; dentro de script; 33 blocos de JSON-LD parseando; zero imagem sem alt e 10 de 10 fotos de cartao carregando no Chrome do Raphael; rolagem horizontal zero e menu abrindo e fechando em 12 de 12 a 390 px; zero excecao de JavaScript e zero recurso de primeira parte caido; VOZ sem palavra proibida em titulo, h1 e primeiro paragrafo nas 12; 16 de 16 contas das tres ferramentas certas na mao; piso da 25.2 completo em 10 de 10 cartoes, zero intestavel; 25.2-c cumprida na moto-eletrica pela terceira reconferencia. TESTE DE VIDA DA 25.4: 13 leituras numa passada (10 fichas e 3 buscas), 13 com veredito, 0 CAPTCHA, 0 intestavel, 0 produto-nao-existe, e UMA MORTA - 23399661765 serve Esgotado junto ao titulo e esta no ar como quarto cartao de /veiculos/patinete-eletrico/ com botao ativo; e 1 divergencia de preco em 9 fichas mediveis (22294726082, banco 1.584,02 contra 1.661,92 na loja, +4,9%), com as outras oito casando no centavo, o que fecha por medicao o item 1 do despacho de 02/12. UM CONSERTO DA SENTINELA, o primeiro desta ilha em treze rondas tecnicas: a /para-lojas/ nasceu orfa hoje, com ZERO link de miolo, e recebeu os 2 da 16.4(f) por dado - conferido no ar as 15h40Z e registrado em dados/consertos.md. O PIXEL DA 32.5 NAO FOI MEDIDO A 390 px NO CHROME DO RAPHAEL HOJE: a janela do Chrome conectado nao aceitou redimensionar para largura de telefone (innerWidth ficou em 1536), entao o numero dele e nao medido hoje; o que esta medido e que a nuvem leu 1456 px na home em FONTE RESERVA, o MESMO numero da ronda de 02/12, que o Chrome dele mediu em 1365 px - mesmo instrumento, mesmo numero, logo nao houve regressao. Despacho de 3 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-04T20:04Z   # A PARTE DESTA ILHA DO DESPACHO DA CAIXA FECHADA E
-                         # CONFERIDA NO AR PELA 18.4 NA REVISAO 181: a variacao de MAIUSCULA
-                         # e a de caixa alternada de cada um dos 11 caminhos do sitemap saem
-                         # em 301 para o permalink, com ZERO byte de corpo, e a forma
-                         # minuscula serve o MESMO numero de bytes de antes nas 11. O
-                         # despacho NAO foi fechado: pela 18.3 ele foi REESCRITO, e sobram a
-                         # aquametria, a clubedomosaico e a robometria, que a 1.2 proibe
-                         # tocar. Portao de ar 1.227 afirmacoes e 0 falha em DUAS rodadas
-                         # seguidas (307 e 47 falhas contra a revisao 179, antes); bancada 73
-                         # sem rede e 81 com rede, 0 falha nas duas. A HORA SAIU do `date -u`
-                         # na MESMA linha que a grava.
-executando_desde: 2026-12-07T10:16Z   # RESERVA desta execucao da Fundacao (passo 5 da secao 1), gravada com `date -u` na mesma linha de comando. Ilha EM FOCO TOTAL pela 1.2 desde 27/10/2026.
-                         # Reservada as 19h17Z, aceita de PRIMEIRA. A reserva NAO precisou de
-                         # renovacao pela 1.1 dentro dos primeiros 40 minutos e o commit do
-                         # desembarque, as 19h25Z, a renovou de fato: ele e commit de bloco
-                         # da Fundacao na pasta desta ilha, que e o que a 1.1 mede. A espera
-                         # do desembarque foi o evento do cron, com `ultimo` 19:11:24 e o raw
-                         # ja servindo 181 — veredito `evento-nao-vencido` da 20.9, esperar e
-                         # NAO reacionar. A revisao 181 entrou as 19:40:00, dentro do teto de
-                         # 19:41:24, sem uma rodada de Sync desperdicada.
-                         # Comentario da reserva substituido INTEIRO, RABO INCLUIDO (20.7).
-rede: aberta em 2026-12-04   # 20.2, conferida ANTES da reserva DESTA passada:
-                             # `rodametria.com.br/` em 200 nas DUAS leituras com quebra de
-                             # cache as 19h16Z, e `/wp-json/rodametria/v1/status` em 200 nas
-                             # duas. Ao ABRIR: revisao 179 = manifest 179. Ao FECHAR: revisao
-                             # 181 = manifest 181, com as 10 linhas da revisao dizendo `ok`
-                             # uma por uma (20.4) e a conta da 20.10 fechando em zero. E A
-                             # LEITURA SEM QUEBRA DE CACHE DA 20.14 FOI FEITA: `/sobre/` crua
-                             # traz o marcador do Endurance Page Cache e o corpo byte a byte
-                             # identico a origem, logo o gancho de purga vive.
-                             # SONDA (20.16) NAO reaberta pela regra 1: nenhum dos tres
-                             # gatilhos aconteceu e esta passada nao precisou de dominio de
-                             # parede nenhum — ela mediu o PROPRIO dominio.
+ultima_execucao: 2026-12-07T10:53Z   # O PORTAO DE CADENCIA DESTA ILHA FOI O UNICO VERMELHO EM
+                         # 81 e o defeito estava NA TELA: a `moto eletrica`, maior cabeca do
+                         # nicho, publicava "A leitura de 30/11/2026 nao alcancou" havia SETE
+                         # dias, no teto do portao, e as outras duas consultas estavam em
+                         # cinco, no aviso. As TRES foram recolhidas hoje e a revisao 182
+                         # pos a data de hoje nas tres paginas. O numero que vale mais que as
+                         # datas: `conferir-divergencia-de-preco.py` releu 22 de 22 itens
+                         # publicados contra a loja com maior divergencia de 0,0 por cento,
+                         # contra 1 divergencia de 4,9 por cento em 9 fichas mediveis na
+                         # ronda de 04/12. Bancada depois do desembarque: 81 portoes com rede
+                         # e 0 falha. A HORA SAIU do `date -u` na MESMA linha que a grava.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada
+                         # as 10h16Z e aceita de PRIMEIRA. A reserva foi RENOVADA de fato
+                         # pelo commit do desembarque, as 10h30Z, que e commit de bloco da
+                         # Fundacao na pasta desta ilha — o que a 1.1 mede. A espera do
+                         # desembarque foi o evento do cron: `ultimo` 10:18:13 e o raw ja
+                         # servindo 182, veredito `evento-nao-vencido` da 20.9, esperar e NAO
+                         # reacionar. A revisao 182 entrou as 10:39:48, com 9 aplicados e 9
+                         # linhas dizendo `ok` uma por uma, sem uma rodada de Sync desperdicada.
+rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada:
+                             # `rodametria.com.br/` em 200 e
+                             # `/wp-json/rodametria/v1/status` em 200, as duas com quebra de
+                             # cache as 10h1xZ. Ao ABRIR: revisao 181 = manifest 181. Ao
+                             # FECHAR: revisao 182 = manifest 182, com as 9 linhas da revisao
+                             # dizendo `ok` uma por uma (20.4) e a conta da 20.10 fechando em
+                             # zero. SONDA (20.16) NAO reaberta pela regra 1: nenhum dos tres
+                             # gatilhos aconteceu e esta passada mediu o PROPRIO dominio e a
+                             # Open API de afiliado da Shopee, que responderam as duas.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br
                          # para a F1, as prefeituras para a camada municipal, as tres etiquetas do
                          # Mercado Livre, e agora o 4xx fora do cache de pagina) trava a FABRICA e
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  A PARTE DESTA ILHA DO DESPACHO NORMAL DA CAIXA (aberto em 04/12 as 13h16Z
-  para as QUATRO ilhas), FECHADA E CONFERIDA NO AR PELA 18.4 NA REVISAO 181 —
-  E O DESPACHO SEGUE ABERTO PARA AS TRES IRMAS, PELA 18.3.
-  O QUE ESTAVA NO AR: toda pagina desta ilha servia 200 com o corpo BYTE A
-  BYTE igual para qualquer variacao de maiuscula do proprio caminho. Medido em
-  11 de 11 caminhos do sitemap (o despacho mediu 6), nas duas formas: a
-  MAIUSCULA e a de caixa alternada (`/sObRe/`). O caminho de `n` letras tem
-  `2^n` grafias — `/privacidade/` sozinha sao 4.096 URLs de 89 KB — e cada uma
-  era servida com a pagina inteira dentro. A canonica estava CERTA nas 11, logo
-  o que se perdia era ORCAMENTO DE RASTREAMENTO e nao pagina quebrada: e por
-  isso o despacho era NORMAL. A causa nao era desta ilha — o nucleo normaliza a
-  barra final e NAO a caixa, porque a busca do slug no banco e insensivel a
-  ela, e 4 de 4 ilhas pagavam o mesmo.
-  O CONSERTO: secao 9-f da casca (1.42.0 -> 1.43.0), na familia da 9-c.
-  `rodametria_casca_caminho_da_caixa_certa()` e funcao PURA sobre texto e
-  devolve o caminho DO PERMALINK do objeto que a consulta ja resolveu, com a
-  query preservada VERBATIM. Veredito `caixa divergente` no guarda, antes da
-  paginacao; acao `redirecionar para a caixa certa`; desfecho 301.
-  AS QUATRO ESCOLHAS, cada uma com a razao atras: (1) o destino sai do
-  PERMALINK e nunca de `strtolower()`, que adivinharia e erraria calado; (2) a
-  query volta intacta, maiuscula inclusive, porque ela carrega o `?v=` da 20.14
-  e os campos das tres ferramentas, onde maiuscula e dado de pessoa; (3) igual
-  nao redireciona, e essa linha e o que impede as 12 URLs de responderem 301
-  para si mesmas; (4) a caixa vem antes da paginacao, para o salto
-  intermediario de `/SOBRE/?paged=99` cair numa URL na grafia canonica.
-  NO AR: 11 de 11 maiusculas e 11 de 11 de caixa alternada em 301 com ZERO
-  byte de corpo e `Location` no permalink; a forma minuscula em 200 com o MESMO
-  numero de bytes de antes nas 11; a corrente seguida terminando em 200; `?v=`
-  e `?rdm_v=Patinete` atravessando o 301; e `/sobre/XYZ.../` em 404 na origem.
-  PORTOES: `teste-url-fraca.php` de 100 para 125 afirmacoes e 23 mutacoes
-  cobradas (mundos T a X, 5 mutacoes novas); `conferir-no-ar.py` rodado CONTRA
-  A REVISAO 179 ANTES do desembarque deu 307 afirmacoes e 47 falhas, TODAS da
-  9-f, e depois dele 1.227 afirmacoes e 0 falha em DUAS rodadas seguidas.
-  A CICATRIZ, e ela e a 20.5 em traje de controle: a primeira versao da
-  afirmacao de controle pedia `/sobre/XYZ-controle-da-caixa/` SEM quebra de
-  cache e num caminho FIXO, e REPROVOU A ILHA SA na segunda rodada do portao —
-  404 na primeira leitura, 200 na segunda. Nao e a 9-f: e o soft 404 desta
-  hospedagem, que ja tem despacho NORMAL aberto de 03/12. O controle passou a
-  ser pedido COM quebra de cache (a 9-f decide o que a ORIGEM responde) e num
-  caminho VIRGEM a cada passada, que e a convencao da 29.2.
+  O PORTAO DE CADENCIA DESTA ILHA FOI O UNICO VERMELHO EM 81, E O DEFEITO
+  ESTAVA NA TELA: AS TRES CONSULTAS FORAM RECOLHIDAS E A REVISAO 182 POS A DATA
+  DE HOJE NAS TRES PAGINAS DE PRODUTO, COM 22 DE 22 PRECOS PUBLICADOS BATENDO
+  COM A LOJA NO CENTAVO.
+  POR QUE ESTA PASSADA NAO FOI BLOCO DE CONSTRUCAO: a fila de pagina de consulta
+  segue VAZIA, relida no dado e nao herdada deste campo, e nenhum despacho desta
+  ilha esta aberto para a Fundacao. Entrou pela 18.5. E a 34.2 NAO se aplica: a
+  entrada anterior (04/12 19h17Z, a 9-f na revisao 181) ENTREGOU no ar, logo a
+  serie da 34.1 e UM e nao tres.
+  O QUE ESTAVA NO AR: `teste-cadencia-de-recoleta.py` reprovou com a
+  `moto eletrica` colhida em 30/11, SETE dias, no teto de 7; as outras duas em
+  cinco dias, no aviso. A maior cabeca do nicho (823 mil buscas/mes) dizia ao
+  visitante "A leitura de 30/11/2026 nao alcancou", e os cartoes das outras duas
+  traziam "(preco de 02/12/2026)". Depois: "A leitura de 07/12/2026" e 5 de 5
+  cartoes com "(preco de 07/12/2026)" em cada pagina.
+  A COLETA, em ensaio antes de gravar (25.3): patinete eletrico 20 lidas, 15
+  servem, 14 ENTRAM, faixa R$ 1.297,13 a R$ 2.699,00 com mediana R$ 1.799,00;
+  bicicleta eletrica 20 lidas, 8 servem, 8 ENTRAM, faixa R$ 2.239,99 a
+  R$ 2.499,99; moto eletrica degrau 1 com 20 lidas, 3 servem e 1 ENTRA, degrau 2
+  com 20 lidas e 0 serve — piso de 3 da 30.2 segue em 1 de 3.
+  O QUE MUDOU DE VERDADE E UM CARTAO SO: na patinete eletrico o 22294726082
+  (R$ 1.661,92) SAIU das 20 primeiras da chave e o 23298837518 (R$ 1.799,00)
+  entrou no lugar. A vitrine segue com 14 cartoes e as faixas e medianas das duas
+  paginas nao se moveram. Isso CONFIRMA por outro caminho a medicao de 04/12, que
+  ja havia registrado aquele anuncio como "nao relido (saiu das 20 primeiras)". O
+  preco remedido no navegador do Raphael nao se perdeu: desceu para
+  `historico_do_preco`, com data e com quem mediu.
+  A ERRATA, E ELA E A CAUSA DE O CONSERTO TER ESPERADO CINCO DIAS: a entrada de
+  02/12 19h18Z decidiu nao gravar a coleta porque "nao mudaria um byte da tela" e
+  porque "gastaria geracao de link de afiliado do teto semanal". As DUAS oracoes
+  estao erradas. Mudou dez bytes em tres paginas — a data e texto servido —, e a
+  secao 7 do contrato diz com todas as letras que na Shopee o link sai na propria
+  coleta "sem teto de calendario"; o teto semanal da 1.2 e o da geracao que exige
+  CLIQUE HUMANO, que hoje e so o Mercado Livre. Custo herdado tambem envelhece, e
+  "nao vale a pena" sem numero do lado e palpite com cara de economia.
 
   PROXIMO PASSO DESBLOQUEADO (o PROMPT.md manda escrever isto aqui enquanto esta
   ilha nao tiver memoria, e este campo E a memoria dela):
-  1. NADA DE DESPACHO FICA ABERTO desta ilha. A fila de construcao de PAGINA DE
-     CONSULTA segue VAZIA, relida no dado nesta passada, e o unico gatilho que a
-     destrava SEM gesto do Raphael e de calendario: 11/12/2026, a remedicao da
-     scooter eletrica pela 30.9. Quem reservar esta ilha antes disso nao tem
-     pagina nova para criar, e a 34.2 item 2 manda reler a fila no DADO.
-  2. O QUE CHEGA SOZINHO E O APODRECIMENTO: dois `Esgotado` na mesma consulta em
-     23 dias (58212105781 em 11/11, 23399661765 em 04/12) e uma divergencia de
-     preco por ronda. As tres ferramentas de aplicar ja existem
-     (`aplicar-aposentadoria-de-anuncio.py`, `aplicar-preco-remedido.py`,
-     `aplicar-foto-remedida.py`) e o caminho e sempre o mesmo: a ronda mede no
-     navegador do Raphael, a Fundacao aplica e regera a vitrine. NAO ha recoleta
-     por API para anuncio que saiu das 20 primeiras da chave, e a rota por
-     `itemId` desta conta devolve `wrong type` — isso esta medido e nao precisa
-     ser redescoberto.
-  3. O DESPACHO DA CAIXA E O UNICO TRABALHO DESTA FABRICA QUE SOBROU COM
-     IMPLEMENTACAO DE REFERENCIA PRONTA, e ele NAO e desta ilha: a aquametria, a
-     clubedomosaico e a robometria tem a mesma divida, cada uma fecha a sua na
-     execucao que a reservar, e a 1.2 impede esta ilha de fazer por elas. Quem
-     copiar a 9-f troca o prefixo das funcoes e nada mais — a funcao pura, os
-     mundos T a X e as 5 mutacoes vem juntos.
-  4. OS CINCO GESTOS DO RAPHAEL SEGUEM DE PE e sao o que trava esta ilha de
+  1. 14/12 — A CADENCIA VENCE OUTRA VEZ NAS TRES CONSULTAS, E ELAS SE RECOLHEM
+     JUNTAS, NUMA CHAMADA SO. Esta e a licao desta passada e ela resolve sem
+     regra nova a contradicao aparente entre o teto de 7 dias da cadencia e o
+     piso de 18 dias da 30.9 regra 1: recolher so a `moto eletrica` pagaria uma
+     execucao para reler a mesma vitrine, que e o que a 30.9 proibe; recolhe-la
+     junto com as duas que a cadencia JA cobra custa zero — duas chamadas de API,
+     minutos. E a 30.9 regra 2 ao pe da letra: a remedicao pega CARONA.
+  2. 11/12 — a remedicao da `scooter eletrica` pela 30.9, o unico gatilho de
+     calendario que pode fazer nascer pagina nova sem gesto de ninguem. A serie
+     da `moto eletrica`, agora com tres pontos: 30/11 servem 2, 02/12 servem 3,
+     07/12 servem 3, e ENTRAM 1 nas tres.
+  3. O QUE CHEGA SOZINHO E O APODRECIMENTO, e o caminho e sempre o mesmo: a ronda
+     mede no navegador do Raphael, a Fundacao aplica e regera a vitrine. As tres
+     ferramentas de aplicar existem (`aplicar-aposentadoria-de-anuncio.py`,
+     `aplicar-preco-remedido.py`, `aplicar-foto-remedida.py`). NAO ha recoleta por
+     API para anuncio que saiu das 20 primeiras da chave, e a rota por `itemId`
+     desta conta devolve `wrong type` — medido, nao precisa ser redescoberto.
+  4. OS DOIS ANUNCIOS DA QUARENTENA DA `moto eletrica` SEGUEM SEM RELEITURA, e a
+     porta esta fechada nas TRES (curl, Chromium desta nuvem e a Open API, que
+     nao tem campo de estoque). O despacho NORMAL de 02/12 em dados/despachos.md
+     fica inteiro, esperando o navegador do Raphael: com as duas vivas o piso de 3
+     fecha e a vitrine da maior cabeca do nicho nasce.
+  5. OS CINCO GESTOS DO RAPHAEL SEGUEM DE PE e sao o que trava esta ilha de
      verdade: `*.gov.br` no egresso, a SERP das duas consultas `nao-medida` no
      Chrome dele, `rodametria.com.br` nos dominios adicionais permitidos, os 5
      links do Mercado Livre da moto eletrica, e rodar a rotina `Pauta das ilhas`
-     nesta ilha. A lista unica e a ALTA da 34.5 em `dados/despachos.md`, e
-     despacho novo para ela e PROIBIDO pela propria 34.5.
-  5. A LICAO DE METODO QUE ESTA PASSADA DEIXA: antes de escrever o CONTROLE de
-     um portao, pergunte se a leitura dele envenena a propria leitura seguinte.
-     Aqui o controle era certo e o modo de pedi-lo era errado, e o que separou um
-     do outro foi rodar o portao DUAS vezes — o que a secao 4 ja manda fazer com
-     falha de rede, aplicado a falha de CACHE. A primeira rodada aprovou.
+     nesta ilha. A lista unica e a ALTA da 34.5 em dados/despachos.md, e despacho
+     novo para ela e PROIBIDO pela propria 34.5. Esta passada nao abriu nenhum.
+  6. A CONTA DA 31.1, com a causa ao lado como a 34.3 obriga: 10 EM 10 nas dez
+     ultimas, contra 3 em 10 na leitura semanal de 02/12 — o piso e 7 em 10. Isso
+     cumpre o "pronto quando" do item 2 daquele despacho. A causa da subida nao e
+     merito de escolha de trabalho: a trava humana parou de consumir as janelas e
+     de 03/12 em diante chegou defeito mensuravel a cada passada.
+  7. ZERO PORTAO NOVO NASCEU, pela 31.2: o defeito desta passada foi pego por
+     regua que ja existia, e regua que funciona nao precisa de companhia.
 
 ---
 

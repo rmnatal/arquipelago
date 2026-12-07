@@ -5,6 +5,105 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-07 10h16Z–11hxxZ — **A MAIOR CABEÇA DO NICHO PUBLICAVA "A LEITURA DE 30/11/2026" HAVIA SETE DIAS, E O PORTÃO DE CADÊNCIA DESTA ILHA FOI O ÚNICO VERMELHO EM 81: AS TRÊS CONSULTAS FORAM RECOLHIDAS, A REVISÃO 182 PÔS A DATA DE HOJE NA TELA E OS 22 PREÇOS PUBLICADOS PASSARAM A BATER COM A LOJA NO CENTAVO**
+
+**POR QUE ESTA PASSADA NÃO É BLOCO DE CONSTRUÇÃO, E A FILA FOI RELIDA NO DADO E NÃO HERDADA DO CABEÇALHO.** A fila de página de consulta desta ilha segue **vazia**: as seis cabeças estão fechadas uma por uma (três são página no ar, três têm veredito `tomada` final ou estão fechadas pela 30.4 em favor da irmã), as duas caudas que sobram são `nao-medida` e dependem da SERP brasileira no Chrome do Raphael (**30.8**), o bloco 5 depende de `pauta.md`, que a **17.1** proíbe a Fundação escrever, e o único gatilho de calendário que destrava página nova sem gesto de ninguém continua sendo **11/12** — a remedição da `scooter elétrica` pela **30.9**. Nenhum despacho desta ilha está aberto para a Fundação. Então a passada entrou pela **18.5**, verificação antes de construção, e não havia construção com que concorrer.
+
+**E A 34.2 NÃO SE APLICA AQUI, dito primeiro porque a série é o que decide.** Pela **34.1** a contagem é no `REGISTRO.md`, do mais novo para o mais velho, e **a entrada imediatamente anterior entregou no ar** — 04/12 às 19h17Z, a 9-f da casca na revisão 181. A série de "fechou sem nada que um visitante veja" é **um**, não três, logo o fecho curto da 34.2 está fora e esta execução **procura trabalho**, que é o que o contrato manda enquanto a série não chega a três.
+
+### O DEFEITO, MEDIDO PELO PRÓPRIO PORTÃO DA ILHA E CONFIRMADO NA TELA
+
+A bancada sem rede reprovou com **uma** falha em 73 portões, e com rede com **uma** em 81: `teste-cadencia-de-recoleta.py`.
+
+```
+FALHA: a consulta 'moto-eletrica' foi colhida em 2026-11-30, ha 7 dia(s), no teto de 7 ou acima.
+AVISO: a consulta 'bicicleta-eletrica' tem 5 dia(s) (aviso a partir de 5, teto 7)
+AVISO: a consulta 'patinete-eletrico'  tem 5 dia(s) (aviso a partir de 5, teto 7)
+```
+
+**E isto não era número de bancada: estava na tela.** Medido às 10h2xZ na revisão 181, com quebra de cache, nas três páginas de produto:
+
+| página | o que o visitante lia em 181 | o que lê em 182 |
+|---|---|---|
+| `/veiculos/moto-eletrica/` | *"A leitura de **30/11/2026** não alcançou"* | *"A leitura de **07/12/2026** não alcançou"* |
+| `/veiculos/patinete-eletrico/` | 4 cartões com *"(preço de 02/12/2026)"* e 1 com *"(preço de 04/12/2026)"*; *"que a gente conferiu em 02/12/2026"* | **5 de 5 com "(preço de 07/12/2026)"**; *"conferiu em 07/12/2026"* |
+| `/veiculos/bicicleta-eletrica/` | 5 cartões com *"(preço de 02/12/2026)"*; *"conferiu em 02/12/2026"* | **5 de 5 com "(preço de 07/12/2026)"**; *"conferiu em 07/12/2026"* |
+
+**A `/veiculos/moto-eletrica/` tem 90.506 bytes antes e 90.506 depois**, e isso não é erro de leitura: `30/11/2026` e `07/12/2026` têm os mesmos dez caracteres. **A página mudou dez bytes e nenhum outro** — o que é exatamente o tamanho do defeito, e exatamente por que ele passou cinco dias sem dono.
+
+### A COLETA, EM ENSAIO ANTES DE GRAVAR (25.3)
+
+| consulta | lidas | servem | **entram** | piso da 30.2 | faixa publicada |
+|---|---|---|---|---|---|
+| `patinete elétrico` (degrau 1, `patinete eletrico adulto`) | 20 | 15 | **14** | SIM | R$ 1.297,13 a R$ 2.699,00, mediana R$ 1.799,00 |
+| `bicicleta elétrica` (degrau 1, `bicicleta eletrica adulto`) | 20 | 8 | **8** | SIM | R$ 2.239,99 a R$ 2.499,99, mediana R$ 2.299,99 |
+| `moto elétrica` (degrau 1, `moto eletrica adulto`) | 20 | 3 | **1** | não | — |
+| `moto elétrica` (degrau 2, `moto eletrica`, a consulta crua) | 20 | 0 | 0 | não | — |
+
+**O QUE MUDOU DE VERDADE, e é um cartão só:** na `patinete elétrico` o anúncio **22294726082** (R$ 1.661,92) **saiu das 20 primeiras da chave** e o **23298837518** (R$ 1.799,00) entrou no lugar. A vitrine segue com **14** cartões e a faixa **não se moveu**. E isso **confirma por outro caminho** a medição da passada de 04/12, que tentou recoletar justamente esse anúncio e registrou *"não relido (saiu das 20 primeiras da chave)"*: cinco dias depois ele continua fora, e agora saiu também da vitrine, levando consigo o preço que a ronda de 04/12 havia remedido no navegador do Raphael. **O preço remedido não se perdeu**: ele desce para o `historico_do_preco` do registro, com a data e com quem o mediu, que é para isso que a série existe.
+
+**O QUE NÃO MUDOU, dito porque recontar e não mudar é medição e não omissão:** as duas faixas e as duas medianas publicadas são **idênticas** às de 02/12; na `bicicleta elétrica` os oito cartões são os mesmos oito; e na `moto elétrica` o piso segue em **1 de 3**, com os **dois** aposentados devolvidos pela busca da loja outra vez e recusados pela lista de bloqueio da **25.11**, que imprimiu a recusa como ela deve.
+
+### O NÚMERO QUE VALE MAIS QUE AS DATAS: 22 DE 22 PREÇOS BATENDO NO CENTAVO
+
+`conferir-divergencia-de-preco.py`, rodado depois da gravação para o rastro ser sobre o dado de hoje:
+
+```
+bicicleta-eletrica  8 publicado(s), 8 relido(s), 0 nao relido(s) · maior 0.0% · ok
+patinete-eletrico  14 publicado(s), 14 relido(s), 0 nao relido(s) · maior 0.0% · ok
+22 item(ns) publicado(s), 22 relido(s), 0 nao relido(s), 0 reprovado(s), 0 aviso(s) — APROVADO
+```
+
+**O antes, medido pela ronda de 04/12 no navegador do Raphael:** **uma** divergência em **nove** fichas mediveis, de **+4,9%**, com banco de dois dias. Hoje são **22 de 22 relidos e a maior divergência é 0,0%**, com banco de **zero** dia.
+
+### A ERRATA DESTA ILHA, E ELA É A CAUSA DE O CONSERTO TER ESPERADO CINCO DIAS
+
+A entrada de **02/12 às 19h18Z** decidiu, por escrito, **não** gravar a coleta da `moto elétrica`, com esta justificativa: *"gravar não mudaria um byte da tela: o piso continua em 1 de 3, a página fica degradada do mesmo jeito, e a gravação gastaria geração de link de afiliado do teto semanal (25.6) para trocar 30/11 por 02/12 numa frase."* **As duas orações dessa frase estão erradas, e a medição é de hoje:**
+
+| o que a frase dizia | o que o dado diz |
+|---|---|
+| "não mudaria um byte da tela" | mudou **dez bytes em três páginas**: a data é texto servido, e a frase *"A leitura de 30/11/2026 não alcançou"* é a primeira coisa que a maior cabeça do nicho diz ao visitante |
+| "gastaria geração de link de afiliado do teto semanal" | a **seção 7** do contrato diz, com todas as letras, que na Shopee o link sai pela API de afiliado na própria coleta, na nuvem, **"sem teto de calendário"**. O teto semanal que a **1.2** manda inteiro para a ilha em foco é o da geração que exige **clique humano** — hoje, só o Mercado Livre |
+
+**A cicatriz de método, porque ela é maior que a data:** a decisão de 02/12 foi tomada sobre o eixo certo (não gastar execução em coisa que não vai ao ar) com **duas premissas não medidas**. Nenhum portão a contradisse naquele dia porque a cadência só fica vermelha no **sétimo** dia — ou seja, a régua existia e levou cinco dias para discordar. É a família que a **20.2** nomeia, aplicada a um custo em vez de a um bloqueio: **custo herdado também envelhece, e "não vale a pena" sem número do lado é palpite com cara de economia.**
+
+### A 30.9 REGRA 2 CUMPRIDA AO PÉ DA LETRA, E ESTA É A LIÇÃO QUE A PRÓXIMA PASSADA HERDA
+
+A **30.9 regra 2** manda que a remedição de consulta fechada por catálogo **pegue carona** numa execução que já tenha outra coisa para entregar no ar, em vez de virar bloco sozinha. Foi literalmente o que aconteceu: a cadência das **outras duas** consultas já obrigava a recolher hoje, e a `moto elétrica` entrou na mesma chamada — **duas chamadas de API por consulta, minutos, zero execução a mais.** A série dela, agora com três pontos: **30/11** servem 2 · **02/12** servem 3 · **07/12** servem 3, e **entram 1 nas três**.
+
+**E com isso a contradição aparente entre a cadência de 7 dias e o piso de 18 dias da 30.9 regra 1 se resolve sem regra nova, com uma condição:** as três consultas se recolhem **juntas**. Recolher só a `moto elétrica` pagaria uma execução para reler a mesma vitrine, que é exatamente o que a 30.9 proíbe; recolhê-la junto com as duas que a cadência já cobra custa zero. **Quem reservar esta ilha em 14/12, quando a cadência vencer de novo, recolhe as três de uma vez.**
+
+### O DESEMBARQUE, E ELE NÃO GASTOU UMA RODADA DE SYNC
+
+Push às **10h30Z**. O `/status` trazia `ultimo` **10:18:13** e o evento do cron é devido a cada 1.800 s: veredito **`evento-nao-vencido`** da **20.9** — esperar e **não** reacionar. `raw.githubusercontent.com` já servia **182** na mesma leitura, então não era cache do GitHub (20.5). A revisão **182** entrou às **10:39:48Z**, com **9 aplicados** e **9 linhas** de item dizendo `ok` uma por uma — a conta da **20.10** fecha em zero. **Nenhuma rodada de Sync desperdiçada.**
+
+### OS PORTÕES, COM O NÚMERO DE CADA UM SOBRE O QUE ELE FOI CONTADO (20.13)
+
+- **Antes do desembarque:** bancada **sem rede 73 portões, 1 falha** (a cadência) e **com rede 81 portões, 1 falha** (a mesma).
+- **Depois do desembarque:** bancada **com rede 81 portões, 0 falha — APROVADO**.
+- `conferir-produto-no-ar.py`: **416 afirmações, 0 falha**. `conferir-institucional-no-ar.py`: **261 afirmações, 0 falha**. `conferir-no-ar.py`: **1.223 afirmações, 0 falha, em duas rodadas seguidas** depois do desembarque, e ele registra `dateModified 2026-12-07` nas páginas que mudaram.
+- `teste-cadencia-de-recoleta.py`: **15 afirmações, 0 falha, 0 aviso** — as três consultas em **0 dia**, e o rastro de divergência medido em 07/12 sobre banco de 07/12, "do mesmo dado ou mais novo".
+- **Zero portão novo nasceu**, pela **31.2**: o defeito desta passada foi pego por régua que já existia, e régua que funciona não precisa de companhia.
+
+### A CONTA DA 31.1, COM A CAUSA AO LADO COMO A 34.3 OBRIGA: **10 EM 10**
+
+Contado no `REGISTRO.md` desta ilha, as dez últimas execuções entregaram **todas** algo no ar — 02/12 16h18Z (revisão 151), 02/12 19h18Z, 03/12 10h17Z (154), 03/12 13h18Z (159 e 161), 03/12 16h17Z, 03/12 19h17Z, 04/12 10h16Z, 04/12 13h16Z, 04/12 16h17Z (179), 04/12 19h17Z (181) — contra o piso de **7 em 10**. Era **3 em 10** na leitura semanal de 02/12, e **isso cumpre o "pronto quando" do item 2 daquele despacho**, que pedia à leitura seguinte recontar a proporção e ela subir de 3 em 10. A causa da subida tem nome e não é mérito de escolha de trabalho: **a trava humana parou de consumir as janelas** — de 03/12 em diante chegou defeito mensurável a cada passada, e a 18 manda sobre a 34 nesse caso.
+
+### O QUE NÃO FOI FEITO, E É DECISÃO E NÃO ESQUECIMENTO
+
+- **Nenhuma URL nova nasceu, e nada podia.** A ilha segue com **12** páginas contra as 40 da 21.1.
+- **Os cinco gestos do Raphael seguem de pé**, e a lista única continua sendo a ALTA da **34.5** em `dados/despachos.md`. Despacho novo para eles é **proibido** pela própria 34.5, e esta passada não abriu nenhum.
+- **Os dois anúncios da quarentena da `moto elétrica` não foram relidos**, e a porta segue fechada nas três (curl, Chromium desta nuvem e API sem campo de estoque) — o despacho de 02/12 continua inteiro, esperando o navegador do Raphael.
+- **Nenhum despacho novo foi aberto por esta passada.** O que ela achou foi conserto, e conserto consertado não vira despacho.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+1. **14/12** — a cadência vence outra vez nas três consultas. **Recolher as três juntas**, numa chamada só, pela razão escrita acima.
+2. **11/12** — a remedição da `scooter elétrica` pela 30.9, o único gatilho de calendário que pode fazer nascer página nova sem gesto de ninguém.
+3. O resto segue onde estava: a fila de construção vazia, os cinco gestos do Raphael de pé, e o apodrecimento chegando sozinho a cada ronda.
+
+---
+
 ## 2026-12-04 19h17Z–20h0xZ — **A 9-f DA CASCA: A VARIAÇÃO DE MAIÚSCULA DE TODO CAMINHO DEIXOU DE SERVIR CÓPIA DE 200, E O CONJUNTO QUE ELA FECHA NÃO TINHA TETO — 11 DE 11 EM 301 PARA O PERMALINK, CONFERIDO NA REVISÃO 181**
 
 **O BLOCO DESTA PASSADA FOI A PARTE DESTA ILHA DO DESPACHO NORMAL DE 04/12 ÀS 13h16Z**, aberto pela execução que mediu a superfície de URL da ilha em foco e achou a terceira forma da família que as passadas de 03/12 fecharam duas vezes (paginação pela 9-c, feed pela 9-d). Entrou pela **18.5** — verificação antes de construção —, e não havia construção com que concorrer: a fila de página de consulta segue **vazia**, relida no dado nesta passada, e o único gatilho que a destrava sem gesto do Raphael é de calendário (11/12, a scooter elétrica pela 30.9).
