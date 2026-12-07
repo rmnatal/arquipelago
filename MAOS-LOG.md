@@ -12779,3 +12779,87 @@ git status --porcelain
 ```
 
 A unica mudanca deste segundo commit e esta secao, no fim deste arquivo.
+
+---
+
+## DISPARO DAS MAOS - 07/12/2026, 14h17 de Brasilia (17h17 UTC)
+
+**Instrucao recebida:** pedido da BUSSOLA cacadora, execucao de 07/12/2026 ~14h de Brasilia. Dois arquivos, ambos
+dentro de `bussola/`: acrescentar 20 linhas ao fim da tabela de `bussola/cacados.md` e criar
+`bussola/medicoes/volume-cacada-2026-12-07.md` verbatim. Mensagem de commit dada pela instrucao:
+"Bussola cacadora - 07/12/2026". Sem ficha e sem `fila.md` nesta execucao.
+
+**Checagem de assunto:** APROVADA. Bussola, cacada de nichos, volumes de palavra-chave, painel de afiliado da
+Shopee, pasta `bussola/` — assunto do Arquipelago. Nada de outro projeto na instrucao.
+
+**Rastro antes do commit do trabalho:**
+
+```
+git status --porcelain
+M  bussola/cacados.md
+A  bussola/medicoes/volume-cacada-2026-12-07.md
+```
+
+```
+git diff --cached --stat
+ bussola/cacados.md                           | 20 ++++++++++++++++++++
+ bussola/medicoes/volume-cacada-2026-12-07.md | 20 ++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+```
+
+**Hash que foi ao `main`:**
+
+```
+97f7d0418bb2dd9dacc3c19d0e335e2366fa1bc3  Bussola cacadora - 07/12/2026
+```
+
+```
+git push origin HEAD:main
+To https://github.com/rmnatal/arquipelago
+   023ac5a..97f7d04  HEAD -> main
+```
+
+```
+git fetch origin main && git log -1 origin/main
+97f7d0418bb2dd9dacc3c19d0e335e2366fa1bc3 Bussola cacadora - 07/12/2026
+```
+
+Push confirmado em `origin/main`. Partiu de `origin/main` em 023ac5a; nao houve recusa, nao houve rebase,
+nao houve force push, nao houve PR.
+
+**Contagem do que mudou, conferida relendo os arquivos DEPOIS de gravar:**
+
+```
+grep -c '^| 07/12/2026 '  em bussola/cacados.md                    ->  20  (tinha de ser 20)
+wc -l bussola/cacados.md                                           ->  303 (eram 283)
+wc -l bussola/medicoes/volume-cacada-2026-12-07.md                 ->  20
+```
+
+```
+sha256sum bussola/cacados.md
+a9117bab847a3b4a8f2dfa3f3d53631d3d89c26c9b0be94a1fb897abeeed89d6  (esperado pela instrucao: igual)
+
+sha256sum bussola/medicoes/volume-cacada-2026-12-07.md
+87d06f581df4dafb521c70398f227bd6a8fff138cbabe8acc97cb38b0c6216a8  (esperado pela instrucao: igual)
+```
+
+Os dois sha256 conferem byte a byte com os que a instrucao mandou esperar, o que prova que nada acima da ultima
+linha da tabela foi alterado e que o arquivo novo entrou verbatim, com quebra de linha no fim.
+
+**Nenhum passo falhou:** os dois sha256 bateram, o commit saiu, o push foi aceito de primeira e o `origin/main`
+mostra o hash. Nao houve erro a registrar.
+
+**O que NAO foi tocado:** nenhum arquivo fora dos dois nomeados (mais este log, que e a excecao obrigatoria),
+nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado, nenhum bloco de fila executado,
+nenhum Sync acionado, nada publicado, nenhum `publicar: true`, nenhum site verificado, nenhuma conta criada,
+nenhuma reformatacao nem "melhoria" no texto recebido — as 20 linhas e o arquivo novo entraram byte a byte como
+vieram. Nenhum segredo e nenhum contato pessoal de terceiro escrito aqui.
+
+**Rastro do commit deste log (segundo commit do disparo), conferido antes de commitar:**
+
+```
+git status --porcelain
+ M MAOS-LOG.md
+```
+
+A unica mudanca deste segundo commit e esta secao, no fim deste arquivo.
