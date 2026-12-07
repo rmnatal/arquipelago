@@ -28,14 +28,15 @@ ultima_execucao: 2026-12-07T10:53Z   # O PORTAO DE CADENCIA DESTA ILHA FOI O UNI
                          # contra 1 divergencia de 4,9 por cento em 9 fichas mediveis na
                          # ronda de 04/12. Bancada depois do desembarque: 81 portoes com rede
                          # e 0 falha. A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada
-                         # as 10h16Z e aceita de PRIMEIRA. A reserva foi RENOVADA de fato
-                         # pelo commit do desembarque, as 10h30Z, que e commit de bloco da
-                         # Fundacao na pasta desta ilha — o que a 1.1 mede. A espera do
-                         # desembarque foi o evento do cron: `ultimo` 10:18:13 e o raw ja
-                         # servindo 182, veredito `evento-nao-vencido` da 20.9, esperar e NAO
-                         # reacionar. A revisao 182 entrou as 10:39:48, com 9 aplicados e 9
-                         # linhas dizendo `ok` uma por uma, sem uma rodada de Sync desperdicada.
+executando_desde: 2026-12-07T13:17Z   # RESERVA desta execucao da Fundacao (passo 5 da
+                         # secao 1), escrita ANTES de qualquer trabalho. A ilha estava livre:
+                         # `executando_desde: null` no cabecalho e ultimo commit de bloco da
+                         # Fundacao nesta pasta as 10h55Z, duas horas e vinte atras, muito fora
+                         # da janela de 40 minutos da 1.1. Foco: `foco.md` nomeia a rodametria
+                         # desde 27/10/2026, entao nao houve escolha de ilha a fazer (1.2).
+                         # REDE CONFERIDA ANTES DA RESERVA, pela 20.2: home em 200 e
+                         # `/wp-json/rodametria/v1/status` em 200, as duas com quebra de cache
+                         # as 13h17Z, com revisao 182 = manifest 182.
 rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada:
                              # `rodametria.com.br/` em 200 e
                              # `/wp-json/rodametria/v1/status` em 200, as duas com quebra de
