@@ -12518,3 +12518,79 @@ nenhuma conta criada; nenhum arquivo reformatado, nenhuma linha acrescentada que
 nenhuma secao anterior deste log apagada, reescrita ou resumida. Nenhum valor de segredo e nenhum contato pessoal
 de terceiro escrito aqui nem no arquivo novo — o relatorio cita a EXISTENCIA do e-mail da artesa em arquivos
 versionados (herdado 46) sem escrever o endereco, e foi assim que veio.
+
+---
+
+## Disparo de 07/12/2026, 05h32 de Brasilia (08h32 UTC) — ERRATA do PENTE FINO de 07/12/2026, uma substituicao de linha
+
+**Assunto:** PROJETO ARQUIPELAGO — errata dentro do proprio relatorio `AUDITORIA-PENTE-FINO-2026-12-07.md`.
+Passou a checagem de assunto: e arquivo do Arquipelago, na raiz deste repositorio.
+
+**O que a instrucao pediu:** substituir UMA linha inteira por outra, em UM arquivo so — a ultima linha da tabela
+de herdados, a unica que comeca com `| 50 | ` e a unica que continha a cadeia `13 blocos de prosa`. A linha nova
+troca a estimativa **13** pela contagem **9**, diz com que `awk` foi contada, e registra a errata como classe 6
+(estimativa com cara de medicao) aplicada a propria auditoria.
+
+**Nota de contexto, porque muda a leitura deste log:** esta mesma instrucao foi disparada as 05h28 de Brasilia e
+RECUSADA, corretamente, porque naquele minuto o arquivo ainda nao estava no `main`. Ele entrou as 05h30, no commit
+`95c826e` (secao anterior deste log). Neste disparo o arquivo existia e foi conferido antes de qualquer edicao.
+
+**`git status --porcelain` depois de aplicar a mudanca e antes do commit:**
+
+```
+ M AUDITORIA-PENTE-FINO-2026-12-07.md
+```
+
+**`git status --porcelain` depois do commit (limpo, nada pendente):**
+
+```
+(vazio)
+```
+
+**`git diff --stat` do commit:**
+
+```
+ AUDITORIA-PENTE-FINO-2026-12-07.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--numstat:  1  1  AUDITORIA-PENTE-FINO-2026-12-07.md
+```
+
+**Hash do commit que foi ao `main`:**
+
+```
+d5833d4eb7079903eeb0f7766e543f2ece79b144
+pente fino: errata do proprio relatorio, o numero de blocos de prosa do painel era estimativa
+origin/main confirmado por git fetch + git log -1 origin/main: aponta para d5833d4.
+```
+
+**Contagem do que mudou, conferida RELENDO o arquivo DEPOIS de gravar e nao pelo que eu achei que escrevi:**
+
+```
+AUDITORIA-PENTE-FINO-2026-12-07.md:  346 linhas, 33.995 bytes, md5 e940ea97fe392e0f0f2d8ab5339eb19b
+                                     antes: 346 linhas, 33.481 bytes, md5 1fc903283ce117aa4a4718cfc25c3401
+                                     mesmo numero de linhas (1 trocada por 1), +514 bytes.
+Linha trocada:  267, a unica que comeca com '| 50 | '. 890 caracteres, linha unica, nao quebrada.
+Cadeia '13 blocos de prosa':  0 ocorrencias no arquivo.
+Cadeia '9 blocos de prosa':   1 ocorrencia no arquivo.
+Nenhuma outra linha do arquivo tocada, tabela nao reformatada, nenhum outro arquivo alterado neste commit.
+```
+
+**Confirmacao por clone novo do `main`, nao pela copia de trabalho:**
+
+```
+git clone --depth 1 --branch main https://github.com/rmnatal/arquipelago
+HEAD do clone:  d5833d4eb7079903eeb0f7766e543f2ece79b144
+grep -c '13 blocos de prosa' AUDITORIA-PENTE-FINO-2026-12-07.md  ->  0
+grep -c '9 blocos de prosa'  AUDITORIA-PENTE-FINO-2026-12-07.md  ->  1
+```
+
+**NENHUM PASSO FALHOU.** Parti de `origin/main` real (`6d1520e`) com `git checkout -B trabalho origin/main`;
+primeiro push aceito (`6d1520e..d5833d4  HEAD -> main`); sem rebase, sem retry, sem PR, sem force push.
+
+**O que NAO foi tocado, de proposito:** nenhum arquivo alem do `AUDITORIA-PENTE-FINO-2026-12-07.md` e deste log.
+O texto da linha nova entrou verbatim como veio na instrucao: nao corrigi numero, acento, pontuacao nem formato,
+e nao acrescentei uma linha sequer. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de
+estado, nenhum bloco de fila de ilha nenhuma; nada publicado, nenhum `publicar: true`, nenhum Sync acionado,
+nenhum site verificado, nenhuma conta criada; nenhuma secao anterior deste log apagada, reescrita ou resumida.
+Nenhum valor de segredo e nenhum contato pessoal de terceiro escrito aqui nem no arquivo editado.
