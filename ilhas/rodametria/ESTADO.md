@@ -28,7 +28,7 @@ ultima_execucao: 2026-12-04T20:04Z   # A PARTE DESTA ILHA DO DESPACHO DA CAIXA F
                          # seguidas (307 e 47 falhas contra a revisao 179, antes); bancada 73
                          # sem rede e 81 com rede, 0 falha nas duas. A HORA SAIU do `date -u`
                          # na MESMA linha que a grava.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1).
+executando_desde: 2026-12-07T10:16Z   # RESERVA desta execucao da Fundacao (passo 5 da secao 1), gravada com `date -u` na mesma linha de comando. Ilha EM FOCO TOTAL pela 1.2 desde 27/10/2026.
                          # Reservada as 19h17Z, aceita de PRIMEIRA. A reserva NAO precisou de
                          # renovacao pela 1.1 dentro dos primeiros 40 minutos e o commit do
                          # desembarque, as 19h25Z, a renovou de fato: ele e commit de bloco
