@@ -12366,3 +12366,71 @@ PAINEL.md:      76 linhas, 13.782 bytes; primeira linha "# PAINEL DO ARQUIPÉLAG
 **NENHUM PASSO FALHOU, e nenhuma das quatro mudanças falhou.** Primeiro push aceito; sem rebase, sem retry, sem PR, sem force push. As quatro âncoras (a linha do despacho de 02/12 no `PROMPT.md`, o `|---|---|---|---|` do `consertos.md`, a `ultima_ronda:` do `ESTADO.md`) foram todas conferidas como de ocorrência única antes de gravar.
 
 **O que NÃO foi tocado, de propósito:** nenhum arquivo além dos quatro nomeados e deste log; no `ESTADO.md`, nenhum campo além da `ultima_ronda:` — nem `ultima_execucao`, nem `executando_desde`, nem `urls_publicadas`, nem `bloco_atual`; nenhuma reserva de ilha, nenhum cabeçalho de estado que a instrução não mandou tocar; nenhum bloco de fila de ilha nenhuma; nada publicado, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada; nenhum arquivo reformatado, nenhuma linha acrescentada que não estivesse na instrução, nenhuma seção anterior deste log apagada, reescrita ou resumida.
+
+---
+
+## 07/12/2026, 05h25 de Brasília (08h25 UTC) — PENTE FINO de 07/12/2026, disparo 1 de 2 (a CORREÇÃO): ponteiro novo na seção 20.12 do `ARQUIPELAGO.md`, UMA inserção em UM arquivo, aplicada e no `main`
+
+**Por que veio pelas MÃOS:** o `git push origin HEAD:main` da própria sessão agendada do Pente Fino foi recusado pelo proxy de git com `rmnatal/arquipelago is not in this session's authorized repository set` (HTTP 403), e a mensagem do proxy manda não repetir a tentativa. Segunda semana seguida pela mesma causa.
+
+**Assunto conferido ANTES do `git fetch`:** PROJETO ARQUIPÉLAGO — auditoria de coerência do `ARQUIPELAGO.md`, o contrato do Arquipélago. Dentro do escopo deste repositório. Nenhum dado pessoal de terceiros na instrução, nada deixado de fora.
+
+**Operação:** INSERÇÃO pura na seção `20.12`. Nada apagado, nada reescrito, nenhum outro arquivo tocado além deste log. Ponto de inserção: logo depois da linha 879 (`**E O PORTÃO QUE PEGA É O QUE JÁ EXISTE:** ...`), com uma linha em branco antes e uma depois do bloco; imediatamente abaixo ficou a linha `20.13 **A CONTAGEM TOTAL DE AFIRMAÇÕES DE UM PORTÃO NÃO É RÉGUA DE REGRESSÃO`, que era a confirmação de lugar certo pedida na instrução.
+
+**`git status --porcelain` (antes do `git add`, com o trabalho já aplicado):**
+
+```
+ M ARQUIPELAGO.md
+```
+
+**`git diff --stat` (antes do `git add`):**
+
+```
+ ARQUIPELAGO.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+```
+
+**`git show --numstat` do commit:**
+
+```
+9	0	ARQUIPELAGO.md
+```
+
+**Hash do commit que foi ao `main`:**
+
+```
+07bad3ca7bf89d934e2381d10200cee77eef9bf7
+pente fino: auditoria de coerencia do contrato
+```
+
+**`git log -1 origin/main` depois de `git fetch origin main` — o commit É o meu, push confirmado em `origin/main`:**
+
+```
+07bad3ca7bf89d934e2381d10200cee77eef9bf7 pente fino: auditoria de coerencia do contrato
+```
+
+**Confirmação por CLONE NOVO do `main` (`git clone --depth 1 --branch main`), como a instrução mandou:**
+
+```
+HEAD do clone:  07bad3ca7bf89d934e2381d10200cee77eef9bf7 pente fino: auditoria de coerencia do contrato
+ocorrências de '> **PONTEIRO DO PENTE FINO, 07/12/2026' em ARQUIPELAGO.md:  1
+ARQUIPELAGO.md no clone:  1900 linhas
+```
+
+**Contagem do que mudou, conferida RELENDO o arquivo DEPOIS de gravar e não pelo que eu achei que escrevi:**
+
+```
+ARQUIPELAGO.md:  1900 linhas no total (eram 1891), 401.615 bytes — 9 linhas inseridas, 0 removidas,
+                 que é exatamente o numstat: 8 linhas do bloco (todas começando com '>') + 1 linha em branco.
+                 1 ocorrência de '> **PONTEIRO DO PENTE FINO, 07/12/2026'.
+                 Linha 879: a âncora '**E O PORTÃO QUE PEGA É O QUE JÁ EXISTE:' (1 ocorrência, não tocada).
+                 Linha 880: em branco.
+                 Linhas 881-888: as 8 linhas do bloco inserido, verbatim.
+                 Linha 889: em branco.
+                 Linha 890: '20.13 **A CONTAGEM TOTAL DE AFIRMAÇÕES DE UM PORTÃO NÃO É RÉGUA DE REGRESSÃO...'
+                 Nenhuma linha fora dessa faixa mudou (0 remoções no numstat).
+```
+
+**NENHUM PASSO FALHOU.** Parti de `origin/main` real (`97e3186`) com `git checkout -B trabalho origin/main`; primeiro push aceito (`97e3186..07bad3c  HEAD -> main`); sem rebase, sem retry, sem PR, sem force push.
+
+**O que NÃO foi tocado, de propósito:** nenhum arquivo além do `ARQUIPELAGO.md` e deste log — e, em particular, NENHUM arquivo de ilha, embora o ponteiro novo nomeie quatro `dados/*.json` da robometria sem `gerado_por` e os 8 geradores dela sem `--conferir`: o conserto é de quem reservar a robometria (27.2 e §3), e o ponteiro só o deixa nomeado para não ser redescoberto. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila de ilha nenhuma; nada publicado, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada; nenhum arquivo reformatado, nenhuma linha acrescentada que não estivesse na instrução, nenhuma seção anterior deste log apagada, reescrita ou resumida.
