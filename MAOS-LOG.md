@@ -12673,3 +12673,109 @@ git diff --stat
 
 A unica mudanca deste disparo e esta secao, no fim deste arquivo. O hash do commit que levou esta secao ao `main`
 sai na resposta do disparo e e o `HEAD` do `main` logo acima de `2d1d490`.
+
+---
+
+## Disparo de 2026-12-07, 12h28 BRT (15h28Z) — gravacao da RONDA DIARIA TECNICA da Sentinela de 07/12/2026 (ilha da ronda: rodametria), 7 edicoes em 6 arquivos
+
+**Assunto conferido ANTES do `git fetch`:** Arquipelago. A instrucao mexe em `ilhas/rodametria/ESTADO.md`,
+`ilhas/rodametria/dados/consertos.md`, `ilhas/rodametria/PROMPT.md`, `ilhas/robometria/PROMPT.md`,
+`ilhas/aquametria/PROMPT.md`, `ilhas/clubedomosaico/PROMPT.md` e `dados/PAINEL.md` — ilhas, Sentinela e painel do
+Arquipelago, nada de outro projeto. Nenhum contato pessoal de terceiro no texto recebido, logo nada foi omitido.
+
+**As 7 ancoras foram conferidas uma por uma ANTES de qualquer escrita, todas encontradas exatamente como vieram
+escritas e todas unicas no arquivo (`grep -cF` = 1 em cada):**
+
+```
+ed1  ilhas/rodametria/ESTADO.md            linha  18   (substituicao da linha inteira)
+ed2  ilhas/rodametria/dados/consertos.md   linha   6   (insercao depois do separador; linha seguinte era "| 2026-12-04 |")
+ed3  ilhas/rodametria/PROMPT.md            linha  68   (insercao antes da ancora)
+ed4  ilhas/robometria/PROMPT.md            linha  48   (insercao antes da ancora)
+ed5  ilhas/aquametria/PROMPT.md            linha 100   (insercao antes da ancora)
+ed6  ilhas/clubedomosaico/PROMPT.md        linha 224   (insercao antes da ancora)
+ed7  dados/PAINEL.md                       arquivo inteiro substituido
+```
+
+**`git status --porcelain`, conferido antes do commit do trabalho:**
+
+```
+ M dados/PAINEL.md
+ M ilhas/aquametria/PROMPT.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+**`git diff --stat`, conferido antes do commit do trabalho:**
+
+```
+ dados/PAINEL.md                     | 81 ++++++++++++++++++++-----------------
+ ilhas/aquametria/PROMPT.md          | 12 ++++++
+ ilhas/clubedomosaico/PROMPT.md      |  9 +++++
+ ilhas/robometria/PROMPT.md          | 12 ++++++
+ ilhas/rodametria/ESTADO.md          |  2 +-
+ ilhas/rodametria/PROMPT.md          | 17 ++++++++
+ ilhas/rodametria/dados/consertos.md |  1 +
+ 7 files changed, 95 insertions(+), 39 deletions(-)
+```
+
+**Hash completo do commit que foi ao `main` (push direto, sem recusa, sem rebase, sem force, sem PR):**
+
+```
+b602c7f30c3a4ff1a8477a1b61338aae53a264df
+```
+
+```
+git push origin HEAD:main
+   4512229..b602c7f  HEAD -> main
+
+git fetch origin main && git log -1 origin/main
+b602c7f30c3a4ff1a8477a1b61338aae53a264df
+2026-12-07 15:28:00 +0000
+```
+
+**Contagem do que mudou, conferida RELENDO os sete arquivos DO `main` DEPOIS do push
+(`git show origin/main:<arquivo>`), e nao pela copia de trabalho nem pela memoria:**
+
+```
+arquivo                                linhas    bytes
+ilhas/rodametria/ESTADO.md                157   16.202
+ilhas/rodametria/dados/consertos.md        28   63.030
+ilhas/rodametria/PROMPT.md              2.286  357.755
+ilhas/robometria/PROMPT.md              2.058  327.506
+ilhas/aquametria/PROMPT.md                875  206.481
+ilhas/clubedomosaico/PROMPT.md          3.657  403.672
+dados/PAINEL.md                            81   15.370
+
+grep -cF 'ultima_ronda: 2026-12-07T15:19Z'  em ESTADO.md            ->  1   (tinha de ser 1)
+grep -cF 'ultima_ronda: 2026-12-04T15:42Z'  em ESTADO.md            ->  0   (tinha de ser 0)
+grep -cE '^\| 2026-12-07 \|'  em consertos.md                       ->  1   (tinha de ser 1)
+grep -cE '^\| 2026-12-04 \|'  em consertos.md                       ->  1   (linha antiga intacta)
+grep -cF '## DESPACHO DA SENTINELA - 2026-12-07'  rodametria        ->  1
+grep -cF '## DESPACHO DA SENTINELA - 2026-12-07'  robometria        ->  1
+grep -cF '## DESPACHO DA SENTINELA - 2026-12-07'  aquametria        ->  1
+grep -cF '## DESPACHO DA SENTINELA - 2026-12-07'  clubedomosaico    ->  1
+primeira linha de dados/PAINEL.md                                   ->  '# PAINEL DO ARQUIPELAGO'
+grep -cF 'Instantaneo de 2026-12-07, 15h2xZ'  em dados/PAINEL.md    ->  1   (tinha de ser 1)
+```
+
+**Nenhum passo falhou:** as sete ancoras bateram, o commit saiu, o push foi aceito de primeira e o `origin/main`
+mostra o hash. Nao houve erro a registrar.
+
+**O que NAO foi tocado:** nenhum arquivo fora dos seis nomeados (mais este log, que e a excecao obrigatoria),
+nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado alem da linha `ultima_ronda` que a
+edicao 1 mandou trocar, nenhum bloco de fila executado, nenhum Sync acionado, nada publicado, nenhum
+`publicar: true`, nenhum site verificado, nenhuma conta criada, nenhuma reformatacao nem "melhoria" no texto
+recebido — o texto das sete edicoes entrou byte a byte como veio. Nenhum segredo e nenhum contato pessoal de
+terceiro escrito aqui.
+
+**Rastro do commit deste log (segundo commit do disparo), conferido antes de commitar:**
+
+```
+git status --porcelain
+ M MAOS-LOG.md
+```
+
+A unica mudanca deste segundo commit e esta secao, no fim deste arquivo.
