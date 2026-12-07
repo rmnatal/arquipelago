@@ -118,7 +118,7 @@
    do primeiro cartao comecava por `11.11`. A regra mora no coletor; o que muda
    aqui e a frase: sem ela a conta do leitor nao fecha com o tamanho da tabela. */
 if ( ! defined( 'RODAMETRIA_PRODUTO_VERSAO' ) ) {
-	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.24.0' );
+	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.25.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -1963,10 +1963,58 @@ function rdm_produto_mae_html() {
 		$html .= '</dl>';
 	}
 
-	$calc = rodametria_casca_link( 'autonomia-patinete-eletrico',
+	/* AS TRES CONTAS, UMA POR NUMERO — 07/12/2026.
+	   Este paragrafo dava UMA conta, a de bateria, e as telhas acima sao TRES:
+	   potencia e velocidade, watt-hora, carga maxima. Medido no ar as 19h2xZ de
+	   07/12/2026, no `<main>` servido desta pagina: 7 links de miolo, e
+	   `/peso-maximo-patinete-eletrico/` nao estava entre eles — a secao de NIVEL
+	   1 do silo de compra servia ZERO link, de qualquer tipo, para a ferramenta
+	   que responde a terceira telha, enquanto a telha dela termina dizendo *"a
+	   pagina de cada familia diz, linha por linha, qual titulo declarou e qual
+	   nao"*. A telha da potencia tem o mesmo problema com a F1: ela nomeia a
+	   categoria legal — a pergunta que a home responde — e o unico link para a
+	   home nesta pagina era o `Inicio` do breadcrumb, que e navegacao e nao
+	   ancora editorial.
+	   A 16.4(d) manda ferramenta e texto que a explica se linkarem NO CORPO, e as
+	   tres telhas sao, uma a uma, as tres ferramentas desta ilha. Os rotulos sao
+	   a pergunta na lingua de quem pilota, como o VOZ.md manda, e nao a consulta
+	   de produto — a ancora na consulta e da listagem de filhas (16.4a), que fica
+	   acima e nao se toca. Cada link degrada calado se a pagina dele nao estiver
+	   no ar. */
+	$contas = array();
+	/* A ANCORA DA F1 PROMETE PLACA E REGISTRO, E NUNCA CNH — e o portao
+	   `teste-afirmacao-de-tela.py` reprovou a primeira versao desta linha, que
+	   dizia *"se esse eletrico precisa de CNH e placa"*, na mesma passada em que
+	   ela foi escrita. Ele estava certo: a resolucao que a F1 le decide
+	   categoria, placa, registro, licenciamento e capacete, e NAO tem artigo
+	   nenhum sobre habilitacao — quem decide isso e o Codigo de Transito, que
+	   esta ilha ainda nao leu na fonte. Ancora e promessa: prometer CNH aqui
+	   seria mandar a pessoa para a pagina que recusa justamente essa resposta. */
+	$c_f1 = rodametria_casca_link( 'inicio', 'se esse elétrico precisa de placa e registro' );
+	if ( '' !== $c_f1 ) {
+		$contas[] = $c_f1;
+	}
+	$c_f2 = rodametria_casca_link( 'autonomia-patinete-eletrico',
 		'quantos km o elétrico faz de verdade' );
-	if ( '' !== $calc ) {
-		$html .= '<p>Antes de fechar a compra, faça a conta de bateria: ' . $calc . '.</p>';
+	if ( '' !== $c_f2 ) {
+		$contas[] = $c_f2;
+	}
+	$c_f3 = rodametria_casca_link( 'peso-maximo-patinete-eletrico',
+		'se o modelo aguenta você e a mochila' );
+	if ( '' !== $c_f3 ) {
+		$contas[] = $c_f3;
+	}
+	if ( $contas ) {
+		/* A FRASE ACOMPANHA A CONTAGEM, nunca afirma tres de cabeca: se uma das
+		   paginas sair do ar o link dela nao sai, e texto que diz "as tres contas"
+		   com duas na lista e o numero de tela digitado — a cicatriz mais cobrada
+		   desta ilha. */
+		$abertura = ( 1 === count( $contas ) )
+			? 'Antes de fechar a compra, faça a conta: '
+			: 'Antes de fechar a compra, faça as contas: ';
+		$ult  = array_pop( $contas );
+		$lista = $contas ? implode( ', ', $contas ) . ' e ' . $ult : $ult;
+		$html .= '<p>' . $abertura . $lista . '.</p>';
 	}
 
 	if ( ! empty( $mae['como_sabemos'] ) ) {

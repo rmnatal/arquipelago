@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.43.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.44.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -4149,6 +4149,50 @@ function rodametria_casca_home_html() {
 			. ' na conta de autonomia.</p>';
 		$html .= '<p>O que ainda falta está dito em cada página, com a causa: é assim que a gente '
 			. 'separa “não sabemos” de “não existe”.</p>';
+	}
+
+	/* A MALHA DE SINONIMO NA HOME — 07/12/2026, E ELA E A TERCEIRA METADE DE UM
+	   CONSERTO QUE NASCEU PELA METADE EM 24/11.
+
+	   O DEFEITO, MEDIDO NO AR HOJE as 19h2xZ, no HTML servido das 12 URLs e
+	   dentro do `<main>`: a HOME servia CINCO links de miolo — a ancora
+	   `#comprar`, um link de afiliado, o arquivo oficial da resolucao no gov.br,
+	   e as duas outras ferramentas — e ZERO para o silo comercial. As tres
+	   paginas de produto desta ilha (`patinete eletrico` 246 mil buscas/mes,
+	   `bicicleta eletrica` 673 mil, `moto eletrica` 823 mil) alcancavam a home
+	   somente pelo RODAPE, que a casca serve em TODA pagina e que a 16.9(b)
+	   mantem fora da conta de entrada por isso mesmo.
+
+	   E A 30.6 PEDE EXATAMENTE O CONTRARIO, na ultima oracao: *"a home destaca as
+	   de maior intencao de compra"*. A home e a pagina mais forte desta ilha na
+	   propria conta de entrada de miolo — 7 links, de 6 paginas, o maior numero
+	   das 12 — e era a unica que nao passava nada para o que vende.
+
+	   POR QUE ISTO NAO E BLOCO NOVO E NEM CODIGO NOVO: a funcao
+	   `rodametria_casca_malha_de_sinonimo()` nasceu em 24/11/2026 e esta chamada
+	   e a MESMA que a F2 e a F3 ja fazem, no MESMO lugar do corpo. O comentario
+	   que a criou diz, com todas as letras, que mediu *"as SETE URLs que servem
+	   miolo"* e nomeia `/autonomia-patinete-eletrico/` e
+	   `/peso-maximo-patinete-eletrico/` como as duas que serviam zero link de
+	   miolo para as filhas — a home e a TERCEIRA ferramenta desta ilha, estava no
+	   mesmo estado, e ficou de fora sem que nenhuma linha dissesse por que.
+	   Omissao, nao decisao: o argumento daquele comentario (*"o link daqui e o
+	   PRIMEIRO link de miolo daquela pagina para aquela casa: nada e trocado e
+	   nada e repetido"*) vale aqui com a mesma forca, porque aqui tambem era
+	   zero.
+
+	   POR QUE NA CASCA E NAO NO SNIPPET DA F1, e a 32.6-b nao e quebrada: quem
+	   monta o corpo da home e esta funcao, nao `rodametria-f1.php` — a F1 se
+	   pendura na primeira tela por filtro. A casca nao esta crescendo por causa
+	   de uma ferramenta nova; ela esta chamando, na pagina que ela mesma monta,
+	   funcao que ja e dela desde 24/11.
+
+	   E ELE ENTRA NO FIM DO MIOLO, depois de "O que a gente ja mediu", pela
+	   mesma razao escrita na F2: custa ZERO pixel acima da dobra e nao disputa a
+	   primeira tela com a ferramenta (32.1 e 32.5). Degrada calada sem o snippet
+	   de produto carregado. */
+	if ( function_exists( 'rodametria_casca_malha_de_sinonimo' ) ) {
+		$html .= rodametria_casca_malha_de_sinonimo();
 	}
 
 	$html .= '</div>';
