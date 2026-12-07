@@ -96,15 +96,34 @@ def quarentena_real():
 
 
 class ApiDeMentira(object):
-    """Devolve, por chave, as ofertas que o mundo daquele teste declara."""
+    """Devolve, por chave, as ofertas que o mundo daquele teste declara.
 
-    def __init__(self, por_chave):
+    A JANELA DE PAGINAS DO COLETOR ENTRA AQUI (07/12/2026), e ela entra com a
+    assinatura CERTA: `buscar(chave, quantos, pagina)`. Esta classe nasceu com
+    `buscar(self, chave, quantos=20)` e, no dia em que o coletor passou a pedir
+    `pagina=`, o `except Exception` de `ler_a_janela` transformou o `TypeError`
+    em "a pagina falhou" — este portao foi quem pegou, e o conserto esta nos
+    dois lados: o coletor deixou de engolir erro de codigo e a mentira aqui
+    passou a falar a lingua do coletor.
+
+    O MUNDO DE CADA CHAVE E UMA LISTA, E ELA E A PAGINA 1. As paginas seguintes
+    saem de `paginas_extra`, por chave — assim os mundos antigos continuam
+    valendo palavra por palavra (pagina 1 com tudo, 2 vazia, janela encerrada) e
+    o mundo novo pode pedir uma segunda pagina quando quiser medi-la.
+    """
+
+    def __init__(self, por_chave, paginas_extra=None):
         self.por_chave = por_chave
+        self.paginas_extra = paginas_extra or {}
         self.chaves_pedidas = []
+        self.paginas_pedidas = []
 
-    def buscar(self, chave, quantos=20):
-        self.chaves_pedidas.append(chave)
-        return list(self.por_chave.get(chave, []))
+    def buscar(self, chave, quantos=20, pagina=1):
+        self.paginas_pedidas.append((chave, pagina))
+        if pagina == 1:
+            self.chaves_pedidas.append(chave)
+            return list(self.por_chave.get(chave, []))
+        return list((self.paginas_extra.get(chave) or {}).get(pagina, []))
 
 
 def oferta(item_id, titulo, preco, shop_id=1):
@@ -138,10 +157,10 @@ T3 = 'Moto Elétrica Adulto Gama 1500W 60V 24Ah Freio a Disco'
 T4 = 'Moto Elétrica Adulto Delta 800W 48V 12Ah Urbana'
 
 
-def rodar(por_chave, bloco_antigo, com_link=False):
+def rodar(por_chave, bloco_antigo, com_link=False, paginas_extra=None):
     familia, escada = familia_da_moto()
     c = {'id': 'moto-eletrica', 'familia': familia, 'escada_de_chaves': escada}
-    api = ApiDeMentira(por_chave)
+    api = ApiDeMentira(por_chave, paginas_extra)
     # `time.sleep` da PAUSA nao serve a um portao sem rede: zero aqui e o que
     # faz a bateria caber em segundos.
     pausa = col.PAUSA
@@ -334,6 +353,63 @@ def main():
             'TRAVA: o resumo tem de CONTAR os dois que sobraram — e o numero que '
             'diz de quanto a consulta esta longe —, e diz %r'
             % bloco5['resumo']['ofertas_que_servem'])
+
+    # -----------------------------------------------------------------------
+    # MUNDO 6 — A JANELA DA CHAVE (07/12/2026): O TERCEIRO ANUNCIO ESTA NA
+    # PAGINA 2, E ANTES DESTE DIA A ESCADA DESCIA SEM NUNCA O TER VISTO.
+    #
+    # E a DISCORDANCIA que prova a mudanca, no lugar onde ela decide: com a
+    # janela em UMA pagina este mundo da 2 que entram, nao alcanca o piso e a
+    # escada DESCE para o degrau 2 — a mesma conta do mundo 1. Com a janela em
+    # tres, o degrau 1 chega a 3 e a escada PARA nele, que e a chave mais
+    # especifica e a que a consulta merece. O custo de ler uma pagina so estava
+    # medido no ar em 07/12/2026: o teto de preco publicado da bicicleta
+    # eletrica valia 18% do teto da propria chave.
+    # -----------------------------------------------------------------------
+    m6 = {
+        d1: [oferta(601, T1, 1000.0, shop_id=61),
+             oferta(602, T2, 2000.0, shop_id=62)],
+        d2: [oferta(701, T1, 1100.0, shop_id=71),
+             oferta(702, T2, 2100.0, shop_id=72),
+             oferta(703, T3, 3100.0, shop_id=73)],
+    }
+    extra6 = {d1: {2: [oferta(603, T3, 3000.0, shop_id=63),
+                       # A MESMA OFERTA DA PAGINA 1 DE VOLTA NA 2: a loja
+                       # reordena entre chamadas, e contar duas vezes inflaria
+                       # `ofertas_lidas` e a faixa. Ela nao entra de novo.
+                       oferta(601, T1, 1000.0, shop_id=61)]}}
+    colhido6, api6 = rodar(m6, {}, paginas_extra=extra6)
+    e6 = colhido6['escada_medida'][0]
+    afirmar(e6['ofertas_lidas'] == 3,
+            'mundo 6: a janela le 2 na pagina 1 e 1 NOVA na pagina 2, e a '
+            'repetida nao conta duas vezes: esperado 3 lidas, deu %r'
+            % e6['ofertas_lidas'])
+    afirmar(e6['ofertas_que_entram'] == 3,
+            'mundo 6: com a pagina 2 lida o degrau 1 chega ao piso de 3; '
+            'entram %r' % e6.get('ofertas_que_entram'))
+    afirmar(e6['alcancou_o_piso'] is True,
+            'mundo 6: o degrau 1 alcanca o piso e diz %r' % e6['alcancou_o_piso'])
+    afirmar(colhido6['degrau_escolhido'] == 1,
+            'mundo 6: a escada tem de PARAR no degrau 1, e parou em %r — com a '
+            'janela de uma pagina ela desceria, que e o defeito que a janela '
+            'conserta' % colhido6.get('degrau_escolhido'))
+    # `paginas_lidas` CONTA CHAMADA QUE RESPONDEU, inclusive a que respondeu
+    # VAZIO — e aqui sao tres: a 1 com duas ofertas, a 2 com uma nova, e a 3
+    # vazia, que e quem encerra a janela. Contar 2 aqui seria contar "paginas
+    # com conteudo" com o nome de "paginas lidas", e a ronda que comparasse duas
+    # coletas leria catalogo onde houve fim de catalogo.
+    afirmar(e6['paginas_lidas'] == 3,
+            'mundo 6: a procedencia tem de dizer quantas chamadas responderam, '
+            'e a vazia responde: esperado 3, diz %r' % e6.get('paginas_lidas'))
+    afirmar(e6['paginas_que_falharam'] == [],
+            'mundo 6: nenhuma pagina falhou neste mundo, e a procedencia diz %r'
+            % (e6.get('paginas_que_falharam'),))
+    afirmar((d1, 2) in api6.paginas_pedidas,
+            'mundo 6: a pagina 2 do degrau 1 nem foi PEDIDA — a janela nao esta '
+            'sendo usada, e as afirmacoes acima passariam por outro motivo')
+    afirmar(not any(p == (d2, 1) for p in api6.paginas_pedidas),
+            'mundo 6: a escada parou no degrau 1 e NAO pode ter pedido o degrau '
+            '2; pediu %r' % (api6.paginas_pedidas,))
 
     # MUNDO 5-b — O EMPATE: dois degraus entregando o mesmo numero. Fica o mais
     # ESPECIFICO, que e o de cima: a escada foi escrita do mais estreito para o

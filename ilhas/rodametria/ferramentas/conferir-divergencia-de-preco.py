@@ -82,7 +82,8 @@ metrica de clique do Raphael; aqui nao se clica em nada, se consulta a API.
 
 O QUE O PORTAO NAO SABE, E ELE DIZ EM VEZ DE APROVAR
 ====================================================
-A releitura por chave devolve as 20 primeiras ofertas daquela palavra. Anuncio
+A releitura por chave devolve a JANELA do coletor — hoje tres paginas de 20, e o
+numero e PEDIDO a `coletar-por-consulta.py`, nunca copiado. Anuncio
 publicado que SAIU dessa janela nao tem preco de hoje por este canal, e isso NAO
 e aprovacao: ele sai como **`nao_relido`**, contado e nomeado no rastro. E se
 NENHUM item for relido, o portao **REPROVA**: portao que nao mediu nada e diz
@@ -120,7 +121,6 @@ SHOPEE_API = os.path.join(REPO, 'ferramentas', 'shopee-api.py')
 # os pagou esta no docstring, no paragrafo "O LIMITE".
 TETO_DIVERGENCIA = 10.0
 AVISO_DIVERGENCIA = 5.0
-QUANTOS_POR_CHAVE = 20
 
 
 # O RECUO DOS ARQUIVOS DE `dados/` SAI DA CONSTANTE DO COLETOR, NUNCA DE UM
@@ -135,6 +135,28 @@ def _recuo_do_banco():
     mod = importlib.util.module_from_spec(espec)
     espec.loader.exec_module(mod)
     return mod.RECUO_DO_BANCO
+
+
+# A JANELA DE RELEITURA E A DO COLETOR, PEDIDA A ELE E NUNCA COPIADA (20.7).
+# ELA ERA UM `20` DIGITADO AQUI, e em 07/12/2026 o coletor passou a ler TRES
+# paginas por chave. Com o numero copiado, este portao releria a primeira pagina
+# e sairia dizendo `nao_relido` em dois tercos dos itens publicados — portao
+# verde-por-ignorancia, que e a familia da 20.8 que o proprio docstring deste
+# arquivo nomeia. Quem decide o tamanho da janela e quem a le na coleta.
+def _janela_do_coletor():
+    """(quantos_por_chamada, paginas, de_onde). Caiu? diz que caiu (20.8)."""
+    caminho = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           'coletar-por-consulta.py')
+    try:
+        espec = importlib.util.spec_from_file_location('coletar_por_consulta_janela', caminho)
+        mod = importlib.util.module_from_spec(espec)
+        espec.loader.exec_module(mod)
+        return (int(mod.QUANTOS), int(mod.JANELA_DE_PAGINAS),
+                'coletar-por-consulta.py (QUANTOS x JANELA_DE_PAGINAS)')
+    except Exception as e:                                 # noqa: BLE001
+        print('  . a janela do coletor nao pudo ser lida (%s): este portao cai '
+              'em 20 x 1 e ESTA DIZENDO que caiu (20.8)' % type(e).__name__)
+        return 20, 1, 'reserva: o coletor nao respondeu'
 
 
 def _modulo(nome, caminho):
@@ -251,16 +273,32 @@ def amostra_publicada():
 
 
 def reler_a_loja(chave):
-    """Os precos de HOJE daquela chave, por `item_id`. Canal (c) do docstring."""
+    """Os precos de HOJE daquela chave, por `item_id`. Canal (c) do docstring.
+
+    A janela e a MESMA do coletor (`_janela_do_coletor`), e nao um numero deste
+    arquivo. Pagina que falha nao mata a releitura: os itens dela ficam sem
+    preco de hoje e saem como `nao_relido`, que e o veredito honesto — o
+    docstring deste portao ja diz que `nao_relido` nao e aprovacao.
+    """
     api = _modulo('shopee_api', SHOPEE_API)
-    ofertas = api.buscar(chave, quantos=QUANTOS_POR_CHAVE)
+    quantos, paginas, _ = _janela_do_coletor()
     precos = {}
-    for o in ofertas:
-        iid = o.get('item_id')
-        preco = o.get('preco_min')
-        if iid is None or preco is None:
+    for pagina in range(1, paginas + 1):
+        try:
+            ofertas = api.buscar(chave, quantos=quantos, pagina=pagina)
+        except Exception as e:                             # noqa: BLE001
+            print('  . releitura de %r: pagina %d falhou (%s) — segue com as que '
+                  'vieram, e o que faltar sai como nao_relido'
+                  % (chave, pagina, type(e).__name__))
             continue
-        precos[int(iid)] = float(preco)
+        if not ofertas:
+            break
+        for o in ofertas:
+            iid = o.get('item_id')
+            preco = o.get('preco_min')
+            if iid is None or preco is None:
+                continue
+            precos.setdefault(int(iid), float(preco))
     return precos
 
 
@@ -404,9 +442,10 @@ def com_rede(gravar):
             print('     !  %s  banco R$ %.2f x loja R$ %.2f  = %+.1f%%  %s'
                   % (l['item_id'], l['preco_banco'], l['preco_loja'],
                      l['divergencia_pct'], l['nome']))
+        _q, _pg, _de = _janela_do_coletor()
         for l in l_nao_relidos(v):
-            print('     ?  %s  nao relido (saiu das %d primeiras da chave)  %s'
-                  % (l['item_id'], QUANTOS_POR_CHAVE, l['nome']))
+            print('     ?  %s  nao relido (saiu das %d primeiras da chave: %d x %d, %s)  %s'
+                  % (l['item_id'], _q * _pg, _q, _pg, _de, l['nome']))
 
     geral = julgar(todos)
     banco = json.load(open(BANCO, encoding='utf-8'))

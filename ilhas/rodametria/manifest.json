@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 182,
+  "revisao": 184,
   "atualizado_em": "2026-12-07",
   "estado": "nascendo",
   "desembarque": {
@@ -186,7 +186,7 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "c33c089beb93543166afd52b443733a9bca25b0cbc0ac41dd26a98187469162b",
+      "sha256": "fe5562fe6617666b865da061e41429b16227bb8caa23b8179772c72864c7cede",
       "mudou_em": "2026-12-07",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
@@ -204,7 +204,7 @@
       "arquivo": "dados/anuncios-por-consulta.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "5ca13d57350df2ba96d34a0dc2f2658f1d21d2a131580b027477d9e3203774f9",
+      "sha256": "47911043b405cd35032d7f8303752bf7b59e92e0ce977963966df1700967f566",
       "mudou_em": "2026-12-07",
       "descricao": "Os anuncios lidos na Shopee, com o veredito da regua de relevancia por anuncio, a escada medida e as fotos com largura e altura lidas no cabecalho do arquivo na CDN."
     },

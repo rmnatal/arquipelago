@@ -54,6 +54,10 @@ E o degrau NAO e escolhido por quem escreve: e medido. Chave que devolve menos
 de tres anuncios que servem nao vira a chave da pagina — a escada desce, e os
 degraus medidos ficam gravados em `escada_medida`, que e procedencia e e o que a
 ronda compara para ver uma palavra-chave morrer sem ninguem avisar.
+
+E CADA DEGRAU LE A JANELA INTEIRA DA CHAVE, nao a primeira pagina dela: ver
+`JANELA_DE_PAGINAS` e `ler_a_janela()`, com a medicao de 07/12/2026 que mostrou
+o teto de preco publicado valendo 18% do teto da propria chave.
 """
 import argparse
 import datetime
@@ -72,6 +76,40 @@ BANCO = os.path.join(RAIZ, 'dados', 'anuncios-por-consulta.json')
 
 SUB_ID_1 = 'rodametria'      # a Shopee recusa sub-id com hifen ou sublinhado
 QUANTOS = 20
+# A JANELA DA CHAVE TEM TRES PAGINAS, E ATE 07/12/2026 ELA TINHA UMA SEM NINGUEM
+# TER ESCRITO ISSO EM LUGAR NENHUM. `QUANTOS = 20` e o teto POR CHAMADA, e a
+# chamada era uma: `api.buscar(chave, quantos=QUANTOS)`, com `pagina` no valor
+# padrao de 1. Ou seja: a faixa, a mediana e as contagens que as paginas desta
+# secao publicam como fato de MERCADO eram fato da PRIMEIRA PAGINA de uma chave,
+# e a escada de degraus nunca teve como saber o que havia na segunda.
+#
+# MEDIDO EM 07/12/2026, em ensaio, com a REGUA DESTA ILHA julgando cada anuncio:
+#
+#   `bicicleta eletrica adulto`  pagina 1:  8 entram, R$ 2.239,99 a R$  2.499,99
+#                                pagina 2: 13 entram, R$ 2.399,00 a R$ 13.999,00
+#                                pagina 3: 12 entram, R$ 2.248,98 a R$ 13.999,00
+#   `patinete eletrico adulto`   pagina 1: 14 entram, R$ 1.297,13 a R$  2.699,00
+#                                pagina 2: 16 entram, R$ 1.799,00 a R$  7.788,99
+#                                pagina 3: 20 entram, R$ 1.799,00 a R$  7.999,00
+#
+# O TETO PUBLICADO DA BICICLETA ERA 18% DO TETO DA PROPRIA CHAVE (R$ 2.499,99
+# contra R$ 13.999,00) e o do patinete era 34% (R$ 2.699,00 contra R$ 7.999,00).
+# A pagina dizia, na primeira linha que o visitante le, "A bicicleta eletrica de
+# adulto a venda hoje custa de R$ 2.239,99 a R$ 2.499,99" — verdade sobre os
+# oito anuncios que ela conferiu, e um numero que o visitante le como o preco da
+# coisa. E a mesma familia que esta ilha ja pagou duas vezes: o numero da tela
+# era sobre a JANELA DO INSTRUMENTO e a frase era sobre o mundo.
+#
+# POR QUE TRES E NAO UMA NEM DEZ: uma e o que estava medido como insuficiente.
+# Dez seria janela escolhida por gosto. Tres e o que o ensaio de 07/12 mediu com
+# a regua desta ilha — na terceira pagina da bicicleta o teto ja nao se move
+# (R$ 13.999,00 nas duas ultimas) e no patinete ele anda 2,7% (7.788,99 para
+# 7.999,00): a serie que decide a janela e a do TETO, e ela estabiliza aqui.
+# Janela maior se abre quando uma coleta medir o teto ainda andando na pagina 3.
+JANELA_DE_PAGINAS = 3
+# O QUE NAO SE PERDOA AO LER A JANELA: erro de codigo. Ver o `raise` em
+# `ler_a_janela()` e a medicao que o pagou, no comentario de la.
+ERRO_DE_PROGRAMACAO = (TypeError, AttributeError, NameError, KeyError, IndexError)
 PAUSA = 0.5
 PISO_DA_30_2 = 3
 # O RECUO COM QUE ESTE ARQUIVO E GRAVADO, declarado UMA vez. Ele estava escrito
@@ -560,6 +598,70 @@ def quantos_entram_no_degrau(julgadas, quarentena):
     return sum(1 for a in vivas if entra_na_pagina(a))
 
 
+def ler_a_janela(api, chave):
+    """As ofertas da chave em ATE `JANELA_DE_PAGINAS` paginas, sem repetida.
+
+    Devolve (ofertas, paginas_lidas, paginas_que_falharam). Tres cuidados, e os
+    tres sao medidos e nao supostos:
+
+      1. **A MESMA OFERTA APARECE EM DUAS PAGINAS.** A ordenacao da loja muda
+         entre chamadas, entao `item_id` repetido entre paginas e esperado — e
+         contar duas vezes inflaria `ofertas_lidas` e a faixa. A primeira
+         aparicao fica; as seguintes nao entram. A dedupe POR LOJA da 25.9
+         continua sendo outra, e roda depois, em `marcar_repeticao_da_loja`.
+      2. **PAGINA QUE FALHA NAO MATA A COLETA, E NAO FICA CALADA** (20.8). O
+         `error [10000]: System Error` da Shopee foi medido em 2 de 10 chamadas
+         identicas em 23/11/2026, e `shopee-api.py` ja repete quatro vezes. Com
+         tres paginas por degrau as chamadas triplicam, e uma recusa teimosa
+         derrubaria a coleta inteira no meio. Aqui ela vira numero: a pagina
+         entra em `paginas_que_falharam`, a leitura segue com o que tem, e o
+         campo sobe para `escada_medida`, que e onde a ronda le procedencia.
+         O que NAO se perdoa e a pagina 1: sem ela a chave nao foi lida, e a
+         leitura devolve vazio dizendo que devolveu vazio.
+      3. **PAGINA VAZIA ENCERRA A JANELA.** Chave com catalogo curto devolve
+         lista vazia na pagina 2, e insistir na 3 e uma chamada paga para nada.
+    """
+    vistos = set()
+    ofertas, paginas_lidas, falharam = [], 0, []
+    for pagina in range(1, JANELA_DE_PAGINAS + 1):
+        try:
+            lote = api.buscar(chave, quantos=QUANTOS, pagina=pagina)
+        except ERRO_DE_PROGRAMACAO:
+            # ERRO DE CODIGO NAO E RECUSA DA LOJA, E ENGOLI-LO FOI MEDIDO NA
+            # PASSADA QUE ESCREVEU ESTA FUNCAO (07/12/2026): o `except
+            # Exception` desta linha transformou um `TypeError` de assinatura
+            # — a API de mentira do `teste-escada-que-desce.py` nao aceitava
+            # `pagina` — em "a pagina falhou, a leitura segue", e a escada
+            # desceu os dois degraus lendo ZERO oferta, com uma frase de
+            # procedencia tranquilizadora em cada uma. O portao caiu depois,
+            # tres afirmacoes adiante, com `KeyError: degrau_escolhido`, que
+            # nao nomeia nada do que aconteceu. Tolerancia a falha de rede que
+            # tambem cobre defeito de codigo e a 20.8 ao contrario: o
+            # instrumento responde, e a resposta esconde a pergunta errada.
+            raise
+        except Exception as e:                             # noqa: BLE001
+            falharam.append({'pagina': pagina, 'erro': type(e).__name__,
+                             'mensagem': str(e)[:200]})
+            print('  janela: pagina %d de %r falhou (%s) — a leitura segue com '
+                  'as que vieram' % (pagina, chave, type(e).__name__),
+                  file=sys.stderr)
+            continue
+        paginas_lidas += 1
+        novas = 0
+        for o in lote:
+            chaveia = (o.get('item_id'), o.get('shop_id'))
+            if chaveia in vistos:
+                continue
+            vistos.add(chaveia)
+            ofertas.append(o)
+            novas += 1
+        if not lote:
+            break
+        if pagina < JANELA_DE_PAGINAS:
+            time.sleep(PAUSA)
+    return ofertas, paginas_lidas, falharam
+
+
 def colher_consulta(c, api, com_link, bloco_antigo=None):
     """Sobe a escada de chaves e para no primeiro degrau que alcanca o piso.
 
@@ -577,7 +679,7 @@ def colher_consulta(c, api, com_link, bloco_antigo=None):
 
     for passo in c['escada_de_chaves']:
         chave, degrau = passo['chave'], passo['degrau']
-        ofertas = api.buscar(chave, quantos=QUANTOS)
+        ofertas, paginas_lidas, paginas_que_falharam = ler_a_janela(api, chave)
         julgadas = [julgar_oferta(o, c['familia'], chave, degrau) for o in ofertas]
         servem = sum(1 for a in julgadas if a['serve'])
         entram = quantos_entram_no_degrau(julgadas, quarentena)
@@ -585,6 +687,13 @@ def colher_consulta(c, api, com_link, bloco_antigo=None):
         escada_medida.append({
             'degrau': degrau,
             'chave': chave,
+            # A JANELA E PROCEDENCIA, nao detalhe de implementacao: sem ela
+            # `ofertas_lidas: 20` e `ofertas_lidas: 60` sao o mesmo campo
+            # contando mundos diferentes, e a ronda que compara duas coletas
+            # leria crescimento de catalogo onde houve mudanca de instrumento.
+            'paginas_lidas': paginas_lidas,
+            'paginas_da_janela': JANELA_DE_PAGINAS,
+            'paginas_que_falharam': paginas_que_falharam,
             'ofertas_lidas': len(ofertas),
             'ofertas_que_servem': servem,
             # O NUMERO QUE DECIDE, e ele e separado do de cima de proposito: os
@@ -867,6 +976,83 @@ def conferir():
         afirmacoes += 1
         if not c.get('publicar_declarado') and not (c.get('motivo_para_nao_publicar_agora') or '').strip():
             falhas.append('%s: nao publica e nao diz por que' % c['id'])
+
+    # ---------------------------------------------------------------------
+    # AUTOTESTE DA JANELA DE PAGINAS (07/12/2026), com API FABRICADA.
+    # A janela nasceu de uma medicao no ar e nao de "pode acontecer", e o que
+    # ela faz de nao-obvio sao tres coisas que nenhum dado gravado prova:
+    # oferta repetida entre paginas, pagina que falha e pagina vazia. Sem estes
+    # mundos a dedupe entre paginas e uma suposicao, e `ofertas_lidas` dobraria
+    # calado — que e exatamente o numero que esta mudanca existe para corrigir.
+    class _ApiDeMentira:
+        def __init__(self, paginas):
+            self.paginas, self.chamadas = paginas, []
+
+        def buscar(self, chave, quantos=20, pagina=1):
+            self.chamadas.append(pagina)
+            r = self.paginas.get(pagina, [])
+            if isinstance(r, Exception):
+                raise r
+            return r
+
+    def _o(item_id):
+        return {'item_id': item_id, 'shop_id': 1, 'titulo': 't%s' % item_id}
+
+    janela_antes = globals()['JANELA_DE_PAGINAS']
+    try:
+        globals()['JANELA_DE_PAGINAS'] = 3
+        casos = [
+            # (nome, paginas, ofertas esperadas, paginas_lidas, quantas falharam)
+            ('tres paginas cheias e distintas',
+             {1: [_o(1), _o(2)], 2: [_o(3)], 3: [_o(4)]}, [1, 2, 3, 4], 3, 0),
+            ('a MESMA oferta em duas paginas conta UMA vez',
+             {1: [_o(1), _o(2)], 2: [_o(2), _o(3)], 3: [_o(1)]}, [1, 2, 3], 3, 0),
+            ('pagina do meio falha: a leitura segue e a falha e DITA',
+             {1: [_o(1)], 2: RuntimeError('System Error'), 3: [_o(2)]}, [1, 2], 2, 1),
+            ('pagina 2 vazia encerra a janela e a 3 nao e paga',
+             {1: [_o(1)], 2: [], 3: [_o(9)]}, [1], 2, 0),
+            ('pagina 1 falha: vazio, e o vazio e DITO',
+             {1: RuntimeError('System Error'), 2: [_o(1)], 3: [_o(2)]}, [1, 2], 2, 1),
+        ]
+        for nome, paginas, esperado, lidas_esperadas, falhas_esperadas in casos:
+            api = _ApiDeMentira(paginas)
+            ofertas, lidas, falhou = ler_a_janela(api, 'chave de mentira')
+            afirmacoes += 1
+            if [o['item_id'] for o in ofertas] != esperado:
+                falhas.append('autoteste da janela (%s): ofertas %r, esperado %r'
+                              % (nome, [o['item_id'] for o in ofertas], esperado))
+            afirmacoes += 1
+            if lidas != lidas_esperadas:
+                falhas.append('autoteste da janela (%s): paginas_lidas %d, esperado %d'
+                              % (nome, lidas, lidas_esperadas))
+            afirmacoes += 1
+            if len(falhou) != falhas_esperadas:
+                falhas.append('autoteste da janela (%s): %d pagina(s) em falha, esperado %d'
+                              % (nome, len(falhou), falhas_esperadas))
+            afirmacoes += 1
+            if falhou and not (falhou[0].get('mensagem') or '').strip():
+                falhas.append('autoteste da janela (%s): falha sem mensagem escrita' % nome)
+        # E A DISCORDANCIA QUE PROVA A MUDANCA: com a janela em UMA pagina, o
+        # mundo da bicicleta de 07/12 para em 8 anuncios; com tres, em 33. Sem
+        # esta afirmacao o `JANELA_DE_PAGINAS` poderia voltar a 1 num diff e
+        # nenhum portao desta ilha diria uma palavra.
+        api = _ApiDeMentira({1: [_o(i) for i in range(8)],
+                             2: [_o(i) for i in range(8, 21)],
+                             3: [_o(i) for i in range(21, 33)]})
+        globals()['JANELA_DE_PAGINAS'] = 1
+        afirmacoes += 1
+        if len(ler_a_janela(api, 'k')[0]) != 8:
+            falhas.append('autoteste da janela: com janela de 1 a leitura nao para em 8')
+        globals()['JANELA_DE_PAGINAS'] = 3
+        afirmacoes += 1
+        if len(ler_a_janela(_ApiDeMentira(api.paginas), 'k')[0]) != 33:
+            falhas.append('autoteste da janela: com janela de 3 a leitura nao chega a 33')
+        afirmacoes += 1
+        if janela_antes < 2:
+            falhas.append('JANELA_DE_PAGINAS esta em %d: a medicao de 07/12/2026 '
+                          'mediu uma pagina como insuficiente' % janela_antes)
+    finally:
+        globals()['JANELA_DE_PAGINAS'] = janela_antes
 
     for f in falhas:
         print('FALHA: ' + f)

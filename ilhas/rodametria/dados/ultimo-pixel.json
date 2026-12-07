@@ -1,6 +1,6 @@
 {
   "o_que_este_arquivo_e": "O RASTRO DA ULTIMA MEDICAO DE PIXEL DA 32.5 NO AR, gravado por ferramentas/conferir-32-5-no-navegador.mjs e COBRADO por ferramentas/teste-pixel-do-desembarque.py, que roda sem rede em toda bancada. Ele existe porque portao de pixel precisa de navegador e a bancada sem rede nao tem um: sem rastro, desembarque que mexe na casca ou na F1 passa sem nunca chamar o portao, que e o defeito que o item 1 do despacho de 30/11/2026 nomeia.",
-  "medido_em": "2026-12-07T10:41Z",
+  "medido_em": "2026-12-07T13:19Z",
   "revisao_do_manifest": 182,
   "revisao_no_ar": 182,
   "ar_bate_com_manifest": true,

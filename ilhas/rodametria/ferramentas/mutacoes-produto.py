@@ -571,9 +571,27 @@ def _garantir_repetido(areia, banco):
     repeticao. Se o banco de verdade ja tiver um par, ele e usado como estava: o
     mundo real tem precedencia sobre o fabricado.
     """
+    # O PAR REAL SO SERVE SE ELE EXERCITAR AS DUAS COISAS, E ISSO FOI MEDIDO EM
+    # 07/12/2026, NA TERCEIRA VEZ DESTA MESMA FAMILIA.
+    # A versao anterior aceitava QUALQUER par real e so fabricava quando nao
+    # havia nenhum — e o docstring acima diz, com todas as letras, que "o mundo
+    # real tem precedencia sobre o fabricado". Essa precedencia e que estava
+    # errada: na passada que abriu a janela da escada para tres paginas, o banco
+    # passou a ter par repetido DE VERDADE, e o titulo que FICA nesse par nao
+    # tem cabeca de campanha nenhuma. Resultado na bancada: `nome do cartao de
+    # volta com o 11.11` SOBREVIVEU — a mutacao nao tinha o que quebrar, e
+    # sobrevivente se le como "a trava nao morde".
+    # A primeira vez a fonte ESVAZIOU (18/11); desta vez ela ENCHEU com a forma
+    # errada, e o efeito foi identico. Logo o par real so e aceito quando o
+    # anuncio que vai a TELA carrega a cabeca de campanha; sem isso, fabrica-se
+    # o mundo, que e o que garante o caso.
     for bloco in banco['consultas']:
         for a in bloco['anuncios']:
-            if a.get('repetido_por'):
+            if not a.get('repetido_por'):
+                continue
+            irmao = next((x for x in bloco['anuncios']
+                          if x.get('item_id') == a['repetido_por'].get('mesmo_que')), None)
+            if irmao and CABECA_DE_CAMPANHA in (irmao.get('titulo') or ''):
                 return bloco, a
 
     # Nenhum par real hoje: fabrica um. O bloco tem de ser um que abra o portao
