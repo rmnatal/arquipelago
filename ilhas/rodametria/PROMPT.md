@@ -2148,6 +2148,87 @@ desembarque trocaria duas variáveis ao mesmo tempo no único número que esta i
 deste bloco cresceu com aquele conserto**, o que é a parte honesta: o comentário que explica as 24 regras
 prefixadas tem ~2,3 KB e vai para a mesma folha.
 
+**8. ~~A JANELA DA CHAVE DA LOJA~~ — ENTREGUE EM 07/12/2026 às 13h17Z–13h5xZ, CONFERIDA NO AR NA
+REVISÃO 184, E O QUE ELA CONSERTA ESTAVA NA PRIMEIRA LINHA QUE O VISITANTE LÊ DAS DUAS PÁGINAS
+DE DINHEIRO DESTA ILHA.**
+
+A escada de chaves lia `api.buscar(chave, quantos=20)` — **uma** chamada, com `pagina` no valor
+padrão de 1 —, e a página publicava a faixa, a mediana e as contagens disso como **fato de
+mercado**. Medido em ensaio antes de gravar (25.3), com a régua desta ilha julgando cada anúncio:
+`bicicleta eletrica adulto` entrega **8** que entram na página 1, **13** na 2 e **12** na 3;
+`patinete eletrico adulto`, **14**, **16** e **20**. O **teto publicado da bicicleta era 18% do
+teto da própria chave** (R$ 2.499,99 contra R$ 13.999,00) e o do patinete, **34%** (R$ 2.699,00
+contra R$ 7.999,00).
+
+**NO AR, na revisão 184, conferido com quebra de cache (18.4):** a bicicleta serve *"custa de
+R$ 2.239,99 a **R$ 13.999,00**, com a mediana em R$ 2.299,99 sobre os **33 anúncios de 15 lojas**"*
+(eram 8 de 7 lojas) e o patinete *"custa de R$ 1.297,13 a **R$ 7.999,00**, com a mediana em
+**R$ 2.178,00** sobre os **49 anúncios de 30 lojas**"* (eram 14 de 12, mediana R$ 1.799,00). A
+telha de "Preço mediano hoje" do patinete foi de R$ 1.799,00 para R$ 2.178,00. Botões de compra
+servidos: **38** na bicicleta (eram ~13) e **54** no patinete (eram ~19). Bytes: 106.496 → 131.503
+e 113.913 → 145.846. **O carrossel segue com 5** — o teto da 32.1 não se mexeu; quem cresceu foi a
+tabela, que é a prestação de contas e por desenho não tem teto.
+
+**E A MOTO FECHA UMA HIPÓTESE, que é a metade desta entrega que não aparece na tela.** A cabeça de
+823 mil buscas/mês foi lida com **60 ofertas no degrau 1 e 60 no degrau 2** — seis vezes o que esta
+ilha já havia lido dela — e o resultado é **3 servem, 1 entra**. O piso da 30.2 segue em 1 de 3 e a
+página segue degradada. **O que trava aquela página é o catálogo, não a janela**, e isso agora está
+medido: quem for destravá-la não gasta passada relendo a mesma chave mais fundo.
+
+**OS QUATRO CUIDADOS DO `ler_a_janela()`, e os quatro são medidos:** (1) a **mesma oferta aparece em
+duas páginas** — a loja reordena entre chamadas, e contar duas vezes inflaria `ofertas_lidas` e a
+faixa, que é exatamente o número que este bloco existe para consertar; (2) **página que falha não
+mata a coleta e não fica calada** (20.8) — com três páginas por degrau as chamadas triplicam, e o
+`error [10000]` da Shopee está medido em 2 de 10; a página entra em `paginas_que_falharam`, que
+sobe para `escada_medida`; (3) **página vazia encerra a janela**; (4) **erro de programação não
+entra no `except` da falha de rede** — o primeiro desenho engoliu um `TypeError` de assinatura como
+"a página falhou", a escada desceu os dois degraus lendo **zero** oferta com uma frase de
+procedência tranquilizadora em cada uma, e o portão só caiu três afirmações adiante com um
+`KeyError` que não nomeia nada. **Quem pegou foi `teste-escada-que-desce.py`.**
+
+**A JANELA É PEDIDA, NUNCA COPIADA (20.7):** `conferir-divergencia-de-preco.py` carregava um
+`QUANTOS_POR_CHAVE = 20` digitado. Com o número copiado ele releria **um terço** dos itens
+publicados e chamaria os outros dois terços de `nao_relido` — verde por ignorância, que é a família
+que o próprio docstring dele nomeia. Ele passa a pedir `QUANTOS × JANELA_DE_PAGINAS` ao coletor, e
+quando o coletor não responde cai em 20 × 1 **dizendo que caiu**.
+
+**A DISCORDÂNCIA QUE PROVA O CONSERTO, no lugar onde ele decide:** mundo 6 de
+`teste-escada-que-desce.py` — o terceiro anúncio está na **página 2**, e com a janela de uma página
+a escada **desceria** para o degrau 2 sem nunca o ter visto; com três, ela **para** no degrau 1, que
+é a chave mais específica. O mundo também cobra que a página 2 tenha sido **pedida**, senão as
+afirmações passariam por outro motivo.
+
+**E UM ACHADO QUE NÃO ERA DESTE BLOCO, pego pela bancada na mesma passada:** com o banco novo, a
+mutação `nome do cartão de volta com o 11.11` **SOBREVIVEU**. `_garantir_repetido()` preferia o par
+repetido **real** ao fabricado, e a janela nova encheu o banco de par real **sem cabeça de
+campanha** — a mutação não tinha o que quebrar. É a família de 18/11 pela terceira vez, com a fonte
+**enchendo errado** em vez de esvaziar. O par real passa a valer só quando o anúncio que vai à
+**tela** carrega a cabeça; sem isso, fabrica-se o mundo. **39 mutações, 39 reprovadas, 0
+sobrevivente, 0 inerte.**
+
+**E UM SEGUNDO ACHADO DA BANCADA, DA MESMA FAMÍLIA DO DEFEITO QUE ESTE BLOCO CONSERTA:** com 84
+fotos declaradas, `medir-foto-no-navegador.mjs` **MORREU** — `page.setContent({ waitUntil: 'load' })`
+estourou o teto **padrão** do Playwright, 30 s, que bastava quando a página de bancada tinha 10
+fotos. **O teto era um valor padrão que ninguém passou, dimensionando um mundo de 10**, que é
+exatamente o que `pagina=1` era no coletor. O teto passa a sair do tamanho da pergunta (1,5 s por
+foto, piso de 30 s, teto de 240 s) e, quando estoura, a medição **SEGUE pelo DOM** e **diz** que o
+`load` não fechou (20.8) — porque o que o portão mede é `naturalWidth`, que existe no DOM
+independente do evento. Remedido: **84 fotos, 168 afirmações, 0 falha, 0 não medida por recusa de
+rede**. Pela **31.4** isso não travou o desembarque, que já estava no ar e conferido.
+
+**OS NÚMEROS DOS PORTÕES (20.13):** bancada **sem rede 73, 0 falha**; **com rede 81, 0 falha**;
+`conferir-divergencia-de-preco.py` **82 de 82 relidos, 0 não relido**; `conferir-32-5-no-navegador.mjs`
+**12 páginas, pior botão de compra 1.366 px** contra o teto de 1.400, com as fontes do DESIGN
+carregadas; `conferir-produto-no-ar.py` **1.196 afirmações, 0 falha** (eram 416);
+`teste-escada-que-desce.py` **52** (eram 44); `coletar-por-consulta.py --conferir` **289** (eram 266).
+**Zero portão novo** (31.2).
+
+**O QUE ESTE BLOCO NÃO FEZ:** não abriu a janela das três irmãs — as quatro ilhas leem a primeira
+página da chave (medido no código de 4 de 4) e a 1.2 proíbe construir fora do foco. Virou despacho
+**NORMAL** em `dados/despachos.md`, com a implementação de referência apontada e com o que **não**
+foi medido dito na cara: os números publicados das irmãs não foram comparados com a página 2 das
+chaves delas.
+
 ## A BANCADA DESTA ILHA É UM COMANDO SÓ, E ELA DESCOBRE OS PORTÕES (28/10/2026)
 
 > **A TERCEIRA PONTA NÃO TEM PORTÃO, E ISSO É DECISÃO E NÃO LACUNA (06/11/2026).** A bancada tem quem

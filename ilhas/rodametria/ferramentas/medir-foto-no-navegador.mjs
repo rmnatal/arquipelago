@@ -75,6 +75,24 @@ const NAO_CHEGOU_A_ORIGEM = [
 ];
 
 const ESPERA_MS = 6000;   /* a espera da ronda de 18/11 no Chrome do Raphael */
+/* O TETO DO `load`, E ELE E POR FOTO E NAO FIXO — MEDIDO EM 07/12/2026.
+   `setContent({ waitUntil: 'load' })` usava o teto PADRAO do Playwright, 30 s,
+   e isso bastou enquanto a pagina de bancada tinha 10 fotos. No dia em que a
+   janela da escada abriu para tres paginas, a vitrine passou a declarar 82, e o
+   egresso desta nuvem RECUSA `cf.shopee.com.br` em todas: 82 pedidos morrendo
+   um a um nao fecham o evento `load` em 30 s, e o portao MORREU com
+   `TimeoutError` — saiu 1 sem dizer veredito, e a bancada o chamou de MORREU,
+   que e a leitura certa para um portao que nao mediu.
+   E a mesma familia da janela que este mesmo dia consertou no coletor: o teto
+   era um valor PADRAO que ninguem passou, e ele dimensionava um mundo de 10.
+   O teto agora sai do tamanho da pergunta, e quando ele estoura a medicao
+   SEGUE com o que o DOM tem e DIZ que o `load` nao fechou (20.8) — porque o que
+   este portao mede e `naturalWidth`, que existe no DOM independente do evento. */
+const TETO_POR_FOTO_MS = 1500;
+const TETO_MINIMO_MS = 30000;
+const TETO_MAXIMO_MS = 240000;
+const tetoDoLoad = (quantas) => Math.min(
+	TETO_MAXIMO_MS, Math.max(TETO_MINIMO_MS, quantas * TETO_POR_FOTO_MS));
 const LARGURA = 390;
 
 export function classificar(pintou, rede) {
@@ -204,8 +222,22 @@ async function medir(urls) {
 	const corpo = urls
 		.map((u, i) => `<img id="f${i}" src="${u.replace(/"/g, '&quot;')}" loading="eager" decoding="sync" alt="">`)
 		.join('\n');
-	await pagina.setContent(`<!doctype html><meta charset="utf-8"><title>bancada</title>${corpo}`,
-		{ waitUntil: 'load' });
+	let loadFechou = true;
+	try {
+		await pagina.setContent(`<!doctype html><meta charset="utf-8"><title>bancada</title>${corpo}`,
+			{ waitUntil: 'load', timeout: tetoDoLoad(urls.length) });
+	} catch (e) {
+		/* O `load` NAO FECHOU, e isto nao e veredito sobre foto nenhuma: e
+		   ausencia de um evento. O conteudo ja esta na pagina (o `setContent`
+		   injeta antes de esperar), entao a medicao segue e cada foto e julgada
+		   pelo que o DOM e a rede disserem dela, uma por uma. O que NAO se faz
+		   e morrer aqui: portao que morre nao mede, e a passada inteira fica
+		   sem a unica afirmacao que ele existe para fazer. */
+		loadFechou = false;
+		process.stderr.write(`  . o evento 'load' nao fechou em ${tetoDoLoad(urls.length) / 1000} s `
+			+ `para ${urls.length} foto(s) (${e.name}): a medicao SEGUE pelo DOM, `
+			+ `foto por foto, e cada desfecho continua saindo da rede e do naturalWidth\n`);
+	}
 	await pagina.waitForTimeout(ESPERA_MS);
 
 	const doDom = await pagina.evaluate((n) => {
@@ -234,7 +266,8 @@ async function medir(urls) {
 			tipo: rede.tipo ?? null,
 			falha_de_rede: rede.falha ?? null,
 			complete: d.complete,
-			como_foi_medido: `naturalWidth no DOM do Chromium desta nuvem, ${LARGURA} px, loading eager, ${ESPERA_MS / 1000} s de espera`,
+			como_foi_medido: `naturalWidth no DOM do Chromium desta nuvem, ${LARGURA} px, loading eager, ${ESPERA_MS / 1000} s de espera`
+				+ (loadFechou ? '' : `, e o evento 'load' NAO fechou em ${tetoDoLoad(urls.length) / 1000} s para ${urls.length} foto(s)`),
 		};
 	});
 }

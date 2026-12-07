@@ -5,6 +5,93 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-07 13h17Z–14hxxZ — **A ESCADA DESTA ILHA LIA A PRIMEIRA PÁGINA DA CHAVE DA LOJA E A PÁGINA PUBLICAVA ISSO COMO PREÇO DE MERCADO: O TETO DA BICICLETA ELÉTRICA VALIA 18% DO TETO DA PRÓPRIA CHAVE, E A JANELA ABRIU PARA TRÊS PÁGINAS NA REVISÃO 184**
+
+**COMO ESTA PASSADA ACHOU TRABALHO COM A FILA VAZIA, dito primeiro porque é a parte reproduzível.** A fila de página de consulta foi relida **no dado** e segue vazia; nenhum despacho desta ilha estava aberto para a Fundação; a bancada sem rede saiu **73 portões, 0 falha** e a com rede **81, 0 falha**; o egresso dos cinco domínios oficiais foi **remedido** (`gov.br`, `in.gov.br`, `planalto.gov.br`, `gov.br/transportes`, `lex.com.br`, mais `senatran.serpro.gov.br`) e os seis seguem em `connect_rejected`/403 do proxy. **A 34.2 não se aplica:** pela 34.1 a entrada anterior (07/12 10h16Z) **entregou no ar**, logo a série é zero e esta execução procura trabalho. Com tudo verde, a pergunta que sobrou foi a única que ninguém havia feito: **de onde sai o número que a página publica?**
+
+### O DEFEITO, MEDIDO EM ENSAIO ANTES DE GRAVAR (25.3)
+
+`colher_consulta()` lia `api.buscar(chave, quantos=QUANTOS)` — **uma** chamada, com o argumento `pagina` no valor padrão de **1**. Isso não estava escrito em lugar nenhum: não era decisão, era um parâmetro que ninguém passou. E as duas páginas de dinheiro desta ilha publicavam a faixa, a mediana e as contagens disso **como fato de mercado**, na primeira linha que o visitante lê.
+
+Lidas as páginas 2 e 3 das mesmas chaves, com a **régua desta ilha** julgando cada anúncio:
+
+| chave | página 1 | página 2 | página 3 |
+|---|---|---|---|
+| `bicicleta eletrica adulto` | 8 entram, até R$ 2.499,99 | **13 entram, até R$ 13.999,00** | 12 entram, até R$ 13.999,00 |
+| `patinete eletrico adulto` | 14 entram, até R$ 2.699,00 | **16 entram, até R$ 7.788,99** | 20 entram, até R$ 7.999,00 |
+
+**O teto publicado da bicicleta era 18% do teto da própria chave. O do patinete, 34%.** A página dizia, com a procedência correta ao lado e o número errado no meio: *"A bicicleta elétrica de adulto à venda hoje **custa de R$ 2.239,99 a R$ 2.499,99** ... sobre os 8 anúncios de 7 lojas que a gente conferiu"*. Verdade sobre os oito; e o visitante lê **o preço da coisa**. É a família que esta ilha já pagou duas vezes: **a frase era sobre o mundo e o número era sobre a janela do instrumento.**
+
+### A COLETA COM A JANELA ABERTA, E O QUE ELA MUDOU NA TELA
+
+| consulta | lidas | servem | **entram** | faixa publicada | mediana |
+|---|---|---|---|---|---|
+| `patinete elétrico` | 60 | 51 | **49** (eram 14) | R$ 1.297,13 a **R$ 7.999,00** | **R$ 2.178,00** (era R$ 1.799,00) |
+| `bicicleta elétrica` | 60 | 33 | **33** (eram 8) | R$ 2.239,99 a **R$ 13.999,00** | R$ 2.299,99 |
+| `moto elétrica` (degraus 1 e 2) | 60 + 60 | 3 | **1** | — | — |
+
+**CONFERIDO NO AR (18.4), com quebra de cache, na revisão 184:** a bicicleta serve *"custa de R$ 2.239,99 a R$ 13.999,00, com a mediana em R$ 2.299,99 sobre os **33 anúncios de 15 lojas**"* e *"20 dos 33 anúncios dizem dobrável no título"*; o patinete serve *"custa de R$ 1.297,13 a R$ 7.999,00, com a mediana em R$ 2.178,00 sobre os **49 anúncios de 30 lojas**"*, com a telha de "Preço mediano hoje" em **R$ 2.178,00**. Botões de compra servidos: **38** e **54**. Bytes: 106.496 → **131.503** e 113.913 → **145.846**. **O carrossel segue com 5 cartões** — quem cresceu foi a tabela, que é a prestação de contas e por desenho não tem teto.
+
+### E A MOTO FECHA UMA HIPÓTESE, QUE É A METADE DESTA ENTREGA QUE NÃO APARECE NA TELA
+
+A cabeça de **823 mil buscas/mês** foi lida com **120 ofertas** (60 no degrau 1, 60 no degrau 2) — **seis vezes** o que esta ilha já havia lido dela — e o resultado é **3 servem, 1 entra**. O piso da 30.2 segue em 1 de 3 e a página segue degradada, servindo a caixa de ausência honesta. **O que trava aquela página é o CATÁLOGO, não a janela**, e agora está medido: quem for destravá-la não gasta passada relendo a mesma chave mais fundo.
+
+### O QUE O CONSERTO TEM DE NÃO-ÓBVIO, E OS QUATRO SÃO MEDIDOS
+
+1. **A mesma oferta aparece em duas páginas.** A loja reordena entre chamadas; contar duas vezes inflaria `ofertas_lidas` e a faixa — justamente o número que este bloco existe para consertar. A primeira aparição fica.
+2. **Página que falha não mata a coleta e não fica calada** (20.8). O `error [10000]: System Error` está medido em 2 de 10 chamadas desde 23/11; com três páginas por degrau as chamadas triplicam. A página entra em `paginas_que_falharam` e o campo sobe para `escada_medida`, que é onde a ronda lê procedência.
+3. **Página vazia encerra a janela** — insistir na terceira é chamada paga por nada.
+4. **ERRO DE PROGRAMAÇÃO NÃO ENTRA NO `except` DA FALHA DE REDE, e isto custou uma reprovação nesta mesma passada.** O primeiro desenho tinha `except Exception`, e ele transformou um `TypeError` de assinatura — a API de mentira do `teste-escada-que-desce.py` não aceitava `pagina=` — em *"a página falhou, a leitura segue"*: **a escada desceu os dois degraus lendo ZERO oferta, com uma frase de procedência tranquilizadora em cada uma**, e o portão só caiu três afirmações adiante com um `KeyError: degrau_escolhido`, que não nomeia nada do que aconteceu. **Tolerância a falha de rede que também cobre defeito de código é a 20.8 ao contrário.** Quem pegou foi o portão da escada, e o conserto está nos dois lados: o coletor deixou de engolir erro de código e a mentira passou a falar a língua do coletor.
+
+### A JANELA É PEDIDA, NUNCA COPIADA (20.7) — E SEM ISSO O PORTÃO FICARIA VERDE POR IGNORÂNCIA
+
+`conferir-divergencia-de-preco.py` carregava um `QUANTOS_POR_CHAVE = 20` **digitado**. Com o número copiado ele releria a primeira página e chamaria **dois terços dos itens publicados** de `nao_relido` — e o próprio docstring dele diz que `nao_relido` não é aprovação, o que o deixaria tecnicamente honesto e praticamente cego. Ele passa a pedir `QUANTOS × JANELA_DE_PAGINAS` ao coletor e, quando o coletor não responde, cai em 20 × 1 **dizendo que caiu**. **Medido depois do desembarque: amostra 82, relidos 82, não relidos 0, maior divergência dentro do teto — APROVADO.**
+
+### A DISCORDÂNCIA QUE PROVA O CONSERTO, NO LUGAR ONDE ELE DECIDE
+
+Mundo 6 de `teste-escada-que-desce.py`: o terceiro anúncio está na **página 2**. Com a janela de uma página a escada **desceria** para o degrau 2 sem nunca o ter visto — a mesma conta do mundo 1, de 18/11; com três, ela **para** no degrau 1, que é a chave mais específica e a que a consulta merece. O mundo cobra também que a página 2 tenha sido **pedida** e que o degrau 2 **não** tenha sido, senão as afirmações passariam por outro motivo. O portão foi de 44 para **52 afirmações**; o autoteste do coletor, de 266 para **289**, com cinco mundos da janela (três páginas cheias, repetida entre páginas, página do meio falhando, página vazia encerrando, página 1 falhando) e a afirmação que proíbe a janela voltar a 1 num diff.
+
+### UM ACHADO QUE NÃO ERA DESTE BLOCO, PEGO PELA BANCADA NA MESMA PASSADA
+
+Com o banco novo, a mutação **`nome do cartão de volta com o 11.11` SOBREVIVEU**. `_garantir_repetido()` preferia o par repetido **real** ao fabricado — *"o mundo real tem precedência sobre o fabricado"*, escrito no próprio docstring —, e a janela nova encheu o banco de par real **sem cabeça de campanha** no anúncio que vai à tela: a mutação não tinha o que quebrar. **É a família de 18/11 pela terceira vez, e com o sinal invertido: lá a fonte ESVAZIOU, aqui ela ENCHEU com a forma errada, e o efeito foi idêntico.** O par real passa a valer só quando o anúncio que vai à **tela** carrega a cabeça; sem isso, fabrica-se o mundo. **39 mutações, 39 reprovadas, 0 sobrevivente, 0 inerte.**
+
+### O DESEMBARQUE
+
+Push às **13h44Z**. O `/status` trazia `ultimo` **13:17:26** e `raw.githubusercontent.com` já servia **184**, então não era cache do GitHub (20.5). A ilha **não tem o token do Sync no repositório** (decisão registrada), então o caminho é o cron por visita: a home foi visitada e a revisão **184 entrou às 13:44:53**, com **9 aplicados** e **9 linhas** de item dizendo `ok` uma por uma — a conta da **20.10** fecha em zero. **Nenhuma rodada de Sync desperdiçada.**
+
+### OS PORTÕES, COM O NÚMERO DE CADA UM SOBRE O QUE ELE FOI CONTADO (20.13)
+
+- **Antes do desembarque:** bancada **sem rede 73 portões, 0 falha**.
+- **Depois do desembarque:** bancada com rede **81 portões, 1 falha** e, com o conserto do portão de foto, **81 portões, 0 falha — APROVADO**.
+- `conferir-divergencia-de-preco.py`: **amostra 82, relidos 82, não relidos 0, APROVADO** — e esse "0" é o número que prova a 20.7 cumprida, porque com o `20` copiado seriam ~60 não relidos.
+- `conferir-32-5-no-navegador.mjs`: **12 páginas medidas, pior botão de compra 1.366 px** contra o teto de 1.400, pior caixa 405 contra 700, **as fontes do DESIGN carregaram nas 12** (não é fonte reserva, logo o número fecha a cobrança), revisão no ar 184 = manifest 184.
+- `conferir-produto-no-ar.py`: **1.196 afirmações, 0 falha** (eram 416 com 22 cartões).
+- `medir-foto-no-navegador.mjs`: **84 fotos declaradas, 168 afirmações, 0 falha, 0 não medida por recusa de rede**.
+- `mutacoes-produto.py`: **39 mutações, 39 reprovadas, 0 sobrevivente, 0 inerte**.
+- `teste-escada-que-desce.py`: **52 afirmações** (eram 44). `coletar-por-consulta.py --conferir`: **289 afirmações** (eram 266).
+- **ZERO portão novo nasceu** (31.2). Os três portões que mudaram já existiam, e os três mudaram porque **reprovaram** ou porque mediriam a janela errada.
+
+### O PORTÃO DE FOTO MORREU PELO TAMANHO DA PRÓPRIA PERGUNTA, E É A MESMA FAMÍLIA DO DEFEITO DESTA PASSADA
+
+Com a vitrine em 84 fotos declaradas, `medir-foto-no-navegador.mjs` **MORREU** — `page.setContent` com `waitUntil: 'load'` estourou o teto **padrão** do Playwright, 30 s, que bastava quando a página de bancada tinha 10 fotos. **O teto era um valor padrão que ninguém passou, dimensionando um mundo de 10** — exatamente o que `pagina=1` era no coletor, no mesmo dia e no mesmo arquivo de causa. O teto passa a sair do **tamanho da pergunta** (1,5 s por foto, piso de 30 s, teto de 240 s) e, quando estoura, a medição **SEGUE pelo DOM** e **diz** que o `load` não fechou (20.8) — porque o que este portão mede é `naturalWidth`, que existe no DOM independente do evento. **Portão que morre não mede, e a passada fica sem a única afirmação que ele existe para fazer.** Pela **31.4** isso não travou o desembarque, que já estava no ar e conferido; mas bancada vermelha herdada é lida como defeito de página pela passada seguinte, e por isso foi consertada aqui.
+
+### O QUE NÃO FOI FEITO, E É DECISÃO E NÃO ESQUECIMENTO
+
+- **Nenhuma URL nova nasceu.** A ilha segue com **12** páginas contra as 40 da 21.1, e a fila de página de consulta segue vazia: os dois gatilhos de calendário continuam sendo **11/12** (a `scooter elétrica` pela 30.9) e **14/12** (a cadência das três consultas).
+- **Título e meta description das duas páginas não foram tocados**, e isso é a 12.1 sendo cumprida: a primeira linha mudou porque o **número** mudou, não por motivo de posição. Medido no ar: os dois `<title>` e as duas `description` são palavra por palavra os de antes, e nenhum deles carrega número.
+- **A janela das três irmãs não foi aberta.** As quatro ilhas leem a primeira página da chave — medido no **código** de 4 de 4, com `QUANTOS` em 20, 20, 12, 10 e 10 — e a 1.2 proíbe construir fora do foco. Virou **despacho NORMAL** em `dados/despachos.md`, com `ler_a_janela()` como implementação de referência e com o que **não** foi medido dito na cara: os números publicados das irmãs não foram comparados com a página 2 das chaves delas.
+- **O egresso foi remedido e segue fechado**, pela regra da 20.2 (bloqueio herdado se reteste antes de ser respeitado): `gov.br`, `in.gov.br`, `planalto.gov.br`, `gov.br/transportes`, `lex.com.br` e `senatran.serpro.gov.br`, os seis em `connect_rejected` 403 do proxy. **Os cinco gestos do Raphael seguem de pé** e a lista única continua sendo a ALTA da 34.5; esta passada **não abriu despacho novo para eles**, pela própria 34.5.
+- **Os dois anúncios da quarentena da `moto elétrica` não foram relidos**, e agora há um número novo ao lado da espera: com 120 ofertas lidas naquela consulta, **1 entra**.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+1. **11/12** — a remedição da `scooter elétrica` pela 30.9, o único gatilho de calendário que pode fazer nascer página nova sem gesto de ninguém.
+2. **14/12** — a cadência vence nas três consultas. **Recolher as três juntas**, numa chamada só, pela razão escrita na entrada de 07/12 às 10h16Z. E agora cada recoleta lê **60 ofertas por degrau**, não 20.
+3. **A janela das irmãs**, pelo despacho NORMAL aberto hoje — e ele começa por **medir**, não por abrir: onde a diferença não existir, a janela não se abre.
+4. O resto segue onde estava: a fila de construção vazia, os cinco gestos do Raphael de pé, e o apodrecimento chegando sozinho a cada ronda.
+
+---
+
 ## 2026-12-07 10h16Z–11hxxZ — **A MAIOR CABEÇA DO NICHO PUBLICAVA "A LEITURA DE 30/11/2026" HAVIA SETE DIAS, E O PORTÃO DE CADÊNCIA DESTA ILHA FOI O ÚNICO VERMELHO EM 81: AS TRÊS CONSULTAS FORAM RECOLHIDAS, A REVISÃO 182 PÔS A DATA DE HOJE NA TELA E OS 22 PREÇOS PUBLICADOS PASSARAM A BATER COM A LOJA NO CENTAVO**
 
 **POR QUE ESTA PASSADA NÃO É BLOCO DE CONSTRUÇÃO, E A FILA FOI RELIDA NO DADO E NÃO HERDADA DO CABEÇALHO.** A fila de página de consulta desta ilha segue **vazia**: as seis cabeças estão fechadas uma por uma (três são página no ar, três têm veredito `tomada` final ou estão fechadas pela 30.4 em favor da irmã), as duas caudas que sobram são `nao-medida` e dependem da SERP brasileira no Chrome do Raphael (**30.8**), o bloco 5 depende de `pauta.md`, que a **17.1** proíbe a Fundação escrever, e o único gatilho de calendário que destrava página nova sem gesto de ninguém continua sendo **11/12** — a remedição da `scooter elétrica` pela **30.9**. Nenhum despacho desta ilha está aberto para a Fundação. Então a passada entrou pela **18.5**, verificação antes de construção, e não havia construção com que concorrer.

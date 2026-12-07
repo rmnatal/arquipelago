@@ -17,115 +17,73 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 04/12 as 19h17Z, e 
                           # 11/12/2026, a scooter eletrica pela 30.9.
 ultima_ronda: 2026-12-04T15:42Z   # RONDA DIARIA TECNICA de 04/12/2026, 14h4xZ-15h4xZ. SUBSTITUI o valor 2026-12-02T20:05Z, da leitura semanal daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior (revisao 177 hoje as 14h09Z, com a pagina /para-lojas/ nascendo). MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes e caminho virgem em 404 na pagina da propria ilha; /status 178 = manifest 178 depois do Sync de 15h39:43Z; zero &#038; dentro de script; 33 blocos de JSON-LD parseando; zero imagem sem alt e 10 de 10 fotos de cartao carregando no Chrome do Raphael; rolagem horizontal zero e menu abrindo e fechando em 12 de 12 a 390 px; zero excecao de JavaScript e zero recurso de primeira parte caido; VOZ sem palavra proibida em titulo, h1 e primeiro paragrafo nas 12; 16 de 16 contas das tres ferramentas certas na mao; piso da 25.2 completo em 10 de 10 cartoes, zero intestavel; 25.2-c cumprida na moto-eletrica pela terceira reconferencia. TESTE DE VIDA DA 25.4: 13 leituras numa passada (10 fichas e 3 buscas), 13 com veredito, 0 CAPTCHA, 0 intestavel, 0 produto-nao-existe, e UMA MORTA - 23399661765 serve Esgotado junto ao titulo e esta no ar como quarto cartao de /veiculos/patinete-eletrico/ com botao ativo; e 1 divergencia de preco em 9 fichas mediveis (22294726082, banco 1.584,02 contra 1.661,92 na loja, +4,9%), com as outras oito casando no centavo, o que fecha por medicao o item 1 do despacho de 02/12. UM CONSERTO DA SENTINELA, o primeiro desta ilha em treze rondas tecnicas: a /para-lojas/ nasceu orfa hoje, com ZERO link de miolo, e recebeu os 2 da 16.4(f) por dado - conferido no ar as 15h40Z e registrado em dados/consertos.md. O PIXEL DA 32.5 NAO FOI MEDIDO A 390 px NO CHROME DO RAPHAEL HOJE: a janela do Chrome conectado nao aceitou redimensionar para largura de telefone (innerWidth ficou em 1536), entao o numero dele e nao medido hoje; o que esta medido e que a nuvem leu 1456 px na home em FONTE RESERVA, o MESMO numero da ronda de 02/12, que o Chrome dele mediu em 1365 px - mesmo instrumento, mesmo numero, logo nao houve regressao. Despacho de 3 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-07T10:53Z   # O PORTAO DE CADENCIA DESTA ILHA FOI O UNICO VERMELHO EM
-                         # 81 e o defeito estava NA TELA: a `moto eletrica`, maior cabeca do
-                         # nicho, publicava "A leitura de 30/11/2026 nao alcancou" havia SETE
-                         # dias, no teto do portao, e as outras duas consultas estavam em
-                         # cinco, no aviso. As TRES foram recolhidas hoje e a revisao 182
-                         # pos a data de hoje nas tres paginas. O numero que vale mais que as
-                         # datas: `conferir-divergencia-de-preco.py` releu 22 de 22 itens
-                         # publicados contra a loja com maior divergencia de 0,0 por cento,
-                         # contra 1 divergencia de 4,9 por cento em 9 fichas mediveis na
-                         # ronda de 04/12. Bancada depois do desembarque: 81 portoes com rede
-                         # e 0 falha. A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: 2026-12-07T13:17Z   # RESERVA desta execucao da Fundacao (passo 5 da
-                         # secao 1), escrita ANTES de qualquer trabalho. A ilha estava livre:
-                         # `executando_desde: null` no cabecalho e ultimo commit de bloco da
-                         # Fundacao nesta pasta as 10h55Z, duas horas e vinte atras, muito fora
-                         # da janela de 40 minutos da 1.1. Foco: `foco.md` nomeia a rodametria
-                         # desde 27/10/2026, entao nao houve escolha de ilha a fazer (1.2).
-                         # REDE CONFERIDA ANTES DA RESERVA, pela 20.2: home em 200 e
-                         # `/wp-json/rodametria/v1/status` em 200, as duas com quebra de cache
-                         # as 13h17Z, com revisao 182 = manifest 182.
+ultima_execucao: 2026-12-07T13:17Z   # A ESCADA DESTA ILHA LIA A PRIMEIRA PAGINA DA
+                         # CHAVE DA LOJA e a pagina publicava isso como preco de MERCADO.
+                         # `api.buscar(chave, quantos=20)` com `pagina` no padrao de 1 — nunca
+                         # foi decisao escrita, era um argumento que ninguem passou. O teto
+                         # publicado da `bicicleta eletrica` era 18% do teto da propria chave
+                         # (R$ 2.499,99 contra R$ 13.999,00) e o do `patinete eletrico`, 34%.
+                         # JANELA_DE_PAGINAS = 3 e `ler_a_janela()`: a bicicleta foi de 8 para
+                         # 33 anuncios publicados e o patinete de 14 para 49, com mediana de
+                         # R$ 1.799,00 para R$ 2.178,00. Conferido no ar na revisao 184.
+                         # A MOTO FECHA UMA HIPOTESE: 120 ofertas lidas nos dois degraus, 3
+                         # servem, 1 entra — o que trava a cabeca de 823 mil buscas/mes e o
+                         # CATALOGO, nao a janela. Bancada: 73 sem rede e 81 com rede, 0 falha
+                         # nas duas; 82 de 82 itens publicados relidos na loja, 0 nao relido.
+                         # A HORA SAIU do `date -u` na MESMA linha que a grava.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1).
+                         # Reservada as 13h17Z e aceita de PRIMEIRA. A reserva foi RENOVADA de
+                         # fato pelo commit do desembarque, as 13h44Z, que e commit de bloco da
+                         # Fundacao na pasta desta ilha — o que a 1.1 mede. A espera do
+                         # desembarque foi o cron por visita: esta ilha NAO tem o token do Sync
+                         # no repositorio, entao nao ha o que reacionar; a home foi visitada e a
+                         # revisao 184 entrou as 13:44:53, com 9 aplicados e 9 linhas dizendo
+                         # `ok` uma por uma, e a conta da 20.10 fechando em zero.
 rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada:
                              # `rodametria.com.br/` em 200 e
                              # `/wp-json/rodametria/v1/status` em 200, as duas com quebra de
-                             # cache as 10h1xZ. Ao ABRIR: revisao 181 = manifest 181. Ao
-                             # FECHAR: revisao 182 = manifest 182, com as 9 linhas da revisao
-                             # dizendo `ok` uma por uma (20.4) e a conta da 20.10 fechando em
-                             # zero. SONDA (20.16) NAO reaberta pela regra 1: nenhum dos tres
-                             # gatilhos aconteceu e esta passada mediu o PROPRIO dominio e a
-                             # Open API de afiliado da Shopee, que responderam as duas.
+                             # cache as 13h17Z. Ao ABRIR: revisao 182 = manifest 182. Ao
+                             # FECHAR: revisao 184 = manifest 184, com as 9 linhas da revisao
+                             # dizendo `ok` uma por uma (20.4) e a conta da 20.10 em zero.
+                             # SONDA (20.16) REABERTA nesta passada, porque a fila estava vazia:
+                             # `gov.br`, `in.gov.br`, `planalto.gov.br`, `gov.br/transportes`,
+                             # `lex.com.br` e `senatran.serpro.gov.br` — os SEIS em
+                             # `connect_rejected` 403 do proxy, com a Open API de afiliado da
+                             # Shopee e o proprio dominio respondendo nas mesmas passadas.
+                             # Nenhuma das seis linhas mudou: a lista ALTA da 34.5 nao se abre.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br
                          # para a F1, as prefeituras para a camada municipal, as tres etiquetas do
                          # Mercado Livre, e agora o 4xx fora do cache de pagina) trava a FABRICA e
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  O PORTAO DE CADENCIA DESTA ILHA FOI O UNICO VERMELHO EM 81, E O DEFEITO
-  ESTAVA NA TELA: AS TRES CONSULTAS FORAM RECOLHIDAS E A REVISAO 182 POS A DATA
-  DE HOJE NAS TRES PAGINAS DE PRODUTO, COM 22 DE 22 PRECOS PUBLICADOS BATENDO
-  COM A LOJA NO CENTAVO.
-  POR QUE ESTA PASSADA NAO FOI BLOCO DE CONSTRUCAO: a fila de pagina de consulta
-  segue VAZIA, relida no dado e nao herdada deste campo, e nenhum despacho desta
-  ilha esta aberto para a Fundacao. Entrou pela 18.5. E a 34.2 NAO se aplica: a
-  entrada anterior (04/12 19h17Z, a 9-f na revisao 181) ENTREGOU no ar, logo a
-  serie da 34.1 e UM e nao tres.
-  O QUE ESTAVA NO AR: `teste-cadencia-de-recoleta.py` reprovou com a
-  `moto eletrica` colhida em 30/11, SETE dias, no teto de 7; as outras duas em
-  cinco dias, no aviso. A maior cabeca do nicho (823 mil buscas/mes) dizia ao
-  visitante "A leitura de 30/11/2026 nao alcancou", e os cartoes das outras duas
-  traziam "(preco de 02/12/2026)". Depois: "A leitura de 07/12/2026" e 5 de 5
-  cartoes com "(preco de 07/12/2026)" em cada pagina.
-  A COLETA, em ensaio antes de gravar (25.3): patinete eletrico 20 lidas, 15
-  servem, 14 ENTRAM, faixa R$ 1.297,13 a R$ 2.699,00 com mediana R$ 1.799,00;
-  bicicleta eletrica 20 lidas, 8 servem, 8 ENTRAM, faixa R$ 2.239,99 a
-  R$ 2.499,99; moto eletrica degrau 1 com 20 lidas, 3 servem e 1 ENTRA, degrau 2
-  com 20 lidas e 0 serve — piso de 3 da 30.2 segue em 1 de 3.
-  O QUE MUDOU DE VERDADE E UM CARTAO SO: na patinete eletrico o 22294726082
-  (R$ 1.661,92) SAIU das 20 primeiras da chave e o 23298837518 (R$ 1.799,00)
-  entrou no lugar. A vitrine segue com 14 cartoes e as faixas e medianas das duas
-  paginas nao se moveram. Isso CONFIRMA por outro caminho a medicao de 04/12, que
-  ja havia registrado aquele anuncio como "nao relido (saiu das 20 primeiras)". O
-  preco remedido no navegador do Raphael nao se perdeu: desceu para
-  `historico_do_preco`, com data e com quem mediu.
-  A ERRATA, E ELA E A CAUSA DE O CONSERTO TER ESPERADO CINCO DIAS: a entrada de
-  02/12 19h18Z decidiu nao gravar a coleta porque "nao mudaria um byte da tela" e
-  porque "gastaria geracao de link de afiliado do teto semanal". As DUAS oracoes
-  estao erradas. Mudou dez bytes em tres paginas — a data e texto servido —, e a
-  secao 7 do contrato diz com todas as letras que na Shopee o link sai na propria
-  coleta "sem teto de calendario"; o teto semanal da 1.2 e o da geracao que exige
-  CLIQUE HUMANO, que hoje e so o Mercado Livre. Custo herdado tambem envelhece, e
-  "nao vale a pena" sem numero do lado e palpite com cara de economia.
-
-  PROXIMO PASSO DESBLOQUEADO (o PROMPT.md manda escrever isto aqui enquanto esta
-  ilha nao tiver memoria, e este campo E a memoria dela):
-  1. 14/12 — A CADENCIA VENCE OUTRA VEZ NAS TRES CONSULTAS, E ELAS SE RECOLHEM
-     JUNTAS, NUMA CHAMADA SO. Esta e a licao desta passada e ela resolve sem
-     regra nova a contradicao aparente entre o teto de 7 dias da cadencia e o
-     piso de 18 dias da 30.9 regra 1: recolher so a `moto eletrica` pagaria uma
-     execucao para reler a mesma vitrine, que e o que a 30.9 proibe; recolhe-la
-     junto com as duas que a cadencia JA cobra custa zero — duas chamadas de API,
-     minutos. E a 30.9 regra 2 ao pe da letra: a remedicao pega CARONA.
-  2. 11/12 — a remedicao da `scooter eletrica` pela 30.9, o unico gatilho de
-     calendario que pode fazer nascer pagina nova sem gesto de ninguem. A serie
-     da `moto eletrica`, agora com tres pontos: 30/11 servem 2, 02/12 servem 3,
-     07/12 servem 3, e ENTRAM 1 nas tres.
-  3. O QUE CHEGA SOZINHO E O APODRECIMENTO, e o caminho e sempre o mesmo: a ronda
-     mede no navegador do Raphael, a Fundacao aplica e regera a vitrine. As tres
-     ferramentas de aplicar existem (`aplicar-aposentadoria-de-anuncio.py`,
-     `aplicar-preco-remedido.py`, `aplicar-foto-remedida.py`). NAO ha recoleta por
-     API para anuncio que saiu das 20 primeiras da chave, e a rota por `itemId`
-     desta conta devolve `wrong type` — medido, nao precisa ser redescoberto.
-  4. OS DOIS ANUNCIOS DA QUARENTENA DA `moto eletrica` SEGUEM SEM RELEITURA, e a
-     porta esta fechada nas TRES (curl, Chromium desta nuvem e a Open API, que
-     nao tem campo de estoque). O despacho NORMAL de 02/12 em dados/despachos.md
-     fica inteiro, esperando o navegador do Raphael: com as duas vivas o piso de 3
-     fecha e a vitrine da maior cabeca do nicho nasce.
-  5. OS CINCO GESTOS DO RAPHAEL SEGUEM DE PE e sao o que trava esta ilha de
-     verdade: `*.gov.br` no egresso, a SERP das duas consultas `nao-medida` no
-     Chrome dele, `rodametria.com.br` nos dominios adicionais permitidos, os 5
-     links do Mercado Livre da moto eletrica, e rodar a rotina `Pauta das ilhas`
-     nesta ilha. A lista unica e a ALTA da 34.5 em dados/despachos.md, e despacho
-     novo para ela e PROIBIDO pela propria 34.5. Esta passada nao abriu nenhum.
-  6. A CONTA DA 31.1, com a causa ao lado como a 34.3 obriga: 10 EM 10 nas dez
-     ultimas, contra 3 em 10 na leitura semanal de 02/12 — o piso e 7 em 10. Isso
-     cumpre o "pronto quando" do item 2 daquele despacho. A causa da subida nao e
-     merito de escolha de trabalho: a trava humana parou de consumir as janelas e
-     de 03/12 em diante chegou defeito mensuravel a cada passada.
-  7. ZERO PORTAO NOVO NASCEU, pela 31.2: o defeito desta passada foi pego por
-     regua que ja existia, e regua que funciona nao precisa de companhia.
-
+  A JANELA DA CHAVE DA LOJA: A ESCADA LIA A PRIMEIRA PAGINA E A PAGINA PUBLICAVA
+  ISSO COMO PRECO DE MERCADO. O TETO DA BICICLETA ELETRICA VALIA 18% DO TETO DA
+  PROPRIA CHAVE, E AGORA A JANELA E DE TRES PAGINAS — CONFERIDO NO AR NA 184.
+  COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA: a fila foi relida no dado e
+  segue vazia, nenhum despacho desta ilha estava aberto para a Fundacao e as duas
+  bancadas sairam verdes. A 34.2 NAO se aplica — a entrada anterior entregou no
+  ar, logo a serie da 34.1 e zero. Com tudo verde, a pergunta que sobrou foi de
+  onde sai o numero que a pagina publica.
+  O ENSAIO ANTES DE GRAVAR (25.3): `bicicleta eletrica adulto` entrega 8 que
+  entram na pagina 1, 13 na 2 e 12 na 3; `patinete eletrico adulto`, 14, 16 e 20.
+  NA TELA, revisao 184: a bicicleta foi de "custa de R$ 2.239,99 a R$ 2.499,99
+  sobre os 8 anuncios de 7 lojas" para "a R$ 13.999,00 sobre os 33 anuncios de 15
+  lojas"; o patinete, de "a R$ 2.699,00 ... 14 anuncios de 12 lojas" para "a
+  R$ 7.999,00 ... 49 anuncios de 30 lojas", com a telha de preco mediano de
+  R$ 1.799,00 para R$ 2.178,00. Botoes de compra: 38 e 54. O carrossel segue com
+  5 — quem cresceu foi a tabela, que por desenho nao tem teto.
+  A MOTO FECHA UMA HIPOTESE: 60 ofertas no degrau 1 e 60 no degrau 2, seis vezes
+  o que a ilha ja havia lido dela, e o resultado e 3 servem e 1 entra. O que trava
+  a cabeca de 823 mil buscas/mes e o CATALOGO, nao a janela.
+  TRES PORTOES MUDARAM E NENHUM NASCEU (31.2): o da escada pegou o `except
+  Exception` que engolia erro de codigo como falha de rede; o da divergencia de
+  preco passou a PEDIR a janela ao coletor em vez de copiar um 20 digitado (82 de
+  82 relidos, 0 nao relido); e o de foto MORREU pelo teto PADRAO de 30 s do
+  `load` com 84 fotos — o mesmo defeito da janela, um valor padrao dimensionando
+  um mundo de 10.
+  NENHUMA URL NOVA, e nada podia: os gatilhos seguem sendo 11/12 e 14/12. Titulo
+  e meta description nao foram tocados, pela 12.1.
 ---
 
 # Estado da ilha RODAMETRIA

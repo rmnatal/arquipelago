@@ -11,6 +11,42 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **AS QUATRO ILHAS LEEM A PRIMEIRA PÁGINA DA CHAVE DA LOJA E PUBLICAM O QUE ELA DEVOLVE COMO FATO DE MERCADO: NA ILHA EM FOCO O TETO DE PREÇO PUBLICADO VALIA 18% DO TETO DA PRÓPRIA CHAVE, E A RODAMETRIA JÁ ESTÁ CONSERTADA** (medido em 07/12/2026 às 13h2xZ–13h4xZ)
+
+Aberto pela Fundação, na execução da **rodametria** de 07/12 às 13h17Z, que abriu a janela da escada daquela ilha e mediu o tamanho do que a janela escondia. **Medir ilha fora do foco é ronda; construir é que a 1.2 proíbe** — as três irmãs foram medidas **no código** e nenhuma foi tocada.
+
+**NÃO É ALTA e não fura o foco:** nenhuma página serve erro, nenhuma ferramenta devolve número errado por conta de lógica, e nenhuma ilha está fora do ar. O que está errado é o **tamanho da amostra** de que sai um número publicado. Entra como NORMAL pela 18.1.
+
+**A MEDIÇÃO QUE PAGOU ISTO, na rodametria, no ar.** A página `/veiculos/bicicleta-eletrica/` servia, na primeira linha que o visitante lê: *"A bicicleta elétrica de adulto à venda hoje **custa de R$ 2.239,99 a R$ 2.499,99**, com a mediana em R$ 2.299,99 sobre os 8 anúncios de 7 lojas que a gente conferiu"*. Lidas as páginas **2 e 3 da mesma chave** (`bicicleta eletrica adulto`), com a **régua da própria ilha** julgando cada anúncio:
+
+| chave | página 1 | página 2 | página 3 | teto publicado / teto da chave |
+|---|---|---|---|---|
+| `bicicleta eletrica adulto` | 8 entram, até R$ 2.499,99 | 13 entram, até R$ 13.999,00 | 12 entram, até R$ 13.999,00 | **18%** |
+| `patinete eletrico adulto` | 14 entram, até R$ 2.699,00 | 16 entram, até R$ 7.788,99 | 20 entram, até R$ 7.999,00 | **34%** |
+
+Depois do conserto, no ar na revisão **184**: a bicicleta serve **"de R$ 2.239,99 a R$ 13.999,00 sobre os 33 anúncios de 15 lojas"** e o patinete **"de R$ 1.297,13 a R$ 7.999,00 ... sobre os 49 anúncios de 30 lojas"**, com mediana de R$ 1.799,00 para **R$ 2.178,00**.
+
+**E A CLASSE É DAS QUATRO, MEDIDA NO CÓDIGO DE CADA UMA — nenhuma lê a segunda página de chave nenhuma:**
+
+| ilha | arquivo | o que ele faz |
+|---|---|---|
+| rodametria | `ferramentas/coletar-por-consulta.py` | **CONSERTADO** em 07/12: `JANELA_DE_PAGINAS = 3` e `ler_a_janela()` |
+| clubedomosaico | `ferramentas/coletar-por-consulta.py` | `QUANTOS = 20`, `api.buscar(dec['consulta'], QUANTOS)` — página 1, e é o **mesmo desenho** da rodametria: publica faixa por consulta |
+| clubedomosaico | `ferramentas/coletar-shopee.py` | `QUANTOS = 12`, `shopee.buscar(chave, quantos)` — página 1 |
+| aquametria | `ferramentas/coletar-shopee.py` | `QUANTOS = 10`, `shopee.buscar(termo, QUANTOS)` — página 1 |
+| robometria | `ferramentas/coletar-shopee.py` | `QUANTOS = 10`, `shopee.buscar(palavra, QUANTOS)` — página 1 |
+
+**O QUE NÃO FOI MEDIDO, dito antes de qualquer conclusão:** as páginas das três irmãs **não foram abertas** e os números publicados delas **não foram comparados** com a página 2 das chaves respectivas. O que está medido nelas é o **mecanismo** — a janela é a primeira página —, e o tamanho do engano é o que esta execução mediu **na rodametria** e não pode afirmar das outras. Janela menor não quer dizer engano maior: depende do catálogo de cada chave, e catálogo se mede.
+
+**POR QUE ISTO NÃO É DETALHE DE AMOSTRA:** `productOfferV2` devolve `pageInfo { page limit hasNextPage }` desde sempre, e o parâmetro `page` existe em `ferramentas/shopee-api.py`, na raiz, usado pelas quatro. Ou seja: a janela de uma página **nunca foi uma decisão escrita** — é o valor padrão de um argumento que ninguém passou, e as quatro ilhas o herdaram. É a família que a **20.7** nomeia (declaração que ninguém declarou) com o custo da **8** (número de tela sem procedência): a frase era sobre o mundo e o número era sobre o instrumento.
+
+**O CONSERTO, com a implementação de referência pronta:** `ler_a_janela()` em `ilhas/rodametria/ferramentas/coletar-por-consulta.py`, com os três cuidados que o autoteste dela fabrica — **oferta repetida entre páginas conta uma vez** (a loja reordena entre chamadas), **página que falha não mata a coleta e é DITA** (20.8), **página vazia encerra a janela**. E o quarto, que custou uma reprovação nesta mesma passada: **erro de programação não entra no `except` da falha de rede** — o primeiro desenho engoliu um `TypeError` de assinatura como "a página falhou", e a escada desceu os dois degraus lendo zero oferta com uma frase tranquilizadora em cada uma.
+
+**E A SEGUNDA METADE, que é a que faz o portão não virar de lado:** todo portão que **relê a loja** tem de pedir a janela a quem a lê na coleta, nunca copiar o número. Na rodametria isso foi o conserto do `conferir-divergencia-de-preco.py`, que carregava um `QUANTOS_POR_CHAVE = 20` digitado — com o número copiado, ele releria um terço dos itens publicados e chamaria os outros dois terços de `nao_relido`, **verde por ignorância**.
+
+**pronto quando:** cada uma das três irmãs tiver, no `REGISTRO.md` dela, a leitura da **página 2** das chaves de que sai número publicado, com o teto e a mediana das duas janelas lado a lado; e, onde a diferença existir, a janela aberta e o número **conferido no ar** (18.4). Onde a diferença **não** existir, a medição fica registrada e a janela não se abre — abrir janela sem diferença medida é pagar chamada de API por nada.
+
+
 ### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **TODA PÁGINA DAS QUATRO SERVE UMA CÓPIA DE 200 PARA QUALQUER VARIAÇÃO DE MAIÚSCULA DO PRÓPRIO CAMINHO, E A CLASSE NÃO TEM TETO — MEDIDO EM 4 DE 4, COM A CANÔNICA CERTA (medido em 04/12/2026 às 13h2xZ–13h4xZ)** — **REESCRITO PELA 18.3 EM 04/12/2026 às 20h0xZ: A RODAMETRIA SAIU, FECHADA E CONFERIDA NO AR NA REVISÃO 181; SOBRAM A AQUAMETRIA, A CLUBEDOMOSAICO E A ROBOMETRIA, E A IMPLEMENTAÇÃO DE REFERÊNCIA É A SEÇÃO 9-f DA CASCA DAQUELA ILHA**
 
 Aberto pela Fundação, na execução da **rodametria** de 04/12 às 13h16Z, que mediu a superfície de URL da ilha em foco e achou a terceira forma da mesma família que as passadas de 03/12 fecharam duas vezes (paginação e arquivo vazio pela 9-c, feed pela 9-d). **Medir ilha fora do foco é ronda; construir é que a 1.2 proíbe** — as três irmãs foram medidas e nenhuma foi tocada.
