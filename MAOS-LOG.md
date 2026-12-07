@@ -12434,3 +12434,87 @@ ARQUIPELAGO.md:  1900 linhas no total (eram 1891), 401.615 bytes — 9 linhas in
 **NENHUM PASSO FALHOU.** Parti de `origin/main` real (`97e3186`) com `git checkout -B trabalho origin/main`; primeiro push aceito (`97e3186..07bad3c  HEAD -> main`); sem rebase, sem retry, sem PR, sem force push.
 
 **O que NÃO foi tocado, de propósito:** nenhum arquivo além do `ARQUIPELAGO.md` e deste log — e, em particular, NENHUM arquivo de ilha, embora o ponteiro novo nomeie quatro `dados/*.json` da robometria sem `gerado_por` e os 8 geradores dela sem `--conferir`: o conserto é de quem reservar a robometria (27.2 e §3), e o ponteiro só o deixa nomeado para não ser redescoberto. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila de ilha nenhuma; nada publicado, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada; nenhum arquivo reformatado, nenhuma linha acrescentada que não estivesse na instrução, nenhuma seção anterior deste log apagada, reescrita ou resumida.
+
+## 07/12/2026 05h3x de Brasilia (08h3xZ) — disparo 2 de 2 do PENTE FINO: o RELATORIO, arquivo novo `AUDITORIA-PENTE-FINO-2026-12-07.md`
+
+Assunto conferido ANTES do `git fetch`: PROJETO ARQUIPELAGO (auditoria de coerencia do corpo de regras deste
+repositorio). Assunto do Arquipelago, executado. Motivo de vir pelas MAOS, como a instrucao declara: o
+`git push origin HEAD:main` da sessao agendada do Pente Fino foi recusado pelo proxy de git com
+`rmnatal/arquipelago is not in this session's authorized repository set` (HTTP 403).
+
+Feito exatamente uma coisa: CRIADO o arquivo novo `AUDITORIA-PENTE-FINO-2026-12-07.md` na raiz, com o conteudo da
+instrucao verbatim. Nenhum arquivo existente alterado neste commit — o `MAOS-LOG.md` e a excecao obrigatoria do
+passo 6 e vai no commit seguinte.
+
+**`git status --porcelain` — antes do commit (arquivo novo, nada mais):**
+
+```
+?? AUDITORIA-PENTE-FINO-2026-12-07.md
+```
+
+**`git status --porcelain` — depois do commit e do push, arvore limpa:**
+
+```
+(vazio)
+```
+
+**`git diff --stat` (`HEAD~1 HEAD`) e o `--numstat` ao lado:**
+
+```
+ AUDITORIA-PENTE-FINO-2026-12-07.md | 346 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 346 insertions(+)
+
+346	0	AUDITORIA-PENTE-FINO-2026-12-07.md
+```
+
+**Hash do commit que foi ao `main`:**
+
+```
+95c826e0fe0f75409c03375657b5e2663b84cb03
+pente fino: auditoria de coerencia do contrato
+```
+
+**`git log -1 origin/main` depois de `git fetch origin main` — o commit E o meu, push confirmado em `origin/main`:**
+
+```
+95c826e0fe0f75409c03375657b5e2663b84cb03 pente fino: auditoria de coerencia do contrato
+```
+
+**Confirmacao por CLONE NOVO do `main` (`git clone --depth 1 --branch main`), como a instrucao mandou:**
+
+```
+HEAD do clone:    95c826e0fe0f75409c03375657b5e2663b84cb03
+AUDITORIA-PENTE-FINO-2026-12-07.md existe na raiz:  sim
+primeira linha do arquivo no clone:  # AUDITORIA PENTE FINO — 2026-12-07
+linhas do arquivo no clone:  346
+```
+
+**Contagem do que mudou, conferida RELENDO o arquivo DEPOIS de gravar e nao pelo que eu achei que escrevi:**
+
+```
+AUDITORIA-PENTE-FINO-2026-12-07.md:  346 linhas, 33.481 bytes, md5 1fc903283ce117aa4a4718cfc25c3401
+                                     arquivo NOVO — 346 insercoes, 0 remocoes, igual ao numstat.
+Linha 1:    '# AUDITORIA PENTE FINO — 2026-12-07'
+Linha 346:  a ultima linha do rodape, terminando em 'agendada do Pente Fino.*'
+Estrutura relida:  8 titulos de nivel '## ' · 6 titulos de nivel '### ' · 9 separadores '---'
+                   11 linhas de citacao '> ' (as 8 linhas da 8.x proposta mais as 3 da sua continuacao)
+                   16 itens de lista '- '
+Tabela de herdados:  20 linhas de item, nesta ordem — 4 53 51 52 7 8 36 37 38 39 40 41 42 43 44 45 46 48 49 50.
+                     O titulo da secao diz '(19)'. Medido 20 e registrado como medido: o texto veio verbatim da
+                     instrucao e eu NAO corrigi numero, titulo nem linha nenhuma — nao e trabalho das MAOS.
+Nenhum arquivo existente tocado neste commit:  o diff tem 1 arquivo, e ele e o novo.
+```
+
+**NENHUM PASSO FALHOU.** Parti de `origin/main` real (`66734e0`, que e o commit do disparo 1 deste mesmo pente
+fino) com `git checkout -B trabalho origin/main`; primeiro push aceito (`66734e0..95c826e  HEAD -> main`); sem
+rebase, sem retry, sem PR, sem force push.
+
+**O que NAO foi tocado, de proposito:** nenhum arquivo alem do `AUDITORIA-PENTE-FINO-2026-12-07.md` e deste log.
+Nenhum arquivo de ilha, embora o relatorio nomeie achados em `ilhas/clubedomosaico/dados/vitrine-de-produto.json`,
+em `ilhas/rodametria/snippets/rodametria-selo.php` e nos geradores da robometria: o conserto e de quem reservar a
+ilha (27.2 e §3). Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado, nenhum bloco de
+fila de ilha nenhuma; nada publicado, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado,
+nenhuma conta criada; nenhum arquivo reformatado, nenhuma linha acrescentada que nao estivesse na instrucao,
+nenhuma secao anterior deste log apagada, reescrita ou resumida. Nenhum valor de segredo e nenhum contato pessoal
+de terceiro escrito aqui nem no arquivo novo — o relatorio cita a EXISTENCIA do e-mail da artesa em arquivos
+versionados (herdado 46) sem escrever o endereco, e foi assim que veio.
