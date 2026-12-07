@@ -281,3 +281,23 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 03/12/2026 | expositor refrigerado | volume | 1.900/mês |
 | 03/12/2026 | motocultivador e mini trator | conta (melhor caso, top-3) | 37,7 mil/mês × R$ 182 por venda (ticket mediano R$ 2.599 × 7%, painel) ≈ R$ 9 mil/mês |
 | 03/12/2026 | mini escavadeira | cobertura Shopee | 0 de 10 (só brinquedo) |
+| 07/12/2026 | lego | SERP tomada (lego.com.br com sitelinks, carrossel de produtos, Ri Happy, Amazon, Americanas, ML, Wikipédia) | 368 mil tomada |
+| 07/12/2026 | cafeteira (cabeça) | volume | 301 mil/mês → exigiria ≈ R$ 25 por venda em top-3 |
+| 07/12/2026 | chaleira elétrica | volume | 246 mil/mês → exigiria ≈ R$ 31 por venda em top-3 |
+| 07/12/2026 | gabinete para banheiro | volume | 74 mil/mês → exigiria ≈ R$ 103 por venda em top-3 |
+| 07/12/2026 | panela elétrica | volume | 74 mil/mês → exigiria ≈ R$ 103 por venda em top-3 |
+| 07/12/2026 | barbeador elétrico | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 07/12/2026 | mini PC | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 07/12/2026 | saco de pancada | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 07/12/2026 | escova de dente elétrica | volume | 40,5 mil/mês → exigiria ≈ R$ 188 por venda em top-3 |
+| 07/12/2026 | motosserra | volume | 40,5 mil/mês → exigiria ≈ R$ 188 por venda em top-3 |
+| 07/12/2026 | elíptico | volume | 40,5 mil/mês → exigiria ≈ R$ 188 por venda em top-3 |
+| 07/12/2026 | forno de pizza | volume | 40,5 mil/mês → exigiria ≈ R$ 188 por venda em top-3 |
+| 07/12/2026 | corrente de prata | volume | 33,1 mil/mês → exigiria ≈ R$ 230 por venda em top-3 |
+| 07/12/2026 | raquete de tênis | volume | 33,1 mil/mês → exigiria ≈ R$ 230 por venda em top-3 |
+| 07/12/2026 | passadeira a vapor | volume | 27,1 mil/mês |
+| 07/12/2026 | chopeira | volume | 27,1 mil/mês |
+| 07/12/2026 | raquete de beach tennis e de padel | volume | 22,2 mil + 6,6 mil/mês |
+| 07/12/2026 | câmera veicular (dashcam) | volume | 22,2 mil/mês |
+| 07/12/2026 | depilador a laser | volume | 12,1 mil/mês |
+| 07/12/2026 | mop giratório, máquina de lavar portátil, óculos de natação, banco de supino | volume | 3,6 mil / 6,6 mil / 3,6 mil / 2,9 mil/mês |
