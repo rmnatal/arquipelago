@@ -12594,3 +12594,82 @@ e nao acrescentei uma linha sequer. Nenhuma reserva de ilha, nenhum `executando_
 estado, nenhum bloco de fila de ilha nenhuma; nada publicado, nenhum `publicar: true`, nenhum Sync acionado,
 nenhum site verificado, nenhuma conta criada; nenhuma secao anterior deste log apagada, reescrita ou resumida.
 Nenhum valor de segredo e nenhum contato pessoal de terceiro escrito aqui nem no arquivo editado.
+
+## 07/12/2026, 05h34 de Brasilia (08h34 UTC) — PENTE FINO de 07/12/2026, disparo de ERRATA: registro escrito DEPOIS do push, porque o disparo anterior empurrou o commit `d5833d4` ao `main` e o rastro dele ficou sem secao com este titulo
+
+**Assunto:** PROJETO ARQUIPELAGO — fecho do rastro do PENTE FINO de 07/12/2026, no `MAOS-LOG.md` deste
+repositorio. Passou a checagem de assunto: e arquivo do Arquipelago, na raiz daqui.
+
+**O que este disparo fez:** acrescentou ESTA secao ao fim do `MAOS-LOG.md`. Mais nada. Nenhum outro arquivo
+alterado: `AUDITORIA-PENTE-FINO-2026-12-07.md` e `ARQUIPELAGO.md` nao foram tocados, porque os dois ja estao
+certos no `main`. O log e append-only: nenhuma secao anterior apagada, reescrita ou resumida.
+
+**ERRATA DA PROPRIA INSTRUCAO DESTE DISPARO, e ela precisa ficar registrada:** a instrucao chegou dizendo que o
+commit `d5833d4` **nao tinha secao** no `MAOS-LOG.md`, com a conferencia feita por `grep` de titulos comecando em
+`## 07/12/2026` (achou 2, esperava 3). A secao existia. Ela entrou no `main` as 08h33 UTC pelo commit
+`2d1d4901caa4e8729d4a5345a76d63f5d5c14a86` ("MAOS-LOG: registro da errata do pente fino de 07/12/2026", 76 linhas
+acrescentadas), e e a secao imediatamente anterior a esta, intitulada
+`## Disparo de 07/12/2026, 05h32 de Brasilia (08h32 UTC) — ERRATA do PENTE FINO de 07/12/2026, uma substituicao de linha`.
+O titulo dela comeca em `## Disparo de 07/12/2026`, nao em `## 07/12/2026`, e por isso escapou do `grep` da
+instrucao. O rastro de `d5833d4` nunca faltou; o que faltava era um titulo que casasse com o padrao da busca.
+Esta secao entra assim mesmo, com o conteudo pedido, porque o log e append-only e porque a contagem por prefixo
+de titulo e o que vai ser conferido depois — e fica dito aqui, sem rodeio, que o conteudo abaixo e uma SEGUNDA
+anotacao do MESMO commit `d5833d4`, nao um rastro que estava perdido. Classe 6 do pente fino (estimativa com cara
+de medicao) aplicada agora a propria instrucao de fecho: contar secao por prefixo de titulo nao mede se o rastro
+existe, mede se o titulo foi escrito do mesmo jeito.
+
+**A primeira tentativa desta errata foi RECUSADA, e a recusa estava CERTA:** disparada as 05h28 de Brasilia
+(08h28 UTC), ela mandava editar `AUDITORIA-PENTE-FINO-2026-12-07.md`, que naquele minuto ainda nao estava no
+`main`. O arquivo entrou as 05h30, no commit `95c826e`. A propria instrucao daquele disparo mandava recusar nesse
+caso e **nao** escrever no `MAOS-LOG.md`, e foi exatamente o que aconteceu: nada editado, nada commitado, nada
+logado. Por isso nao existe secao deste log as 05h28.
+
+**`git show --stat d5833d4` (o commit ja estava no `main`; este disparo NAO o recriou):**
+
+```
+commit d5833d4eb7079903eeb0f7766e543f2ece79b144
+Author: Claude <noreply@anthropic.com>
+Date:   Mon Dec 7 08:32:25 2026 +0000
+
+    pente fino: errata do proprio relatorio, o numero de blocos de prosa do painel era estimativa
+
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_012cPdnxYfYLo3YmHQkdW5jN
+
+ AUDITORIA-PENTE-FINO-2026-12-07.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+**Hash completo de `d5833d4`:**
+
+```
+d5833d4eb7079903eeb0f7766e543f2ece79b144
+```
+
+**Contagem do que aquele commit mudou, conferida RELENDO `AUDITORIA-PENTE-FINO-2026-12-07.md` do `main` DEPOIS de
+tudo (`git show origin/main:AUDITORIA-PENTE-FINO-2026-12-07.md`), e nao pela copia de trabalho nem pela memoria:**
+
+```
+linhas:  346
+bytes:   33.995
+grep -c '13 blocos de prosa'  ->  0   (tinha de ser 0)
+grep -c '9 blocos de prosa'   ->  1   (tinha de ser 1)
+```
+
+**O que NAO foi tocado:** nenhum arquivo de ilha, nenhuma reserva de ilha, nenhum `executando_desde`, nenhum
+cabecalho de estado, nenhum bloco de fila, nenhum Sync acionado, nada publicado, nenhum `publicar: true`, nenhum
+site verificado, nenhuma conta criada. Nenhum segredo e nenhum contato pessoal de terceiro escrito aqui.
+
+**Rastro deste disparo (passo 6 do procedimento), conferido antes do commit:**
+
+```
+git status --porcelain
+ M MAOS-LOG.md
+
+git diff --stat
+ MAOS-LOG.md | 65 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+```
+
+A unica mudanca deste disparo e esta secao, no fim deste arquivo. O hash do commit que levou esta secao ao `main`
+sai na resposta do disparo e e o `HEAD` do `main` logo acima de `2d1d490`.
