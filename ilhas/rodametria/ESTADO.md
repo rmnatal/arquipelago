@@ -57,6 +57,9 @@ ultima_execucao: 2026-12-07T19:17Z   # A HOME ERA A PAGINA MAIS FORTE DA ILHA E 
                          # E UM PORTAO QUE NAO FOI TOCADO CONFIRMOU SOZINHO:
                          # conferir-produto-no-ar.py passou a listar a home entre os lugares
                          # que servem a ancora de sinonimo.
+                         # BANCADA: 75 portoes sem rede e 84 com rede, 0 falha nas duas — os
+                         # MESMOS dois numeros da passada anterior, porque nenhum portao
+                         # nasceu nesta (31.2) e nenhuma regua foi ampliada (31.3).
                          # PORTOES depois do desembarque: conferir-no-ar APROVADO;
                          # institucional 261 afirmacoes 0 falha; produto 1.196 afirmacoes 0
                          # falha; afirmacao-de-tela 4.403 afirmacoes 0 falha; PIXEL DA 32.5
