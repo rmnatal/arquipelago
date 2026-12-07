@@ -13,6 +13,7 @@ saem todos do ESQUEMA; o status de constante sai de dados/constantes.json. Regua
 propria lista envelhece calada (secao 26.2 do ARQUIPELAGO.md), e e por isso que a bateria
 ferramentas/mutacoes-banco.py apaga chaves DO ESQUEMA e exige que este arquivo REPROVE.
 """
+import re
 import json
 import sys
 from pathlib import Path
@@ -36,6 +37,14 @@ def carregar(raiz):
         # alcanca. Piso e teste de vida se cobram de TODO link que vai a tela,
         # venha ele de registro de banco ou de anuncio colhido por consulta.
         "vitrine": ler("dados/vitrine-de-produto.json"),
+        # ITEM 3 DO DESPACHO DE 07/12/2026: O BANCO DE ANUNCIOS ENTRA AQUI.
+        # A vitrine e o que foi PARA A TELA; o banco de anuncios e o que a ilha
+        # PUBLICA, e e nele que mora o registro do teste de vida da 25.4
+        # (`vida_lida_em`, `vida_veredito`). A regua chega aqui pelo mesmo motivo
+        # que a vitrine chegou em 30/10: este portao podia escrever "zero
+        # intestavel" com verdade sobre o que lia e silencio sobre o que a ilha
+        # servia. Campo AUSENTE de teste de vida e DIVIDA NOMEADA, nunca `vivo`.
+        "anuncios": ler("dados/anuncios-por-consulta.json"),
     }
 
 
@@ -854,7 +863,70 @@ def validar(dados):
     cont["municipios_publicaveis"] = sum(
         1 for m in dados["municipios"].get("registros", []) if m.get("status") == "publicavel")
 
+    # ---- 7b. O TESTE DE VIDA DA 25.4 POR ANUNCIO PUBLICADO (item 3 do despacho
+    #          de 07/12/2026). A 25.4 manda a ronda conferir os links publicados,
+    #          *"os que a ferramenta mais recomenda e os que nunca foram
+    #          testados"* — e a segunda metade dessa ordem nao era consultavel:
+    #          nada no repositorio dizia quem ja tinha sido lido. Com o campo
+    #          existindo, este portao cobra as tres coisas que a AUSENCIA nao pode
+    #          virar: (a) ausencia nao e `vivo`, e sai como divida NOMEADA e
+    #          contada; (b) campo pela metade e FALHA, porque data sem veredito e
+    #          veredito sem data sao meia medicao com cara de medicao; e (c)
+    #          veredito de MORTE num anuncio que ainda SERVE e defeito no ar — e
+    #          exatamente o `23399661765` de 04/12, que serviu com botao ativo.
+    VEREDITOS_DE_VIDA = ("vivo", "esgotado", "nao_existe", "nao_listado", "sem_veredito_captcha")
+    VEREDITOS_DE_MORTE = ("esgotado", "nao_existe", "nao_listado")
+    DATA_DE_VIDA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    publicados = sem_leitura = com_veredito = 0
+    por_veredito = {}
+    for consulta in dados["anuncios"].get("consultas", []):
+        for a in consulta.get("anuncios", []):
+            if not a.get("serve"):
+                continue
+            publicados += 1
+            onde = "anuncio / %s / %s" % (consulta.get("id"), a.get("item_id"))
+            lida = a.get("vida_lida_em")
+            vered = a.get("vida_veredito")
+            if lida is None and vered is None:
+                sem_leitura += 1
+                continue
+            if lida is None or vered is None:
+                falha(onde, "o teste de vida da 25.4 esta PELA METADE: vida_lida_em=%r e "
+                            "vida_veredito=%r. Data sem veredito e veredito sem data sao meia "
+                            "medicao com cara de medicao — quem grava os dois e "
+                            "ferramentas/aplicar-vida-de-anuncio.py" % (lida, vered))
+                continue
+            if not DATA_DE_VIDA.match(str(lida)):
+                falha(onde, "`vida_lida_em` nao e AAAA-MM-DD: %r" % (lida,))
+            if vered not in VEREDITOS_DE_VIDA:
+                falha(onde, "`vida_veredito` %r nao e um dos cinco da 25.4: %s"
+                            % (vered, ", ".join(VEREDITOS_DE_VIDA)))
+                continue
+            if vered in VEREDITOS_DE_MORTE:
+                falha(onde, "a ronda leu %r em %s e o anuncio continua com `serve: true`, logo "
+                            "continua no ar com botao ativo. Veredito de morte e MOTIVO de "
+                            "aposentadoria, e quem aposenta (recontando a faixa e a mediana da "
+                            "pagina) e ferramentas/aplicar-aposentadoria-de-anuncio.py"
+                            % (vered, lida))
+            por_veredito[vered] = por_veredito.get(vered, 0) + 1
+            if vered not in ("sem_veredito_captcha",):
+                com_veredito += 1
+    cont["anuncios_publicados"] = publicados
+    cont["anuncios_com_veredito_de_vida"] = com_veredito
+    cont["anuncios_sem_teste_de_vida"] = publicados - com_veredito
+    cont["anuncios_por_veredito_de_vida"] = por_veredito
+
     # ---- 8. avisos: o banco esta certo e incompleto, e o numero e registro, nao aprovacao
+    if cont["anuncios_sem_teste_de_vida"]:
+        avisos.append(
+            "%d de %d anuncios PUBLICADOS estao sem veredito de teste de vida da 25.4 "
+            "(`vida_lida_em`/`vida_veredito` ausentes, ou a leitura fechou em CAPTCHA). "
+            "ISTO E DIVIDA NOMEADA E NAO APROVACAO: campo ausente aqui NAO significa `vivo`, "
+            "significa que ninguem perguntou a loja. A fila na ordem da 25.4 sai de um comando "
+            "— `python3 ferramentas/aplicar-vida-de-anuncio.py --pendentes` —, quem mede e a "
+            "ronda no navegador (25.11) e quem aplica e a Fundacao, pela "
+            "`aplicar-vida-de-anuncio.py`."
+            % (cont["anuncios_sem_teste_de_vida"], cont["anuncios_publicados"]))
     if cont["veiculos_publicaveis"] == 0:
         avisos.append("ZERO veiculo publicavel, e a prestacao de contas das tres ferramentas e portanto "
                       "VERDADEIRA POR VACUIDADE. Isto e REGISTRO e nao aprovacao: a regra da secao 7 so "

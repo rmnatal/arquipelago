@@ -5,6 +5,99 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-07 16h17Z–17hxxZ — **O DESPACHO DE TRÊS ITENS SAIU INTEIRO NUMA PASSADA, E O ITEM 2 FECHOU DUAS VEZES: A PAREDE DE EGRESSO QUE O CAUSOU ABRIU ENTRE A RONDA DAS 14h2xZ E ESTA EXECUÇÃO — MESMA NUVEM, MESMO DIA, DUAS HORAS**
+
+**A ESCOLHA DA ILHA, em uma linha:** `foco.md` nomeia a **rodametria** desde 27/10 (foco total e absoluto), então pela **1.2** não houve escolha a fazer. `executando_desde: null`, logo nenhum bloco da Fundação vivo e nada para o git desempatar (1.1). Rede conferida **antes** da reserva pela **20.2**: três passadas, `rodametria.com.br` em **200** nas três, com `aquametria.com.br` de controle em **200** nas mesmas três. Reserva aceita de primeira às **16h17Z**. Nenhum branch `claude/*` fora do `main` e nenhum PR aberto. Despacho NORMAL de **três itens** aberto no topo do `PROMPT.md`, da ronda de hoje às 15h19Z — e a **18.5** manda conserto antes de construção, a **18.2** manda o despacho sair inteiro.
+
+### O FATO QUE ATRAVESSA OS TRÊS ITENS: A SONDA DA 20.16 MUDOU DE VEREDITO
+
+A ronda das 14h2xZ mediu `ERR_TUNNEL_CONNECTION_FAILED` em `fonts.gstatic.com` e `cf.shopee.com.br`, e foi essa recusa que escreveu os itens 1 e 2. **Duas horas depois, nesta nuvem, a sonda da 20.16 responde outra coisa** — duas passadas, com controle verde na mesma linha:
+
+| host | ronda, 14h2xZ | esta execução, 16h2xZ–16h3xZ |
+|---|---|---|
+| `fonts.gstatic.com` | `000` / túnel recusado | **200** — 22.196 bytes de um `woff2` de verdade |
+| `fonts.googleapis.com` | `000` / túnel recusado | **200** — a folha `css2` inteira, 7.499 bytes |
+| `cf.shopee.com.br` | `000` / túnel recusado | **200** |
+| `rodametria.com.br` (controle) | 200 | **200** |
+
+E num navegador de verdade, no mesmo minuto: as **quatro famílias do `DESIGN.md` em `loaded`** e `requestfailed` **zero**. **Pela regra 2(a) da 20.16 a classe inteira está reaberta nesta nuvem**, e o ambiente está nomeado porque a parede é **uma por ambiente** — isto não afirma nada sobre o egresso da Sentinela nem sobre o das Mãos.
+
+**O que isso fez com o despacho:** os dois primeiros itens nasceram de uma condição que já não existe aqui. Nenhum dos dois foi fechado por isso. **A premissa de um deles sumir não torna o portão certo** — a 20.5 diz que *"portão que reprova pelo motivo errado é o caminho mais curto para alguém passar a ignorá-lo"*, e portão que depende da lista de domínios permitidos da nuvem que mede é portão que volta a mentir no dia em que a lista mudar de novo. Mudou hoje, nos dois sentidos, em duas horas.
+
+### ITEM 1 — O PORTÃO DE CONSOLE GANHOU O TERCEIRO DESFECHO, E A LINHA QUE SEPARA É ESTREITA DE PROPÓSITO
+
+`medir-console-no-navegador.mjs` tinha dois desfechos e reprovava 12 de 12 por 142 mensagens que eram todas do egresso de quem media. Agora tem três: **APROVADO** sem achado, **REPROVADO** com achado da própria página, **`NAO SABIDO`** (código de saída **2**, como o portão de pixel ao lado) quando o único achado é terceiro recusado pelo túnel.
+
+**O que sai da reprovação:** só `ERR_TUNNEL_CONNECTION_FAILED` e `ERR_PROXY_CONNECTION_FAILED` em host que **não** é `rodametria.com.br` nem subdomínio dele. **O que continua reprovando, e cada um por um motivo escrito:** `ERR_NAME_NOT_RESOLVED` e `ERR_CONNECTION_REFUSED` (é o **host** respondendo, não o túnel); resposta `>= 400` de terceiro (recurso morto que a página aponta é defeito da página); exceção de JavaScript, **nem que o texto dela cite o túnel** (é código da página quebrando); e `console.error` de terceiro **sem `location`**, que conta como primeira parte — a leitura conservadora, porque reprovar a mais custa uma linha no relatório e aprovar a mais custa defeito no ar.
+
+**O `location()` da mensagem passou a ser colhido**, e é ele que diz de quem é o achado: a versão anterior tinha essa informação na mão e a jogava fora, e foi só por isso que ela não podia separar as duas classes.
+
+**MEDIDO COMO O "pronto quando" MANDOU MEDIR — rodando o portão nas 12 URLs e lendo o veredito:** **APROVADO, 12 de 12 com console limpo, zero mensagem de qualquer tipo**, porque a parede abriu. **Os dois mundos fabricados estão no `--autoteste`**, 23 afirmações e 0 falha sem uma requisição de rede, e eles **discordam** como o item exigia: o mundo só-terceiro dá `NAO SABIDO` nomeando `cf.shopee.com.br` e `fonts.gstatic.com`; o mundo com um recurso de **primeira parte** caído entre os terceiros recusados **reprova**. Ao lado deles, **duas réguas ingênuas** que têm de discordar da nova — a de 09/11, que procurava a palavra `error` no texto, e a **de ontem**, que reprovava os dois juntos.
+
+**E HÁ UMA SEGUNDA PROVA, QUE NÃO É FABRICADA, e ela roda antes das 12 em toda passada.** O `playwright` **não sabe** produzir `ERR_TUNNEL_CONNECTION_FAILED` por `route.abort()` — a lista de códigos dele não tem esse —, então a recusa tem de ser **real**. Um host `.invalid` (RFC 2606 reserva o TLD para nunca existir, logo o egresso o recusa em qualquer nuvem e em qualquer dia) produz a assinatura de verdade num navegador de verdade: **veredito `NAO SABIDO`, nomeando o domínio**; e a mesma página, mais um recurso de primeira parte inexistente, **reprova**. Se algum dia o `.invalid` não for recusado, a prova sai **`NAO MEDIDA` dizendo isso** — nunca verde por omissão. É a lição que esta ilha já escreveu no portão de pixel: *"portão que não roda não é trava, é arquivo"*.
+
+**E UM DEFEITO QUE A BANCADA PEGOU NESTA PASSADA, da família que ela existe para pegar:** a primeira versão do autoteste imprimia a palavra **`REPROVADO`** nas linhas dos casos (o veredito que cada mundo fabricado espera) e saía **0** — e a bancada o chamou de **INERTE**, com a frase certa: *"o texto diz REPROVADO e o código de saída diz APROVADO"*. A bancada estava certa e a convenção já existia no portão ao lado: nos casos vai o **verbo conjugado** (`REPROVA`, `APROVA`), e o **substantivo** só na linha final, que é o veredito da passada. Custou uma passada de bancada vermelha e agora está escrita no próprio arquivo.
+
+### ITEM 2 — AS QUATRO FAMÍLIAS DO `DESIGN.md` MORAM NO REPOSITÓRIO, E O PIXEL DEIXOU DE DEPENDER DA LISTA DE DOMÍNIOS PERMITIDOS
+
+O item dava duas saídas e dizia qual preferir: *"qualquer das duas fecha, e a primeira não precisa de ninguém"*. Fechou pela primeira.
+
+**O QUE NASCEU:** `fontes/` com **cinco `woff2`** do subconjunto `latin` — Alfa Slab One 400, Barlow 400, Barlow 600, Barlow Semi Condensed 700, JetBrains Mono 500 —, **109.096 bytes**, cada um com a **URL de origem, a data, os bytes e o `sha256`** em `fontes/fontes.json`, e a procedência em prosa em `fontes/FONTES.md` (inclusive a licença: as cinco são SIL OFL 1.1, que permite redistribuir o arquivo). O subconjunto é `latin` e não `latin-ext` **porque o `unicode-range` do `latin` cobre `U+0000-00FF`**, logo cobre `á é ê ã ç`, e nenhuma das 12 páginas tem um caractere acima de `U+0100`.
+
+**COMO O PORTÃO AS USA:** ele **intercepta a rota** da folha `css2` do Google e responde com um `@font-face` por arquivo em **`data:` URI**, lido do disco. Assim **nenhuma requisição sai para `fonts.gstatic.com`** e nenhum padrão de URL do Google precisa ser adivinhado. `RDM_FONTES_DA_REDE=1` desliga a interceptação; `RDM_SEM_FONTES=1` continua vencendo os dois, porque é ele que mantém o ramo `NAO SABIDO` exercitável.
+
+**A DISCORDÂNCIA QUE PROVA QUE OS BYTES GUARDADOS SÃO OS DO VISITANTE**, medida na home, nos três mundos, na mesma revisão 184:
+
+| mundo | pixel do 1º link de compra | veredito |
+|---|---|---|
+| fontes de `fontes/`, por interceptação | **1.366 px** | APROVADO |
+| fontes pela rede (parede aberta hoje) | **1.366 px** | APROVADO |
+| `RDM_SEM_FONTES=1` (fonte reserva) | **1.458 px** | `NAO SABIDO` |
+
+**Os dois primeiros são iguais no pixel**, e é isso que torna o atalho uma medição e não uma conveniência. O terceiro mostra que o ramo honesto continua vivo.
+
+**MEDIDO NAS 12, como o "pronto quando" exigia:** `condicao de fonte: 12 página(s) com as fontes do DESIGN e 0 em FONTE RESERVA`, **APROVADO, 12 de 12 dentro da 32.5**, pior compra **1.366 px** contra o teto de 1.400 e pior caixa 405 px contra 700. **O relatório e o rastro `dados/ultimo-pixel.json` passam a dizer a PROCEDÊNCIA DA FONTE em toda passada** — `fontes/ da própria ilha` ou `pela rede` —, porque número de pixel sem ela é número sem procedência, e a 23.4 já proíbe isso no painel.
+
+**E O ATALHO GANHOU VIGIA NA MESMA PASSADA, porque byte guardado não envelhece com aviso.** É a família da **20.12**: se o `DESIGN.md` trocar uma família, ou o Google publicar uma revisão nova (`v13`→`v14`), estes arquivos continuariam servindo o mundo de ontem **com cara de medição**. `ferramentas/conferir-fontes-guardadas.py` tem duas metades: **sem rede**, confere os cinco arquivos contra o `sha256` e os bytes do `fontes.json`, exige a magia `wOF2` e cobra que as **quatro** famílias que o portão de pixel **declara** estejam cobertas — e a lista de famílias é **lida do fonte do portão de pixel**, nunca digitada aqui (20.7); **com rede**, relê a folha `css2` do ar e **reprova** se ela passar a pedir outra URL ou outra família. **7 afirmações sem rede, 0 falha; 5 de 5 conferidos contra a folha do ar.** Quando o portão de pixel não declara a lista, este portão **não cai num padrão de cabeça**: ele reprova dizendo que a fonte da pergunta não respondeu (20.8).
+
+### ITEM 3 — O TESTE DE VIDA DA 25.4 TEM REGISTRO, FILA E NÚMERO: **84 DE 84 POR LER**
+
+O item nomeou o custo: 84 publicados, a janela do navegador fecha com CAPTCHA por volta da 14ª ficha, cinco rondas seguidas leram os cartões do topo, e a cauda de ~70 anúncios nunca foi testada uma vez. **Nada no repositório dizia quem já tinha sido lido**, então a ordem que a 25.4 pede — *"os que a ferramenta mais recomenda e os que nunca foram testados"* — tinha uma metade não consultável.
+
+**O QUE NASCEU:** `ferramentas/aplicar-vida-de-anuncio.py`, quarta irmã da `aplicar-preco-remedido.py`, com portão próprio de **37 afirmações sem rede**.
+
+- Grava `vida_lida_em` e `vida_veredito`, com os **cinco** vereditos da 25.4. O quinto, `sem_veredito_captcha`, **não afirma nada sobre o anúncio**: ele declara que a leitura não aconteceu, grava a data da tentativa e **devolve o anúncio ao topo da fila**.
+- **Arquiva a leitura que sai** em `historico_da_vida`, com o veredito e a data que ele carregava. Medição não se reescreve.
+- **Exige o nome do INSTRUMENTO** na linha de comando, porque quem mede é a ronda (25.11) e leitura sem instrumento é número sem procedência.
+- **`--lote`** aplica as catorze fichas de uma ronda num arquivo só.
+- **`--pendentes`** é o comando que o item pedia: a fila na ordem da 25.4 — nunca lido e sem-veredito primeiro, com os que a **vitrine** recomenda na frente (ordem lida da vitrine, **nunca recalculada**, pela cicatriz da 25.2-c); depois os lidos, do mais velho para o mais novo, porque link apodrece (25.1) —, com a `url_produto` **crua** de cada um, que é a que se abre, nunca o link de afiliado.
+- **Não aposenta, de propósito:** veredito de morte é **motivo** de aposentadoria, e quem aposenta (recontando a faixa e a mediana da página) é a `aplicar-aposentadoria-de-anuncio.py`. A ferramenta diz isso **em voz alta** em vez de o fazer calada.
+
+**O CAMPO AUSENTE É DÍVIDA NOMEADA E NUNCA `vivo`, E ISSO ESTÁ EM DUAS METADES QUE CONCORDAM.** O `validar-banco.py` passa a carregar `dados/anuncios-por-consulta.json` — chegou aqui pelo mesmo motivo que a vitrine chegou em 30/10: o portão podia escrever "zero intestável" com verdade sobre o que lia e silêncio sobre o que a ilha serve. Ele conta os publicados sem veredito e os publica como **AVISO com o número**, e **REPROVA**: data sem veredito, veredito sem data (*"meia medição com cara de medição"*), veredito fora dos cinco, data fora do `AAAA-MM-DD`, e — o mais caro — **veredito de morte em anúncio que ainda tem `serve: true`**, que é o `23399661765` de 04/12 acontecendo de novo, com botão ativo no ar.
+
+**SETE MUTAÇÕES NOVAS PROVAM QUE CADA UMA DESSAS RÉGUAS MORDE** (`mutacoes-banco.py` de **85 para 92 casos, 0 falha**), e os **dois mundos que passam** são os que tinham de passar: teste completo `vivo`, e a tentativa que fechou em CAPTCHA. O banco de hoje, **sem o campo em nenhum anúncio, continua passando** — porque ausência é dívida, não erro.
+
+**O CAMINHO QUE GRAVA É EXERCITADO DE VERDADE.** A lição é da irmã de 25/11, e está escrita no cabeçalho dela: *"o autoteste aprovava 81 afirmações lendo linhas que já estavam no banco, e o único caminho que GRAVA morria em `TypeError` — a régua existia e não tinha falhado porque não tinha rodado"*. Aqui o portão chama a ferramenta **por linha de comando, com `--gravar`**, contra um banco fabricado num arquivo temporário (`RDM_BANCO`, que existe para isso), e **lê o que ficou gravado**: o campo no arquivo, o histórico no arquivo, o `--lote` gravando, e o `--lote` **sem instrumento sendo recusado sem gravar nada por cima**. O arquivo de verdade não é tocado em nenhuma dessas afirmações.
+
+**E ELA NÃO MEDE NADA — POR PAREDE REMEDIDA, NÃO POR ESCOLHA.** Às 16h4xZ de hoje, **depois** de o egresso abrir para `cf.shopee.com.br`, a `url_produto` crua de `1684498287/58215248310` respondeu **HTTP 200 no Chromium desta nuvem com título vazio e ZERO caractere de texto no `body`**. A ficha é casca de JavaScript que não hidrata daqui. Então vale a divisão da **25.11**, e **nenhuma leitura foi inventada**: é por isso que o número de hoje é **84 de 84 por ler**, e não uma lista de vereditos que esta nuvem não pode ver. **A conta que o item manda medir — "quantos dos 84 têm `vida_lida_em` depois de duas rondas: a conta tem de subir" — começa de 0 hoje, e o instrumento que a mede é um comando.**
+
+### O QUE ESTA PASSADA **NÃO** FOI, dito porque é a parte que mais se omite
+
+**NÃO HOUVE DESEMBARQUE E A REVISÃO SEGUE 184.** Os três itens são **19.2** — código de portão e campo de banco. Nenhum deles toca um snippet, e nenhum arquivo publicado do `manifest.json` mudou: `dados/anuncios-por-consulta.json` **está publicado como `publicar: false`** e, mais que isso, **não foi tocado**, porque não havia leitura de vida para aplicar. O único arquivo de `dados/` que mudou é `ultimo-pixel.json`, que é **rastro** e não está no manifest. **Zero byte novo chegou ao visitante nesta passada, e isso é o que tinha de acontecer num despacho de instrumento.**
+
+### A BANCADA
+
+**Sem rede: 75 portões, 0 falha** (eram 73 — entram a `aplicar-vida-de-anuncio.py --conferir` e o `--autoteste` da `conferir-fontes-guardadas.py`). **Com rede: 84 portões, 0 falha** (eram 81 — mais a metade de rede da `conferir-fontes-guardadas.py`). `mutacoes-banco.py` de **85 para 92 casos**, 0 falha. `teste-pixel-do-desembarque.py` verde com o rastro novo: `dados/ultimo-pixel.json` gravado às 16h40Z, **revisão 184 no manifest = 184 no ar**, APROVADO, 12 páginas, procedência da fonte `fontes/ da própria ilha`.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+1. **A fila de construção de página de consulta segue vazia**, relida no dado. O que a destrava sem gesto humano continua sendo o calendário: **11/12/2026, a scooter elétrica pela 30.9**.
+2. **A próxima ronda começa por um comando novo:** `python3 ferramentas/aplicar-vida-de-anuncio.py --pendentes`, e aplica o que ler pela `aplicar-vida-de-anuncio.py`. A receita está no `PROMPT.md`, em seção própria.
+3. **A sonda da 20.16 mudou de veredito nesta nuvem** (`fonts.gstatic.com`, `fonts.googleapis.com` e `cf.shopee.com.br` em 200). Pela regra 2(a) a classe está reaberta: quem precisar de uma dessas fontes **não herda o `000`** do `ESTADO.md`. E o veredito vale **para esta nuvem**, não para a da Sentinela nem para a das Mãos.
+4. **Os cinco gestos do Raphael da lista única da 34.5 seguem todos de pé** em `dados/despachos.md`. Nenhum deles foi tocado por esta passada, e nenhum dos três itens dependia deles.
+
+---
+
 ## 2026-12-07 13h17Z–14hxxZ — **A ESCADA DESTA ILHA LIA A PRIMEIRA PÁGINA DA CHAVE DA LOJA E A PÁGINA PUBLICAVA ISSO COMO PREÇO DE MERCADO: O TETO DA BICICLETA ELÉTRICA VALIA 18% DO TETO DA PRÓPRIA CHAVE, E A JANELA ABRIU PARA TRÊS PÁGINAS NA REVISÃO 184**
 
 **COMO ESTA PASSADA ACHOU TRABALHO COM A FILA VAZIA, dito primeiro porque é a parte reproduzível.** A fila de página de consulta foi relida **no dado** e segue vazia; nenhum despacho desta ilha estava aberto para a Fundação; a bancada sem rede saiu **73 portões, 0 falha** e a com rede **81, 0 falha**; o egresso dos cinco domínios oficiais foi **remedido** (`gov.br`, `in.gov.br`, `planalto.gov.br`, `gov.br/transportes`, `lex.com.br`, mais `senatran.serpro.gov.br`) e os seis seguem em `connect_rejected`/403 do proxy. **A 34.2 não se aplica:** pela 34.1 a entrada anterior (07/12 10h16Z) **entregou no ar**, logo a série é zero e esta execução procura trabalho. Com tudo verde, a pergunta que sobrou foi a única que ninguém havia feito: **de onde sai o número que a página publica?**

@@ -126,7 +126,7 @@
  * outra ilha copia estas tres linhas junto.
  * ------------------------------------------------------------------------- */
 import { createRequire } from 'node:module';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -683,6 +683,7 @@ const contexto = await navegador.newContext({
 		'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
 });
 const pagina = await contexto.newPage();
+let fontesServidasDaPasta = null;
 /* ---------------------------------------------------------------------------
  * `RDM_SEM_FONTES=1` ABORTA AS FONTES DE PROPOSITO, E ELE EXISTE PARA QUE O RAMO
  * `NAO SABIDO` SEJA EXERCITAVEL DE UMA NUVEM COM A PAREDE ABERTA (30/11/2026).
@@ -698,6 +699,71 @@ const pagina = await contexto.newPage();
 if (process.env.RDM_SEM_FONTES === '1') {
 	await pagina.route(/fonts\.(gstatic|googleapis)\.com/, (r) => r.abort());
 	console.log('  RDM_SEM_FONTES=1: as fontes do DESIGN foram ABORTADAS de proposito — esta passada mede o mundo da FONTE RESERVA, nao o do visitante.');
+}
+/* ---------------------------------------------------------------------------
+ * AS FONTES DO `DESIGN.md` SERVIDAS DA PASTA DA ILHA, POR INTERCEPTACAO DE ROTA
+ * — item 2 do despacho da Sentinela de 07/12/2026 (07/12/2026)
+ *
+ * O PROBLEMA, medido quatro rondas seguidas (30/11, 02/12, 04/12 e 07/12): a
+ * altura desta pagina depende da fonte, e a fonte dependia da LISTA DE DOMINIOS
+ * PERMITIDOS da nuvem que mede. Com `fonts.gstatic.com` recusado no egresso, a
+ * home sai a 1.456 px contra os 1.366 px do visitante — 91 px num teto de 1.400
+ * — e o portao fecha `NAO SABIDO`, que e honesto e nao e medicao.
+ *
+ * A SAIDA QUE NAO DEPENDE DE NINGUEM: os cinco `woff2` das quatro familias do
+ * `DESIGN.md` moram em `fontes/`, com a URL de origem, a data, os bytes e o
+ * `sha256` de cada um escritos em `fontes/fontes.json`. Esta rota responde a
+ * folha `css2` do Google com um `@font-face` por arquivo, em `data:` URI, lido do
+ * disco. O navegador carrega as QUATRO familias sem uma requisicao de rede, e a
+ * medicao passa a ser do mundo do visitante em qualquer nuvem.
+ *
+ * O QUE ISSO NAO AFROUXA, e esta vigiado por portao proprio: bytes guardados NAO
+ * ENVELHECEM COM AVISO (a familia da 20.12). `ferramentas/conferir-fontes-guardadas.py`
+ * roda na bancada, confere no disco (byte e `sha256`) sem rede e, com rede,
+ * REPROVA se a folha do ar passar a pedir outra revisao ou outra familia.
+ *
+ * `RDM_FONTES_DA_REDE=1` desliga a interceptacao e volta a medir pela rede, que e
+ * como se compara o mundo local com o do ar; e `RDM_SEM_FONTES=1` continua
+ * vencendo os dois, porque e ele que mantem o ramo `NAO SABIDO` exercitavel.
+ * ------------------------------------------------------------------------- */
+else if (process.env.RDM_FONTES_DA_REDE === '1') {
+	console.log('  RDM_FONTES_DA_REDE=1: a interceptacao esta DESLIGADA — esta passada carrega as fontes pela rede, e o veredito depende da lista de dominios permitidos desta nuvem.');
+} else {
+	const bancoDeFontes = join(RAIZ, 'fontes', 'fontes.json');
+	if (!existsSync(bancoDeFontes)) {
+		console.log('  AVISO: fontes/fontes.json nao existe — as fontes vao pela rede, e a condicao de fonte abaixo dira o que o navegador conseguiu.');
+	} else {
+		const banco = JSON.parse(readFileSync(bancoDeFontes, 'utf-8'));
+		/* `data:` URI e nao um arquivo servido: o `@font-face` sintetizado nao faz
+		   requisicao nenhuma, entao nenhuma rota de `fonts.gstatic.com` precisa ser
+		   adivinhada e nada depende de o padrao de URL do Google continuar igual. */
+		const regras = [];
+		const ausentes = [];
+		for (const a of banco.arquivos || []) {
+			const caminho = join(RAIZ, 'fontes', a.arquivo);
+			if (!existsSync(caminho)) { ausentes.push(a.arquivo); continue; }
+			const b64 = readFileSync(caminho).toString('base64');
+			regras.push(`@font-face{font-family:'${a.familia}';font-style:normal;font-weight:${a.peso};font-display:block;src:url(data:font/woff2;base64,${b64}) format('woff2')}`);
+		}
+		if (ausentes.length) console.log(`  AVISO: ${ausentes.length} arquivo(s) de fonte declarado(s) em fontes.json e ausente(s) na pasta: ${ausentes.join(', ')}`);
+		if (!regras.length) {
+			console.log('  AVISO: nenhuma fonte guardada pode ser lida — as fontes vao pela rede.');
+		} else {
+			const folha = regras.join('\n');
+			await pagina.route(/fonts\.googleapis\.com/, (r) => r.fulfill({
+				status: 200,
+				contentType: 'text/css; charset=utf-8',
+				body: folha,
+			}));
+			/* O `gstatic` nao e pedido por esta folha (os bytes estao embutidos). Se
+			   ALGO o pedir, e porque a pagina quer uma familia que esta pasta nao
+			   guarda: a requisicao e recusada e a familia aparece em `faltando`, que
+			   e o caminho honesto para `NAO SABIDO` — nunca um silencio verde. */
+			await pagina.route(/fonts\.gstatic\.com/, (r) => r.abort());
+			fontesServidasDaPasta = { arquivos: regras.length, guardado_em: banco.gerado_em || '(sem data)' };
+			console.log(`  fontes do DESIGN servidas da PASTA DA ILHA: ${regras.length} arquivo(s) de fontes/ (guardados em ${fontesServidasDaPasta.guardado_em}), por interceptacao de rota — zero requisicao a fonts.gstatic.com.`);
+		}
+	}
 }
 /* ===========================================================================
  * O AUTOTESTE — mundos FABRICADOS, sem uma requisicao de rede
@@ -1176,6 +1242,9 @@ const emReserva = molde.filter((m) => m.fonte && m.fonte.reserva).length;
 console.log(
 	`  condicao de fonte: ${molde.length - emReserva} pagina(s) com as fontes do DESIGN e ${emReserva} em FONTE RESERVA`
 	+ (emReserva ? ' — pixel medido em fonte reserva sai MAIS ALTO que o do visitante (medido: 91 px na home em 30/11/2026)' : '')
+	+ (fontesServidasDaPasta
+		? `\n  procedencia da fonte: ${fontesServidasDaPasta.arquivos} arquivo(s) de fontes/, guardados em ${fontesServidasDaPasta.guardado_em}, servidos por interceptacao de rota — a medicao NAO dependeu da lista de dominios permitidos desta nuvem`
+		: '\n  procedencia da fonte: pela REDE — este numero depende da lista de dominios permitidos desta nuvem')
 );
 if (falhas) console.log(`  REPROVADO — ${falhas} pagina(s) medida(s) fora da 32.5`);
 else if (naoSabidos) console.log(`  NAO SABIDO — ${naoSabidos} pagina(s) passaram do teto medidas em FONTE RESERVA, e nenhuma reprovou por outra causa. Isto NAO e aprovacao e NAO e reprovacao: o numero e de uma pagina que o visitante nao ve.`);
@@ -1247,6 +1316,15 @@ try {
 			? 'FONTE RESERVA em ' + emReservaAgora + ' de ' + molde.length + ' pagina(s)'
 			: 'as fontes do DESIGN carregaram nas ' + molde.length,
 		fonte_reserva: emReservaAgora > 0,
+		/* DE ONDE VEIO O BYTE DA FONTE, e sem isto o rastro nao distingue um numero
+		   que nao depende de ninguem de um que depende da lista de dominios
+		   permitidos da nuvem que mediu — que e a procedencia que a 23.4 exige. */
+		procedencia_da_fonte: fontesServidasDaPasta
+			? 'fontes/ da propria ilha (' + fontesServidasDaPasta.arquivos
+				+ ' arquivo(s), guardados em ' + fontesServidasDaPasta.guardado_em
+				+ '), servidos por interceptacao de rota'
+			: 'pela rede (fonts.googleapis.com/fonts.gstatic.com)',
+		fonte_da_pasta: fontesServidasDaPasta !== null,
 		por_que_a_fonte_importa:
 			'Medido na home em 30/11/2026: 1.366 px com as fontes do DESIGN e 1.457 px com '
 			+ 'fonts.gstatic.com abortado, na MESMA revisao 147. Sao 91 px contra um teto de '

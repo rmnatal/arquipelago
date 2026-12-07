@@ -17,7 +17,53 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 04/12 as 19h17Z, e 
                           # 11/12/2026, a scooter eletrica pela 30.9.
 ultima_ronda: 2026-12-07T15:19Z   # RONDA DIARIA TECNICA de 07/12/2026, 14h2xZ-15h2xZ. SUBSTITUI o valor 2026-12-04T15:42Z, da ronda tecnica daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior (revisao 184 hoje as 13h44Z, execucao da Fundacao de 13h17Z). MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes com os content-types certos e caminho virgem em 404 na pagina da propria ilha, zero byte de HostGator; /status 184 = manifest 184; conferir-no-ar.py APROVADO; conferir-institucional-no-ar.py 261 afirmacoes 0 falha; conferir-produto-no-ar.py 1.196 afirmacoes 0 falha; conferir-piso-no-navegador.mjs 4 de 4 categorias com piso visivel; teste-afirmacao-de-tela.py 4.397 afirmacoes 0 falha (VOZ sem palavra proibida); teste-cluster-de-entrada.py 71 afirmacoes 0 falha; teste-f1-arvore.mjs 64 e teste-passagem-de-peso.mjs 50, 0 falha. COMPORTAMENTO A 390 px NA NUVEM, nas 12: menu de celular abrindo e fechando em 12 de 12 com aria-expanded alternando e a lista saindo de display none; rolagem horizontal ZERO nas 12; zero imagem sem alt; zero details aberto por padrao; breadcrumb nas 11 internas e ausente na home, como a 16.3 manda; 33 blocos de JSON-LD. AS TRES FERRAMENTAS APERTADAS DE VERDADE, com entrada trocada no formulario, botao clicado e numero conferido na mao: 11 de 11 certas (F1 em 5 casos, inclusive os dois limites de 1.000 W e 32 km/h da 996/2023; F2 em 3, com 1.200 Wh, 720 Wh e 374 Wh; F3 em 3, com 130 kg, 66 kg e 198 kg). PISO DA 25.2 CONTADO E NAO ESTIMADO: 84 itens publicados no banco (33 bicicleta, 50 patinete, 1 moto), ZERO sem url_produto e ZERO sem url_afiliado, e as tres consultas com url_busca e url_busca_produto - zero intestavel e zero sem piso; a conta do banco bate com o ar, que serve 84 links de afiliado unicos. TESTE DE VIDA DA 25.4, no Chrome do Raphael, abrindo a url_produto crua e NUNCA o link de afiliado: 14 fichas abertas, 11 COM VEREDITO e as 11 VIVAS - zero morta, zero Esgotado, zero produto-nao-existe, zero Nao Listado, zero de ferias - e 3 fichas SEM VEREDITO porque o CAPTCHA fechou a janela do dia na 14a leitura (nao se resolve CAPTCHA); as 3 buscas do piso respondendo com 24, 34 e 29 cartoes com preco. PRECO: 11 de 11 fichas medidas casam COM O BANCO NO CENTAVO, e o banco foi regerado hoje. OS TRES ITENS DO DESPACHO DE 04/12 ESTAO FECHADOS E RECONFERIDOS NO AR POR ESTA RONDA (18.4): o 23399661765 e o 9AQbaQJpbZ tem ZERO ocorrencia nas 12 URLs servidas; a faixa de /veiculos/patinete-eletrico/ foi recontada e serve de R$ 1.297,13 a R$ 7.999,00 com mediana em R$ 2.178,00 sobre 49 anuncios de 30 lojas lidos em 07/12/2026, e o teto de R$ 3.600,00 nao existe mais; e o portao de cluster varre TODA URL do sitemap. RECONFERENCIA DA 19.4(c) DO CONSERTO DE 04/12: /para-lojas/ continua com 2 links de entrada de miolo, contados dentro do main com menu e rodape fora, e zero pagina orfa nas 12. 25.2-c na moto-eletrica cumprida pela QUARTA reconferencia: a caixa de ausencia honesta serve o link de busca com rel sponsored e nomeia as duas aposentadorias. ZERO CONSERTO DESTA RONDA: nenhum dos tres achados e da lista 19.1. Despacho de 3 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-07T13:17Z   # A ESCADA DESTA ILHA LIA A PRIMEIRA PAGINA DA
+ultima_execucao: 2026-12-07T16:47Z   # O DESPACHO NORMAL DE TRES ITENS DA RONDA DE
+                         # 07/12 SAIU INTEIRO NUMA PASSADA SO (18.2), E OS TRES SAO 19.2 —
+                         # codigo de portao e campo de banco. NAO HOUVE DESEMBARQUE E A REVISAO
+                         # SEGUE 184, dito em vez de omitido: nenhum item toca snippet nem
+                         # arquivo publicado do manifest, e anuncios-por-consulta.json NAO foi
+                         # tocado porque nao havia leitura de vida para aplicar. Zero byte novo
+                         # chegou ao visitante, e e o que tinha de acontecer num despacho de
+                         # instrumento.
+                         # O FATO QUE ATRAVESSA OS TRES ITENS: A SONDA DA 20.16 MUDOU DE
+                         # VEREDITO NESTA NUVEM. As 16h2xZ-16h3xZ, duas passadas com controle
+                         # verde na mesma linha, fonts.gstatic.com em 200 (22.196 bytes de um
+                         # woff2 de verdade), fonts.googleapis.com em 200 e cf.shopee.com.br em
+                         # 200, com rodametria.com.br em 200 nas mesmas — contra o
+                         # ERR_TUNNEL_CONNECTION_FAILED que a ronda mediu nos tres as 14h2xZ.
+                         # Pela regra 2(a) a classe inteira esta REABERTA nesta nuvem, e o
+                         # ambiente vai dito porque a parede e UMA POR AMBIENTE.
+                         # ITEM 1: o portao de console ganhou o TERCEIRO desfecho (NAO SABIDO,
+                         # codigo 2), com a linha estreita de proposito — so a assinatura do
+                         # TUNEL em host de terceiro sai da reprovacao; nome nao resolvido,
+                         # conexao recusada, resposta >= 400 e excecao de JavaScript continuam
+                         # reprovando. Medido nas 12: APROVADO, console limpo, zero mensagem.
+                         # Os dois mundos fabricados estao no --autoteste (23 afirmacoes, 0
+                         # falha) e DISCORDAM, e ha uma segunda prova num navegador de verdade
+                         # com recusa de tunel REAL (um .invalid da RFC 2606), que roda antes
+                         # das 12 em toda passada.
+                         # ITEM 2: as quatro familias do DESIGN moram em fontes/ (cinco woff2
+                         # latin, 109.096 bytes, com origem, data, bytes e sha256 em
+                         # fontes/fontes.json), servidas por INTERCEPTACAO DE ROTA — zero
+                         # requisicao a fonts.gstatic.com. Medido nas 12: 12 com as fontes do
+                         # DESIGN e 0 em FONTE RESERVA, APROVADO, pior compra 1.366 px contra
+                         # 1.400. A DISCORDANCIA QUE PROVA: na home, fontes da pasta 1.366 px,
+                         # fontes pela rede 1.366 px (iguais no pixel) e RDM_SEM_FONTES=1
+                         # 1.458 px, que sai NAO SABIDO. O atalho ganhou vigia no mesmo dia,
+                         # conferir-fontes-guardadas.py, porque byte guardado nao envelhece com
+                         # aviso (20.12).
+                         # ITEM 3: nasce aplicar-vida-de-anuncio.py (37 afirmacoes, com o
+                         # caminho que GRAVA rodado de verdade por linha de comando contra um
+                         # banco fabricado), com vida_lida_em, vida_veredito, historico, --lote
+                         # e --pendentes. O validador passa a ler o banco de anuncios e conta a
+                         # divida: 84 DE 84 PUBLICADOS POR LER, como AVISO com numero e NUNCA
+                         # como `vivo`. Sete mutacoes novas (85 -> 92 casos, 0 falha). E ela nao
+                         # mede nada por parede REMEDIDA as 16h4xZ: a ficha crua responde 200 no
+                         # Chromium desta nuvem com titulo vazio e ZERO caractere no body.
+                         # Bancada: 75 sem rede e 84 com rede, 0 falha nas duas.
+                         # A HORA SAIU do `date -u` na MESMA linha que a grava.
+                         # O comentario anterior, da execucao de 13h17Z:
+                         # A ESCADA DESTA ILHA LIA A PRIMEIRA PAGINA DA
                          # CHAVE DA LOJA e a pagina publicava isso como preco de MERCADO.
                          # `api.buscar(chave, quantos=20)` com `pagina` no padrao de 1 — nunca
                          # foi decisao escrita, era um argumento que ninguem passou. O teto
@@ -31,7 +77,12 @@ ultima_execucao: 2026-12-07T13:17Z   # A ESCADA DESTA ILHA LIA A PRIMEIRA PAGINA
                          # CATALOGO, nao a janela. Bancada: 73 sem rede e 81 com rede, 0 falha
                          # nas duas; 82 de 82 itens publicados relidos na loja, 0 nao relido.
                          # A HORA SAIU do `date -u` na MESMA linha que a grava.
-executando_desde: 2026-12-07T16:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita pelo
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 16h17Z e aceita de PRIMEIRA. A reserva NAO foi renovada porque nao
+                         # precisou: o commit de fecho e o primeiro commit de trabalho desta
+                         # passada, e a 1.1 cobra renovacao de quem passa de 40 minutos SEM
+                         # commitar. O comentario da reserva, de 16h17Z:
+                         # RESERVA DESTA EXECUCAO (passo 5 da secao 1), escrita pelo
                          # `date -u` na MESMA linha de comando que a grava, nunca
                          # digitada. Ilha EM FOCO pelo foco.md (1.2), com despacho
                          # NORMAL de tres itens aberto no topo do PROMPT.md (ronda de
@@ -47,7 +98,24 @@ executando_desde: 2026-12-07T16:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao
                          # no repositorio, entao nao ha o que reacionar; a home foi visitada e a
                          # revisao 184 entrou as 13:44:53, com 9 aplicados e 9 linhas dizendo
                          # `ok` uma por uma, e a conta da 20.10 fechando em zero.
-rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada:
+rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada das 16h17Z:
+                             # TRES passadas, rodametria.com.br em 200 nas tres com
+                             # aquametria.com.br de controle em 200 nas MESMAS tres.
+                             # E A SONDA DA 20.16 MUDOU DE VEREDITO NESTA NUVEM, as
+                             # 16h2xZ-16h3xZ: fonts.gstatic.com 200, fonts.googleapis.com
+                             # 200 e cf.shopee.com.br 200, em duas passadas, com o proprio
+                             # dominio em 200 nas mesmas — contra o
+                             # ERR_TUNNEL_CONNECTION_FAILED que a ronda das 14h2xZ mediu nos
+                             # tres. Pela regra 2(a) a classe inteira esta REABERTA aqui, e
+                             # quem precisar de uma dessas fontes NAO herda o `000` deste
+                             # campo. VALE PARA ESTA NUVEM: a parede e uma por ambiente, e
+                             # isto nao afirma nada sobre o egresso da Sentinela nem o das
+                             # Maos. OS SEIS DOMINIOS OFICIAIS NAO FORAM SONDADOS DE NOVO nesta
+                             # passada e seguem com o veredito de 13h17Z: classe diferente,
+                             # gatilho diferente, e remedir sem gatilho e pagar execucao para
+                             # reler a mesma recusa.
+                             # O comentario da passada de 13h17Z:
+                             # `rodametria.com.br/` em 200 e
                              # `rodametria.com.br/` em 200 e
                              # `/wp-json/rodametria/v1/status` em 200, as duas com quebra de
                              # cache as 13h17Z. Ao ABRIR: revisao 182 = manifest 182. Ao
@@ -65,6 +133,95 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  O DESPACHO DE TRES ITENS DA RONDA DE 07/12 SAIU INTEIRO NUMA PASSADA (18.2), E
+  OS TRES SAO DE INSTRUMENTO: NENHUM BYTE NOVO CHEGOU AO VISITANTE E A REVISAO
+  SEGUE 184. Isto esta DITO e nao omitido — os tres itens sao 19.2, codigo de
+  portao e campo de banco, e o banco de anuncios nao foi tocado porque nao havia
+  leitura de vida para aplicar.
+  O FATO QUE ATRAVESSA OS TRES: A SONDA DA 20.16 MUDOU DE VEREDITO NESTA NUVEM.
+  A ronda das 14h2xZ mediu ERR_TUNNEL_CONNECTION_FAILED em fonts.gstatic.com e
+  cf.shopee.com.br; as 16h2xZ-16h3xZ os dois respondem 200, em duas passadas, com
+  o proprio dominio em 200 nas mesmas. Pela regra 2(a) a classe esta REABERTA
+  aqui — e a parede e UMA POR AMBIENTE, entao isto nao afirma nada sobre a
+  Sentinela nem sobre as Maos. A premissa de dois itens sumiu e os dois foram
+  fechados assim mesmo: portao que depende da lista de dominios permitidos de quem
+  mede volta a mentir no dia em que a lista mudar, e ela mudou duas vezes em duas
+  horas.
+  ITEM 1 — O PORTAO DE CONSOLE TEM TRES DESFECHOS, e a linha que separa e
+  ESTREITA de proposito: so a assinatura do TUNEL em host que nao e desta ilha sai
+  da reprovacao. Nome nao resolvido, conexao recusada, resposta >= 400 de terceiro
+  e excecao de JavaScript (nem citando o tunel) CONTINUAM reprovando — essas sao o
+  host respondendo, e recurso de terceiro morto e defeito da pagina que o aponta.
+  O location() da mensagem passou a ser colhido: e ele que diz de quem e o achado,
+  e a versao anterior jogava essa informacao fora. NAO SABIDO sai com codigo 2,
+  como o portao de pixel ao lado. MEDIDO NAS 12: APROVADO, console limpo, zero
+  mensagem de qualquer tipo. Os dois mundos fabricados estao no --autoteste (23
+  afirmacoes, 0 falha, sem rede) e DISCORDAM, com DUAS reguas ingenuas ao lado — a
+  de 09/11, que procurava a palavra `error`, e a DE ONTEM, que reprovava os dois
+  juntos. E HA UMA SEGUNDA PROVA, NUM NAVEGADOR DE VERDADE: o playwright nao sabe
+  produzir ERR_TUNNEL_CONNECTION_FAILED por route.abort(), entao a recusa tem de
+  ser REAL — um host .invalid (RFC 2606, nunca existe, logo sempre recusado) da a
+  assinatura de verdade, o veredito sai NAO SABIDO nomeando o dominio, e a mesma
+  pagina com um recurso de PRIMEIRA PARTE inexistente REPROVA. Se um dia o
+  .invalid nao for recusado, a prova sai NAO MEDIDA dizendo isso.
+  E A BANCADA PEGOU UM DEFEITO MEU NESTA PASSADA, da familia que ela existe para
+  pegar: a primeira versao do autoteste imprimia a palavra do veredito nas linhas
+  dos casos e saia 0, e ela o chamou de INERTE com a frase certa. A convencao ja
+  existia no portao ao lado — nos casos o VERBO conjugado, o SUBSTANTIVO so no
+  fecho — e agora esta escrita no proprio arquivo.
+  ITEM 2 — AS QUATRO FAMILIAS DO DESIGN MORAM NO REPOSITORIO. fontes/ com CINCO
+  woff2 do subconjunto latin (109.096 bytes), cada um com URL de origem, data,
+  bytes e sha256 em fontes/fontes.json e a procedencia em prosa em FONTES.md
+  (licenca SIL OFL 1.1 nas cinco, que permite redistribuir o arquivo). O portao de
+  pixel INTERCEPTA a rota da folha css2 e responde com um @font-face por arquivo
+  em data: URI — ZERO requisicao a fonts.gstatic.com, e nenhum padrao de URL do
+  Google precisa ser adivinhado. MEDIDO NAS 12: 12 paginas com as fontes do DESIGN
+  e 0 em FONTE RESERVA, APROVADO, pior compra 1.366 px contra o teto de 1.400.
+  A DISCORDANCIA QUE PROVA QUE O BYTE GUARDADO E O DO VISITANTE, na home, na mesma
+  revisao 184: fontes da pasta 1.366 px, fontes pela rede 1.366 px — IGUAIS no
+  pixel — e RDM_SEM_FONTES=1 1.458 px, que sai NAO SABIDO. O relatorio e o rastro
+  passam a dizer a PROCEDENCIA DA FONTE em toda passada, porque numero de pixel
+  sem ela e numero sem procedencia (23.4).
+  E O ATALHO GANHOU VIGIA NO MESMO DIA, porque byte guardado nao envelhece com
+  aviso (a familia da 20.12): conferir-fontes-guardadas.py confere sem rede os
+  cinco contra o sha256 e os bytes, exige a magia wOF2, e cobra que as QUATRO
+  familias que o portao de pixel DECLARA estejam cobertas — lista lida do fonte
+  dele, usada e nunca copiada (20.7); e com rede rele a folha css2 do ar e REPROVA
+  se ela passar a pedir outra revisao (v13 -> v14) ou outra familia. 7 afirmacoes
+  sem rede, 5 de 5 conferidos no ar.
+  ITEM 3 — O TESTE DE VIDA DA 25.4 TEM REGISTRO, FILA E NUMERO: 84 DE 84 POR LER.
+  Nasce aplicar-vida-de-anuncio.py, quarta irma da aplicar-preco-remedido.py, com
+  portao proprio de 37 afirmacoes: vida_lida_em, vida_veredito (os cinco da 25.4),
+  historico_da_vida que nao apaga a leitura que sai, INSTRUMENTO exigido na linha
+  de comando (25.11), --lote para as catorze fichas de uma ronda, e --pendentes,
+  que e o comando que o item pedia — a fila na ordem da 25.4, com a url_produto
+  CRUA de cada um, nunca o link de afiliado. A ordem dos recomendados e LIDA da
+  vitrine e nunca recalculada, pela cicatriz da 25.2-c.
+  O CAMPO AUSENTE E DIVIDA NOMEADA E NUNCA `vivo`, em duas metades que concordam:
+  o validar-banco.py passa a ler o banco de anuncios, conta os publicados sem
+  veredito e os publica como AVISO COM O NUMERO, e REPROVA data sem veredito,
+  veredito sem data, veredito fora dos cinco, data fora do AAAA-MM-DD e — o mais
+  caro — veredito de MORTE em anuncio que ainda tem serve: true, que e o
+  23399661765 de 04/12 acontecendo de novo com botao ativo no ar. SETE mutacoes
+  novas provam que cada regua MORDE (85 -> 92 casos, 0 falha), e os dois mundos
+  que PASSAM sao os que tinham de passar: teste completo `vivo` e a tentativa que
+  fechou em CAPTCHA.
+  O CAMINHO QUE GRAVA E EXERCITADO DE VERDADE, pela licao que a irma de 25/11
+  pagou: o portao chama a ferramenta POR LINHA DE COMANDO, com --gravar, contra um
+  banco fabricado num arquivo temporario (RDM_BANCO, que existe para isso), e LE o
+  que ficou gravado — inclusive que o --lote sem instrumento e RECUSADO sem gravar
+  nada por cima. O arquivo de verdade nao e tocado em nenhuma dessas afirmacoes.
+  E ELA NAO MEDE NADA POR PAREDE REMEDIDA, nao por escolha: as 16h4xZ, DEPOIS de o
+  egresso abrir para cf.shopee.com.br, a url_produto crua de 1684498287/58215248310
+  respondeu HTTP 200 no Chromium desta nuvem com TITULO VAZIO e ZERO caractere de
+  texto no body. A ficha e casca de JavaScript que nao hidrata daqui. NENHUMA
+  leitura foi inventada, e e por isso que o numero de hoje e 84 de 84.
+  BANCADA: 75 portoes sem rede e 84 com rede, 0 falha nas duas (eram 73 e 81).
+  PROXIMO PASSO: a fila de construcao de pagina de consulta segue VAZIA, relida no
+  dado, e o que a destrava sem gesto continua sendo o calendario — 11/12/2026, a
+  scooter eletrica pela 30.9. A proxima ronda comeca por um comando novo,
+  `aplicar-vida-de-anuncio.py --pendentes`, com a receita no PROMPT.md.
+  O comentario anterior, da execucao de 13h17Z:
   A JANELA DA CHAVE DA LOJA: A ESCADA LIA A PRIMEIRA PAGINA E A PAGINA PUBLICAVA
   ISSO COMO PRECO DE MERCADO. O TETO DA BICICLETA ELETRICA VALIA 18% DO TETO DA
   PROPRIA CHAVE, E AGORA A JANELA E DE TRES PAGINAS — CONFERIDO NO AR NA 184.

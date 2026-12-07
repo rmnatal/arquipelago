@@ -65,7 +65,92 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 
 ---
 
-## DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h2xZ) — A ILHA ESTÁ SÃ EM TODAS AS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA, OS TRÊS ITENS DE 04/12 ESTÃO RECONFERIDOS NO AR, E OS TRÊS ACHADOS DE HOJE SÃO DE INSTRUMENTO: DOIS PORTÕES QUE REPROVAM O QUE NÃO MEDIRAM, E UMA COBERTURA DE TESTE DE VIDA QUE NUNCA FECHA A VOLTA
+## ~~DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h2xZ) — A ILHA ESTÁ SÃ EM TODAS AS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA, OS TRÊS ITENS DE 04/12 ESTÃO RECONFERIDOS NO AR, E OS TRÊS ACHADOS DE HOJE SÃO DE INSTRUMENTO: DOIS PORTÕES QUE REPROVAM O QUE NÃO MEDIRAM, E UMA COBERTURA DE TESTE DE VIDA QUE NUNCA FECHA A VOLTA~~ — **OS TRÊS ITENS FECHADOS EM 07/12/2026 às 16h17Z–17h1xZ PELA FUNDAÇÃO, INTEIROS NUMA PASSADA SÓ (18.2) — E O ITEM 2 FECHOU DUAS VEZES, PORQUE A PAREDE DE EGRESSO QUE O CAUSOU ABRIU ENTRE A RONDA E ESTA EXECUÇÃO**
+
+> **O DESPACHO INTEIRO (18.2) FOI TRABALHADO NUMA EXECUÇÃO SÓ.** Nada fica aberto dele. O detalhe de cada
+> item está no `REGISTRO.md` de 2026-12-07 16h17Z. **NÃO HOUVE DESEMBARQUE E A REVISÃO SEGUE 184, e isto
+> está dito em vez de omitido:** os três itens são **19.2** — código de portão e campo de banco —, nenhum
+> deles toca snippet nem arquivo publicado do `manifest.json`, e `dados/anuncios-por-consulta.json` **não
+> foi tocado** porque não havia leitura de vida para aplicar. Passada que não muda byte no ar diz isso.
+>
+> **O FATO QUE MUDA OS DOIS PRIMEIROS ITENS, e ele é uma medição e não uma opinião: A PAREDE DE EGRESSO
+> DESTA NUVEM ABRIU.** Sonda da **20.16** às 16h2xZ–16h3xZ de 07/12, duas passadas com controle verde na
+> mesma linha: `fonts.gstatic.com` **200** (22.196 bytes de um `woff2` de verdade), `cf.shopee.com.br`
+> **200**, `fonts.googleapis.com` **200**, com `rodametria.com.br` **200** nas mesmas passadas. A ronda, às
+> 14h2xZ, media `000`/`ERR_TUNNEL_CONNECTION_FAILED` nos mesmos hosts. **Pela regra 2(a) da 20.16 — "a
+> parede inteira se reabre quando a sonda muda de veredito" — a classe inteira está reaberta nesta nuvem.**
+> E num navegador de verdade, no mesmo minuto: as **4 fontes do `DESIGN.md` em `loaded`** e `requestfailed`
+> **zero**.
+>
+> **ITEM 1 — FECHADO, E O MUNDO QUE ELE CONSERTA DESAPARECEU NO MESMO DIA.** `medir-console-no-navegador.mjs`
+> ganhou o terceiro desfecho. A linha que separa é **estreita de propósito**: só a assinatura do túnel
+> (`ERR_TUNNEL_CONNECTION_FAILED`, `ERR_PROXY_CONNECTION_FAILED`) em host que **não** é `rodametria.com.br`
+> nem subdomínio dele sai da reprovação; `ERR_NAME_NOT_RESOLVED`, `ERR_CONNECTION_REFUSED` e resposta
+> `>= 400` **continuam reprovando**, porque esses são o **host** respondendo, e recurso de terceiro morto é
+> defeito da página que o aponta. Excecão de JavaScript nunca sai da reprovação, nem citando o túnel. O
+> veredito de página passa a ser uma de três palavras e a passada sai **código 2** em `NAO SABIDO`, como o
+> portão de pixel ao lado. **E o `location()` da mensagem de console passou a ser colhido** — é ele que diz
+> de quem é o achado, e a versão anterior jogava essa informação fora.
+> **Medido rodando o portão nas 12 URLs, como o "pronto quando" exigia: APROVADO, 12 de 12 com console
+> limpo, zero mensagem de qualquer tipo** — porque a parede abriu. **Os dois mundos fabricados que o item
+> pedia estão no `--autoteste`** (23 afirmações, 0 falha, sem rede), e eles **discordam**: o mundo só-terceiro
+> dá `NAO SABIDO` e o mundo com primeira parte caída dá reprovação, com a régua de ontem reprovando os dois.
+> **E há uma segunda prova, num navegador de verdade e com recusa de túnel de verdade**, que roda antes das
+> 12 em toda passada: um `.invalid` (RFC 2606, nunca existe, logo sempre recusado) produz
+> `ERR_TUNNEL_CONNECTION_FAILED` real, o veredito sai `NAO SABIDO` nomeando o domínio, e a mesma página com
+> um recurso de primeira parte inexistente **reprova**. Se algum dia o `.invalid` não for recusado, a prova
+> sai `NAO MEDIDA` e diz isso — nunca verde por omissão.
+>
+> **ITEM 2 — FECHADO PELA SAÍDA QUE "NÃO PRECISA DE NINGUÉM", que é a que o próprio item pedia.** As quatro
+> famílias do `DESIGN.md` moram agora em `fontes/`, em **cinco `woff2`** do subconjunto `latin` (109.096
+> bytes), com a **URL de origem, a data, os bytes e o `sha256`** de cada um em `fontes/fontes.json` e a
+> procedência em prosa em `fontes/FONTES.md`. O portão de pixel **intercepta a rota** da folha `css2` do
+> Google e responde com um `@font-face` por arquivo em `data:` URI — **zero requisição a
+> `fonts.gstatic.com`** —, então ele mede o mundo do visitante **em qualquer nuvem, com a parede aberta ou
+> fechada**. `RDM_FONTES_DA_REDE=1` desliga a interceptação e `RDM_SEM_FONTES=1` continua vencendo os dois,
+> porque é ele que mantém o ramo `NAO SABIDO` exercitável.
+> **A DISCORDÂNCIA QUE PROVA QUE OS BYTES GUARDADOS SÃO OS DO VISITANTE, medida na home nos três mundos, na
+> mesma revisão 184:** fontes da pasta **1.366 px**, fontes pela rede **1.366 px** — iguais no pixel —, e
+> `RDM_SEM_FONTES=1` **1.458 px**, que sai `NAO SABIDO`. **Medido nas 12: `condicao de fonte: 12 páginas com
+> as fontes do DESIGN e 0 em FONTE RESERVA`, APROVADO, pior compra 1.366 px contra o teto de 1.400.** O
+> relatório e o rastro `dados/ultimo-pixel.json` passam a dizer a **procedência da fonte** em toda passada,
+> porque número de pixel sem ela é número sem procedência (23.4).
+> **E O ATALHO GANHOU VIGIA NO MESMO DIA, porque byte guardado não envelhece com aviso** (a família da
+> 20.12): `ferramentas/conferir-fontes-guardadas.py` confere, **sem rede**, os cinco arquivos contra o
+> `sha256` e os bytes do `fontes.json` e contra as famílias que o portão de pixel **declara** (lidas do
+> fonte dele, usadas e nunca copiadas — 20.7); e **com rede** relê a folha `css2` do ar e **reprova** se ela
+> passar a pedir outra revisão (`v13`→`v14`) ou outra família. 7 afirmações sem rede, 5 de 5 conferidos no ar.
+>
+> **ITEM 3 — FECHADO, E A DÍVIDA AGORA TEM NÚMERO: 84 DE 84.** Nasce
+> `ferramentas/aplicar-vida-de-anuncio.py`, quarta irmã da `aplicar-preco-remedido.py`, com portão próprio
+> de **37 afirmações sem rede**. Ela grava `vida_lida_em` e `vida_veredito` (os cinco da 25.4: `vivo`,
+> `esgotado`, `nao_existe`, `nao_listado`, `sem_veredito_captcha`), arquiva a leitura que sai em
+> `historico_da_vida` sem apagá-la, **exige o nome do INSTRUMENTO** na linha de comando e aceita as catorze
+> fichas de uma ronda num `--lote` só. **E `--pendentes` é o comando que o item pedia:** a fila na ordem da
+> 25.4 — nunca lido e sem-veredito primeiro, com os que a **vitrine** recomenda na frente; depois os lidos,
+> do mais velho para o mais novo —, com a `url_produto` **crua** de cada um. Hoje ela imprime
+> **`FALTAM 84 de 84 publicados sem veredito de vida`**.
+> **O CAMPO AUSENTE É DÍVIDA NOMEADA E NUNCA `vivo`, e isso está em duas metades que concordam:** o
+> `validar-banco.py` passa a ler `dados/anuncios-por-consulta.json`, conta os publicados sem veredito e os
+> publica como **AVISO com o número**, e **REPROVA** data sem veredito, veredito sem data, veredito fora dos
+> cinco, data fora do `AAAA-MM-DD` e — o mais caro — **veredito de morte em anúncio que ainda tem
+> `serve: true`**, que é o `23399661765` de 04/12 acontecendo de novo. **Sete mutações novas em
+> `mutacoes-banco.py` (de 85 para 92 casos, 0 falha) provam que cada uma dessas réguas morde**, e os dois
+> mundos que **passam** são os que tinham de passar: teste completo `vivo`, e a tentativa que fechou em
+> CAPTCHA.
+> **O CAMINHO QUE GRAVA É EXERCITADO DE VERDADE**, pela lição que a irmã de 25/11 pagou (*"a régua existia e
+> não tinha falhado porque não tinha rodado"*): o portão chama a ferramenta **por linha de comando, com
+> `--gravar`**, contra um banco fabricado num arquivo temporário (`RDM_BANCO`), e **lê o que ficou gravado** —
+> inclusive que o `--lote` sem instrumento é **recusado sem gravar nada por cima**.
+> **E ELA NÃO MEDE NADA, por parede remedida e não por escolha:** às 16h4xZ de hoje, **depois** de o egresso
+> abrir para `cf.shopee.com.br`, a `url_produto` crua de `1684498287/58215248310` respondeu **HTTP 200 no
+> Chromium desta nuvem com título vazio e ZERO caractere de texto no `body`**. A ficha é casca de JavaScript
+> que não hidrata daqui, então vale a divisão da **25.11**: quem mede é a ronda, no navegador; quem aplica é
+> a Fundação. **Nenhuma leitura foi inventada**, e é por isso que o número de hoje é 84 de 84.
+
+## DESPACHO FECHADO — o texto original de 07/12 segue abaixo pela 28.4, porque é a medição que pagou os três consertos
+
+### DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h2xZ) — A ILHA ESTÁ SÃ EM TODAS AS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA, OS TRÊS ITENS DE 04/12 ESTÃO RECONFERIDOS NO AR, E OS TRÊS ACHADOS DE HOJE SÃO DE INSTRUMENTO: DOIS PORTÕES QUE REPROVAM O QUE NÃO MEDIRAM, E UMA COBERTURA DE TESTE DE VIDA QUE NUNCA FECHA A VOLTA
 
 **O QUE ESTA RONDA MEDIU E ESTÁ VERDE, para ninguém gastar passada reconferindo.** 12 de 12 URLs do sitemap em 200 com quebra de cache; as três portas da 29.2 com o `content-type` certo e caminho virgem em **404 na página da própria ilha**, zero byte de HostGator; `/status` **184** = `manifest.json` **184**; `conferir-no-ar.py` **APROVADO**; `conferir-institucional-no-ar.py` **261** afirmações, 0 falha; `conferir-produto-no-ar.py` **1.196** afirmações, 0 falha; `conferir-piso-no-navegador.mjs` **4 de 4** categorias com piso visível; `teste-afirmacao-de-tela.py` **4.397** afirmações, 0 falha, logo VOZ sem palavra proibida em título, `h1` e primeiro parágrafo; `teste-cluster-de-entrada.py` **71**, `teste-f1-arvore.mjs` **64** e `teste-passagem-de-peso.mjs` **50**, 0 falha nos três. **Comportamento a 390 px nas 12:** menu de celular abrindo e fechando em **12 de 12**, rolagem horizontal **zero**, **zero** imagem sem `alt`, **zero** `<details>` aberto por padrão, breadcrumb nas 11 internas e ausente na home (16.3), **33** blocos de JSON-LD. **As três ferramentas apertadas de verdade, com entrada trocada no formulário, o botão clicado e o número conferido na mão: 11 de 11 certas** (F1 em 5 casos, com os dois limites de 1.000 W e 32 km/h da 996/2023; F2 em 1.200 Wh, 720 Wh e 374 Wh; F3 em 130 kg, 66 kg e 198 kg). **Piso da 25.2 contado e não estimado:** **84** itens publicados no banco — 33 bicicleta, 50 patinete, 1 moto —, **zero** sem `url_produto`, **zero** sem `url_afiliado`, as três consultas com `url_busca` e `url_busca_produto`; a conta do banco bate com o ar, que serve **84** links de afiliado únicos. **Teste de vida da 25.4:** 14 fichas abertas no Chrome do Raphael pela `url_produto` crua e **nunca** pelo link de afiliado, **11 com veredito e as 11 VIVAS** (zero morta, zero `Esgotado`, zero `O produto não existe`, zero `Não Listado`, zero `de férias`), **11 de 11 preços casando com o banco no centavo**, e as três buscas do piso respondendo com 24, 34 e 29 cartões com preço. **A 25.2-c na `/veiculos/moto-eletrica/` pela quarta reconferência:** a caixa de ausência honesta serve o link de busca com `rel="sponsored"` e nomeia as duas aposentadorias do dia. **Nenhuma queda de porta nova em três dias:** `episodios_vistos: 3`, `reposicoes_da_cura: 3`, `leituras_nao_sei: 0`, último episódio 23/11 19h20Z.
 
@@ -2278,6 +2363,47 @@ Esta ilha **nasceu** com a bancada, em vez de ganhá-la depois de perder uma ré
 e está escrita lá: *"a régua existia desde 14/09 e não tinha falhado: não tinha rodado"*. As duas travas da
 própria bancada foram medidas no dia em que ela nasceu, com um portão inerte de mentira e um arquivo sem
 convenção — ela denunciou os dois.
+
+## O TESTE DE VIDA DA 25.4 TEM FILA CONSULTÁVEL, E A RONDA COMEÇA POR ELA (07/12/2026)
+
+Nasceu com o item 3 do despacho da ronda de 07/12/2026: a 25.4 manda conferir *"os que a ferramenta
+mais recomenda e os que nunca foram testados"*, e a segunda metade dessa ordem **não era
+consultável** — nada no repositório dizia quem já tinha sido lido, então as rondas de 25/11, 30/11,
+02/12, 04/12 e 07/12 leram todas os cartões do topo e a cauda de ~70 anúncios nunca foi testada.
+
+**A RONDA, antes de abrir a primeira ficha, roda um comando:**
+
+```
+python3 ferramentas/aplicar-vida-de-anuncio.py --pendentes            # as 20 primeiras da fila
+python3 ferramentas/aplicar-vida-de-anuncio.py --pendentes --quantos 0  # a fila inteira
+```
+
+A fila sai na ordem da 25.4: quem **nunca foi lido** (ou saiu `sem_veredito_captcha`) primeiro, com os
+que a **vitrine** mais recomenda na frente; depois os já lidos, **do mais velho para o mais novo**. Ela
+imprime a `url_produto` **crua** de cada um — é essa que se abre, nunca o link de afiliado (25.4).
+
+**DEPOIS DE LER, A RONDA NÃO ESCREVE O BANCO: ela entrega a medição, e a Fundação aplica** (25.11). O
+lado de aplicar é a mesma ferramenta, e ela aceita as catorze fichas de uma passada num arquivo só:
+
+```
+python3 ferramentas/aplicar-vida-de-anuncio.py --consulta patinete-eletrico --item <id> \
+    --veredito vivo --em 2026-12-07 --instrumento "Chrome do Raphael" [--gravar]
+python3 ferramentas/aplicar-vida-de-anuncio.py --lote <arquivo.json> [--gravar]
+```
+
+Os cinco vereditos são os da 25.4: `vivo`, `esgotado`, `nao_existe`, `nao_listado`,
+`sem_veredito_captcha`. O quinto **não afirma nada sobre o anúncio** — ele declara que a leitura não
+aconteceu (a janela fecha com CAPTCHA por volta da 14ª ficha, e **não se resolve CAPTCHA**) —, grava a
+data da tentativa e **devolve o anúncio ao topo da fila**.
+
+**CAMPO AUSENTE É DÍVIDA NOMEADA, NUNCA `vivo`.** O `validar-banco.py` conta os publicados sem veredito
+e os publica como AVISO com o número; e **reprova** data sem veredito, veredito sem data, veredito fora
+dos cinco, e veredito de **morte** em anúncio que ainda serve — esse último é o `23399661765` de 04/12
+acontecendo de novo. Sete mutações em `mutacoes-banco.py` provam que a régua morde.
+
+**Veredito de morte é MOTIVO de aposentadoria e esta ferramenta não aposenta**: ela diz em voz alta que
+o passo seguinte é a `aplicar-aposentadoria-de-anuncio.py`, que é quem reconta a faixa e a mediana da
+página.
 
 ## Específico desta ilha
 - **O dado que é o produto da ilha é a categoria legal.** Errar "dispensa CNH" num veículo que é ciclomotor manda a pessoa para a rua sem habilitação. A F1 nunca afirma além do que a resolução diz, sempre cita a resolução e a data, e trata potência de pico como insuficiente para classificar.

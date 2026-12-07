@@ -795,6 +795,73 @@ def _(d):
     return d
 
 
+# ------------------------- O TESTE DE VIDA DA 25.4 POR ANUNCIO (07/12/2026)
+# Item 3 do despacho da ronda de 07/12/2026. Tres quebras e dois mundos que
+# passam, e o que cada um prova esta escrito no proprio caso. O que estas
+# mutacoes existem para impedir e UMA coisa: que a AUSENCIA do campo volte a se
+# comportar como `vivo`. Hoje a ausencia e divida (AVISO contado), e e por isso
+# que o mundo "nenhum anuncio tem o campo" PASSA — ele e o banco de hoje.
+def anuncio_publicado(d):
+    """O primeiro anuncio que SERVE, que e o que a 25.4 cobra."""
+    for consulta in d["anuncios"]["consultas"]:
+        for a in consulta["anuncios"]:
+            if a.get("serve"):
+                return a
+    raise AssertionError("o banco de anuncios nao tem um publicado para mutar")
+
+
+@caso("teste de vida COMPLETO e `vivo` num anuncio publicado", passa=True)
+def _(d):
+    a = anuncio_publicado(d)
+    a["vida_lida_em"] = "2026-12-07"
+    a["vida_veredito"] = "vivo"
+    return d
+
+
+@caso("teste de vida que fechou em CAPTCHA: a tentativa e legitima e nao afirma nada", passa=True)
+def _(d):
+    a = anuncio_publicado(d)
+    a["vida_lida_em"] = "2026-12-07"
+    a["vida_veredito"] = "sem_veredito_captcha"
+    return d
+
+
+@caso("DATA de teste de vida SEM veredito", "esta PELA METADE")
+def _(d):
+    anuncio_publicado(d)["vida_lida_em"] = "2026-12-07"
+    return d
+
+
+@caso("VEREDITO de teste de vida SEM data", "esta PELA METADE")
+def _(d):
+    anuncio_publicado(d)["vida_veredito"] = "vivo"
+    return d
+
+
+@caso("veredito de teste de vida fora dos cinco da 25.4", "nao e um dos cinco da 25.4")
+def _(d):
+    a = anuncio_publicado(d)
+    a["vida_lida_em"] = "2026-12-07"
+    a["vida_veredito"] = "meio_vivo"
+    return d
+
+
+@caso("anuncio lido como ESGOTADO e ainda servindo no ar", "continua com `serve: true`")
+def _(d):
+    a = anuncio_publicado(d)
+    a["vida_lida_em"] = "2026-12-07"
+    a["vida_veredito"] = "esgotado"
+    return d
+
+
+@caso("`vida_lida_em` com data em formato de tela", "nao e AAAA-MM-DD")
+def _(d):
+    a = anuncio_publicado(d)
+    a["vida_lida_em"] = "07/12/2026"
+    a["vida_veredito"] = "vivo"
+    return d
+
+
 # ------------------------------------------- MORTES DO ESQUEMA (26.2): chave que some MATA
 @caso("MORTE: a lista de campos que exigem procedencia de leitura SOME do esquema",
       "`campos_que_exigem_procedencia_de_leitura.campos` desapareceu do esquema")

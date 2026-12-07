@@ -1,0 +1,64 @@
+{
+  "gerado_em": "2026-12-07",
+  "css_do_ar": "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@700&family=JetBrains+Mono:wght@500&display=swap",
+  "por_que": "Os bytes das quatro familias do DESIGN.md, guardados nesta pasta para que o portao de pixel meca o mundo do VISITANTE sem depender da lista de dominios permitidos da nuvem que mede. Item 2 do despacho da Sentinela de 07/12/2026.",
+  "subconjunto_por_que": "`latin` e nao `latin-ext`: o unicode-range `latin` do Google Fonts cobre U+0000-00FF, logo cobre a, e, i, o, u acentuados e o c cedilha do portugues. `latin-ext` comeca em U+0100 e a pagina desta ilha nao tem um caractere dele.",
+  "ambiente_que_baixou": "nuvem do Claude Code (claude.ai/code), egresso aberto para fonts.gstatic.com em 2026-12-07",
+  "arquivos": [
+    {
+      "familia": "Alfa Slab One",
+      "peso": 400,
+      "arquivo": "alfa-slab-one-400-latin.woff2",
+      "subconjunto": "latin",
+      "origem": "https://fonts.gstatic.com/s/alfaslabone/v21/6NUQ8FmMKwSEKjnm5-4v-4Jh2dJhew.woff2",
+      "guardado_em": "2026-12-07",
+      "bytes": 19052,
+      "sha256": "48a110c7fda81f9921a6437e1a813dcea56df5a9f52f778c7b2f2151e36e4f2c",
+      "papel": "nome da marca, so na assinatura (DESIGN.md)"
+    },
+    {
+      "familia": "Barlow",
+      "peso": 400,
+      "arquivo": "barlow-400-latin.woff2",
+      "subconjunto": "latin",
+      "origem": "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5.woff2",
+      "guardado_em": "2026-12-07",
+      "bytes": 22196,
+      "sha256": "b0a8ad37ac45f5fb22ced461576db72e44e295107aad7a9c8a7a4bad728fd03b",
+      "papel": "texto de corpo (DESIGN.md)"
+    },
+    {
+      "familia": "Barlow",
+      "peso": 600,
+      "arquivo": "barlow-600-latin.woff2",
+      "subconjunto": "latin",
+      "origem": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8s51os.woff2",
+      "guardado_em": "2026-12-07",
+      "bytes": 22772,
+      "sha256": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3",
+      "papel": "texto em enfase e a linha MOBILIDADE ELETRICA da assinatura (DESIGN.md)"
+    },
+    {
+      "familia": "Barlow Semi Condensed",
+      "peso": 700,
+      "arquivo": "barlow-semi-condensed-700-latin.woff2",
+      "subconjunto": "latin",
+      "origem": "https://fonts.gstatic.com/s/barlowsemicondensed/v16/wlpigxjLBV1hqnzfr-F8sEYMB0Yybp0mudRfw6-_B2sl.woff2",
+      "guardado_em": "2026-12-07",
+      "bytes": 23244,
+      "sha256": "fb958c8c20a05552ac8a85d925d96028d52565792650e941a5fe96b6997aa5cb",
+      "papel": "titulos (DESIGN.md) — a familia que mede a altura da pagina"
+    },
+    {
+      "familia": "JetBrains Mono",
+      "peso": 500,
+      "arquivo": "jetbrains-mono-500-latin.woff2",
+      "subconjunto": "latin",
+      "origem": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8-qxTOlOV.woff2",
+      "guardado_em": "2026-12-07",
+      "bytes": 21832,
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "papel": "numero e unidade, com tabular-nums (DESIGN.md)"
+    }
+  ]
+}
