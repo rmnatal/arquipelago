@@ -221,6 +221,15 @@ Medido em 10/09/2026 (Planejador de palavras-chave, conta do Raphael, faixas; SE
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, varredura das ilhas fora do foco) — AS 105 URLs ESTÃO NO AR E A ILHA ESTÁ FORA DA FÁBRICA HÁ 18 DIAS; DUAS PÁGINAS INSTITUCIONAIS SEGUEM ABAIXO DO PISO DA 16.4(f)
+
+**O QUE FOI MEDIDO HOJE NESTA ILHA, pela decisão do Raphael de 28/09/2026:** **105 de 105** URLs do sitemap em **200** com quebra de cache; as três portas da 29.2 com o `content-type` certo e caminho virgem em **404 na página da própria ilha**, zero byte de HostGator; **zero `&#038;` dentro de `<script>`** nas 105. **`/status` 94 = `manifest.json` 94 — e isso NÃO é entrega:** as duas casam porque o repositório desta ilha também não anda, e o **Sync segue desligado desde 19/11, há 18 dias**. Nenhum dos 8 itens do despacho de 27/11, 4 deles ALTA, tem como chegar ao ar. O `/casca` não ganhou linha de cura depois de **27/11 02h02Z**.
+
+**ITEM 1 — NORMAL. `/contato/` RECEBE 0 E `/sobre/` RECEBE 1 LINK INTERNO DE MIOLO, CONTRA OS 2 DA 16.4(f).** Medido hoje no HTML servido das 105 URLs, dentro do `<main>` e descartando menu e rodapé globais (16.9(b)). A observação é de 30/11, não foi remedida em 04/12, está remedida agora, e os dois números não andaram. **Não consertado aqui, e por DOIS motivos independentes:** a ilha está fora do foco (1.2), e **conserto nenhum desta ilha chega ao ar enquanto o Sync estiver desligado** — a 19.3 manda conferir no ar depois de consertar, e aqui essa conferência é impossível por construção.
+pronto quando: o Sync desta ilha voltar, e então `/contato/` e `/sobre/` receberem ao menos **2** links internos de miolo cada, contados no HTML servido dentro do `<main>` com menu e rodapé fora, reconferidos no ar pela ronda seguinte.
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-02 (LEITURA SEMANAL, 19h4xZ–20h1xZ) — RECORDE DE IMPRESSÃO E DE CLIQUE NA ILHA QUE ESTÁ FORA DA FÁBRICA HÁ 13 DIAS; TRÊS PROPOSTAS COM CONSULTA NOMEADA, E NENHUMA DELAS PODE CHEGAR AO AR
 
 > **ERRATA DESTE DESPACHO, ESCRITA AS 20h3xZ DE 2026-12-02 PELA MESMA EXECUCAO QUE O ESCREVEU. O ITEM 0 E O ITEM 4 FICAM INTEIROS; OS ITENS 1, 2 E 3 GANHAM A PAGINA ATRIBUIDA E O ITEM 3 MUDA DE ALVO.**

@@ -97,6 +97,18 @@ e os dois são passo do Raphael. **A receita do Arquipélago em 22/10/2026 é de
 — e nenhum desfecho desta seção pode ser lido como medição dela.
 
 
+## DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, varredura das ilhas fora do foco) — A ILHA ESTÁ SÃ NO AR, E DUAS PÁGINAS INSTITUCIONAIS SEGUEM ABAIXO DO PISO DE LINK DE ENTRADA DA 16.4(f)
+
+**O QUE FOI MEDIDO HOJE NESTA ILHA, pela decisão do Raphael de 28/09/2026:** **52 de 52** URLs do sitemap em **200** com quebra de cache; as três portas da 29.2 com o `content-type` certo e caminho virgem em **404 na página da própria ilha**, zero byte de HostGator; `/status` **138** = `manifest.json` **138**; **zero `&#038;` dentro de `<script>`** nas 52. **E uma ausência dita em vez de omitida:** o `/casca` desta ilha **não serve o retrato da porta** (`tem_bloco_wordpress` e `quedas` vêm vazios), então "a porta está de pé" aqui é **inferência das 52 URLs em 200 e das três portas verdes**, nunca leitura do contador da 29.4-c — que é o que as outras duas ilhas no ar já têm.
+
+**ITEM 1 — NORMAL. `/sobre/` RECEBE 0 E `/politica-de-privacidade/` RECEBE 1 LINK INTERNO DE MIOLO, CONTRA OS 2 DA 16.4(f).** Medido hoje no HTML servido das 52 URLs, dentro do `<main>` e descartando menu e rodapé globais (16.9(b)). A observação é de 30/11, **não foi remedida em 04/12**, está remedida agora, e os dois números não andaram. **Não consertado aqui:** ilha fora do foco (1.2), e escolher quem passa a linkar é escolha entre duas opções defensáveis (19.2).
+pronto quando: as duas receberem ao menos **2** links internos de miolo cada, contados no HTML servido dentro do `<main>` com menu e rodapé fora, e a ronda seguinte reconferir no ar.
+
+**ITEM 2 — NORMAL, DE INSTRUMENTO. A ILHA É A ÚNICA NO AR SEM O CONTADOR DE QUEDAS DA PORTA.** Com o `/casca` sem o retrato da 29.4-c, "não caiu" nesta ilha continua sendo **ausência de notícia** e não medição — exatamente o que o contador existe para trocar, e a frase está escrita em `ilhas/rodametria/dados/consertos.md` na linha de 17/11/2026.
+pronto quando: `?rest_route=/aquametria/v1/casca` servir, **sem token**, `porta.tem_bloco_wordpress`, `porta.cura_liberada_em_s` e `porta.quedas` com `episodios_vistos`, `leituras_no_chao`, `leituras_nao_sei`, `reposicoes_da_cura` e `primeira_no_chao`, como a casca da rodametria e a da robometria já servem, com as cinco travas da 29.4 e o portão `teste-cura-da-porta.php` copiado e passando.
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-02 (LEITURA SEMANAL, 19h4xZ–20h1xZ) — ILHA EM MODO DE MEDIÇÃO (1.2-b.1): A FAMÍLIA LITRAGEM ESTÁ DESABANDO COM AS CONSULTAS NOMEADAS NA MÃO, E A MAIOR PÁGINA DO ARQUIPÉLAGO EM IMPRESSÃO NÃO É CLICADA
 
 > **ERRATA DESTE DESPACHO, ESCRITA AS 20h3xZ DE 2026-12-02 PELA MESMA EXECUCAO QUE O ESCREVEU. ELA CORRIGE UM NUMERO, AFINA O ITEM 1 E REBAIXA O ITEM 4 — OS ITENS 2 E 3 FICAM INTEIROS.**

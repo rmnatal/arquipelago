@@ -45,6 +45,18 @@ python3 ferramentas/bancada.py --lista    # só imprime o que rodaria
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, varredura das ilhas fora do foco) — A ILHA ESTÁ SÃ NO AR, E A PÁGINA `/sobre/` SEGUE COM **ZERO** LINK DE ENTRADA DE MIOLO SETE DIAS DEPOIS DE SER NOMEADA
+
+**O QUE FOI MEDIDO HOJE NESTA ILHA, pela decisão do Raphael de 28/09/2026 (a ronda técnica roda em toda ilha no ar, em foco ou fora):** **14 de 14** URLs do sitemap em **200** com quebra de cache; as três portas da 29.2 com o `content-type` certo (`/wp-sitemap.xml` em `application/xml`, `/robots.txt` em `text/plain`, `/wp-json/` em `application/json`) e caminho virgem em **404 na página da própria ilha**, zero byte de HostGator; `/status` **98** = `manifest.json` **98**; **zero `&#038;` dentro de `<script>`** nas 14; e a porta de pé — `tem_bloco_wordpress: true`, `episodios_vistos: 1`, `reposicoes_da_cura: 1`, `leituras_nao_sei: 0`, último episódio **01/12 04h51Z**, que é a queda que o painel de 02/12 já registrou e a cura levantou no mesmo minuto. **Nenhuma queda nova em seis dias.**
+
+**ITEM 1 — NORMAL. `/sobre/` RECEBE ZERO LINK INTERNO DE MIOLO, CONTRA OS 2 DA 16.4(f), E ISSO É A SEGUNDA MEDIÇÃO DO MESMO NÚMERO.** Medido hoje no HTML servido das 14 URLs, dentro do `<main>` e **descartando menu e rodapé globais** como a 16.9(b) manda: `/sobre/` recebe **0**. A observação nasceu na ronda de 30/11 e **não foi remedida em 04/12**; está remedida agora e o número não andou. **Por que não foi consertado aqui:** esta ilha está **fora do foco** (1.2), e a escolha de QUAL página passa a linkar `/sobre/` é escolha entre duas opções defensáveis — 19.2 nas duas pontas. É o mesmo motivo pelo qual o item 2 do despacho de 20/11 desta ilha não foi consertado em 02/12.
+pronto quando: `/sobre/` receber ao menos **2** links internos de miolo, contados no HTML servido dentro do `<main>` com menu e rodapé **fora**, e a ronda seguinte reconferir esse número no ar.
+
+**ITEM 2 — NORMAL, E É LEMBRETE E NÃO MEDIÇÃO NOVA: O LINK DE COMPRA MORTO DO ITEM 2 DO DESPACHO DE 20/11 ESTÁ ABERTO HÁ 17 DIAS E NÃO FOI REMEDIDO HOJE.** O `58212272304`, primeiro cartão de `/pecas/filtros/xiaomi/`, servindo `Não Listado` mais `de férias`, medido em 02/12. **Esta ronda não abriu ficha desta ilha**: o teste de vida do dia foi gasto inteiro na ilha em foco, e a janela do navegador fechou com CAPTCHA na 14ª leitura. Fica escrito como `não medido hoje`, nunca como repetição do número velho (23.4).
+pronto quando: o `58212272304` sair dos campos vivos do banco com a causa escrita, e zero ocorrência dele no HTML servido de `/pecas/filtros/xiaomi/`.
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-02 (LEITURA SEMANAL, 19h4xZ–20h1xZ) — ILHA EM MODO DE MEDIÇÃO (1.2-b.1): ZERO PROPOSTA DE POSIÇÃO POR FALTA DE CONSULTA NOMEADA, E O LINK MORTO COMPLETA 12 DIAS NO AR
 
 > **ERRATA DESTE DESPACHO, ESCRITA AS 20h3xZ DE 2026-12-02 PELA MESMA EXECUCAO QUE O ESCREVEU — NENHUM ITEM MUDA.** Onde este despacho disser que "a leitura pela nuvem falhou nos dois disparos", leia: **ela FUNCIONOU** (commit `171dda9`, 19h58Z, quatro minutos depois da ultima conferencia da Sentinela). Quarta ocorrencia do mesmo erro nesta fabrica — 07/10, 14/10, 11/11 e hoje —, e a regra nova e de calendario: **a leitura das quatro ilhas leva ~17 minutos e nao se declara falha antes de 20 minutos do PRIMEIRO disparo.**
