@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 198,
+  "revisao": 199,
   "atualizado_em": "2026-12-08",
   "estado": "nascendo",
   "desembarque": {
@@ -132,8 +132,8 @@
       "arquivo": "dados/f2-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "c341a1527a5164d2f6c6a2256be7fb6d2214ba1af3d83131d2f8d310c4be7725",
-      "mudou_em": null,
+      "sha256": "d89350edd370c529d21b5d0d9a56950f121ee8f2c5fbb8d5f034496fbad646ec",
+      "mudou_em": "2026-12-08",
       "descricao": "O que a F2 serve: campos, moldes de frase, fatores de relevo, resposta de exemplo pre-renderizada, tabela e prestacao de contas."
     },
     {
@@ -150,8 +150,8 @@
       "arquivo": "dados/veiculos.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "e13fc65a5b41eaaa2d43e6665151c7a7c2b4ff35578598d6887227e7e2246aac",
-      "mudou_em": "2026-11-25",
+      "sha256": "ca9185f507db021356f02bb1b9d4e55c02c33e433fdc7d789e9d6042abf410aa",
+      "mudou_em": "2026-12-08",
       "descricao": "Banco de veiculos. A F2 conta a prestacao de contas dele."
     },
     {
@@ -159,8 +159,8 @@
       "arquivo": "dados/pecas.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "08919f1dea1c8202f73e4cb61d47fa6738b60e257a3f12086e6790df5baa1f9b",
-      "mudou_em": null,
+      "sha256": "d9711164f345000f56b77a60109791d8988c16b1e4822211b054915bf521b9df",
+      "mudou_em": "2026-12-08",
       "descricao": "Banco de pecas."
     },
     {
@@ -222,8 +222,8 @@
       "arquivo": "dados/f1-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "2d5efbdf90ddba9776f2f535b455f20e28148bcb5dec040f965c657928eae89a",
-      "mudou_em": "2026-11-25",
+      "sha256": "ce71e1ebdad28f03ea01aff1c470f8f4aeb7a7f7aea46f108418df6a3ea08fde",
+      "mudou_em": "2026-12-08",
       "descricao": "Tudo o que a F1 serve na tela, escrito por ferramentas/gerar-f1.py a partir de regras/f1.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), os limiares lidos da resolucao, as duas tabelas pre-renderizadas e a prestacao de contas com a soma fechando o banco."
     },
     {
@@ -231,8 +231,8 @@
       "arquivo": "dados/f3-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "09cb2ea0be2cd0678e0c8c291a6a843b81bbc42d0e7cb9f290d4cedb159b316e",
-      "mudou_em": "2026-11-25",
+      "sha256": "c9d58e1f37ace9e7a6d267f6ffb1ca727039a0b9a6ea3afc01142ee18626706f",
+      "mudou_em": "2026-12-08",
       "descricao": "Tudo o que a F3 serve na tela, escrito por ferramentas/gerar-f3.py a partir de regras/f3.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), a tabela pre-renderizada de 9 pesos com a carga minima de cada um recomputada pela referencia, as DUAS contagens por linha (quantos do banco aguentariam aquele peso e quantos poderiam ser oferecidos — fatos diferentes, e hoje a segunda e zero em toda linha), e a prestacao de contas com a soma fechando os 17 registros do banco."
     },
     {

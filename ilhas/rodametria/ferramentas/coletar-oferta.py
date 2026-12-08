@@ -48,6 +48,7 @@ contagem sai separada em `mercado_nao_anuncia`, `candidato_barrado` e
 """
 import argparse
 import importlib.util
+import os
 
 
 def _nomes():

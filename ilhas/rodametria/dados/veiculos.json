@@ -83,6 +83,16 @@
      "programa": "shopee",
      "item_id": 20299836765,
      "comissao_declarada_pct": null,
+     "vendas_declaradas": 3,
+     "data_leitura": "2026-12-08",
+     "fonte": "open-api-afiliados"
+    },
+    {
+     "valor_brl": 2299.0,
+     "loja": "Shopee",
+     "programa": "shopee",
+     "item_id": 20299836765,
+     "comissao_declarada_pct": null,
      "vendas_declaradas": 4,
      "data_leitura": "2026-11-04",
      "fonte": "open-api-afiliados"
@@ -120,9 +130,9 @@
    "afiliado": {
     "programa": "shopee",
     "degrau": 1,
-    "url": "https://s.shopee.com.br/4B1FxgNBdF",
+    "url": "https://s.shopee.com.br/4qHoz2NFyF",
     "url_produto": "https://shopee.com.br/product/1461936230/20299836765",
-    "par_colhido_em": "2026-11-04",
+    "par_colhido_em": "2026-12-08",
     "url_busca": "https://s.shopee.com.br/1BNTcrnmhl",
     "url_busca_produto": "https://shopee.com.br/search?keyword=Honeywhale%20M2%20MAX%20patinete%20eletrico",
     "encurtamento_tentado_em": "2026-10-28",
@@ -138,8 +148,8 @@
     "item_id": 20299836765,
     "shop_id": 1461936230,
     "loja": "HONEYWHALE BRASIL",
-    "vendas_na_medicao": 4,
-    "nota_na_medicao": "5",
+    "vendas_na_medicao": 3,
+    "nota_na_medicao": "4.9",
     "tipo_de_loja_na_medicao": [
      1
     ],
@@ -147,6 +157,10 @@
     "chave_do_casamento": "Honeywhale M2 MAX patinete eletrico",
     "degrau_da_chave_do_casamento": "marca_modelo_termo",
     "candidatos_barrados": [
+     {
+      "titulo": "M2 MAX-B HONEYWHALE 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
+      "motivo": "o modelo vem seguido de `b`, que e sufixo de modelo e faz outro aparelho (25.7(4))"
+     },
      {
       "titulo": "HONEYWHALE M2 MAX-B 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
       "motivo": "o modelo vem seguido de `b`, que e sufixo de modelo e faz outro aparelho (25.7(4))"
@@ -156,11 +170,11 @@
       "motivo": "o titulo nomeia `M2 MAX` mais de uma vez: e anuncio que ENUMERA a serie, e no maximo um dos modelos enumerados e este registro — nao ha como dizer qual, entao caem todos (25.7(5))"
      },
      {
-      "titulo": "M2 MAX-B HONEYWHALE 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
+      "titulo": "HONEYWHALE M2 MAX-B 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
       "motivo": "o modelo vem seguido de `b`, que e sufixo de modelo e faz outro aparelho (25.7(4))"
      },
      {
-      "titulo": "HONEYWHALE M2 MAX-B 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
+      "titulo": "Honeywhale M2 Max-b Patinete Elétrico Adulto, 500w Scooter Elétrica, 32 Km/h Velocidade Máxima",
       "motivo": "o modelo vem seguido de `b`, que e sufixo de modelo e faz outro aparelho (25.7(4))"
      },
      {
@@ -181,7 +195,7 @@
     "alt": "Honeywhale M2 MAX",
     "fonte": "open-api-afiliados",
     "de_qual_oferta": 20299836765,
-    "dimensao_medida_em": "2026-11-04",
+    "dimensao_medida_em": "2026-12-08",
     "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, primeiros 32768 bytes"
    },
    "fontes": {
@@ -204,8 +218,8 @@
      "autoria": "o vendedor do anuncio",
      "custodia": "Shopee",
      "leitura": "mecanica, pela Open API de Afiliados — sem transcricao a mao",
-     "data_leitura": "2026-11-04",
-     "observacao": "Lida pelo bloco 3d em 2026-11-04, no casamento da 25.1. O nivel e 6 pelo elo mais fraco: a leitura e mecanica, e a autoria continua sendo o vendedor. Oferta 20299836765 na loja 'HONEYWHALE BRASIL'."
+     "data_leitura": "2026-12-08",
+     "observacao": "Lida pelo bloco 3d em 2026-12-08, no casamento da 25.1. O nivel e 6 pelo elo mais fraco: a leitura e mecanica, e a autoria continua sendo o vendedor. Oferta 20299836765 na loja 'HONEYWHALE BRASIL'."
     }
    }
   },
@@ -396,7 +410,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: a escada inteira devolveu ZERO oferta. Nenhuma trava foi acionada — o produto nao esta anunciado nesta loja, e isso so se resolve quando o mercado mudar. Zero nao e erro: e medicao (25.6(a)). || ULTIMA TENTATIVA: 2026-11-04, degraus medidos: marca_modelo_termo=0 oferta(s); marca_modelo=0 oferta(s); modelo_termo=0 oferta(s); marca_termo=0 oferta(s)",
+    "motivo_sem_url_produto": "CAUSA: a escada inteira devolveu ZERO oferta. Nenhuma trava foi acionada — o produto nao esta anunciado nesta loja, e isso so se resolve quando o mercado mudar. Zero nao e erro: e medicao (25.6(a)). || ULTIMA TENTATIVA: 2026-12-08, degraus medidos: marca_modelo_termo=0 oferta(s); marca_modelo=0 oferta(s); modelo_termo=erro: shopee-api: erro da API: error [10000]: System Error — e ele voltou nas 4 tentativas. Agora SIM e para tratar como a API fora do ar, nao como intermitencia (secao 4 do ARQUIPELAGO.md).; marca_termo=0 oferta(s)",
     "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta na loja — busca com zero resultado e o beco sem saida que o piso existe para impedir. Degraus medidos: marca_modelo_termo=MAXSHOT V1 patinete eletrico (0 oferta(s)); marca_modelo=MAXSHOT V1 (0 oferta(s)); modelo_termo=V1 patinete eletrico (0 oferta(s)); marca_termo=MAXSHOT patinete eletrico (0 oferta(s)). || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -494,7 +508,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: a escada inteira devolveu ZERO oferta. Nenhuma trava foi acionada — o produto nao esta anunciado nesta loja, e isso so se resolve quando o mercado mudar. Zero nao e erro: e medicao (25.6(a)). || ULTIMA TENTATIVA: 2026-11-04, degraus medidos: marca_modelo_termo=0 oferta(s); marca_modelo=0 oferta(s); modelo_termo=0 oferta(s); marca_termo=0 oferta(s)",
+    "motivo_sem_url_produto": "CAUSA: a escada inteira devolveu ZERO oferta. Nenhuma trava foi acionada — o produto nao esta anunciado nesta loja, e isso so se resolve quando o mercado mudar. Zero nao e erro: e medicao (25.6(a)). || ULTIMA TENTATIVA: 2026-12-08, degraus medidos: marca_modelo_termo=0 oferta(s); marca_modelo=0 oferta(s); modelo_termo=0 oferta(s); marca_termo=0 oferta(s)",
     "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta na loja — busca com zero resultado e o beco sem saida que o piso existe para impedir. Degraus medidos: marca_modelo_termo=MAXSHOT V1SPRO patinete eletrico (0 oferta(s)); marca_modelo=MAXSHOT V1SPRO (0 oferta(s)); modelo_termo=V1SPRO patinete eletrico (0 oferta(s)); marca_termo=MAXSHOT patinete eletrico (0 oferta(s)). || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -593,7 +607,7 @@
     "encurtamento_tentado_em": "2026-10-28",
     "sub_id_1": "rodametria",
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": null,
     "palavra_chave": "Sousa Bike bicicleta eletrica",
     "degrau_da_palavra_chave": "marca_termo",
@@ -703,7 +717,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -800,7 +814,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta na loja — busca com zero resultado e o beco sem saida que o piso existe para impedir. Degraus medidos: marca_termo=PLAYBIK patinete eletrico (0 oferta(s)). || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -897,7 +911,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: a escada inteira devolveu ZERO oferta. Nenhuma trava foi acionada — o produto nao esta anunciado nesta loja, e isso so se resolve quando o mercado mudar. Zero nao e erro: e medicao (25.6(a)). || ULTIMA TENTATIVA: 2026-11-04, degraus medidos: marca_modelo=0 oferta(s)",
+    "motivo_sem_url_produto": "CAUSA: a escada inteira devolveu ZERO oferta. Nenhuma trava foi acionada — o produto nao esta anunciado nesta loja, e isso so se resolve quando o mercado mudar. Zero nao e erro: e medicao (25.6(a)). || ULTIMA TENTATIVA: 2026-12-08, degraus medidos: marca_modelo=0 oferta(s)",
     "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta na loja — busca com zero resultado e o beco sem saida que o piso existe para impedir. Degraus medidos: marca_modelo=Honeywhale H3 (0 oferta(s)). || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -1015,7 +1029,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -1235,7 +1249,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher marca e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher marca e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -1351,7 +1365,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -1470,7 +1484,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta na loja — busca com zero resultado e o beco sem saida que o piso existe para impedir. Degraus medidos: marca_termo=Haixia scooter eletrica (0 oferta(s)). || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -1580,7 +1594,7 @@
     "encurtamento_tentado_em": null,
     "sub_id_1": null,
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca` + `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher marca e modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca` + `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher marca e modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
     "intestavel": false
    },
@@ -1695,7 +1709,7 @@
     "encurtamento_tentado_em": "2026-10-28",
     "sub_id_1": "rodametria",
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher marca e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher marca e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": null,
     "palavra_chave": "X13 scooter eletrica",
     "degrau_da_palavra_chave": "modelo_termo",
@@ -1806,7 +1820,7 @@
     "encurtamento_tentado_em": "2026-10-28",
     "sub_id_1": "rodametria",
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-11-04 — colher modelo e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": null,
     "palavra_chave": "LS Sport scooter eletrica",
     "degrau_da_palavra_chave": "marca_termo",
@@ -1928,5 +1942,5 @@
   }
  ],
  "piso_de_compra_colhido_em": "2026-10-28",
- "casamento_de_oferta_colhido_em": "2026-11-04T13:24Z"
+ "casamento_de_oferta_colhido_em": "2026-12-08T13:24Z"
 }
