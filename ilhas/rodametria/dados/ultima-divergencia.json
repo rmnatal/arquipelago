@@ -3,8 +3,8 @@
  "ilha": "rodametria",
  "publicar": false,
  "o_que_este_arquivo_e": "O RASTRO do portao `conferir-divergencia-de-preco.py`, que precisa de rede. A bancada SEM rede (`teste-cadencia-de-recoleta.py`) REPROVA quando este arquivo esta ausente ou mais velho que o `colhido_em` do banco — rastro mais velho que o dado e rastro sobre outro dado. Mesma funcao que `dados/ultimo-pixel.json` cumpre para o teto da 32.5.",
- "medido_em": "2026-12-07T19:49Z",
- "medido_em_data": "2026-12-07",
+ "medido_em": "2026-12-08T11:47Z",
+ "medido_em_data": "2026-12-08",
  "colhido_em_do_banco": "2026-12-07",
  "canal": "Open API de afiliado da Shopee, productOfferV2 por palavra-chave (nunca o link de afiliado)",
  "por_que_este_canal": "Medido em 02/12/2026 nesta nuvem: a `url_produto` crua devolve 200 com 160 KB e ZERO preco (a ficha e casca de JavaScript); em Chromium desta nuvem o corpo vem vazio; e a rota `productOfferV2` por `itemId` devolve `wrong type`. A releitura por CHAVE responde, e foi validada no centavo contra a leitura humana da ronda de 02/12 nos item_id 20998008328 (R$ 2.486,99) e 21599581551 (R$ 2.499,99).",
@@ -15,20 +15,45 @@
  "relidos": 82,
  "nao_relidos": 0,
  "maior_divergencia": {
-  "item_id": 58217716573,
-  "shop_id": 1927337589,
-  "nome": "Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Com",
-  "preco_banco": 2299.89,
-  "preco_na_tela": "R$ 2.299,89",
-  "url_produto": "https://shopee.com.br/product/1927337589/58217716573",
-  "no_carrossel": true,
-  "preco_loja": 2299.89,
-  "divergencia_pct": 0.0,
-  "veredito": "ok"
+  "item_id": 58212391371,
+  "shop_id": 1794294311,
+  "nome": "500W Patinete Elétrico Adulto, Scooter Eletrica, 32KM/H Velocidade, 22",
+  "preco_banco": 4999.0,
+  "preco_na_tela": "R$ 4.999,00",
+  "url_produto": "https://shopee.com.br/product/1794294311/58212391371",
+  "no_carrossel": false,
+  "preco_loja": 2299.0,
+  "divergencia_pct": -54.01,
+  "veredito": "reprovado"
  },
- "reprovados": [],
+ "reprovados": [
+  {
+   "item_id": 58212391371,
+   "shop_id": 1794294311,
+   "nome": "500W Patinete Elétrico Adulto, Scooter Eletrica, 32KM/H Velocidade, 22",
+   "preco_banco": 4999.0,
+   "preco_na_tela": "R$ 4.999,00",
+   "url_produto": "https://shopee.com.br/product/1794294311/58212391371",
+   "no_carrossel": false,
+   "preco_loja": 2299.0,
+   "divergencia_pct": -54.01,
+   "veredito": "reprovado"
+  },
+  {
+   "item_id": 58216497181,
+   "shop_id": 1794294311,
+   "nome": "600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h,",
+   "preco_banco": 7999.0,
+   "preco_na_tela": "R$ 7.999,00",
+   "url_produto": "https://shopee.com.br/product/1794294311/58216497181",
+   "no_carrossel": false,
+   "preco_loja": 3899.0,
+   "divergencia_pct": -51.26,
+   "veredito": "reprovado"
+  }
+ ],
  "avisos": [],
- "veredito": "APROVADO",
+ "veredito": "REPROVADO",
  "itens": [
   {
    "item_id": 58217716573,
@@ -61,7 +86,7 @@
    "item_id": 58220407859,
    "nome": "Bicicleta Elétrica Adulto Dobrável T1 400W Aro 14 Banco Duplo Bateria ",
    "preco_banco": 2259.88,
-   "preco_loja": 2259.88,
+   "preco_loja": 2259.89,
    "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": true
@@ -79,7 +104,7 @@
    "item_id": 58220105208,
    "nome": "Bicicleta Elétrica Adulto Dobrável 400W 48V 10Ah Dobrável 25km/h Até 3",
    "preco_banco": 2259.88,
-   "preco_loja": 2259.88,
+   "preco_loja": 2259.89,
    "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": false
@@ -106,7 +131,7 @@
    "item_id": 58272235351,
    "nome": "Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Com",
    "preco_banco": 2259.88,
-   "preco_loja": 2259.88,
+   "preco_loja": 2259.89,
    "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": false
@@ -745,9 +770,9 @@
    "item_id": 58212391371,
    "nome": "500W Patinete Elétrico Adulto, Scooter Eletrica, 32KM/H Velocidade, 22",
    "preco_banco": 4999.0,
-   "preco_loja": 4999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": 2299.0,
+   "divergencia_pct": -54.01,
+   "veredito": "reprovado",
    "no_carrossel": false
   },
   {
@@ -763,9 +788,9 @@
    "item_id": 58216497181,
    "nome": "600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h,",
    "preco_banco": 7999.0,
-   "preco_loja": 7999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": 3899.0,
+   "divergencia_pct": -51.26,
+   "veredito": "reprovado",
    "no_carrossel": false
   }
  ]

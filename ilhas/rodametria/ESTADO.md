@@ -46,21 +46,26 @@ ultima_execucao: 2026-12-08T10:16Z   # A 5.3 PEDE `WebApplication` NA FERRAMENTA
                          # ilha nao pode fazer nem pela varredura da 32.4. Quatro lugares
                          # trocados; em conferir-no-ar.py virou `blocos_de_jsonld()`.
                          # A LEITURA NOVA NAO ACHOU DEFEITO atras da cegueira: APROVADO nas 12.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 10h16Z e aceita de PRIMEIRA. A reserva NAO precisou ser renovada: os
-                         # cinco commits de bloco desta passada (10h4xZ a 11h4xZ) sao commits da
-                         # Fundacao na pasta desta ilha, que e o que a 1.1 mede.
-                         # O comentario da reserva, de 10h16Z:
+executando_desde: 2026-12-08T11:50Z   # A MESMA EXECUCAO DAS 10h16Z, REABERTA — e o
+                         # motivo vai dito: o fecho das 11h4xZ foi ESCRITO ANTES de a bancada
+                         # COM REDE terminar, e ela achou DEFEITO NO AR. A bancada sem rede (75
+                         # portoes) fechou em 0 falha e a com rede (84) demora alguns minutos:
+                         # `conferir-divergencia-de-preco.py` reprovou com DOIS precos
+                         # publicados divergindo mais de 50% da loja — 58212391371 (banco
+                         # R$ 4.999,00 x loja R$ 2.299,00, -54,0%) e 58216497181 (banco
+                         # R$ 7.999,00 x loja R$ 3.899,00, -51,3%), os dois na
+                         # patinete-eletrico, e o segundo e o TETO DA FAIXA que a pagina
+                         # publica. Pela 18.5 defeito no ar vem antes de fechar, entao a reserva
+                         # volta em vez de a ilha ficar com defeito medido e sem dono.
+                         # A LICAO, barata e para a proxima: a bancada COM REDE roda DEPOIS da
+                         # sem rede e e ela que fala com a loja. Fechar entre as duas e declarar
+                         # verde sobre o que ainda nao respondeu.
+                         # O comentario da reserva original, de 10h16Z:
                          # Ilha EM FOCO pelo foco.md (1.2): rodametria desde 27/10/2026, foco
                          # TOTAL e ABSOLUTO. NADA FUROU O FOCO, conferido no dado de
-                         # dados/despachos.md e nao herdado: as duas entradas ALTA abertas sao
-                         # as duas de "precisa do Raphael" (os dois campos de configuracao e a
-                         # lista unica da 34.5), e NENHUMA e "ilha no ar e quebrada", que e a
-                         # UNICA excecao da 1.2. Pela 34.4 a Fundacao nunca pega outra ilha por
-                         # conta propria.
+                         # dados/despachos.md: as duas entradas ALTA abertas sao as duas de
+                         # "precisa do Raphael", e NENHUMA e "ilha no ar e quebrada".
                          # Rede conferida ANTES da reserva pela 20.2 (ver o campo `rede`).
-                         # Reserva anterior (07/12 19h17Z) estava LIMPA: nao havia reserva orfa
-                         # para limpar pela 1.2-b.5.
 rede: aberta em 2026-12-08   # 20.2, conferida ANTES da reserva DESTA passada das 10h16Z:
                              # TRES passadas, rodametria.com.br em 200 nas tres,
                              # /wp-json/rodametria/v1/status em 200 nas tres, e
