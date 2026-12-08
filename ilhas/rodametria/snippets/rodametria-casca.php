@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.1' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.2' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -987,7 +987,13 @@ add_action( 'wp_head', function () {
 
 	/* O NO DA PAGINA, com a data que ela mesma publica. Sem data declarada ele
 	   nao sai: `WebPage` sem `dateModified` nao acrescenta nada ao que o
-	   BreadcrumbList e o ItemList ja dizem, e no vazio e ruido. */
+	   BreadcrumbList e o ItemList ja dizem, e no vazio e ruido.
+	   O `isPartOf` E UMA REFERENCIA, NAO UMA SEGUNDA DECLARACAO (08/12/2026): ele
+	   redeclarava `WebSite` com `name` e `url` e SEM `@id`, em toda pagina —
+	   entao a ilha servia DOIS sites por URL, o do grafo de entidade acima (com
+	   `@id` e com `publisher`) e este, anonimo e sem dono, que nada ligava
+	   aquele. A 20.7 ao pe da letra. Agora ele aponta para o `@id` do grafo, que
+	   e a unica declaracao. */
 	$data = rodametria_casca_data_da_pagina( $slug );
 	if ( '' !== $data ) {
 		$pagina_ld = array(
@@ -998,11 +1004,7 @@ add_action( 'wp_head', function () {
 			'name'         => isset( $p['nome'] ) ? $p['nome'] : '',
 			'inLanguage'   => 'pt-BR',
 			'dateModified' => $data,
-			'isPartOf'     => array(
-				'@type' => 'WebSite',
-				'name'  => 'Rodametria',
-				'url'   => home_url( '/' ),
-			),
+			'isPartOf'     => array( '@id' => home_url( '/#site' ) ),
 		);
 		if ( ! empty( $p['description'] ) ) {
 			$pagina_ld['description'] = $p['description'];
