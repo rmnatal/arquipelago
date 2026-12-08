@@ -54,7 +54,11 @@ ultima_execucao: 2026-12-08T13:16Z   # DOIS DEFEITOS SOMADOS, E NENHUM DOS DOIS
                          # servindo "lido em 08/12/2026", e o link antigo da ficha em zero
                          # contra 2 do novo. Bancada 77 sem rede e 86 com rede e com o ar,
                          # 0 falha nas duas — e esta passada NAO fechou entre as duas metades.
-executando_desde: 2026-12-08T16:24Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
+executando_desde: 2026-12-08T16:37Z   # RESERVA RENOVADA NO COMMIT DO TRABALHO pela
+                         # 1.1, porque o bloco passa de 40 minutos: o conserto da F1 esta no
+                         # `main` (revisao 201 no manifest) e o ar ainda serve 199 — o WP-Cron
+                         # desta ilha roda POR VISITA e so quando o evento VENCE (20.6 e 20.9),
+                         # e a ultima rodada foi 16:17:08. ABERTA as 16h24Z (passo 5 da secao 1),
                          # aberta as 16h24Z depois de a rede da 20.2 responder em TRES passadas
                          # (home, /status e /casca, os tres em 200 nas tres). A reserva anterior,
                          # das 13h16Z, foi limpa no fecho daquela passada as 13h4xZ e o commit

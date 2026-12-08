@@ -2344,6 +2344,18 @@ chaves delas.
 > ponta falhar, a receita está registrada — `createRequire` e não `import from 'playwright'` (a causa
 > dos 21 portões de navegador inertes do arquipélago), e o caminho do Chromium **descoberto** em
 > `/opt/pw-browsers` em vez de fixo.
+>
+> **DUAS ORAÇÕES DESTE PARÁGRAFO ENVELHECERAM, E A SEGUNDA CUSTOU 32 DIAS DE DEFEITO NO AR (08/12/2026).**
+> *(a)* *"Nenhum dos dois aperta um controle da ferramenta"* está vencida em duas pontas: desde 06/11 o
+> `conferir-no-ar.py` **aperta o botão** de cada formulário, e `teste-f1-arvore.mjs` extrai a função
+> `categoria()` do JS que vai ao ar e a confere contra uma terceira árvore escrita à mão.
+> *(b)* **E a dívida que ninguém havia nomeado:** `teste-f1-arvore.mjs` cobra a **DECISÃO** escrita no JS
+> e nunca o **DADO** que viaja com ela. O pacote `var D` — três por sitemap, um por ferramenta — não
+> tinha portão nenhum, e em 08/12/2026 a home servia nele o limite de velocidade de município com o ato
+> **não lido**, que é o número que a prosa da mesma página gasta um parágrafo recusando. Quem rele o
+> pacote agora é `ferramentas/conferir-pacote-no-ar.py`, e a régua geral que ele carrega vale para as
+> três ferramentas: **número que a prosa recusa não viaja no pacote** (seção 5 e 32.4-b). Detalhe no
+> `REGISTRO.md` de 2026-12-08 16h24Z.
 
 
 ```
