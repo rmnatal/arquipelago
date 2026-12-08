@@ -54,14 +54,21 @@ ultima_execucao: 2026-12-08T13:16Z   # DOIS DEFEITOS SOMADOS, E NENHUM DOS DOIS
                          # servindo "lido em 08/12/2026", e o link antigo da ficha em zero
                          # contra 2 do novo. Bancada 77 sem rede e 86 com rede e com o ar,
                          # 0 falha nas duas — e esta passada NAO fechou entre as duas metades.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 13h4xZ. A reserva foi aberta as 13h16Z e renovada no commit do
-                         # trabalho pela 1.1, porque o bloco passou de 40 minutos. O fecho so
-                         # foi escrito DEPOIS de a bancada COM REDE responder — 86 portoes,
-                         # 0 falha, com `conferir-divergencia-de-preco.py` relendo os 82
-                         # publicados e dando 0,0% —, que e exatamente a licao que a execucao
-                         # das 11h50Z deixou escrita neste campo.
-rede: aberta em 2026-12-08   # 20.2, reconferida ANTES da reserva DESTA passada das 13h16Z:
+executando_desde: 2026-12-08T16:24Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
+                         # aberta as 16h24Z depois de a rede da 20.2 responder em TRES passadas
+                         # (home, /status e /casca, os tres em 200 nas tres). A reserva anterior,
+                         # das 13h16Z, foi limpa no fecho daquela passada as 13h4xZ e o commit
+                         # dela (306a382) e de 13h55Z — logo nao havia execucao viva pela 1.1.
+                         # O comentario do fecho anterior, preservado: a reserva de 13h16Z foi
+                         # renovada no commit do trabalho porque o bloco passou de 40 minutos, e
+                         # o fecho so foi escrito DEPOIS de a bancada COM REDE responder — 86
+                         # portoes, 0 falha, com `conferir-divergencia-de-preco.py` relendo os 82
+                         # publicados e dando 0,0%.
+rede: aberta em 2026-12-08   # 20.2, RECONFERIDA OUTRA VEZ ANTES DA RESERVA DAS 16h24Z: tres
+                             # passadas, rodametria.com.br em 200 nas tres, /status em 200 nas
+                             # tres e /casca em 200 nas tres. O texto abaixo e da reconferencia
+                             # da passada das 13h16Z e fica pela 28.4:
+                             # 20.2, reconferida ANTES da reserva DESTA passada das 13h16Z:
                              # TRES passadas, rodametria.com.br em 200 nas tres,
                              # /wp-json/rodametria/v1/status em 200 nas tres, e
                              # aquametria.com.br de controle em 200 nas MESMAS tres.
