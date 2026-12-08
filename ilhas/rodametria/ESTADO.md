@@ -3,71 +3,70 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 08/12 as 13h16Z, e isso esta
-                          # dito em vez de omitido: a fila de construcao de pagina de consulta
-                          # foi relida NO DADO e segue vazia, e os dois gatilhos que a
-                          # destravam sem gesto humano sao de CALENDARIO — 11/12 (scooter, pela
-                          # 30.9) e 14/12 (cadencia de bicicleta-eletrica e moto-eletrica).
-                          # O QUE MUDOU NA TELA foi a DATA DE UM PRECO e o link da ficha: a F2
-                          # publicava "R$ 2.299,00 na Shopee, lido em 04/11/2026" — 34 dias
-                          # contra o teto de 7 do outro banco —, porque a ferramenta que rele a
-                          # loja para `veiculos.json` morria no primeiro registro com
-                          # `NameError: name 'os' is not defined` e a bancada imprimia `ok` para
-                          # ela (so o `--conferir` roda ali). O preco NAO tinha andado; a data
-                          # tinha. Conferido no ar na revisao 199: `04/11/2026` em ZERO
-                          # ocorrencia. Contado no wp-sitemap-posts-page-1.xml SERVIDO, nunca
-                          # deste campo.
-                          # O comentario anterior, da passada de 08/12 as 10h16Z: nenhuma URL
-                          # nova tambem; o que mudou foi a CAMADA QUE A IA INGERE — grafo de
-                          # entidade da 5.3 nas 12 e `WebApplication` nas tres ferramentas.
+urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 08/12 as 16h24Z, e isso
+                          # esta dito em vez de omitido: a fila de construcao foi relida NO DADO
+                          # e segue vazia, e os gatilhos que a destravam sem gesto humano sao de
+                          # CALENDARIO — 11/12 (scooter, pela 30.9), 14/12 (cadencia de
+                          # bicicleta-eletrica e moto-eletrica) e 15/12 (releitura da loja para
+                          # os cartoes das ferramentas).
+                          # O QUE MUDOU NA TELA foi BYTE QUE SAIU DO FONTE, nao pixel: a home
+                          # servia ao navegador, dentro do pacote `var D` da F1, o limite de
+                          # velocidade de municipio com o ato NAO LIDO —
+                          # `"nome":"Rio de Janeiro","ato_lido":false,"limite_kmh":25` e o par de
+                          # Campinas com 20 —, que e exatamente o numero que a prosa da MESMA
+                          # pagina gasta um paragrafo recusando. Conferido no ar na revisao 201,
+                          # duas passadas com quebra de cache: ZERO ocorrencia dos dois numeros e
+                          # os 4 municipios com `limite_kmh: null`. A 32.5 remedida no navegador
+                          # deu pior compra 1.366 px, IDENTICA a de antes.
+                          # Contado no wp-sitemap-posts-page-1.xml SERVIDO, nunca deste campo.
+                          # O comentario anterior, da passada de 08/12 as 13h16Z: nenhuma URL
+                          # nova tambem; o que mudou foi a DATA DE UM PRECO e o link da ficha,
+                          # porque a ferramenta que rele a loja morria com `NameError` e a
+                          # bancada imprimia `ok` para ela.
 ultima_ronda: 2026-12-07T15:19Z   # RONDA DIARIA TECNICA de 07/12/2026, 14h2xZ-15h2xZ. SUBSTITUI o valor 2026-12-04T15:42Z, da ronda tecnica daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior (revisao 184 hoje as 13h44Z, execucao da Fundacao de 13h17Z). MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes com os content-types certos e caminho virgem em 404 na pagina da propria ilha, zero byte de HostGator; /status 184 = manifest 184; conferir-no-ar.py APROVADO; conferir-institucional-no-ar.py 261 afirmacoes 0 falha; conferir-produto-no-ar.py 1.196 afirmacoes 0 falha; conferir-piso-no-navegador.mjs 4 de 4 categorias com piso visivel; teste-afirmacao-de-tela.py 4.397 afirmacoes 0 falha (VOZ sem palavra proibida); teste-cluster-de-entrada.py 71 afirmacoes 0 falha; teste-f1-arvore.mjs 64 e teste-passagem-de-peso.mjs 50, 0 falha. COMPORTAMENTO A 390 px NA NUVEM, nas 12: menu de celular abrindo e fechando em 12 de 12 com aria-expanded alternando e a lista saindo de display none; rolagem horizontal ZERO nas 12; zero imagem sem alt; zero details aberto por padrao; breadcrumb nas 11 internas e ausente na home, como a 16.3 manda; 33 blocos de JSON-LD. AS TRES FERRAMENTAS APERTADAS DE VERDADE, com entrada trocada no formulario, botao clicado e numero conferido na mao: 11 de 11 certas (F1 em 5 casos, inclusive os dois limites de 1.000 W e 32 km/h da 996/2023; F2 em 3, com 1.200 Wh, 720 Wh e 374 Wh; F3 em 3, com 130 kg, 66 kg e 198 kg). PISO DA 25.2 CONTADO E NAO ESTIMADO: 84 itens publicados no banco (33 bicicleta, 50 patinete, 1 moto), ZERO sem url_produto e ZERO sem url_afiliado, e as tres consultas com url_busca e url_busca_produto - zero intestavel e zero sem piso; a conta do banco bate com o ar, que serve 84 links de afiliado unicos. TESTE DE VIDA DA 25.4, no Chrome do Raphael, abrindo a url_produto crua e NUNCA o link de afiliado: 14 fichas abertas, 11 COM VEREDITO e as 11 VIVAS - zero morta, zero Esgotado, zero produto-nao-existe, zero Nao Listado, zero de ferias - e 3 fichas SEM VEREDITO porque o CAPTCHA fechou a janela do dia na 14a leitura (nao se resolve CAPTCHA); as 3 buscas do piso respondendo com 24, 34 e 29 cartoes com preco. PRECO: 11 de 11 fichas medidas casam COM O BANCO NO CENTAVO, e o banco foi regerado hoje. OS TRES ITENS DO DESPACHO DE 04/12 ESTAO FECHADOS E RECONFERIDOS NO AR POR ESTA RONDA (18.4): o 23399661765 e o 9AQbaQJpbZ tem ZERO ocorrencia nas 12 URLs servidas; a faixa de /veiculos/patinete-eletrico/ foi recontada e serve de R$ 1.297,13 a R$ 7.999,00 com mediana em R$ 2.178,00 sobre 49 anuncios de 30 lojas lidos em 07/12/2026, e o teto de R$ 3.600,00 nao existe mais; e o portao de cluster varre TODA URL do sitemap. RECONFERENCIA DA 19.4(c) DO CONSERTO DE 04/12: /para-lojas/ continua com 2 links de entrada de miolo, contados dentro do main com menu e rodape fora, e zero pagina orfa nas 12. 25.2-c na moto-eletrica cumprida pela QUARTA reconferencia: a caixa de ausencia honesta serve o link de busca com rel sponsored e nomeia as duas aposentadorias. ZERO CONSERTO DESTA RONDA: nenhum dos tres achados e da lista 19.1. Despacho de 3 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-08T13:16Z   # DOIS DEFEITOS SOMADOS, E NENHUM DOS DOIS
-                         # APARECIA SOZINHO. (a) `ferramentas/coletar-oferta.py` — a que rele a
-                         # loja para `dados/veiculos.json` e `dados/pecas.json`, e com ela o
-                         # preco, a foto e o `url_produto` dos cartoes das tres ferramentas —
-                         # morria na primeira linha de trabalho com `NameError: name 'os' is not
-                         # defined`: `_nomes()` usa `os.path` e o arquivo nunca importou `os`. A
-                         # funcao so e chamada no caminho VIVO, e a bancada roda o `--conferir`,
-                         # entao ela imprimia `ok` com 84 afirmacoes aprovadas sobre uma
-                         # ferramenta que nao dava um passo (20.8). (b) E o que ela deixou de
-                         # fazer nao era cobrado por instrumento NENHUM: esta ilha tem DOIS
-                         # bancos de preco e so um tinha regua —
-                         # `conferir-divergencia-de-preco.py` le `vitrine-de-produto.json` e
-                         # `teste-cadencia-de-recoleta.py` le `anuncios-por-consulta.json`.
-                         # O QUE O BURACO SERVIA, com URL e data (31.2): a F2 publicava
-                         # "R$ 2.299,00 na Shopee, lido em 04/11/2026" (34 dias) e dois precos
-                         # de Mercado Livre de 27/10 (42 dias), contra o teto de 7 do outro
-                         # banco — tres horas depois de a recoleta da patinete-eletrico achar
-                         # dois precos de QUATRO dias divergindo 54,0% e 51,3% da loja.
-                         # O CONSERTO, em tres partes: `import os`; a ferramenta rodou (1 casou
-                         # no degrau 1, 7 barrados pela 25.7, 3 sem anuncio, 13 sem identidade
-                         # minima) e o preco NAO tinha andado — recontar e nao mudar e medicao.
-                         # Nasceram `teste-nome-sem-import.py` (le os 58 `.py` de ferramentas/ e
-                         # regras/ com `ast`, 27.398 nomes, e alcanca o caminho que o
-                         # `--conferir` nao alcanca) e `teste-idade-do-preco-da-ferramenta.py`
-                         # (teto de 7 dias e aviso em 5 para todo preco das ferramentas e para o
-                         # proprio `casamento_de_oferta_colhido_em`, com o preco de Mercado
-                         # Livre saindo como AVISO nomeado e nunca como falha, porque o ML
-                         # devolve 403 pelas DUAS portas e nao tem conserto do lado da fabrica).
-                         # NO AR NA REVISAO 199: `04/11/2026` com ZERO ocorrencia, o cartao
-                         # servindo "lido em 08/12/2026", e o link antigo da ficha em zero
-                         # contra 2 do novo. Bancada 77 sem rede e 86 com rede e com o ar,
-                         # 0 falha nas duas — e esta passada NAO fechou entre as duas metades.
-executando_desde: 2026-12-08T16:37Z   # RESERVA RENOVADA NO COMMIT DO TRABALHO pela
-                         # 1.1, porque o bloco passa de 40 minutos: o conserto da F1 esta no
-                         # `main` (revisao 201 no manifest) e o ar ainda serve 199 — o WP-Cron
-                         # desta ilha roda POR VISITA e so quando o evento VENCE (20.6 e 20.9),
-                         # e a ultima rodada foi 16:17:08. ABERTA as 16h24Z (passo 5 da secao 1),
-                         # aberta as 16h24Z depois de a rede da 20.2 responder em TRES passadas
-                         # (home, /status e /casca, os tres em 200 nas tres). A reserva anterior,
-                         # das 13h16Z, foi limpa no fecho daquela passada as 13h4xZ e o commit
-                         # dela (306a382) e de 13h55Z — logo nao havia execucao viva pela 1.1.
-                         # O comentario do fecho anterior, preservado: a reserva de 13h16Z foi
-                         # renovada no commit do trabalho porque o bloco passou de 40 minutos, e
-                         # o fecho so foi escrito DEPOIS de a bancada COM REDE responder — 86
-                         # portoes, 0 falha, com `conferir-divergencia-de-preco.py` relendo os 82
-                         # publicados e dando 0,0%.
+ultima_execucao: 2026-12-08T16:24Z   # A PAGINA MAIS FORTE DA ILHA SE RECUSAVA,
+                         # EM PROSA E POR UM PARAGRAFO INTEIRO, A PUBLICAR UM NUMERO QUE ELA
+                         # SERVIA NO FONTE. Medido no ar as 16h2xZ em
+                         # `https://rodametria.com.br/`, com quebra de cache: o pacote `var D` da
+                         # F1 levava `{"id":"rio-de-janeiro","ato_lido":false,"limite_kmh":25}` e
+                         # o par de Campinas com 20 — os quatro registros de
+                         # `dados/municipios.json` sao `pendente`, e o `motivo_do_status` do Rio
+                         # diz que a atribuicao e de um publicador de NIVEL 7 (tupi.fm). Na mesma
+                         # pagina, no texto que a pessoa le: "A gente nao leu o ato dessa
+                         # prefeitura, entao nao diz aqui qual e o limite de la".
+                         # A CAUSA ESTAVA ESCRITA EM CIMA DA LINHA QUE A QUEBRAVA: o comentario
+                         # de `rodametria_f1_municipios_para_o_js()` manda a regra desde 06/11
+                         # ("mandar o numero dele faria o navegador publicar um limite que a
+                         # pagina se recusa a publicar") e a linha de baixo mandava o numero
+                         # SEMPRE. O conserto de 06/11 trocou o NOME da chave (`publicavel` ->
+                         # `ato_lido`, pela 32.4) e deixou o NUMERO viajando: 32 dias no ar, com
+                         # os 86 portoes desta ilha VERDES nos 32, porque todos leem o texto que
+                         # a pessoa ve e nenhum relia o pacote. O JS nunca le o campo com
+                         # `ato_lido` falso, entao era dado MORTO para o visitante e dado VIVO
+                         # para quem le o fonte — a 32.4-b na frase dela ("a 32.4 e sobre o que a
+                         # pagina SERVE, nao sobre o que o leitor VE") e a secao 5, porque o
+                         # fonte e o que a visao geral de IA ingere.
+                         # CONSERTO: F1 1.12.1 -> 1.13.0, `limite_kmh` so viaja com `ato_lido`.
+                         # PORTAO NOVO (31.2 com o defeito nomeado):
+                         # `ferramentas/conferir-pacote-no-ar.py` rele todo pacote `var D` das
+                         # URLs do sitemap servido e cobra os dois sentidos, a chave nova que
+                         # ninguem decidiu publicar, a chave ausente que nao declara nada e a
+                         # terceira conta contra o banco relido em Python. ELE REPROVOU O AR
+                         # ANTES DO DESEMBARQUE, 52 afirmacoes e as 2 falhas exatas, e APROVOU
+                         # depois, nas mesmas 52. O `--autoteste` roda sem rede com 8 provas,
+                         # inclusive o leitor de pacote no corte que expressao regular erra
+                         # (molde com `{chave}` dentro de string) e o pacote ilegivel que sai como
+                         # ACHADO e nunca como silencio.
+                         # Bancada 78 sem rede e 88 com rede e com o ar, 0 falha nas duas — e
+                         # ESTA PASSADA NAO FECHOU ENTRE AS DUAS METADES.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         # 17h0xZ. A reserva foi aberta as 16h24Z e RENOVADA as 16h37Z no commit
+                         # do trabalho pela 1.1, porque o bloco passou de 40 minutos. O fecho so
+                         # foi escrito DEPOIS de a bancada COM REDE responder — 88 portoes, 0
+                         # falha — e DEPOIS de o ar servir a revisao 201 com as 10 linhas do log
+                         # dizendo `ok` dentro de uma janela de 15, que e a licao que a execucao
+                         # das 11h50Z deixou escrita neste campo.
 rede: aberta em 2026-12-08   # 20.2, RECONFERIDA OUTRA VEZ ANTES DA RESERVA DAS 16h24Z: tres
                              # passadas, rodametria.com.br em 200 nas tres, /status em 200 nas
                              # tres e /casca em 200 nas tres. O texto abaixo e da reconferencia
@@ -95,65 +94,88 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  DOIS DEFEITOS SOMADOS, E NENHUM DOS DOIS APARECIA SOZINHO — conferido no ar na
-  revisao 199.
-  (a) A FERRAMENTA QUE RELE A LOJA PARA O BANCO DESTA ILHA ESTAVA MORTA:
-  `coletar-oferta.py` morria no primeiro registro com `NameError: name 'os' is not
-  defined` — `_nomes()` usa `os.path` e o arquivo nunca importou `os`. A funcao so
-  e chamada no caminho VIVO e a bancada roda o `--conferir`, entao ela imprimia
-  `ok` com 84 afirmacoes aprovadas sobre uma ferramenta que nao dava um passo.
-  (b) E O QUE ELA DEIXOU DE FAZER NAO ERA COBRADO POR NADA: esta ilha tem DOIS
-  bancos de preco e so um tinha regua. `conferir-divergencia-de-preco.py` le
-  `vitrine-de-produto.json` e `teste-cadencia-de-recoleta.py` le
-  `anuncios-por-consulta.json`; os cartoes das TRES ferramentas saem de
-  `veiculos.json` e `pecas.json` e nao eram cobrados nem por idade nem por
-  divergencia.
-  O QUE O BURACO SERVIA: a F2 publicava "R$ 2.299,00 na Shopee, lido em
-  04/11/2026" — 34 dias contra o teto de 7 do outro banco — e dois precos de
-  Mercado Livre de 27/10, 42 dias. Tres horas antes, nesta ilha, a recoleta da
-  patinete-eletrico achou dois precos de QUATRO dias divergindo 54,0% e 51,3%.
-  O CONSERTO: `import os`; a ferramenta rodou (1 casou no degrau 1, 7 barrados
-  pela 25.7, 3 sem anuncio, 13 sem identidade minima) e O PRECO NAO TINHA ANDADO
-  — R$ 2.299,00 hoje como em 04/11 —, e recontar e nao mudar e medicao, nao
-  omissao. Mudou na tela a data da leitura e o link da ficha, renovado no mesmo
-  par pela 25.4-b.1.
-  DOIS PORTOES NOVOS, e os dois se provam antes de julgar:
-  `teste-nome-sem-import.py` le os 58 `.py` de ferramentas/ e regras/ com `ast` e
-  cobra nome carregado que nao esta em escopo nenhum — 27.398 nomes —, alcancando
-  o caminho que o `--conferir` nao alcanca; e
-  `teste-idade-do-preco-da-ferramenta.py` cobra a idade de todo preco das
-  ferramentas e do proprio `casamento_de_oferta_colhido_em`, teto de 7 dias e
-  aviso em 5 (os mesmos numeros do outro banco, pela mesma medicao de 30/11).
-  O PRECO QUE NAO TEM CONSERTO SAI COMO AVISO NOMEADO E NUNCA COMO FALHA: o
-  Mercado Livre devolve 403 pelas DUAS portas (23/11 e 24/11), que e anti-robo da
-  loja e nao egresso, e o que o destrava e leitura humana em navegador. Portao que
-  reprova o que ninguem conserta e portao que alguem ignora (20.5); portao que
-  cala sobre isso e o buraco de hoje.
-  A LICAO DE METODO, pre-registrada: duas ausencias somadas fazem um defeito que
-  nenhuma das duas faria sozinha — a regua ausente nao acusa, e a ferramenta morta
-  nao deixa rastro porque a bancada chama de `ok` o `--conferir` dela. E A
-  PERGUNTA QUE ACHOU ISTO, para a proxima passada de fila vazia: O QUE ESTA ILHA
-  PUBLICA QUE INSTRUMENTO NENHUM RELE?
-  UM TROPECO MEU, pego pela propria bancada: os dois portoes novos sairam INERTES
-  na primeira passada porque narravam a autoprova com a palavra `REPROVADO`, e o
-  `veredito_do_texto` da bancada le `\bREPROVADO\b` em QUALQUER linha como o
-  veredito. A narracao virou `COBRADO`, com o motivo escrito nos dois arquivos.
+  A PAGINA MAIS FORTE DA ILHA SE RECUSAVA, EM PROSA, A PUBLICAR UM NUMERO QUE
+  ELA SERVIA NO FONTE — conferido no ar na revisao 201.
+  O DEFEITO, medido as 16h2xZ em https://rodametria.com.br/ com quebra de cache:
+  o pacote `var D` da F1 levava ao navegador
+  `{"id":"campinas","nome":"Campinas","ato_lido":false,"limite_kmh":20}` e o
+  mesmo par com `rio-de-janeiro` e `25`. Os quatro registros de
+  dados/municipios.json sao `pendente`; o `motivo_do_status` do Rio diz que a
+  atribuicao e de um publicador de NIVEL 7 (tupi.fm, lido em 28/10). E a MESMA
+  pagina, no texto que a pessoa le, gasta um paragrafo recusando esse numero:
+  "A gente nao leu o ato dessa prefeitura, entao nao diz aqui qual e o limite de
+  la". A prosa recusa, o fonte serve, na mesma requisicao.
+  A CAUSA ESTAVA ESCRITA EM CIMA DA LINHA QUE A QUEBRAVA: o comentario de
+  `rodametria_f1_municipios_para_o_js()` manda a regra desde 06/11/2026 —
+  "mandar o numero dele faria o navegador publicar um limite que a pagina se
+  recusa a publicar" — e a linha de baixo mandava o numero SEMPRE. O conserto de
+  06/11 foi pela metade: o portao de ar daquele dia achou a palavra `publicavel`
+  CINCO vezes no HTML servido da home, dentro deste mesmo pacote, e a 32.4
+  proibe palavra de bastidor na pagina publica; a chave foi renomeada para
+  `ato_lido` e o NUMERO continuou viajando. 32 dias.
+  POR QUE E DEFEITO E NAO DETALHE: o JS nunca le o campo com `ato_lido` falso
+  (`if ( m.ato_lido && m.limite_kmh !== null )`), entao o numero era dado MORTO
+  para o visitante e dado VIVO para quem le o fonte, que e o que a visao geral
+  de IA ingere (secao 5, regra de primeira classe). A familia e a 32.4-b na
+  frase dela: "a 32.4 e sobre o que a pagina SERVE, nao sobre o que o leitor
+  VE". E o dado que esta ilha existe para acertar e a CATEGORIA LEGAL.
+  O CONSERTO: F1 1.12.1 -> 1.13.0, `limite_kmh` so viaja com `ato_lido`
+  verdadeiro. No ar na revisao 201, duas passadas: os dois numeros com ZERO
+  ocorrencia e os 4 municipios com `limite_kmh: null`.
+  PORTAO NOVO, e a 31.2 esta cumprida com o defeito nomeado:
+  ferramentas/conferir-pacote-no-ar.py rele TODO pacote `var D` das URLs do
+  wp-sitemap servido e cobra (1) ato nao lido com numero, (2) ato lido sem
+  numero — senao o molde `municipal_conhecido` sai com buraco na tela —, (3)
+  chave nova que ninguem decidiu publicar, (4) chave ausente, que nao declara
+  nada e cujo VALOR o portao nao julga, (5) a terceira conta da secao 8, com a
+  lista recontada em Python direto do banco, e (6) zero pacote com `municipios`
+  como FALHA e nunca "nada a medir" (32.5-b). ELE REPROVOU O AR ANTES DO
+  DESEMBARQUE — 52 afirmacoes, as 2 falhas exatas — e APROVOU depois, nas mesmas
+  52. Mundo fabricado prova que a regua morde; o ar prova que ela mordeu o
+  defeito REAL.
+  O `--autoteste` roda sem rede com 8 provas, entre elas o leitor de pacote no
+  corte que expressao regular erra (os moldes trazem `{municipio}` e
+  `{limite_kmh}` DENTRO de string, e quem fecha a chave e
+  `json.JSONDecoder().raw_decode`), e o pacote ilegivel que sai como ACHADO e
+  nunca como silencio. A narracao dos mundos diz COBRADO e nunca a palavra do
+  veredito, pela licao que a passada das 13h16Z deixou aqui.
+  A NOTA DA BANCADA NO PROMPT.md FOI CORRIGIDA NA MESMA PASSADA, e a correcao e
+  a divida: `teste-f1-arvore.mjs` cobra a DECISAO escrita no JS e nunca o DADO
+  que viaja com ela — o pacote nao tinha portao nenhum. E a oracao "nenhum dos
+  dois aperta um controle da ferramenta" estava vencida desde 06/11.
+  O DESEMBARQUE ESPEROU O EVENTO VENCER, e isso vale dito: o raw servia 201
+  enquanto o ar servia 199, com a ultima rodada do cron as 16:17:08 — nao era
+  cache do GitHub (20.5), era a janela da 20.9. Entrou as 16:39:42, na primeira
+  rodada devida, com as 10 linhas dizendo `ok` numa janela de log de 15 (nada
+  rolou para fora, logo a leitura e completa e nao so verde).
+  A LICAO DE METODO, pre-registrada: a bancada estava VERDE nas duas metades
+  antes de qualquer conserto — 77 sem rede e 86 com rede e com o ar — e o
+  defeito estava no ar havia 32 dias. Portao que le o texto que a pessoa ve nao
+  alcanca o que a pagina SERVE.
   PROXIMO PASSO: nenhum despacho desta ilha aberto para a Fundacao, e a fila de
-  construcao segue vazia. Os gatilhos de calendario sao 11/12 (scooter, pela 30.9,
-  de carona), 14/12 (cadencia de bicicleta-eletrica e moto-eletrica; a
-  patinete-eletrico reiniciou o relogio em 08/12) e AGORA 15/12 (a releitura da
-  loja para os cartoes das ferramentas, que o portao novo cobra sozinho). Os cinco
-  gestos do Raphael seguem sendo o que trava esta ilha de verdade — a lista unica
-  e a ALTA da 34.5 em dados/despachos.md.
-  O comentario anterior, da execucao de 08/12 as 11h50Z:
-  O TETO DA FAIXA de /veiculos/patinete-eletrico/ nao existia mais na loja —
-  58216497181 com banco R$ 7.999,00 contra loja R$ 3.899,00 (-51,3%) e
-  58212391371 com R$ 4.999,00 contra R$ 2.299,00 (-54,0%). Recolhida a consulta e
-  regerada a vitrine: a faixa serve de R$ 1.297,13 a R$ 7.788,99 sobre os MESMOS
-  49 anuncios, mediana inalterada. Conferido no ar na revisao 198. E A LICAO
-  DAQUELA PASSADA, obedecida nesta: a bancada tem DUAS metades e elas nao terminam
-  juntas; fechar entre as duas e declarar verde sobre o que ainda nao falou com a
-  loja.
+  construcao segue vazia, relida no dado nesta passada. Os gatilhos de
+  calendario sao 11/12 (scooter, pela 30.9), 14/12 (cadencia de
+  bicicleta-eletrica e moto-eletrica) e 15/12 (releitura da loja para os cartoes
+  das ferramentas). Os cinco gestos do Raphael seguem sendo o que trava esta
+  ilha de verdade — a lista unica e a ALTA da 34.5 em dados/despachos.md.
+  E A PERGUNTA PARA A PROXIMA PASSADA DE FILA VAZIA, pre-registrada como a de
+  hoje foi: a de hoje perguntou O QUE ESTA ILHA PUBLICA QUE INSTRUMENTO NENHUM
+  RELE? e a resposta foi O PACOTE DE DADO, nao o texto. A proxima vira a mesma
+  pergunta para o outro lado: O QUE ESTA ILHA DECIDE QUE NENHUM PORTAO VE
+  DECIDIR? O caso-limite ja tem nome — os dois cartoes da F2 que publicam preco
+  de Mercado Livre de 27/10 (42 dias) ao lado de um botao que abre a SHOPEE, com
+  a propria ilha tendo medido que naquela prateleira a Shopee devolve R$ 1.255 a
+  R$ 15.000 para o mesmo modelo. Nenhum portao o cobra, e de proposito: o
+  teste-idade-do-preco-da-ferramenta.py o deixa sair como AVISO nomeado porque o
+  ML devolve 403 pelas duas portas. A pergunta e se preco de uma loja ao lado do
+  botao de outra e procedencia ou e ruido, e ela se responde NA TELA.
+  O comentario anterior, da execucao de 08/12 as 13h16Z:
+  `coletar-oferta.py` morria no primeiro registro com `NameError: name 'os' is
+  not defined` e a bancada imprimia `ok` para ela (so o `--conferir` roda ali); a
+  F2 publicava preco de 34 dias que instrumento nenhum cobrava, porque esta ilha
+  tem DOIS bancos de preco e so um tinha regua. Nasceram
+  teste-nome-sem-import.py e teste-idade-do-preco-da-ferramenta.py.
+
 ---
 
 # Estado da ilha RODAMETRIA

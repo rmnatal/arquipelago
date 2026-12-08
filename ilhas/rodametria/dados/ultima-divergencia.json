@@ -3,7 +3,7 @@
  "ilha": "rodametria",
  "publicar": false,
  "o_que_este_arquivo_e": "O RASTRO do portao `conferir-divergencia-de-preco.py`, que precisa de rede. A bancada SEM rede (`teste-cadencia-de-recoleta.py`) REPROVA quando este arquivo esta ausente ou mais velho que o `colhido_em` do banco — rastro mais velho que o dado e rastro sobre outro dado. Mesma funcao que `dados/ultimo-pixel.json` cumpre para o teto da 32.5.",
- "medido_em": "2026-12-08T16:21Z",
+ "medido_em": "2026-12-08T16:43Z",
  "medido_em_data": "2026-12-08",
  "colhido_em_do_banco": "2026-12-08",
  "canal": "Open API de afiliado da Shopee, productOfferV2 por palavra-chave (nunca o link de afiliado)",
@@ -12,8 +12,8 @@
  "aviso_pct": 5.0,
  "de_onde_sai_o_teto": "As 10 fichas medidas em 02/12/2026 se separam em dois grupos com um vazio entre eles: 6 casaram no centavo, 2 deram ruido de cupom (-0,9% e +1,2%) e 2 andaram de verdade (-28,6% e -30,9%). Entre 1,2% e 28,6% nao ha nada medido, e 10% cai nesse vazio.",
  "amostra": 82,
- "relidos": 82,
- "nao_relidos": 0,
+ "relidos": 75,
+ "nao_relidos": 7,
  "maior_divergencia": {
   "item_id": 40580407306,
   "shop_id": 1430676030,
@@ -353,9 +353,9 @@
    "item_id": 58200242793,
    "nome": "Patinete Elétrico Adulto 650W Dobrável Bluetooth 36V Autonomia Até 40k",
    "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -389,9 +389,9 @@
    "item_id": 18499727676,
    "nome": "Patinete Elétrico Adulto 550W 36V, Bateria 7.5AH, 40km Alcance, Suport",
    "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -461,9 +461,9 @@
    "item_id": 23298837518,
    "nome": "Patinete Elétrico Para Adultos Dobrável 550W Bivolt 36V Capacidade De ",
    "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -542,27 +542,27 @@
    "item_id": 58253809160,
    "nome": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobra",
    "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58259203469,
    "nome": "Patinete Elétrico Adulto 650W Scooter Dobrável Suporta 150Kg COM AMORT",
    "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58215881930,
    "nome": "Patinete Elétrico Dobrável Adulto 550W Motor Potente Bivolt 36V Até 15",
    "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -578,9 +578,9 @@
    "item_id": 58223160176,
    "nome": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobra",
    "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
