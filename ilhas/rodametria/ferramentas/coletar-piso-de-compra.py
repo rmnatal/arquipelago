@@ -4,6 +4,7 @@
 
     python3 ferramentas/coletar-piso-de-compra.py             # mede e mostra o que mudaria
     python3 ferramentas/coletar-piso-de-compra.py --gravar    # mede e grava
+    python3 ferramentas/coletar-piso-de-compra.py --so <id>   # um registro so
     python3 ferramentas/coletar-piso-de-compra.py --conferir  # SEM REDE: confere o que esta escrito
 
 POR QUE ISTO EXISTE
@@ -46,8 +47,42 @@ existe para impedir —, entao ela nao vira piso e a escada desce.
 `ofertas_na_medicao` fica gravado junto. Ele nao e enfeite: busca nao esgota,
 mas muda de nome, e e esse numero que a ronda compara para ver a palavra-chave
 morrer sem ninguem avisar.
+
+E A CHAVE E LIDA, NAO SO CONTADA (08/12/2026)
+---------------------------------------------
+A frase acima — "chave com zero oferta e um botao que leva a uma pagina vazia" —
+estava escrita aqui e no `regra_de_zero` do esquema desde 28/10/2026, e esta
+regua a cumpria CONTANDO. Medido no ar as 19h3xZ de 08/12/2026, nas tres chaves
+que ela mesma gravou:
+
+    X13 scooter eletrica          20 ofertas, 20 ACESSORIO,  ZERO scooter
+    LS Sport scooter eletrica      2 ofertas,  2 ACESSORIO,  ZERO scooter
+    Sousa Bike bicicleta eletrica 20 ofertas, 20 PECA,       ZERO bicicleta
+
+Capa de couro a R$ 42,57, manete de freio, paralama, bagageiro, retrovisor,
+pastilha de freio, cubo, raio, cesta, buzina — e, no ar,
+`/autonomia-patinete-eletrico/` servia o cartao do X13 com "R$ 8.244,00 lido no
+Mercado Livre em 27/10/2026" e o botao "Ver ofertas na Shopee" do lado.
+**Prateleira cheia da coisa errada e o MESMO beco sem saida que a prateleira
+vazia, e e pior, porque parece cheia.** A regua contava 20 e aprovava.
+
+O conserto nao inventa julgamento nenhum: ele CHAMA a regua que esta ilha ja
+tem — `teste-relevancia-do-anuncio.py`, com a familia declarada em
+`dados/consultas-de-produto.json` —, que e a mesma que decide o que entra nas
+paginas de produto. Duas reguas para o mesmo julgamento seriam duas a defender
+(20.7). A regra mora no esquema, em `escada_de_compra.regua_de_relevancia`,
+com o custo dela escrito la: o qualificador `adulto` e exigencia positiva, logo
+prateleira de veiculo certo que nao diga `adulto` perde o piso — o lado barato
+da assimetria da 30.8.
+
+E A PECA NAO E JULGADA, E ISSO SAI ESCRITO: as familias desta ilha sao de
+VEICULO, e aplicar uma delas a uma camara de ar RECUSARIA o produto certo
+(`camara`, `pneu`, `carregador` estao na lista `acessorio` das recusas). Peca
+fica com `regua_de_relevancia_aplicada: false` e o motivo no registro, e o
+portao a conta como NAO JULGADA — nunca aprovada em silencio.
 """
 import argparse
+import importlib.util
 import json
 import subprocess
 import sys
@@ -60,6 +95,67 @@ FABRICA = RAIZ.parent.parent                      # a raiz do repositorio
 API = FABRICA / "ferramentas" / "shopee-api.py"
 BUSCA_CRUA = "https://shopee.com.br/search?keyword=%s"
 SUB_ID_1 = "rodametria"
+REGUA = Path(__file__).resolve().parent / "teste-relevancia-do-anuncio.py"
+CONSULTAS = RAIZ / "dados" / "consultas-de-produto.json"
+
+# Quantas ofertas se pedem a loja por degrau. Fica numa constante com nome
+# porque desde 08/12/2026 o veredito do piso depende do que vem nessa janela, e
+# janela sem nome e numero digitado esperando para envelhecer: ela e GRAVADA em
+# `ofertas_pedidas_na_medicao`, do lado do numero que ela produziu.
+OFERTAS_PEDIDAS = 10
+
+
+def _regua():
+    """A regua de relevancia desta ilha, carregada do arquivo que a define.
+
+    Nenhuma copia: `julgar_declaracao` e a MESMA funcao que o
+    `coletar-por-consulta.py` chama para decidir o que entra nas paginas de
+    produto. Duas reguas para o mesmo julgamento seriam duas a defender (20.7).
+    """
+    espec = importlib.util.spec_from_file_location("relevancia_do_piso", str(REGUA))
+    mod = importlib.util.module_from_spec(espec)
+    espec.loader.exec_module(mod)
+    return mod
+
+
+def familias_declaradas():
+    """{id_da_consulta: familia}, lido do arquivo das consultas e nunca daqui."""
+    d = json.loads(CONSULTAS.read_text(encoding="utf-8"))
+    saida = {}
+    for c in (d.get("consultas") or []):
+        if c.get("familia"):
+            saida[c.get("id")] = c["familia"]
+    return saida
+
+
+def familia_do_registro(registro, entidade, escada, familias):
+    """(familia, motivo_quando_nao_ha). Falta de familia e RESPOSTA, nao silencio."""
+    bloco = escada.get("regua_de_relevancia")
+    if not bloco:
+        raise SystemExit("ERRO: `escada_de_compra.regua_de_relevancia` nao existe em "
+                         "dados/esquema-banco.json. A regra mora no ESQUEMA, nunca dentro "
+                         "desta regua — e sem ela o piso voltaria a ser contado sem ser lido.")
+    if entidade == "PECA":
+        return None, ("as familias desta ilha sao de VEICULO, e aplicar uma delas a uma peca "
+                      "RECUSARIA o produto certo: `camara`, `pneu` e `carregador` estao na lista "
+                      "`acessorio` das recusas da regua. Familia de PECA e bloco proprio, e a "
+                      "porta dela ja existe (`recusas_desligadas`, declarada na consulta).")
+    mapa = bloco["familia_por_tipo_comercial"]["valores"]
+    tipo = registro.get("tipo_comercial")
+    if tipo not in mapa:
+        raise SystemExit("ERRO: `tipo_comercial` %r nao esta em "
+                         "escada_de_compra.regua_de_relevancia.familia_por_tipo_comercial.valores. "
+                         "Tipo novo entra numa linha do esquema; aqui ele PARA a regua." % tipo)
+    id_consulta = mapa[tipo]
+    if id_consulta is None:
+        return None, ("`tipo_comercial` %r nao tem consulta declarada, logo nao tem familia a "
+                      "aplicar. O esquema o declara `null` de proposito." % tipo)
+    fam = familias.get(id_consulta)
+    if not fam:
+        raise SystemExit("ERRO: o esquema manda julgar `%s` pela familia da consulta %r, e essa "
+                         "consulta nao tem `familia` em dados/consultas-de-produto.json."
+                         % (tipo, id_consulta))
+    return fam, None
 
 
 # --------------------------------------------------------------- o banco e o esquema
@@ -162,11 +258,31 @@ def _api(args):
         return None, ["resposta da API nao e JSON"]
 
 
-def quantas_ofertas(chave):
-    dados, erro = _api(["busca", chave, "--quantos", "10"])
+def medir_chave(chave, familia, regua):
+    """Mede a chave na loja e JULGA o que ela devolveu.
+
+    Devolve (lidas, servem, titulos, erro). `servem` e None quando nao ha
+    familia a aplicar — e None nao e zero e nao e aprovacao: quem decide o que
+    fazer com ele e `trabalhar`, e o portao sem rede o conta como NAO JULGADO.
+    """
+    dados, erro = _api(["busca", chave, "--quantos", str(OFERTAS_PEDIDAS)])
     if erro:
-        return None, erro[0] if isinstance(erro, list) else str(erro)
-    return len(dados or []), None
+        return None, None, None, erro[0] if isinstance(erro, list) else str(erro)
+    ofertas = dados or []
+    titulos = []
+    servem = None if familia is None else 0
+    for o in ofertas:
+        t = (o.get("titulo") or "").strip()
+        linha = {"titulo": t}
+        if familia is not None:
+            serve, recusado_por, exigencia, _ = regua.julgar_declaracao(t, familia)
+            linha["serve"] = bool(serve)
+            linha["recusado_por"] = recusado_por
+            linha["exigencia_que_faltou"] = exigencia
+            if serve:
+                servem += 1
+        titulos.append(linha)
+    return len(ofertas), servem, titulos, None
 
 
 def encurtar(url):
@@ -180,63 +296,116 @@ def encurtar(url):
 
 
 # --------------------------------------------------------------- o trabalho
-def trabalhar(dados, gravar):
+def trabalhar(dados, gravar, so=None):
     escada = escada_do_esquema(dados["esquema-banco"])
+    regua = _regua()
+    familias = familias_declaradas()
     hoje = date.today().isoformat()
     relatorio = []
     for arquivo, entidade in (("veiculos", "VEICULO"), ("pecas", "PECA")):
         for r in dados[arquivo]["registros"]:
             if r.get("status") == "excluido_do_banco":
                 continue
-            linha = {"id": r["id"], "entidade": entidade, "degraus": []}
+            if so and r["id"] not in so:
+                continue
+            familia, sem_familia = familia_do_registro(r, entidade, escada, familias)
+            linha = {"id": r["id"], "entidade": entidade, "degraus": [],
+                     "familia_aplicada": familia is not None,
+                     "motivo_sem_familia": sem_familia}
             escolhida = None
             for nome, chave in candidatas(r, entidade, escada):
-                n, erro = quantas_ofertas(chave)
-                linha["degraus"].append({"degrau": nome, "chave": chave,
-                                         "ofertas": n, "erro": erro})
+                n, servem, titulos, erro = medir_chave(chave, familia, regua)
+                linha["degraus"].append({"degrau": nome, "chave": chave, "ofertas": n,
+                                         "servem": servem, "titulos": titulos, "erro": erro})
                 if erro:
                     linha["erro_de_rede"] = erro
                     break
-                if n:
-                    escolhida = (nome, chave, n)
+                # O DEGRAU SO VENCE SE A LOJA TIVER O PRODUTO, NAO SO ALGO.
+                # Com familia: `servem >= 1`. Sem familia a aplicar, o criterio
+                # volta a ser o antigo (`n >= 1`) e o registro sai marcado como
+                # NAO JULGADO — julgar sem regua seria pior que nao julgar, e
+                # aprovar em silencio e o que esta linha existe para impedir.
+                venceu = (servem or 0) >= 1 if familia is not None else bool(n)
+                if venceu:
+                    escolhida = (nome, chave, n, servem, titulos)
                     break
             linha["escolhida"] = escolhida
             af = r["afiliado"]
             if escolhida:
-                nome, chave, n = escolhida
+                nome, chave, n, servem, titulos = escolhida
                 crua = url_crua(chave)
-                curto, erro = encurtar(crua)
+                # O LINK NAO SE REGERA QUANDO A CHAVE E O DEGRAU NAO MUDARAM
+                # (08/12/2026). Antes desta linha toda passada de `--gravar`
+                # pedia um `generateShortLink` novo para a MESMA busca, e o teto
+                # semanal de geracao de link vai inteiro para a ilha em foco
+                # (1.2): gastar chamada para reescrever a mesma URL e gastar o
+                # teto da ilha que mais precisa dele. `encurtamento_tentado_em`
+                # fica com a data em que ele FOI tentado, que e a verdade — a
+                # distincao da 25.2-b e entre AUSENTE e tentado-e-falhou, e
+                # nenhuma das duas muda aqui.
+                ja_tem = (af.get("url_busca") and af.get("palavra_chave") == chave
+                          and af.get("degrau_da_palavra_chave") == nome)
+                if ja_tem:
+                    curto, erro = af["url_busca"], None
+                    linha["link_reaproveitado"] = True
+                else:
+                    curto, erro = encurtar(crua)
                 linha["encurtado"] = curto
                 linha["erro_do_encurtamento"] = erro
                 if gravar:
                     af["programa"] = "shopee"
-                    af["degrau"] = 4
-                    af["url"] = ""
-                    af["url_produto"] = None
-                    af["par_colhido_em"] = None
+                    # A FICHA NAO E DESTA REGUA, E ESTAS TRES LINHAS A APAGAVAM
+                    # (medido em 08/12/2026). Ate hoje esta regua escrevia
+                    # `degrau: 4`, `url: ""` e `url_produto: None` SEMPRE, porque
+                    # ela nasceu em 28/10 — antes do bloco 3d — num banco em que
+                    # ficha nenhuma existia, e nesse mundo as tres linhas eram
+                    # verdade. Rodada hoje sobre o `honeywhale-m2-max`, que e
+                    # degrau 1 com ficha casada em 08/12, ela apagou
+                    # `url_produto` e o `--conferir` do `coletar-oferta.py`
+                    # cobrou na mesma bancada: "imagem veio de uma oferta; sem
+                    # `url_produto` ela nao tem procedencia". O dono da ficha e
+                    # `coletar-oferta.py`; o dono do piso e este arquivo. Cada
+                    # regua escreve o que ela mediu, e so.
+                    if not af.get("url_produto"):
+                        af["degrau"] = 4
+                        af["url"] = ""
+                        af["url_produto"] = None
+                        af["par_colhido_em"] = None
                     af["url_busca_produto"] = crua
                     af["url_busca"] = curto
                     af["palavra_chave"] = chave
                     af["degrau_da_palavra_chave"] = nome
                     af["ofertas_na_medicao"] = n
+                    af["ofertas_pedidas_na_medicao"] = OFERTAS_PEDIDAS
+                    af["ofertas_que_servem"] = servem
+                    af["titulos_do_piso"] = titulos
+                    af["regua_de_relevancia_aplicada"] = familia is not None
+                    af["motivo_sem_regua_de_relevancia"] = sem_familia
                     af["medido_em"] = hoje
-                    af["encurtamento_tentado_em"] = hoje
+                    if not ja_tem:
+                        af["encurtamento_tentado_em"] = hoje
                     af["sub_id_1"] = SUB_ID_1
                     af["sub_id_2"] = None
-                    af["motivo_sem_url_produto"] = (
-                        "CAUSA: a escada da 25.1 parou no degrau 4 de proposito — escolher ficha de "
-                        "produto e casar oferta com registro, que e o casamento das cinco armadilhas da "
-                        "25.7 e e bloco proprio. || ULTIMA TENTATIVA: nenhuma em %s; nenhuma ficha foi "
-                        "escolhida por esta execucao." % hoje)
+                    if not af.get("url_produto"):
+                        af["motivo_sem_url_produto"] = (
+                            "CAUSA: a escada da 25.1 parou no degrau 4 de proposito — escolher ficha de "
+                            "produto e casar oferta com registro, que e o casamento das cinco armadilhas "
+                            "da 25.7 e e bloco proprio. || ULTIMA TENTATIVA: nenhuma em %s; nenhuma ficha "
+                            "foi escolhida por esta execucao." % hoje)
                     af["motivo_sem_url_busca"] = None
                     if curto:
                         r["status"] = "publicavel"
+                        julgamento = (
+                            ("%d delas SERVEM a familia pela regua de "
+                             "`ferramentas/teste-relevancia-do-anuncio.py`" % servem)
+                            if familia is not None else
+                            ("e a regua de relevancia NAO foi aplicada — %s" % sem_familia))
                         r["motivo_do_status"] = (
                             "`publicavel` pelo PISO da 25.2: a busca `%s` foi medida na Open API em %s e "
-                            "devolveu %d oferta(s) no degrau `%s`, e o encurtamento com `sub_id_1` foi "
+                            "devolveu %d oferta(s) no degrau `%s`, e %s; o encurtamento com `sub_id_1` foi "
                             "feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha "
                             "de produto (degrau 4), e o que ele publica e o que o banco declara dele — "
-                            "nada alem." % (chave, hoje, n, nome))
+                            "nada alem." % (chave, hoje, n, nome, julgamento))
                     else:
                         r["motivo_do_status"] = (
                             "`rascunho`: a palavra-chave existe e foi medida (`%s`, %d oferta(s) em %s), "
@@ -250,6 +419,20 @@ def trabalhar(dados, gravar):
                 if gravar:
                     por_que = linha.get("erro_de_rede")
                     af["encurtamento_tentado_em"] = None
+                    # O PISO PODE AGORA SER PERDIDO, E ANTES DE 08/12/2026 ELE SO
+                    # PODIA SER GANHO — por isso este bloco nao existia. Registro
+                    # que perde o piso tem de perder os CAMPOS do piso junto: o
+                    # proprio `conferir()` desta regua reprova "nao tem
+                    # `url_busca_produto` e tem `palavra_chave`" com a frase certa
+                    # ("sobra de passada velha lida como piso e pior que lacuna"),
+                    # e a casca leria o link velho e serviria o botao.
+                    for campo in ("url_busca", "url_busca_produto", "palavra_chave",
+                                  "degrau_da_palavra_chave", "ofertas_na_medicao",
+                                  "ofertas_pedidas_na_medicao", "ofertas_que_servem",
+                                  "titulos_do_piso", "medido_em"):
+                        af[campo] = None
+                    af["regua_de_relevancia_aplicada"] = familia is not None
+                    af["motivo_sem_regua_de_relevancia"] = sem_familia
                     if por_que:
                         af["motivo_sem_url_busca"] = (
                             "CAUSA: a medicao da palavra-chave nao chegou a loja. || ULTIMA TENTATIVA: "
@@ -261,15 +444,38 @@ def trabalhar(dados, gravar):
                             "daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a "
                             "fonte declarou. || ULTIMA TENTATIVA: %s." % hoje)
                     else:
-                        tent = "; ".join("%s=%s (%s oferta(s))" % (d["degrau"], d["chave"], d["ofertas"])
-                                         for d in linha["degraus"])
+                        tent = "; ".join(
+                            "%s=%s (%s oferta(s), %s servem)"
+                            % (d["degrau"], d["chave"], d["ofertas"],
+                               "regua nao aplicada" if d["servem"] is None else d["servem"])
+                            for d in linha["degraus"])
+                        causas = {}
+                        for d in linha["degraus"]:
+                            for t in (d.get("titulos") or []):
+                                if t.get("serve") is False:
+                                    causas[t["recusado_por"]] = causas.get(t["recusado_por"], 0) + 1
+                        amostra = "; ".join(
+                            "%r (%s)" % (t["titulo"][:70], t.get("recusado_por"))
+                            for d in linha["degraus"] for t in (d.get("titulos") or [])[:2])
                         af["motivo_sem_url_busca"] = (
-                            "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta na "
-                            "loja — busca com zero resultado e o beco sem saida que o piso existe para "
-                            "impedir. Degraus medidos: %s. || ULTIMA TENTATIVA: %s." % (tent, hoje))
+                            "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta QUE "
+                            "SERVE a familia deste registro — prateleira cheia da coisa errada e o mesmo "
+                            "beco sem saida que a prateleira vazia, e e pior, porque parece cheia "
+                            "(escada_de_compra.regua_de_relevancia do esquema). Degraus medidos: %s. "
+                            "Recusas por causa: %s. Amostra do que a loja devolveu: %s. "
+                            "|| ULTIMA TENTATIVA: %s."
+                            % (tent, causas or "nenhuma", amostra or "nenhum titulo", hoje))
+                    antes = r.get("status")
+                    r["status"] = "rascunho"
                     r["motivo_do_status"] = (
                         "`rascunho` por falta de PISO (25.2), e a causa esta em "
-                        "`afiliado.motivo_sem_url_busca`, medida em %s e nao suposta." % hoje)
+                        "`afiliado.motivo_sem_url_busca`, medida em %s e nao suposta.%s" % (
+                            hoje,
+                            (" REBAIXADO de `publicavel` nesta passada: nao existe item publicavel "
+                             "sem piso (25.2), e o piso deste registro era uma prateleira de "
+                             "acessorio que a regra antiga aprovava por CONTAGEM.")
+                            if antes == "publicavel" else ""))
+                    linha["rebaixado_de"] = antes
             relatorio.append(linha)
     return relatorio
 
@@ -337,6 +543,8 @@ def main():
     p = argparse.ArgumentParser(add_help=True)
     p.add_argument("--gravar", action="store_true")
     p.add_argument("--conferir", action="store_true")
+    p.add_argument("--so", action="append", metavar="ID",
+                   help="mede so estes registros (pode repetir). O resto do banco nao e tocado.")
     a = p.parse_args()
     dados = carregar()
 
@@ -350,18 +558,30 @@ def main():
         print("APROVADO" if not falhas else "REPROVADO")
         return 1 if falhas else 0
 
-    rel = trabalhar(dados, a.gravar)
+    if a.so:
+        existentes = {r["id"] for arq in ("veiculos", "pecas") for r in dados[arq]["registros"]}
+        faltam = [x for x in a.so if x not in existentes]
+        if faltam:
+            raise SystemExit("ERRO: id(s) que o banco nao tem: %s" % ", ".join(faltam))
+    rel = trabalhar(dados, a.gravar, so=set(a.so) if a.so else None)
     com, sem = [], []
     for l in rel:
         (com if l["escolhida"] else sem).append(l)
     for l in rel:
         if l["escolhida"]:
-            nome, chave, n = l["escolhida"]
-            print("PISO  %-34s %-18s %-55s %3d oferta(s)  %s"
-                  % (l["id"], nome, chave, n, l.get("encurtado") or l.get("erro_do_encurtamento")))
+            nome, chave, n, servem, _t = l["escolhida"]
+            print("PISO  %-34s %-18s %-45s %3d oferta(s) / %s servem  %s"
+                  % (l["id"], nome, chave, n,
+                     "regua NAO aplicada" if servem is None else servem,
+                     ("%s%s" % (l.get("encurtado") or l.get("erro_do_encurtamento"),
+                                "  [link reaproveitado]" if l.get("link_reaproveitado") else ""))))
         else:
-            tent = ", ".join("%s(%s)" % (d["degrau"], d["ofertas"]) for d in l["degraus"]) or "nenhum degrau composto"
-            print("-     %-34s %s" % (l["id"], tent))
+            tent = ", ".join(
+                "%s(%s lidas/%s servem)" % (d["degrau"], d["ofertas"],
+                                             "n/a" if d["servem"] is None else d["servem"])
+                for d in l["degraus"]) or "nenhum degrau composto"
+            print("-     %-34s %s%s" % (l["id"], tent,
+                                        "  [REBAIXADO de publicavel]" if l.get("rebaixado_de") == "publicavel" else ""))
     print("")
     print("%d com piso, %d sem, de %d registro(s)." % (len(com), len(sem), len(rel)))
     if a.gravar:

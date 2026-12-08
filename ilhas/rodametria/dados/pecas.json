@@ -3,7 +3,7 @@
  "ilha": "rodametria",
  "bloco": "3",
  "esquema": "dados/esquema-banco.json",
- "versao_esquema": 6,
+ "versao_esquema": 7,
  "gerado_em": "2026-10-28",
  "publicar": false,
  "nota": "As TRES pecas que a Bussola mediu COM VENDA no painel da Shopee em 27/10/2026. Nenhuma rede foi tocada para montar este arquivo. As outras pecas da lista do bloco 3 do PROMPT.md (pneu, carregador por tensao, bateria por V/Ah, cadeado) nao tem registro porque nao tem coleta — arquivo com tipo vazio e diferente de tipo que nao existe, e o esquema ja declara a chave de encaixe de cada um deles, esperando dado.",
@@ -22,7 +22,7 @@
     "observacao": "A medida E o nome do produto, e e por isso que ela entra de fonte nivel 6: a excecao declarada em `niveis_minimos_por_campo.medida_no_proprio_titulo_e_excecao_declarada`. O que continua fora, em qualquer nivel, e medida deduzida da foto ou da frase 'serve em patinete adulto'."
    },
    "status": "publicavel",
-   "motivo_do_status": "`publicavel` pelo PISO da 25.2: a busca `Kenda camara de ar 16 x 3.0` foi medida na Open API em 2026-10-28 e devolveu 10 oferta(s) no degrau `marca_termo_medida`, e o encurtamento com `sub_id_1` foi feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha de produto (degrau 4), e o que ele publica e o que o banco declara dele — nada alem.",
+   "motivo_do_status": "`publicavel` pelo PISO da 25.2: a busca `Kenda camara de ar 16 x 3.0` foi medida na Open API em 2026-12-08 e devolveu 10 oferta(s) no degrau `marca_termo_medida`, e e a regua de relevancia NAO foi aplicada — as familias desta ilha sao de VEICULO, e aplicar uma delas a uma peca RECUSARIA o produto certo: `camara`, `pneu` e `carregador` estao na lista `acessorio` das recusas da regua. Familia de PECA e bloco proprio, e a porta dela ja existe (`recusas_desligadas`, declarada na consulta).; o encurtamento com `sub_id_1` foi feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha de produto (degrau 4), e o que ele publica e o que o banco declara dele — nada alem.",
    "divergencias": [],
    "afirmacao_do_vendedor": [],
    "cotacoes": [
@@ -47,13 +47,49 @@
     "encurtamento_tentado_em": "2026-10-28",
     "sub_id_1": "rodametria",
     "sub_id_2": null,
-    "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `bico`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher bico e trabalho de coleta, nao de casamento.",
+    "motivo_sem_url_produto": "CAUSA: a escada da 25.1 parou no degrau 4 de proposito — escolher ficha de produto e casar oferta com registro, que e o casamento das cinco armadilhas da 25.7 e e bloco proprio. || ULTIMA TENTATIVA: nenhuma em 2026-12-08; nenhuma ficha foi escolhida por esta execucao.",
     "motivo_sem_url_busca": null,
     "palavra_chave": "Kenda camara de ar 16 x 3.0",
     "degrau_da_palavra_chave": "marca_termo_medida",
     "ofertas_na_medicao": 10,
-    "medido_em": "2026-10-28",
-    "intestavel": false
+    "medido_em": "2026-12-08",
+    "intestavel": false,
+    "ofertas_pedidas_na_medicao": 10,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": [
+     {
+      "titulo": "Câmara Ar Bicicleta Elétrica 16 X 3.0 E-bike Kenda Bico Torto Curvo"
+     },
+     {
+      "titulo": "Câmara Ar Bicicleta Elétrica 16 X 3.0 E-bike Kenda Bico Grosso"
+     },
+     {
+      "titulo": "01 Câmara Ar Bicicleta Elétrica 16 X 3.0 E-bike Kenda Bico Torto Curvo"
+     },
+     {
+      "titulo": "Câmara 16 X 3.0 Bico Curvo E-Bike Bicicleta Scooter Moto Elétrica Kenda Oferta"
+     },
+     {
+      "titulo": "Câmara Ar Bicicleta Elétrica 16 X 3.0 E-bike Kenda Bico Curvo"
+     },
+     {
+      "titulo": "01 Pneu 16 x 2.50 Kenda + 01 Câmara 16 x 3.0 Kenda Bico Curvo E-Bike"
+     },
+     {
+      "titulo": "01 Câmara Ar Bicicleta Elétrica 16 X 3.0 E-bike Kenda Bico Torto Curvo"
+     },
+     {
+      "titulo": "2 Câmaras De Ar Aro Kenda 16 X 3.0 E-bike Bico Grosso 33mm"
+     },
+     {
+      "titulo": "Câmara De Ar Kenda Aro 16 X 3.0 E-bike Bico Grosso 33mm"
+     },
+     {
+      "titulo": "01 Câmara Ar Bicicleta Elétrica 16 X 3.0 E-bike Kenda"
+     }
+    ],
+    "regua_de_relevancia_aplicada": false,
+    "motivo_sem_regua_de_relevancia": "as familias desta ilha sao de VEICULO, e aplicar uma delas a uma peca RECUSARIA o produto certo: `camara`, `pneu` e `carregador` estao na lista `acessorio` das recusas da regua. Familia de PECA e bloco proprio, e a porta dela ja existe (`recusas_desligadas`, declarada na consulta)."
    },
    "imagem": null,
    "fontes": {
@@ -187,6 +223,6 @@
    }
   }
  ],
- "piso_de_compra_colhido_em": "2026-10-28",
+ "piso_de_compra_colhido_em": "2026-12-08",
  "casamento_de_oferta_colhido_em": "2026-12-08T13:24Z"
 }

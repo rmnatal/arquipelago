@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 201,
+  "revisao": 202,
   "atualizado_em": "2026-12-08",
   "estado": "nascendo",
   "desembarque": {
@@ -132,7 +132,7 @@
       "arquivo": "dados/f2-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "d89350edd370c529d21b5d0d9a56950f121ee8f2c5fbb8d5f034496fbad646ec",
+      "sha256": "06b431a1d40c60571f823a895c325ab973215c0f6681236464c1c613b92d186b",
       "mudou_em": "2026-12-08",
       "descricao": "O que a F2 serve: campos, moldes de frase, fatores de relevo, resposta de exemplo pre-renderizada, tabela e prestacao de contas."
     },
@@ -150,7 +150,7 @@
       "arquivo": "dados/veiculos.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "ca9185f507db021356f02bb1b9d4e55c02c33e433fdc7d789e9d6042abf410aa",
+      "sha256": "781f068982e47b8785755ff3f835a17806859244a400cdf848287d896bab0f24",
       "mudou_em": "2026-12-08",
       "descricao": "Banco de veiculos. A F2 conta a prestacao de contas dele."
     },
@@ -159,7 +159,7 @@
       "arquivo": "dados/pecas.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "d9711164f345000f56b77a60109791d8988c16b1e4822211b054915bf521b9df",
+      "sha256": "16b0b0b49d3e65f147804e4d4147f0a8352dc816a014330a070553018df70ef8",
       "mudou_em": "2026-12-08",
       "descricao": "Banco de pecas."
     },
@@ -168,8 +168,8 @@
       "arquivo": "dados/esquema-banco.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "c1118a71e9a5139cd91254a435eb8418c2083e3089c533ae15718beefcf80169",
-      "mudou_em": "2026-11-25",
+      "sha256": "a3392c8014b08a08e78cf68ac9b543fcaad3c860253ba8cd65db450318dbe1a6",
+      "mudou_em": "2026-12-08",
       "descricao": "O contrato do banco, versao 2."
     },
     {

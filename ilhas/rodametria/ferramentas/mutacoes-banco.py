@@ -20,6 +20,7 @@ Esta bateria tem quatro familias:
   reprovar. Sem isto, uma bateria quebrada diz 0 falha(s) e ninguem sabe.
 """
 import copy
+import re
 import json
 import sys
 import importlib.util
@@ -590,18 +591,57 @@ def _(d):
 # AS QUEBRAS DO `nota` RECONTADO (item 5 do despacho de 06/11/2026). Elas sao
 # TRES porque o portao tem tres pontas, e cada uma e um jeito diferente de o campo
 # voltar a mentir: a contagem errada, o nome que falta e o bloco inteiro apagado.
-@caso("o `nota` afirma que NENHUM registro tem saida de compra, e quatro tem",
-      "o `nota` recontado nao diz '4 deles JA tem saida de compra'")
+# AS CINCO QUEBRAS ABAIXO FORAM REANCORADAS EM 08/12/2026, E A CAUSA E A LICAO
+# QUE ESTA ILHA JA TINHA ESCRITO EM OUTRO LUGAR: elas eram cirurgia de TEXTO
+# sobre o `nota` do banco de HOJE — `.replace("4 deles JA tem saida de compra",
+# ...)`, `.replace(", ls-sport-scooter-1000w", "")` —, com o numero 4 e os nomes
+# dos quatro publicaveis de 29/10 escritos dentro da mutacao. Quando o conserto
+# do piso de 08/12/2026 rebaixou tres registros, o banco passou a UM publicavel,
+# os `.replace` deixaram de achar o que trocar e as mutacoes viraram NO-OP: o
+# mundo saia intacto, o validador o aprovava, e a bateria relatava "o validador
+# APROVOU o banco estragado" para cinco mundos que ela NAO tinha estragado.
+# Ela falhou ALTO, o que e o certo; mas o que ela mediu nao era o validador.
+#
+# A REGRA, e e a 32.5-b na forma dela aqui: mutacao que precisa de um mundo com
+# N publicaveis CONSTROI esse mundo em vez de o herdar do banco de hoje, e o
+# trecho esperado nao carrega numero que o banco pode mover. `registro_publicavel`
+# ja existia para isso; as quebras do `nota` eram as unicas que nao o usavam.
+def mundo_com_mais_tres_publicaveis(d):
+    """Acrescenta TRES publicaveis com saida de compra e reconta o `nota` deles.
+
+    `registro_publicavel` ja APPENDA o registro que devolve (id `caso-publicavel`),
+    entao ele e chamado UMA vez e os outros dois saem de copia dele com id proprio
+    — chama-lo tres vezes criaria tres `caso-publicavel` e o validador reprovaria
+    por `id` repetido antes de chegar ao `nota`, que e o que esta quebra mede.
+    """
+    base_r = registro_publicavel(d)
+    for n in (1, 2):
+        r = copy.deepcopy(base_r)
+        r["id"] = "caso-publicavel-%d" % n
+        d["veiculos"]["registros"].append(r)
+    return nota_consistente(d)
+
+
+@caso("o `nota` afirma que tres tem",
+      "deles JA tem saida de compra")
 def _(d):
-    d["veiculos"]["nota"] = d["veiculos"]["nota"].replace(
-        "4 deles JA tem saida de compra", "nenhum deles tem saida de compra")
+    d = mundo_com_mais_tres_publicaveis(d)
+    d["veiculos"]["nota"] = re.sub(r"\d+ deles JA tem saida de compra",
+                                  "nenhum deles tem saida de compra",
+                                  d["veiculos"]["nota"])
     return d
 
 
 @caso("o `nota` recontado deixa de NOMEAR um registro que tem saida de compra",
-      "nao nomeia `ls-sport-scooter-1000w`")
+      "nao nomeia `caso-publicavel-2`")
 def _(d):
-    d["veiculos"]["nota"] = d["veiculos"]["nota"].replace(", ls-sport-scooter-1000w", "")
+    d = mundo_com_mais_tres_publicaveis(d)
+    # O NOME SAI DAS DUAS CLAUSULAS, e isso e exigencia da forma do portao e nao
+    # descuido: ele cobra o nome com `ident not in bloco` sobre o BLOCO INTEIRO,
+    # entao nome removido de uma clausula so continua presente pela outra e a
+    # quebra nao morde. (A versao de 06/11 desta mutacao fazia o certo sem dizer
+    # por que: um `.replace` sem `count`, que apaga as duas.)
+    d["veiculos"]["nota"] = d["veiculos"]["nota"].replace(", caso-publicavel-2", "")
     return d
 
 
@@ -632,36 +672,43 @@ def _(d):
     return nota_consistente(d)
 
 
-@caso("o `nota` afirma que NENHUM registro esta publicavel, e quatro estao",
-      "a clausula de publicaveis do `nota` recontado nao e '4 dos 17 registros estao")
+@caso("o `nota` afirma que NENHUM registro esta publicavel, e tres estao",
+      "a clausula de publicaveis do `nota` recontado nao e")
 def _(d):
-    # A FRASE EXATA que esteve no ar de 06/11 a 09/11, letra por letra.
-    d["veiculos"]["nota"] = d["veiculos"]["nota"].replace(
-        "4 dos 17 registros estao `publicavel` (honeywhale-m2-max, sousa-bike-aro-24, "
-        "x13-chopper-1000w, ls-sport-scooter-1000w)",
-        "NENHUM dos 17 registros esta `publicavel`")
+    # A MESMA CLASSE de frase que esteve no ar de 06/11 a 09/11 — a contagem
+    # trocada por "NENHUM" —, agora sobre um mundo construido aqui.
+    d = mundo_com_mais_tres_publicaveis(d)
+    d["veiculos"]["nota"] = re.sub(
+        r"\d+ dos \d+ registros estao `publicavel` \([^)]*\)",
+        "NENHUM dos 17 registros esta `publicavel`",
+        d["veiculos"]["nota"], count=1)
     return d
 
 
 @caso("o `nota` recontado deixa de NOMEAR um registro que esta publicavel",
-      "a clausula de publicaveis do `nota` recontado nao e '4 dos 17 registros estao")
+      "a clausula de publicaveis do `nota` recontado nao e")
 def _(d):
     # So a PRIMEIRA ocorrencia: a clausula de publicaveis. A segunda, da saida de
     # compra, fica intacta de proposito — se o portao cobrasse as duas de uma vez,
     # esta quebra nao provaria QUAL clausula morde.
+    d = mundo_com_mais_tres_publicaveis(d)
     d["veiculos"]["nota"] = d["veiculos"]["nota"].replace(
-        ", x13-chopper-1000w", "", 1)
+        ", caso-publicavel-1", "", 1)
     return d
 
 
 @caso("um registro SAI de `publicavel` e o `nota` nao foi reespelhado",
-      "a clausula de publicaveis do `nota` recontado nao e '3 dos 17 registros estao")
+      "a clausula de publicaveis do `nota` recontado nao e")
 def _(d):
     # O envelhecimento de verdade: o banco anda e a frase fica. Sem nota_consistente
-    # de proposito — e exatamente o mundo que o espelho conserta e o portao acusa.
-    r = v(d, "sousa-bike-aro-24")
-    r["status"] = "rascunho"
-    r["motivo_do_status"] = "mundo fabricado pela bateria de mutacao"
+    # DEPOIS da quebra, de proposito — e exatamente o mundo que o espelho conserta
+    # e o portao acusa. O registro que sai e escolhido NO MUNDO, nunca por id
+    # digitado: id digitado aqui foi o que fez estas cinco quebras morrerem em
+    # 08/12/2026, quando o banco de verdade andou.
+    d = mundo_com_mais_tres_publicaveis(d)
+    alvo = [r for r in d["veiculos"]["registros"] if r.get("status") == "publicavel"][-1]
+    alvo["status"] = "rascunho"
+    alvo["motivo_do_status"] = "mundo fabricado pela bateria de mutacao"
     return d
 
 

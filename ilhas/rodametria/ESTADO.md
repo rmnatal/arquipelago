@@ -60,7 +60,9 @@ ultima_execucao: 2026-12-08T16:24Z   # A PAGINA MAIS FORTE DA ILHA SE RECUSAVA,
                          # ACHADO e nunca como silencio.
                          # Bancada 78 sem rede e 88 com rede e com o ar, 0 falha nas duas — e
                          # ESTA PASSADA NAO FECHOU ENTRE AS DUAS METADES.
-executando_desde: 2026-12-08T19:18Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
+executando_desde: 2026-12-08T19:45Z   # RESERVA RENOVADA no commit do trabalho pela
+                         # 1.1, porque o bloco passou de 40 minutos. Aberta as 19h18Z
+                         # (passo 5 da secao 1),
                          # aberta as 19h18Z depois da rede conferida em TRES passadas e NAO
                          # herdada do campo `rede` abaixo (20.2: bloqueio e abertura herdados se
                          # reteste). Ilha escolhida pela 1.2: `foco.md` nomeia a rodametria, logo

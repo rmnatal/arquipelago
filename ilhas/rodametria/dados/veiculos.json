@@ -3,10 +3,10 @@
  "ilha": "rodametria",
  "bloco": "3",
  "esquema": "dados/esquema-banco.json",
- "versao_esquema": 6,
+ "versao_esquema": 7,
  "gerado_em": "2026-10-28",
  "publicar": false,
- "nota": "PRIMEIRA LEVA, montada SO do que ja estava colhido no repositorio em 28/10/2026: dados/corpus-buscas.md (bloco 1), a tabela 1.6 de dados/especificacao-calculadoras.md (bloco 2) e a secao (c) de bussola/dossies/rodametria/DOSSIE.md (Bussola, 27/10/2026). Nenhuma rede foi tocada para montar este arquivo e nenhum numero foi digitado de cabeca. SAIDA DE COMPRA E PUBLICAVEIS, RECONTADOS POR ferramentas/derivar-banco.py e conferidos por ferramentas/validar-banco.py: 4 dos 17 registros estao `publicavel` (honeywhale-m2-max, sousa-bike-aro-24, x13-chopper-1000w, ls-sport-scooter-1000w), e 4 deles JA tem saida de compra (honeywhale-m2-max, sousa-bike-aro-24, x13-chopper-1000w, ls-sport-scooter-1000w), entao a falta de piso da 25.2 nao e mais a causa de todos. Numero de prosa digitado a mao envelhece calado, e este envelheceu uma vez.",
+ "nota": "PRIMEIRA LEVA, montada SO do que ja estava colhido no repositorio em 28/10/2026: dados/corpus-buscas.md (bloco 1), a tabela 1.6 de dados/especificacao-calculadoras.md (bloco 2) e a secao (c) de bussola/dossies/rodametria/DOSSIE.md (Bussola, 27/10/2026). Nenhuma rede foi tocada para montar este arquivo e nenhum numero foi digitado de cabeca. SAIDA DE COMPRA E PUBLICAVEIS, RECONTADOS POR ferramentas/derivar-banco.py e conferidos por ferramentas/validar-banco.py: 1 dos 17 registros estao `publicavel` (honeywhale-m2-max), e 1 deles JA tem saida de compra (honeywhale-m2-max), entao a falta de piso da 25.2 nao e mais a causa de todos. Numero de prosa digitado a mao envelhece calado, e este envelheceu uma vez.",
  "registros": [
   {
    "id": "honeywhale-m2-max",
@@ -72,7 +72,7 @@
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
    "status": "publicavel",
-   "motivo_do_status": "`publicavel` pelo PISO da 25.2: a busca `Honeywhale M2 MAX patinete eletrico` foi medida na Open API em 2026-10-28 e devolveu 10 oferta(s) no degrau `marca_modelo_termo`, e o encurtamento com `sub_id_1` foi feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha de produto (degrau 4), e o que ele publica e o que o banco declara dele — nada alem.",
+   "motivo_do_status": "`publicavel` pelo PISO da 25.2: a busca `Honeywhale M2 MAX patinete eletrico` foi medida na Open API em 2026-12-08 e devolveu 10 oferta(s) no degrau `marca_modelo_termo`, e 4 delas SERVEM a familia pela regua de `ferramentas/teste-relevancia-do-anuncio.py`; o encurtamento com `sub_id_1` foi feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha de produto (degrau 4), e o que ele publica e o que o banco declara dele — nada alem.",
    "divergencias": [],
    "afirmacao_do_vendedor": [],
    "alteracao_pos_compra": [],
@@ -143,7 +143,7 @@
     "palavra_chave": "Honeywhale M2 MAX patinete eletrico",
     "degrau_da_palavra_chave": "marca_modelo_termo",
     "ofertas_na_medicao": 10,
-    "medido_em": "2026-10-28",
+    "medido_em": "2026-12-08",
     "degrau_como_foi_medido": "o nome da loja (`HONEYWHALE BRASIL`) carrega a marca `Honeywhale` do registro. `tipo_de_loja` da API veio [1] e NAO foi usado para decidir isto.",
     "item_id": 20299836765,
     "shop_id": 1461936230,
@@ -186,7 +186,73 @@
       "motivo": "o titulo nomeia `M2 MAX` mais de uma vez: e anuncio que ENUMERA a serie, e no maximo um dos modelos enumerados e este registro — nao ha como dizer qual, entao caem todos (25.7(5))"
      }
     ],
-    "intestavel": false
+    "intestavel": false,
+    "ofertas_pedidas_na_medicao": 10,
+    "ofertas_que_servem": 4,
+    "titulos_do_piso": [
+     {
+      "titulo": "M2 MAX-B HONEYWHALE 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
+      "serve": false,
+      "recusado_por": "sem_qualificador",
+      "exigencia_que_faltou": "adulto ou adultos"
+     },
+     {
+      "titulo": "HONEYWHALE M2 MAX-B 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
+      "serve": false,
+      "recusado_por": "sem_qualificador",
+      "exigencia_que_faltou": "adulto ou adultos"
+     },
+     {
+      "titulo": "HONEYWHALE M2 Pro,M2 MAX,M2 MAX-B modelos da série Patinete Elétrico Scooter, 32KM/H, 22-32KM Autonomia,App Bluetooth",
+      "serve": false,
+      "recusado_por": "sem_qualificador",
+      "exigencia_que_faltou": "adulto ou adultos"
+     },
+     {
+      "titulo": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
+      "serve": true,
+      "recusado_por": null,
+      "exigencia_que_faltou": null
+     },
+     {
+      "titulo": "HONEYWHALE M2 MAX-B 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
+      "serve": false,
+      "recusado_por": "sem_qualificador",
+      "exigencia_que_faltou": "adulto ou adultos"
+     },
+     {
+      "titulo": "Honeywhale M2 Max-b Patinete Elétrico Adulto, 500w Scooter Elétrica, 32 Km/h Velocidade Máxima",
+      "serve": true,
+      "recusado_por": null,
+      "exigencia_que_faltou": null
+     },
+     {
+      "titulo": "HONEYWHALE M2 MAX-B 500W Patinete Eletrico Scooter, 32KM Autonomia, Velocidade Máxima de 32 KM/H",
+      "serve": false,
+      "recusado_por": "sem_qualificador",
+      "exigencia_que_faltou": "adulto ou adultos"
+     },
+     {
+      "titulo": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
+      "serve": true,
+      "recusado_por": null,
+      "exigencia_que_faltou": null
+     },
+     {
+      "titulo": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
+      "serve": true,
+      "recusado_por": null,
+      "exigencia_que_faltou": null
+     },
+     {
+      "titulo": "HONEYWHALE M2 Pro,M2 MAX,M2 MAX-B modelos da série Patinete Elétrico Scooter, 32KM/H, 22-32KM Autonomia,App Bluetooth",
+      "serve": false,
+      "recusado_por": "sem_qualificador",
+      "exigencia_que_faltou": "adulto ou adultos"
+     }
+    ],
+    "regua_de_relevancia_aplicada": true,
+    "motivo_sem_regua_de_relevancia": null
    },
    "imagem": {
     "url": "https://cf.shopee.com.br/file/br-11134207-7r98o-matq46pbf1mh94",
@@ -590,8 +656,8 @@
    },
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `potencia_nominal_ausente`: a ficha nao declara a potencia NOMINAL, e watt sem rotulo nao classifica — ele fica em `potencia_declarada_sem_rotulo_w`, que e campo de prestacao de contas e nao de regra. Falta declarado neste registro: `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
-   "status": "publicavel",
-   "motivo_do_status": "`publicavel` pelo PISO da 25.2: a busca `Sousa Bike bicicleta eletrica` foi medida na Open API em 2026-10-28 e devolveu 10 oferta(s) no degrau `marca_termo`, e o encurtamento com `sub_id_1` foi feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha de produto (degrau 4), e o que ele publica e o que o banco declara dele — nada alem.",
+   "status": "rascunho",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-08 e nao suposta. REBAIXADO de `publicavel` nesta passada: nao existe item publicavel sem piso (25.2), e o piso deste registro era uma prateleira de acessorio que a regra antiga aprovava por CONTAGEM.",
    "divergencias": [],
    "afirmacao_do_vendedor": [],
    "alteracao_pos_compra": [],
@@ -602,18 +668,23 @@
     "url": "",
     "url_produto": null,
     "par_colhido_em": null,
-    "url_busca": "https://s.shopee.com.br/8AXDxjjLCo",
-    "url_busca_produto": "https://shopee.com.br/search?keyword=Sousa%20Bike%20bicicleta%20eletrica",
-    "encurtamento_tentado_em": "2026-10-28",
+    "url_busca": null,
+    "url_busca_produto": null,
+    "encurtamento_tentado_em": null,
     "sub_id_1": "rodametria",
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": null,
-    "palavra_chave": "Sousa Bike bicicleta eletrica",
-    "degrau_da_palavra_chave": "marca_termo",
-    "ofertas_na_medicao": 10,
-    "medido_em": "2026-10-28",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta QUE SERVE a familia deste registro — prateleira cheia da coisa errada e o mesmo beco sem saida que a prateleira vazia, e e pior, porque parece cheia (escada_de_compra.regua_de_relevancia do esquema). Degraus medidos: marca_termo=Sousa Bike bicicleta eletrica (10 oferta(s), 0 servem). Recusas por causa: {'sem_qualificador': 10}. Amostra do que a loja devolveu: 'Conector Para Carregador Bicicleta Elétrica Sousa Bike 350w' (sem_qualificador); 'Apoio Do Pé Para Bicicleta Elétrica Sousa Bike' (sem_qualificador). || ULTIMA TENTATIVA: 2026-12-08.",
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "medido_em": null,
+    "intestavel": false,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "regua_de_relevancia_aplicada": true,
+    "motivo_sem_regua_de_relevancia": null
    },
    "imagem": null,
    "fontes": {
@@ -1674,8 +1745,8 @@
    },
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
-   "status": "publicavel",
-   "motivo_do_status": "`publicavel` pelo PISO da 25.2: a busca `X13 scooter eletrica` foi medida na Open API em 2026-10-28 e devolveu 10 oferta(s) no degrau `modelo_termo`, e o encurtamento com `sub_id_1` foi feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha de produto (degrau 4), e o que ele publica e o que o banco declara dele — nada alem.",
+   "status": "rascunho",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-08 e nao suposta. REBAIXADO de `publicavel` nesta passada: nao existe item publicavel sem piso (25.2), e o piso deste registro era uma prateleira de acessorio que a regra antiga aprovava por CONTAGEM.",
    "divergencias": [],
    "afirmacao_do_vendedor": [
     {
@@ -1704,18 +1775,23 @@
     "url": "",
     "url_produto": null,
     "par_colhido_em": null,
-    "url_busca": "https://s.shopee.com.br/3B8Y0YBAvV",
-    "url_busca_produto": "https://shopee.com.br/search?keyword=X13%20scooter%20eletrica",
-    "encurtamento_tentado_em": "2026-10-28",
+    "url_busca": null,
+    "url_busca_produto": null,
+    "encurtamento_tentado_em": null,
     "sub_id_1": "rodametria",
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher marca e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": null,
-    "palavra_chave": "X13 scooter eletrica",
-    "degrau_da_palavra_chave": "modelo_termo",
-    "ofertas_na_medicao": 10,
-    "medido_em": "2026-10-28",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta QUE SERVE a familia deste registro — prateleira cheia da coisa errada e o mesmo beco sem saida que a prateleira vazia, e e pior, porque parece cheia (escada_de_compra.regua_de_relevancia do esquema). Degraus medidos: modelo_termo=X13 scooter eletrica (10 oferta(s), 0 servem). Recusas por causa: {'sem_qualificador': 8, 'fora_da_familia': 2}. Amostra do que a loja devolveu: 'Capa Couro Cobrir Scooter Elétrica Citycoco X10 X11 X12 X13 Impermeáve' (sem_qualificador); 'Capa Cobrir Anti Risco Impermeável Scooter Elétrica 1000 e 2000E 3000 ' (sem_qualificador). || ULTIMA TENTATIVA: 2026-12-08.",
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "medido_em": null,
+    "intestavel": false,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "regua_de_relevancia_aplicada": true,
+    "motivo_sem_regua_de_relevancia": null
    },
    "imagem": null,
    "fontes": {
@@ -1793,8 +1869,8 @@
    },
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
-   "status": "publicavel",
-   "motivo_do_status": "`publicavel` pelo PISO da 25.2: a busca `LS Sport scooter eletrica` foi medida na Open API em 2026-10-28 e devolveu 2 oferta(s) no degrau `marca_termo`, e o encurtamento com `sub_id_1` foi feito na mesma passada (25.2-b). O que este registro ainda NAO tem e ficha de produto (degrau 4), e o que ele publica e o que o banco declara dele — nada alem.",
+   "status": "rascunho",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-08 e nao suposta. REBAIXADO de `publicavel` nesta passada: nao existe item publicavel sem piso (25.2), e o piso deste registro era uma prateleira de acessorio que a regra antiga aprovava por CONTAGEM.",
    "divergencias": [],
    "afirmacao_do_vendedor": [],
    "alteracao_pos_compra": [],
@@ -1815,18 +1891,23 @@
     "url": "",
     "url_produto": null,
     "par_colhido_em": null,
-    "url_busca": "https://s.shopee.com.br/AUv8k1nNmv",
-    "url_busca_produto": "https://shopee.com.br/search?keyword=LS%20Sport%20scooter%20eletrica",
-    "encurtamento_tentado_em": "2026-10-28",
+    "url_busca": null,
+    "url_busca_produto": null,
+    "encurtamento_tentado_em": null,
     "sub_id_1": "rodametria",
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": null,
-    "palavra_chave": "LS Sport scooter eletrica",
-    "degrau_da_palavra_chave": "marca_termo",
-    "ofertas_na_medicao": 2,
-    "medido_em": "2026-10-28",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: a escada inteira foi percorrida e NENHUM degrau devolveu oferta QUE SERVE a familia deste registro — prateleira cheia da coisa errada e o mesmo beco sem saida que a prateleira vazia, e e pior, porque parece cheia (escada_de_compra.regua_de_relevancia do esquema). Degraus medidos: marca_termo=LS Sport scooter eletrica (2 oferta(s), 0 servem). Recusas por causa: {'sem_qualificador': 2}. Amostra do que a loja devolveu: 'LS-STORE 3 Velocidades Bicicleta Elétrica Scooter Controle De Velocida' (sem_qualificador); 'LS-STORE 3 Velocidades Bicicleta Elétrica Scooter Controle De Velocida' (sem_qualificador). || ULTIMA TENTATIVA: 2026-12-08.",
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "medido_em": null,
+    "intestavel": false,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "regua_de_relevancia_aplicada": true,
+    "motivo_sem_regua_de_relevancia": null
    },
    "imagem": null,
    "fontes": {
@@ -1941,6 +2022,6 @@
    }
   }
  ],
- "piso_de_compra_colhido_em": "2026-10-28",
+ "piso_de_compra_colhido_em": "2026-12-08",
  "casamento_de_oferta_colhido_em": "2026-12-08T13:24Z"
 }

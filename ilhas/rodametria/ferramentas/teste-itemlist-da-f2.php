@@ -123,15 +123,57 @@ if ( empty( $banco['compra']['vitrine'] ) ) {
  * AS MUTACOES. Cada uma produz um mundo que o banco de hoje NAO tem, e a
  * bateria declara, na propria afirmacao, a frase que espera ouvir dele.
  * ======================================================================== */
+/* O NUMERO DE PARTIDA DAS MUTACOES DA MESMA LOJA E CONTADO NO BANCO DE HOJE,
+ * nunca digitado — era o `1` dentro da frase da M1 que envelheceu em 08/12/2026
+ * junto com o id do X13. Contado aqui, ANTES de qualquer mutacao tocar o dado,
+ * pela mesma regra que o `$lista` usa adiante: oferta sai quando ha preco, data
+ * e a loja do preco e a do botao. */
+$OFERTAS_DE_HOJE = 0;
+foreach ( $banco['compra']['vitrine'] as $f ) {
+	if ( ! empty( $f['preco_brl'] ) && ! empty( $f['preco_data'] )
+		&& ! empty( $f['preco_programa'] )
+		&& (string) $f['preco_programa'] === (string) $f['programa'] ) {
+		$OFERTAS_DE_HOJE++;
+	}
+}
+
 $d = $banco;
 switch ( $MUTACAO ) {
+	/* M1 E M1b — AS DUAS DIRECOES DA REGRA DA MESMA LOJA, SOBRE UM CARTAO
+	 * FABRICADO AQUI E NUNCA SOBRE UM ID DO BANCO DE HOJE.
+	 *
+	 * ATE 08/12/2026 A M1 PEGAVA `x13-chopper-1000w` PELO ID e afirmava que as
+	 * ofertas subiam "de 1 para 2". Naquela tarde o conserto do piso da 25.2
+	 * rebaixou o X13 (a chave `X13 scooter eletrica` devolve 20 anuncios e os 20
+	 * sao capa, manete e paralama — zero scooter), ele saiu da vitrine, o
+	 * `foreach` nao achou nada, o mundo saiu IDENTICO ao de hoje e a afirmacao
+	 * caiu. A mutacao nao estava medindo a regra: estava medindo a presenca de um
+	 * registro. Mundo fabricado que depende de um id do banco e mundo herdado.
+	 *
+	 * Agora o cartao nasce aqui, de copia do primeiro da vitrine, e as duas
+	 * direcoes sao cobradas: com a loja do preco IGUAL a do botao ele vira
+	 * oferta; com ela DIFERENTE ele nao vira. Uma direcao sozinha nao prova a
+	 * regra — provaria so que o contador anda. */
 	case 'mesma-loja':
-		/* M1 — o preco do X13 passa a ter sido lido na loja da saida. */
-		foreach ( $d['compra']['vitrine'] as $i => $f ) {
-			if ( 'x13-chopper-1000w' === $f['id'] ) {
-				$d['compra']['vitrine'][ $i ]['preco_programa'] = $f['programa'];
-			}
+	case 'loja-diferente':
+		$base = $d['compra']['vitrine'][0];
+		$novo = $base;
+		$novo['id']    = 'cartao-fabricado-pela-bateria';
+		$novo['nome']  = 'Cartao Fabricado';
+		$novo['preco_brl']  = 4321.0;
+		$novo['preco_data'] = '2026-12-08';
+		$novo['programa']   = 'shopee';
+		$novo['url_busca']  = 'https://s.shopee.com.br/ZZZZZZZZZZ';
+		$novo['url_afiliado_da_ficha'] = '';
+		$novo['url_produto'] = null;
+		if ( 'mesma-loja' === $MUTACAO ) {
+			$novo['preco_programa'] = 'shopee';
+			$novo['preco_loja']     = 'Shopee';
+		} else {
+			$novo['preco_programa'] = 'mercado_livre';
+			$novo['preco_loja']     = 'Mercado Livre';
 		}
+		$d['compra']['vitrine'][] = $novo;
 		break;
 	case 'sem-data':
 		/* M2 — o preco da Shopee perde a data da coleta. */
@@ -290,10 +332,18 @@ if ( 'sem-description' === $MUTACAO ) {
  * ------------------------------------------------------------------------ */
 switch ( $MUTACAO ) {
 	case 'mesma-loja':
-		afirma( 2 === $ofertas,
-			'M1: igualando a loja do preco a da saida no X13, as ofertas sobem de '
-			. '1 para 2 — e esta e a prova de que a regra da mesma loja esta VIVA '
-			. 'e nao e um acidente do dado de hoje' );
+		afirma( ( $OFERTAS_DE_HOJE + 1 ) === $ofertas,
+			'M1: o cartao fabricado com a loja do preco IGUAL a do botao VIRA '
+			. 'oferta — as ofertas sobem de ' . $OFERTAS_DE_HOJE . ' para '
+			. ( $OFERTAS_DE_HOJE + 1 ) . ', e o numero de partida e CONTADO no '
+			. 'banco de hoje, nunca digitado aqui' );
+		break;
+	case 'loja-diferente':
+		afirma( $OFERTAS_DE_HOJE === $ofertas,
+			'M1b: o MESMO cartao com a loja do preco DIFERENTE da do botao NAO '
+			. 'vira oferta — as ofertas ficam em ' . $OFERTAS_DE_HOJE . '. E esta '
+			. 'metade que prova a regra: a de cima sozinha so provaria que o '
+			. 'contador anda' );
 		break;
 	case 'sem-data':
 		afirma( 0 === $ofertas,
@@ -322,6 +372,7 @@ switch ( $MUTACAO ) {
  * ------------------------------------------------------------------------ */
 $MUTACOES = array(
 	'mesma-loja'      => 'igualar a loja do preco a da saida faz a oferta APARECER',
+	'loja-diferente'  => 'loja do preco diferente da do botao NAO vira oferta',
 	'sem-data'        => 'preco sem data da coleta nao vira oferta',
 	'preco-zero'      => 'preco zero nao vira oferta',
 	'vitrine-vazia'   => 'sem cartao nao nasce ItemList nenhum',

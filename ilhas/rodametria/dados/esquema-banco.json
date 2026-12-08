@@ -2,8 +2,8 @@
  "id": "esquema-banco",
  "ilha": "rodametria",
  "bloco": "3e",
- "versao_esquema": 6,
- "gerado_em": "2026-11-25",
+ "versao_esquema": 7,
+ "gerado_em": "2026-12-08",
  "publicar": false,
  "descricao": "Modelo do banco da Rodametria: entidades VEICULO, PECA e MUNICIPIO. Define campo a campo o tipo, a unidade, a obrigatoriedade, o vocabulario controlado, o que e DERIVADO e a ORIGEM esperada do dado. E o contrato que dados/veiculos.json, dados/pecas.json e dados/municipios.json cumprem e que ferramentas/validar-banco.py verifica. Nasce da secao 5 de dados/especificacao-calculadoras.md, que e a lista de campos que as tres ferramentas LEEM.",
  "depende_de": [
@@ -245,7 +245,33 @@
    "sub_id_2_no_piso_de_REGISTRO": null,
    "por_que_sub_id_2_e_null_aqui": "O `sub_id_2` desta ilha e o codigo da FERRAMENTA (f1, f2 ou f3), e um registro do banco aparece em mais de uma: o mesmo patinete responde a F2 (quantos km faz) e a F3 (aguenta meu peso). Um link carrega UM sub_id_2, entao quem o decide e a PAGINA, nao o registro — gravar um aqui atribuiria a uma ferramenta o clique que veio de outra, que e pior que nao atribuir. O piso de registro nasce com `sub_id_1` so, como o da Robometria, e o link por ferramenta e refinamento da casca, nao deste bloco."
   },
-  "onde_a_escada_para_de_proposito": "No degrau 4 da 25.1. Escolher ficha de produto exige casar oferta da API com registro do banco, que e o casamento das cinco armadilhas da 25.7, e e bloco proprio. Enquanto nao houver ficha, `url` fica VAZIA e a busca sobe e vira o botao pela escada da casca — sem esperar decisao de ninguem."
+  "onde_a_escada_para_de_proposito": "No degrau 4 da 25.1. Escolher ficha de produto exige casar oferta da API com registro do banco, que e o casamento das cinco armadilhas da 25.7, e e bloco proprio. Enquanto nao houver ficha, `url` fica VAZIA e a busca sobe e vira o botao pela escada da casca — sem esperar decisao de ninguem.",
+  "regua_de_relevancia": {
+   "por_que_ela_entrou_aqui_em_2026_12_08": "A `regra_de_zero` abaixo diz, desde 28/10/2026, que chave com ZERO oferta nao vira piso porque \"um botao que leva a uma pagina de busca vazia e o beco sem saida que o piso existe para impedir\". Ela contava as ofertas e NUNCA as lia. Medido no ar as 19h3xZ de 08/12/2026, nas chaves gravadas dos registros publicaveis desta ilha: `X13 scooter eletrica` devolveu 20 ofertas e as 20 sao ACESSORIO (capa de couro a R$ 42,57, manete de freio, paralama, bagageiro, retrovisor) e ZERO scooter; `LS Sport scooter eletrica` devolveu 2 e as 2 sao controle de velocidade de R$ 22,19 de uma loja chamada LS-STORE; `Sousa Bike bicicleta eletrica` devolveu 20 e as 20 sao peca da mesma loja (pastilha de freio, cubo, raio, cesta, buzina) e ZERO bicicleta. Prateleira cheia da coisa ERRADA e o MESMO beco sem saida que a prateleira vazia, e e pior: ela parece cheia. A regra contava 20 e aprovava.",
+   "a_regra": "Degrau so vira piso se a loja devolver pelo menos UMA oferta que SERVE a familia do registro. Oferta que serve se mede pela regua que esta ilha JA tem — `ferramentas/teste-relevancia-do-anuncio.py`, funcao `julgar_declaracao(titulo, familia)` —, com a familia lida de `dados/consultas-de-produto.json` e nunca digitada dentro da regua. Nenhuma regua nova nasce aqui: o que nasce e a LEITURA do que a regua ja dizia, no lugar onde ninguem a chamava.",
+   "familia_por_tipo_comercial": {
+    "por": "tipo_comercial, igual ao termo_de_contexto acima, para os dois nao divergirem",
+    "valores": {
+     "patinete": "patinete-eletrico",
+     "bicicleta": "bicicleta-eletrica",
+     "scooter": "scooter-eletrica",
+     "moto": "moto-eletrica",
+     "ciclomotor_comercial": null,
+     "nao_declarado": null
+    },
+    "o_valor_e_o_id_da_consulta_em": "dados/consultas-de-produto.json, campo `familia` dela",
+    "por_que_ciclomotor_e_nao_declarado_sao_null": "Nao existe consulta declarada para eles, logo nao existe familia a aplicar. `null` aqui NAO e aprovacao: o registro fica com `regua_de_relevancia_aplicada: false` e o motivo escrito, e o portao `teste-piso-que-serve.py` o lista como piso NAO JULGADO em vez de o aprovar em silencio. Consulta nova no arquivo da consulta abre o julgamento deste tipo sem tocar nesta regua."
+   },
+   "PECA_nao_tem_familia_e_isso_e_DIVIDA_NOMEADA_e_nao_omissao": "As familias desta ilha sao de VEICULO, e aplicar uma delas a uma peca RECUSARIA o produto certo: `camara de ar`, `camara`, `pneu` e `carregador` estao na lista `acessorio` das RECUSAS da regua, porque na pagina de veiculo acessorio e ruido — e na peca o acessorio E o produto. Logo a peca fica com `regua_de_relevancia_aplicada: false`, o motivo escrito no registro, e o portao a conta como NAO JULGADA. Medido na mesma passada, para a divida ter tamanho e nao so nome: a chave `Kenda camara de ar 16 x 3.0` devolveu 11 ofertas e as 11 sao camara de ar Kenda 16x3.0 — a prateleira esta certa HOJE, por leitura humana dos titulos, e e exatamente por isso que ela nao prova regua nenhuma. Familia de PECA e bloco proprio. E a DIVIDA tem tamanho pequeno de proposito, porque a porta dela ja existe na regua: `julgar` aceita `recusas_desligadas`, e o docstring dele ja diz, desde 29/10/2026, que \"uma pagina de PECA desta ilha vai querer `acessorio` desligada\" e que essa lista e DECLARADA na consulta. O que falta e a consulta de peca, nao a regua.",
+   "o_que_fica_gravado_em_cada_registro": [
+    "ofertas_na_medicao — quantas a loja devolveu, o que o campo sempre significou",
+    "ofertas_que_servem — quantas passaram pela regua; e ESTE numero que decide o piso",
+    "titulos_do_piso — o titulo de cada oferta com `serve` e `recusado_por`, que e a PROCEDENCIA do veredito e o que faz o portao sem rede poder reconferir sem chamar a loja",
+    "regua_de_relevancia_aplicada — true/false, e quando false o motivo vem junto",
+    "ofertas_pedidas_na_medicao — quantas foram pedidas a API, para o numero ter janela declarada"
+   ],
+   "o_custo_desta_regra_dito_sem_maquiar": "A regua exige o qualificador `adulto` no titulo (exigencia POSITIVA que a medicao de 29/10/2026 tornou obrigatoria), entao prateleira de veiculo CERTO cujos titulos nao digam `adulto` perde o piso. Erra-se para o lado de nao publicar, que e o lado barato da assimetria da 30.8, e e a MESMA regua que as paginas de produto desta ilha ja usam — duas reguas para o mesmo julgamento seriam duas reguas a defender (20.7). Na medicao de 08/12 o Honeywhale M2 MAX passou com 6 de 13."
+  }
  },
  "casamento_de_oferta": {
   "o_que_e": "A outra metade da 25.1, e ela comeca onde `escada_de_compra` para de proposito. O piso e a BUSCA (25.2) e nunca depende de ninguem; a FICHA de produto e bonus, e escolher ficha e CASAR oferta de loja com registro do banco. A 25.7 mediu, na Robometria, que a regra ingenua -- 'o titulo tem de conter o codigo da peca ou o nome do modelo' -- aprova CINCO coisas erradas. Casamento errado no banco e pior que casamento nenhum, porque PARECE DADO.",
