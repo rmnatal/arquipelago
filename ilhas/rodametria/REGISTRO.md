@@ -5,6 +5,76 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-08 13h16Z–13h4xZ — **A FERRAMENTA QUE RELÊ A LOJA PARA O BANCO DA ILHA MORRIA NO PRIMEIRO REGISTRO, E A BANCADA IMPRIMIA `ok` PARA ELA EM TODA PASSADA — A F2 PUBLICAVA PREÇO DE 34 DIAS QUE INSTRUMENTO NENHUM COBRAVA**
+
+**COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA, porque é a parte reusável.** A fila foi relida NO DADO e segue vazia (blocos 1 a 8 entregues; o 5 travado por `pauta.md`, que a 17.1 proíbe a Fundação escrever; as quatro consultas `alvo` sem página relidas uma a uma — scooter com remedição pré-registrada para 11/12, `bike eletrica` e `motos eletricas para adultos` fechadas pela 30.4, as duas `nao-medida` esperando o Chrome pela 30.8). A série da 34.1 era **ZERO** — a passada das 11h50Z fechou com duas entregas no ar —, logo a 34.2 não se aplicava e esta execução tinha de achar trabalho. A pergunta que achou foi a da passada das 10h16Z virada para o outro lado: **o que esta ilha publica que instrumento NENHUM relê?** A resposta saiu de contar os `@type` do JSON-LD das 12 URLs servidas e cair numa assimetria — a F2 serve `Product` **4 vezes** e `Offer` **uma**. A assimetria era honesta; o que estava atrás dela não.
+
+### O DEFEITO, E SÃO DOIS SOMADOS
+
+**(a) A FERRAMENTA ESTAVA MORTA.** `ferramentas/coletar-oferta.py` — a que relê a loja para os registros de `dados/veiculos.json` e `dados/pecas.json`, e com ela o preço, a foto e o `url_produto` dos cartões das três ferramentas — morria na primeira linha de trabalho:
+
+```
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+```
+
+`_nomes()` usa `os.path` e o arquivo **nunca importou `os`**. A função só é chamada no caminho VIVO (`trabalhar()`), nunca no `--conferir` — e é o `--conferir` que a bancada roda. Logo a bancada imprimia, em toda passada:
+
+```
+ok      coletar-oferta.py --conferir
+```
+
+com **84 afirmações APROVADAS** sobre uma ferramenta que não dava um passo. **A classe é a da 20.8, que esta ilha já pagou várias vezes: o portão responde, e a resposta não é sobre o que se perguntou.**
+
+**(b) E NINGUÉM COBRAVA O QUE ELA DEIXOU DE FAZER.** Esta ilha tem **dois** bancos de preço e só um tinha régua:
+
+| banco | o que ele serve | quem o cobra |
+|---|---|---|
+| `anuncios-por-consulta.json` + `vitrine-de-produto.json` | os 82 anúncios das três páginas de produto | idade (`teste-cadencia-de-recoleta.py`, teto 7 dias) **e** divergência (`conferir-divergencia-de-preco.py`, teto 10%) |
+| `veiculos.json` + `pecas.json` | os cartões de compra das **três ferramentas** | **nada** |
+
+Medido no fonte, não suposto: `conferir-divergencia-de-preco.py` tem `VITRINE = dados/vitrine-de-produto.json` e lê só isso; `teste-cadencia-de-recoleta.py` lê só `dados/anuncios-por-consulta.json`.
+
+**O QUE O BURACO SERVIA, com URL e data (31.2).** `https://rodametria.com.br/autonomia-patinete-eletrico/`, lida às 13h2xZ de 08/12/2026 no HTML servido com quebra de cache:
+
+```
+Honeywhale M2 MAX ... R$ 2.299,00 na Shopee, lido em 04/11/2026
+X13 ... R$ 8.244,00 lido no Mercado Livre em 27/10/2026 — o botão abre a Shopee
+LS Sport ... R$ 8.856,00 lido no Mercado Livre em 27/10/2026 — o botão abre a Shopee
+```
+
+**34 e 42 dias**, contra o teto de **7** do outro banco — e **três horas antes, nesta mesma ilha**, a recoleta da `patinete-eletrico` achou dois preços de **quatro** dias divergindo **54,0%** e **51,3%** da loja. A página **não mentia**: ela dizia a data. Mas o número que ela publicava não era o de hoje, e é a frase exata que o `teste-cadencia-de-recoleta.py` escreveu sobre o outro banco em 30/11. **E o `casamento_de_oferta_colhido_em` dos dois bancos estava em `2026-11-04T13:24Z`** — a data em que a ferramenta rodou pela última vez antes de quebrar.
+
+### O CONSERTO, EM TRÊS PARTES — E A PRIMEIRA É UMA LINHA
+
+**1. `import os`.** A ferramenta rodou: **1 casou** (degrau 1, HONEYWHALE BRASIL, foto 1024×1024), **7 candidatos barrados** pela 25.7 (seis por sufixo `-B` de modelo, um por anúncio que enumera a série), **3 `mercado_nao_anuncia`**, **13 `sem_identidade_minima`**. **O preço NÃO tinha andado:** R$ 2.299,00 hoje, como em 04/11, 03/11 e 29/10 — e **recontar e não mudar é medição, não omissão**. O que mudou na tela é a **data da leitura** e o **link de afiliado da ficha**, renovado no mesmo par (`par_colhido_em` de hoje, pela 25.4-b.1 — os dois saem da MESMA oferta medida nesta passada).
+
+**2. `ferramentas/teste-nome-sem-import.py`** (sem rede, novo). Lê os **58** `.py` de `ferramentas/` e `regras/` com o `ast` e cobra nome CARREGADO que não está em escopo nenhum do arquivo — nem importado, nem atribuído, nem parâmetro, nem embutido. **27.398 nomes conferidos.** Ele alcança exatamente o caminho que o `--conferir` não alcança, e **não executa nada**. Prova-se nos três casos antes de julgar: o código que estava no ar hoje (tem de cobrar `os`), o consertado (tem de aprovar) e um caso de escopo legítimo — compreensão, `with as`, `except as`, tupla de `for`, lambda, atributo de classe — que **não** pode acusar. **Reposto o defeito no arquivo de verdade, ele reprovou nomeando `coletar-oferta.py:55`.** A fronteira está escrita no próprio arquivo: ele lê `.py` e só, porque a classe que ele pega é caminho vivo que portão nenhum exercita, e nesta ilha esses caminhos são todos de Python.
+
+**3. `ferramentas/teste-idade-do-preco-da-ferramenta.py`** (sem rede, novo). Cobra a idade de **todo** preço que as três ferramentas publicam, e a idade do **próprio casamento com a loja** dos dois bancos de registro. Teto **7 dias**, aviso em **5** — os MESMOS números do outro banco, e pela mesma medição de 30/11: copiar o número não é copiar regra, é usar a medição que esta ilha já pagou; dois tetos diferentes para a mesma grandeza seriam dois tetos a defender. Ele também cobra, e aí é falha, o que a tela precisa para não mentir: `preco_loja` e `preco_data` declarados (23.4).
+
+**E O PREÇO QUE NÃO TEM CONSERTO SAI COMO AVISO NOMEADO, NUNCA COMO FALHA.** Os dois cartões de Mercado Livre têm 42 dias e **não são relíveis desta nuvem**: o ML devolve **403 pelas duas portas** — `curl` e Chromium, com controle verde na mesma passada —, medido em 23/11 e 24/11/2026, e isso é anti-robô da loja, não egresso nem sessão. O que os destrava é **leitura humana num navegador de verdade**. Portão que reprova o que ninguém pode consertar é portão que alguém passa a ignorar, e a **20.5** já escreveu esse custo; portão que **cala** sobre isso é o buraco de hoje. O aviso nomeia a idade, a porta e o gesto, e **não é somado à lista ALTA da 34.5** — pela própria 34.5 a escalada é um despacho só.
+
+### A LIÇÃO DE MÉTODO, BARATA E PRÉ-REGISTRADA PARA A PRÓXIMA
+
+**Duas ausências somadas fazem um defeito que nenhuma das duas faria sozinha:** ninguém cobrava o preço das ferramentas, **e** quem o consertaria estava morto. Qualquer uma das duas isolada seria visível — preço velho com a ferramenta viva se conserta num comando; ferramenta morta com régua em cima aparece na primeira passada. Juntas, elas se escondem: a régua ausente não acusa, e a ferramenta morta não deixa rastro porque a bancada chama de `ok` o `--conferir` dela. **E a pergunta que achou isto cabe em uma linha, para a próxima passada de fila vazia:** *o que esta ilha publica que instrumento nenhum relê?*
+
+**NO AR, CONFERIDO PELA 18.4 NA REVISÃO 199** (`/status` 199 = manifest 199). Lido no HTML servido de `/autonomia-patinete-eletrico/` às 13h4xZ, com quebra de cache: **`04/11/2026` com ZERO ocorrência** na página, o cartão do Honeywhale servindo *"R$ 2.299,00 na Shopee, lido em 08/12/2026"*, e o link antigo da ficha (`s.shopee.com.br/4B1FxgNBdF`) com **zero** ocorrência contra **2** do novo (`4qHoz2NFyF`). Os dois cartões de Mercado Livre seguem com 27/10 na tela, de propósito e com a loja nomeada do lado.
+
+**OS PORTÕES:** bancada sem rede **77 portões, 0 falha** (eram 75; os dois novos entraram pela convenção de nome, sem ninguém se lembrar deles). **Bancada COM rede e com o ar: 86 portões, 0 falha — e esta passada NÃO fechou entre as duas metades**, que é a lição que a execução das 11h50Z deixou escrita. `conferir-no-ar.py` **APROVADO** · `conferir-institucional-no-ar.py` **261** afirmações, 0 falha · `conferir-produto-no-ar.py` **1.196** afirmações, 0 falha · `conferir-divergencia-de-preco.py` **82 publicados, 82 relidos, 0 não relido, 0 reprovado, maior divergência 0,0%** · portão de pixel da 32.5 **APROVADO, 12 de 12**, pior caixa 405 px de 700 e pior compra **1.366 px** de 1.400, as 12 com as quatro fontes do `DESIGN` servidas dos bytes guardados (20.17).
+
+**UM TROPEÇO MEU, PEGO PELA PRÓPRIA BANCADA E QUE VALE DITO:** os dois portões novos saíram **INERTES** na primeira passada da bancada — eles narravam a autoprova com a palavra `REPROVADO`, e o `veredito_do_texto` da bancada lê `\bREPROVADO\b` em QUALQUER linha como o veredito do portão. Texto reprovando e código de saída zero. A narração virou `COBRADO` e o motivo está escrito nos dois arquivos, para o próximo portão desta ilha não repetir.
+
+**E UMA SUJEIRA DE FORMA, dita em vez de omitida:** `dados/pecas.json` saiu **reindentado** pela ferramenta que o escreve — **186 linhas de forma contra 8 de conteúdo**. Não é defeito de dado (conferido registro a registro, só as datas de tentativa mudaram), e fica assim porque agora o arquivo casa com a indentação de quem o escreve.
+
+**PRÓXIMO PASSO DESBLOQUEADO:**
+1. **Nenhum despacho desta ilha fica aberto para a Fundação**, e a fila de construção segue vazia.
+2. **A cadência de 14/12 vale para `bicicleta-eletrica` e `moto-eletrica`:** a `patinete-eletrico` foi recolhida em 08/12 por defeito, e o relógio dela reiniciou. Quem recolher lê a data **por consulta** em `dados/anuncios-por-consulta.json`.
+3. **11/12/2026** — a remedição da `scooter elétrica` pela 30.9, de carona.
+4. **E agora o banco de registro tem relógio próprio:** `teste-idade-do-preco-da-ferramenta.py` cobra `casamento_de_oferta_colhido_em` no mesmo teto de 7 dias, então a releitura da loja para os cartões das ferramentas vence em **15/12** sem ninguém precisar lembrar. A receita está impressa na linha de falha dele.
+5. **Os cinco gestos do Raphael seguem de pé**, na lista ALTA da 34.5 — e um deles ganhou consequência medida: enquanto o Mercado Livre não for lido por mão humana, dois cartões da F2 publicam preço que esta nuvem não pode conferir.
+
+---
+
 ## 2026-12-08 11h50Z–12hxxZ — **O FECHO ESTAVA ESCRITO E A BANCADA COM REDE AINDA NÃO TINHA RESPONDIDO: O TETO DA FAIXA PUBLICADA EM `/veiculos/patinete-eletrico/` NÃO EXISTIA MAIS NA LOJA, E A DIVERGÊNCIA ERA DE 51%**
 
 **POR QUE ESTA ENTRADA EXISTE, e ela é a mesma execução das 10h16Z com a reserva REABERTA.** O fecho daquela passada foi escrito às 11h4xZ, com a bancada **sem rede** em 75 portões e 0 falha e os cinco portões de ar verdes. **A bancada COM REDE roda depois e demora alguns minutos** — ela é a que fala com a loja —, e quando respondeu trouxe **1 falha em 84 portões**: `conferir-divergencia-de-preco.py` releu os **82 itens publicados** na Shopee e reprovou **dois**, os dois na `patinete-eletrico` e os dois **caindo** mais de 50%.
