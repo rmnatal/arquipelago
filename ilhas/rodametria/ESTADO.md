@@ -3,83 +3,54 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 07/12 as 19h17Z, e isso esta
+urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 08/12 as 10h16Z, e isso esta
                           # dito em vez de omitido: a fila de construcao de pagina de consulta
                           # foi relida NO DADO e segue vazia, e os dois gatilhos que a
                           # destravam sem gesto humano sao de CALENDARIO — 11/12 (scooter, pela
-                          # 30.9) e 14/12 (cadencia das tres consultas). O que mudou nao foi
-                          # quantas paginas existem: foi para onde o peso delas vai. O miolo da
-                          # home passou de 5 para 8 links e o de /veiculos/ de 7 para 9, e
-                          # CINCO das 12 ganharam link de entrada de miolo sem nenhuma perder
-                          # (/, as tres de produto e a F3). Contado no
+                          # 30.9) e 14/12 (cadencia das tres consultas). O que mudou nesta
+                          # passada nao e quantas paginas existem nem o que o olho ve: e a
+                          # CAMADA QUE A IA INGERE. As 12 passaram a servir o grafo de entidade
+                          # da 5.3 (Organization e WebSite com `@id`, 12 de 12, zero anonimo,
+                          # contra 1 de 12 antes) e as TRES ferramentas ganharam
+                          # `WebApplication`, que a 5.3 pede e esta ilha servia ZERO. Contado no
                           # wp-sitemap-posts-page-1.xml SERVIDO, nunca deste campo.
-                          # O comentario anterior, da passada de 04/12 as 19h17Z: nenhuma URL
-                          # nova tambem, por ser conserto de SUPERFICIE DE URL — as 22 copias
-                          # por variacao de caixa que o portao mediu sairam em 301.
+                          # O comentario anterior, da passada de 07/12 as 19h17Z: nenhuma URL
+                          # nova tambem; o que mudou foi para onde o peso delas vai — miolo da
+                          # home de 5 para 8 links e de /veiculos/ de 7 para 9.
 ultima_ronda: 2026-12-07T15:19Z   # RONDA DIARIA TECNICA de 07/12/2026, 14h2xZ-15h2xZ. SUBSTITUI o valor 2026-12-04T15:42Z, da ronda tecnica daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior (revisao 184 hoje as 13h44Z, execucao da Fundacao de 13h17Z). MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes com os content-types certos e caminho virgem em 404 na pagina da propria ilha, zero byte de HostGator; /status 184 = manifest 184; conferir-no-ar.py APROVADO; conferir-institucional-no-ar.py 261 afirmacoes 0 falha; conferir-produto-no-ar.py 1.196 afirmacoes 0 falha; conferir-piso-no-navegador.mjs 4 de 4 categorias com piso visivel; teste-afirmacao-de-tela.py 4.397 afirmacoes 0 falha (VOZ sem palavra proibida); teste-cluster-de-entrada.py 71 afirmacoes 0 falha; teste-f1-arvore.mjs 64 e teste-passagem-de-peso.mjs 50, 0 falha. COMPORTAMENTO A 390 px NA NUVEM, nas 12: menu de celular abrindo e fechando em 12 de 12 com aria-expanded alternando e a lista saindo de display none; rolagem horizontal ZERO nas 12; zero imagem sem alt; zero details aberto por padrao; breadcrumb nas 11 internas e ausente na home, como a 16.3 manda; 33 blocos de JSON-LD. AS TRES FERRAMENTAS APERTADAS DE VERDADE, com entrada trocada no formulario, botao clicado e numero conferido na mao: 11 de 11 certas (F1 em 5 casos, inclusive os dois limites de 1.000 W e 32 km/h da 996/2023; F2 em 3, com 1.200 Wh, 720 Wh e 374 Wh; F3 em 3, com 130 kg, 66 kg e 198 kg). PISO DA 25.2 CONTADO E NAO ESTIMADO: 84 itens publicados no banco (33 bicicleta, 50 patinete, 1 moto), ZERO sem url_produto e ZERO sem url_afiliado, e as tres consultas com url_busca e url_busca_produto - zero intestavel e zero sem piso; a conta do banco bate com o ar, que serve 84 links de afiliado unicos. TESTE DE VIDA DA 25.4, no Chrome do Raphael, abrindo a url_produto crua e NUNCA o link de afiliado: 14 fichas abertas, 11 COM VEREDITO e as 11 VIVAS - zero morta, zero Esgotado, zero produto-nao-existe, zero Nao Listado, zero de ferias - e 3 fichas SEM VEREDITO porque o CAPTCHA fechou a janela do dia na 14a leitura (nao se resolve CAPTCHA); as 3 buscas do piso respondendo com 24, 34 e 29 cartoes com preco. PRECO: 11 de 11 fichas medidas casam COM O BANCO NO CENTAVO, e o banco foi regerado hoje. OS TRES ITENS DO DESPACHO DE 04/12 ESTAO FECHADOS E RECONFERIDOS NO AR POR ESTA RONDA (18.4): o 23399661765 e o 9AQbaQJpbZ tem ZERO ocorrencia nas 12 URLs servidas; a faixa de /veiculos/patinete-eletrico/ foi recontada e serve de R$ 1.297,13 a R$ 7.999,00 com mediana em R$ 2.178,00 sobre 49 anuncios de 30 lojas lidos em 07/12/2026, e o teto de R$ 3.600,00 nao existe mais; e o portao de cluster varre TODA URL do sitemap. RECONFERENCIA DA 19.4(c) DO CONSERTO DE 04/12: /para-lojas/ continua com 2 links de entrada de miolo, contados dentro do main com menu e rodape fora, e zero pagina orfa nas 12. 25.2-c na moto-eletrica cumprida pela QUARTA reconferencia: a caixa de ausencia honesta serve o link de busca com rel sponsored e nomeia as duas aposentadorias. ZERO CONSERTO DESTA RONDA: nenhum dos tres achados e da lista 19.1. Despacho de 3 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-07T19:17Z   # A HOME ERA A PAGINA MAIS FORTE DA ILHA E A UNICA
-                         # QUE NAO APONTAVA PARA O QUE VENDE, e a 30.6 pede o contrario com
-                         # todas as letras. DESEMBARCADO E CONFERIDO NO AR NA REVISAO 186
-                         # (/status 186 = manifest 186, casca 1.44.0, produto 1.25.0).
-                         # O DEFEITO, medido as 19h2xZ no HTML servido das 12 URLs, dentro do
-                         # <main> e com o breadcrumb FORA: a home servia CINCO links de miolo e
-                         # ZERO para o silo comercial — as tres paginas de produto (246 mil,
-                         # 673 mil e 823 mil buscas/mes) a alcancavam so pelo RODAPE, que a
-                         # 16.9(b) mantem fora da conta. E `/veiculos/`, o NIVEL 1 do silo,
-                         # servia ZERO link para a F3, com as tres telhas de `o_que_decide`
-                         # sendo, uma a uma, as tres ferramentas da ilha (16.4d).
-                         # ZERO ORFA NAS 12 ANTES DO CONSERTO: a 16.4(f) estava cumprida, e
-                         # isto vai dito porque e o que separa este achado dos de 23/11 e
-                         # 04/12. O que estava errado era a DIRECAO do peso, nao a orfandade.
-                         # O CONSERTO NAO TROUXE UMA LINHA DE CODIGO NOVO: a home passou a
-                         # chamar rodametria_casca_malha_de_sinonimo(), a MESMA funcao e no
-                         # MESMO lugar do corpo que a F2 e a F3 ja chamam desde 24/11. O
-                         # comentario que a criou mediu "as SETE URLs" e nomeou as duas
-                         # ferramentas de raiz; a home era a TERCEIRA no mesmo estado e ficou
-                         # de fora sem uma linha dizendo por que. Mora na casca porque quem
-                         # monta o corpo da home e a casca, nao o snippet da F1 — a 32.6-b nao
-                         # e tocada.
-                         # NA MAE: o paragrafo de fecho dava UMA conta e agora da as TRES, uma
-                         # por telha, com a frase ACOMPANHANDO a contagem em vez de afirmar
-                         # tres de cabeca.
-                         # O PORTAO PEGOU UM DEFEITO MEU: a primeira ancora da F1 dizia "se
-                         # esse eletrico precisa de CNH e placa" e teste-afirmacao-de-tela.py a
-                         # reprovou (1 falha em 4.403). Estava CERTO — a resolucao que a F1 le
-                         # nao tem artigo sobre habilitacao, e ancora e promessa. A do ar
-                         # promete placa e registro, e a reprovacao ficou escrita no codigo.
-                         # O NUMERO DEPOIS: miolo da home 5 -> 8 links (os tres novos sao as
-                         # paginas de produto, com ancora de SINONIMO); miolo de /veiculos/
-                         # 7 -> 9 (a home e a F3). Entrada de miolo: / de 6,7 -> 7,8;
-                         # patinete 5,6 -> 6,7; bicicleta 5,6 -> 6,7; moto 5,5 -> 6,6;
-                         # peso-maximo 5,5 -> 6,6. As outras sete iguais, ZERO pagina perdeu
-                         # link, ZERO orfa. /veiculos/ segue com 2, o minimo da 16.4(f).
-                         # E UM PORTAO QUE NAO FOI TOCADO CONFIRMOU SOZINHO:
-                         # conferir-produto-no-ar.py passou a listar a home entre os lugares
-                         # que servem a ancora de sinonimo.
-                         # BANCADA: 75 portoes sem rede e 84 com rede, 0 falha nas duas — os
-                         # MESMOS dois numeros da passada anterior, porque nenhum portao
-                         # nasceu nesta (31.2) e nenhuma regua foi ampliada (31.3).
-                         # PORTOES depois do desembarque: conferir-no-ar APROVADO;
-                         # institucional 261 afirmacoes 0 falha; produto 1.196 afirmacoes 0
-                         # falha; afirmacao-de-tela 4.403 afirmacoes 0 falha; PIXEL DA 32.5
-                         # 12 de 12 APROVADO, pior caixa 405 px de 700 e pior compra 1.366 px
-                         # de 1.400 — o MESMO numero da passada anterior na home, que e o que
-                         # tinha de acontecer: o bloco entra no FIM do miolo.
-                         # A ESPERA DO SYNC ESTAVA CERTA: push as 19h32Z com /status em 184 e
-                         # `ultimo` 19:17:03, anterior ao commit do manifest — veredito
-                         # `evento-nao-vencido`, e REACIONAR NAO ANTECIPA. As quatro tentativas
-                         # entre 19:33Z e 19:36Z nao antecipararam nada; a revisao entrou as
-                         # 19:40:21Z, dentro do teto de 19:47:03.
-                         # A SONDA DA 20.16 FOI REFEITA E A REABERTURA DE HOJE NAO E DA
-                         # FAMILIA, E DO HOST: as 19h20Z, gov.br, www.gov.br, in.gov.br,
-                         # planalto.gov.br, contran.gov.br e lex.com.br todos em 000 (quatro
-                         # leituras nos dois primeiros), com rodametria.com.br e
-                         # cf.shopee.com.br em 200 nas MESMAS passadas. A medicao das 16h4xZ
-                         # esta certa sobre os hosts que mediu; o que NAO se herda e a
-                         # ABERTURA. Quem for mexer na F1 profunda ou nos quatro municipios
-                         # nao herda "a parede abriu".
-executando_desde: 2026-12-08T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1).
+ultima_execucao: 2026-12-08T10:16Z   # A 5.3 PEDE `WebApplication` NA FERRAMENTA, A
+                         # ESPECIFICACAO DESTA ILHA PROMETE ISSO DESDE 28/10/2026 E AS TRES
+                         # FERRAMENTAS SERVIAM ZERO — com as tres irmas servindo (aquametria 7
+                         # arquivos PHP, robometria 5, clubedomosaico 4). DESEMBARCADO E
+                         # CONFERIDO NO AR NA REVISAO 197 (/status 197 = manifest 197, casca
+                         # 1.45.2 lida no /casca, f1 1.12.1, f2 1.16.2, f3 1.11.1).
+                         # MEDIDO as 10h2xZ no HTML servido das 12 URLs, contando os `@type` um
+                         # por um: `WebApplication` ZERO em 12 de 12; `Organization` em 1 de 12
+                         # e ANINHADA no `publisher` SEM `@id` (entidade anonima, que nada pode
+                         # referenciar); `WebSite` DUAS vezes na home e uma em cada uma das
+                         # outras 11 — a do `isPartOf`, sem `@id` e sem `publisher`. As 11
+                         # declaravam um site SEM DONO e a home declarava DOIS sites que nada
+                         # ligava. A 20.7 em miniatura, com as duas subindo juntas.
+                         # DEPOIS, nas 12: Organization 12/12 com `@id`, WebSite 12/12 com
+                         # `@id`, ZERO no anonimo, `isPartOf` como REFERENCIA em 12/12, e
+                         # `WebApplication` nas 3 ferramentas. Todo numero do `description` sai
+                         # do banco da propria ferramenta, e a oracao sobre CNH e a frase do
+                         # molde que a propria pagina serve.
+                         # E O PORTAO QUE DEVIA TER VISTO ISSO ESTAVA CEGO: a expressao
+                         # `<script type="application/ld+json">` exigia `">` logo depois do
+                         # `type`, entao bloco com atributo ficava invisivel. Na HOME ela achava
+                         # 2 dos 3 blocos e 42 das 101 strings — faltava o `FAQPage` da F1
+                         # (`id="rodametria-f1-faq"`), SEIS perguntas e 59 strings, que nunca
+                         # passou pela regua de `dateModified`, pelas duas afirmacoes que esta
+                         # ilha nao pode fazer nem pela varredura da 32.4. Quatro lugares
+                         # trocados; em conferir-no-ar.py virou `blocos_de_jsonld()`.
+                         # A LEITURA NOVA NAO ACHOU DEFEITO atras da cegueira: APROVADO nas 12.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
+                         # 10h16Z e aceita de PRIMEIRA. A reserva NAO precisou ser renovada: os
+                         # cinco commits de bloco desta passada (10h4xZ a 11h4xZ) sao commits da
+                         # Fundacao na pasta desta ilha, que e o que a 1.1 mede.
+                         # O comentario da reserva, de 10h16Z:
                          # Ilha EM FOCO pelo foco.md (1.2): rodametria desde 27/10/2026, foco
                          # TOTAL e ABSOLUTO. NADA FUROU O FOCO, conferido no dado de
                          # dados/despachos.md e nao herdado: as duas entradas ALTA abertas sao
@@ -87,46 +58,74 @@ executando_desde: 2026-12-08T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao
                          # lista unica da 34.5), e NENHUMA e "ilha no ar e quebrada", que e a
                          # UNICA excecao da 1.2. Pela 34.4 a Fundacao nunca pega outra ilha por
                          # conta propria.
-                         # Rede conferida ANTES da reserva pela 20.2: TRES passadas as 10h16Z,
-                         # rodametria.com.br em 200 nas tres, /wp-json/rodametria/v1/status em
-                         # 200 nas tres, e aquametria.com.br de controle em 200 nas MESMAS tres.
+                         # Rede conferida ANTES da reserva pela 20.2 (ver o campo `rede`).
                          # Reserva anterior (07/12 19h17Z) estava LIMPA: nao havia reserva orfa
                          # para limpar pela 1.2-b.5.
-rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada das 16h17Z:
-                             # TRES passadas, rodametria.com.br em 200 nas tres com
+rede: aberta em 2026-12-08   # 20.2, conferida ANTES da reserva DESTA passada das 10h16Z:
+                             # TRES passadas, rodametria.com.br em 200 nas tres,
+                             # /wp-json/rodametria/v1/status em 200 nas tres, e
                              # aquametria.com.br de controle em 200 nas MESMAS tres.
-                             # E A SONDA DA 20.16 MUDOU DE VEREDITO NESTA NUVEM, as
-                             # 16h2xZ-16h3xZ: fonts.gstatic.com 200, fonts.googleapis.com
-                             # 200 e cf.shopee.com.br 200, em duas passadas, com o proprio
-                             # dominio em 200 nas mesmas — contra o
-                             # ERR_TUNNEL_CONNECTION_FAILED que a ronda das 14h2xZ mediu nos
-                             # tres. Pela regra 2(a) a classe inteira esta REABERTA aqui, e
-                             # quem precisar de uma dessas fontes NAO herda o `000` deste
-                             # campo. VALE PARA ESTA NUVEM: a parede e uma por ambiente, e
-                             # isto nao afirma nada sobre o egresso da Sentinela nem o das
-                             # Maos. OS SEIS DOMINIOS OFICIAIS NAO FORAM SONDADOS DE NOVO nesta
-                             # passada e seguem com o veredito de 13h17Z: classe diferente,
-                             # gatilho diferente, e remedir sem gatilho e pagar execucao para
-                             # reler a mesma recusa.
-                             # O comentario da passada de 13h17Z:
-                             # `rodametria.com.br/` em 200 e
-                             # `rodametria.com.br/` em 200 e
-                             # `/wp-json/rodametria/v1/status` em 200, as duas com quebra de
-                             # cache as 13h17Z. Ao ABRIR: revisao 182 = manifest 182. Ao
-                             # FECHAR: revisao 184 = manifest 184, com as 9 linhas da revisao
-                             # dizendo `ok` uma por uma (20.4) e a conta da 20.10 em zero.
-                             # SONDA (20.16) REABERTA nesta passada, porque a fila estava vazia:
-                             # `gov.br`, `in.gov.br`, `planalto.gov.br`, `gov.br/transportes`,
-                             # `lex.com.br` e `senatran.serpro.gov.br` — os SEIS em
-                             # `connect_rejected` 403 do proxy, com a Open API de afiliado da
-                             # Shopee e o proprio dominio respondendo nas mesmas passadas.
-                             # Nenhuma das seis linhas mudou: a lista ALTA da 34.5 nao se abre.
+                             # SONDA DA 20.16, de CARONA e nao como bloco (regra 3), as 11h2xZ,
+                             # no ambiente da NUVEM DA FUNDACAO: DUAS linhas e UM controle, duas
+                             # passadas cada — `www.gov.br` 000 nas duas,
+                             # `www.casasbahia.com.br` 000 nas duas, `rodametria.com.br` 200 nas
+                             # MESMAS duas. NENHUMA LINHA MUDOU, logo a parede NAO se reabre
+                             # (regra 2) e a lista ALTA da 34.5 nao se toca. Quem for mexer na
+                             # F1 profunda ou nos quatro municipios nao herda "a parede abriu"
+                             # de 07/12: aquilo foi medido em `fonts` e `shopee`, e a regra 2(a)
+                             # vale por HOST, nao por familia de dominio.
+                             # ESTA PASSADA NAO PRECISOU DE HOST DE FORA: as 4 fontes do DESIGN
+                             # sao servidas por interceptacao de rota a partir de `fontes/`, e o
+                             # portao de pixel mediu 4/4 nas 12 sem depender da lista de
+                             # dominios permitidos desta nuvem.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br
                          # para a F1, as prefeituras para a camada municipal, as tres etiquetas do
                          # Mercado Livre, e agora o 4xx fora do cache de pagina) trava a FABRICA e
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  A 5.3 PEDE `WebApplication` NA FERRAMENTA, A ESPECIFICACAO DESTA ILHA PROMETE
+  ISSO DESDE 28/10/2026 E AS TRES FERRAMENTAS SERVIAM ZERO — com as tres irmas
+  servindo. Conferido no ar na revisao 197.
+  COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA, porque e a parte reusavel: a
+  fila foi relida NO DADO e segue vazia (blocos 1 a 8 entregues; o 5 travado por
+  pauta.md, que a 17.1 proibe a Fundacao escrever; as quatro consultas `alvo` sem
+  pagina relidas uma a uma — scooter com remedicao pre-registrada para 11/12,
+  `bike eletrica` e `motos eletricas para adultos` fechadas pela 30.4, as duas
+  `nao-medida` esperando o Chrome pela 30.8). A serie da 34.1 era ZERO, logo a
+  34.2 nao se aplicava e esta execucao tinha de achar trabalho. A pergunta que
+  achou foi: O QUE ESTA ILHA SERVE NA CAMADA QUE A IA INGERE, E ISSO E O QUE A
+  SECAO 5 MANDA SERVIR? A resposta saiu de contar os `@type` do JSON-LD das 12
+  URLs, um por um, e de comparar com as tres irmas. A licao de metodo, barata:
+  portao verde nao diz nada sobre a seccao do contrato que portao nenhum mede.
+  O DEFEITO, medido as 10h2xZ no HTML servido: `WebApplication` ZERO em 12 de 12;
+  `Organization` em 1 de 12, aninhada no `publisher` e SEM `@id`; `WebSite` DUAS
+  vezes na home e uma nas outras 11 — a do `isPartOf`, sem `@id` e sem
+  `publisher`. As 11 declaravam um site SEM DONO e a home declarava DOIS sites que
+  nada ligava. A 20.7 com as duas subindo juntas.
+  O CONSERTO: o grafo das irmas (`Organization` `#organizacao` + `WebSite` `#site`)
+  em TODA pagina, o `isPartOf` virando REFERENCIA, e `WebApplication` nas tres
+  ferramentas. `sameAs` fica de fora: esta ilha nao tem perfil externo, e apontar
+  para perfil inventado seria fabricacao. Todo numero do `description` sai do banco
+  da propria ferramenta; a oracao sobre CNH e a frase do molde que a pagina serve.
+  NO AR, nas 12: Organization 12/12 com `@id`, WebSite 12/12 com `@id`, ZERO no
+  anonimo, `isPartOf` referencia em 12/12, `WebApplication` nas 3 ferramentas.
+  E O INSTRUMENTO ESTAVA CEGO POR UM CARACTERE: a expressao do portao exigia `">`
+  logo depois do `type`, e bloco com atributo ficava invisivel. Na HOME ela achava
+  2 dos 3 blocos e 42 das 101 strings — faltava o `FAQPage` da F1, SEIS perguntas
+  e 59 strings, a camada que a visao geral de IA ingere na pagina da ferramenta
+  principal. Quatro lugares trocados; virou `blocos_de_jsonld()`, com a regua de
+  ontem discordando dela no autoteste. NAO HAVIA DEFEITO atras da cegueira.
+  QUATRO DEFEITOS MEUS FORAM PEGOS ANTES DO AR, e os quatro estao no REGISTRO.md:
+  rotulo de formulario enfiado no meio de uma frase; lista cujo item tem virgula
+  dentro; `featureList` com tres dos cinco campos; e funcao nova dentro do guarda
+  `function_exists` de outra funcao (este o `teste-f2.py` cobrou).
+  PROXIMO PASSO: nenhum despacho desta ilha aberto para a Fundacao. Os gatilhos
+  de calendario sao 11/12 (scooter, pela 30.9, pegando carona) e 14/12 (cadencia
+  das tres consultas, recolhidas JUNTAS numa chamada so, 60 ofertas por degrau).
+  Os cinco gestos do Raphael seguem sendo o que trava esta ilha de verdade — a
+  lista unica e a ALTA da 34.5 em dados/despachos.md.
+  O comentario anterior, da execucao de 07/12 as 19h17Z:
   A HOME E A SECAO-MAE PASSARAM A APONTAR PARA O QUE VENDE, E O DEFEITO NAO ERA
   ORFANDADE: ERA A DIRECAO DO PESO. Conferido no ar na revisao 186.
   COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA, porque e a parte reusavel: a
