@@ -79,18 +79,19 @@ ultima_execucao: 2026-12-07T19:17Z   # A HOME ERA A PAGINA MAIS FORTE DA ILHA E 
                          # esta certa sobre os hosts que mediu; o que NAO se herda e a
                          # ABERTURA. Quem for mexer na F1 profunda ou nos quatro municipios
                          # nao herda "a parede abriu".
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1). Reservada as
-                         # 19h17Z e aceita de PRIMEIRA. A reserva NAO precisou ser renovada: o
-                         # commit do conserto, as 19h32Z, e commit de bloco da Fundacao na
-                         # pasta desta ilha, que e o que a 1.1 mede.
-                         # O comentario da reserva, de 19h17Z:
-                         # Ilha EM FOCO pelo foco.md (1.2). NADA FUROU O FOCO, conferido no
-                         # dado: as duas entradas ALTA de dados/despachos.md sao as duas de
-                         # "precisa do Raphael", e nenhuma e "ilha no ar e quebrada", a UNICA
-                         # excecao da 1.2; pela 34.4 a Fundacao nunca pega outra ilha sozinha.
-                         # Rede conferida ANTES da reserva pela 20.2: TRES passadas as 19h17Z,
-                         # rodametria.com.br em 200 nas tres com aquametria.com.br em 200 nas
-                         # MESMAS tres.
+executando_desde: 2026-12-08T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1).
+                         # Ilha EM FOCO pelo foco.md (1.2): rodametria desde 27/10/2026, foco
+                         # TOTAL e ABSOLUTO. NADA FUROU O FOCO, conferido no dado de
+                         # dados/despachos.md e nao herdado: as duas entradas ALTA abertas sao
+                         # as duas de "precisa do Raphael" (os dois campos de configuracao e a
+                         # lista unica da 34.5), e NENHUMA e "ilha no ar e quebrada", que e a
+                         # UNICA excecao da 1.2. Pela 34.4 a Fundacao nunca pega outra ilha por
+                         # conta propria.
+                         # Rede conferida ANTES da reserva pela 20.2: TRES passadas as 10h16Z,
+                         # rodametria.com.br em 200 nas tres, /wp-json/rodametria/v1/status em
+                         # 200 nas tres, e aquametria.com.br de controle em 200 nas MESMAS tres.
+                         # Reserva anterior (07/12 19h17Z) estava LIMPA: nao havia reserva orfa
+                         # para limpar pela 1.2-b.5.
 rede: aberta em 2026-12-07   # 20.2, conferida ANTES da reserva DESTA passada das 16h17Z:
                              # TRES passadas, rodametria.com.br em 200 nas tres com
                              # aquametria.com.br de controle em 200 nas MESMAS tres.
