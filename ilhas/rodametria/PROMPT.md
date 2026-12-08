@@ -2356,6 +2356,25 @@ chaves delas.
 > pacote agora é `ferramentas/conferir-pacote-no-ar.py`, e a régua geral que ele carrega vale para as
 > três ferramentas: **número que a prosa recusa não viaja no pacote** (seção 5 e 32.4-b). Detalhe no
 > `REGISTRO.md` de 2026-12-08 16h24Z.
+>
+> **E A TERCEIRA DÍVIDA DA MESMA FAMÍLIA, ACHADA TRÊS HORAS DEPOIS, ÀS 19h3xZ DE 08/12/2026: PORTÃO QUE
+> CONTA NÃO É PORTÃO QUE LÊ.** O piso da 25.2 de cada registro do banco guardava `ofertas_na_medicao`
+> desde 28/10 — número com fonte, data e nome, cobrado pelo `--conferir` do coletor —, e ele respondia
+> **quantas**, nunca **quais**. Três dos cinco pisos deste banco eram prateleira de **acessório**: `X13
+> scooter eletrica` devolve 20 anúncios e os 20 são capa de couro, manete de freio, paralama e
+> bagageiro, com mediana de R$ 79,99 e **zero scooter**; `Sousa Bike bicicleta eletrica` devolve 20
+> peças da mesma loja e **zero bicicleta**. O botão "Ver ofertas na Shopee" do X13 abria essa
+> prateleira, com "R$ 8.244,00 lido no Mercado Livre em 27/10/2026" impresso acima dele. **A régua que
+> separa produto de acessório existia aqui desde 29/10** e só rodava no caminho das páginas de produto.
+> Quem lê a prateleira agora é `ferramentas/teste-piso-que-serve.py`, e a régua geral que ele carrega:
+> **prateleira cheia da coisa errada é o mesmo beco sem saída que a prateleira vazia, e é pior, porque
+> parece cheia.** Detalhe no `REGISTRO.md` de 2026-12-08 19h18Z.
+>
+> **O QUE ESSAS TRÊS ENTRADAS JUNTAS DIZEM, e é a pergunta que a bancada desta ilha devolve a quem a
+> roda:** as três foram achadas com a bancada **verde nas duas metades**, e nenhuma delas era dado
+> faltando. Era **lugar** — o pacote que ninguém abria, o segundo banco de preço sem régua, o caminho
+> do piso sem a régua que o vizinho já usava. Portão novo aqui não nasce procurando dado errado: nasce
+> perguntando **onde a régua que já existe não é chamada.**
 
 
 ```
