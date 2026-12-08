@@ -44,6 +44,14 @@ que nao esteja em lugar nenhum: nem importado, nem atribuido, nem parametro, nem
 embutido do Python. **Nao executa nada** e nao chama rede — e por isso alcanca o
 caminho que o `--conferir` nao alcanca.
 
+A FRONTEIRA, dita para ninguem ler o verde dele como maior do que e: ele le
+**`.py`, e so**. Os `.mjs` e os `.php` desta pasta ficam fora, e o motivo nao e
+preguica: a classe de defeito que ele pega e "caminho VIVO que portao nenhum
+exercita", e nesta ilha os caminhos vivos sao todos de Python — os `.php` sao
+portoes que rodam inteiros e os `.mjs` tem `--autoteste` na bancada. No dia em
+que houver um escritor em outra linguagem, a regua dele se escreve e esta frase
+se corrige.
+
 Ele e DELIBERADAMENTE PERMISSIVO onde o escopo e ambiguo (nome de corpo de classe
 visto como visivel no metodo, `import *` tratado como "nao medido e dito"), porque
 portao que reprova o que esta certo e portao que alguem passa a ignorar — a 20.5 ja

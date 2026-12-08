@@ -104,10 +104,13 @@ AVISO_DIAS = 5
 RELEIVEIS = {"shopee"}
 
 GESTO_QUE_DESTRAVA_ML = (
-    "os 5 links do Mercado Livre da moto eletrica, na lista ALTA da 34.5 em "
-    "dados/despachos.md — e enquanto eles nao vierem, o Mercado Livre nao e "
-    "alcancavel desta nuvem por porta nenhuma (403 na ficha e no navegador, "
-    "medido em 23/11 e 24/11/2026)")
+    "uma leitura HUMANA num navegador de verdade: o Mercado Livre devolve 403 a "
+    "esta nuvem pelas DUAS portas (curl e Chromium, com controle verde na mesma "
+    "passada), medido em 23/11 e 24/11/2026, e nao e egresso nem sessao — e o "
+    "anti-robo da loja. O gesto do Mercado Livre que ja esta na lista ALTA da "
+    "34.5 em dados/despachos.md sao os 5 links da moto eletrica, aberto em "
+    "11/11; este preco pede a MESMA porta, e por isso ele e nomeado aqui em vez "
+    "de somado la (34.5: a escalada e um despacho so)")
 
 RECEITA = ("`python3 ferramentas/coletar-oferta.py --gravar` e depois "
            "`python3 ferramentas/gerar-f1.py`, `gerar-f2.py` e `gerar-f3.py`")
