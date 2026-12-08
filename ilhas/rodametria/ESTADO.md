@@ -58,16 +58,14 @@ ultima_execucao: 2026-12-08T11:50Z   # DUAS ENTREGAS NO AR NESTA EXECUCAO, e a s
                          # ilha nao pode fazer nem pela varredura da 32.4. Quatro lugares
                          # trocados; em conferir-no-ar.py virou `blocos_de_jsonld()`.
                          # A LEITURA NOVA NAO ACHOU DEFEITO atras da cegueira: APROVADO nas 12.
-executando_desde: null   # LIMPO no fecho DEFINITIVO desta execucao (passo 7 da secao 1),
-                         # as 12h2xZ. A reserva foi aberta as 10h16Z, fechada as 11h4xZ e
-                         # REABERTA as 11h50Z, porque o fecho estava escrito antes de a bancada
-                         # COM REDE responder e ela achou defeito no ar: dois precos publicados
-                         # divergindo mais de 50% da loja, um deles o TETO DA FAIXA da pagina
-                         # de patinete. Consertado por recoleta da consulta e conferido no ar
-                         # na revisao 198. A LICAO fica no REGISTRO.md: a bancada tem DUAS
-                         # metades e elas nao terminam juntas; fechar entre as duas e declarar
-                         # verde sobre o que ainda nao falou com a loja.
-rede: aberta em 2026-12-08   # 20.2, conferida ANTES da reserva DESTA passada das 10h16Z:
+executando_desde: 2026-12-08T13:16Z   # RESERVA DESTA PASSADA, aberta as 13h16Z pela
+                         # Fundacao, depois da conferencia de rede da 20.2 (tres passadas,
+                         # rodametria.com.br 200 nas tres, /wp-json/rodametria/v1/status 200 nas
+                         # tres, aquametria.com.br de controle 200 nas MESMAS tres).
+                         # A passada anterior fechou DEFINITIVO as 12h2xZ com duas entregas no
+                         # ar (revisoes 197 e 198), logo a serie da 34.1 e ZERO e a 34.2 nao se
+                         # aplica a esta passada: ela tem de achar trabalho.
+rede: aberta em 2026-12-08   # 20.2, reconferida ANTES da reserva DESTA passada das 13h16Z:
                              # TRES passadas, rodametria.com.br em 200 nas tres,
                              # /wp-json/rodametria/v1/status em 200 nas tres, e
                              # aquametria.com.br de controle em 200 nas MESMAS tres.
