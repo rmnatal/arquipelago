@@ -5,6 +5,42 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-08 11h50Z–12hxxZ — **O FECHO ESTAVA ESCRITO E A BANCADA COM REDE AINDA NÃO TINHA RESPONDIDO: O TETO DA FAIXA PUBLICADA EM `/veiculos/patinete-eletrico/` NÃO EXISTIA MAIS NA LOJA, E A DIVERGÊNCIA ERA DE 51%**
+
+**POR QUE ESTA ENTRADA EXISTE, e ela é a mesma execução das 10h16Z com a reserva REABERTA.** O fecho daquela passada foi escrito às 11h4xZ, com a bancada **sem rede** em 75 portões e 0 falha e os cinco portões de ar verdes. **A bancada COM REDE roda depois e demora alguns minutos** — ela é a que fala com a loja —, e quando respondeu trouxe **1 falha em 84 portões**: `conferir-divergencia-de-preco.py` releu os **82 itens publicados** na Shopee e reprovou **dois**, os dois na `patinete-eletrico` e os dois **caindo** mais de 50%.
+
+**A LIÇÃO DE MÉTODO, barata e para a próxima:** fechar entre a bancada sem rede e a com rede é declarar verde sobre o que ainda não respondeu. Pela **18.5** defeito no ar vem antes de fechar, então a reserva voltou em vez de a ilha ficar com defeito medido e sem dono — e isto está escrito no campo `executando_desde`, não só aqui.
+
+### O DEFEITO, LIDO NA LOJA E NÃO SUPOSTO
+
+| item | banco (no ar) | loja, 11h5xZ | divergência |
+|---|---|---|---|
+| `58212391371` — *500W Patinete Elétrico Adulto, 32KM/H, 22KM* | R$ 4.999,00 | **R$ 2.299,00** | **−54,0%** |
+| `58216497181` — *600W Patinete Elétrico Adulto, 40km/h, 35KM* | R$ 7.999,00 | **R$ 3.899,00** | **−51,3%** |
+
+**E o segundo não era um cartão qualquer: R$ 7.999,00 era o TETO DA FAIXA que a página publica em prosa.** Quem lia *"de R$ 1.297,13 a R$ 7.999,00"* recebia um teto de mercado que a loja já não cobrava — a mesma classe do despacho da ronda de 02/12 (*"o teto da faixa publicada não existe mais na loja"*), aqui com o sinal **duas vezes maior**. O teto que a ronda de 07/12 havia recontado para R$ 7.999,00 envelheceu em um dia: é a **25.1** em ação — preço apodrece, e nesta ilha ele apodrece rápido.
+
+**A `bicicleta-eletrica` estava em 0,0% nos 33 itens dela e não foi tocada.** A `moto-eletrica` segue sem vitrine (1 anúncio com link e preço, contra o piso de 3) e serve a caixa de ausência honesta da 25.2-c.
+
+### O CONSERTO, E ELE É O QUE O PRÓPRIO PORTÃO IMPRIME
+
+`coletar-por-consulta.py --gravar --so patinete-eletrico` e depois `gerar-vitrine-de-produto.py --gravar` — a receita que a linha de falha do portão já traz, com `--so` para não mexer nas outras duas consultas. **A faixa recontada sobre os MESMOS 49 anúncios** serve agora de **R$ 1.297,13 a R$ 7.788,99**, mediana **R$ 2.178,00**: o teto caiu para o 2.400W off-road e **a mediana não mudou um centavo**, que é o sinal de que o que envelheceu foram dois anúncios e não o mercado. A quarentena trabalhou na mesma passada: a loja devolveu de novo o `23898889810`, que está **aposentado**, e ele **não entrou**.
+
+**A VOLTA FOI FECHADA, e é isso que separa isto de "rodei o comando":** o portão foi rodado **DE NOVO depois do conserto** — 82 publicados, 82 relidos, **0 reprovado, 0 aviso, maior divergência 0,0%** nas duas consultas, **APROVADO**. Com o rastro `dados/ultima-divergencia.json` regravado, `teste-cadencia-de-recoleta.py` — que **lê o rastro** e reprovava com *"a tela publica preço que a loja já não cobra"* — voltou ao verde, e a bancada sem rede fecha em **75 portões, 0 falha**.
+
+**NO AR, CONFERIDO PELA 18.4 NA REVISÃO 198** (`/status` 198 = manifest 198; log com **9 linhas de item e 9 aplicados**, cada uma `ok`, e a conta da 20.10 em **zero**). Lido no HTML servido de `/veiculos/patinete-eletrico/` às 12h1xZ, com quebra de cache: **`R$ 7.999` tem ZERO ocorrência** na página e a prosa serve *"de R$ 1.297,13 a R$ 7.788,99, com a mediana em R$ 2.178,00"*; `R$ 4.999,00` também em **zero**, com os dois anúncios servindo **R$ 2.299,00** e **R$ 3.899,00**.
+
+**OS PORTÕES, depois do desembarque da 198:** `conferir-no-ar.py` **APROVADO** · `conferir-produto-no-ar.py` **1.196 afirmações, 0 falha** · `conferir-piso-no-navegador.mjs` **4 de 4 categorias com piso visível** · **portão de pixel da 32.5 APROVADO, 12 de 12**, pior caixa 405 px de 700 e pior compra **1.366 px** de 1.400, as 12 com as 4 fontes do `DESIGN` — **o mesmo pixel das três passadas anteriores**, porque preço trocado não move layout. **Bancada sem rede: 75 portões, 0 falha.**
+
+**PRÓXIMO PASSO DESBLOQUEADO:** o mesmo da entrada anterior, com uma linha a mais e uma a menos.
+1. **Nenhum despacho desta ilha fica aberto para a Fundação**, e a fila de construção segue vazia.
+2. **A cadência de 14/12 vale agora só para `bicicleta-eletrica` e `moto-eletrica`:** a `patinete-eletrico` foi recolhida hoje, por defeito e não por calendário, e o relógio dela reiniciou. Quem for recolher em 14/12 lê a data por consulta em `dados/anuncios-por-consulta.json` em vez de supor que as três vencem juntas.
+3. **11/12/2026** — a remedição da `scooter elétrica` pela 30.9, de carona.
+4. **Os cinco gestos do Raphael seguem de pé**, na lista ALTA da 34.5.
+5. **E a lição que vale para toda ilha desta fábrica:** a bancada tem **duas metades** e elas não terminam juntas. Quem fechar execução com a metade de rede em andamento fecha sobre a metade que não fala com a loja — e é a loja que muda sozinha.
+
+---
+
 ## 2026-12-08 10h16Z–11hxxZ — **A 5.3 PEDE `WebApplication` NA FERRAMENTA, A ESPECIFICAÇÃO DESTA ILHA PROMETE ISSO DESDE 28/10, E AS TRÊS FERRAMENTAS SERVIAM ZERO — COM AS TRÊS IRMÃS SERVINDO. E O PORTÃO QUE DEVIA TER VISTO LIA 2 DOS 3 BLOCOS DE JSON-LD DA HOME**
 
 **A ESCOLHA DA ILHA, em uma linha:** `foco.md` nomeia a **rodametria** desde 27/10 (foco total e absoluto), então pela **1.2** não houve escolha a fazer. `executando_desde: null`, logo nenhum bloco da Fundação vivo e nada para o git desempatar (**1.1**), e nenhuma reserva órfã para limpar pela 1.2-b.5. **NADA FUROU O FOCO, conferido no dado de `dados/despachos.md` e não suposto:** as duas entradas **ALTA** abertas são as duas de *"precisa do Raphael"* — os dois campos de configuração e a lista única da **34.5** —, e nenhuma é *"ilha no ar e quebrada"*, a única exceção que a 1.2 admite; pela **34.4** a Fundação nunca pega outra ilha por conta própria. Rede conferida **antes** da reserva pela **20.2**: três passadas às 10h16Z, `rodametria.com.br` em **200** nas três, `/wp-json/rodametria/v1/status` em **200** nas três, e `aquametria.com.br` de controle em **200** nas MESMAS três. Reserva aceita **de primeira**. Nenhum branch `claude/*` fora do `main` e nenhum PR aberto.

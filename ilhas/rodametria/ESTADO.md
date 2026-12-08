@@ -19,7 +19,19 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 08/12 as 10h16Z, e 
                           # home de 5 para 8 links e de /veiculos/ de 7 para 9.
 ultima_ronda: 2026-12-07T15:19Z   # RONDA DIARIA TECNICA de 07/12/2026, 14h2xZ-15h2xZ. SUBSTITUI o valor 2026-12-04T15:42Z, da ronda tecnica daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior (revisao 184 hoje as 13h44Z, execucao da Fundacao de 13h17Z). MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes com os content-types certos e caminho virgem em 404 na pagina da propria ilha, zero byte de HostGator; /status 184 = manifest 184; conferir-no-ar.py APROVADO; conferir-institucional-no-ar.py 261 afirmacoes 0 falha; conferir-produto-no-ar.py 1.196 afirmacoes 0 falha; conferir-piso-no-navegador.mjs 4 de 4 categorias com piso visivel; teste-afirmacao-de-tela.py 4.397 afirmacoes 0 falha (VOZ sem palavra proibida); teste-cluster-de-entrada.py 71 afirmacoes 0 falha; teste-f1-arvore.mjs 64 e teste-passagem-de-peso.mjs 50, 0 falha. COMPORTAMENTO A 390 px NA NUVEM, nas 12: menu de celular abrindo e fechando em 12 de 12 com aria-expanded alternando e a lista saindo de display none; rolagem horizontal ZERO nas 12; zero imagem sem alt; zero details aberto por padrao; breadcrumb nas 11 internas e ausente na home, como a 16.3 manda; 33 blocos de JSON-LD. AS TRES FERRAMENTAS APERTADAS DE VERDADE, com entrada trocada no formulario, botao clicado e numero conferido na mao: 11 de 11 certas (F1 em 5 casos, inclusive os dois limites de 1.000 W e 32 km/h da 996/2023; F2 em 3, com 1.200 Wh, 720 Wh e 374 Wh; F3 em 3, com 130 kg, 66 kg e 198 kg). PISO DA 25.2 CONTADO E NAO ESTIMADO: 84 itens publicados no banco (33 bicicleta, 50 patinete, 1 moto), ZERO sem url_produto e ZERO sem url_afiliado, e as tres consultas com url_busca e url_busca_produto - zero intestavel e zero sem piso; a conta do banco bate com o ar, que serve 84 links de afiliado unicos. TESTE DE VIDA DA 25.4, no Chrome do Raphael, abrindo a url_produto crua e NUNCA o link de afiliado: 14 fichas abertas, 11 COM VEREDITO e as 11 VIVAS - zero morta, zero Esgotado, zero produto-nao-existe, zero Nao Listado, zero de ferias - e 3 fichas SEM VEREDITO porque o CAPTCHA fechou a janela do dia na 14a leitura (nao se resolve CAPTCHA); as 3 buscas do piso respondendo com 24, 34 e 29 cartoes com preco. PRECO: 11 de 11 fichas medidas casam COM O BANCO NO CENTAVO, e o banco foi regerado hoje. OS TRES ITENS DO DESPACHO DE 04/12 ESTAO FECHADOS E RECONFERIDOS NO AR POR ESTA RONDA (18.4): o 23399661765 e o 9AQbaQJpbZ tem ZERO ocorrencia nas 12 URLs servidas; a faixa de /veiculos/patinete-eletrico/ foi recontada e serve de R$ 1.297,13 a R$ 7.999,00 com mediana em R$ 2.178,00 sobre 49 anuncios de 30 lojas lidos em 07/12/2026, e o teto de R$ 3.600,00 nao existe mais; e o portao de cluster varre TODA URL do sitemap. RECONFERENCIA DA 19.4(c) DO CONSERTO DE 04/12: /para-lojas/ continua com 2 links de entrada de miolo, contados dentro do main com menu e rodape fora, e zero pagina orfa nas 12. 25.2-c na moto-eletrica cumprida pela QUARTA reconferencia: a caixa de ausencia honesta serve o link de busca com rel sponsored e nomeia as duas aposentadorias. ZERO CONSERTO DESTA RONDA: nenhum dos tres achados e da lista 19.1. Despacho de 3 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-08T10:16Z   # A 5.3 PEDE `WebApplication` NA FERRAMENTA, A
+ultima_execucao: 2026-12-08T11:50Z   # DUAS ENTREGAS NO AR NESTA EXECUCAO, e a segunda
+                         # nasceu de a bancada COM REDE responder depois do fecho: O TETO DA
+                         # FAIXA de /veiculos/patinete-eletrico/ NAO EXISTIA MAIS NA LOJA.
+                         # 58212391371 banco R$ 4.999,00 x loja R$ 2.299,00 (-54,0%) e
+                         # 58216497181 banco R$ 7.999,00 x loja R$ 3.899,00 (-51,3%), o segundo
+                         # sendo o teto que a pagina publica em prosa. Recolhida a consulta
+                         # (`--so patinete-eletrico`) e regerada a vitrine: a faixa serve agora
+                         # de R$ 1.297,13 a R$ 7.788,99 sobre os MESMOS 49 anuncios, com a
+                         # mediana inalterada em R$ 2.178,00. VOLTA FECHADA: o portao rodado de
+                         # novo depois do conserto da 82 relidos, 0 reprovado, maior 0,0%,
+                         # APROVADO. CONFERIDO NO AR NA REVISAO 198: `R$ 7.999` com ZERO
+                         # ocorrencia na pagina.
+                         # A PRIMEIRA ENTREGA, das 10h16Z:
                          # ESPECIFICACAO DESTA ILHA PROMETE ISSO DESDE 28/10/2026 E AS TRES
                          # FERRAMENTAS SERVIAM ZERO — com as tres irmas servindo (aquametria 7
                          # arquivos PHP, robometria 5, clubedomosaico 4). DESEMBARCADO E
@@ -46,26 +58,15 @@ ultima_execucao: 2026-12-08T10:16Z   # A 5.3 PEDE `WebApplication` NA FERRAMENTA
                          # ilha nao pode fazer nem pela varredura da 32.4. Quatro lugares
                          # trocados; em conferir-no-ar.py virou `blocos_de_jsonld()`.
                          # A LEITURA NOVA NAO ACHOU DEFEITO atras da cegueira: APROVADO nas 12.
-executando_desde: 2026-12-08T11:50Z   # A MESMA EXECUCAO DAS 10h16Z, REABERTA — e o
-                         # motivo vai dito: o fecho das 11h4xZ foi ESCRITO ANTES de a bancada
-                         # COM REDE terminar, e ela achou DEFEITO NO AR. A bancada sem rede (75
-                         # portoes) fechou em 0 falha e a com rede (84) demora alguns minutos:
-                         # `conferir-divergencia-de-preco.py` reprovou com DOIS precos
-                         # publicados divergindo mais de 50% da loja — 58212391371 (banco
-                         # R$ 4.999,00 x loja R$ 2.299,00, -54,0%) e 58216497181 (banco
-                         # R$ 7.999,00 x loja R$ 3.899,00, -51,3%), os dois na
-                         # patinete-eletrico, e o segundo e o TETO DA FAIXA que a pagina
-                         # publica. Pela 18.5 defeito no ar vem antes de fechar, entao a reserva
-                         # volta em vez de a ilha ficar com defeito medido e sem dono.
-                         # A LICAO, barata e para a proxima: a bancada COM REDE roda DEPOIS da
-                         # sem rede e e ela que fala com a loja. Fechar entre as duas e declarar
-                         # verde sobre o que ainda nao respondeu.
-                         # O comentario da reserva original, de 10h16Z:
-                         # Ilha EM FOCO pelo foco.md (1.2): rodametria desde 27/10/2026, foco
-                         # TOTAL e ABSOLUTO. NADA FUROU O FOCO, conferido no dado de
-                         # dados/despachos.md: as duas entradas ALTA abertas sao as duas de
-                         # "precisa do Raphael", e NENHUMA e "ilha no ar e quebrada".
-                         # Rede conferida ANTES da reserva pela 20.2 (ver o campo `rede`).
+executando_desde: null   # LIMPO no fecho DEFINITIVO desta execucao (passo 7 da secao 1),
+                         # as 12h2xZ. A reserva foi aberta as 10h16Z, fechada as 11h4xZ e
+                         # REABERTA as 11h50Z, porque o fecho estava escrito antes de a bancada
+                         # COM REDE responder e ela achou defeito no ar: dois precos publicados
+                         # divergindo mais de 50% da loja, um deles o TETO DA FAIXA da pagina
+                         # de patinete. Consertado por recoleta da consulta e conferido no ar
+                         # na revisao 198. A LICAO fica no REGISTRO.md: a bancada tem DUAS
+                         # metades e elas nao terminam juntas; fechar entre as duas e declarar
+                         # verde sobre o que ainda nao falou com a loja.
 rede: aberta em 2026-12-08   # 20.2, conferida ANTES da reserva DESTA passada das 10h16Z:
                              # TRES passadas, rodametria.com.br em 200 nas tres,
                              # /wp-json/rodametria/v1/status em 200 nas tres, e
@@ -89,6 +90,22 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  DUAS ENTREGAS NO AR NESTA EXECUCAO. A SEGUNDA, as 11h50Z: O TETO DA FAIXA de
+  /veiculos/patinete-eletrico/ NAO EXISTIA MAIS NA LOJA — 58216497181 com banco
+  R$ 7.999,00 contra loja R$ 3.899,00 (-51,3%) e 58212391371 com R$ 4.999,00
+  contra R$ 2.299,00 (-54,0%). Recolhida a consulta e regerada a vitrine: a faixa
+  serve de R$ 1.297,13 a R$ 7.788,99 sobre os MESMOS 49 anuncios, mediana
+  inalterada. Volta fechada (portao rodado de novo: 0 reprovado) e conferido no ar
+  na revisao 198, com `R$ 7.999` em ZERO ocorrencia.
+  COMO O DEFEITO FOI ACHADO, porque e a parte reusavel: a bancada COM REDE
+  respondeu DEPOIS de o fecho estar escrito. Ela tem duas metades (75 portoes sem
+  rede, 84 com) e elas NAO terminam juntas; a de rede e a que fala com a loja.
+  Fechar entre as duas e declarar verde sobre o que ainda nao respondeu, e pela
+  18.5 a reserva voltou em vez de a ilha ficar com defeito medido e sem dono.
+  E A CADENCIA MUDOU: a patinete-eletrico foi recolhida HOJE, por defeito e nao
+  por calendario, entao o gatilho de 14/12 vale so para bicicleta-eletrica e
+  moto-eletrica. Quem recolher le a data POR CONSULTA no banco de anuncios.
+  A PRIMEIRA ENTREGA, das 10h16Z:
   A 5.3 PEDE `WebApplication` NA FERRAMENTA, A ESPECIFICACAO DESTA ILHA PROMETE
   ISSO DESDE 28/10/2026 E AS TRES FERRAMENTAS SERVIAM ZERO — com as tres irmas
   servindo. Conferido no ar na revisao 197.
