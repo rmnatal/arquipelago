@@ -97,7 +97,7 @@ if ( ! defined( 'RODAMETRIA_F1_VERSAO' ) ) {
 	   SEM o formulario da F1 e SEM a barra fixa, e o `/casca` nao trazia
 	   `rodametria-f1` nenhum — que e exatamente a ausencia que a 20.7 desenhou
 	   para ser o sinal. Tres dos cinco portoes de pagina ficaram verdes. */
-	define( 'RODAMETRIA_F1_VERSAO', '1.12.0' );
+	define( 'RODAMETRIA_F1_VERSAO', '1.12.1' );
 }
 
 if ( ! defined( 'RODAMETRIA_ID_DADOS_F1' ) ) {
@@ -1208,13 +1208,27 @@ add_action( 'wp_head', function () {
 		return;
 	}
 
+	/* A CLÁUSULA DAS ENTRADAS VAI EM PROSA E OS RÓTULOS VÃO NO `featureList`, e
+	   esta divisão foi medida antes de ir ao ar. A primeira versão enfiava os
+	   rótulos do formulário dentro da frase e saía assim: *"a partir de Potência
+	   nominal (W), Velocidade máxima de fábrica (km/h) e Tem acelerador?"* — três
+	   maiúsculas no meio da oração e uma INTERROGAÇÃO no meio de uma afirmação.
+	   Rótulo de campo é rótulo de campo; `featureList` é o lugar dele, literal,
+	   como o formulário o serve. O que vai na prosa é a mesma coisa dita como
+	   quem fala.
+	   E A SAÍDA SE CHAMA "LINHA DA TABELA DA REGRA" E NÃO "CATEGORIA DA
+	   RESOLUÇÃO": a quarta linha é `acima do ciclomotor`, que a resolução
+	   decide pelo art. 2º, §§ 6º e 7º SEM dizer se é motocicleta, motoneta ou
+	   triciclo — o próprio campo `placa` dela diz *"conforme o caso — e a
+	   resolução não diz qual"*. Chamar as quatro de "categorias da 996/2023"
+	   prometeria uma classificação que a quarta linha recusa a dar. */
 	$desc = sprintf(
-		'Classifica um veículo elétrico em uma das %d categorias da Resolução Contran nº 996/2023 '
-			. '(%s) a partir de %s, e devolve a categoria com o artigo que a decide e o que ela '
-			. 'exige de placa e registro.',
+		'Classifica um veículo elétrico pela Resolução Contran nº 996/2023: lê a potência '
+			. 'nominal em watts, a velocidade máxima de fábrica em km/h e se o veículo tem '
+			. 'acelerador, e devolve uma das %d linhas da tabela da regra (%s) com o artigo que '
+			. 'a decide e o que ela exige de placa e registro.',
 		count( $categorias ),
-		rodametria_casca_lista( $categorias ),
-		rodametria_casca_lista( $entradas )
+		rodametria_casca_lista( $categorias )
 	);
 	if ( empty( $d['habilitacao_respondida'] )
 		&& ! empty( $d['frases_molde']['habilitacao_pendente'] ) ) {

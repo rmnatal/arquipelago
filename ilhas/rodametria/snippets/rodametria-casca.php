@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.1' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -1141,6 +1141,16 @@ function rodametria_casca_contagem( $n, $nenhum, $um, $varios ) {
  * `wp_json_encode()`, que escapa sozinho, e escapar duas vezes serviria
  * `&amp;#039;` a quem le o JSON-LD. Quem a chamar para HTML escapa na saida.
  *
+ * O SEPARADOR MUDA QUANDO O ITEM TEM VIRGULA, e isto nao e preciosismo: ele foi
+ * medido na PRIMEIRA chamada, antes de ir ao ar. Os tres grupos da F3 saem do
+ * molde dela como "Aguentam com folga", "Passam, mas no limite" e "Nao aguentam
+ * o seu peso" — e o item do meio tem virgula dentro. Com virgula de separador a
+ * lista sai *"Aguentam com folga, Passam, mas no limite e Nao aguentam o seu
+ * peso"*, que lido por quem nao conhece os grupos tem QUATRO partes e nao tres.
+ * Com ponto e virgula a fronteira volta a existir. E a norma do portugues para
+ * enumeracao de itens que ja contem virgula, e e a familia do plural que mente:
+ * a forma do texto afirmando uma contagem diferente da real.
+ *
  * @param array $itens as partes, ja na ordem — nunca digitadas aqui.
  * @return string a lista em prosa, ou string vazia se nao houver item.
  */
@@ -1156,9 +1166,18 @@ function rodametria_casca_lista( $itens ) {
 	if ( 1 === $n ) {
 		return $itens[0];
 	}
+
+	$com_virgula = false;
+	foreach ( $itens as $i ) {
+		if ( false !== strpos( $i, ',' ) ) {
+			$com_virgula = true;
+			break;
+		}
+	}
+
 	$ultimo = array_pop( $itens );
 
-	return implode( ', ', $itens ) . ' e ' . $ultimo;
+	return implode( $com_virgula ? '; ' : ', ', $itens ) . ' e ' . $ultimo;
 }
 }
 
