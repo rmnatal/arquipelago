@@ -97,7 +97,12 @@ if ( ! defined( 'RODAMETRIA_F1_VERSAO' ) ) {
 	   SEM o formulario da F1 e SEM a barra fixa, e o `/casca` nao trazia
 	   `rodametria-f1` nenhum — que e exatamente a ausencia que a 20.7 desenhou
 	   para ser o sinal. Tres dos cinco portoes de pagina ficaram verdes. */
-	define( 'RODAMETRIA_F1_VERSAO', '1.12.1' );
+	/* 1.12.1 -> 1.13.0 EM 08/12/2026 as 16h3xZ: o pacote de dado desta
+	   ferramenta deixa de mandar ao navegador o limite de velocidade de
+	   municipio com o ato NAO LIDO. Medido no ar na home, nesta data, com
+	   quebra de cache: `{"id":"campinas","nome":"Campinas","ato_lido":false,
+	   "limite_kmh":20}` e o mesmo par com `"rio-de-janeiro"` e `25`. */
+	define( 'RODAMETRIA_F1_VERSAO', '1.13.0' );
 }
 
 if ( ! defined( 'RODAMETRIA_ID_DADOS_F1' ) ) {
@@ -1587,17 +1592,36 @@ function rodametria_f1_municipios_para_o_js() {
 		return $saida;
 	}
 	foreach ( (array) $banco['registros'] as $m ) {
-		$saida[] = array(
+		/* A CHAVE NAO SE CHAMA `publicavel`, E ISSO FOI MEDIDO NO AR: a 32.4
+		   lista essa palavra entre as de bastidor, e o portao de ar a achou
+		   CINCO vezes no HTML servido da home em 06/11/2026 — dentro deste
+		   pacote JSON. Invisivel para o visitante e perfeitamente legivel
+		   para quem le o fonte, que e o que a visao geral de IA ingere.
+		   `ato_lido` diz o que o campo significa, e em portugues. */
+		$ato_lido = ( isset( $m['status'] ) && 'publicavel' === $m['status'] );
+		$saida[]  = array(
 			'id'          => isset( $m['id'] ) ? (string) $m['id'] : '',
 			'nome'        => isset( $m['nome'] ) ? (string) $m['nome'] : '',
-			/* A CHAVE NAO SE CHAMA `publicavel`, E ISSO FOI MEDIDO NO AR: a 32.4
-			   lista essa palavra entre as de bastidor, e o portao de ar a achou
-			   CINCO vezes no HTML servido da home em 06/11/2026 — dentro deste
-			   pacote JSON. Invisivel para o visitante e perfeitamente legivel
-			   para quem le o fonte, que e o que a visao geral de IA ingere.
-			   `ato_lido` diz o que o campo significa, e em portugues. */
-			'ato_lido'    => ( isset( $m['status'] ) && 'publicavel' === $m['status'] ),
-			'limite_kmh'  => isset( $m['limite_velocidade_kmh'] ) ? $m['limite_velocidade_kmh'] : null,
+			'ato_lido'    => $ato_lido,
+			/* O NUMERO SO VIAJA COM O ATO LIDO, E A LINHA ANTERIOR DESTE ARQUIVO
+			   MANDAVA O NUMERO SEMPRE — o comentario no topo desta funcao escreve
+			   a regra desde 06/11/2026 ("mandar o numero dele faria o navegador
+			   publicar um limite que a pagina se recusa a publicar") e o codigo a
+			   quebrava na linha de baixo. O conserto de 06/11 trocou o NOME da
+			   chave e deixou o NUMERO viajando: 32 dias.
+			   MEDIDO NO AR EM 08/12/2026 as 16h2xZ, na home, com quebra de cache:
+			   `"nome":"Rio de Janeiro","ato_lido":false,"limite_kmh":25` — e os
+			   25 km/h sao exatamente o numero que a prosa da MESMA pagina gasta um
+			   paragrafo recusando ("A gente nao leu o ato dessa prefeitura, entao
+			   nao diz aqui qual e o limite de la"), atribuido no banco a um
+			   publicador de nivel 7. O JS nunca le este campo com `ato_lido`
+			   falso (`if ( m.ato_lido && m.limite_kmh !== null )`), entao o numero
+			   era dado MORTO para o visitante e dado VIVO para quem le o fonte,
+			   que e o que a visao geral de IA ingere (secao 5 e 32.4-b).
+			   O portao que o rele no ar e `ferramentas/conferir-pacote-no-ar.py`. */
+			'limite_kmh'  => ( $ato_lido && isset( $m['limite_velocidade_kmh'] ) )
+				? $m['limite_velocidade_kmh']
+				: null,
 		);
 	}
 

@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 199,
+  "revisao": 201,
   "atualizado_em": "2026-12-08",
   "estado": "nascendo",
   "desembarque": {
@@ -35,8 +35,8 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "8adeaa20d2035c4af91ecc3e28a5264613dfa865d956ec9864af919ace1ff22f",
-      "versao": "1.12.1",
+      "sha256": "c4f1ed52fb04ef054acfeda2223e2bf7a8dab1029d68a678de71e915dc4c39c5",
+      "versao": "1.13.0",
       "mudou_em": "2026-12-08",
       "renderiza": [
         "inicio"
@@ -249,7 +249,7 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "5d88ddf2ef86d2b8c53a999affc2b403b1f055b8525ac0840b2732afe9231fc6",
+      "sha256": "95da78d18b386e86591d664b7ad0eabc9ebf771baf38b1f35121104c1d1853ed",
       "mudou_em": "2026-12-08",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },
