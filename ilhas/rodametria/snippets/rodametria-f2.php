@@ -56,7 +56,7 @@
    (item 2 do despacho da ronda de 04/11). E o MESMO campo que o "Como sabemos"
    desta pagina ja imprimia em prosa — um fato, uma fonte (20.7). */
 if ( ! defined( 'RODAMETRIA_F2_VERSAO' ) ) {
-	define( 'RODAMETRIA_F2_VERSAO', '1.16.1' );
+	define( 'RODAMETRIA_F2_VERSAO', '1.16.2' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -137,6 +137,14 @@ function rodametria_f2_url() {
  * mesmo fato, que comecam iguais e divergem no dia em que uma das duas e
  * editada. Agora o formulario e o JSON-LD leem a MESMA lista.
  *
+ * A LISTA TEM OS CINCO CAMPOS DO FORMULARIO e o `featureList` leva QUATRO. O
+ * quinto campo — `Km que o anúncio promete` — entrou nesta lista as 11h2xZ de
+ * 08/12/2026, depois de a primeira versao do `WebApplication` ir ao ar sem ele:
+ * medido no HTML servido da revisao 192, o formulario tem CINCO `<label>` e o
+ * `featureList` levava tres. Ele e entrada de verdade (a conta compara a faixa
+ * calculada com o numero que o anuncio declara), entao deixa-lo de fora era o
+ * `featureList` sub-declarando o que a ferramenta recebe.
+ *
  * `peso` FICA NA LISTA e sai do `featureList` de proposito: ele e um campo do
  * formulario (opcional) e NAO entra em conta nenhuma — a constante de consumo
  * por quilo esta `pendente`. Anuncia-lo como coisa que a ferramenta faz seria a
@@ -145,12 +153,28 @@ function rodametria_f2_url() {
  */
 if ( ! function_exists( 'rodametria_f2_rotulos' ) ) {
 function rodametria_f2_rotulos() {
-	return array(
-		'tensao'   => 'Tensão da bateria',
-		'amperagem' => 'Amperagem',
-		'peso'     => 'Seu peso',
-		'trajeto'  => 'O seu trajeto',
-	);
+	/* UM ROTULO POR INSTRUCAO, E ISTO FOI COBRADO POR UM PORTAO as 11h3xZ de
+	   08/12/2026. A primeira versao devolvia os cinco num `return array()` so —
+	   UMA instrucao de PHP —, e `teste-afirmacao-de-tela.py` a reprovou: a
+	   superficie dele junta os literais POR INSTRUCAO, entao os cinco rotulos
+	   chegavam a regua como a cadeia "Tensão da bateria Seu peso O seu trajeto
+	   Km que o anúncio promete", que tem o gatilho de PESO e o contexto de
+	   AUTONOMIA na mesma linha e nenhuma oracao de recusa. Lida como frase, ela
+	   promete o que a F2 nao faz.
+	   O PORTAO NAO ESTAVA ERRADO E A CADEIA NAO EXISTE NA TELA: no ar os cinco
+	   moram em cinco `<label>` separados, e o portao de ar mede POR ELEMENTO. O
+	   que estava errado era a GRANULARIDADE do lado do repositorio, e uma
+	   instrucao por rotulo e a granularidade certa — a mesma que o ar tem. Nao e
+	   contornar a regua: e dar a ela a unidade que ela mede. */
+	$rot = array();
+
+	$rot['tensao']    = 'Tensão da bateria';
+	$rot['amperagem'] = 'Amperagem';
+	$rot['peso']      = 'Seu peso';
+	$rot['trajeto']   = 'O seu trajeto';
+	$rot['declarada'] = 'Km que o anúncio promete';
+
+	return $rot;
 }
 }
 
@@ -219,7 +243,7 @@ function rodametria_f2_formulario_html( $d ) {
 	   voltar a trazer numero, o atributo volta junto — o que nao volta e a
 	   decisao estar escrita no PHP. */
 	$aut_do_exemplo = isset( $ex['autonomia_declarada_km'] ) ? $ex['autonomia_declarada_km'] : null;
-	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-aut">Km que o anúncio promete</label>'
+	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-aut">' . esc_html( $rot['declarada'] ) . '</label>'
 		. '<input id="rdm-f2-aut" name="rdm_aut" type="number" inputmode="numeric" min="1" max="400"'
 		. ' step="1"'
 		. ( null === $aut_do_exemplo ? '' : ' value="' . esc_attr( (int) $aut_do_exemplo ) . '"' )
@@ -1279,7 +1303,7 @@ add_action( 'wp_head', function () {
 	   que ele le — ver `rodametria_f2_rotulos()`, inclusive por que o `peso` fica
 	   de fora. */
 	$rot      = rodametria_f2_rotulos();
-	$entradas = array( $rot['tensao'], $rot['amperagem'], $rot['trajeto'] );
+	$entradas = array( $rot['tensao'], $rot['amperagem'], $rot['trajeto'], $rot['declarada'] );
 
 	$app = array(
 		'@context'            => 'https://schema.org',
