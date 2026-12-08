@@ -5,6 +5,106 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-08 16h24Z–17hxxZ — **A PÁGINA MAIS FORTE DA ILHA SE RECUSAVA, EM PROSA E POR UM PARÁGRAFO INTEIRO, A PUBLICAR UM NÚMERO QUE ELA SERVIA NO FONTE — E O CONSERTO DE 06/11 TROCOU O NOME DA CHAVE E DEIXOU O NÚMERO VIAJANDO, POR 32 DIAS**
+
+**COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA, porque é a parte reusável.** A fila foi relida NO DADO e segue vazia; os três gatilhos que a destravam sem gesto humano são de calendário (11/12 scooter pela 30.9, 14/12 cadência, 15/12 releitura dos cartões). A série da 34.1 era **ZERO** — a passada das 13h16Z pôs data de preço nova na tela —, logo a 34.2 não se aplicava e esta execução tinha de achar trabalho. **A pergunta foi a que a passada anterior pré-registrou neste arquivo: o que esta ilha publica que instrumento NENHUM relê?** A resposta não estava no texto: estava no **pacote de dado** que as três ferramentas mandam ao navegador — `var D`, três por sitemap —, que **nenhum dos 86 portões abria**.
+
+**A BANCADA ESTAVA VERDE NAS DUAS METADES, ANTES DE QUALQUER CONSERTO, E ISSO É O DADO.** 77 portões sem rede e **86 com rede e com o ar, 0 falha nas duas** — e o defeito estava no ar havia 32 dias. Portão que lê o texto que a pessoa vê não alcança o que a página serve.
+
+### O DEFEITO, MEDIDO NO AR
+
+`https://rodametria.com.br/` (a home, onde mora a F1), lida às 16h2xZ de 08/12/2026 no HTML servido com quebra de cache. Dentro do pacote `var D` da ferramenta:
+
+```json
+{"id":"campinas","nome":"Campinas","ato_lido":false,"limite_kmh":20}
+{"id":"rio-de-janeiro","nome":"Rio de Janeiro","ato_lido":false,"limite_kmh":25}
+```
+
+Os quatro registros de `dados/municipios.json` são **`pendente`**, e o `motivo_do_status` do Rio diz com todas as letras que *"a atribuição ao Rio é de um publicador de nível 7, o mais fraco dos que este banco aceita em qualquer campo"* — `tupi.fm`, lido em 28/10/2026.
+
+**E A MESMA PÁGINA GASTA UM PARÁGRAFO RECUSANDO EXATAMENTE ESSE NÚMERO**, no texto que a pessoa lê:
+
+> *"O terceiro par, 350 W com 25 km/h, não está na resolução. Ele aparece atribuído a uma regra do município do Rio de Janeiro e é repetido como se fosse o limite nacional da bicicleta elétrica. **A gente não leu o ato dessa prefeitura, então não diz aqui qual é o limite de lá.**"*
+
+A prosa recusa o número; o fonte o serve. **Na mesma requisição, no mesmo byte stream.**
+
+### A CAUSA, E ELA ESTAVA ESCRITA EM CIMA DA LINHA QUE A QUEBRAVA
+
+O comentário de `rodametria_f1_municipios_para_o_js()`, em `snippets/rodametria-f1.php`, escreve a regra desde **06/11/2026**:
+
+> *"Os municipios que o JS precisa, com o STATUS e nunca so o numero: municipio com ato NAO LIDO tem frase propria, e **mandar o numero dele faria o navegador publicar um limite que a pagina se recusa a publicar**."*
+
+E a linha imediatamente abaixo mandava o número **sempre**:
+
+```php
+'limite_kmh'  => isset( $m['limite_velocidade_kmh'] ) ? $m['limite_velocidade_kmh'] : null,
+```
+
+**O que aconteceu em 06/11 foi um conserto pela metade, e a metade feita está documentada no próprio comentário:** o portão de ar daquele dia achou a palavra `publicavel` **cinco vezes** no HTML servido da home, dentro deste mesmo pacote, e a 32.4 proíbe palavra de bastidor na página pública. **A chave foi renomeada para `ato_lido` e o número continuou viajando.** Trocou-se o rótulo do campo e não o que ele carregava.
+
+### POR QUE ISSO É DEFEITO E NÃO DETALHE
+
+O JS **nunca lê** o campo quando o ato não foi lido — `if ( m.ato_lido && m.limite_kmh !== null )`, e o ramo que sobra imprime `municipal_conhecido_pendente`, que não traz dígito. Logo o número era **dado morto para o visitante e dado vivo para quem lê o fonte**, que é precisamente o que a visão geral de IA ingere (seção 5, que é regra de primeira classe nesta fábrica desde 08/09/2026).
+
+**A família tem nome e é da própria ilha: a 32.4-b, na frase dela** — *"a 32.4 é sobre o que a página SERVE, não sobre o que o leitor VÊ"*. Em 04/11 a cicatriz foram comentários de CSS; aqui é um número de regra de trânsito que a página se recusa a afirmar. E o dado que a ilha existe para acertar é **a categoria legal**: o `Específico desta ilha` do `PROMPT.md` diz que errar para o lado permissivo *"manda alguém para a rua sem habilitação"*.
+
+### O CONSERTO
+
+`snippets/rodametria-f1.php`, F1 **1.12.1 → 1.13.0**: `limite_kmh` só viaja com `ato_lido` verdadeiro.
+
+```php
+$ato_lido = ( isset( $m['status'] ) && 'publicavel' === $m['status'] );
+...
+'limite_kmh'  => ( $ato_lido && isset( $m['limite_velocidade_kmh'] ) )
+    ? $m['limite_velocidade_kmh']
+    : null,
+```
+
+### O PORTÃO NOVO, E A 31.2 ESTÁ CUMPRIDA COM O DEFEITO NOMEADO
+
+`ferramentas/conferir-pacote-no-ar.py` relê **todo** pacote `var D` das URLs do `wp-sitemap` servido e cobra:
+
+1. **ato NÃO lido com número** — a afirmação central, o defeito de hoje;
+2. **ato lido SEM número** — o outro sentido, senão o molde `municipal_conhecido` sai com buraco na tela (*"limita a  km/h"*);
+3. **chave nova no pacote** que ninguém decidiu publicar — é o defeito de hoje com outro nome;
+4. **chave ausente**, que não declara nada (e o portão não julga o valor de uma chave que falta: inventar valor para reprovar é a 25.4-b.1 ao contrário);
+5. **a terceira conta da seção 8** — a lista é recontada em Python, direto de `dados/municipios.json`, por caminho diferente do que o PHP usa, e comparada item por item com o que foi ao ar;
+6. **zero pacote com `municipios` é falha**, não "nada a medir" — é a 32.5-b (*"régua que não varre todas certifica a página que o autor abriu"*).
+
+**E ELE REPROVOU O AR ANTES DO DESEMBARQUE, que é a prova que importa:** `52 afirmações, 2 falhas`, nomeando Campinas 20 e Rio 25. Mundo fabricado prova que a régua morde; o ar prova que ela mordeu o defeito **real**.
+
+O `--autoteste` roda sem rede com **8 provas**, entre elas o **leitor de pacote no corte que expressão regular erra**: os moldes da ferramenta trazem `{municipio}` e `{limite_kmh}` **dentro de string**, e regra gulosa ou preguiçosa até `};` erra as duas pontas — quem fecha a chave é `json.JSONDecoder().raw_decode`. E pacote ilegível sai como **achado**, nunca como silêncio.
+
+**A lição de narração, obedecida de propósito:** a prosa dos mundos fabricados diz **COBRADO** e nunca a palavra do veredito, porque o `veredito_do_texto` da bancada lê `\bREPROVADO\b` em qualquer linha — foi assim que dois portões nasceram INERTES na passada das 13h16Z de hoje, e a lição estava escrita no `bloco_atual`.
+
+### O DESEMBARQUE, E ELE TEVE DE ESPERAR O EVENTO VENCER
+
+O `main` recebeu a revisão **201** às 16h3xZ e o ar seguiu servindo **199** por três minutos, com o `raw.githubusercontent.com` já servindo 201 — **não era cache do GitHub (20.5), era a janela do evento (20.9)**: a última rodada do WP-Cron tinha sido às **16:17:08** e o evento vence de 1.800 em 1.800 segundos. Abrir a home não antecipa evento que não venceu; o que ela faz é disparar o que já venceu. A revisão entrou às **16:39:42**, na primeira rodada devida.
+
+**AS 10 LINHAS DA REVISÃO 201 LIDAS UMA POR UMA (20.4 e 20.8), e todas dizem `ok`** — nove de `dados/` e `snippets/rodametria-f1: ok (snippet #10 atualizado)`. A janela do log tem 15 linhas e a revisão aplicou 10: **nada rolou para fora da janela**, logo a leitura é completa e não só verde.
+
+### A CONFERÊNCIA NO AR (18.4)
+
+Na revisão 201, `https://rodametria.com.br/`, duas passadas com quebra de cache:
+
+| o que | antes | depois |
+|---|---|---|
+| `"limite_kmh":20` no fonte | 1 | **0** |
+| `"limite_kmh":25` no fonte | 1 | **0** |
+| municípios com `"ato_lido":false,"limite_kmh":null` | 2 de 4 | **4 de 4** |
+
+`conferir-pacote-no-ar.py`: **52 afirmações, 0 falha, APROVADO** — o mesmo portão que, no mesmo ar, três quartos de hora antes, saía com as duas falhas nomeadas.
+
+**A 32.5 foi remedida no navegador de verdade, porque a F1 mudou:** 12 de 12 páginas dentro do teto, pior caixa 405 px (teto 700) e pior compra **1.366 px** (teto 1.400) — **idêntica à de antes**, que é o que se espera de uma mudança que tira byte do fonte e não põe pixel na tela. As 4 fontes do `DESIGN.md` carregaram nas 12, pelos 5 arquivos de `fontes/`, sem depender da lista de domínios permitidos desta nuvem.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+Nenhum despacho desta ilha aberto para a Fundação. A fila de construção segue vazia e os gatilhos que a destravam sem gesto humano são de calendário: **11/12** (scooter, pela 30.9), **14/12** (cadência de `bicicleta-eletrica` e `moto-eletrica`) e **15/12** (releitura da loja para os cartões das ferramentas). Os cinco gestos do Raphael seguem sendo o que trava esta ilha de verdade — a lista única e a ALTA da 34.5 em `dados/despachos.md`.
+
+**E A PERGUNTA PARA A PRÓXIMA PASSADA DE FILA VAZIA, pré-registrada como a de hoje foi:** a de hoje achou o defeito perguntando *o que esta ilha publica que instrumento nenhum relê?* e a resposta foi **o pacote de dado**, não o texto. A próxima vira a mesma pergunta para o outro lado: **o que esta ilha DECIDE que nenhum portão vê decidir?** O caso-limite já tem nome — os dois cartões da F2 que publicam preço de **Mercado Livre de 27/10** (42 dias) ao lado de um botão que abre a **Shopee**, com a própria ilha tendo medido que naquela prateleira a Shopee devolve R$ 1.255 a R$ 15.000 para o mesmo modelo. Não é defeito de encanamento e nenhum portão o cobra: o `teste-idade-do-preco-da-ferramenta.py` o deixa sair como **aviso nomeado** de propósito, porque o ML devolve 403 pelas duas portas. **A pergunta é se preço de uma loja ao lado do botão de outra é procedência ou é ruído** — e ela se responde na tela, não na bancada.
+
+---
+
 ## 2026-12-08 13h16Z–13h4xZ — **A FERRAMENTA QUE RELÊ A LOJA PARA O BANCO DA ILHA MORRIA NO PRIMEIRO REGISTRO, E A BANCADA IMPRIMIA `ok` PARA ELA EM TODA PASSADA — A F2 PUBLICAVA PREÇO DE 34 DIAS QUE INSTRUMENTO NENHUM COBRAVA**
 
 **COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA, porque é a parte reusável.** A fila foi relida NO DADO e segue vazia (blocos 1 a 8 entregues; o 5 travado por `pauta.md`, que a 17.1 proíbe a Fundação escrever; as quatro consultas `alvo` sem página relidas uma a uma — scooter com remedição pré-registrada para 11/12, `bike eletrica` e `motos eletricas para adultos` fechadas pela 30.4, as duas `nao-medida` esperando o Chrome pela 30.8). A série da 34.1 era **ZERO** — a passada das 11h50Z fechou com duas entregas no ar —, logo a 34.2 não se aplicava e esta execução tinha de achar trabalho. A pergunta que achou foi a da passada das 10h16Z virada para o outro lado: **o que esta ilha publica que instrumento NENHUM relê?** A resposta saiu de contar os `@type` do JSON-LD das 12 URLs servidas e cair numa assimetria — a F2 serve `Product` **4 vezes** e `Offer` **uma**. A assimetria era honesta; o que estava atrás dela não.
