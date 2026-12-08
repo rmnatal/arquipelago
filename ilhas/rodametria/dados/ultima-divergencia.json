@@ -3,7 +3,7 @@
  "ilha": "rodametria",
  "publicar": false,
  "o_que_este_arquivo_e": "O RASTRO do portao `conferir-divergencia-de-preco.py`, que precisa de rede. A bancada SEM rede (`teste-cadencia-de-recoleta.py`) REPROVA quando este arquivo esta ausente ou mais velho que o `colhido_em` do banco — rastro mais velho que o dado e rastro sobre outro dado. Mesma funcao que `dados/ultimo-pixel.json` cumpre para o teto da 32.5.",
- "medido_em": "2026-12-08T16:43Z",
+ "medido_em": "2026-12-08T19:53Z",
  "medido_em_data": "2026-12-08",
  "colhido_em_do_banco": "2026-12-08",
  "canal": "Open API de afiliado da Shopee, productOfferV2 por palavra-chave (nunca o link de afiliado)",
@@ -12,8 +12,8 @@
  "aviso_pct": 5.0,
  "de_onde_sai_o_teto": "As 10 fichas medidas em 02/12/2026 se separam em dois grupos com um vazio entre eles: 6 casaram no centavo, 2 deram ruido de cupom (-0,9% e +1,2%) e 2 andaram de verdade (-28,6% e -30,9%). Entre 1,2% e 28,6% nao ha nada medido, e 10% cai nesse vazio.",
  "amostra": 82,
- "relidos": 75,
- "nao_relidos": 7,
+ "relidos": 64,
+ "nao_relidos": 18,
  "maior_divergencia": {
   "item_id": 40580407306,
   "shop_id": 1430676030,
@@ -443,18 +443,18 @@
    "item_id": 23999860661,
    "nome": "Patinete Elétrico Adulto Dobrável 23km/h Autonomia 25km com Aplicativo",
    "preco_banco": 1425.59,
-   "preco_loja": 1425.59,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 22899142088,
    "nome": "Patinete Elétrico Scooter 350W Adulto Alta Velocidade Bateria Longa Su",
    "preco_banco": 1799.0,
-   "preco_loja": 1799.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -524,18 +524,18 @@
    "item_id": 58265317472,
    "nome": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motor",
    "preco_banco": 1297.13,
-   "preco_loja": 1297.13,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 23994917531,
    "nome": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
    "preco_banco": 1695.92,
-   "preco_loja": 1695.92,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -605,9 +605,9 @@
    "item_id": 22899206289,
    "nome": "Patinete Eletrico Adulto 350w Velocidade Máxima De 32 Km/h 25 Km De Au",
    "preco_banco": 1890.0,
-   "preco_loja": 1890.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -623,9 +623,9 @@
    "item_id": 58272768414,
    "nome": "Patinete Elétrico Safe Drop Go-x06 250w Dobrável Adulto Preto",
    "preco_banco": 1999.0,
-   "preco_loja": 1999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -659,9 +659,9 @@
    "item_id": 47105435520,
    "nome": "Patinete Elétrico Dobrável Adulto Keen Scooter Conectividade Bluetooth",
    "preco_banco": 2299.0,
-   "preco_loja": 2299.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -686,18 +686,18 @@
    "item_id": 58271461235,
    "nome": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
    "preco_banco": 2349.0,
-   "preco_loja": 2349.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58208141735,
    "nome": "Patinete Elétrico Importway 150W Dobrável IWPEL150 Até 14km/h Adulto P",
    "preco_banco": 2362.9,
-   "preco_loja": 2362.9,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -713,18 +713,18 @@
    "item_id": 58258339520,
    "nome": "Patinete Scooter Elétrico Dobrável 350W Portátil 30km/h Leve Portátil ",
    "preco_banco": 2647.02,
-   "preco_loja": 2647.02,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 42628605214,
    "nome": "Patinete Elétrico Adulto,potência 500w Até 140kg Dobrável E Patinete E",
    "preco_banco": 2699.0,
-   "preco_loja": 2699.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {

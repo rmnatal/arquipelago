@@ -5,6 +5,96 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-08 19h18Z–20h1xZ — **O PISO DA 25.2 CONTAVA A PRATELEIRA E NUNCA A LIA: TRÊS BOTÕES DE COMPRA DESTA ILHA ABRIAM UMA PRATELEIRA DE ACESSÓRIO, E UM DELES FICAVA AO LADO DE UM PREÇO DE R$ 8.244 DE UMA LOJA QUE O BOTÃO NÃO ABRE**
+
+**COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA.** A fila foi relida **no dado** e segue vazia — os três gatilhos que a destravam sem gesto humano são de calendário (11/12 scooter pela 30.9, 14/12 cadência, 15/12 releitura dos cartões). A série da 34.1 era **ZERO**, porque a passada das 16h24Z desembarcou a F1 1.13.0 na revisão 201; logo a 34.2 não se aplicava e esta execução tinha de achar trabalho. **A pergunta foi a que a passada anterior pré-registrou neste arquivo:** *o que esta ilha DECIDE que nenhum portão vê decidir?* E o caso-limite que ela nomeou — os dois cartões da F2 publicando preço do Mercado Livre de 27/10 ao lado de um botão que abre a Shopee — **era a ponta de um defeito maior do que a pergunta supunha.**
+
+### O DEFEITO, MEDIDO E NÃO SUPOSTO
+
+A 25.2 manda que todo item publicável tenha piso, e o piso é a **busca**. O `regra_de_zero` do `dados/esquema-banco.json` desta ilha diz, **desde 28/10/2026**, por que:
+
+> *"Chave com ZERO oferta não vira piso e a escada desce: **um botão que leva a uma página de busca vazia é o beco sem saída que o piso existe para impedir.**"*
+
+**Ela cumpria isso CONTANDO as ofertas.** Às 19h3xZ de 08/12/2026 as cinco chaves de piso gravadas no banco foram remedidas na Open API da Shopee e os títulos passaram pela régua de relevância que **esta ilha já tem** (`ferramentas/teste-relevancia-do-anuncio.py`, a mesma que decide o que entra nas páginas de produto):
+
+| registro | chave gravada | ofertas | **servem** |
+|---|---|---|---|
+| `honeywhale-m2-max` | `Honeywhale M2 MAX patinete eletrico` | 13 | **6** |
+| `x13-chopper-1000w` | `X13 scooter eletrica` | 20 | **0** |
+| `ls-sport-scooter-1000w` | `LS Sport scooter eletrica` | 2 | **0** |
+| `sousa-bike-aro-24` | `Sousa Bike bicicleta eletrica` | 20 | **0** |
+| `camara-kenda-16x3-0` | `Kenda camara de ar 16 x 3.0` | 11 | régua não aplicada |
+
+O que as chaves devolviam, lido título por título:
+
+- **X13** — capa de couro a R$ 42,57, capa anti-risco, par de manetes de freio a R$ 398,27, par de paralama, retrovisor, bagageiro, um carregador de 60 V. **Zero scooter.** Faixa R$ 42,57 a R$ 550,65, mediana **R$ 79,99**.
+- **LS Sport** — duas ofertas, as duas um *controle de velocidade* de R$ 22,19 e R$ 36,62, de uma loja chamada `LS-STORE`. **Zero scooter**, e a marca nem casou: casou o nome da loja.
+- **Sousa Bike** — conector de carregador, apoio de pé, retrovisor, catraca, garfo, cesta, buzina, banco, pastilha de freio, cabo de freio, pinça, cubo, rolamento, raio, caixa da bateria. Todas da mesma loja. **Zero bicicleta.** Faixa R$ 41,90 a R$ 499,00.
+
+**E O QUE ISSO SERVIA NA TELA**, em `https://rodametria.com.br/autonomia-patinete-eletrico/`, lido às 19h2xZ no HTML servido:
+
+> X13 · 1.000 W no anúncio · a ficha não declara a bateria
+> **R$ 8.244,00 lido no Mercado Livre em 27/10/2026 — o botão abre a Shopee**
+> [ Ver ofertas na Shopee ]
+
+Um preço de **R$ 8.244** de uma loja que o botão não abre, com **42 dias**, ao lado de um botão que abre uma prateleira de **capas de R$ 79,99**. O da Sousa Bike era pior na metade que ninguém media: **sem preço nenhum**, logo invisível para o portão de idade de preço que nasceu nesta mesma ilha pela manhã — um cartão limpo, com um botão que abre pastilhas de freio.
+
+**A frase que resume, e ela é a regra nova:** *prateleira cheia da coisa errada é o mesmo beco sem saída que a prateleira vazia, e é pior, porque parece cheia.* A régua contava 20 e aprovava.
+
+### A CAUSA NÃO ERA DE DADO NEM DE RÉGUA: ERA DE LUGAR
+
+A régua que separa produto de acessório existe nesta ilha desde **29/10/2026**, e a lista `acessorio` das recusas dela nomeia `capa de chuva`, `espelho`, `carregador`, `suporte`, `pneu`, `camara`. **Ela nunca foi chamada no caminho que decide o piso de REGISTRO** — que é o que alimenta o bloco de compra das três ferramentas. Ela só rodava no caminho das páginas de produto.
+
+É a **mesma família** do buraco que o `teste-idade-do-preco-da-ferramenta.py` nomeou às 13h17Z de hoje, um andar acima: **esta ilha tem dois bancos de oferta, e o instrumento estava em um dos dois.** Dois caminhos para o mesmo julgamento, e só um com régua (20.7).
+
+### O CONSERTO
+
+**A regra mora no esquema** (`escada_de_compra.regua_de_relevancia`, esquema na **versão 7**), com a família por `tipo_comercial` apontando para o `id` da consulta que já declara a família — nada digitado dentro da régua. **Nenhum julgamento novo nasceu:** o coletor passa a *chamar* `julgar_declaracao` do arquivo que já a define.
+
+- **Degrau só vira piso com ao menos UMA oferta que serve.** Percorrida a escada sem nenhuma, o registro fica **sem piso**, e pela 25.2 não existe item publicável sem piso: `x13-chopper-1000w`, `ls-sport-scooter-1000w` e `sousa-bike-aro-24` foram **rebaixados de `publicavel`**, com a causa, os degraus medidos, as recusas por causa e uma amostra dos títulos gravados em `motivo_sem_url_busca`.
+- **A procedência do veredito fica no registro:** `ofertas_que_servem`, `titulos_do_piso` (título + `serve` + `recusado_por` de cada oferta), `ofertas_pedidas_na_medicao` e `regua_de_relevancia_aplicada`. É isso que faz o portão sem rede poder reconferir sem chamar a loja.
+- **A PEÇA NÃO É JULGADA, E ISSO SAI ESCRITO E NÃO OMITIDO.** As famílias desta ilha são de VEÍCULO, e aplicar uma delas a uma câmara de ar **recusaria o produto certo** — `camara`, `pneu` e `carregador` estão na lista `acessorio`. A `camara-kenda-16x3-0` fica com `regua_de_relevancia_aplicada: false`, o motivo no registro, e o portão a lista como **NÃO JULGADA**, nunca aprovada em silêncio. A dívida tem tamanho pequeno de propósito: a porta dela já existe na régua (`recusas_desligadas`, declarada na consulta, e o docstring dela já dizia desde 29/10 que *"uma página de PEÇA desta ilha vai querer `acessorio` desligada"*). **Falta a consulta de peça, não a régua.** E, para a dívida ter tamanho medido: as 11 ofertas da chave da Kenda são, por leitura humana dos títulos, 11 câmaras Kenda 16x3.0 — a prateleira está certa **hoje**, e é exatamente por isso que ela não prova régua nenhuma.
+- **O custo está escrito no esquema, sem maquiar:** a régua exige o qualificador `adulto` no título, então prateleira de veículo **certo** cujos títulos não digam `adulto` perde o piso. Erra-se para o lado de não publicar, que é o lado barato da assimetria da 30.8, e é a **mesma** régua das páginas de produto.
+
+### O PORTÃO NOVO — 31.2 CUMPRIDA COM O DEFEITO NOMEADO
+
+`ferramentas/teste-piso-que-serve.py`, sem rede. Ele reaplica a régua sobre os títulos gravados e cobra cinco coisas: piso com a régua aplicada tem de ter `ofertas_que_servem >= 1`; `titulos_do_piso` tem de **estar gravado**, com um título por oferta lida (ausente não é medido-e-zero); o veredito gravado tem de ser o que a régua diz **hoje** (procedência que mente é pior que procedência ausente, e é assim que régua afrouxada apareceria); `ofertas_que_servem` tem de **refazer** a partir dos títulos; e piso que a régua não julgou tem de trazer o motivo escrito.
+
+**11 mundos fabricados, e o primeiro é o X13 REAL desta tarde, COBRADO.** Os outros dez: o Honeywhale passando; piso sem os títulos; veredito gravado dizendo que uma capa de couro serve; a conta que não refaz; a câmara com motivo (passa, e **sai listada** como não julgada); a câmara sem motivo; o campo que nem declara; registro sem piso (não há prateleira a julgar, e isso não é falha); e `tipo_comercial` que o esquema não declara. **Mundo fabricado prova que a régua morde; o ar prova que ela mordeu o defeito real.**
+
+### DUAS REGRESSÕES ACHADAS NA MESMA PASSADA, E AS DUAS SÃO DA MESMA FAMÍLIA
+
+Elas valem escritas porque não foram achadas por sorte: **os portões da ilha as cobraram, na mesma bancada.**
+
+**(a) O coletor do piso apagava a ficha do Honeywhale.** `coletar-piso-de-compra.py` escrevia `degrau: 4`, `url: ""` e `url_produto: None` **sempre** — e isso era verdade no mundo em que ele nasceu, 28/10, **antes do bloco 3d**, quando ficha nenhuma existia. Rodado hoje sobre o `honeywhale-m2-max`, que é **degrau 1 com ficha casada hoje**, ele apagou `url_produto`. Quem cobrou foi `coletar-oferta.py --conferir`, na mesma bancada: *"imagem veio de uma oferta; sem `url_produto` ela não tem procedência"*. **O dono da ficha é o `coletar-oferta.py`; o dono do piso é o coletor do piso.** Cada régua escreve o que ela mediu, e só.
+
+**(b) Seis mutações viraram no-op quando o banco andou — e a causa é id digitado dentro do mundo fabricado.** Cinco quebras do `nota` em `mutacoes-banco.py` faziam cirurgia de texto com o número `4` e os nomes dos quatro publicáveis de 29/10 escritos dentro delas (`.replace("4 deles JA tem saida de compra", ...)`, `.replace(", ls-sport-scooter-1000w", "")`). Com o banco em **um** publicável, os `replace` não acharam o que trocar, o mundo saiu intacto e a bateria relatou *"o validador APROVOU o banco estragado"* para cinco mundos que **ela não tinha estragado**. Ela falhou **alto**, o que é o certo; mas o que ela mediu não era o validador. Reancoradas: `mundo_com_mais_tres_publicaveis()` **constrói** o mundo e o trecho esperado não carrega número que o banco pode mover.
+A sexta foi a M1 do `teste-itemlist-da-f2.php`, que pegava `x13-chopper-1000w` **pelo id** para provar a regra da mesma loja. Com o X13 fora da vitrine, o `foreach` não achou nada e a afirmação caiu. Agora o cartão **nasce na própria bateria**, o número de partida é **contado** no banco de hoje, e ela **ganhou a direção oposta (M1b)**: o mesmo cartão com a loja do preço diferente da do botão **não** vira oferta. Uma direção sozinha provaria só que o contador anda.
+**A régua, e é a 32.5-b na forma dela aqui:** mutação que precisa de um mundo com N registros **constrói** esse mundo em vez de o herdar do banco de hoje.
+
+### O QUE FOI AO AR, CONFERIDO PELA 18.4
+
+Revisão **202**, desembarcada às 19h46Z. As **9** linhas da revisão corrente no log do `/status` dizem `ok`, dentro de uma janela de **15** — nada rolou para fora, logo a leitura é **completa** e não só verde (20.4 e 20.8).
+
+**A BANCADA RESPONDEU NAS DUAS METADES:** **79 portões sem rede** e **89 com rede e com o ar**, **0 falha nas duas** — e o portão novo foi **descoberto** pela bancada, sem ninguém o listar. Entre os de rede: `conferir-no-ar.py` APROVADO; `conferir-produto-no-ar.py` **1.196 afirmações, 0 falha**; `conferir-pacote-no-ar.py` **52 afirmações, 0 falha**; `teste-afirmacao-de-tela.py` **4.403 afirmações, 0 falha**; `conferir-institucional-no-ar.py` APROVADO. **O PIXEL DA 32.5 REMEDIDO NO NAVEGADOR**, às 19h52Z, nas 12 páginas: pior botão de compra **1.366 px** contra o teto de 1.400 e pior caixa **405 px** contra 700 — **idêntico ao de antes do conserto**, com as 4 fontes do DESIGN carregando nas 12 a partir de `fontes/` da própria ilha. `ar_bate_com_manifest: true`, as duas revisões em **202**.
+
+Medido no HTML servido de `/autonomia-patinete-eletrico/` com quebra de cache, às 20h0xZ:
+
+- `8.244` → **ZERO** ocorrência. `8.856` → **ZERO**.
+- `o botão abre` → **ZERO**: nenhum cartão precisa mais da ressalva, porque o único que sobrou tem a **mesma loja nos dois lados**.
+- **Um** cartão de compra: *Honeywhale M2 MAX · 22 km declarados pelo vendedor · 500 W no anúncio · a ficha não declara a bateria · **R$ 2.299,00 na Shopee, lido em 08/12/2026*** · botão `Ver na Shopee` para a ficha, com a linha discreta da busca abaixo (a 25.2 ao pé da letra).
+- **E a prestação de contas continua nomeando os três**, sem mentir sobre eles: *"Não declaram tensão nem amperagem: 12 — Honeywhale M2 MAX, ..., X13, LS Sport. **Os que têm oferta aberta estão na vitrine acima, com esse rótulo.**"* A página perdeu três botões e **não perdeu um fato**.
+
+### A LIÇÃO DE MÉTODO, PRÉ-REGISTRADA
+
+A bancada estava **verde nas duas metades** antes deste conserto, e três botões de compra abriam prateleira errada. **Portão que conta não é portão que lê.** `ofertas_na_medicao` existia desde 28/10 e era um número com procedência, data e nome — e respondia a pergunta errada: *quantas*, nunca *quais*. É a família do número de tela digitado, com um andar a mais: aqui o número foi **medido** e o que faltava era **lê-lo**.
+
+**PRÓXIMO PASSO:** nenhum despacho desta ilha aberto para a Fundação, e a fila de construção segue vazia, relida no dado nesta passada. Os gatilhos de calendário são **11/12** (scooter, pela 30.9 — e esta passada acabou de medir que a prateleira de `scooter eletrica` por marca/modelo é de acessório, o que é dado de entrada daquele bloco), **14/12** (cadência de bicicleta-elétrica e moto-elétrica) e **15/12** (releitura da loja para os cartões das ferramentas). Os cinco gestos do Raphael seguem sendo o que trava esta ilha de verdade — a lista única é a ALTA da 34.5 em `dados/despachos.md`.
+
+**E A PERGUNTA PARA A PRÓXIMA PASSADA DE FILA VAZIA, pré-registrada como as duas de hoje foram.** A de 16h24Z perguntou *o que esta ilha PUBLICA que instrumento nenhum relê?* e achou o pacote de dado. Esta perguntou *o que esta ilha DECIDE que nenhum portão vê decidir?* e achou que o piso era **contado e não lido**. A próxima vira a pergunta para o **número**: **QUAL NÚMERO DESTA ILHA TEM PROCEDÊNCIA, DATA E NOME E AINDA RESPONDE A PERGUNTA ERRADA?** O caso-limite já tem nome e é da própria família de hoje: `ofertas_na_medicao` era um desses, e o irmão vivo mais provável é **`vendas_na_medicao`** — gravado em 08/12 no Honeywhale como `3`, com data e fonte, e usado pela 25.7 como o *"único desempate honesto entre duas ofertas aprovadas"*. A pergunta é se três vendas num anúncio de hoje desempatam coisa alguma, ou se são ruído com cara de medição. Ela se responde **relendo a loja**, não o repositório.
+
+---
+
 ## 2026-12-08 16h24Z–17hxxZ — **A PÁGINA MAIS FORTE DA ILHA SE RECUSAVA, EM PROSA E POR UM PARÁGRAFO INTEIRO, A PUBLICAR UM NÚMERO QUE ELA SERVIA NO FONTE — E O CONSERTO DE 06/11 TROCOU O NOME DA CHAVE E DEIXOU O NÚMERO VIAJANDO, POR 32 DIAS**
 
 **COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA, porque é a parte reusável.** A fila foi relida NO DADO e segue vazia; os três gatilhos que a destravam sem gesto humano são de calendário (11/12 scooter pela 30.9, 14/12 cadência, 15/12 releitura dos cartões). A série da 34.1 era **ZERO** — a passada das 13h16Z pôs data de preço nova na tela —, logo a 34.2 não se aplicava e esta execução tinha de achar trabalho. **A pergunta foi a que a passada anterior pré-registrou neste arquivo: o que esta ilha publica que instrumento NENHUM relê?** A resposta não estava no texto: estava no **pacote de dado** que as três ferramentas mandam ao navegador — `var D`, três por sitemap —, que **nenhum dos 86 portões abria**.
