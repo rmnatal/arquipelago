@@ -45,7 +45,7 @@
  */
 
 if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
-	define( 'RODAMETRIA_F3_VERSAO', '1.11.0' );
+	define( 'RODAMETRIA_F3_VERSAO', '1.11.1' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR (20.7). A CHAVE E O `id` DO manifest.json, e
@@ -127,22 +127,41 @@ function rodametria_f3_numero( $v ) {
  * foi medido —, mas a lista reservada tem mais de trinta nomes curtos e muda
  * com a versao. Prefixo proprio torna a classe inteira impossivel.
  * ------------------------------------------------------------------------- */
+
+/**
+ * OS ROTULOS DOS CAMPOS DESTA FERRAMENTA, NUM LUGAR SO (08/12/2026)
+ *
+ * A causa esta no comentario gemeo de `rodametria_f2_rotulos()` e nao se repete
+ * aqui (20.7): o `featureList` do `WebApplication` da 5.3 enumera o que a
+ * ferramenta recebe, e rotulo PARECIDO com o do formulario e duas declaracoes
+ * do mesmo fato. O formulario e o JSON-LD leem a mesma lista.
+ */
+if ( ! function_exists( 'rodametria_f3_rotulos' ) ) {
+function rodametria_f3_rotulos() {
+	return array(
+		'peso'  => 'Seu peso',
+		'carga' => 'O que você carrega',
+	);
+}
+}
+
 if ( ! function_exists( 'rodametria_f3_formulario_html' ) ) {
 function rodametria_f3_formulario_html( $d ) {
-	$ex = $d['campos']['exemplo'];
+	$ex  = $d['campos']['exemplo'];
+	$rot = rodametria_f3_rotulos();
 
 	$html  = '<form class="rdm-f-formulario rdm-f3" data-rdm-f3-form'
 		. ' method="get" action="' . esc_url( rodametria_f3_url() ) . '">';
 	$html .= '<div class="rdm-f-campos">';
 
-	$html .= '<p class="rdm-f-campo"><label for="rdm-f3-peso">Seu peso</label>'
+	$html .= '<p class="rdm-f-campo"><label for="rdm-f3-peso">' . esc_html( $rot['peso'] ) . '</label>'
 		. '<input id="rdm-f3-peso" name="rdm_peso" type="number" inputmode="numeric"'
 		. ' min="' . esc_attr( (int) $d['campos']['peso_minimo_kg'] ) . '"'
 		. ' max="' . esc_attr( (int) $d['campos']['peso_maximo_kg'] ) . '"'
 		. ' step="1" value="' . esc_attr( (int) $ex['peso_piloto_kg'] ) . '" data-rdm-f3-peso>'
 		. '<span class="rdm-f-dica">Em kg, só você</span></p>';
 
-	$html .= '<p class="rdm-f-campo"><label for="rdm-f3-carga">O que você carrega</label>'
+	$html .= '<p class="rdm-f-campo"><label for="rdm-f3-carga">' . esc_html( $rot['carga'] ) . '</label>'
 		. '<input id="rdm-f3-carga" name="rdm_carga" type="number" inputmode="numeric"'
 		. ' min="0" max="' . esc_attr( (int) $d['campos']['carga_maxima_kg'] ) . '"'
 		. ' step="1" value="' . esc_attr( (int) $ex['carga_kg'] ) . '" data-rdm-f3-carga>'
@@ -767,7 +786,10 @@ add_action( 'wp_head', function () {
 		rodametria_casca_lista( $grupos )
 	);
 
-	$entradas = array( 'Peso de quem pilota (kg)', 'Peso da carga (kg)' );
+	/* O `featureList` SAO OS ROTULOS QUE O FORMULARIO SERVE, da mesma lista que
+	   ele le (`rodametria_f3_rotulos()`). */
+	$rot      = rodametria_f3_rotulos();
+	$entradas = array_values( $rot );
 
 	$app = array(
 		'@context'            => 'https://schema.org',

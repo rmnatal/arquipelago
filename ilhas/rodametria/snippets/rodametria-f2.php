@@ -56,7 +56,7 @@
    (item 2 do despacho da ronda de 04/11). E o MESMO campo que o "Como sabemos"
    desta pagina ja imprimia em prosa — um fato, uma fonte (20.7). */
 if ( ! defined( 'RODAMETRIA_F2_VERSAO' ) ) {
-	define( 'RODAMETRIA_F2_VERSAO', '1.16.0' );
+	define( 'RODAMETRIA_F2_VERSAO', '1.16.1' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -127,9 +127,37 @@ function rodametria_f2_url() {
  * perguntar algo que a ilha nao mediu.
  * ------------------------------------------------------------------------- */
 
+/**
+ * OS ROTULOS DOS CAMPOS DESTA FERRAMENTA, NUM LUGAR SO (08/12/2026)
+ *
+ * Nasceu com o `WebApplication` da 5.3: o `featureList` dele enumera o que a
+ * ferramenta recebe, e a primeira versao trazia *"Tensão da bateria (V)"* e
+ * *"Amperagem da bateria (Ah)"* — PARECIDOS com os rotulos do formulario e nao
+ * iguais a eles. Rotulo parecido e a 20.7 em miniatura: duas declaracoes do
+ * mesmo fato, que comecam iguais e divergem no dia em que uma das duas e
+ * editada. Agora o formulario e o JSON-LD leem a MESMA lista.
+ *
+ * `peso` FICA NA LISTA e sai do `featureList` de proposito: ele e um campo do
+ * formulario (opcional) e NAO entra em conta nenhuma — a constante de consumo
+ * por quilo esta `pendente`. Anuncia-lo como coisa que a ferramenta faz seria a
+ * promessa que o item 2 do despacho de 30/10/2026 ja tirou da `description`
+ * desta pagina. Quem o quiser, pega por chave.
+ */
+if ( ! function_exists( 'rodametria_f2_rotulos' ) ) {
+function rodametria_f2_rotulos() {
+	return array(
+		'tensao'   => 'Tensão da bateria',
+		'amperagem' => 'Amperagem',
+		'peso'     => 'Seu peso',
+		'trajeto'  => 'O seu trajeto',
+	);
+}
+}
+
 if ( ! function_exists( 'rodametria_f2_formulario_html' ) ) {
 function rodametria_f2_formulario_html( $d ) {
 	$ex = $d['campos']['exemplo'];
+	$rot = rodametria_f2_rotulos();
 
 	$opcoes = function ( $lista, $atual, $sufixo ) {
 		$html = '';
@@ -147,12 +175,12 @@ function rodametria_f2_formulario_html( $d ) {
 		. ' method="get" action="' . esc_url( rodametria_f2_url() ) . '">';
 	$html .= '<div class="rdm-f-campos">';
 
-	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-v">Tensão da bateria</label>'
+	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-v">' . esc_html( $rot['tensao'] ) . '</label>'
 		. '<select id="rdm-f2-v" name="rdm_v" data-rdm-f2-v>'
 		. $opcoes( $d['campos']['tensoes_v'], $ex['tensao_v'], 'V' )
 		. '</select><span class="rdm-f-dica">Vem na etiqueta da bateria</span></p>';
 
-	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-ah">Amperagem</label>'
+	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-ah">' . esc_html( $rot['amperagem'] ) . '</label>'
 		. '<select id="rdm-f2-ah" name="rdm_ah" data-rdm-f2-ah>'
 		. $opcoes( $d['campos']['amperagens_ah'], $ex['amperagem_ah'], 'Ah' )
 		. '</select><span class="rdm-f-dica">Também na etiqueta, ao lado dos volts</span></p>';
@@ -163,14 +191,14 @@ function rodametria_f2_formulario_html( $d ) {
 	   a ser NOMEADO na ressalva — que e a decisao do item 2 de 30/10/2026 e
 	   continua de pe. */
 	$peso_do_exemplo = isset( $ex['peso_piloto_kg'] ) ? $ex['peso_piloto_kg'] : null;
-	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-peso">Seu peso</label>'
+	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-peso">' . esc_html( $rot['peso'] ) . '</label>'
 		. '<input id="rdm-f2-peso" name="rdm_peso" type="number" inputmode="numeric" min="30" max="200"'
 		. ' step="1"'
 		. ( null === $peso_do_exemplo ? '' : ' value="' . esc_attr( (int) $peso_do_exemplo ) . '"' )
 		. ' data-rdm-f2-peso>'
 		. '<span class="rdm-f-dica">Opcional — em kg, com mochila se você leva</span></p>';
 
-	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-relevo">O seu trajeto</label>'
+	$html .= '<p class="rdm-f-campo"><label for="rdm-f2-relevo">' . esc_html( $rot['trajeto'] ) . '</label>'
 		. '<select id="rdm-f2-relevo" name="rdm_relevo" data-rdm-f2-relevo>';
 	$nomes = array( 'plano' => 'Plano', 'misto' => 'Um pouco de subida', 'ladeira' => 'Ladeira de verdade' );
 	foreach ( $d['campos']['relevos'] as $r ) {
@@ -1247,7 +1275,11 @@ add_action( 'wp_head', function () {
 		count( $amperes )
 	);
 
-	$entradas = array( 'Tensão da bateria (V)', 'Amperagem da bateria (Ah)', 'Relevo do trajeto' );
+	/* O `featureList` SAO OS ROTULOS QUE O FORMULARIO SERVE, lidos da mesma lista
+	   que ele le — ver `rodametria_f2_rotulos()`, inclusive por que o `peso` fica
+	   de fora. */
+	$rot      = rodametria_f2_rotulos();
+	$entradas = array( $rot['tensao'], $rot['amperagem'], $rot['trajeto'] );
 
 	$app = array(
 		'@context'            => 'https://schema.org',
