@@ -2,7 +2,7 @@
  "id": "anuncios-por-consulta",
  "ilha": "rodametria",
  "bloco": "5b",
- "gerado_em": "2026-12-07",
+ "gerado_em": "2026-12-08",
  "gerado_por": "ferramentas/coletar-por-consulta.py",
  "o_que_este_arquivo_e": "O dado COMERCIAL das consultas de produto da secao 30: os anuncios lidos na Open API de afiliados da Shopee, com o veredito da regua de relevancia por anuncio, a escada de chaves medida, o numero proprio contado e a contagem do rotulo de potencia. Dado TECNICO nao entra aqui: titulo de anuncio e nivel 6 e o `niveis_minimos_por_campo` do esquema exige nivel 5 ou melhor em watt, velocidade, acelerador e carga maxima.",
  "abre_o_portao_NAO_e_o_mesmo_que_publica": "`abre_o_portao_da_30_2` diz que a consulta tem tres anuncios que servem COM link de afiliado e um numero proprio contado. Quem decide se a pagina nasce e a declaracao (`publicar_declarado`) mais este portao, os dois.",
@@ -4139,7 +4139,7 @@
    "consulta": "patinete elétrico",
    "slug": "veiculos/patinete-eletrico",
    "publicar_declarado": true,
-   "colhido_em": "2026-12-07",
+   "colhido_em": "2026-12-08",
    "canal": "API de afiliado da Shopee (productOfferV2), credencial no ambiente",
    "chave_escolhida": "patinete eletrico adulto",
    "degrau_escolhido": 1,
@@ -4154,7 +4154,7 @@
      "ofertas_que_servem": 51,
      "ofertas_que_entram": 49,
      "alcancou_o_piso": true,
-     "medido_em": "2026-12-07"
+     "medido_em": "2026-12-08"
     }
    ],
    "resumo": {
@@ -4172,7 +4172,7 @@
     "numero_proprio_pedido": "faixa_de_preco",
     "numero_proprio": {
      "de": 1297.13,
-     "ate": 7999.0,
+     "ate": 7788.99,
      "mediana": 2178.0,
      "sobre_quantas_ofertas": 49
     },
@@ -4209,7 +4209,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -4236,7 +4236,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4246,7 +4246,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4258,7 +4258,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58268853999,
@@ -4278,7 +4278,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -4309,7 +4309,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto,potência 500w Até 140kg Dobrável E Patinete Eletrico Dobrável Controle Via Aplicativo Bluetooth",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4319,7 +4319,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4331,7 +4331,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22899142088,
@@ -4341,7 +4341,7 @@
      "moeda": "BRL",
      "loja": "LOMIXA",
      "nota": "4.7",
-     "vendas": 2,
+     "vendas": 1,
      "tipo_de_loja": [],
      "imagem": {
       "url": "https://cf.shopee.com.br/file/br-11134207-820lf-mmpf3sxolgqu74",
@@ -4349,7 +4349,7 @@
       "altura": 1000,
       "alt": "Patinete Elétrico Scooter 350W Adulto Alta Velocidade Bateria Longa Suporta 150kg",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4359,7 +4359,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4371,7 +4371,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 23099370902,
@@ -4391,7 +4391,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -4416,7 +4416,7 @@
       "altura": 1024,
       "alt": "Patinete Scooter Elétrico Dobrável 350W Portátil 30km/h Leve Portátil Adulto",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4426,7 +4426,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4438,7 +4438,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58208141735,
@@ -4458,7 +4458,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Importway 150W Dobrável IWPEL150 Até 14km/h Adulto Preto",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4468,7 +4468,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4480,7 +4480,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58265317472,
@@ -4498,7 +4498,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motorizado Até 30Km/h Até 100Kl Nakassaki",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4508,7 +4508,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4520,7 +4520,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 21797970759,
@@ -4540,7 +4540,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -4570,7 +4570,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobravel Com Bluetooth Com Bolsa",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4580,7 +4580,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4592,7 +4592,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58272768414,
@@ -4610,7 +4610,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Safe Drop Go-x06 250w Dobrável Adulto Preto",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4620,7 +4620,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4632,13 +4632,13 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22594327635,
      "shop_id": 438068303,
      "titulo": "Patinete Infantil Menina Menino Scooter Dobrável 100 kg Guidão Ajustável 98 cm",
-     "preco": 217.9,
+     "preco": 218.9,
      "moeda": "BRL",
      "loja": "Atacarejo Kids",
      "nota": "4.9",
@@ -4654,7 +4654,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -4683,7 +4683,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Dobrável Adulto Keen Scooter Conectividade Bluetooth 350w",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4693,7 +4693,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4705,7 +4705,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 23999860661,
@@ -4716,16 +4716,14 @@
      "loja": "Show Das Araras",
      "nota": "0",
      "vendas": 1,
-     "tipo_de_loja": [
-      2
-     ],
+     "tipo_de_loja": [],
      "imagem": {
       "url": "https://cf.shopee.com.br/file/br-11134207-820l7-mul50xs0pb0hf9",
       "largura": 1024,
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto Dobrável 23km/h Autonomia 25km com Aplicativo Suporta até 120kg",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4735,7 +4733,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4747,7 +4745,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 18499727676,
@@ -4767,7 +4765,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto 550W 36V, Bateria 7.5AH, 40km Alcance, Suporta 150kg, Bluetooth, Portátil, Rodas 17",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4777,7 +4775,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4789,49 +4787,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
-    },
-    {
-     "item_id": 23994917531,
-     "shop_id": 946220316,
-     "titulo": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
-     "preco": 1695.92,
-     "moeda": "BRL",
-     "loja": "BJ Magazine SC",
-     "nota": "0",
-     "vendas": 0,
-     "tipo_de_loja": [
-      1
-     ],
-     "imagem": {
-      "url": "https://cf.shopee.com.br/file/sg-11134201-81zul-mmsxakhtphxe12",
-      "largura": 500,
-      "altura": 500,
-      "alt": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
-      "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
-      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
-     },
-     "motivo_sem_imagem": null,
-     "url_produto": "https://shopee.com.br/product/946220316/23994917531",
-     "url_afiliado": "https://s.shopee.com.br/AAJJXwmL6L",
-     "motivo_sem_link": null,
-     "sub_id_1": "rodametria",
-     "sub_id_2": "patineteeletrico",
-     "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
-     "chave_que_achou": "patinete eletrico adulto",
-     "degrau_da_escada": 1,
-     "serve": true,
-     "recusado_por": null,
-     "exigencia_que_faltou": null,
-     "exigencias_atendidas": [
-      "patinete",
-      "eletric",
-      "adulto"
-     ],
-     "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58259203469,
@@ -4851,7 +4807,7 @@
       "altura": 800,
       "alt": "Patinete Elétrico Adulto 650W Scooter Dobrável Suporta 150Kg COM AMORTECEDOR",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4861,7 +4817,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4873,7 +4829,49 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
+    },
+    {
+     "item_id": 23994917531,
+     "shop_id": 946220316,
+     "titulo": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
+     "preco": 1695.92,
+     "moeda": "BRL",
+     "loja": "BJ Magazine SC",
+     "nota": "0",
+     "vendas": 0,
+     "tipo_de_loja": [
+      1
+     ],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/sg-11134201-81zul-mmsxakhtphxe12",
+      "largura": 500,
+      "altura": 500,
+      "alt": "Patinete Elétrico Scooter Adulto 150w Dobrável Até 60kg Preto",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-08",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/946220316/23994917531",
+     "url_afiliado": "https://s.shopee.com.br/AAJJXwmL6L",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "patineteeletrico",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-08",
+     "chave_que_achou": "patinete eletrico adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "patinete",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 23298837518,
@@ -4891,7 +4889,7 @@
       "altura": 800,
       "alt": "Patinete Elétrico Para Adultos Dobrável 550W Bivolt 36V Capacidade De Carga De 150KG",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4901,7 +4899,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4913,7 +4911,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58215881930,
@@ -4931,7 +4929,7 @@
       "altura": 800,
       "alt": "Patinete Elétrico Dobrável Adulto 550W Motor Potente Bivolt 36V Até 150kg",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -4941,7 +4939,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -4953,7 +4951,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58266373606,
@@ -4973,7 +4971,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -4990,7 +4988,7 @@
      "item_id": 22498829514,
      "shop_id": 438068303,
      "titulo": "Patinete Adolescente Scooter Dobrável Adulto Até 100kg",
-     "preco": 208.9,
+     "preco": 209.5,
      "moeda": "BRL",
      "loja": "Atacarejo Kids",
      "nota": "4.9",
@@ -5006,7 +5004,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -5035,7 +5033,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -5060,7 +5058,7 @@
       "altura": 930,
       "alt": "Patinete Eletrico Adulto 350w Velocidade Máxima De 32 Km/h 25 Km De Autonomia Corpo Em Liga De Alumínio Com A",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5070,7 +5068,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5082,7 +5080,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58200703851,
@@ -5100,7 +5098,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico 25km/h com Sistema de Amortecimento - Carregamento 5h, IP54, Dobrável Adulto - Entrega Imediata",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5110,7 +5108,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5122,7 +5120,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58200242793,
@@ -5131,7 +5129,7 @@
      "preco": 1799.0,
      "moeda": "BRL",
      "loja": "Kriativo",
-     "nota": "4.6",
+     "nota": "4.7",
      "vendas": 21,
      "tipo_de_loja": [
       2
@@ -5142,7 +5140,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto 650W Dobrável Bluetooth 36V Autonomia Até 40km Velocidade Até 40km/h",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5152,7 +5150,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5164,7 +5162,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 18899612551,
@@ -5182,7 +5180,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto 550W 36V Bateria 7.5Ah Autonomia 40km Suporta 150kg Bluetooth Dobrável Rodas 17",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5192,7 +5190,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5204,7 +5202,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58221510095,
@@ -5224,7 +5222,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto 2400W Motor Duplo 48V 20,8Ah Pneu Off Road 10 Polegadas Suspensão Dupla Dobrável",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5234,7 +5232,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5246,7 +5244,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58223160176,
@@ -5264,7 +5262,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobravel Com Bluetooth Com Bolsa",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5274,7 +5272,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5286,7 +5284,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22494349028,
@@ -5306,7 +5304,7 @@
       "altura": 1024,
       "alt": "1000W HONEYWHALE T4B-N Patinete Eletrico Adulto 55KM/H 50K",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5316,7 +5314,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5328,7 +5326,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58261182041,
@@ -5346,7 +5344,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocidade de 40km/h, 35KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5356,7 +5354,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5368,47 +5366,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
-    },
-    {
-     "item_id": 58257047422,
-     "shop_id": 618684430,
-     "titulo": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocidade Máxima, Autonomia 25km",
-     "preco": 1999.0,
-     "moeda": "BRL",
-     "loja": "GIVE ME FIVE",
-     "nota": "0",
-     "vendas": 0,
-     "tipo_de_loja": [],
-     "imagem": {
-      "url": "https://cf.shopee.com.br/file/br-11134207-820m3-mn6vt6k6drswa2",
-      "largura": 1024,
-      "altura": 1024,
-      "alt": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocidade Máxima, Autonomia 25km",
-      "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
-      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
-     },
-     "motivo_sem_imagem": null,
-     "url_produto": "https://shopee.com.br/product/618684430/58257047422",
-     "url_afiliado": "https://s.shopee.com.br/3qPGDChakn",
-     "motivo_sem_link": null,
-     "sub_id_1": "rodametria",
-     "sub_id_2": "patineteeletrico",
-     "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
-     "chave_que_achou": "patinete eletrico adulto",
-     "degrau_da_escada": 1,
-     "serve": true,
-     "recusado_por": null,
-     "exigencia_que_faltou": null,
-     "exigencias_atendidas": [
-      "patinete",
-      "eletric",
-      "adulto"
-     ],
-     "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22698776602,
@@ -5426,7 +5384,7 @@
       "altura": 1024,
       "alt": "GM5 P2 Patinete Elétrico Scooter Adulto 600W, 45km/h Velocidade Máxima, Autonomia 30km",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5436,7 +5394,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5448,7 +5406,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58206076082,
@@ -5466,7 +5424,7 @@
       "altura": 1024,
       "alt": "GM5 P5 Patinete Elétrico Scooter Adulto 500W, 30km/h Velocidade Máxima, Autonomia 25km",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5476,7 +5434,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5488,35 +5446,35 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
-     "item_id": 19198323476,
-     "shop_id": 568787175,
-     "titulo": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motorizado Até 40Km/h Até 150Kl Nakassaki",
-     "preco": 1799.99,
+     "item_id": 58257047422,
+     "shop_id": 618684430,
+     "titulo": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocidade Máxima, Autonomia 25km",
+     "preco": 1999.0,
      "moeda": "BRL",
-     "loja": "Vida Criattiva",
+     "loja": "GIVE ME FIVE",
      "nota": "0",
      "vendas": 0,
      "tipo_de_loja": [],
      "imagem": {
-      "url": "https://cf.shopee.com.br/file/sg-11134201-824i0-mfiam79d07pr76",
+      "url": "https://cf.shopee.com.br/file/br-11134207-820m3-mn6vt6k6drswa2",
       "largura": 1024,
       "altura": 1024,
-      "alt": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motorizado Até 40Km/h Até 150Kl Nakassaki",
+      "alt": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocidade Máxima, Autonomia 25km",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
-     "url_produto": "https://shopee.com.br/product/568787175/19198323476",
-     "url_afiliado": "https://s.shopee.com.br/5fquOZjPbD",
+     "url_produto": "https://shopee.com.br/product/618684430/58257047422",
+     "url_afiliado": "https://s.shopee.com.br/3qPGDChakn",
      "motivo_sem_link": null,
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5528,7 +5486,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58212379491,
@@ -5548,7 +5506,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5558,7 +5516,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5570,13 +5528,53 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07",
+     "url_afiliado_gerada_em": "2026-12-08",
      "repetido_por": {
       "causa": "mesma_oferta_repetida_pela_loja",
       "mesmo_que": 58211802158,
       "mais_caro_em_brl": 0.0,
       "como_foi_medido": "a loja HONEYWHALE-MAF (shop_id 1813941568) anuncia os itens 58211802158 e 58212379491 com o MESMO nome depois de tirada a cabeca de campanha do titulo, e quem declarou que a cabeca nao e nome foi ela mesma, publicando as duas formas. Ficou o mais barato (R$ 2299,00 contra R$ 2299,00). A identidade e de UMA loja so: titulo parecido entre lojas NAO e prova, e esta ilha nao a usa (25.9)."
      }
+    },
+    {
+     "item_id": 19198323476,
+     "shop_id": 568787175,
+     "titulo": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motorizado Até 40Km/h Até 150Kl Nakassaki",
+     "preco": 1799.99,
+     "moeda": "BRL",
+     "loja": "Vida Criattiva",
+     "nota": "0",
+     "vendas": 0,
+     "tipo_de_loja": [],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/sg-11134201-824i0-mfiam79d07pr76",
+      "largura": 1024,
+      "altura": 1024,
+      "alt": "Patinete Elétrico Dobrável Para Adultos Portátil Bluethooth 350W Motorizado Até 40Km/h Até 150Kl Nakassaki",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-08",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/568787175/19198323476",
+     "url_afiliado": "https://s.shopee.com.br/5fquOZjPbD",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "patineteeletrico",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-08",
+     "chave_que_achou": "patinete eletrico adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "patinete",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 23098806251,
@@ -5586,7 +5584,7 @@
      "moeda": "BRL",
      "loja": "OPACOTE",
      "nota": "4.9",
-     "vendas": 6,
+     "vendas": 5,
      "tipo_de_loja": [
       1
      ],
@@ -5598,7 +5596,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": null,
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": false,
@@ -5625,7 +5623,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto Motorizado, 8.5‘’ Tires, 350W Motor, Capacidade de carga de 120 kg Com amortecimento",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5635,7 +5633,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5647,7 +5645,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22994639601,
@@ -5665,7 +5663,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto Dobrável 550W Até 150Kg 40KM Autonomia 40KM/H Scooter Portátil Reforçado",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5675,7 +5673,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5687,7 +5685,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 40580407306,
@@ -5697,7 +5695,7 @@
      "moeda": "BRL",
      "loja": "GGB_BOY",
      "nota": "4.3",
-     "vendas": 14,
+     "vendas": 15,
      "tipo_de_loja": [
       2
      ],
@@ -5707,7 +5705,7 @@
       "altura": 800,
       "alt": "Patinete Elétrico 800W Pico 1000W 40km/h Bateria 36V 15Ah Pneu 10” Off-Road LCD Scooter Dobrável Adulto",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5717,7 +5715,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5729,7 +5727,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "pico",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22894768710,
@@ -5747,7 +5745,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico 150Kg Profissional para Scooter 550W Adultos em Ação 40km/h Autonomia de 40Km",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5757,7 +5755,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5769,7 +5767,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 20499500115,
@@ -5779,7 +5777,7 @@
      "moeda": "BRL",
      "loja": "AUMOX",
      "nota": "4.8",
-     "vendas": 2,
+     "vendas": 1,
      "tipo_de_loja": [],
      "imagem": {
       "url": "https://cf.shopee.com.br/file/br-11134207-820ls-mr7145zgh5vp83",
@@ -5787,7 +5785,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Dobrável Para Adultos 550W Bivolt 36V",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5797,7 +5795,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5809,7 +5807,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 23194768372,
@@ -5827,7 +5825,7 @@
       "altura": 800,
       "alt": "Patinete Elétrico Adulto 550W Suporta 150kg Longa Autonomia Dobrável com APP",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5837,7 +5835,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5849,7 +5847,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58208410475,
@@ -5867,7 +5865,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto Dobrável 550W Bivolt Até 150Kg 40KM Autonomia Velocidade 40KM/H Scooter Portátil Reforçado",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5877,7 +5875,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5889,7 +5887,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 49958957220,
@@ -5909,7 +5907,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico Adulto Dobrável 650W Até 40km/h Autonomia Até 40km Pneus 10 Polegadas Suspensão Dupla 100kg",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5919,7 +5917,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5931,7 +5929,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 23594228589,
@@ -5951,7 +5949,7 @@
       "altura": 1024,
       "alt": "Honeywhale M2 Max-b Patinete Elétrico Adulto, 500w Scooter Elétrica, 32 Km/h Velocidade Máxima",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -5961,7 +5959,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -5973,7 +5971,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22494420073,
@@ -5993,7 +5991,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6003,7 +6001,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6015,7 +6013,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 20299836765,
@@ -6035,7 +6033,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6045,7 +6043,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6057,89 +6055,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
-    },
-    {
-     "item_id": 58261104256,
-     "shop_id": 1789901735,
-     "titulo": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
-     "preco": 2349.0,
-     "moeda": "BRL",
-     "loja": "HONEYWHALE-Scooter",
-     "nota": "5",
-     "vendas": 1,
-     "tipo_de_loja": [],
-     "imagem": {
-      "url": "https://cf.shopee.com.br/file/br-11134207-820l7-mohzxg06p9txaf",
-      "largura": 1024,
-      "altura": 1024,
-      "alt": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
-      "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
-      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
-     },
-     "motivo_sem_imagem": null,
-     "url_produto": "https://shopee.com.br/product/1789901735/58261104256",
-     "url_afiliado": "https://s.shopee.com.br/2LaSQSViBv",
-     "motivo_sem_link": null,
-     "sub_id_1": "rodametria",
-     "sub_id_2": "patineteeletrico",
-     "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
-     "chave_que_achou": "patinete eletrico adulto",
-     "degrau_da_escada": 1,
-     "serve": true,
-     "recusado_por": null,
-     "exigencia_que_faltou": null,
-     "exigencias_atendidas": [
-      "patinete",
-      "eletric",
-      "adulto"
-     ],
-     "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
-    },
-    {
-     "item_id": 58211802158,
-     "shop_id": 1813941568,
-     "titulo": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
-     "preco": 2299.0,
-     "moeda": "BRL",
-     "loja": "HONEYWHALE-MAF",
-     "nota": "0",
-     "vendas": 1,
-     "tipo_de_loja": [
-      1
-     ],
-     "imagem": {
-      "url": "https://cf.shopee.com.br/file/br-11134207-820lh-moyseblelvcz23",
-      "largura": 1024,
-      "altura": 1024,
-      "alt": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
-      "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
-      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
-     },
-     "motivo_sem_imagem": null,
-     "url_produto": "https://shopee.com.br/product/1813941568/58211802158",
-     "url_afiliado": "https://s.shopee.com.br/7Kz8NeGfFV",
-     "motivo_sem_link": null,
-     "sub_id_1": "rodametria",
-     "sub_id_2": "patineteeletrico",
-     "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
-     "chave_que_achou": "patinete eletrico adulto",
-     "degrau_da_escada": 1,
-     "serve": true,
-     "recusado_por": null,
-     "exigencia_que_faltou": null,
-     "exigencias_atendidas": [
-      "patinete",
-      "eletric",
-      "adulto"
-     ],
-     "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22795012305,
@@ -6159,7 +6075,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6169,7 +6085,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6181,7 +6097,89 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
+    },
+    {
+     "item_id": 58261104256,
+     "shop_id": 1789901735,
+     "titulo": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
+     "preco": 2349.0,
+     "moeda": "BRL",
+     "loja": "HONEYWHALE-Scooter",
+     "nota": "5",
+     "vendas": 1,
+     "tipo_de_loja": [],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/br-11134207-820l7-mohzxg06p9txaf",
+      "largura": 1024,
+      "altura": 1024,
+      "alt": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-08",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/1789901735/58261104256",
+     "url_afiliado": "https://s.shopee.com.br/2LaSQSViBv",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "patineteeletrico",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-08",
+     "chave_que_achou": "patinete eletrico adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "patinete",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-08"
+    },
+    {
+     "item_id": 58211802158,
+     "shop_id": 1813941568,
+     "titulo": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
+     "preco": 2299.0,
+     "moeda": "BRL",
+     "loja": "HONEYWHALE-MAF",
+     "nota": "0",
+     "vendas": 1,
+     "tipo_de_loja": [
+      1
+     ],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/br-11134207-820lh-moyseblelvcz23",
+      "largura": 1024,
+      "altura": 1024,
+      "alt": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-08",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/1813941568/58211802158",
+     "url_afiliado": "https://s.shopee.com.br/7Kz8NeGfFV",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "patineteeletrico",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-08",
+     "chave_que_achou": "patinete eletrico adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "patinete",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 23199675680,
@@ -6201,7 +6199,7 @@
       "altura": 1024,
       "alt": "Patinete Elétrico HONEYWHALE H2 1200W, para Adultos, com Autonomia de 50 km e Suspensão Dupla",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6211,7 +6209,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6223,7 +6221,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 22494353033,
@@ -6243,7 +6241,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE T4B-N Patinete Eletrico Adulto 1000W 55KM/H 50KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6253,7 +6251,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6265,7 +6263,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58211187846,
@@ -6283,7 +6281,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6293,7 +6291,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6305,7 +6303,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58262154006,
@@ -6325,7 +6323,7 @@
       "altura": 1024,
       "alt": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocidade de 40km/h, 35KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6335,7 +6333,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6347,7 +6345,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 55767506305,
@@ -6367,7 +6365,7 @@
       "altura": 1024,
       "alt": "M4 HONEYWHALE 600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h, 35KM",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6377,7 +6375,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6389,53 +6387,13 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
-    },
-    {
-     "item_id": 58216497181,
-     "shop_id": 1794294311,
-     "titulo": "600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h, 35KM",
-     "preco": 7999.0,
-     "moeda": "BRL",
-     "loja": "Patins Elétricos-TAL",
-     "nota": "0",
-     "vendas": 0,
-     "tipo_de_loja": [],
-     "imagem": {
-      "url": "https://cf.shopee.com.br/file/br-11134207-820lz-ms2jxuqpyfifc2",
-      "largura": 1024,
-      "altura": 1024,
-      "alt": "600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h, 35KM",
-      "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
-      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
-     },
-     "motivo_sem_imagem": null,
-     "url_produto": "https://shopee.com.br/product/1794294311/58216497181",
-     "url_afiliado": "https://s.shopee.com.br/3qPGDDm4Mz",
-     "motivo_sem_link": null,
-     "sub_id_1": "rodametria",
-     "sub_id_2": "patineteeletrico",
-     "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
-     "chave_que_achou": "patinete eletrico adulto",
-     "degrau_da_escada": 1,
-     "serve": true,
-     "recusado_por": null,
-     "exigencia_que_faltou": null,
-     "exigencias_atendidas": [
-      "patinete",
-      "eletric",
-      "adulto"
-     ],
-     "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58212391371,
      "shop_id": 1794294311,
      "titulo": "500W Patinete Elétrico Adulto, Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
-     "preco": 4999.0,
+     "preco": 2299.0,
      "moeda": "BRL",
      "loja": "Patins Elétricos-TAL",
      "nota": "0",
@@ -6447,7 +6405,7 @@
       "altura": 1024,
       "alt": "500W Patinete Elétrico Adulto, Scooter Eletrica, 32KM/H Velocidade, 22KM Autonomia",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6457,7 +6415,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6469,7 +6427,47 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
+    },
+    {
+     "item_id": 58216497181,
+     "shop_id": 1794294311,
+     "titulo": "600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h, 35KM",
+     "preco": 3899.0,
+     "moeda": "BRL",
+     "loja": "Patins Elétricos-TAL",
+     "nota": "0",
+     "vendas": 0,
+     "tipo_de_loja": [],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/br-11134207-820lz-ms2jxuqpyfifc2",
+      "largura": 1024,
+      "altura": 1024,
+      "alt": "600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h, 35KM",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-08",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/1794294311/58216497181",
+     "url_afiliado": "https://s.shopee.com.br/3qPGDDm4Mz",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "patineteeletrico",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-08",
+     "chave_que_achou": "patinete eletrico adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "patinete",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-08"
     },
     {
      "item_id": 58265620141,
@@ -6487,7 +6485,7 @@
       "altura": 1024,
       "alt": "Trailforge-T1 Patinete Elétrico Adulto Dobrável 800w Scooter Elétrica Autonomia de 40km 48V 12.5A",
       "fonte": "anuncio-shopee",
-      "coletado_em": "2026-12-07",
+      "coletado_em": "2026-12-08",
       "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
      },
      "motivo_sem_imagem": null,
@@ -6497,7 +6495,7 @@
      "sub_id_1": "rodametria",
      "sub_id_2": "patineteeletrico",
      "fonte": "anuncio-shopee",
-     "coletado_em": "2026-12-07",
+     "coletado_em": "2026-12-08",
      "chave_que_achou": "patinete eletrico adulto",
      "degrau_da_escada": 1,
      "serve": true,
@@ -6509,7 +6507,7 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-07"
+     "url_afiliado_gerada_em": "2026-12-08"
     }
    ],
    "anuncios_aposentados": [
