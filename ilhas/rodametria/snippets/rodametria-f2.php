@@ -56,7 +56,7 @@
    (item 2 do despacho da ronda de 04/11). E o MESMO campo que o "Como sabemos"
    desta pagina ja imprimia em prosa — um fato, uma fonte (20.7). */
 if ( ! defined( 'RODAMETRIA_F2_VERSAO' ) ) {
-	define( 'RODAMETRIA_F2_VERSAO', '1.15.1' );
+	define( 'RODAMETRIA_F2_VERSAO', '1.16.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -1192,6 +1192,83 @@ add_action( 'wp_head', function () {
 
 	echo '<script type="application/ld+json">'
 		. wp_json_encode( $faq, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
+		. '</script>' . "\n";
+}, 7 );
+
+/* ---------------------------------------------------------------------------
+ * JSON-LD — `WebApplication` (seção 5.3 do ARQUIPELAGO.md), 08/12/2026
+ *
+ * A causa e a medição estão no comentário gêmeo de `rodametria-f1.php`, que não
+ * se repete aqui (20.7): em resumo, a 5.3 pede `WebApplication` NA FERRAMENTA,
+ * as três ilhas irmãs servem e esta servia ZERO nas três — medido no ar às
+ * 10h2xZ de 08/12/2026, nas 12 URLs do `wp-sitemap.xml`.
+ *
+ * O QUE ESTA FERRAMENTA DECLARA, e cada número sai do banco: as entradas são a
+ * tensão e a amperagem (os dois eixos de `campos`), e os fatores de relevo são
+ * os de `fatores_de_relevo_tela` — os MESMOS que a tabela visível publica e que
+ * o JavaScript recebe pela option. Nenhum deles é digitado aqui.
+ *
+ * E O QUE ELA NÃO DECLARA: o peso de quem pilota. Ele não entra em conta nenhuma
+ * desta ferramenta — a constante de consumo por quilo está `pendente` — e
+ * anunciá-lo no `featureList` seria a promessa que o item 2 do despacho de
+ * 30/10/2026 já tirou da `description` desta mesma página.
+ * ------------------------------------------------------------------------- */
+
+add_action( 'wp_head', function () {
+	if ( ! rodametria_f2_na_pagina() ) {
+		return;
+	}
+	$d = rodametria_casca_banco( RODAMETRIA_ID_DADOS_F2 );
+	if ( ! $d || ! function_exists( 'rodametria_casca_lista' ) ) {
+		return;
+	}
+
+	$fatores = isset( $d['fatores_de_relevo_tela'] ) ? (array) $d['fatores_de_relevo_tela'] : array();
+	$tensoes = isset( $d['campos']['tensoes_v'] ) ? (array) $d['campos']['tensoes_v'] : array();
+	$amperes = isset( $d['campos']['amperagens_ah'] ) ? (array) $d['campos']['amperagens_ah'] : array();
+	if ( ! $fatores || ! $tensoes || ! $amperes ) {
+		return;
+	}
+
+	$relevos = array();
+	foreach ( $fatores as $nome => $fator ) {
+		$relevos[] = (string) $nome . ' ' . (string) $fator;
+	}
+
+	$desc = sprintf(
+		'Calcula a faixa de autonomia real de um patinete elétrico a partir da tensão em volts e '
+			. 'da amperagem em ampère-hora da bateria: devolve os watt-hora (V × Ah) e os '
+			. 'quilômetros esperados, descontando o relevo do trajeto pelo fator medido de cada '
+			. 'um dos %d relevos (%s), ao lado da autonomia que o anúncio declara. '
+			. 'São %d tensões e %d amperagens no seletor.',
+		count( $relevos ),
+		rodametria_casca_lista( $relevos ),
+		count( $tensoes ),
+		count( $amperes )
+	);
+
+	$entradas = array( 'Tensão da bateria (V)', 'Amperagem da bateria (Ah)', 'Relevo do trajeto' );
+
+	$app = array(
+		'@context'            => 'https://schema.org',
+		'@type'               => 'WebApplication',
+		'@id'                 => rodametria_f2_url() . '#ferramenta',
+		'name'                => rodametria_f2_h1(),
+		'url'                 => rodametria_f2_url(),
+		'applicationCategory' => 'UtilitiesApplication',
+		'operatingSystem'     => 'Web',
+		'inLanguage'          => 'pt-BR',
+		'isAccessibleForFree' => true,
+		'description'         => $desc,
+		'featureList'         => $entradas,
+		'publisher'           => array( '@id' => home_url( '/#organizacao' ) ),
+	);
+	if ( '' === (string) $app['name'] ) {
+		unset( $app['name'] );
+	}
+
+	echo '<script type="application/ld+json" id="rodametria-f2-ferramenta">'
+		. wp_json_encode( $app, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
 		. '</script>' . "\n";
 }, 7 );
 

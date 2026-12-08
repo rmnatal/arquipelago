@@ -4,8 +4,8 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 186,
-  "atualizado_em": "2026-12-07",
+  "revisao": 188,
+  "atualizado_em": "2026-12-08",
   "estado": "nascendo",
   "desembarque": {
     "aprovado": true,
@@ -20,9 +20,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "b7599dedc9821f2e68bce9932f567e4e2c7dc1d36b2ab0b04ea3ca8605043c45",
-      "versao": "1.44.0",
-      "mudou_em": "2026-12-07",
+      "sha256": "af7ab7c617b18587dfb7533fb5bc66da9dda8ed554b582aa9c1420a985d2efe9",
+      "versao": "1.45.0",
+      "mudou_em": "2026-12-08",
       "renderiza": [
         "*"
       ],
@@ -35,9 +35,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "19148b104f012d0fac19ce88c367b7df874017e541933a406962d08e6b1c1e22",
-      "versao": "1.11.0",
-      "mudou_em": "2026-12-04",
+      "sha256": "7b483be22efa0a5779f0f7e714eb6eb1c9978956d384706c50458f15c522d458",
+      "versao": "1.12.0",
+      "mudou_em": "2026-12-08",
       "renderiza": [
         "inicio"
       ],
@@ -50,9 +50,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "1b93c37e91f457032d13ba62505809fc775763652e9ca761a919adaddd32ebda",
-      "versao": "1.15.1",
-      "mudou_em": "2026-11-25",
+      "sha256": "a35bf360cf8e6308d48ade6cc803d7abbdd2c4d09b9e8112983d67aca1f584ba",
+      "versao": "1.16.0",
+      "mudou_em": "2026-12-08",
       "renderiza": [
         "autonomia-patinete-eletrico"
       ],
@@ -65,9 +65,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "c066d85fb9bb4c0ffe2c8c2854833d02dab304abb0e211de3fe22642786afa97",
-      "versao": "1.10.1",
-      "mudou_em": "2026-11-25",
+      "sha256": "167989c4d59e2841001ae09bd7ddad632095749f6e0099dd59e7907d8de05d14",
+      "versao": "1.11.0",
+      "mudou_em": "2026-12-08",
       "renderiza": [
         "peso-maximo-patinete-eletrico"
       ],
@@ -249,8 +249,8 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "d6e76e4cb76c7f922bd4c3eaf85c19193101c2ea7bb5868fe66ee4d0572e2e28",
-      "mudou_em": "2026-12-07",
+      "sha256": "7173dab7ed4fe2ad944d5f9186be6f96362bb616f6b91e3c5f71892949e4ef0d",
+      "mudou_em": "2026-12-08",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },
     {

@@ -516,6 +516,44 @@ def frases_e_pares_do_jsonld(blocos):
 # manda procurar.
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# OS BLOCOS DE JSON-LD DA PAGINA — E ESTA FUNCAO NASCEU EM 08/12/2026 PORQUE A
+# EXPRESSAO QUE A ANTECEDIA EXIGIA `">` LOGO DEPOIS DO `type`, E BLOCO COM
+# ATRIBUTO FICAVA INVISIVEL PARA TODA REGUA DESTE PORTAO.
+#
+# MEDIDO NO AR as 10h2xZ de 08/12/2026, na HOME desta ilha, que e a pagina da
+# ferramenta principal: a expressao estrita
+# `<script type="application/ld+json">(.*?)</script>` achava **2 dos 3** blocos
+# servidos e **42 das 101** strings de JSON-LD da pagina. O que faltava era o
+# `FAQPage` da F1, que a `rodametria-f1.php` imprime com
+# `id="rodametria-f1-faq"` — SEIS perguntas, 59 strings, 58% da camada que a
+# visao geral de IA ingere naquela URL.
+#
+# O CUSTO NAO ERA HIPOTETICO, e e por isso que a correcao e deste portao e nao
+# de quem imprime: TRES reguas deste arquivo liam esses blocos, e nenhuma
+# alcancava aquele — a de `dateModified`, as DUAS afirmacoes que esta ilha nao
+# pode fazer (habilitacao e peso, pelos itens 2, 3 e 4 do despacho de
+# 06/11/2026) e a varredura da 32.4 sobre toda string. O comentario da propria
+# `rodametria-f1.php` diz, desde 06/11, que o JSON-LD *"e justamente a camada
+# que a visao geral de IA ingere: defeito ali vale MAIS do que na prosa"* — e
+# era o unico bloco que nenhum portao lia. A mesma expressao estrita estava em
+# `conferir-produto-no-ar.py` (duas vezes) e em `teste-envelope-do-itemlist.py`,
+# e as quatro foram trocadas na mesma passada.
+#
+# E A LEITURA NOVA NAO ACHOU DEFEITO NENHUM atras da cegueira: com a expressao
+# tolerante o portao segue APROVADO nas 12 URLs. Dito porque silencio parece
+# conserto escondido — o que se consertou foi o INSTRUMENTO, e o que ele passou
+# a medir estava sao.
+# ---------------------------------------------------------------------------
+
+_RE_JSONLD = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+
+
+def blocos_de_jsonld(html):
+    """TODO bloco `application/ld+json` do HTML, com ou sem atributo na tag."""
+    return _RE_JSONLD.findall(html or "")
+
+
 def valores_do_jsonld(blocos):
     """Toda string de todo `application/ld+json`, com o CAMINHO dela dentro do bloco.
 
@@ -3101,7 +3139,7 @@ def main():
                    "%s: description com %d caracteres e o teto e 160"
                    % (caminho, len(texto_desc)))
             registro("%s: description com %d caracteres" % (caminho, len(texto_desc)))
-        jsonld = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        jsonld = blocos_de_jsonld(html)
         afirma(len(jsonld) >= 1, "%s: sem JSON-LD" % caminho)
         for j in jsonld:
             try:
@@ -4750,6 +4788,37 @@ def autoteste():
             "18.10 e ela diz quantos valores leu: 5 do bloco da home, contados")
         diz(valores_do_jsonld(['{"isto nao e json']) == [],
             "18.11 bloco ilegivel nao derruba a leitura dos outros")
+
+        # =================================================================
+        # MUNDO 18-b — O BLOCO DE JSON-LD COM ATRIBUTO NA TAG, E A REGUA DE
+        # ONTEM TEM DE DISCORDAR DA DE HOJE (08/12/2026)
+        #
+        # O mundo e a HOME como ela esta no ar: dois blocos sem atributo (os da
+        # casca) e um com `id=` (o `FAQPage` da F1). A regua estrita de ontem
+        # achava DOIS; a de hoje acha TRES. Se as duas concordassem, o conserto
+        # nao estaria medido — e a licao da 20.5 e que portao que nao reprova o
+        # defeito conhecido nao esta medindo nada.
+        # =================================================================
+        _HOME_3_BLOCOS = (
+            '<script type="application/ld+json">{"@type":"WebSite"}</script>'
+            '<script type="application/ld+json" id="rodametria-casca-entidade">'
+            '{"@type":"Organization"}</script>'
+            '<script type="application/ld+json" id="rodametria-f1-faq">'
+            '{"@type":"FAQPage","mainEntity":[{"name":"Essa resolucao diz se precisa de CNH?"}]}'
+            '</script>')
+        _RE_DE_ONTEM = re.compile(
+            r'<script type="application/ld\+json">(.*?)</script>', re.S)
+        diz(len(blocos_de_jsonld(_HOME_3_BLOCOS)) == 3,
+            "18.12 os TRES blocos sao lidos, com atributo na tag e sem")
+        diz(len(_RE_DE_ONTEM.findall(_HOME_3_BLOCOS)) == 1,
+            "18.13 e a regua de ONTEM acha UM so — e a discordancia que prova o "
+            "conserto, porque ela parava no primeiro `\">` e perdia os dois seguintes")
+        diz(any("CNH" in v[1] for v in
+                valores_do_jsonld(blocos_de_jsonld(_HOME_3_BLOCOS))),
+            "18.14 a pergunta de habilitacao do `FAQPage` da F1 chega as reguas de "
+            "afirmacao — ela e o bloco que a regua de ontem nao lia")
+        diz(blocos_de_jsonld("") == [] and blocos_de_jsonld(None) == [],
+            "18.15 pagina sem JSON-LD devolve lista vazia, nunca excecao")
 
         # =================================================================
         # MUNDO 19 — O `alt` QUE REPETE A PROSA VIZINHA, E O MUNDO 1 E O AR

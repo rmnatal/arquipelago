@@ -67,7 +67,7 @@ import sys
 _RE_META_DESC = re.compile(r'<meta name="description" content="([^"]*)"')
 _RE_OG_DESC = re.compile(r'<meta property="og:description" content="([^"]*)"')
 _RE_H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
-_RE_LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+_RE_LD = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 
 
 def _texto(s):
@@ -610,6 +610,24 @@ def mundos():
     ok(itemlists_do_html('<script type="application/ld+json">{quebrado</script>') == [],
        "11-e. JSON-LD quebrado nao derruba este arquivo — a validade e do "
        "conferir-no-ar.py e duplica-la aqui seria a 20.7")
+
+    # 11-f. E ELE ACHA O BLOCO COM ATRIBUTO NA TAG (08/12/2026). A expressao
+    #     deste arquivo exigia `">` logo depois do `type`, e bloco impresso com
+    #     `id=` ficava invisivel — medido na HOME desta ilha as 10h2xZ de
+    #     08/12/2026, onde o `FAQPage` da F1 sai com `id="rodametria-f1-faq"`.
+    #     A causa inteira esta no comentario de `blocos_de_jsonld()`, em
+    #     `conferir-no-ar.py`, e nao se repete aqui (20.7). O `WebApplication`
+    #     que as tres ferramentas passaram a servir hoje tambem leva `id=`:
+    #     sem esta linha, o dia em que um `ItemList` nascer dentro de um bloco
+    #     com atributo este portao o ignoraria em silencio.
+    com_atributo = ('<script type="application/ld+json" id="rodametria-f2-itemlist">%s</script>'
+                    % json.dumps(_lista()))
+    ok(len(itemlists_do_html(com_atributo)) == 1,
+       "11-f. acha o ItemList em bloco com atributo na tag (`id=`)")
+    ok(len(_RE_LD.findall(com_atributo)) == 1
+           and len(re.findall(r'<script type="application/ld\+json">(.*?)</script>',
+                              com_atributo, re.S)) == 0,
+       "11-g. e a regua de ONTEM nao achava — a discordancia que prova o conserto")
 
     # 12. AS ENTIDADES. O atributo vem escapado do `esc_attr` e o JSON-LD nao:
     #     comparar sem desfazer reprovaria toda description com aspas ou `&`.

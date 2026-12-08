@@ -45,7 +45,7 @@
  */
 
 if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
-	define( 'RODAMETRIA_F3_VERSAO', '1.10.1' );
+	define( 'RODAMETRIA_F3_VERSAO', '1.11.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR (20.7). A CHAVE E O `id` DO manifest.json, e
@@ -717,6 +717,78 @@ add_action( 'wp_head', function () {
 			'@type'      => 'FAQPage',
 			'mainEntity' => $itens,
 		), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
+		. '</script>' . "\n";
+}, 20 );
+
+/* ---------------------------------------------------------------------------
+ * JSON-LD — `WebApplication` (seção 5.3 do ARQUIPELAGO.md), 08/12/2026
+ *
+ * A causa e a medição estão no comentário gêmeo de `rodametria-f1.php` e não se
+ * repetem aqui (20.7): a 5.3 pede `WebApplication` NA FERRAMENTA, as três ilhas
+ * irmãs servem e esta servia ZERO nas três — medido no ar às 10h2xZ de
+ * 08/12/2026 nas 12 URLs do `wp-sitemap.xml`.
+ *
+ * OS TRÊS GRUPOS SAEM DE `grupos_em_ordem` E O NOME DE CADA UM DE `frases_molde`
+ * — os MESMOS títulos que a página imprime acima de cada lista. A margem sai de
+ * `margem_pct`, e ela vai dita como CRITÉRIO DESTA ILHA e não como norma, que é
+ * exatamente o que a frase `margem` do molde declara na tela: a folga de 10% é
+ * decisão da casa, e a 10 proíbe vesti-la de regra alheia na camada que a IA
+ * ingere tanto quanto na que a pessoa lê.
+ * ------------------------------------------------------------------------- */
+
+add_action( 'wp_head', function () {
+	if ( ! rodametria_f3_na_pagina() ) {
+		return;
+	}
+	$d = rodametria_casca_banco( RODAMETRIA_ID_DADOS_F3 );
+	if ( ! $d || ! function_exists( 'rodametria_casca_lista' ) ) {
+		return;
+	}
+
+	$grupos = array();
+	foreach ( (array) $d['grupos_em_ordem'] as $g ) {
+		$chave = 'titulo_' . (string) $g;
+		if ( ! empty( $d['frases_molde'][ $chave ] ) ) {
+			$grupos[] = (string) $d['frases_molde'][ $chave ];
+		}
+	}
+	$pct = isset( $d['margem_pct'] ) ? (int) $d['margem_pct'] : 0;
+	if ( ! $grupos || $pct <= 0 ) {
+		return;
+	}
+
+	$desc = sprintf(
+		'Soma o peso de quem pilota com o peso da carga e compara o total com a carga máxima que '
+			. 'o fabricante declara, somando uma folga de %d%% — critério desta casa, não de '
+			. 'norma. Devolve a carga máxima mínima a procurar e separa os modelos do banco em %d '
+			. 'grupos (%s), com o motivo de cada um que fica de fora.',
+		$pct,
+		count( $grupos ),
+		rodametria_casca_lista( $grupos )
+	);
+
+	$entradas = array( 'Peso de quem pilota (kg)', 'Peso da carga (kg)' );
+
+	$app = array(
+		'@context'            => 'https://schema.org',
+		'@type'               => 'WebApplication',
+		'@id'                 => rodametria_f3_url() . '#ferramenta',
+		'name'                => rodametria_casca_titulo_do_slug( RODAMETRIA_F3_SLUG ),
+		'url'                 => rodametria_f3_url(),
+		'applicationCategory' => 'UtilitiesApplication',
+		'operatingSystem'     => 'Web',
+		'inLanguage'          => 'pt-BR',
+		'isAccessibleForFree' => true,
+		'description'         => $desc,
+		'featureList'         => $entradas,
+		'publisher'           => array( '@id' => home_url( '/#organizacao' ) ),
+	);
+	if ( '' === (string) $app['name'] ) {
+		unset( $app['name'] );
+	}
+
+	echo "\n" . '<script type="application/ld+json" id="rodametria-f3-ferramenta">'
+		. wp_json_encode( $app, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
 		. '</script>' . "\n";
 }, 20 );
 

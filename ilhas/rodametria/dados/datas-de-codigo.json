@@ -7,27 +7,27 @@
   "gerado_por": "ferramentas/gerar-datas-de-codigo.py",
   "paginas": {
     "autonomia-patinete-eletrico": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-f2",
-          "versao": "1.15.1",
-          "mudou_em": "2026-11-25"
+          "versao": "1.16.0",
+          "mudou_em": "2026-12-08"
         }
       ]
     },
     "bicicleta-eletrica": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-produto",
@@ -37,12 +37,12 @@
       ]
     },
     "contato": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-institucional",
@@ -52,12 +52,12 @@
       ]
     },
     "divulgacao-de-afiliados": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-institucional",
@@ -67,27 +67,27 @@
       ]
     },
     "inicio": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-f1",
-          "versao": "1.11.0",
-          "mudou_em": "2026-12-04"
+          "versao": "1.12.0",
+          "mudou_em": "2026-12-08"
         }
       ]
     },
     "moto-eletrica": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-produto",
@@ -97,12 +97,12 @@
       ]
     },
     "para-lojas": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-selo",
@@ -112,12 +112,12 @@
       ]
     },
     "patinete-eletrico": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-produto",
@@ -127,27 +127,27 @@
       ]
     },
     "peso-maximo-patinete-eletrico": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-f3",
-          "versao": "1.10.1",
-          "mudou_em": "2026-11-25"
+          "versao": "1.11.0",
+          "mudou_em": "2026-12-08"
         }
       ]
     },
     "privacidade": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-institucional",
@@ -157,12 +157,12 @@
       ]
     },
     "sobre": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-institucional",
@@ -172,12 +172,12 @@
       ]
     },
     "veiculos": {
-      "data": "2026-12-07",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.44.0",
-          "mudou_em": "2026-12-07"
+          "versao": "1.45.0",
+          "mudou_em": "2026-12-08"
         },
         {
           "id": "rodametria-produto",

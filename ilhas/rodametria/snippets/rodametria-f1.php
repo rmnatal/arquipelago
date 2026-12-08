@@ -97,7 +97,7 @@ if ( ! defined( 'RODAMETRIA_F1_VERSAO' ) ) {
 	   SEM o formulario da F1 e SEM a barra fixa, e o `/casca` nao trazia
 	   `rodametria-f1` nenhum — que e exatamente a ausencia que a 20.7 desenhou
 	   para ser o sinal. Tres dos cinco portoes de pagina ficaram verdes. */
-	define( 'RODAMETRIA_F1_VERSAO', '1.11.0' );
+	define( 'RODAMETRIA_F1_VERSAO', '1.12.0' );
 }
 
 if ( ! defined( 'RODAMETRIA_ID_DADOS_F1' ) ) {
@@ -1131,6 +1131,116 @@ add_action( 'wp_head', function () {
 
 	echo "\n" . '<script type="application/ld+json" id="rodametria-f1-faq">'
 		. wp_json_encode( $dados, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
+		. '</script>' . "\n";
+}, 20 );
+
+/* ---------------------------------------------------------------------------
+ * JSON-LD — `WebApplication` (seção 5.3 do ARQUIPELAGO.md), 08/12/2026
+ *
+ * POR QUE ELE NASCE SÓ AGORA, medido no ar às 10h2xZ de 08/12/2026 nas 12 URLs
+ * do `wp-sitemap.xml` e não lido no código: a 5.3 lista, letra por letra,
+ * *"`WebApplication` na ferramenta"* entre as marcações de primeira classe, e
+ * esta ilha servia ZERO ocorrência dela nas três ferramentas — a home (esta F1),
+ * a F2 e a F3. As TRÊS ilhas irmãs servem: `aquametria` em 7 arquivos PHP,
+ * `robometria` em 5, `clubedomosaico` em 4. E a dívida não é de leitura do
+ * contrato: a própria `dados/especificacao-calculadoras.md` desta ilha, escrita
+ * no bloco 2 em 28/10/2026, promete na seção de visibilidade em IA
+ * *"`WebApplication` em cada ferramenta"*. A promessa tem 41 dias e nunca foi
+ * cumprida. É a família da dívida de molde que o Pente Fino vem achando: campo
+ * que as irmãs têm e a ilha nova não herdou.
+ *
+ * O QUE ISSO VALE, e não é enfeite: a 5 inteira existe porque calculadora que
+ * calcula em JavaScript mostra a um modelo de linguagem um FORMULÁRIO VAZIO. O
+ * `FAQPage` acima e a tabela pré-renderizada já cobrem *as respostas*; o que
+ * faltava era a entidade dizendo QUE ISTO É UMA FERRAMENTA, o que ela recebe e o
+ * que ela devolve.
+ *
+ * TODO NÚMERO E TODO NOME SAEM DO BANCO, nunca digitados aqui — é a regra que
+ * esta ilha mais paga quando esquece. As categorias e a contagem delas saem de
+ * `tabela_regra` com o nome de `nome_da_categoria`; as entradas saem de
+ * `rotulos`; e a oração sobre CNH é a frase do molde que a PRÓPRIA PÁGINA serve
+ * (`frases_molde.habilitacao_pendente`), escolhida pelo booleano
+ * `habilitacao_respondida` — porque a camada que a IA ingere e a camada que a
+ * pessoa lê não podem divergir, e essa é justamente a afirmação que esta ilha
+ * não pode fazer (a resolução não tem artigo sobre habilitação).
+ * ------------------------------------------------------------------------- */
+
+add_action( 'wp_head', function () {
+	if ( ! rodametria_f1_na_pagina() ) {
+		return;
+	}
+	$d = rodametria_f1_banco();
+	if ( ! $d ) {
+		return;
+	}
+	if ( ! function_exists( 'rodametria_casca_lista' ) ) {
+		return;
+	}
+
+	$url = home_url( '/' );
+
+	/* AS CATEGORIAS, CONTADAS E NOMEADAS PELO BANCO. */
+	$categorias = array();
+	foreach ( (array) $d['tabela_regra'] as $l ) {
+		$c = isset( $l['categoria'] ) ? (string) $l['categoria'] : '';
+		if ( '' === $c ) {
+			continue;
+		}
+		$categorias[] = isset( $d['nome_da_categoria'][ $c ] )
+			? (string) $d['nome_da_categoria'][ $c ] : $c;
+	}
+
+	/* AS ENTRADAS, PELO RÓTULO QUE O FORMULÁRIO SERVE. O município fica fora: ele
+	   é opcional no formulário e a camada municipal desta ilha está pendente (os
+	   quatro atos de prefeitura seguem atrás da parede de egresso), então
+	   anunciá-lo como entrada seria prometer o que a conta não usa. */
+	$entradas = array();
+	foreach ( array( 'potencia_nominal_w', 'velocidade_max_kmh', 'acelerador' ) as $campo ) {
+		if ( ! empty( $d['rotulos'][ $campo ] ) ) {
+			$entradas[] = (string) $d['rotulos'][ $campo ];
+		}
+	}
+
+	/* SEM CATEGORIA OU SEM ENTRADA A MARCAÇÃO NÃO SAI. `WebApplication` com
+	   `description` genérica diz menos do que `WebApplication` ausente, e é a
+	   mesma régua que o `FAQPage` acima aplica à pergunta do pico. */
+	if ( ! $categorias || ! $entradas ) {
+		return;
+	}
+
+	$desc = sprintf(
+		'Classifica um veículo elétrico em uma das %d categorias da Resolução Contran nº 996/2023 '
+			. '(%s) a partir de %s, e devolve a categoria com o artigo que a decide e o que ela '
+			. 'exige de placa e registro.',
+		count( $categorias ),
+		rodametria_casca_lista( $categorias ),
+		rodametria_casca_lista( $entradas )
+	);
+	if ( empty( $d['habilitacao_respondida'] )
+		&& ! empty( $d['frases_molde']['habilitacao_pendente'] ) ) {
+		$desc .= ' ' . (string) $d['frases_molde']['habilitacao_pendente'];
+	}
+
+	$app = array(
+		'@context'            => 'https://schema.org',
+		'@type'               => 'WebApplication',
+		'@id'                 => $url . '#ferramenta',
+		'name'                => rodametria_casca_titulo_do_slug( 'inicio' ),
+		'url'                 => $url,
+		'applicationCategory' => 'UtilitiesApplication',
+		'operatingSystem'     => 'Web',
+		'inLanguage'          => 'pt-BR',
+		'isAccessibleForFree' => true,
+		'description'         => $desc,
+		'featureList'         => $entradas,
+		'publisher'           => array( '@id' => home_url( '/#organizacao' ) ),
+	);
+	if ( '' === (string) $app['name'] ) {
+		unset( $app['name'] );
+	}
+
+	echo "\n" . '<script type="application/ld+json" id="rodametria-f1-ferramenta">'
+		. wp_json_encode( $app, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
 		. '</script>' . "\n";
 }, 20 );
 

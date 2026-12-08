@@ -177,7 +177,7 @@ def jsonld_da_pagina(html):
     """
     saida = []
     for bloco in re.findall(
-            r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+            r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S):
         try:
             dado = json.loads(bloco)
         except Exception:
@@ -1048,7 +1048,7 @@ def main():
         com_disponibilidade = 0
         com_data = 0
         for bloco in re.findall(
-                r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S):
             try:
                 dado = json.loads(bloco)
             except Exception:

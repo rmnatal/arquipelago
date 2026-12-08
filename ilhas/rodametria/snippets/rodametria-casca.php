@@ -71,7 +71,7 @@
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.44.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -894,25 +894,75 @@ add_action( 'wp_head', function () {
 	echo '<meta property="og:locale" content="pt_BR">' . "\n";
 	echo '<meta property="og:url" content="' . esc_url( rodametria_casca_url_do_slug( $slug ) ) . '">' . "\n";
 
-	/* WebSite + Organization, uma ocorrencia so, na home. */
-	if ( 'inicio' === $slug ) {
-		$site = array(
-			'@context'    => 'https://schema.org',
-			'@type'       => 'WebSite',
-			'name'        => 'Rodametria',
-			'url'         => home_url( '/' ),
-			'inLanguage'  => 'pt-BR',
-			'description' => $p['description'],
-			'publisher'   => array(
-				'@type' => 'Organization',
-				'name'  => 'Rodametria',
-				'url'   => home_url( '/' ),
-			),
-		);
-		echo '<script type="application/ld+json">'
-			. wp_json_encode( $site, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
-			. '</script>' . "\n";
+	/* O GRAFO DE ENTIDADE DA 5.3, EM TODA PAGINA E COM `@id` (08/12/2026)
+	 *
+	 * ISTO ERA "WebSite + Organization, uma ocorrencia so, na home", e a frase
+	 * descrevia o codigo com precisao — o que ela nao dizia e o que a medicao no
+	 * ar das 10h2xZ de 08/12/2026 mostrou, nas 12 URLs do `wp-sitemap.xml`:
+	 *
+	 *   - `Organization` aparecia em 1 das 12 paginas, aninhada dentro do
+	 *     `publisher` do `WebSite` e SEM `@id`. No sinonimo da 5.3 isso e uma
+	 *     entidade anonima: nada pode se referir a ela, e a identidade da marca
+	 *     que a 5.6 pede so existia na home;
+	 *   - `WebSite` aparecia DUAS vezes na home (este bloco mais o `isPartOf` do
+	 *     no de pagina) e UMA vez nas outras 11 — a do `isPartOf`, tambem sem
+	 *     `@id` e sem `publisher`. Ou seja: as 11 paginas declaravam um site sem
+	 *     dono, e a home declarava DOIS sites que nada ligava um ao outro. E a
+	 *     20.7 em miniatura (*"duas declaracoes do mesmo fato comecam iguais e so
+	 *     uma sobe"*), aqui com as duas subindo juntas e divergindo no campo que
+	 *     importa.
+	 *
+	 * A FORMA E A DAS TRES ILHAS IRMAS, e nao uma invencao desta passada: a
+	 * `robometria-casca.php` serve este mesmo grafo — `Organization` com
+	 * `@id` `#organizacao` e `WebSite` com `@id` `#site` apontando para ele — em
+	 * toda pagina, e a `aquametria` e a `clubedomosaico` idem. Esta ilha nasceu
+	 * em 27/10 sem herdar isso.
+	 *
+	 * O QUE NAO SAI DAQUI E O `sameAs`, pela mesma razao que as irmas escrevem no
+	 * codigo delas: a Rodametria nao tem perfil externo nenhum hoje, e `sameAs`
+	 * apontando para perfil inventado seria exatamente a fabricacao que esta
+	 * fabrica existe para nao fazer. Ele entra no dia em que houver perfil.
+	 *
+	 * A DESCRICAO E A DA HOME, LIDA DO MAPA, nunca escrita aqui: e a mesma string
+	 * que a home serve em `<meta name="description">`, entao a camada que a IA
+	 * ingere e a que a pessoa le nao podem divergir. O `logo` e o MESMO byte do
+	 * favicon (`RODAMETRIA_CASCA_ICONE_SVG`), por isso ele nao e uma segunda
+	 * declaracao: e a primeira, reaproveitada.
+	 */
+	$desc_do_site = isset( $mapa['inicio']['description'] )
+		? (string) $mapa['inicio']['description'] : '';
+
+	$org = array(
+		'@type' => 'Organization',
+		'@id'   => home_url( '/#organizacao' ),
+		'name'  => 'Rodametria',
+		'url'   => home_url( '/' ),
+	);
+	if ( '' !== $desc_do_site ) {
+		$org['description'] = $desc_do_site;
 	}
+	if ( defined( 'RODAMETRIA_CASCA_ICONE_SVG' ) && '' !== RODAMETRIA_CASCA_ICONE_SVG ) {
+		$org['logo'] = 'data:image/svg+xml,' . rawurlencode( RODAMETRIA_CASCA_ICONE_SVG );
+	}
+
+	$site = array(
+		'@type'      => 'WebSite',
+		'@id'        => home_url( '/#site' ),
+		'name'       => 'Rodametria',
+		'url'        => home_url( '/' ),
+		'inLanguage' => 'pt-BR',
+		'publisher'  => array( '@id' => home_url( '/#organizacao' ) ),
+	);
+	if ( '' !== $desc_do_site ) {
+		$site['description'] = $desc_do_site;
+	}
+
+	echo '<script type="application/ld+json" id="rodametria-casca-entidade">'
+		. wp_json_encode( array(
+			'@context' => 'https://schema.org',
+			'@graph'   => array( $org, $site ),
+		), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
+		. '</script>' . "\n";
 
 	/* BreadcrumbList em toda pagina que nao e a home (16.4). */
 	$cadeia = rodametria_casca_cadeia_da_trilha( $slug );
@@ -1075,6 +1125,40 @@ function rodametria_casca_contagem( $n, $nenhum, $um, $varios ) {
 	}
 	return '<span class="rdm-num">' . $n . '</span> '
 		. esc_html( 1 === $n ? $um : $varios );
+}
+}
+
+/**
+ * UMA LISTA EM PROSA — "a", "a e b", "a, b e c" (08/12/2026)
+ *
+ * Nasceu para o `description` do `WebApplication` das tres ferramentas (5.3), que
+ * enumera categoria, entrada e relevo a partir do BANCO de cada uma. Mora aqui e
+ * nao em cada snippet pela 32.6-b: a forma e igual nas tres e o conteudo e de
+ * cada uma. O "e" sem virgula antes e a norma do portugues e e o que o `VOZ.md`
+ * desta ilha pede de toda enumeracao de tela.
+ *
+ * ELA NAO ESCAPA NADA, de proposito: as tres chamadas de hoje a usam dentro de
+ * `wp_json_encode()`, que escapa sozinho, e escapar duas vezes serviria
+ * `&amp;#039;` a quem le o JSON-LD. Quem a chamar para HTML escapa na saida.
+ *
+ * @param array $itens as partes, ja na ordem — nunca digitadas aqui.
+ * @return string a lista em prosa, ou string vazia se nao houver item.
+ */
+if ( ! function_exists( 'rodametria_casca_lista' ) ) {
+function rodametria_casca_lista( $itens ) {
+	$itens = array_values( array_filter( array_map( 'strval', (array) $itens ), function ( $s ) {
+		return '' !== trim( $s );
+	} ) );
+	$n = count( $itens );
+	if ( 0 === $n ) {
+		return '';
+	}
+	if ( 1 === $n ) {
+		return $itens[0];
+	}
+	$ultimo = array_pop( $itens );
+
+	return implode( ', ', $itens ) . ' e ' . $ultimo;
 }
 }
 
