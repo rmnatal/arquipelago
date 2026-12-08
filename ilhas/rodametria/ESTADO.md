@@ -60,7 +60,19 @@ ultima_execucao: 2026-12-08T16:24Z   # A PAGINA MAIS FORTE DA ILHA SE RECUSAVA,
                          # ACHADO e nunca como silencio.
                          # Bancada 78 sem rede e 88 com rede e com o ar, 0 falha nas duas — e
                          # ESTA PASSADA NAO FECHOU ENTRE AS DUAS METADES.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+executando_desde: 2026-12-08T19:18Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
+                         # aberta as 19h18Z depois da rede conferida em TRES passadas e NAO
+                         # herdada do campo `rede` abaixo (20.2: bloqueio e abertura herdados se
+                         # reteste). Ilha escolhida pela 1.2: `foco.md` nomeia a rodametria, logo
+                         # nao houve rotacao a aplicar. A reserva anterior era de 16h24Z e estava
+                         # LIMPA, com `ultima_execucao` em 16h24Z e o ultimo commit da ilha as
+                         # 16h51Z — fecho completo, nao reserva orfa (1.2-b.5).
+                         # A 34.2 NAO DISPARA NESTA PASSADA, e isso foi contado e nao suposto: a
+                         # serie da 34.1 se le do mais novo para o mais velho e PARA na primeira
+                         # execucao que entregou ar — a de hoje as 16h24Z desembarcou a F1
+                         # 1.13.0 na revisao 201. Serie de execucoes sem byte de tela: ZERO.
+                         # O texto do fecho anterior fica abaixo pela 28.4:
+                         # LIMPO no fecho da execucao de 16h24Z (passo 7 da secao 1), as
                          # 17h0xZ. A reserva foi aberta as 16h24Z e RENOVADA as 16h37Z no commit
                          # do trabalho pela 1.1, porque o bloco passou de 40 minutos. O fecho so
                          # foi escrito DEPOIS de a bancada COM REDE responder — 88 portoes, 0
