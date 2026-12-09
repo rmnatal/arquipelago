@@ -68,14 +68,26 @@ ultima_execucao: 2026-12-08T19:18Z   # O PISO DA 25.2 CONTAVA A PRATELEIRA E
                          # A LICAO: portao que CONTA nao e portao que LE. `ofertas_na_medicao`
                          # tinha procedencia, data e nome, e respondia a pergunta errada —
                          # QUANTAS, nunca QUAIS.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 20h1xZ. A reserva foi aberta as 19h18Z e RENOVADA as 19h45Z no commit
-                         # do trabalho pela 1.1, porque o bloco passou de 40 minutos. O fecho so
-                         # foi escrito DEPOIS de a bancada responder nas duas metades e DEPOIS de
-                         # o ar servir a revisao 202 com as 9 linhas do log dizendo `ok` dentro de
-                         # uma janela de 15 — nada rolou para fora, logo a leitura e COMPLETA e
-                         # nao so verde (20.4 e 20.8).
-rede: aberta em 2026-12-08   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 19h18Z e NAO
+executando_desde: 2026-12-09T10:21Z   # RESERVA desta execucao (passo 5 da
+                         # secao 1), escrita ANTES de qualquer trabalho. Ilha em FOCO TOTAL pela
+                         # 1.2 (foco.md, rodametria desde 27/10/2026), `executando_desde` estava
+                         # `null` e o ultimo commit da pasta era de 08/12 as 20h01Z — logo nenhuma
+                         # execucao viva pela 1.1, e nao houve o que desempatar no git.
+                         # O texto do fecho anterior, das 20h1xZ de 08/12, fica pela 28.4:
+                         # LIMPO no fecho daquela execucao (passo 7 da secao 1). A reserva foi
+                         # aberta as 19h18Z e RENOVADA as 19h45Z no commit do trabalho pela 1.1,
+                         # porque o bloco passou de 40 minutos. O fecho so foi escrito DEPOIS de a
+                         # bancada responder nas duas metades e DEPOIS de o ar servir a revisao
+                         # 202 com as 9 linhas do log dizendo `ok` dentro de uma janela de 15.
+rede: aberta em 2026-12-09   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h21Z e
+                             # NAO herdada deste campo: TRES passadas, rodametria.com.br em 200
+                             # nas tres, /wp-json/rodametria/v1/status em 200 nas tres,
+                             # /wp-json/rodametria/v1/casca em 200 nas tres, e aquametria.com.br
+                             # de controle em 200 nas MESMAS tres. Zero 000 e zero 403 de proxy,
+                             # logo nao houve o que repetir pela regra da secao 4.
+                             # O texto abaixo e da reconferencia das 19h18Z de 08/12 e fica pela
+                             # 28.4:
+                             # 20.2, RECONFERIDA ANTES DA RESERVA DAS 19h18Z e NAO
                              # herdada deste campo: TRES passadas, rodametria.com.br em 200 nas
                              # tres, /wp-json/rodametria/v1/status em 200 nas tres, /casca em 200
                              # nas tres, e aquametria.com.br de controle em 200 nas MESMAS tres.
