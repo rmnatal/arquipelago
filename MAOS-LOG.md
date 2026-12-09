@@ -13004,3 +13004,111 @@ git status --porcelain
 
 A unica mudanca deste segundo commit e esta secao, no fim deste arquivo. O log vai em commit proprio porque a
 instrucao do disparo listou os oito arquivos do trabalho e disse "e so eles".
+
+---
+
+## Disparo de 09/12/2026, 17:05 BRT (20:05 UTC) — leitura Search Console das quatro ilhas
+
+**Instrucao recebida no disparo:** para cada ilha em `[aquametria robometria clubedomosaico rodametria]`,
+rodar `python3 ferramentas/search-console.py <ilha> 2>&1 | grep -v '^\[notice\]\|WARNING: Running pip'` e gravar
+a saida inteira em `ilhas/<ilha>/dados/search-console-2026-12-09.md` (criando a pasta se faltar); conferir
+`grep -c PRIVATE` = 0 em cada arquivo; commitar com a mensagem `Leitura Search Console pela nuvem — 2026-12-09`,
+`git push origin HEAD:main` e confirmar com `git log -1 origin/main`.
+
+**Checagem de assunto:** assunto do Arquipelago — quatro ilhas do arquipelago, ferramenta do proprio
+repositorio, destino `ilhas/<ilha>/dados/`. Executado.
+
+**O valor de `GOOGLE_SA_B64` nao foi impresso, gravado nem commitado em nenhum momento.** A unica coisa
+checada sobre ele foi o comprimento da variavel, para saber se estava presente.
+
+**Rastro do commit do trabalho, conferido antes de commitar:**
+
+```
+git status --porcelain
+A  ilhas/aquametria/dados/search-console-2026-12-09.md
+A  ilhas/clubedomosaico/dados/search-console-2026-12-09.md
+A  ilhas/robometria/dados/search-console-2026-12-09.md
+A  ilhas/rodametria/dados/search-console-2026-12-09.md
+```
+
+```
+git diff --stat (--cached, antes do commit)
+ .../aquametria/dados/search-console-2026-12-09.md  |  93 ++++++++++++++
+ .../dados/search-console-2026-12-09.md             | 142 +++++++++++++++++++++
+ .../robometria/dados/search-console-2026-12-09.md  |  29 +++++
+ .../rodametria/dados/search-console-2026-12-09.md  |  20 +++
+ 4 files changed, 284 insertions(+)
+```
+
+**Hash do commit que foi ao `main`:** `1a484ba1abad832467b5355db52cfdec308bc10a`
+
+O primeiro `git push origin HEAD:main` foi RECUSADO (`Updates were rejected because the remote contains work
+that you do not have locally`, `04048eb..0902b54 main -> origin/main`). Rebase em `origin/main` e segunda
+tentativa: `0902b54..1a484ba  HEAD -> main`. Nenhum force push. Confirmado:
+
+```
+git fetch origin main && git log -1 origin/main
+1a484ba1abad832467b5355db52cfdec308bc10a
+Leitura Search Console pela nuvem — 2026-12-09
+```
+
+**Contagem do que mudou, relida DEPOIS de gravar os arquivos (nao pelo que eu achei que escrevi):**
+
+```
+wc -l ilhas/*/dados/search-console-2026-12-09.md
+  93 ilhas/aquametria/dados/search-console-2026-12-09.md
+ 142 ilhas/clubedomosaico/dados/search-console-2026-12-09.md
+  29 ilhas/robometria/dados/search-console-2026-12-09.md
+  20 ilhas/rodametria/dados/search-console-2026-12-09.md
+ 284 total
+```
+
+```
+grep -c PRIVATE em cada arquivo, relido depois de gravar
+aquametria: 0
+robometria: 0
+clubedomosaico: 0
+rodametria: 0
+```
+
+Nenhum arquivo apagado, nada de "vazou". Checagem extra, por cima da que a instrucao pediu: `grep -c -F` do
+proprio valor da variavel nos quatro arquivos deu 0 em todos, e `grep -l 'BEGIN PRIVATE\|service_account\|private_key'`
+nao casou com nenhum arquivo.
+
+Os quatro comandos sairam com codigo 0.
+
+**O que a leitura trouxe (so para rastro; a decisao nao e minha):**
+
+```
+aquametria      2 clique(s), 384 impressao(oes), CTR 0.5%, posicao media 8.6 — 51 de 52 URLs indexadas
+clubedomosaico  8 clique(s), 498 impressao(oes), CTR 1.6%, posicao media 10.4 — 97 de 105 URLs indexadas
+robometria      0 clique(s),   8 impressao(oes), CTR 0.0%, posicao media 9.8 — 10 de 14 URLs indexadas
+rodametria      0 clique(s),  16 impressao(oes), CTR 0.0%, posicao media 8.7 — indexacao n/d
+```
+
+**Falha parcial que precisa de rastro:** na `rodametria` a linha de `indexacao.md` saiu com `n/d` nas tres
+primeiras colunas porque o sitemap nao pode ser lido de dentro desta sessao. Os dois caminhos tentados
+devolveram a mesma coisa, e a mensagem de erro completa, como gravada no arquivo, foi:
+
+```
+(sitemap nao lido: 2 caminho(s) tentado(s), nenhum devolveu URL — 1 declarado(s) pela propriedade:)
+    - https://rodametria.com.br/wp-sitemap.xml (declarado pela propriedade) -> ProxyError: HTTPSConnectionPool(host='rodametria.com.br', port=443): Max retries exceeded with url: /wp-sitemap.xml (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+    - https://rodametria.com.br/sitemap.xml (palpite fixo do script) -> ProxyError: HTTPSConnectionPool(host='rodametria.com.br', port=443): Max retries exceeded with url: /sitemap.xml (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+```
+
+Nao e queda do site nem erro da Search Console: a politica de rede deste ambiente nao tem regra que libere o
+host `rodametria.com.br`, enquanto os dominios das outras tres ilhas passaram. Os numeros de impressao e
+clique da `rodametria` sao da API e estao validos; o que falta e a contagem de indexacao, que depende de
+buscar o sitemap pela web. Quem for decidir sobre a ilha precisa saber que esse `n/d` e do ambiente, nao da
+ilha. Eu nao mexi em politica de rede, nao tentei outro caminho de rede e nao editei o arquivo a mao para
+"consertar" a linha.
+
+**Observacao de execucao:** a leitura da `clubedomosaico` passou de 10 minutos (a URL Inspection e limitada
+por taxa, e a ilha tem 105 URLs), entao o laco foi para segundo plano e terminou la, com codigo 0. Nada foi
+commitado enquanto o arquivo dela ainda estava vazio.
+
+**O que NAO foi tocado:** nenhum arquivo fora dos quatro nomeados (mais este log, que e a excecao
+obrigatoria), nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado, nenhum bloco de
+fila executado, nenhum Sync acionado, nada publicado, nenhum `publicar: true`, nenhum site verificado,
+nenhuma conta criada, nenhuma reformatacao nem "melhoria" na saida do script — a saida entrou inteira, byte a
+byte, como o script a emitiu. Nenhum segredo e nenhum contato pessoal de terceiro escrito aqui.
