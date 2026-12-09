@@ -2014,7 +2014,7 @@
      "item_id": 58217716573,
      "shop_id": 1927337589,
      "titulo": "Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Compras Ao Ar Livre, Viagem Bicicleta Scooter EléTric",
-     "preco": 2299.89,
+     "preco": 2299.88,
      "moeda": "BRL",
      "loja": "9Cavalo",
      "nota": "4.9",
@@ -2051,13 +2051,23 @@
      "url_afiliado_gerada_em": "2026-12-07",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "historico_do_preco": [
+      {
+       "preco": 2299.89,
+       "colhido_em": "2026-12-07",
+       "arquivado_em": "2026-12-09",
+       "arquivado_por": "aplicar-preco-remedido.py, com o preco de hoje medido em Chrome do Raphael"
+      }
+     ],
+     "preco_colhido_em": "2026-12-09",
+     "preco_medido_por": "Chrome do Raphael; item 2 do despacho da ronda de 09/12/2026: a ficha crua imprime R$ 2299.88 e o banco carregava um centavo ACIMA — a grandeza publicavel e a da ficha (GRANDEZA_DO_PRECO_PUBLICAVEL no coletor), e a causa do centavo segue EM ABERTO porque esta nuvem nao alcanca a ficha"
     },
     {
      "item_id": 58267720195,
      "shop_id": 1927337589,
      "titulo": "Bicicleta Elétrica Dobrável Para Adultos Com Pedalada Assistida Suporte De Celular Com Carregamento Máxima De 30km 400W",
-     "preco": 2299.89,
+     "preco": 2299.88,
      "moeda": "BRL",
      "loja": "9Cavalo",
      "nota": "5",
@@ -2094,13 +2104,23 @@
      "url_afiliado_gerada_em": "2026-12-07",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "historico_do_preco": [
+      {
+       "preco": 2299.89,
+       "colhido_em": "2026-12-07",
+       "arquivado_em": "2026-12-09",
+       "arquivado_por": "aplicar-preco-remedido.py, com o preco de hoje medido em Chrome do Raphael"
+      }
+     ],
+     "preco_colhido_em": "2026-12-09",
+     "preco_medido_por": "Chrome do Raphael; item 2 do despacho da ronda de 09/12/2026: a ficha crua imprime R$ 2299.88 e o banco carregava um centavo ACIMA — a grandeza publicavel e a da ficha (GRANDEZA_DO_PRECO_PUBLICAVEL no coletor), e a causa do centavo segue EM ABERTO porque esta nuvem nao alcanca a ficha"
     },
     {
      "item_id": 58220407859,
      "shop_id": 1931723702,
      "titulo": "Bicicleta Elétrica Adulto Dobrável T1 400W Aro 14 Banco Duplo Bateria Removível até 25km/h Autonomia 40km Bike Eletrica",
-     "preco": 2259.88,
+     "preco": 2259.89,
      "moeda": "BRL",
      "loja": "Tecido São Paulo",
      "nota": "4.9",
@@ -2137,13 +2157,23 @@
      "url_afiliado_gerada_em": "2026-12-07",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "historico_do_preco": [
+      {
+       "preco": 2259.88,
+       "colhido_em": "2026-12-07",
+       "arquivado_em": "2026-12-09",
+       "arquivado_por": "aplicar-preco-remedido.py, com o preco de hoje medido em Chrome do Raphael"
+      }
+     ],
+     "preco_colhido_em": "2026-12-09",
+     "preco_medido_por": "Chrome do Raphael; item 2 do despacho da ronda de 09/12/2026: a ficha crua imprime R$ 2259.89 e o banco carregava um centavo ABAIXO — a grandeza publicavel e a da ficha (GRANDEZA_DO_PRECO_PUBLICAVEL no coletor), e a causa do centavo segue EM ABERTO porque esta nuvem nao alcanca a ficha"
     },
     {
      "item_id": 58267857893,
      "shop_id": 1927337589,
      "titulo": "Bicicleta Dobrável Elétrica Adultos 400W 48V Bateria de Lítio Removível LED Freio a Disco Compacta Até 160kg 30km",
-     "preco": 2299.89,
+     "preco": 2299.88,
      "moeda": "BRL",
      "loja": "9Cavalo",
      "nota": "4.9",
@@ -2180,7 +2210,17 @@
      "url_afiliado_gerada_em": "2026-12-07",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "historico_do_preco": [
+      {
+       "preco": 2299.89,
+       "colhido_em": "2026-12-07",
+       "arquivado_em": "2026-12-09",
+       "arquivado_por": "aplicar-preco-remedido.py, com o preco de hoje medido em Chrome do Raphael"
+      }
+     ],
+     "preco_colhido_em": "2026-12-09",
+     "preco_medido_por": "Chrome do Raphael; item 2 do despacho da ronda de 09/12/2026: a ficha crua imprime R$ 2299.88 e o banco carregava um centavo ACIMA — a grandeza publicavel e a da ficha (GRANDEZA_DO_PRECO_PUBLICAVEL no coletor), e a causa do centavo segue EM ABERTO porque esta nuvem nao alcanca a ficha"
     },
     {
      "item_id": 58220105208,
@@ -2229,7 +2269,7 @@
      "item_id": 58272235351,
      "shop_id": 1931723702,
      "titulo": "Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Compras Ao Ar Livre, Viagem Bicicleta Scooter EléTric",
-     "preco": 2259.88,
+     "preco": 2259.89,
      "moeda": "BRL",
      "loja": "Tecido São Paulo",
      "nota": "4.9",
@@ -2266,7 +2306,17 @@
      "url_afiliado_gerada_em": "2026-12-07",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "historico_do_preco": [
+      {
+       "preco": 2259.88,
+       "colhido_em": "2026-12-07",
+       "arquivado_em": "2026-12-09",
+       "arquivado_por": "aplicar-preco-remedido.py, com o preco de hoje medido em Chrome do Raphael"
+      }
+     ],
+     "preco_colhido_em": "2026-12-09",
+     "preco_medido_por": "Chrome do Raphael; item 2 do despacho da ronda de 09/12/2026: a ficha crua imprime R$ 2259.89 e o banco carregava um centavo ABAIXO — a grandeza publicavel e a da ficha (GRANDEZA_DO_PRECO_PUBLICAVEL no coletor), e a causa do centavo segue EM ABERTO porque esta nuvem nao alcanca a ficha"
     }
    ],
    "piso_da_busca": {
@@ -5687,7 +5737,7 @@
      "item_id": 22994639601,
      "shop_id": 1223506816,
      "titulo": "Patinete Elétrico Adulto Dobrável 550W Até 150Kg 40KM Autonomia 40KM/H Scooter Portátil Reforçado",
-     "preco": 1799.0,
+     "preco": 1783.95,
      "moeda": "BRL",
      "loja": "AUMOX",
      "nota": "4.8",
@@ -5724,7 +5774,17 @@
      "url_afiliado_gerada_em": "2026-12-08",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "historico_do_preco": [
+      {
+       "preco": 1799.0,
+       "colhido_em": "2026-12-08",
+       "arquivado_em": "2026-12-09",
+       "arquivado_por": "aplicar-preco-remedido.py, com o preco de hoje medido em Chrome do Raphael"
+      }
+     ],
+     "preco_colhido_em": "2026-12-09",
+     "preco_medido_por": "Chrome do Raphael; ronda tecnica de 09/12/2026 as 14h4xZ: ficha crua de 22994639601 (loja 1223506816, AUMOX) servindo R$ 1.783,95 sem cupom contra R$ 1.799,00 no banco, -0,84%; item 1 do despacho da ronda de 09/12"
     },
     {
      "item_id": 40580407306,

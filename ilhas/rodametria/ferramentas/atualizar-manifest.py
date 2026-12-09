@@ -141,6 +141,50 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ILHA = os.path.dirname(AQUI)
 MANIFEST = os.path.join(ILHA, "manifest.json")
+ESTADO_MD = os.path.join(ILHA, "ESTADO.md")
+
+# ---------------------------------------------------------------------------
+# O QUARTO CAMPO ESPELHADO: `estado` — item 4 do despacho da ronda de 09/12/2026
+# ---------------------------------------------------------------------------
+# A MEDICAO QUE PAGOU ISTO. A ronda de 09/12 leu os quatro `manifest.json` do
+# Arquipelago contra o campo que a **secao 2** torna autoritativo, o do
+# `ESTADO.md`, e tres dos quatro MENTIAM:
+#
+#   rodametria      manifest `nascendo`   ESTADO.md `viva`   — desde 29/10/2026
+#   robometria      manifest `nascendo`   ESTADO.md `viva`   — desde 20/09, 80 DIAS
+#   aquametria      manifest `fundacao`   ESTADO.md `viva`   — e `fundacao` NAO E
+#                   um dos tres valores que a secao 2 admite
+#   clubedomosaico  manifest `nascendo`   ESTADO.md `nascendo` — as duas concordam
+#
+# **E a parte honesta, que e o que fez o achado ser NORMAL e nao ALTA: nada le
+# esse campo hoje.** Varrido o repositorio, nenhuma ferramenta e nenhum snippet o
+# consulta; o Sync le `revisao`, nao `estado`. **Entao ele custa zero hoje e
+# mente ha 80 dias** — a forma mais paciente do defeito que a nota de 30/09 da
+# secao 2 nomeou: *campo que se comporta como o valor certo espera o dia em que o
+# valor certo muda*, aqui com o sinal invertido, porque ja esta errado e so
+# espera um leitor.
+#
+# A ESCOLHA DA FUNDACAO ENTRE AS DUAS SAIDAS QUE O DESPACHO OFERECE, e ela esta
+# aqui porque o despacho a deixou para quem executa: **o campo FICA e passa a ser
+# ESPELHO**, em vez de sair dos manifests. Tres razoes medidas:
+#   1. o `manifest.json` e o unico arquivo desta ilha que o site LE de fora
+#      (`raw.githubusercontent.com`), e estado de ilha e exatamente o tipo de
+#      coisa que um dia a casca vai querer servir no `/status`. Campo apagado
+#      volta a nascer digitado;
+#   2. **esta ferramenta ja e uma maquina de espelho** — ela espelha `sha256`,
+#      `versao` e `mudou_em`, e o cabecalho dela carrega a regra que isto obedece:
+#      *"a ferramenta que espelha um campo de uma fonte para outra imprime cada
+#      troca que fez, senao o espelho envelhece calado"*;
+#   3. a 20.7 ja decidiu a forma: *"duas declaracoes do mesmo fato comecam iguais
+#      e so uma sobe"* — e a saida dela nao foi apagar a segunda, foi fazer dela
+#      um **espelho da primeira, com portao cobrando**. A fonte autoritativa
+#      continua sendo UMA, o `ESTADO.md`, pela secao 2.
+#
+# Quem cobra: `ferramentas/teste-estado-do-manifest.py`, na bancada sem rede.
+# Espelho sem portao e o que deixou este campo mentir 80 dias.
+ESTADOS_DA_SECAO_2 = ("nascendo", "viva", "pausada")
+
+ESTADO_RE = re.compile(r"^estado:\s*([a-z]+)", re.M)
 
 # `define( 'RODAMETRIA_F2_VERSAO', '1.3.2' );` — com folga de espaco em toda
 # junta, porque o PHP desta ilha e escrito com espaco dentro do parenteses.
@@ -152,6 +196,34 @@ VERSAO_RE = re.compile(
 def hoje():
     """A data de HOJE, do relogio, nunca digitada."""
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+
+
+def estado_da_ilha():
+    """(estado, denuncia) — o `estado` lido do `ESTADO.md`, a fonte da secao 2.
+
+    O campo se ACHA no arquivo e nunca se deriva de outra coisa, pela regra que a
+    20.7 escreveu para a constante de versao: *"espelho que adivinha a fonte nao
+    e espelho"*. Zero ocorrencia, mais de uma, ou valor fora dos tres que a secao
+    2 admite e **DENUNCIA**, nunca escolha — foi um valor fora dos tres
+    (`fundacao`, na aquametria) que a ronda de 09/12 achou num manifest.
+    """
+    try:
+        with open(ESTADO_MD, encoding="utf-8") as f:
+            texto = f.read()
+    except OSError as e:
+        return None, "ESTADO.md nao pode ser lido (%s): sem a fonte da secao 2 nao ha espelho" % e
+    achados = ESTADO_RE.findall(texto)
+    if not achados:
+        return None, ("ESTADO.md nao traz uma linha `estado:` no comeco de linha: a secao 2 "
+                      "torna esse campo obrigatorio, e sem ele o espelho nao tem fonte")
+    if len(achados) > 1:
+        return None, ("ESTADO.md traz %d linhas `estado:` (%s): mais de uma fonte nao e fonte"
+                      % (len(achados), ", ".join(achados)))
+    valor = achados[0]
+    if valor not in ESTADOS_DA_SECAO_2:
+        return None, ("ESTADO.md diz `estado: %s`, que NAO e um dos tres valores da secao 2 (%s)"
+                      % (valor, " | ".join(ESTADOS_DA_SECAO_2)))
+    return valor, None
 
 
 def fronteiras_do_clone_raso():
@@ -361,6 +433,18 @@ def main():
                 itens[i] = com_campo_depois_de(item, "mudou_em", semeada,
                                                ("versao", "sha256"))
 
+    # O QUARTO ESPELHO: `estado`, do `ESTADO.md` para o manifest (09/12/2026).
+    # Ele vem DEPOIS do laco dos itens e ANTES da revisao, de proposito: troca de
+    # estado e troca, logo ela sobe a revisao como qualquer outra — e manifest que
+    # anda sem a revisao andar e o defeito que a 20.5 mede do outro lado.
+    estado_fonte, denuncia_do_estado = estado_da_ilha()
+    if denuncia_do_estado:
+        denuncias.append("ESTADO    %s" % denuncia_do_estado)
+    elif m.get("estado") != estado_fonte:
+        trocas.append("estado   %s -> %s  (espelhado do `estado:` do ESTADO.md, a fonte da "
+                      "secao 2)" % (m.get("estado") or "(vazio)", estado_fonte))
+        m["estado"] = estado_fonte
+
     if trocas:
         m["revisao"] = revisao_antiga + 1
         trocas.append("revisao  %d -> %d" % (revisao_antiga, m["revisao"]))
@@ -387,6 +471,7 @@ def main():
             return 1
         for c in constantes_lidas:
             print("  versao lida de  " + c)
+        print("  estado espelhado do ESTADO.md (secao 2): %r" % m.get("estado"))
 
         do_git = data_do_ultimo_commit()
         if do_git is None:

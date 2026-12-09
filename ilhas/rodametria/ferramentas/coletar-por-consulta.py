@@ -524,6 +524,64 @@ def atravessar_a_coleta(novo_bloco, bloco_antigo):
     return len(fora)
 
 
+# ---------------------------------------------------------------------------
+# QUAL GRANDEZA DA FICHA E O PRECO PUBLICAVEL — a declaracao que faltava, e ela
+# e o item 2 do despacho da ronda de 09/12/2026 (ESCRITA EM 09/12/2026).
+# ---------------------------------------------------------------------------
+# A MEDICAO QUE PAGOU ESTA CONSTANTE. Das 17 fichas que a ronda de 09/12 abriu no
+# Chrome do Raphael, **11 casam no centavo com o banco, 1 diverge de verdade
+# (-0,84%) e 5 diferem por EXATAMENTE R$ 0,01 — nos DOIS sentidos**, em quatro
+# lojas diferentes: `58217716573`, `58267720195` e `58267857893` com o banco um
+# centavo ACIMA (2.299,89 contra 2.299,88) e `58220407859` e `58272235351` com o
+# banco um centavo ABAIXO (2.259,88 contra 2.259,89). **O sentido alterna, entao
+# nao e arredondamento para um lado: e que os dois lados leem grandezas
+# diferentes**, e a diferenca some no arredondamento em 11 casos e aparece em 5.
+#
+# E A HIPOTESE MAIS NATURAL FOI MEDIDA E ESTA DESCARTADA, dita para ninguem
+# gastar passada nela: se o bruto da API tivesse tres casas terminadas em 5
+# (`2299.885`, `2259.885`), o `round()` do Python e o arredondamento HALF_UP da
+# ficha dariam os dois **2.299,89 e 2.259,89** — ou seja, explicariam o par ACIMA
+# e **desmentiriam** o par ABAIXO, que e justamente o que o banco tem. Nao e
+# arredondamento do meio. **E esta nuvem nao pode fechar a causa:** a rota
+# `productOfferV2` por `itemId` desta conta responde `wrong type`, o `curl` na
+# ficha traz 160 KB sem um `R$` e o Chromium daqui serve corpo vazio
+# (`conferir-divergencia-de-preco.py` mede os tres canais). **Causa em aberto,
+# dita; escolha de grandeza, fechada aqui** — que e o que a tela precisa para
+# parar de servir dois numeros para a mesma coisa.
+#
+# A ESCOLHA, E ELA E A UNICA QUE O LEITOR PODE CONFERIR SOZINHO: o preco
+# publicavel e o que a FICHA imprime, sem cupom, em outros metodos de pagamento.
+# Nao o do Pix, que e condicional; nao o `priceMax`, que e outra variante; nao a
+# media. A API e o ESPELHO mecanico dessa grandeza e nao a grandeza: onde as duas
+# discordarem, **manda a ficha**, porque e o numero que a loja cobra de quem
+# clica no nosso link — e aplica-lo e trabalho da Fundacao pela 25.11, por
+# `aplicar-preco-remedido.py`, nunca uma edicao a mao aqui.
+#
+# QUEM COBRA ISTO: `ferramentas/teste-preco-na-ficha.py`, sem rede, contra
+# `dados/preco-na-ficha-<data>.json` — e ele REPROVA qualquer diferenca maior que
+# ZERO, porque um centavo que ninguem sabe explicar e a mesma familia que esta
+# ilha mais paga: duas fontes para a mesma grandeza e nenhuma regua dizendo qual
+# manda. Constante sem portao e comentario que declara um mecanismo, e a 20.7 ja
+# mediu que isso "parece conferido e nao mede nada".
+GRANDEZA_DO_PRECO_PUBLICAVEL = 'ficha-sem-cupom-outros-metodos-de-pagamento'
+
+PROCEDENCIA_DO_PRECO_PUBLICAVEL = (
+    'O preco publicavel desta ilha e o valor que a FICHA DA LOJA imprime sem cupom, em '
+    'outros metodos de pagamento (nunca o do Pix, nunca o `priceMax`, nunca a media). O '
+    'campo `priceMin` do `productOfferV2` da Open API de afiliado da Shopee e o espelho '
+    'mecanico dessa grandeza, e e por ele que o banco colhe; onde o espelho e a ficha '
+    'discordarem, manda a FICHA, e quem aplica a diferenca e a Fundacao pela 25.11. '
+    'Declarado em 09/12/2026 ao fechar o item 2 do despacho da ronda do mesmo dia, que '
+    'mediu 5 divergencias de um centavo em 17 fichas, nos dois sentidos, em quatro lojas.'
+)
+
+# O ESPELHO DA GRANDEZA NA API, nomeado para o portao poder dizer POR QUAL campo o
+# banco colheu em vez de supor. O caminho inteiro e
+# `productOfferV2.nodes[].priceMin` -> `preco_min` (em `ferramentas/shopee-api.py`,
+# na raiz) -> `preco` (aqui).
+CAMPO_DA_API_QUE_ESPELHA_O_PRECO = 'priceMin'
+
+
 def preco_numero(bruto):
     try:
         return round(float(str(bruto).replace(',', '.')), 2)

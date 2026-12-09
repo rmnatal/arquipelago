@@ -197,6 +197,80 @@ def recomendados(vitrine=None):
     return saida
 
 
+# ---------------------------------------------------------------------------
+# O AR SERVE ESTE ANUNCIO? — item 3 do despacho da ronda de 09/12/2026
+# ---------------------------------------------------------------------------
+# A MEDICAO QUE PAGOU ESTA FUNCAO. A ronda de 09/12 reconciliou, link por link, o
+# HTML servido das 12 URLs contra o banco: o ar serve **87 links de afiliado
+# unicos** — os **84** publicados mais os **3** do piso da busca — e **82 dos 84
+# estao no ar**. Os dois que nao estao tem causa ESCRITA, e por isso nao sao
+# defeito de pagina:
+#
+#   `58212379491` (patinete) — carrega `serve: true` E `repetido_por`: a mesma
+#      loja (HONEYWHALE-MAF) anuncia o mesmo titulo duas vezes e o gerador fica
+#      com um. E por isso que a tela diz 49 anuncios onde o banco conta 50, e as
+#      duas contas estao certas.
+#   `58270189618` (moto) — e o UNICO anuncio publicado daquela consulta, e 1 nao
+#      alcanca o piso de 3 da 30.2: a pagina serve a caixa de ausencia honesta.
+#
+# **O QUE ISSO CUSTAVA, e e a frase do despacho:** `--pendentes` contava **84** e
+# mandava testar a vida de **dois anuncios que nenhum leitor pode clicar**,
+# enquanto 67 que ele pode clicar esperavam — com a janela do navegador fechando
+# por CAPTCHA, a ordem decide quem nunca sera lido.
+#
+# **E A DERIVACAO NAO PRECISA DE REDE, de proposito.** Quem decide o que a tela
+# serve e a VITRINE (`dados/vitrine-de-produto.json`), que e o dono da ordem na
+# tela — a mesma fonte que `recomendados()` ja le, e pela mesma razao escrita
+# nela: *"portao que descobre o que vai julgar nao deriva a lista de alvos do
+# dado que ele julga"*. Reconciliar contra o HTML servido e trabalho da ronda, no
+# ar; aqui a pergunta e respondida pelo artefato que GEROU aquele HTML.
+def servidos_pelo_ar(vitrine=None):
+    """Os `item_id` que a tela serve, lidos da VITRINE e nunca recalculados.
+
+    Devolve `None` quando a vitrine nao pode ser lida — e `None` aqui quer dizer
+    *"nao sabido"*, nunca *"nenhum"*. Fila que trata ausencia de vitrine como
+    "o ar nao serve nada" poria os 84 publicados no fim de si mesma.
+    """
+    if vitrine is None:
+        try:
+            vitrine = carregar(VITRINE)
+        except OSError:
+            return None
+    servidos = set()
+    for pagina in vitrine.get('paginas') or []:
+        for onde in ('cartoes', 'linhas'):
+            for linha in pagina.get(onde) or []:
+                if linha.get('item_id') is not None:
+                    servidos.add(int(linha['item_id']))
+    return servidos
+
+
+def por_que_o_ar_nao_serve(anuncio, consulta, vitrine):
+    """A frase da causa, em portugues, para UM publicado que a tela nao serve.
+
+    Causa DERIVADA do dado, nunca escolhida: `repetido_por` esta no proprio
+    anuncio e o piso da 30.2 esta no `nao_nasceram` da vitrine. Publicado fora do
+    ar sem nenhuma das duas e DENUNCIA e nao palpite — a ronda tem de olhar.
+    """
+    repetido = anuncio.get('repetido_por') or {}
+    if repetido:
+        return ('repetido_por: %s — a mesma loja anuncia o mesmo titulo tambem no item %s, e o '
+                'gerador fica com UM. Nao e defeito de pagina.'
+                % (repetido.get('causa') or 'oferta repetida pela loja', repetido.get('mesmo_que')))
+
+    piso = (vitrine or {}).get('piso_da_30_2')
+    for fora in (vitrine or {}).get('nao_nasceram') or []:
+        if fora.get('id') == (consulta or {}).get('id'):
+            return ('a consulta %r nao virou pagina: %s (piso da 30.2 = %s). A pagina serve a '
+                    'caixa de ausencia honesta com o link de busca, entao nenhum leitor pode '
+                    'clicar neste anuncio. Nao e defeito de pagina.'
+                    % (fora.get('id'), fora.get('causa'), piso))
+
+    return ('SEM CAUSA ESCRITA: o anuncio diz `serve: true`, nao carrega `repetido_por` e a '
+            'consulta %r virou pagina — logo a tela DEVERIA servi-lo e nao serve. Isto e '
+            'denuncia, nao causa: a ronda tem de olhar.' % (consulta or {}).get('id'))
+
+
 def fila_de_leitura(banco, vitrine=None):
     """A ORDEM DA 25.4, e ela tem tres degraus — devolve (fila, ja_testados).
 
@@ -211,13 +285,22 @@ def fila_de_leitura(banco, vitrine=None):
       3. e a fila NOMEIA o degrau de cada um, para quem a le saber o que esta
          fazendo em vez de confiar na ordem.
     """
+    if vitrine is None:
+        try:
+            vitrine = carregar(VITRINE)
+        except OSError:
+            vitrine = None
     rec = recomendados(vitrine)
     posicao = {i: n for n, i in enumerate(rec)}
+    no_ar = servidos_pelo_ar(vitrine)
     nunca, testados = [], []
     for consulta in banco.get('consultas') or []:
         for a in consulta.get('anuncios') or []:
             if not a.get('serve'):
                 continue
+            ident = int(a['item_id']) if a.get('item_id') is not None else None
+            # `None` e NAO SABIDO: sem vitrine ninguem desce ninguem na fila.
+            serve_no_ar = None if no_ar is None else (ident in no_ar)
             item = {
                 'item_id': a.get('item_id'),
                 'consulta': consulta.get('id'),
@@ -226,7 +309,10 @@ def fila_de_leitura(banco, vitrine=None):
                 'url_produto': a.get('url_produto'),
                 'vida_lida_em': a.get('vida_lida_em'),
                 'vida_veredito': a.get('vida_veredito'),
-                'recomendado': posicao.get(int(a['item_id'])) if a.get('item_id') is not None else None,
+                'recomendado': posicao.get(ident) if ident is not None else None,
+                'o_ar_serve': serve_no_ar,
+                'por_que_fora_do_ar': (None if serve_no_ar is not False
+                                       else por_que_o_ar_nao_serve(a, consulta, vitrine)),
             }
             if not a.get('vida_lida_em'):
                 item['degrau'] = 'nunca lido'
@@ -237,21 +323,52 @@ def fila_de_leitura(banco, vitrine=None):
             else:
                 item['degrau'] = 'lido em %s (%s)' % (a['vida_lida_em'], a.get('vida_veredito'))
                 testados.append(item)
+    # A ORDEM GANHOU UMA CHAVE ACIMA DE TODAS EM 09/12/2026 (item 3 do despacho
+    # daquele dia): **o que o ar NAO serve vai para o FIM DA FILA INTEIRA**, nao
+    # para o fim do seu degrau. O despacho mede isso com numero — *"a fila sai
+    # com 82 a frente e os 2 ao fim"* —, e a primeira escrita desta regra os
+    # deixou em 66 e 67 de 84, porque o degrau `nunca lido` vencia o ar: os dois
+    # nunca tinham sido lidos, entao subiam na frente de 17 que o leitor PODE
+    # clicar. Anuncio que nenhum leitor pode clicar nao disputa a janela do
+    # navegador com nenhum que ele pode, lido ou nao.
+    #
+    # `o_ar_serve is None` (vitrine ilegivel) conta como SERVE, de proposito:
+    # ausencia de vitrine e NAO SABIDO, e nao sabido nunca desce ninguem na fila.
+    fora_do_ar = lambda i: 1 if i['o_ar_serve'] is False else 0
     chave_rec = lambda i: (i['recomendado'] is None, i['recomendado'] or 0, i['item_id'] or 0)
     nunca.sort(key=chave_rec)
     testados.sort(key=lambda i: (i['vida_lida_em'], chave_rec(i)))
-    return nunca + testados, testados
+    # O degrau continua decidindo DENTRO de cada lado do ar: `nunca` antes de
+    # `testados`, e a ordem de cada um e a que acabou de ser calculada. A
+    # ordenacao e ESTAVEL, logo `sorted` por `fora_do_ar` preserva as duas.
+    fila = sorted(nunca + testados, key=fora_do_ar)
+    return fila, testados
 
 
-def contar(banco):
-    """A conta que o despacho manda medir: quantos dos publicados tem leitura."""
+def contar(banco, vitrine=None):
+    """A conta que o despacho manda medir: quantos dos publicados tem leitura —
+    e, desde 09/12/2026, quantos dos publicados o AR realmente serve.
+
+    `no_ar` sai `None` quando a vitrine nao pode ser lida, e `None` e NAO SABIDO:
+    quem imprime diz isso em palavras em vez de publicar um numero que nao mediu.
+    """
+    if vitrine is None:
+        try:
+            vitrine = carregar(VITRINE)
+        except OSError:
+            vitrine = None
+    servidos = servidos_pelo_ar(vitrine)
     publicados = com_leitura = com_veredito = 0
+    no_ar = None if servidos is None else 0
     por_veredito = {}
     for consulta in banco.get('consultas') or []:
         for a in consulta.get('anuncios') or []:
             if not a.get('serve'):
                 continue
             publicados += 1
+            if servidos is not None and a.get('item_id') is not None \
+                    and int(a['item_id']) in servidos:
+                no_ar += 1
             if a.get('vida_lida_em'):
                 com_leitura += 1
                 v = a.get('vida_veredito')
@@ -259,7 +376,8 @@ def contar(banco):
                 if v not in NAO_E_TESTADO:
                     com_veredito += 1
     return {'publicados': publicados, 'com_leitura': com_leitura,
-            'com_veredito': com_veredito, 'por_veredito': por_veredito}
+            'com_veredito': com_veredito, 'por_veredito': por_veredito,
+            'no_ar': no_ar}
 
 
 def achar(banco, consulta_id, item_id):
@@ -279,8 +397,15 @@ def imprimir_pendentes(banco, limite):
     fila, _ = fila_de_leitura(banco)
     print('TESTE DE VIDA DA 25.4 — A FILA DE LEITURA DESTA ILHA')
     print('')
-    print('  publicados: %d   com leitura gravada: %d   com VEREDITO (fora do CAPTCHA): %d'
-          % (c['publicados'], c['com_leitura'], c['com_veredito']))
+    # A CONTA DO AR VAI NA MESMA LINHA DO TOTAL, e o despacho de 09/12 pede isso
+    # com todas as letras: a fila contava 84 e mandava testar dois anuncios que
+    # nenhum leitor pode clicar. `None` e NAO SABIDO, e sai em palavras.
+    if c['no_ar'] is None:
+        do_ar = '   o ar serve: NAO SABIDO (vitrine ilegivel)'
+    else:
+        do_ar = '   o AR serve: %d de %d' % (c['no_ar'], c['publicados'])
+    print('  publicados: %d%s   com leitura gravada: %d   com VEREDITO (fora do CAPTCHA): %d'
+          % (c['publicados'], do_ar, c['com_leitura'], c['com_veredito']))
     if c['por_veredito']:
         print('  por veredito: ' + '  '.join('%s=%d' % (k, v) for k, v in sorted(c['por_veredito'].items())))
     faltam = c['publicados'] - c['com_veredito']
@@ -294,12 +419,27 @@ def imprimir_pendentes(banco, limite):
     mostrados = fila[:limite] if limite else fila
     for n, i in enumerate(mostrados, 1):
         rec = ('#%d do carrossel/tabela' % (i['recomendado'] + 1)) if i['recomendado'] is not None else 'fora da vitrine'
-        print('  %3d. %-13s %-12s %s' % (n, i['item_id'], i['consulta'], i['degrau']))
+        marca = '' if i['o_ar_serve'] is not False else '   [O AR NAO SERVE]'
+        print('  %3d. %-13s %-12s %s%s' % (n, i['item_id'], i['consulta'], i['degrau'], marca))
         print('       %s  (%s)' % (i['url_produto'], rec))
         print('       %s' % i['titulo'])
+        # A CAUSA NA LINHA DE BAIXO, para cada publicado que a tela nao serve —
+        # sem ela, "o ar nao serve" parece defeito de pagina e nao e.
+        if i['por_que_fora_do_ar']:
+            print('       POR QUE NAO ESTA NO AR: %s' % i['por_que_fora_do_ar'])
     if limite and len(fila) > limite:
         print('')
         print('  ... e mais %d. Use --pendentes --quantos 0 para a fila inteira.' % (len(fila) - limite))
+
+    # O FIM DA FILA E DITO MESMO QUANDO A JANELA CORTA, porque e justamente la
+    # que moram os que o ar nao serve: quem le 20 linhas de uma fila de 84 nao
+    # saberia que eles existem.
+    fora = [i for i in fila if i['o_ar_serve'] is False]
+    if fora:
+        print('')
+        print('  OS %d PUBLICADO(S) QUE O AR NAO SERVE, no fim da fila por desenho:' % len(fora))
+        for i in fora:
+            print('   . %-13s %-12s %s' % (i['item_id'], i['consulta'], i['por_que_fora_do_ar']))
     return 0
 
 
@@ -384,7 +524,7 @@ def conferir():
     ]}
     vitrine = {'paginas': [{'cartoes': [{'item_id': 12}, {'item_id': 10}],
                             'linhas': [{'item_id': 11}, {'item_id': 14}]}]}
-    c = contar(banco)
+    c = contar(banco, vitrine)
     diz(c['publicados'] == 4, 'publicados tinha de contar so os que SERVEM: %r' % (c,))
     diz(c['com_leitura'] == 3, 'com_leitura tinha de contar as tres leituras: %r' % (c,))
     diz(c['com_veredito'] == 2,
@@ -410,6 +550,66 @@ def conferir():
     # 5. A ORDEM NAO SAI DO BANCO QUE ELA JULGA (a cicatriz da 25.2-c).
     diz(recomendados({'paginas': []}) == [],
         'vitrine vazia devolve ordem vazia, e a fila cai na ordem de item_id — nunca inventa')
+
+    # 5-b. O AR SERVE QUANTOS? — item 3 do despacho de 09/12/2026, e o mundo
+    #      fabricado aqui e o MEDIDO naquele dia, em miniatura: um publicado que
+    #      a loja repetiu (`repetido_por`) e um publicado de consulta que nao
+    #      virou pagina pelo piso da 30.2. Os dois TEM de ir para o fim da fila
+    #      INTEIRA, com a causa ao lado — nao para o fim do proprio degrau, que
+    #      foi o defeito da primeira escrita desta regra (os dois sairam em 66 e
+    #      67 de 84, na frente de 17 que o leitor PODE clicar).
+    banco_ar = {'consultas': [
+        {'id': 'patinete-eletrico', 'anuncios': [
+            dict(base, item_id=20, serve=True),                                    # nunca lido, no ar
+            dict(base, item_id=21, serve=True, vida_lida_em='2026-12-01',
+                 vida_veredito='vivo'),                                            # lido, no ar
+            dict(base, item_id=22, serve=True,                                     # repetido: FORA do ar
+                 repetido_por={'causa': 'mesma_oferta_repetida_pela_loja', 'mesmo_que': 21}),
+        ]},
+        {'id': 'moto-eletrica', 'anuncios': [
+            dict(base, item_id=23, serve=True),                                    # consulta sem pagina
+        ]},
+    ]}
+    vitrine_ar = {'piso_da_30_2': 3,
+                  'paginas': [{'cartoes': [{'item_id': 20}], 'linhas': [{'item_id': 21}]}],
+                  'nao_nasceram': [{'id': 'moto-eletrica',
+                                    'causa': 'menos de 3 anuncios que servem COM link e preco: 1'}]}
+    c_ar = contar(banco_ar, vitrine_ar)
+    diz(c_ar['publicados'] == 4 and c_ar['no_ar'] == 2,
+        'a conta tinha de dizer 4 publicados e 2 no AR: %r' % (c_ar,))
+    fila_ar, _ = fila_de_leitura(banco_ar, vitrine_ar)
+    ids_ar = [i['item_id'] for i in fila_ar]
+    diz(ids_ar[:2] == [20, 21],
+        'os DOIS que o ar serve tinham de vir na frente, cada um na ordem do seu degrau: %r'
+        % (ids_ar,))
+    diz(set(ids_ar[2:]) == {22, 23},
+        'os DOIS que o ar nao serve tinham de ir para o FIM DA FILA INTEIRA, mesmo sendo '
+        '`nunca lido`: %r' % (ids_ar,))
+    por_id = {i['item_id']: i for i in fila_ar}
+    diz(por_id[22]['o_ar_serve'] is False and 'repetido_por' in (por_id[22]['por_que_fora_do_ar'] or ''),
+        'o repetido tinha de sair com a causa `repetido_por` e o item irmao nomeados')
+    diz(por_id[23]['o_ar_serve'] is False
+        and 'piso da 30.2' in (por_id[23]['por_que_fora_do_ar'] or ''),
+        'o de consulta sem pagina tinha de sair com o piso da 30.2 nomeado')
+    diz(por_id[20]['o_ar_serve'] is True and por_id[20]['por_que_fora_do_ar'] is None,
+        'quem esta no ar nao carrega causa de ausencia: causa so existe para quem falta')
+
+    # A REGUA VELHA AO LADO DA NOVA, E AS DUAS DISCORDAM (20.8): a velha e "conta
+    # os publicados", e ela mandaria testar a vida dos dois que ninguem clica.
+    diz(c_ar['publicados'] == 4 and c_ar['no_ar'] == 2 and ids_ar[-2:] != [20, 21],
+        'a regua velha ("84 publicados, ordem pelo degrau") discorda da nova ("82 no ar, eles '
+        'primeiro"): sem isso o autoteste nao mede conserto nenhum')
+
+    # 5-c. SEM VITRINE, `no_ar` E NAO SABIDO — e nao sabido nao desce ninguem.
+    diz(servidos_pelo_ar({'paginas': []}) == set(),
+        'vitrine vazia serve conjunto VAZIO (nao `None`): vazia e uma resposta, ilegivel e outra')
+    c_sem = contar(banco_ar, {})
+    diz(c_sem['no_ar'] == 0,
+        'vitrine vazia conta 0 no ar — e quem imprime diz 0 de 4, nunca aprova por omissao')
+    fila_sem, _ = fila_de_leitura(banco_ar, {'paginas': []})
+    diz([i['item_id'] for i in fila_sem][:1] == [20],
+        'com vitrine vazia TODOS caem no mesmo lado e a ordem volta a ser a do degrau: %r'
+        % ([i['item_id'] for i in fila_sem],))
 
     # 6. O CAMINHO QUE GRAVA, RODADO DE VERDADE — a licao da irma de 25/11/2026,
     #    em que o autoteste aprovava 81 afirmacoes e o unico caminho que gravava

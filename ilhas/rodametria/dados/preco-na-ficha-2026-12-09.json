@@ -1,0 +1,56 @@
+{
+  "id": "preco-na-ficha-2026-12-09",
+  "ilha": "rodametria",
+  "em": "2026-12-09",
+  "instrumento": "Chrome do Raphael (Claude in Chrome), abrindo a `url_produto` crua e NUNCA o link de afiliado (25.4)",
+  "gerado_por": "a Fundacao de 09/12/2026, fechando o item 2 do despacho da ronda tecnica do mesmo dia",
+  "o_que_este_arquivo_e": "O preco IMPRESSO NA FICHA da loja, lido por quem abriu a ficha, ao lado do preco que o banco colheu pela API. E o lado da MEDICAO da divisao da 25.11 (quem mede e a ronda, no navegador; quem aplica e a Fundacao), posto em arquivo para que o portao `teste-preco-na-ficha.py` possa cobrar sem rede o que hoje so existia na prosa de um despacho.",
+  "qual_grandeza_e_esta": "o valor que a ficha serve SEM CUPOM, em outros metodos de pagamento — a mesma grandeza que a constante `GRANDEZA_DO_PRECO_PUBLICAVEL` do `coletar-por-consulta.py` declara como publicavel, e a que a pagina imprime hoje.",
+  "o_que_NAO_esta_aqui_e_esta_dito_de_proposito": "As 17 fichas da ronda de 09/12 foram lidas, e o despacho dela nomeia COM NUMERO apenas 6: as 5 que diferem por um centavo e a 1 que diverge de verdade (-0,84%). As outras 11 estao declaradas na prosa como `casam no centavo`, sem o numero de cada uma — entao elas NAO entram neste arquivo. Ausencia DITA, nunca ausencia calada: quem quiser as 11 tem de relê-las na ficha, e o portao conta quantos dos publicados tem leitura em vez de aprovar sobre o que sobrou com cara de completo.",
+  "procedencia": "Tabela do ITEM 2 e corpo do ITEM 1 do `DESPACHO DA SENTINELA — 2026-12-09 (RONDA DIARIA TECNICA, 14h2xZ-15h0xZ)`, em `ilhas/rodametria/PROMPT.md`. Os cinco de um centavo estao na tabela `item_id | banco | ficha hoje | banco esta`; o de -0,84% esta no corpo do item 1, lido as 14h4xZ.",
+  "licao_de_instrumento_da_mesma_ronda": "Leitura de ficha com 3 segundos de espera devolveu `58200647160` sem preco; relida com 6 segundos, a mesma ficha serve R$ 2.239,99. Ficha sem preco e `sem veredito`, nunca preco zero e nunca `morto` — por isso toda linha daqui carrega `preco_na_ficha` com numero, e ficha sem numero nao gera linha.",
+  "leituras": [
+    {
+      "consulta": "bicicleta-eletrica",
+      "item_id": 58217716573,
+      "preco_na_ficha": 2299.88,
+      "lido_em": "2026-12-09",
+      "observacao": "banco um centavo ACIMA na leitura da ronda (2299.89)"
+    },
+    {
+      "consulta": "bicicleta-eletrica",
+      "item_id": 58267720195,
+      "preco_na_ficha": 2299.88,
+      "lido_em": "2026-12-09",
+      "observacao": "banco um centavo ACIMA na leitura da ronda (2299.89)"
+    },
+    {
+      "consulta": "bicicleta-eletrica",
+      "item_id": 58267857893,
+      "preco_na_ficha": 2299.88,
+      "lido_em": "2026-12-09",
+      "observacao": "banco um centavo ACIMA na leitura da ronda (2299.89)"
+    },
+    {
+      "consulta": "bicicleta-eletrica",
+      "item_id": 58220407859,
+      "preco_na_ficha": 2259.89,
+      "lido_em": "2026-12-09",
+      "observacao": "banco um centavo ABAIXO na leitura da ronda (2259.88)"
+    },
+    {
+      "consulta": "bicicleta-eletrica",
+      "item_id": 58272235351,
+      "preco_na_ficha": 2259.89,
+      "lido_em": "2026-12-09",
+      "observacao": "banco um centavo ABAIXO na leitura da ronda (2259.88)"
+    },
+    {
+      "consulta": "patinete-eletrico",
+      "item_id": 22994639601,
+      "preco_na_ficha": 1783.95,
+      "lido_em": "2026-12-09",
+      "observacao": "a divergencia de verdade do item 1 do mesmo despacho, -0,84% contra os R$ 1.799,00 que o banco carregava de 08/12; aplicada ao banco nesta mesma execucao"
+    }
+  ]
+}
