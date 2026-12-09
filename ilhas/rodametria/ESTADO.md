@@ -72,7 +72,13 @@ ultima_execucao: 2026-12-09T16:44Z   # OS QUATRO ITENS DO DESPACHO DA RONDA DE
                          # O CASO-LIMITE PRE-REGISTRADO PASSOU NA AUDITORIA: `lojas: 30` e o
                          # grupo de titulo contam sobre as 49 QUE ENTRARAM, e "4 lojas
                          # diferentes" sao as 4 lojas dos 4 anuncios e nunca 4 ALEM da propria.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-09T16:44Z.
+executando_desde: 2026-12-09T19:17Z   # RESERVA da execucao das 19h17Z de 09/12/2026 (passo 5 da secao 1).
+                         # Rede conferida ANTES da reserva pela 20.2: rodametria.com.br em 200 nas tres
+                         # passadas com `?v=<agora>`. Sonda de parede da 20.16 na mesma janela, egresso
+                         # da nuvem do Claude Code: www.gov.br 000 e www.casasbahia.com.br 000 (veredito
+                         # REPETIDO, classe fechada), fonts.gstatic.com 404 (o host RESPONDE, classe segue
+                         # ABERTA como em 07/12), controle rodametria.com.br 200. Quatro medicoes, ambiente
+                         # nomeado, nenhuma parede reaberta inteira.
                          # A reserva foi aberta as 16h17Z com a hora LIDA de `date -u` e RENOVADA
                          # UMA vez pela 1.1, no commit do REGISTRO: ali o bloco tinha passado de
                          # 40 minutos DE VERDADE, lido no relogio e nao suposto — que e a
