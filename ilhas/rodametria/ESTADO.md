@@ -68,9 +68,15 @@ ultima_execucao: 2026-12-08T19:18Z   # O PISO DA 25.2 CONTAVA A PRATELEIRA E
                          # A LICAO: portao que CONTA nao e portao que LE. `ofertas_na_medicao`
                          # tinha procedencia, data e nome, e respondia a pergunta errada —
                          # QUANTAS, nunca QUAIS.
-executando_desde: 2026-12-09T11:05Z   # RENOVADA pela 1.1 no commit do
-                         # trabalho, porque o bloco passou de 40 minutos. A reserva desta execucao
-                         # foi aberta as 10h21Z (passo 5 da secao 1), ANTES de qualquer trabalho. Ilha em FOCO TOTAL pela
+executando_desde: 2026-12-09T10:33Z   # RENOVADA pela 1.1 no commit do
+                         # trabalho. E ESTE CAMPO ACABOU DE SER CORRIGIDO NA MESMA EXECUCAO: o
+                         # commit anterior gravou `11:05Z`, um horario A FRENTE do relogio —
+                         # supus a duracao do bloco em vez de ler `date -u`, que devolveu
+                         # 10h33Z. Reserva com data futura e a familia do NUMERO DIGITADO que
+                         # esta ilha persegue, com o agravante de que ela esconderia a ilha da
+                         # proxima execucao por 40 minutos a mais do que o devido. A reserva
+                         # desta execucao foi aberta as 10h21Z (passo 5 da secao 1), ANTES de
+                         # qualquer trabalho. Ilha em FOCO TOTAL pela
                          # 1.2 (foco.md, rodametria desde 27/10/2026), `executando_desde` estava
                          # `null` e o ultimo commit da pasta era de 08/12 as 20h01Z — logo nenhuma
                          # execucao viva pela 1.1, e nao houve o que desempatar no git.
