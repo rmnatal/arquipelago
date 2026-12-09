@@ -370,3 +370,53 @@ As 5 consultas nomeadas somam 6 das 477 impressões — **98,7% anonimizado**. A
 - **`/2026/09/08/quantos-lumens-por-litro-aquario-plantado/` ESTA EM 2,1 com 7 impressoes.** Isto endurece o lado de NAO mexer nas URLs com data: uma delas esta na banda 1-3 e a outra em 5,1 com 13 impressoes. **E a decisao sobre elas JA FOI DESPACHADA em 11/11 e segue aberta** — o item 4 do despacho de hoje e repeticao, nao achado novo.
 - **AS URLs `/peixes-2__trashed/…` NAO SAO DEFEITO, E ESTA E A TERCEIRA VEZ QUE ISTO FICA ESCRITO.** Hoje sao 3 URLs com 8 das 344 impressoes (2,3%, era 3,8% em 04/11): ramirezi 7,0 (5 imp), `/peixes-2__trashed/acaras/` 8,0 (2) e peixe-espada 7,0 (1). **Elas respondem 301 para a pagina viva, medido em 21/10 e reconfirmado em 28/10** — e a raiz `/peixes-2__trashed/` da 404. E a pagina viva sendo creditada ao endereco velho. **Quem for reabrir isto mede o 301 primeiro.**
 - **E A PAGINA DA LITRAGEM NAO SE PERSEGUE, A CONSULTA SIM.** A serie de `/calculadora-de-litragem/` e 8,1 → 11,1 → 11,7 → 13,9 → 5,3 → 7,2 → **24,6**: ±19 casas em sete leituras **sem ninguem tocar nela**. Perseguir essa media e perseguir ruido. O que e estavel sao as consultas, em 78,0–98,0 hoje e `litragem` em 64,0 em 11/11 — e e nelas que o item 1 morde.
+
+## Leitura semanal de 2026-12-09 — janela 01→07/12 (7 dias), nuvem e tela bateram exatamente
+
+**384 impressões, 2 cliques, posição média 8,6** (contra 344, 1 e 6,3 em 02/12). Ilha em modo de medição pela 1.2-b.1: mede e registra, não recebe bloco e não recebe proposta de aceleração enquanto o `foco.md` nomear a rodametria.
+
+| consulta | página | posição hoje | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| medidas para aquario | / | 55,7 | 3 | 0 | 21+ |
+| acara | /peixes/acaras/ | 7,0 | 2 | 0 | 4-10 |
+| acará | /peixes/acaras/ | 45,0 | 2 | 0 | 21+ |
+| aquario medidas | / | 50,0 | 2 | 0 | 21+ |
+| açará | /peixes/acaras/ | 27,5 | 2 | 0 | 21+ |
+| litragem aquario | / | 41,5 | 2 | 0 | 21+ |
+| tetras | /peixes/tetras/ | 16,0 | 2 | 0 | **11-20** |
+| 600 litros | /calculadora-de-midia-filtrante/ | 9,0 | 1 | 0 | 4-10 |
+| acaras | /peixes/acaras/ | 14,0 | 1 | 0 | **11-20** |
+| oscar red tiger | /peixes/acaras/quantos-litros-para-oscar/ | 3,0 | 1 | 0 | 1-3 |
+| peixe eletric blue | /peixes/ciclideos-anoes/quantos-litros-para-ramirezi/ | 5,0 | 1 | 0 | 4-10 |
+| peixe eletric blue | /peixes-2__trashed/ciclideos-anoes/quantos-litros-para-ramirezi/ | 5,0 | 1 | 0 | 4-10 (CANIBALIZAÇÃO) |
+| peixe ramirezi azul | /peixes/ciclideos-anoes/quantos-litros-para-ramirezi/ | 3,0 | 1 | 0 | 1-3 |
+| quero ajuda | /calculadora-de-midia-filtrante/ | 2,0 | 1 | 0 | 1-3 |
+| ramirezi eletric blue | /peixes/ciclideos-anoes/quantos-litros-para-ramirezi/ | 3,0 | 1 | 0 | 1-3 |
+| ramirezi peixe | /peixes/ciclideos-anoes/quantos-litros-para-ramirezi/ | 2,0 | 1 | 0 | 1-3 |
+| tetra grow light | /peixes/tetras/ | 3,0 | 1 | 0 | 1-3 |
+| tetra negro | /peixes/tetras/ | 2,0 | 1 | 0 | 1-3 |
+| as outras 9 consultas nomeadas | / , /peixes/ , /peixes/acaras/ , /calculadora-de-litragem/ | 46,0 a 96,0 | 1 cada | 0 | 21+ |
+
+| página | posição hoje | impressões | cliques | banda |
+|---|---|---|---|---|
+| /calculadora-de-midia-filtrante/ | 4,8 | 140 | 1 | 4-10 |
+| /calculadora-de-vazao-do-filtro/ | 5,9 | 25 | 1 | 4-10 |
+| /peixes/tetras/ | 6,3 | 24 | 0 | 4-10 |
+| /peixes/acaras/quantos-litros-para-acara-bandeira/ | 5,2 | 16 | 0 | 4-10 |
+| /calculadora-de-iluminacao/ | 8,9 | 15 | 0 | 4-10 |
+| /peixes/acaras/quantos-litros-para-oscar/ | 6,1 | 15 | 0 | 4-10 |
+| / | 48,1 | 14 | 0 | 21+ |
+| /peixes/acaras/ | 24,3 | 13 | 0 | 21+ |
+| /peixes/acaras/quantos-litros-para-acara-disco/ | 5,5 | 13 | 0 | 4-10 |
+| /peixes/bettas/quantos-litros-para-betta/ | 8,4 | 10 | 0 | 4-10 |
+| /peixes-2__trashed/ciclideos-anoes/quantos-litros-para-ramirezi/ | 5,8 | 9 | 0 | 4-10 (CANIBALIZAÇÃO) |
+| /peixes/tetras/quantos-litros-para-rodostomo/ | 5,0 | 9 | 0 | 4-10 |
+| /calculadora-de-litragem/ | 17,1 | 8 | 0 | **11-20** |
+| /2026/09/08/quanta-midia-biologica-o-aquario-precisa/ | 7,0 | 7 | 0 | 4-10 (URL com data no caminho, fora do sitemap) |
+| /peixes/corydoras/ | 10,7 | 3 | 0 | 4-10 |
+| /calculadora-de-potencia-do-aquecedor/ | 28,3 | 3 | 0 | 21+ |
+| /peixes-2__trashed/acaras/ | 4,5 | 2 | 0 | 4-10 (CANIBALIZAÇÃO) |
+
+- **O ACHADO DESTA LEITURA É A CANIBALIZAÇÃO POR CAMINHO `__trashed`.** Em `peixe eletric blue` as DUAS versões da mesma ficha aparecem na MESMA posição 5,0 — a viva e a `/peixes-2__trashed/`. Somadas, as duas `__trashed` tomaram **11 impressões** desta janela. Não estão nas 52 URLs do sitemap: é cauda de URL antiga que o índice guarda, da mesma família dos 18 "Página com redirecionamento" de 02/12. **Registrado, não despachado:** ilha fora do foco, modo de medição (1.2-b.1).
+- A única fora do índice segue sendo `/peixes/tetras/quantos-litros-para-tetra-neon/`, quarta leitura em "Crawled - currently not indexed", com zero impressão pela terceira janela.
+- Banda 11-20 nesta ilha: `tetras` (16,0), `acaras` (14,0) e a página `/calculadora-de-litragem/` (17,1 com 8 impressões). **Nenhuma ação enquanto o foco mandar.**

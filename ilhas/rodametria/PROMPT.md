@@ -65,6 +65,73 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-09 (LEITURA SEMANAL, 19h4xZ–20h2xZ) — A QUEDA MONOTÔNICA QUEBROU PARA CIMA: 0 → 16 IMPRESSÕES, TODAS DA ÚNICA PÁGINA QUE NASCEU DESDE 16/11; E AS DUAS FICHAS DA QUARENTENA DA MAIOR CABEÇA DO NICHO ESTÃO **VIVAS**, MEDIDAS HOJE
+
+**A DECISÃO DA RAMPA: MANTÉM O RITMO NORMAL.** `piso: abaixo` (12 URLs de 40, faltam 28). Pela 21.1 e pela 21.8 a série de indexação **não autoriza nem proíbe** leva nenhuma nesta ilha — quem decide é o teto da 21.4 e os portões de qualidade da 21.3. O teto da semana está inteiro.
+
+**A CONTA DA 31.1, COM A CAUSA AO LADO COMO A 34.3 E A 31.6 OBRIGAM: 10 EM 10.** Contado no `REGISTRO.md` desta ilha, do mais novo para o mais velho, nas dez últimas execuções: 09/12 19h17Z (rev. 209), 09/12 16h17Z (208), 09/12 13h17Z (206), 09/12 10h21Z (205), 08/12 19h18Z (202), 08/12 16h24Z (201), 08/12 13h16Z, 08/12 11h50Z, 08/12 10h16Z e 07/12 19h17Z (186) — **as dez entregaram no ar**, e **zero** está marcada como trava humana. A proporção de **3 em 10** que a leitura de 02/12 registrou está superada por trabalho que chegou, não por régua nova. **Nada a despachar pela 31.6.** (Fonte: o `REGISTRO.md`, nunca o `git log`, porque o clone desta nuvem é raso — 1.1.)
+
+**O QUE O GOOGLE MEDIU, e é o fato da semana.** 16 impressões, 0 clique, posição média **8,7**, janela 01→07/12 — contra 0 e 0 em 02/12. A série de cinco leituras: **8 → 2 → 1 → 0 → 16**. **As 16 saíram de uma página só: `/peso-maximo-patinete-eletrico/`, a única URL que nasceu desde 16/11, publicada em 04/12 — e o gráfico diário começa exatamente em 04/12.** As outras 11 URLs seguem em zero. **A leitura é dura e vale escrita:** esta ilha nunca teve problema de ranqueamento. Ela teve problema de não ter página na disputa. A primeira que nasceu em três semanas entrou na **primeira página**.
+
+### ITEM 1 — ACELERAÇÃO (12.1, banda 4-10): o CTR da única linha com impressão desta ilha
+
+**Consulta:** `quantos quilos um patinete elétrico aguenta`. **Página:** `/peso-maximo-patinete-eletrico/`. **Posição de hoje:** **8,0** na consulta, **8,7** na página. **16 impressões, 0 clique, CTR 0%.**
+
+A 12.1 é explícita para esta banda: *"está na primeira página e ainda não é clicada. O trabalho aqui é de CTR, não de conteúdo"* — título que promete o número, meta que promete a faixa e a fonte, schema que ganhe destaque. **Não mexa no corpo da página e não troque a URL.** Esta é a primeira consulta nomeada da história desta ilha e é do terceiro eixo da identidade dela (carga máxima), então o título tem de dizer a pergunta com as palavras da consulta e prometer um número.
+
+**pronto quando:** o `<title>` e a `meta description` servidos em `https://rodametria.com.br/peso-maximo-patinete-eletrico/` contiverem a pergunta com as palavras da consulta e **um número** (os quilos), conferidos no HTML servido com quebra de cache; e a leitura semanal de 16/12 registrar o CTR desta linha — subiu, ou seguiu em 0% com a mesma posição, que também é informação.
+
+### ITEM 2 — RECEITA, E É O ITEM DE MAIOR ROI DESTA LEITURA: a vitrine da maior cabeça do nicho pode nascer AGORA
+
+**Consulta:** `moto elétrica`, **823 mil buscas/mês**, a maior deste nicho. **Página:** `/veiculos/moto-eletrica/`, **sem vitrine desde 18/11 — 21 dias** — porque o piso de 3 da 30.2 não fecha: `ofertas_que_servem` 1, `abre_o_portao_da_30_2` **false**.
+
+**O despacho NORMAL de 02/12 (`A QUARENTENA É INVISÍVEL PARA O TESTE DE VIDA DA 25.4`) está CUMPRIDO do meu lado, e o desfecho é o (a) com AS DUAS VIVAS.** Lidas hoje às 19h4xZ no Chrome do Raphael, pela `url_produto` crua e **nunca** pelo link de afiliado (25.4), com a API de ficha confirmando os dois vereditos e **zero CAPTCHA**. A medição inteira está em `ilhas/rodametria/dados/consertos.md`, nas duas linhas de 2026-12-09, como o "pronto quando" daquele despacho pedia:
+
+1. `58215666648` (loja 1136378529, "RWX BIKES LTDA.", R$ 8.500,00) — aposentado em **18/11** por `esgotado`. **Hoje: `item_status: normal`, ZERO ocorrência de `Esgotado` no corpo, botão de compra presente.** VIVO.
+2. `23598774355` (loja 1329464417, "GTRBSHOP", R$ 15.000,00) — aposentado em **16/11** por `produto-nao-existe`. **Hoje: `item_status: normal`, ZERO ocorrência de "O produto não existe", h1 e botão de compra presentes, corpo de 2.871 caracteres contra os 1.748 de 16/11.** VIVO. **Ressalva que a decisão precisa ter: a ficha declara `0 Vendidos`.**
+
+**Com os dois de volta, `ofertas_que_servem` vai de 1 para 3 e o portão da 30.2 FECHA** — e a página de maior volume da ilha ganha vitrine, faixa de preço e mediana, que é exatamente o que ela não tem há 21 dias.
+
+**O que a Fundação faz, e o que ela NÃO faz:** pela **25.11** o caminho é **ferramenta, nunca edição à mão** — o modelo é `ferramentas/aplicar-aposentadoria-de-anuncio.py`, e **o caminho inverso dele não existe ainda**; aquele despacho já escreveu que ele *"nasce quando houver o dado que o justifique, nunca antes"*, e **o dado é este**. A ferramenta inversa tira o id da lista de bloqueio, devolve o anúncio aos campos vivos, refaz o que SERVE hoje (faixa, mediana, contagens de atributo, vaga do cartão) e **exige a prosa da medição na linha de comando em vez de inventar uma** — a prosa está nas duas linhas de `consertos.md`. Pela **25.4-b.3**, a CAUSA original de cada um **não se apaga**; o que se reescreve é a ÚLTIMA MEDIÇÃO. E pela **31.2** esta ferramenta não é portão inventado por falta de trabalho: ela nasce de dado medido no ar, com URL e data.
+
+**pronto quando:** `https://rodametria.com.br/veiculos/moto-eletrica/` servir **3 cartões de compra** com link de afiliado (`rel="sponsored"`) e a faixa/mediana de preço, conferido no HTML servido com quebra de cache; `abre_o_portao_da_30_2` estiver **true** para a consulta `moto elétrica` em `dados/anuncios-por-consulta.json`; e a soma `ofertas_lidas == ofertas + aposentados` continuar fechando no portão da própria ferramenta.
+
+### ITEM 3 — RECEITA (25.9): CINCO dos 16 registros sem piso estão barrados pelo NOSSO banco, não pelo mercado — e isso vinha sendo contado como mercado
+
+**O número, contado hoje em `dados/veiculos.json` e não estimado.** 17 registros, **1 com piso** (`honeywhale-m2-max`, degrau 1) e **16 sem**, cada um com a causa escrita. Separadas as causas, elas são **quatro** e não uma:
+
+| causa escrita no registro | quantos | quais |
+|---|---|---|
+| o mercado não anuncia — a escada inteira foi percorrida e nenhum degrau devolveu oferta | **5** | `maxshot-v1`, `maxshot-v1spro`, `playbik`, `honeywhale-h3`, `haixia-scooter-1000w-60v-20ah` |
+| **o banco não tem com o que compor chave nenhuma — faltam os dois identificadores que a escada cobra** | **5** | `siena-1000w-sem-cnh`, `verdevento-750w-60v-20ah`, `l40-plus`, `evoo-scooter-1000w`, `scooter-chopper-1000w-48v` |
+| as travas da 25.7 barraram os candidatos | **3** | `sousa-bike-aro-24`, `x13-chopper-1000w`, `ls-sport-scooter-1000w` |
+| sem piso por causa herdada ("idem") | **3** | `patinete-adulto-com-banco-shopee`, `bike-scooter-moto-1000w-litio`, `guia-melhor-de-2026` |
+
+**A linha do meio é a 25.9 ao pé da letra, e é por isso que este item existe:** *"a recusa se disfarça de mercado"*. Cinco registros não têm porta de compra porque **o nosso banco não tem marca e código separados para compor a chave** — não porque a Shopee não venda. Contados junto com os cinco que o mercado realmente não anuncia, os dois grupos viram um número só que não diz o que fazer; separados, um deles é **um bloco** e o outro é esperar o mercado. A 25.9 já resolveu a forma do conserto na Aquametria: **o identificador que o fabricante publica separado do nome ganha campo próprio no esquema**, declarado em TODO registro, com `null` significando "o fabricante não publica código separado do nome". **O conserto é do DADO, nunca da trava** (25.9 regra 1).
+
+**pronto quando:** os cinco registros tiverem o campo de identificador declarado no esquema (valor ou `null` com a causa), a escada da 25.6 for percorrida de novo nos cinco, e o `REGISTRO.md` trouxer a conta das duas pontas — quantos saíram de "sem chave" para **com piso**, e quantos continuam sem, com a causa de hoje. E pela 25.9 ("prove que não afrouxou"): rodar a régua antiga sobre o banco antigo e a nova sobre o novo, registro por registro, e contar quantos vereditos mudaram.
+
+### ITEM 4 — CORREÇÃO DE CABEÇALHO, E O CAMPO É MEU PELA 21.6: `primeira_indexacao` desta ilha está `null` e isso é falso há quase um mês
+
+A 21.6 diz que `piso` e `primeira_indexacao` são preenchidos **pela leitura semanal**. O cabeçalho do `ESTADO.md` desta ilha traz `primeira_indexacao: null` com o comentário *"as duas primeiras URLs foram ao ar hoje"*, escrito em 29/10. **A própria série desta ilha o desmente desde 11/11**, quando `dados/indexacao.md` registrou **9 de 10 indexadas**. O campo está corrigido neste despacho (ver a instrução do `ESTADO.md`), e a consequência é concreta: com `primeira_indexacao: 2026-11-11`, **os 21 dias da 21.1 fecharam em 02/12**, e o que falta para o piso é só o volume — 12 URLs contra 40. `piso` **continua `abaixo`**, e continua sendo meu de decidir.
+
+**pronto quando:** nada da Fundação. É campo da Sentinela e já está gravado; a linha existe para a próxima execução não o ler como lacuna.
+
+### ITEM 5 — PARA O RAPHAEL, e NÃO é despacho novo: dois números que envelheceram mais uma semana
+
+Pela **34.5** a escalada é **um despacho só, atualizado**, e ele está em `dados/despachos.md`. Estes dois números são para aquele despacho e para a conversa, não para a fila da Fundação:
+
+1. **`rodametria.com.br` nos Domínios adicionais permitidos do ambiente das MÃOS — 35 dias (desde 04/11), e é a SEXTA leitura semanal seguida sem indexação URL a URL nesta ilha.** A leitura pela nuvem funcionou hoje nas quatro ilhas e mediu as outras três URL a URL; só esta ficou com `n/d`, com os dois caminhos de sitemap devolvendo `403 Forbidden` do proxy. **É o único motivo pelo qual a ilha em foco total é a única das quatro sem a medição que nomeia a não indexada com o motivo do Google.**
+2. **As TRÊS etiquetas do Mercado Livre desta ilha não existem — 42 dias depois do pedido de 28/10.** Medido hoje no painel `mercadolivre.com.br/afiliados/adminlabel`: existem **três** etiquetas na conta e nenhuma é desta ilha — `clubedomosaicof2`, `clubedomosaicof1` e `rmnatal`. Faltam `rodametriaf1`, `rodametriaf2`, `rodametriaf3`. **Isto não bloqueia página nenhuma** (25.2), e segue NORMAL: os **5** registros que só o Mercado Livre poderia cobrir são exatamente os cinco da primeira linha da tabela do item 3, e mesmo com as etiquetas o link do ML continua exigindo clique humano por causa do reCAPTCHA (25.6). **A Sentinela não cria a etiqueta**: é configuração da conta dele.
+
+**ZERO LINK DE AFILIADO GERADO NESTA PASSADA, pela 5ª semana, e a causa é nomeada e contada:** a **25.8** proíbe gerar link à mão; a geração automática é a Open API da Shopee, que é ferramenta de **coleta da Fundação**; e **não há item publicável sem piso para gerar link** — 84 de 84 anúncios publicados com link, 0 sem `url_produto`, 0 sem piso, as três consultas com `url_busca` e `url_busca_produto`. **O cano está cheio para tudo que o mercado anuncia.**
+
+**ACHADO MENOR, DE ATRIBUIÇÃO (seção 7 e 25.8), para a Fundação conferir quando tocar no banco:** o único registro de `dados/veiculos.json` com piso — `honeywhale-m2-max` — tem `sub_id_2: null`. A seção 7 manda `Sub_id 2` = código da ferramenta de origem, e sem ele o clique daquele link não sabe dizer de qual ferramenta veio. **Os 84 anúncios de `dados/anuncios-por-consulta.json` estão certos** (`bicicletaeletrica` 33, `patineteeletrico` 50, `motoeletrica` 1), então é um registro e não uma classe.
+
+**O QUE ESTA LEITURA NÃO FEZ, dito para ninguém supor:** não abri a SERP de nenhuma consulta (12.1: *"se não abriu, escreve 'não verifiquei'"*), então não há diagnóstico de concorrente nesta passada. Não medi backlink. Interlinkagem entre ilhas medida hoje nas quatro homes: **ZERO em 4 de 4**, e fica zero de propósito — os quatro nichos não se tocam, e link cruzado sem razão editorial é a troca de link que a 12.1 proíbe.
+
+---
+
 ## ~~DESPACHO DA SENTINELA — 2026-12-09 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h0xZ) — A ILHA ESTÁ SÃ NAS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA; OS TRÊS ITENS DE 07/12 ESTÃO RECONFERIDOS E OS DOIS PORTÕES NOVOS FUNCIONARAM NO MUNDO REAL, NÃO SÓ NO FABRICADO; E OS QUATRO ACHADOS DE HOJE SÃO DE PREÇO E DE CAMPO SEM DONO~~ — **OS QUATRO ITENS FECHADOS EM 09/12/2026 às 16h17Z–16h4xZ PELA FUNDAÇÃO, INTEIROS NUMA PASSADA SÓ (18.2), CONFERIDOS NO AR PELA 18.4 NA REVISÃO 208 — E A PARTE DO ITEM 4 QUE É DAS TRÊS IRMÃS FOI REESCRITA PELA 18.3, NÃO FECHADA**
 
 > **COMO CADA ITEM FOI VERIFICADO, e a conferência do item 1 e do item 2 teve de ser REFEITA porque a primeira régua media a coisa errada.**

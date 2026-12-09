@@ -482,3 +482,37 @@ A tabela por PÁGINA completa, com as 26 páginas que tomaram impressão, está 
 - **A CONSULTA GENERICA DE TOPO ESTA PARTIDA EM TRES PAGINAS NOSSAS, e a secao acima nao podia ver isso:** `material para mosaico` (11 impressoes, media 12,4) cai em **`/materiais/` 8,4** (9 imp), em **`/` 11,0** (1) e em **`/materiais/pastilhas-para-mosaico/` 49,0** (1). E a canibalizacao de 18/11 e 25/11 outra vez, agora na consulta de maior volume nomeado da ilha. E `materiais para mosaico` esta em 9,0 e `material para mosaicos` em 8,0, as duas em `/materiais/`: **o singular generico e o que esta atras.**
 - **A SECAO 30 GANHOU A MEDICAO MAIS LIMPA ATE AGORA, E ELA CORRIGE O ITEM 3: na consulta `alicate para mosaico` a pagina de PRODUTO esta em 21,0 e a de CATEGORIA em 40,0** — 19 posicoes a favor do produto, na mesma ilha e na mesma consulta. A categoria tem media **10,7** em outras consultas: ela nao e pagina ruim, e a pagina errada para essa consulta. (Em 25/11 foi `pastilhas mosaico`, por 20 a 40 posicoes.)
 - **UMA QUARTA LINHA DE BANDA 11-20 QUE A TABELA ACIMA NAO TRAZ: `/loja/` em 11,7 com 7 impressoes**, com a consulta de concorrente `universo do mosaico catálogo` em 6,0. E `/materiais/pastilha-de-vidro-para-mosaico/gemas-de-vidro-para-mosaico-100-unidades/` em 20,8 e `/materiais/pastilha-de-vidro-para-mosaico/pastilha-de-vidro-preta-para-mosaico/` em 20,2.
+
+## Leitura semanal de 2026-12-09 — janela 01→07/12 (7 dias), nuvem e tela bateram exatamente
+
+**498 impressões (recorde), 8 cliques (recorde), posição média 10,4** (contra 475, 6 e 9,4 em 02/12). **Oito dos dez cliques do Arquipélago inteiro nesta semana saíram desta ilha**, que é a que não pode receber trabalho: foco na rodametria (1.2) e Sync desligado há 20 dias.
+
+| consulta | página | posição hoje | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| borracha para passar rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 10,2 | 6 | 0 | 4-10 |
+| borracha de rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 10,6 | 5 | 0 | 4-10 |
+| cola para rejunte | /materiais/qual-cola-usar-no-mosaico/ | 7,0 | 5 | 0 | 4-10 |
+| borracha para rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 6,0 | 4 | 0 | 4-10 |
+| cola para rejunte de banheiro | /materiais/qual-cola-usar-no-mosaico/ | 10,2 | 4 | 0 | 4-10 |
+| cola para mosaico de azulejo | /materiais/qual-cola-usar-no-mosaico/ | 11,0 | 3 | 0 | **11-20** |
+| rejunte para mosaico | /materiais/rejunte-para-mosaico/ | 5,7 | 3 | 0 | 4-10 |
+| selador para mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 11,0 | 3 | 0 | **11-20** |
+| torques mosaico | /materiais/torques-para-mosaico/kit-torques-para-mosaico-com-pinca/ | 10,0 | 3 | 0 | 4-10 |
+| rejunte acrilico quartzolit | /materiais/rejunte-para-mosaico/rejunte-acrilico-quartzolit-branco-1-kg/ | 26,0 | 3 | 0 | 21+ |
+| alicate para mosaico | /materiais/alicate-para-mosaico/ | 17,0 | 2 | 0 | **11-20** |
+| espátula de borracha para rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 6,5 | 2 | 0 | 4-10 |
+| material para mosaico | /materiais/ | 9,5 | 2 | **1** | 4-10 |
+| materiais para mosaico | /materiais/ | 10,0 | 1 | **1** | 4-10 |
+| pastilha de vidro para mosaico | /materiais/pastilha-de-vidro-para-mosaico/pastilha-de-vidro-preta-para-mosaico/ | 11,5 | 2 | 0 | **11-20** |
+| pastilha de vidro para mosaico | /materiais/pastilha-de-vidro-para-mosaico/ | 42,5 | 2 | 0 | 21+ |
+| rejunte acrílico | — | 14,5 | 2 | 0 | **11-20** |
+| diluir verniz | /materiais/acabamento/diluir-o-verniz-do-mosaico/ | 22,0 | 2 | 0 | 21+ |
+| como fazer mosaico | /como-fazer/ | 29,5 | 2 | 0 | 21+ |
+| picassiette | — | 6,0 | 2 | 0 | 4-10 |
+| espelhinhos | /materiais/espelho-para-mosaico/espelhinhos-quadrados-de-vidro-2x2-cm-para-mosaico/ | 64,0 | 2 | 0 | 21+ |
+| as outras consultas nomeadas (55 linhas no total na tabela do Search Console) | várias | 1,0 a 64,0 | 1 cada | 0 | várias |
+
+- **OS DOIS CLIQUES NOMEADOS DESTA SEMANA CAÍRAM NA MESMA PÁGINA:** `/materiais/`, em `material para mosaico` (10,0, CTR 33,3%) e `materiais para mosaico` (10,0, CTR 100%). Os outros 6 cliques estão anonimizados.
+- **A BANDA DO DINHEIRO (11-20) DESTA ILHA TEM CINCO LINHAS NOMEADAS, e elas ficam registradas para quando a ilha voltar ao foco:** `cola para mosaico de azulejo` 11,0 · `selador para mdf cru` 11,0 · `pastilha de vidro para mosaico` 11,5 (na ficha da pastilha preta) · `rejunte acrílico` 14,5 · `alicate para mosaico` 17,0. **Nenhuma ação:** 1.2, e o Sync está desligado há 20 dias de qualquer forma.
+- **A MAIOR CONCENTRAÇÃO DE IMPRESSÃO DESTA ILHA ESTÁ NUMA FICHA SÓ, E ELA ESTÁ NA BORDA DA PRIMEIRA PÁGINA COM ZERO CLIQUE:** `/materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/` soma **17 impressões em quatro consultas** (6,0 a 10,6) e **0 clique**. Pela 12.1 isso é trabalho de CTR — título e meta que prometam o número e a faixa. Fica nomeado para a volta do foco.
+- Indexação: as mesmas 8 URLs fora do índice de 02/12, nenhuma entrou em 7 dias. Pela 14.6, **não dobra**.

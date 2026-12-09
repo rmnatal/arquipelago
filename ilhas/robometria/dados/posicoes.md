@@ -236,3 +236,23 @@ variação vira ruído.
 **E a nuvem CONFIRMOU a tabela acima linha por linha**, com as mesmas cinco paginas e as mesmas posicoes: `/` 6,5 (2 imp) · `/pecas/filtros/wap/` 4,5 (2) · `/quantos-pa-o-robo-aspirador-precisa/` 10,0 (2) · `/filtro-universal-de-robo-aspirador/` 1,0 (1) · `/quantos-m2-o-robo-aspirador-limpa-por-carga/` 5,0 (1). Totais iguais: 8 impressoes, 0 clique, posicao 6,0. **E a dimensao `query` voltou vazia nos DOIS instrumentos** — a 11a semana seguida de 100% de anonimizacao esta confirmada por dois caminhos independentes, e com ela a decisao de nao fazer proposta de posicao nesta ilha (12.1: proposta sem consulta nomeada e opiniao).
 
 **O que a nuvem acrescentou e a tela nao da:** as quatro nao indexadas nomeadas com o motivo do Google — `/pecas/`, `/pecas/filtros/`, `/pecas/filtros/electrolux/`, `/pecas/filtros/xiaomi/`, as quatro em "Discovered - currently not indexed", **72 dias**, quinta leitura seguida no mesmo estado.
+
+## Leitura semanal de 2026-12-09 — janela 01→07/12 (7 dias), nuvem e tela bateram exatamente
+
+**8 impressões, 0 clique, posição média 9,8** (contra 8, 0 e 6,0 em 02/12). **DOZE semanas seguidas com a dimensão `query` VAZIA** — 100% das consultas anonimizadas pelo Google, confirmado nos dois instrumentos. Por isso não há tabela por consulta nesta ilha, e a banda da 12.1 só se apura por página.
+
+| consulta | — |
+|---|---|
+| (nenhuma — 100% anonimizadas pela 12ª semana) | — |
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /quantos-m2-o-robo-aspirador-limpa-por-carga/ | 9,0 | tinha impressão | 4 | 0 | 4-10 |
+| /quantos-pa-o-robo-aspirador-precisa/ | 6,0 | tinha impressão | 2 | 0 | 4-10 |
+| /filtro-universal-de-robo-aspirador/ | 19,0 | — | 1 | 0 | **11-20** |
+| /pecas/filtros/wap/ | 11,0 | 4,5 | 1 | 0 | **11-20** |
+| as outras 10 URLs do sitemap | sem impressão | sem impressão | 0 | 0 | sem impressão |
+
+- **O FATO DESTA LEITURA NÃO É POSIÇÃO, É INDEXAÇÃO: duas das quatro páginas de `/pecas/` que estavam há 72 dias em "Discovered - currently not indexed" caíram para "URL is unknown to Google".** `/pecas/filtros/` e `/pecas/filtros/electrolux/`. Pela 14.6 "unknown" é falha de **descoberta** e a alavanca é **link interno**, não texto. Registrado e não despachado: ilha fora do foco, modo de medição (1.2-b.1).
+- `/pecas/filtros/wap/` voltou de 4,5 para 11,0 — de volta à banda do dinheiro. Pela 12.1 isso é uma linha nomeada para quando esta ilha voltar ao foco, nunca agora.
+- Piso da 25.2 nesta ilha, pela contagem da última ronda: 99 publicáveis nos dois bancos, **ZERO sem piso**, e dos 28 com ficha **ZERO sem `url_produto`**.

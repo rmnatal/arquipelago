@@ -112,3 +112,29 @@ Uma linha por leitura semanal, por consulta ou por página. **Nunca sobrescrever
 **A SECAO ACIMA DIZ QUE A NUVEM FALHOU NOS DOIS DISPAROS. ISSO E FALSO, E A CORRECAO NAO MUDA UM NUMERO DESTA ILHA.** O commit `171dda9` gravou os quatro arquivos de Search Console as **19h58Z**; a Sentinela conferiu o `MAOS-LOG.md` cinco vezes entre 19h43Z e 19h54Z e parou **quatro minutos antes**. **A quarta ocorrencia do mesmo erro nesta fabrica** (07/10, 14/10, 11/11 e hoje), e a regra que faltava e de calendario: **a leitura pela nuvem leva ~17 minutos; nao se declara falha dela antes de 20 minutos do PRIMEIRO disparo.**
 
 **O que a nuvem mediu aqui, e ela CONFIRMA a tela:** 0 impressao, 0 clique, nenhuma pagina devolvida pela dimensao `page`. **A banda "sem impressao" de todas as 11 URLs esta confirmada por dois instrumentos independentes**, e com ela a decisao de nao tocar em texto nenhum (12.1). O sitemap seguiu sem ser lido pela nuvem — `403 Forbidden` do proxy do ambiente das MAOS nos dois caminhos —, pela **quinta** leitura seguida, e isso continua sendo um gesto do Raphael: `rodametria.com.br` nos Dominios adicionais permitidos da conta, aberto desde 04/11.
+
+## Leitura semanal de 2026-12-09 — janela 01→07/12 (7 dias), medida pelos DOIS instrumentos (nuvem e Chrome do Raphael), que bateram exatamente
+
+**A ILHA ENTROU NA DISPUTA OUTRA VEZ, E POR UMA PÁGINA SÓ.** 16 impressões, 0 clique, posição média 8,7 — contra 0 e 0 em 02/12. A série de cinco leituras: 8 → 2 → 1 → 0 → **16**.
+
+| consulta | página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|---|
+| quantos quilos um patinete elétrico aguenta | /peso-maximo-patinete-eletrico/ | 8,0 | não existia (página nasceu em 04/12) | 1 | 0 | **4-10** |
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /peso-maximo-patinete-eletrico/ | 8,7 | não existia (página nasceu em 04/12) | 16 | 0 | **4-10** |
+| /veiculos/bicicleta-eletrica/ | sem impressão | sem impressão | 0 | 0 | sem impressão |
+| /veiculos/patinete-eletrico/ | sem impressão | sem impressão | 0 | 0 | sem impressão |
+| /veiculos/moto-eletrica/ | sem impressão | sem impressão | 0 | 0 | sem impressão |
+| as outras 8 URLs do sitemap | sem impressão | sem impressão | 0 | 0 | sem impressão |
+
+- **A PRIMEIRA CONSULTA NOMEADA DA HISTÓRIA DESTA ILHA, e ela é do eixo que a ilha existe para responder:** `quantos quilos um patinete elétrico aguenta` é a pergunta da **carga máxima**, o terceiro dos três números da identidade da ilha, e está em **8,0 — primeira página**. Pela 12.1 a banda 4-10 é trabalho de **CTR**, não de conteúdo: título que prometa o número, meta que prometa a faixa e a fonte.
+- **A PÁGINA QUE TROUXE AS 16 IMPRESSÕES É A ÚNICA QUE NASCEU DESDE 16/11.** Isso é a 31.1 medida pelo lado do Google: as execuções que entregaram no ar nos últimos dias entregaram correção e preço, e a única URL nova do período é a que entrou na disputa. **Não se conclui que publicar resolve tudo** — conclui-se que esta ilha nunca teve problema de ranqueamento, e sim de não ter página na disputa.
+- **NÃO SE MEXE EM `/veiculos/bicicleta-eletrica/`:** ela saiu da banda 11-20 para "sem impressão" e pela 12.1 isso volta a ser assunto de indexação, não de conteúdo.
+- **PISO DA 25.2 NESTA ILHA, contado no banco e não estimado:** `dados/anuncios-por-consulta.json` tem **84 anúncios com link de afiliado**, **0 sem `url_produto`** e **0 sem piso**; as três consultas têm `url_busca` e `url_busca_produto`. Sub_id_1 = `rodametria` em 84 de 84; Sub_id_2 = `bicicletaeletrica` 33, `patineteeletrico` 50, `motoeletrica` 1. `dados/veiculos.json` tem 17 registros, **1 com piso** (`honeywhale-m2-max`, degrau 1) e **16 sem**, cada um com a causa escrita — 5 porque o mercado não anuncia, 5 por falta de identificador no NOSSO banco, 3 barrados pelas travas e 3 sem piso por causa herdada.
+- **ZERO LINK DE AFILIADO GERADO NESTA PASSADA, pela 5ª semana, e a causa é nomeada:** a 25.8 proíbe gerar link à mão; a geração automática é a Open API da Shopee, que é ferramenta de coleta da Fundação; e **não existe item publicável sem piso para gerar link**. O cano está cheio para tudo que o mercado anuncia.
+- **VENDAS: ainda sem dado, e medido nos dois programas hoje.** Shopee Afiliados — Relatório de cliques: `Total de 0`; Relatório de vendas: `Sem Dados`; Relatório mensal: `Sem Dados`; painel do dia 08/12 com 0 clique, 0 pedido, R$ 0 de comissão. Mercado Livre Afiliados (perfil RMNATAL), últimos 7 dias: **0 cliques, 0 pedidos, R$ 0**. Com 906 impressões e 10 cliques no arquipélago inteiro na semana, "ainda sem dado" é a resposta honesta e não é fracasso.
+- **INTERLINKAGEM ENTRE ILHAS: ZERO, medido hoje nas QUATRO homes** (`curl` com quebra de cache, procurando o domínio das outras cinco ilhas no HTML servido). Nenhuma ilha aponta para nenhuma outra. **E isto fica como está, de propósito:** os quatro nichos não se tocam (aquarismo, robô aspirador, mosaico, mobilidade elétrica), então link cruzado aqui seria link sem razão editorial — exatamente o padrão de troca de link que a 12.1 proíbe. A linha existe para a próxima leitura não remedir por hábito.
+- **BACKLINK e MARCA: ainda sem dado.** O selo da 14.7 está no ar desde 04/12 e a metade que o transforma em link é a conversa com as dez lojas, que é gesto do Raphael e está em `dados/despachos.md`.
+- Rampa: **MANTÉM O RITMO NORMAL** — `piso: abaixo` (12 de 40), 21.1 e 21.8.
