@@ -12863,3 +12863,144 @@ git status --porcelain
 ```
 
 A unica mudanca deste segundo commit e esta secao, no fim deste arquivo.
+
+---
+
+## Disparo de 09/12/2026, 12h24 (Brasilia) — 15h24Z — SENTINELA, RONDA DIARIA TECNICA DE 2026-12-09: SETE OPERACOES, TODAS APLICADAS, NUM COMMIT SO
+
+**Checagem de assunto, que vem antes do `git fetch`:** o assunto e do Arquipelago — ilha `rodametria`, ilha
+`clubedomosaico`, `dados/PAINEL.md` da raiz (o painel unico da secao 23), banco de anuncios da propria ilha e
+ferramentas da propria ilha. Nada de outro projeto, nenhum contato pessoal de terceiro, nenhum dado sensivel.
+Executado.
+
+**O que a instrucao mandou, e as sete operacoes sairam todas ao pe da letra, sem uma falhar:**
+
+1. **CRIADO** `ilhas/rodametria/dados/vida-2026-12-09.json` byte a byte como veio: 17 leituras, todas `vivo`,
+   com `instrumento` e `em: 2026-12-09`.
+2. **RODADOS os dois comandos**, nesta ordem, com o diretorio de trabalho em `ilhas/rodametria/`. O primeiro,
+   `aplicar-vida-de-anuncio.py --lote dados/vida-2026-12-09.json --gravar`, imprimiu as duas linhas que a
+   instrucao exigia, **sem nenhum `RECUSADO` em leitura nenhuma**:
+
+   ```
+     publicados 84: com leitura 0 -> 17, com veredito 0 -> 17
+     GRAVADO em /home/user/arquipelago/ilhas/rodametria/dados/anuncios-por-consulta.json
+   ```
+
+   O segundo, `atualizar-manifest.py`, imprimiu as tres linhas de mudanca:
+
+   ```
+   manifest atualizado:
+     sha256   dados:anuncios-por-consulta  3752fbb9b837 -> 8f9d8f81bc5a
+     mudou_em dados:anuncios-por-consulta  2026-12-08 -> 2026-12-09  (o sha256 trocou hoje)
+     revisao  206 -> 207
+   ```
+3. **INSERIDO** o despacho de 2026-12-09 no topo da fila de blocos de `ilhas/rodametria/PROMPT.md`,
+   imediatamente ANTES da unica linha que comeca com
+   `## ~~DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h2xZ)` (que estava na linha 68),
+   seguido de linha em branco, linha com tres hifens e outra linha em branco. Marco unico conferido antes de
+   inserir (`count: 1`). Nada mais do arquivo mudou.
+4. **INSERIDA** a linha unica de 2026-12-09 em `ilhas/rodametria/dados/consertos.md`, imediatamente DEPOIS da
+   unica linha `|---|---|---|---|` (linha 6, `count: 1`). Uma linha so, 3.314 caracteres, nao quebrada. A linha
+   de `| 2026-12-07 |` seguiu logo abaixo dela.
+5. **SUBSTITUIDA** a unica linha `ultima_ronda:` do cabecalho YAML de `ilhas/rodametria/ESTADO.md` (linha 20,
+   `count: 1`), na mesma posicao, por uma linha so de 4.706 caracteres. Nenhuma outra linha do cabecalho mudou.
+   A conferencia que a instrucao mandou rodar imprimiu exatamente `YAML ok`, portanto a operacao 5 NAO foi
+   desfeita.
+6. **INSERIDO** o despacho de 2026-12-09 no topo da fila de `ilhas/clubedomosaico/PROMPT.md`, imediatamente
+   ANTES da unica linha que comeca com
+   `## DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, varredura das ilhas fora do foco)`
+   (linha 224, `count: 1`), com a linha em branco, os tres hifens e a outra linha em branco. Nada mais mudou.
+7. **REESCRITO INTEIRO** `dados/PAINEL.md`, na raiz: todo o conteudo antigo apagado e substituido pelo que veio
+   entre os marcadores, de `# PAINEL DO ARQUIPÉLAGO` ate a linha final sobre o que a ronda entregou em vez de
+   conserto.
+
+**Nenhuma operacao falhou, nenhuma precisou ser desfeita, nenhum comando saiu com erro.**
+
+**Rastro do commit do trabalho, conferido ANTES de commitar:**
+
+```
+git status --porcelain
+ M dados/PAINEL.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/anuncios-por-consulta.json
+ M ilhas/rodametria/dados/consertos.md
+ M ilhas/rodametria/manifest.json
+?? ilhas/rodametria/dados/vida-2026-12-09.json
+```
+
+```
+git diff --stat
+ dados/PAINEL.md                                   | 97 +++++++++++++----------
+ ilhas/clubedomosaico/PROMPT.md                    | 14 ++++
+ ilhas/rodametria/ESTADO.md                        |  2 +-
+ ilhas/rodametria/PROMPT.md                        | 93 ++++++++++++++++++++++
+ ilhas/rodametria/dados/anuncios-por-consulta.json | 85 ++++++++++++++++----
+ ilhas/rodametria/dados/consertos.md               |  1 +
+ ilhas/rodametria/manifest.json                    |  6 +-
+ 7 files changed, 233 insertions(+), 65 deletions(-)
+```
+
+Sao exatamente os 8 arquivos que a instrucao nomeou, e **so eles** — 7 modificados mais o arquivo novo, que o
+`--porcelain` mostra como `??` por ainda nao estar rastreado e que o commit registra como `create mode`.
+
+**Hash do commit que foi ao `main`: `825ce984165c2e9bfba51873e23f73707f9653c7`**, empurrado com
+`git push origin HEAD:main`, **aceito de primeira** (`ceb0342..825ce98  HEAD -> main`), sem recusa, sem rebase
+e sem force push. Confirmado depois com `git fetch origin main && git log -1 origin/main`, que mostra este
+mesmo hash e esta mesma mensagem — o push aparece em `origin/main`.
+
+```
+git show --stat HEAD
+ dados/PAINEL.md                                   | 97 +++++++++++++----------
+ ilhas/clubedomosaico/PROMPT.md                    | 14 ++++
+ ilhas/rodametria/ESTADO.md                        |  2 +-
+ ilhas/rodametria/PROMPT.md                        | 93 ++++++++++++++++++++++
+ ilhas/rodametria/dados/anuncios-por-consulta.json | 85 ++++++++++++++++----
+ ilhas/rodametria/dados/consertos.md               |  1 +
+ ilhas/rodametria/dados/vida-2026-12-09.json       | 91 +++++++++++++++++++++
+ ilhas/rodametria/manifest.json                    |  6 +-
+ 8 files changed, 324 insertions(+), 65 deletions(-)
+```
+
+**A CONTAGEM DO QUE MUDOU, conferida RELENDO OS ARQUIVOS DEPOIS DE GRAVAR e nunca pelo que eu acho que
+escrevi:**
+
+```
+vida-2026-12-09.json leituras: 17
+banco com "vida_lida_em": "2026-12-09": 17
+banco com "vida_veredito": "vivo": 17
+manifest revisao: 207
+PROMPT.md rodametria: 2536 linhas, despacho de 09/12 na linha 68
+consertos.md: 1 linha comecando com "| 2026-12-09 |"
+ESTADO.md: ultima_ronda: 2026-12-09T15:07Z
+clubedomosaico PROMPT.md: despacho de 09/12 na linha 224
+dados/PAINEL.md: 90 linhas
+```
+
+A conferencia do cabecalho da secao 2, relida depois de gravar:
+
+```
+python3 -c "...ESTADO.md...('ilha','estado','prioridade','ultima_execucao','executando_desde','bloco_atual','ultima_ronda','bloqueada_por')..."
+YAML ok
+```
+
+E o `vida-2026-12-09.json` parseia como JSON com 17 leituras.
+
+**O que NAO foi tocado:** nenhum arquivo fora dos oito nomeados (mais este log, que e a excecao obrigatoria),
+nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado que a instrucao nao mandou
+tocar, nenhum bloco de fila executado, nenhum Sync acionado, nada publicado, nenhum `publicar: true`, nenhum
+site verificado, nenhuma conta criada, nenhuma reformatacao nem "melhoria" no texto recebido — os dois
+despachos, a linha de consertos, a linha de `ultima_ronda`, o JSON novo e o painel inteiro entraram byte a byte
+como vieram. As duas ferramentas da ilha rodaram sozinhas e escreveram o que escreveram; eu nao editei a mao
+nem o banco nem o `manifest.json`. Nenhum segredo e nenhum contato pessoal de terceiro escrito aqui.
+
+**Rastro do commit deste log (segundo commit do disparo), conferido antes de commitar:**
+
+```
+git status --porcelain
+ M MAOS-LOG.md
+```
+
+A unica mudanca deste segundo commit e esta secao, no fim deste arquivo. O log vai em commit proprio porque a
+instrucao do disparo listou os oito arquivos do trabalho e disse "e so eles".
