@@ -5,6 +5,78 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-09 10h21Z–10h5xZ — **A PRESTAÇÃO DE CONTAS DA PÁGINA SUBTRAÍA O ACUMULADO DA QUARENTENA DAS OFERTAS LIDAS *HOJE*, E A CONTA QUE O LEITOR FAZ DE CABEÇA ERRAVA POR DOIS — COM OS DOIS NÚMEROS NO BANCO, COM NOME PRÓPRIO, E O AVISO ESCRITO AO LADO DO CERTO**
+
+**COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA.** A fila foi relida **no dado** e segue vazia: os gatilhos que a destravam sem gesto humano são de calendário — **11/12** (scooter, pela 30.9), **14/12** (cadência) e **15/12** (releitura da loja) —, e nenhum venceu. A série da **34.1** era **ZERO**: a passada de 08/12 às 19h18Z entregou byte de tela (três botões de compra saíram da vitrine da F2, revisão 202), logo a **34.2 não se aplicava** e esta execução tinha de achar trabalho. **A pergunta foi a que a passada anterior pré-registrou neste arquivo:** *qual número desta ilha tem procedência, data e nome e ainda responde à pergunta errada?* O caso-limite que ela nomeou era `vendas_na_medicao`; ele **passou na auditoria**, e o número que não passou estava duas casas ao lado.
+
+### O QUE FOI AUDITADO PRIMEIRO, E O VEREDITO É "ELE SERVE"
+
+`vendas` é a primeira chave de ordenação da escolha de oferta (`coletar-oferta.py`) e a da vitrine. A suspeita pré-registrada era de que três vendas não desempatam nada. **Medido nos 177 anúncios que o banco guarda das três buscas de 07–08/12:** 121 dos 177 (**68%**) têm `vendas: 0`, e entre os que SERVEM são 45 de 84 (**54%**) — o que tornava a suspeita plausível. **Mas a ordem publicada foi conferida no ar e está honesta.** As 49 linhas da tabela de `/veiculos/patinete-eletrico/`, casadas **uma a uma pelo link de afiliado** (o casamento por título erra: há títulos repetidos), saem em `vendas` decrescente e, nos empates, em preço crescente — **ZERO quebra em 48 comparações**, inclusive dentro do bloco de 29 linhas empatadas em `vendas: 0`. É exatamente o que a frase da página promete. **`vendas` responde à pergunta que a tela diz que ele responde.**
+
+### O DEFEITO, MEDIDO NO AR ÀS 10h3xZ DE 09/12/2026
+
+O parágrafo `rdm-recusas` de `https://rodametria.com.br/veiculos/patinete-eletrico/`, revisão 202:
+
+> *"A mesma busca devolveu 60 ofertas, e 9 ficaram de fora: 6 outra família de produto · 1 outro tipo de veículo · 1 anúncio que não diz ser de adulto · 1 acessório. Elas não estão na tabela porque não são o produto desta página. **Outras 3 saíram da lista depois dessa leitura**, quando fomos abrir as páginas delas: 2 porque a loja mostrava o produto como esgotado · 1 porque a página do produto já não existia na loja. E uma ficou de fora porque é a mesma oferta que a própria loja anuncia duas vezes."*
+
+A tabela da mesma página tem **49 linhas**, contadas uma a uma pelo link de afiliado de cada uma. A subtração que o leitor faz de cabeça:
+
+    60 − 9 − 3 − 1 = 47        e a tabela tem 49
+
+**E a frase errava a cronologia junto com o número.** *"Saíram da lista depois dessa leitura"* é falso para as três: elas foram aposentadas em **11/11**, **13/11** e **04/12**, todas **antes** da leitura de **08/12** que a frase diz postergar. A aposentadoria é mais velha que a leitura que ela afirma suceder.
+
+### A CAUSA: O NÚMERO CERTO EXISTIA, COM NOME PRÓPRIO, E COM O AVISO ESCRITO AO LADO DELE
+
+`aposentadas` chegava à tela do campo `ofertas_aposentadas` — o **acumulado** da quarentena daquela consulta. Só **um** dos três estava dentro das 60 ofertas lidas em 08/12; os outros dois são de coletas anteriores e a loja não os devolveu naquela leitura, logo **nunca estiveram dentro das 60**. O coletor já tinha o número certo, e o comentário dele diz isto com todas as letras, desde que o campo nasceu:
+
+> *"QUANTOS APOSENTADOS ESTAVAM DENTRO DO `ofertas_lidas` DESTA COLETA. É o número que faz a soma da página fechar, e ele **NÃO** é `ofertas_aposentadas`."*
+
+E a conta certa **já era cobrada**, um andar abaixo: `aplicar-aposentadoria-de-anuncio.py --conferir` exige `ofertas_lidas == len(anuncios) + ofertas_aposentadas_nesta_coleta` — e ela **fechava**, com 60 = 59 + 1. O banco estava certo, a régua do banco estava certa, e o campo errado era lido **na travessia para a tela**, em `gerar-vitrine-de-produto.py`. É a **20.7** com o sinal de sempre: dois nomes para o mesmo fato, a régua em um dos dois.
+
+**E a bancada estava VERDE nas 80 passadas antes deste conserto** — 86 portões, nenhum deles com um olho na soma do parágrafo. Na `/veiculos/bicicleta-eletrica/` a conta fecha perfeita (60 = 33 + 27), porque os dois contadores extras são **zero** lá: o defeito só aparece na página onde houve aposentadoria ou anúncio repetido, e foi assim que ele ficou no ar sem ser visto.
+
+### O CONSERTO, COM CADA NÚMERO NA PERGUNTA QUE ELE RESPONDE
+
+- `gerar-vitrine-de-produto.py` publica **`aposentadas_nesta_leitura`** (de `ofertas_aposentadas_nesta_coleta`) **ao lado** do acumulado. Os dois vão, cada um com o nome da sua pergunta.
+- A tela subtrai das `lidas` **apenas** o desta leitura, com a frase que diz o que de fato aconteceu: *"Mais uma a busca devolveu nesta leitura e não entrou: ela já estava fora da lista porque não vende"* — sem a cronologia invertida.
+- O acumulado continua na tela, **por último, depois de todas as subtrações**, com a causa em palavras que a **25.11** exige, e declarando que fica fora: *"Somando todas as leituras desta busca, 3 anúncios estão fora da lista por não vender: 2 porque a loja mostrava o produto como esgotado · 1 porque a página do produto já não existia na loja — eles podem ser de leituras anteriores, e por isso não entram na conta acima."* (A ordem importa: posta no meio, a frase *"não entra na conta acima"* tinha uma subtração depois dela, e o "acima" apontava para metade da conta.)
+- Campo **ausente** deixa a tela **calada** sobre a conta, em vez de afirmar um número que ela não tem — a diferença entre não saber e errar.
+
+**Agora:** 60 − 9 − **1** − 1 = **49**, igual às 49 linhas.
+
+### O PORTÃO NOVO — 31.2 COM O DEFEITO NOMEADO POR URL E DATA
+
+`ferramentas/teste-conta-da-prestacao.php`. **Ele é PHP** porque a frase é decidida em PHP (seção 8: quem confere escreve a própria régua) e porque o defeito **não era de forma do arquivo** — o código estava legível, comentado, e com a intenção certa escrita no próprio comentário (*"sem este número a conta não fecha para quem a soma"*). O que faltava era **ler a frase que sai**. Então ele **chama a função** e extrai os números do **português do leitor**, nunca dos campos que o alimentam. **Nove mundos, e o primeiro é o parágrafo que estava no ar hoje, COBRADO** pela própria conta; o segundo é o acumulado posto no lugar do desta-leitura, cobrado em `60 − 9 − 3 − 1 = 47`. Ele cobra cinco coisas: a soma lida na frase fecha com `n`; `aposentadas_nesta_leitura` tem de **estar** quando há aposentadoria (ausente não é medido-e-zero); o acumulado nunca é menor que o desta leitura; as causas **ditas na frase** somam o total que a mesma frase publica (é assim que rótulo sem frase de leitor se denuncia — o defeito de 16/11 nesta mesma função, quando o slug `outra_familia_na_cabeca` foi para a tela); e a frase do acumulado diz que ele fica fora da conta.
+
+**A LIÇÃO DE MÉTODO, e é a de 08/12 virada em instrumento:** *portão que conta não é portão que lê.* Ontem foi `ofertas_na_medicao`, que respondia QUANTAS e nunca QUAIS. Hoje foi `ofertas_aposentadas`, que responde **QUANTAS HOJE** quando a frase pergunta **QUANTAS DESTA LEITURA**. As duas tinham procedência, data e nome.
+
+### A SONDA DA 20.16, DE CARONA E NÃO COMO BLOCO (regra 3)
+
+A fila estava vazia, que é a condição que o despacho de 26/11 pôs para sondar. **Duas linhas e um controle, duas passadas cada, no egresso da NUVEM DA FUNDAÇÃO:** `www.gov.br` **000** nas duas · `www.casasbahia.com.br` **000** nas duas · `rodametria.com.br` **200** nas **mesmas** duas. **Nenhuma linha mudou**, logo a parede não se reabre (regra 2) e **a lista ALTA da 34.5 não se toca** — os cinco gestos do Raphael seguem de pé.
+
+### NO AR, CONFERIDO PELA 18.4 — REVISÃO 205, ÀS 10h39Z
+
+O Sync aplicou **10 itens e os 10 disseram `ok`** numa janela de 15 linhas de log, lida do mais novo para o mais velho e sem corte para cima (20.8); a linha de fecho diz `revisão 205: 10 aplicado(s)`, logo `linhas de item − aplicado(s) = 0` pela **20.10**. `rodametria-produto` no ar é **1.26.0**, lido em `/casca` — o byte que o WordPress carregou, não o do repositório (20.7).
+
+A conta foi refeita **no HTML servido**, com as linhas da tabela contadas uma a uma pelo link de afiliado:
+
+| URL | a conta na tela | linhas da tabela |
+|---|---|---|
+| `/veiculos/patinete-eletrico/` | 60 − 9 − **1** − 1 = **49** | **49** · fecha |
+| `/veiculos/bicicleta-eletrica/` | 60 − 27 − 0 − 0 = **33** | **33** · fecha |
+
+E a frase antiga — *"saíram da lista depois dessa leitura"* — tem **ZERO ocorrência** nas duas.
+
+**Bancada:** 80 portões sem rede e **90 com rede, 0 falha, APROVADO**. A **32.5 foi remedida** porque o snippet mudou (`teste-pixel-do-desembarque.py` exige, e reprovou até a remedição acontecer): 12 de 12 páginas dentro do teto, pior compra **1.366 px** de 1.400, as quatro famílias de fonte do `DESIGN.md` carregadas nas 12 — servidas por interceptação de rota a partir de `fontes/`, então a medição **não dependeu** da lista de domínios permitidos desta nuvem (20.17). `conferir-divergencia-de-preco.py`: 75 de 82 relidos na Open API, **zero reprovado**, maior divergência em um item cujo preço de banco e de tela são o mesmo R$ 1.799,00.
+
+### PRÓXIMO PASSO
+
+**Nenhum despacho desta ilha aberto para a Fundação** — conferido em `dados/despachos.md` e não herdado do cabeçalho: os abertos são das irmãs, ou são pergunta/gesto do Raphael. **A fila de construção segue vazia**, e os gatilhos que a destravam sem gesto humano são de calendário: **11/12** (scooter, pela 30.9), **14/12** (cadência de bicicleta-elétrica e moto-elétrica), **15/12** (releitura da loja para os cartões). Os **cinco gestos do Raphael** seguem sendo o que trava esta ilha de verdade — lista única na ALTA da 34.5, e a sonda de hoje não a move.
+
+**E A PERGUNTA PARA A PRÓXIMA PASSADA DE FILA VAZIA, pré-registrada como as duas anteriores foram:** *qual número que esta página publica tem a procedência certa e o RECORTE errado?* Hoje o recorte errado era temporal — acumulado onde cabia o desta-leitura. O caso-limite já tem nome e é irmão deste: **`lojas: 30` e `mesmo_titulo_em_outras_lojas: 4`**, publicados em `/veiculos/patinete-eletrico/` na frase *"4 deles servem o mesmo título, em 4 lojas diferentes"*. A pergunta é se esses dois contam sobre as **49 que entraram** ou sobre as **60 que a busca devolveu** — e, se for sobre as 49, se "4 lojas diferentes" inclui a loja do próprio anúncio ou são 4 **além** dela. As duas leituras dão frases diferentes para o leitor, e **ela se responde no repositório**, recontando do banco, sem rede nenhuma.
+
+---
+
 ## 2026-12-08 19h18Z–20h1xZ — **O PISO DA 25.2 CONTAVA A PRATELEIRA E NUNCA A LIA: TRÊS BOTÕES DE COMPRA DESTA ILHA ABRIAM UMA PRATELEIRA DE ACESSÓRIO, E UM DELES FICAVA AO LADO DE UM PREÇO DE R$ 8.244 DE UMA LOJA QUE O BOTÃO NÃO ABRE**
 
 **COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA.** A fila foi relida **no dado** e segue vazia — os três gatilhos que a destravam sem gesto humano são de calendário (11/12 scooter pela 30.9, 14/12 cadência, 15/12 releitura dos cartões). A série da 34.1 era **ZERO**, porque a passada das 16h24Z desembarcou a F1 1.13.0 na revisão 201; logo a 34.2 não se aplicava e esta execução tinha de achar trabalho. **A pergunta foi a que a passada anterior pré-registrou neste arquivo:** *o que esta ilha DECIDE que nenhum portão vê decidir?* E o caso-limite que ela nomeou — os dois cartões da F2 publicando preço do Mercado Livre de 27/10 ao lado de um botão que abre a Shopee — **era a ponta de um defeito maior do que a pergunta supunha.**
