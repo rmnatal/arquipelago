@@ -249,7 +249,7 @@
         "E a pergunta que traz você até aqui: sobre habilitação esta página não responde, e o motivo está no fim, escrito. O que ela responde é o preço, o que cada anúncio declara de bateria e o que falta no título para você decidir. {FRASE_DA_CARGA}"
       ],
       "o_que_e": [
-        "Moto elétrica de adulto é a que você senta e anda no acelerador, sem pedalar. Na loja ela aparece como moto, como scooter e como ciclomotor elétrico, e os três nomes caem na mesma busca.",
+        "Moto elétrica de adulto é a que você senta e anda no acelerador, sem pedalar. A loja também a anuncia como scooter e como ciclomotor elétrico, e o nome não é a busca: esta página serve o anúncio que se chama moto, e a scooter de assento entra quando o próprio título dela diz moto também.",
         "O que separa uma da outra na regra de trânsito não é o nome nem o preço: é a potência nominal, a velocidade máxima e se ela anda sozinha no acelerador. A Resolução Contran nº 996/2023 decide a categoria por esses três, e com a categoria vêm placa, registro e licenciamento.",
         "E quem digita motos elétricas para adultos chega a esta mesma página: é a mesma compra, com a palavra que a busca da loja exige já dentro da consulta. Sem o adulto ali, a busca da loja devolve moto de brinquedo de criança no lugar do veículo que você quer comprar."
       ],
@@ -299,7 +299,7 @@
         },
         {
           "pergunta": "Moto elétrica e scooter elétrica são a mesma coisa?",
-          "resposta": "Na loja, quase. O mesmo anúncio usa as duas palavras, e por isso esta página serve as duas. O que separa de verdade não é a palavra: é a potência nominal, a velocidade máxima e o acelerador, que são os campos que decidem a categoria no trânsito — e eles não mudam porque o vendedor trocou o nome."
+          "resposta": "Como veículo, a scooter de rua é moto elétrica: assento, acelerador e nenhum pedal. Como palavra de busca, não: esta página se guia pela busca da moto de adulto, então o que ela serve é a scooter cujo anúncio também se chama moto — e quem digita scooter nesta loja recebe, em primeiro lugar, patinete. O que separa de verdade não é a palavra: é a potência nominal, a velocidade máxima e o acelerador, que são os campos que decidem a categoria no trânsito — e eles não mudam porque o vendedor trocou o nome."
         }
       ],
       "como_sabemos": [

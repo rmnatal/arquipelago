@@ -1,0 +1,42 @@
+{
+  "id": "palavra-da-loja-2026-12-09",
+  "ilha": "rodametria",
+  "publicar": false,
+  "gerado_em": "2026-12-09",
+  "gerado_por": "Fundacao, execucao das 19h17Z de 09/12/2026, sonda de duas chaves",
+  "o_que_este_arquivo_e": "A MEDICAO que pagou a correcao de prosa de /veiculos/moto-eletrica/ nesta passada. A pagina publicava, em `o_que_e` e numa resposta do FAQPage, que a loja chama a moto eletrica de `moto`, de `scooter` e de `ciclomotor eletrico` e que `os tres nomes caem na mesma busca` — e que `por isso esta pagina serve as duas`. As duas afirmacoes sao sobre a BUSCA DA LOJA, e nenhum instrumento desta ilha jamais pediu aquelas duas palavras: a `escada_medida` daquela consulta tem DOIS degraus, `moto eletrica adulto` e `moto eletrica`, e mais nenhum. Este arquivo e a primeira vez que as outras duas palavras foram pedidas.",
+  "por_que_ele_existe_e_nao_e_so_um_laudo": "Porque a frase que saiu da pagina era prosa escrita a mao afirmando o estado do catalogo da loja, que e a cicatriz que esta ilha mais paga e que o `rdm_produto_preencher()` do snippet de produto registra tres vezes em comentario: a carga maxima que `quase nunca esta no titulo` com seis dos dezesseis declarando (03/11), os dois lados do pivo da F1 afirmados com zero anuncio declarando qualquer um dos dois (04/11) e a reclamacao `mais comum` de bateria em ladeira, ranqueamento que a ilha nunca mediu (04/11). Em todas, o conserto foi o mesmo: a frase deixa de ser digitada e passa a ser CONTADA. Aqui ela nao virou contagem — ela SAIU, porque o que ela afirmava e falso, e o que sobrou afirma so o que a regua da propria ilha decide.",
+  "ambiente": "egresso da nuvem do Claude Code (Fundacao), com `open-api.affiliate.shopee.com.br` em 200 e `shopee.com.br` em 200 na mesma janela. A parede e uma por ambiente (20.16), e isto nao afirma nada sobre o egresso da Sentinela nem o das Maos.",
+  "como_foi_medido": "`shopee-api.py buscar()` nas tres paginas da janela (`JANELA_DE_PAGINAS = 3`, `QUANTOS = 20`), sem repetida por (item_id, shop_id), e cada titulo julgado por `teste-relevancia-do-anuncio.py julgar_declaracao()` com a familia DECLARADA de `moto-eletrica` em `dados/consultas-de-produto.json` — a mesma funcao e a mesma declaracao que o coletor usa para gravar veredito. Nenhuma oferta foi gravada, nenhum link de afiliado foi gerado e o banco nao foi tocado: a sonda responde `o que a loja devolve para esta palavra`, nunca `o que a pagina publica`.",
+  "chaves_sondadas": [
+    {
+      "chave": "scooter eletrica adulto",
+      "porque_esta_chave": "e a palavra que a pagina NOMEIA como segundo nome da familia, com o qualificador `adulto` que a propria escada da ilha mede como o que separa o veiculo do brinquedo nesta loja. Sondada com o qualificador para a medicao ser a MAIS FAVORAVEL possivel a frase que a pagina publicava: sem ele o resultado so pioraria.",
+      "paginas_lidas": 3,
+      "paginas_da_janela": 3,
+      "ofertas_lidas": 60,
+      "ofertas_que_servem_a_familia_da_moto": 0,
+      "recusas": [
+        { "causa": "fora_da_familia", "exigencia_que_faltou": "moto", "quantas": 59 },
+        { "causa": "brinquedo", "exigencia_que_faltou": "criancas", "quantas": 1 }
+      ],
+      "o_que_a_loja_devolve_de_verdade": "patinete eletrico de adulto, o veiculo de subir de pe e acelerar no guidao — a familia da OUTRA pagina desta ilha. Titulos lidos nesta passada, a titulo de amostra e nao de contagem: `Patinete Eletrico Adulto Dobravel 30km/h Original Premium`, `HONEYWHALE M1 MAX Patinete Eletrico Adulto 500W 32KM/H 22KM`, `Patinete Eletrico Scooter 350W Adulto Alta Velocidade Bateria Longa Suporta 150kg`, `GM5 P2 Patinete Eletrico Scooter Adulto 600W, 45km/h`. Aparecem tambem triciclo eletrico, capacete e assento de kart.",
+      "primeira_leitura_descartada": "A primeira passada desta chave leu UMA pagina de tres: as paginas 1 e 2 cairam com `error [10000]: System Error`, o transitorio que `shopee-api.py` ja repete quatro vezes e que a 20.8 do contrato manda nao deixar calado. Ela dizia 20 lidas e 0 que servem — mesmo veredito, com um terco da janela. O numero deste arquivo e o da SEGUNDA leitura, com as tres paginas inteiras, porque veredito certo com janela curta continua sendo janela curta."
+    },
+    {
+      "chave": "ciclomotor eletrico",
+      "porque_esta_chave": "e o terceiro nome que a pagina NOMEIA. Sondada sem qualificador porque `ciclomotor` e termo da Resolucao Contran no 996/2023 e nao palavra de vitrine: nao existe `ciclomotor adulto` como chave de loja.",
+      "paginas_lidas": 3,
+      "paginas_da_janela": 3,
+      "ofertas_lidas": 60,
+      "ofertas_que_servem_a_familia_da_moto": 0,
+      "recusas": [
+        { "causa": "fora_da_familia", "exigencia_que_faltou": "moto", "quantas": 58 },
+        { "causa": "sem_qualificador", "exigencia_que_faltou": "adulto ou adultos", "quantas": 2 }
+      ]
+    }
+  ],
+  "o_veredito": "120 ofertas lidas nas duas palavras que a pagina nomeia, ZERO que a regua da propria pagina deixa servir. A frase `os tres nomes caem na mesma busca` e falsa nas duas metades: as palavras nao devolvem o mesmo conjunto, e a que devolve algo devolve a familia da pagina VIZINHA. E a frase `por isso esta pagina serve as duas` e falsa no MECANISMO, nao na vitrine: `exige_todas` da familia da moto pede a palavra `moto` no titulo, entao anuncio que so se chama scooter e recusado com `fora_da_familia / moto` sempre, em qualquer dia e com qualquer catalogo. Nao e uma frase que envelheceu: e uma frase que nunca foi verdade desde que a familia foi declarada.",
+  "o_que_este_arquivo_NAO_afirma": "Que a escada da moto DEVA ganhar as duas chaves. A sonda mostra o contrario: chave que devolve a familia vizinha nao e degrau, e degrau que devolve zero a cada coleta e chamada de API paga para reler a mesma recusa — a mesma aritmetica da 20.16 para parede de egresso. A escada fica com os dois degraus que tem, e o que muda e a PROSA, que parou de afirmar a busca que ninguem pediu.",
+  "e_o_que_ele_tambem_nao_afirma": "Que `scooter eletrica` nao mereca pagina. Essa decisao e da consulta `scooter eletrica` em `dados/consultas-de-produto.json`, tem slug reservado e remedicao marcada para 11/12/2026 pela regra 1 da 30.9, que proibe antecipar. Esta passada nao a antecipa e nao a toca: o que ela mede e a palavra como CHAVE DE LOJA da pagina da moto, que e outra pergunta."
+}
