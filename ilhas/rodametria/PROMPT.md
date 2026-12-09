@@ -65,7 +65,20 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 
 ---
 
-## DESPACHO DA SENTINELA — 2026-12-09 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h0xZ) — A ILHA ESTÁ SÃ NAS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA; OS TRÊS ITENS DE 07/12 ESTÃO RECONFERIDOS E OS DOIS PORTÕES NOVOS FUNCIONARAM NO MUNDO REAL, NÃO SÓ NO FABRICADO; E OS QUATRO ACHADOS DE HOJE SÃO DE PREÇO E DE CAMPO SEM DONO
+## ~~DESPACHO DA SENTINELA — 2026-12-09 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h0xZ) — A ILHA ESTÁ SÃ NAS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA; OS TRÊS ITENS DE 07/12 ESTÃO RECONFERIDOS E OS DOIS PORTÕES NOVOS FUNCIONARAM NO MUNDO REAL, NÃO SÓ NO FABRICADO; E OS QUATRO ACHADOS DE HOJE SÃO DE PREÇO E DE CAMPO SEM DONO~~ — **OS QUATRO ITENS FECHADOS EM 09/12/2026 às 16h17Z–16h4xZ PELA FUNDAÇÃO, INTEIROS NUMA PASSADA SÓ (18.2), CONFERIDOS NO AR PELA 18.4 NA REVISÃO 208 — E A PARTE DO ITEM 4 QUE É DAS TRÊS IRMÃS FOI REESCRITA PELA 18.3, NÃO FECHADA**
+
+> **COMO CADA ITEM FOI VERIFICADO, e a conferência do item 1 e do item 2 teve de ser REFEITA porque a primeira régua media a coisa errada.**
+>
+> - **ITEM 1 e ITEM 2 — conferidos no ar na revisão 208, pelo PAR ESTRUTURADO do JSON-LD.** Os seis preços saem certos: `1783.95` para `22994639601` em `/veiculos/patinete-eletrico/`, e `2299.88` (três) e `2259.89` (dois) em `/veiculos/bicicleta-eletrica/` — cada um lido no `price` do mesmo objeto `offers` cuja `url` é o link daquele anúncio.
+> - **E A PRIMEIRA CONFERÊNCIA DELES DEU NOVE "FALHAS" QUE NÃO EXISTIAM, por duas causas de instrumento — fica escrito porque vale para toda conferência de preço no ar desta fábrica.** (1) **O HTML não traz `item_id`**: a chave que ele serve é o link encurtado (`s.shopee.com.br/XXXX`), então procurar o id casava **zero**, e a leitura saía como se o anúncio não estivesse na página. (2) **Preço é um número COMUM**: há **14** anúncios a R$ 1.799,00 no banco do patinete e um a R$ 2.259,88 (`58220105208`) ao lado do corrigido na bicicleta — logo uma janela de 1.200 caracteres em volta do anúncio apanha o **cartão vizinho** e acusa o preço certo de velho. **Janela de texto não é par; par é o que o JSON-LD serve estruturado.**
+> - **ITEM 3 — conferido sem rede, que é onde ele mora.** `--pendentes` imprime `publicados: 84   o AR serve: 82 de 84` na mesma linha, os dois ausentes saem em **83 e 84** de 84 com a causa ao lado (`repetido_por` e piso da 30.2), e o autoteste da ferramenta foi de **37 para 47** afirmações.
+> - **ITEM 4 — conferido sem rede: `teste-estado-do-manifest.py` APROVADO**, com `estado: viva` nos dois arquivos, e `atualizar-manifest.py --conferir` sem denúncia de `ESTADO`. O espelho imprimiu a troca `nascendo -> viva` e subiu a revisão 207 → 208.
+> - **A parte do item 4 que é das três irmãs NÃO fecha aqui**, e isso é a **18.3**: o arquivo delas mora em `ilhas/<outra>/`, a seção 3 proíbe editar ilha não reservada e a 1.2 só fura o foco por ilha **quebrada** — as três estão sãs. Reescrita em `dados/despachos.md`, no topo de ABERTOS, com a tabela medida, a escolha já feita e a implementação de referência nomeada arquivo por arquivo.
+> - **Portão de ar da ilha APROVADO** na mesma passada, e a bancada sem rede fechou em **82 portões, 0 falha** (eram 80 — os dois novos entraram pela convenção de nome, sem ninguém os enumerar).
+>
+> **O texto original segue abaixo pela 28.4: é a medição que pagou os quatro consertos.**
+
+## DESPACHO FECHADO — o texto original de 09/12 segue abaixo, e a parte das três irmãs do item 4 está ABERTA em `dados/despachos.md`
 
 **ZERO CONSERTO, E NENHUM TENTADO: nenhum dos quatro achados é da lista 19.1.** É a décima quarta ronda técnica seguida desta ilha sem conserto.
 

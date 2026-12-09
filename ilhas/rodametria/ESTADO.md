@@ -3,23 +3,39 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 09/12 as 13h17Z, e a
-                          # fila de construcao foi relida NO DADO (em dados/despachos.md, nao
-                          # neste cabecalho) e segue vazia. Os gatilhos que a destravam sem gesto
-                          # humano sao de CALENDARIO — 11/12 (scooter, pela 30.9), 14/12
-                          # (cadencia de bicicleta-eletrica e moto-eletrica) e 15/12 (releitura
-                          # da loja para os cartoes das ferramentas) — e nenhum venceu hoje.
-                          # O QUE MUDOU NA TELA foi a FRASE DE REPETICAO das duas paginas de
-                          # produto: ela publicava o MAIOR GRUPO de titulo igual onde o leitor
-                          # soma o TOTAL. Conferido no HTML servido da revisao 206:
-                          # /veiculos/patinete-eletrico/  49 - 11 + 4 = 42, a tela diz 42
-                          # /veiculos/bicicleta-eletrica/ 33 - 13 + 6 = 26, a tela diz 26
-                          # e a frase antiga ("deles servem o mesmo titulo") com ZERO
-                          # ocorrencia nas duas, assim como "igual ao menor preco".
-                          # Contado no wp-sitemap-posts-page-1.xml SERVIDO, nunca deste campo.
+urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 09/12 as 16h17Z, e a
+                         # fila de construcao segue vazia, relida NO DADO. O que esta passada
+                         # entregou ao visitante foi PRECO: seis anuncios de duas paginas de
+                         # dinheiro passaram a servir o numero que a loja cobra (os 5 de um
+                         # centavo da bicicleta mais o de -0,84% do patinete), conferidos no ar
+                         # na revisao 208 pelo par ESTRUTURADO do JSON-LD e nunca pela
+                         # vizinhanca de texto — ver a licao no REGISTRO.md de hoje.
 ultima_ronda: 2026-12-09T15:07Z   # RONDA DIARIA TECNICA de 09/12/2026, 14h2xZ-15h0xZ. SUBSTITUI o valor 2026-12-07T15:19Z, da ronda tecnica daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior - QUATRO execucoes da Fundacao entre 08/12 16h24Z e 09/12 13h17Z, levando a revisao de 184 a 206. MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes com os content-types certos e caminho virgem em 404 na pagina da propria ilha (75.325 bytes), zero byte de HostGator; /status 206 = manifest 206; zero &#038; dentro de script nas 12. PORTOES TODOS APROVADOS: conferir-no-ar.py; conferir-institucional-no-ar.py 261 afirmacoes 0 falha; conferir-produto-no-ar.py 1.196 afirmacoes 0 falha; teste-afirmacao-de-tela.py 4.405 afirmacoes 0 falha (VOZ sem palavra proibida em titulo, h1 nem primeiro paragrafo); teste-cluster-de-entrada.py 71 afirmacoes e 16 mundos fabricados 0 falha; teste-f1-arvore.mjs 64; teste-passagem-de-peso.mjs 50; conferir-piso-no-navegador.mjs 4 de 4 categorias com piso visivel; validar-banco.py APROVADO; bancada 80 portoes sem rede 0 falha. COMPORTAMENTO A 390 px NAS 12: menu de celular abrindo e fechando em 12 de 12 (aria-expanded false->true->false, lista de display none para flex com 5 links), rolagem horizontal ZERO, zero imagem sem alt, zero details aberto por padrao, breadcrumb nas 11 internas e ausente na home (16.3), 47 blocos de JSON-LD e os 47 parseiam, zero pagina orfa nas 12 na direcao da 16.9(b) com /para-lojas/ mantendo os 2 links de entrada de miolo (quarta reconferencia do conserto de 04/12). AS TRES FERRAMENTAS APERTADAS DE VERDADE, com entrada trocada no formulario, botao clicado e numero conferido na mao: 11 de 11 certas (F1 em 5 casos, inclusive os dois limites da 996/2023 - 1.000 W/32 km/h COM ACELERADOR dando autopropelido e 4.000 W/50 km/h dando ciclomotor - mais 1.000 W/40 e 1.500 W/32 atravessando um limiar cada e 250 W/25 so-pedal dando bicicleta eletrica; F2 em 3 com 960, 374 e 2.160 Wh; F3 em 3 com a folga de 10%: 108->119, 130->143, 80->88). A CONTA DA FRASE DE REPETICAO QUE A FUNDACAO CONSERTOU HOJE ESTA CERTA, REFEITA DO BANCO E NAO ACREDITADA NA TELA: patinete 49-11+4=42 e bicicleta 33-13+6=26, os dois batendo com o HTML servido, e a frase antiga com zero ocorrencia. PISO DA 25.2: 84 itens publicados (33 bicicleta, 50 patinete, 1 moto), ZERO sem url_produto e ZERO sem url_afiliado, as tres consultas com url_busca e url_busca_produto; o ar serve 87 links de afiliado unicos = 84 do banco + 3 do piso da busca, e a reconciliacao item a item diz que 82 dos 84 estao no ar, com as duas ausencias tendo causa escrita (1 repetido_por da mesma loja, 1 o unico anuncio da moto abaixo do piso de 3 da 30.2). 25.2-c na moto-eletrica cumprida pela QUINTA reconferencia: caixa de ausencia honesta servindo o link de busca com rel sponsored, botao a 358 px. TESTE DE VIDA DA 25.4, no Chrome do Raphael, abrindo a url_produto crua e NUNCA o link de afiliado: 17 fichas abertas, 17 COM VEREDITO e as 17 VIVAS - zero morta, zero Esgotado, zero produto-nao-existe, zero Nao Listado, zero de ferias, zero intestavel - e ZERO CAPTCHA pela primeira vez em sete rondas. A conta do item 3 do despacho de 07/12 sobe de 0 de 84 para 17 de 84. PRECO: 11 das 17 casam no centavo, 1 diverge de verdade (22994639601, banco R$ 1.799,00 x loja R$ 1.783,95, -0,84%) e 5 diferem por UM centavo nos dois sentidos. OS TRES ITENS DO DESPACHO DE 07/12 ESTAO FECHADOS E RECONFERIDOS (18.4), e DOIS DELES PELO MUNDO REAL: a parede de egresso fechou de novo (fonts.gstatic.com e cf.shopee.com.br em connect_rejected 403 hoje, 103 conexoes recusadas, com rodametria.com.br em 200 na mesma janela), e o portao de console devolveu NAO SABIDO em 12 de 12 nomeando os dois dominios, com ZERO achado de primeira parte e codigo de saida 2; e o portao de pixel saiu APROVADO 12 de 12 servindo as 4 familias do DESIGN de fontes/ por interceptacao de rota, com ZERO requisicao a fonts.gstatic.com, 12 paginas com as fontes do DESIGN e 0 em FONTE RESERVA, home a 1.366 px e pior compra 1.367 contra o teto de 1.400 - a PRIMEIRA ronda em tres que mede o pixel da 32.5 com as fontes de verdade, o que fecha o item 9 da lista Precisa do Raphael. PORTA DE ENTRADA: nenhuma queda nova em 16 dias (episodios_vistos 3, reposicoes_da_cura 3, leituras_nao_sei 0, ultimo episodio 23/11 19h20Z, tem_bloco_wordpress true). ZERO CONSERTO DESTA RONDA, decima quarta seguida: nenhum dos quatro achados e da lista 19.1. Despacho de 4 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-09T13:17Z   # A FRASE DE REPETICAO PUBLICAVA O
+ultima_execucao: 2026-12-09T16:44Z   # OS QUATRO ITENS DO DESPACHO DA RONDA DE
+                         # 09/12 FECHADOS INTEIROS NUMA PASSADA SO (18.2), e DOIS deles so
+                         # fecharam porque o numero do despacho desmentiu o portao que eu tinha
+                         # acabado de escrever.
+                         # ITEM 1: preco de 22994639601 (AUMOX) R$ 1.799,00 -> R$ 1.783,95,
+                         # pela ferramenta da 25.11, com o preco que saiu no historico.
+                         # ITEM 2: a grandeza do preco ganhou NOME no coletor
+                         # (`GRANDEZA_DO_PRECO_PUBLICAVEL` = a ficha sem cupom em outros metodos
+                         # de pagamento; `priceMin` e o ESPELHO dela, e onde as duas discordarem
+                         # MANDA A FICHA). A hipotese de arredondamento do meio esta MEDIDA E
+                         # DESCARTADA: ela explicaria o par ACIMA e desmente o par ABAIXO, que e
+                         # o que o banco tinha. A causa do centavo fica EM ABERTO e DITA — esta
+                         # nuvem nao alcanca a ficha pelos tres canais. Portao novo com teto ZERO.
+                         # ITEM 3: a fila do teste de vida mandava testar DOIS anuncios que
+                         # nenhum leitor pode clicar. Agora `--pendentes` imprime `o AR serve: 82
+                         # de 84` NA MESMA LINHA do total, com a causa de cada ausente, e os dois
+                         # vao para o FIM DA FILA INTEIRA (83 e 84).
+                         # ITEM 4: o `estado` do manifest virou o QUARTO ESPELHO da
+                         # `atualizar-manifest.py`, lido do ESTADO.md (secao 2). `nascendo` ->
+                         # `viva`, com a troca IMPRESSA. A parte das TRES IRMAS esta aberta em
+                         # dados/despachos.md pela 18.3: a 1.2 proibe toca-las e as tres estao sas.
+                         # A HORA DESTE CAMPO SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
+                         # GRAVA, nunca digitada.
+                         # || ANTERIOR 2026-12-09T13:17Z:
                          # *MAIOR GRUPO* NA CASA DO *TOTAL*, E NA BICICLETA O NUMERO NO AR ERA
                          # MENOS DE UM QUARTO DO FATO.
                          # MEDIDO as 13h2xZ no HTML servido da revisao 205:
@@ -56,7 +72,16 @@ ultima_execucao: 2026-12-09T13:17Z   # A FRASE DE REPETICAO PUBLICAVA O
                          # O CASO-LIMITE PRE-REGISTRADO PASSOU NA AUDITORIA: `lojas: 30` e o
                          # grupo de titulo contam sobre as 49 QUE ENTRARAM, e "4 lojas
                          # diferentes" sao as 4 lojas dos 4 anuncios e nunca 4 ALEM da propria.
-executando_desde: 2026-12-09T16:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), com a hora LIDA de
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-09T16:44Z.
+                         # A reserva foi aberta as 16h17Z com a hora LIDA de `date -u` e RENOVADA
+                         # UMA vez pela 1.1, no commit do REGISTRO: ali o bloco tinha passado de
+                         # 40 minutos DE VERDADE, lido no relogio e nao suposto — que e a
+                         # correcao que este campo carrega da passada das 13h17Z.
+                         # O fecho so foi escrito DEPOIS de a revisao 208 estar no ar (chegou as
+                         # 16h39Z, ANTES do teto de 30 min que a 20.9 ja avisa ser teto e nao
+                         # hora exata), DEPOIS de o par estruturado do JSON-LD confirmar os seis
+                         # precos, e DEPOIS do portao de ar APROVADO.
+                         # || HISTORICO DO CAMPO:
                          # `date -u` na mesma linha de comando que a grava, nunca digitada. Ilha
                          # em FOCO pela 1.2 (`foco.md` nomeia a rodametria desde 27/10). Rede
                          # conferida ANTES de reservar, pela 20.2, em tres passadas: home 200 e
@@ -133,7 +158,122 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  A FRASE DE REPETICAO PUBLICAVA O *MAIOR GRUPO* NA CASA DO *TOTAL*: a bicicleta
+  OS QUATRO ITENS DO DESPACHO DA RONDA DE 09/12, INTEIROS NUMA PASSADA SO (18.2).
+  COMO A PASSADA ACHOU TRABALHO: nao precisou procurar. A ronda tecnica de hoje
+  (14h2xZ-15h0xZ) fechou com quatro itens NORMAIS no PROMPT.md desta ilha, e pela
+  18.2 despacho sai INTEIRO. Nenhuma excecao da 1.2 em aberto: o despacho do molde
+  (secao 32) esta FECHADO nas tres irmas desde 21/10, e o que a ronda abriu hoje na
+  clubedomosaico e NORMAL. Serie da 34.1 era ZERO (a passada das 13h17Z entregou
+  byte de tela na revisao 206), logo a 34.2 nao se aplicava.
+  ITEM 1 — PRECO QUE A LOJA JA NAO COBRAVA: 22994639601 (AUMOX, patinete) de
+  R$ 1.799,00 (08/12) para R$ 1.783,95 (09/12), pela `aplicar-preco-remedido.py`,
+  que e o lado de APLICAR da divisao da 25.11. O preco que saiu desceu para
+  `historico_do_preco`; `coletado_em` NAO se moveu (foto e titulo nao foram
+  relidos); o `resumo` nao mudou — nao era limite nem mediana.
+  ITEM 2 — A GRANDEZA DO PRECO GANHOU NOME, E A HIPOTESE NATURAL ESTA DESCARTADA.
+  No coletor: `GRANDEZA_DO_PRECO_PUBLICAVEL` (a ficha sem cupom em outros metodos
+  de pagamento), `PROCEDENCIA_DO_PRECO_PUBLICAVEL` e
+  `CAMPO_DA_API_QUE_ESPELHA_O_PRECO` (`priceMin`). O `priceMin` e o ESPELHO
+  mecanico da grandeza e nao a grandeza: onde as duas discordarem MANDA A FICHA,
+  porque e o numero que a loja cobra de quem clica no nosso link.
+  A HIPOTESE QUE QUALQUER UM TENTARIA ESTA MEDIDA E DESCARTADA, e esta escrita no
+  coletor para ninguem gastar passada nela: se o bruto da API tivesse tres casas
+  terminadas em 5 (2299.885, 2259.885), o `round()` do Python e o HALF_UP da ficha
+  dariam os DOIS 2.299,89 e 2.259,89 — explicariam o par ACIMA e DESMENTEM o par
+  ABAIXO, que e o que o banco tinha. NAO e arredondamento do meio. A causa fica EM
+  ABERTO e DITA: esta nuvem nao alcanca a ficha pelos tres canais (rota por
+  `itemId` em `wrong type`, `curl` com 160 KB sem um `R$`, Chromium com corpo
+  vazio). Causa em aberto; ESCOLHA DE GRANDEZA, fechada — que e o que a tela
+  precisava para parar de servir dois numeros para a mesma coisa.
+  Portao novo `teste-preco-na-ficha.py`, SEM REDE, teto de divergencia ZERO (nao ha
+  teto de centavos: o `conferir-divergencia-de-preco.py` tem o de 10% e mede outra
+  coisa, preco que ANDOU; aqui a pergunta e se lemos a MESMA grandeza, e para ela
+  um centavo e tanta resposta quanto cem reais). Comparacao em CENTAVOS INTEIROS
+  para nao perguntar a um float se ele e igual a outro. 17 afirmacoes de autoteste,
+  PRIMEIRO mundo = o medido hoje. Rastro da ronda em
+  `dados/preco-na-ficha-2026-12-09.json`, com a AUSENCIA DITA: o despacho nomeia
+  com numero so 6 das 17, as outras 11 nao entram, e o portao CONTA a cobertura
+  (6 de 84) em vez de aprovar com cara de completo.
+  E O PORTAO TEVE UM DEFEITO QUE SO O MUNDO REAL PEGOU, com os DEZ mundos
+  fabricados VERDES: ele indexava a consulta pelo `slug`
+  (`veiculos/bicicleta-eletrica`, o CAMINHO da pagina) e as leituras da ronda usam
+  o `id` (`bicicleta-eletrica`) — as SEIS leituras sairam `sem-anuncio`, reprovado
+  pelo motivo ERRADO, zero centavo medido. Os mundos fabricavam a consulta com a
+  MESMA chave que o indice lia, que e a 20.8 ao pe da letra. Mundo 11 cobra as duas
+  grafias, com a regua velha ao lado discordando.
+  ITEM 3 — A FILA MANDAVA TESTAR QUEM NINGUEM CLICA. `servidos_pelo_ar()` deriva da
+  VITRINE (nunca do banco que a fila julga — a cicatriz da 25.2-c) e sem rede:
+  reconciliar contra o HTML e trabalho da ronda; aqui a pergunta e respondida pelo
+  artefato que GEROU aquele HTML. `contar()` imprime `o AR serve: 82 de 84` NA
+  MESMA LINHA do total, e cada ausente sai com a causa DERIVADA: 58212379491 com
+  `repetido_por` e 58270189618 com o piso de 3 da 30.2. Publicado fora do ar SEM
+  nenhuma das duas e DENUNCIA, nao palpite. `None` e NAO SABIDO e nunca desce
+  ninguem na fila.
+  A PRIMEIRA ESCRITA DESTA ORDEM ESTAVA ERRADA E O NUMERO DO DESPACHO A PEGOU: eu
+  pus o ar como chave DENTRO de cada degrau, e os dois sairam em 66 e 67 de 84, na
+  frente de 17 que o leitor PODE clicar, porque o degrau `nunca lido` vencia o ar.
+  O despacho mede com numero — "a fila sai com 82 a frente e os 2 ao fim". O ar
+  virou a chave ACIMA do degrau, com ordenacao ESTAVEL para o degrau continuar
+  decidindo dentro de cada lado. Autoteste de 37 para 47 afirmacoes.
+  ITEM 4 — O CAMPO QUE MENTIA HA 80 DIAS PORQUE NINGUEM O LE. O `estado` do
+  manifest divergia do ESTADO.md em TRES das QUATRO ilhas (rodametria e robometria
+  `nascendo` contra `viva`, esta ultima ha 80 dias; aquametria `fundacao`, que NAO e
+  um dos tres valores da secao 2). A escolha entre as duas saidas era da Fundacao
+  pelo proprio despacho, e esta passada escolheu a (b): o campo FICA e passa a ser
+  ESPELHO. Tres razoes, escritas na ferramenta: o manifest e o unico arquivo que o
+  site le de FORA e campo apagado volta a nascer digitado; a `atualizar-manifest.py`
+  JA e uma maquina de espelho (`sha256`, `versao`, `mudou_em`); e a 20.7 nao
+  resolveu "duas declaracoes do mesmo fato" APAGANDO a segunda, resolveu fazendo
+  dela espelho da primeira COM PORTAO COBRANDO. A fonte autoritativa continua sendo
+  UMA, o ESTADO.md. O espelho entra depois do laco dos itens e ANTES da revisao:
+  troca de estado e troca, logo sobe a revisao. `estado_da_ilha()` DENUNCIA zero
+  ocorrencia, mais de uma e valor fora dos tres, em vez de escolher. Aplicado:
+  `nascendo` -> `viva`, com a troca IMPRESSA. Portao `teste-estado-do-manifest.py`,
+  16 afirmacoes, com as QUATRO linhas da tabela da ronda como primeiro mundo (pega
+  3, aprova 1) e a regua velha ("o campo existe?", verde nas quatro no dia em que
+  tres mentiam) DISCORDANDO da nova.
+  A PARTE DAS TRES IRMAS NAO FECHA AQUI, e isso e a 18.3 e nao desistencia: o
+  arquivo delas mora em ilhas/<outra>/, a secao 3 proibe editar ilha nao reservada e
+  a 1.2 so fura o foco por ilha QUEBRADA — as tres estao sas. Reescrito em
+  dados/despachos.md, no topo de ABERTOS, com a tabela medida, a escolha ja feita, a
+  implementacao de referencia nomeada arquivo por arquivo, e o passo a mais da
+  aquametria: decidir QUAL dos tres ela e, e decidir isso no ESTADO.md.
+  A 31.2 COBRA URL E DATA DE PORTAO NOVO, E DOS DOIS DE HOJE SO UM TEM. O
+  `teste-preco-na-ficha.py` passa com folga (bicicleta servia R$ 2.299,89 em tres
+  cartoes e R$ 2.259,88 em dois, em 09/12; patinete servia R$ 1.799,00 com a loja
+  cobrando R$ 1.783,95). O `teste-estado-do-manifest.py` NAO tem defeito no ar — o
+  proprio despacho mede que NADA LE aquele campo, e o defeito e de REPOSITORIO.
+  Ele nasceu porque o despacho o pediu POR NOME como uma das duas saidas (18.1) e
+  porque esta passada mudou preco publicado em DUAS paginas de dinheiro na mesma
+  execucao. Nao e portao inventado por falta de trabalho de tela, que e contra o que
+  a 31.2 e a 34.2 existem. Se a escolha do item 4 for revisada, o argumento da 31.2
+  pesa a favor da saida (a) — e a linha esta escrita para ninguem remedir.
+  O DESEMBARQUE, com veredito da regua de CINCO da 20.9 e nao de palpite: empurrado
+  as 16h4xZ com o raw ja servindo 208, o /status ficou em 207 com `ultimo` recente e
+  ANTERIOR ao commit do manifest = `evento-nao-vencido`, "esperar, reacionar NAO
+  antecipa". O wp-cron respondeu 409. A passada escreveu o fecho enquanto o evento
+  vencia, e a revisao 208 entrou as 16h39Z — ANTES do teto de 30 min, que a 20.9 ja
+  avisa ser TETO e nao hora exata.
+  E UMA LICAO DE INSTRUMENTO QUE CUSTOU UMA LEITURA ERRADA E VALE PARA TODA
+  CONFERENCIA DE PRECO NO AR DESTA FABRICA: a primeira conferencia da 18.4 procurou
+  o preco na VIZINHANCA de 1.200 caracteres do `item_id` no HTML, e deu nove
+  "falhas" que nao existiam. Duas causas, as duas de instrumento: (1) o HTML NAO
+  TRAZ `item_id` — a chave que ele serve e o link encurtado (`s.shopee.com.br/XXXX`),
+  entao a busca por id casava ZERO; (2) preco e um numero COMUM — ha 14 anuncios a
+  R$ 1.799,00 e um a R$ 2.259,88 (58220105208) ao lado do corrigido —, logo a
+  janela apanha o cartao VIZINHO e acusa o preco certo de velho. A regua que mede e
+  o PAR ESTRUTURADO do JSON-LD (url do `offers` com o `price` do mesmo objeto), e
+  por ela os SEIS pares saem certos: 1783.95, 2299.88 x3 e 2259.89 x2.
+  O PROXIMO PASSO desbloqueado: a cobertura do `teste-preco-na-ficha.py` e 6 de 84,
+  e as outras 11 fichas que a ronda de hoje leu EXISTEM — ela declarou "11 casam no
+  centavo" sem nomear nenhuma. Quem fechar a volta pede a ronda que escreva o NUMERO
+  de cada ficha lida no `dados/preco-na-ficha-<data>.json`, nao so o veredito de
+  vida: com o numero, a cobertura sobe de 6 para 17 na MESMA janela de navegador,
+  sem uma leitura a mais. A pergunta pre-registrada para a proxima passada: QUAL
+  OUTRO NUMERO QUE ESTA PAGINA PUBLICA TEM DUAS FONTES E NENHUMA REGUA DIZENDO QUAL
+  MANDA? — foi essa a pergunta que o item 2 respondeu, e a ronda ja achou duas
+  instancias dela em dez dias.
+  O comentario anterior, da execucao de 09/12 as 13h17Z: A FRASE DE REPETICAO PUBLICAVA O *MAIOR GRUPO* NA CASA DO *TOTAL*: a bicicleta
   dizia "3 deles servem o mesmo titulo" com TREZE dos 33 anuncios dentro de
   titulo repetido, e o patinete dizia "4" com ONZE dos 49.
   COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA: a fila foi relida NO DADO
