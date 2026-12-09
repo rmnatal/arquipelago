@@ -3,71 +3,89 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 09/12 as 10h21Z, e a
-                          # fila de construcao foi relida NO DADO (em dados/despachos.md, nao no
-                          # cabecalho) e segue vazia. Os gatilhos que a destravam sem gesto
+urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 09/12 as 13h17Z, e a
+                          # fila de construcao foi relida NO DADO (em dados/despachos.md, nao
+                          # neste cabecalho) e segue vazia. Os gatilhos que a destravam sem gesto
                           # humano sao de CALENDARIO — 11/12 (scooter, pela 30.9), 14/12
                           # (cadencia de bicicleta-eletrica e moto-eletrica) e 15/12 (releitura
                           # da loja para os cartoes das ferramentas) — e nenhum venceu hoje.
-                          # O QUE MUDOU NA TELA foi a PRESTACAO DE CONTAS de duas paginas de
-                          # produto: a conta que o leitor faz de cabeca passou a FECHAR com o
-                          # tamanho da tabela. Conferido no HTML servido da revisao 205, com as
-                          # linhas contadas uma a uma pelo link de afiliado:
-                          # /veiculos/patinete-eletrico/  60 - 9 - 1 - 1 = 49, tabela com 49
-                          # /veiculos/bicicleta-eletrica/ 60 - 27 - 0 - 0 = 33, tabela com 33
-                          # e a frase antiga ("sairam da lista depois dessa leitura") com ZERO
-                          # ocorrencia nas duas.
+                          # O QUE MUDOU NA TELA foi a FRASE DE REPETICAO das duas paginas de
+                          # produto: ela publicava o MAIOR GRUPO de titulo igual onde o leitor
+                          # soma o TOTAL. Conferido no HTML servido da revisao 206:
+                          # /veiculos/patinete-eletrico/  49 - 11 + 4 = 42, a tela diz 42
+                          # /veiculos/bicicleta-eletrica/ 33 - 13 + 6 = 26, a tela diz 26
+                          # e a frase antiga ("deles servem o mesmo titulo") com ZERO
+                          # ocorrencia nas duas, assim como "igual ao menor preco".
                           # Contado no wp-sitemap-posts-page-1.xml SERVIDO, nunca deste campo.
 ultima_ronda: 2026-12-07T15:19Z   # RONDA DIARIA TECNICA de 07/12/2026, 14h2xZ-15h2xZ. SUBSTITUI o valor 2026-12-04T15:42Z, da ronda tecnica daquele dia, que segue registrada inteira no PROMPT.md e no dados/PAINEL.md. ILHA DESTA RONDA PELA REGRA DE DIVIDA DA SECAO 12: foi a unica que recebeu codigo novo desde a ronda anterior (revisao 184 hoje as 13h44Z, execucao da Fundacao de 13h17Z). MEDIDO E NAO SUPOSTO: 12 de 12 URLs do sitemap em 200 com quebra de cache; as tres portas da 29.2 verdes com os content-types certos e caminho virgem em 404 na pagina da propria ilha, zero byte de HostGator; /status 184 = manifest 184; conferir-no-ar.py APROVADO; conferir-institucional-no-ar.py 261 afirmacoes 0 falha; conferir-produto-no-ar.py 1.196 afirmacoes 0 falha; conferir-piso-no-navegador.mjs 4 de 4 categorias com piso visivel; teste-afirmacao-de-tela.py 4.397 afirmacoes 0 falha (VOZ sem palavra proibida); teste-cluster-de-entrada.py 71 afirmacoes 0 falha; teste-f1-arvore.mjs 64 e teste-passagem-de-peso.mjs 50, 0 falha. COMPORTAMENTO A 390 px NA NUVEM, nas 12: menu de celular abrindo e fechando em 12 de 12 com aria-expanded alternando e a lista saindo de display none; rolagem horizontal ZERO nas 12; zero imagem sem alt; zero details aberto por padrao; breadcrumb nas 11 internas e ausente na home, como a 16.3 manda; 33 blocos de JSON-LD. AS TRES FERRAMENTAS APERTADAS DE VERDADE, com entrada trocada no formulario, botao clicado e numero conferido na mao: 11 de 11 certas (F1 em 5 casos, inclusive os dois limites de 1.000 W e 32 km/h da 996/2023; F2 em 3, com 1.200 Wh, 720 Wh e 374 Wh; F3 em 3, com 130 kg, 66 kg e 198 kg). PISO DA 25.2 CONTADO E NAO ESTIMADO: 84 itens publicados no banco (33 bicicleta, 50 patinete, 1 moto), ZERO sem url_produto e ZERO sem url_afiliado, e as tres consultas com url_busca e url_busca_produto - zero intestavel e zero sem piso; a conta do banco bate com o ar, que serve 84 links de afiliado unicos. TESTE DE VIDA DA 25.4, no Chrome do Raphael, abrindo a url_produto crua e NUNCA o link de afiliado: 14 fichas abertas, 11 COM VEREDITO e as 11 VIVAS - zero morta, zero Esgotado, zero produto-nao-existe, zero Nao Listado, zero de ferias - e 3 fichas SEM VEREDITO porque o CAPTCHA fechou a janela do dia na 14a leitura (nao se resolve CAPTCHA); as 3 buscas do piso respondendo com 24, 34 e 29 cartoes com preco. PRECO: 11 de 11 fichas medidas casam COM O BANCO NO CENTAVO, e o banco foi regerado hoje. OS TRES ITENS DO DESPACHO DE 04/12 ESTAO FECHADOS E RECONFERIDOS NO AR POR ESTA RONDA (18.4): o 23399661765 e o 9AQbaQJpbZ tem ZERO ocorrencia nas 12 URLs servidas; a faixa de /veiculos/patinete-eletrico/ foi recontada e serve de R$ 1.297,13 a R$ 7.999,00 com mediana em R$ 2.178,00 sobre 49 anuncios de 30 lojas lidos em 07/12/2026, e o teto de R$ 3.600,00 nao existe mais; e o portao de cluster varre TODA URL do sitemap. RECONFERENCIA DA 19.4(c) DO CONSERTO DE 04/12: /para-lojas/ continua com 2 links de entrada de miolo, contados dentro do main com menu e rodape fora, e zero pagina orfa nas 12. 25.2-c na moto-eletrica cumprida pela QUARTA reconferencia: a caixa de ausencia honesta serve o link de busca com rel sponsored e nomeia as duas aposentadorias. ZERO CONSERTO DESTA RONDA: nenhum dos tres achados e da lista 19.1. Despacho de 3 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: null  # as duas primeiras URLs foram ao ar hoje; indexacao e trabalho de dias. Quem grava este campo e a leitura semanal, lendo o Search Console.
-ultima_execucao: 2026-12-09T10:21Z   # A PRESTACAO DE CONTAS DA PAGINA
-                         # SUBTRAIA O ACUMULADO DA QUARENTENA DAS OFERTAS LIDAS HOJE, E A CONTA
-                         # DO LEITOR ERRAVA POR DOIS.
-                         # MEDIDO as 10h3xZ no HTML servido de
-                         # /veiculos/patinete-eletrico/, revisao 202: a frase dizia "60 ofertas,
-                         # 9 ficaram de fora ... Outras 3 sairam da lista depois dessa leitura ...
-                         # E uma ficou de fora porque e a mesma oferta que a propria loja anuncia
-                         # duas vezes", e a tabela tem 49 linhas, contadas uma a uma pelo link de
-                         # afiliado. 60 - 9 - 3 - 1 = 47.
-                         # E A FRASE ERRAVA A CRONOLOGIA JUNTO COM O NUMERO: as tres foram
-                         # aposentadas em 11/11, 13/11 e 04/12 — todas ANTES da leitura de 08/12
-                         # que a frase diz postergar.
-                         # A CAUSA: `aposentadas` chegava a tela de `ofertas_aposentadas`, o
-                         # ACUMULADO da quarentena; so UM dos tres estava dentro das 60 lidas em
-                         # 08/12. O coletor ja tinha o numero certo, com nome proprio e com o
-                         # aviso escrito ao lado dele desde que o campo nasceu —
-                         # `ofertas_aposentadas_nesta_coleta`, "e o numero que faz a soma da
-                         # pagina fechar, e ele NAO e `ofertas_aposentadas`" — e a conta certa JA
-                         # ERA COBRADA no banco por aplicar-aposentadoria-de-anuncio.py
-                         # --conferir, onde fechava em 60 = 59 + 1. O campo errado era lido um
-                         # andar acima, na travessia para a tela (20.7).
-                         # E A BANCADA ESTAVA VERDE: na bicicleta-eletrica a conta fecha perfeita
-                         # (60 = 33 + 27), porque os dois contadores extras sao ZERO la. O
-                         # defeito so aparece na pagina que teve aposentadoria ou anuncio
-                         # repetido, e foi assim que ficou no ar sem ser visto.
-                         # CONSERTO: os dois numeros vao a tela, cada um com a pergunta que
-                         # responde. So o desta leitura entra na subtracao; o acumulado sai por
-                         # ULTIMO, depois de todas as subtracoes, com a causa em palavras da
-                         # 25.11 e dizendo que fica fora da conta. Campo ausente deixa a tela
-                         # CALADA sobre a conta em vez de afirmar numero que ela nao tem.
-                         # PORTAO NOVO (31.2 com o defeito nomeado por URL e data):
-                         # ferramentas/teste-conta-da-prestacao.php, em PHP porque a frase e
-                         # decidida em PHP, e ele CHAMA a funcao e le os numeros do portugues do
-                         # leitor — 9 mundos, e o primeiro e o paragrafo que estava no ar hoje.
-                         # A AUDITORIA QUE VEIO ANTES E DEU NEGATIVO: `vendas`, a suspeita
-                         # pre-registrada pela passada anterior, esta HONESTO. 68% dos 177
-                         # anuncios do banco tem `vendas: 0`, o que tornava a suspeita plausivel,
-                         # mas as 49 linhas no ar saem em vendas decrescente com preco como
-                         # desempate, ZERO quebra em 48 comparacoes.
-executando_desde: 2026-12-09T13:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
-                         # aberta as 13h17Z com a hora LIDA de `date -u` e nunca suposta — a
-                         # cicatriz que a passada das 10h21Z pagou neste mesmo campo, quando
-                         # gravou `11:05Z` a frente do relogio. A fila foi relida NO DADO antes
-                         # de reservar e a rede do dominio foi conferida em TRES passadas
-                         # (20.2), com a home e o /status em 200 nas tres. A serie da 34.1 e
-                         # ZERO: a passada das 10h21Z entregou byte de tela (revisao 205), logo
-                         # a 34.2 nao se aplica e esta execucao tem de achar trabalho.
-rede: aberta em 2026-12-09   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h21Z e
+ultima_execucao: 2026-12-09T13:17Z   # A FRASE DE REPETICAO PUBLICAVA O
+                         # *MAIOR GRUPO* NA CASA DO *TOTAL*, E NA BICICLETA O NUMERO NO AR ERA
+                         # MENOS DE UM QUARTO DO FATO.
+                         # MEDIDO as 13h2xZ no HTML servido da revisao 205:
+                         # /veiculos/bicicleta-eletrica/ dizia "3 deles servem o mesmo titulo, em
+                         # 3 lojas diferentes" e o banco do mesmo dia tem SEIS titulos repetidos
+                         # cobrindo TREZE dos 33 anuncios; /veiculos/patinete-eletrico/ dizia "4"
+                         # e sao QUATRO titulos cobrindo ONZE dos 49. Um dos cinco grupos
+                         # omitidos na bicicleta e o TETO da faixa publicada (R$ 13.999,00, a
+                         # mesma oferta em duas vitrines).
+                         # A CAUSA: `contagem_do_mesmo_preco` devolvia so o maior grupo, e a
+                         # palavra "maior" nao aparecia na frase, no nome do campo
+                         # (`mesmo_titulo_em_outras_lojas`) nem no molde. O paragrafo pergunta
+                         # "sobre os N anuncios de M lojas que a gente conferiu", logo a frase
+                         # seguinte responde quantos dos N nao sao observacao independente.
+                         # E A BANCADA ESTAVA VERDE: a segunda regua do --conferir, escrita para
+                         # nao acreditar no gerador, recontava o MESMO campo errado (20.7).
+                         # CONSERTO: os dois fatos com nome proprio
+                         # (`maior_grupo_de_titulo` e `anuncios_em_titulo_repetido`), mais
+                         # `titulos_repetidos`, `titulos_distintos` e `sem_chave_de_titulo`; a
+                         # tela publica o TOTAL com o maior grupo como detalhe nomeado e com a
+                         # subtracao escrita por extenso; o pronome "deles" saiu.
+                         # SEGUNDA AFIRMACAO DA MESMA FRASE, LATENTE E NAO NO AR HOJE: "A mediana
+                         # e igual ao menor preco" era texto FIXO e e falsa quando a maioria se
+                         # concentra num preco que nao e o piso da faixa.
+                         # E A LOJA passa a ser contada por `shop_id` e nunca por nome de
+                         # vitrine, nas duas reguas — medido hoje, as duas dao o MESMO numero nas
+                         # tres consultas (30, 15 e 1), logo zero byte de tela se moveu por isso.
+                         # PORTAO: ZERO arquivo novo (31.2). Sete mundos, os dois primeiros sao
+                         # os paragrafos que estavam no ar, com pedaco EXIGIDO e PROIBIDO, e a
+                         # conta e lida do PORTUGUES do leitor e nao dos campos que a alimentam.
+                         # TRES MUTACOES rodadas antes do desembarque: a forma antiga literal
+                         # cobra 23 falhas, o maior grupo na casa do total cobra 13, o texto fixo
+                         # da mediana cobra 2.
+                         # O CASO-LIMITE PRE-REGISTRADO PASSOU NA AUDITORIA: `lojas: 30` e o
+                         # grupo de titulo contam sobre as 49 QUE ENTRARAM, e "4 lojas
+                         # diferentes" sao as 4 lojas dos 4 anuncios e nunca 4 ALEM da propria.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         # 13h5xZ. A reserva foi aberta as 13h17Z com a hora LIDA de `date -u`, e
+                         # RENOVADA aqui pela 1.1 porque o bloco passou de 40 minutos — o
+                         # vencimento era 13h57Z e nao 13h30Z.
+                         # E UMA CORRECAO DA MINHA PROPRIA MENSAGEM DE COMMIT: o commit do
+                         # conserto (15695d7, 13h30Z) termina dizendo "Reserva RENOVADA pela 1.1
+                         # no mesmo commit: o bloco passou de 40 minutos", e nao tinha passado —
+                         # eram TREZE minutos. Supus a duracao do bloco em vez de ler o relogio,
+                         # que e a mesma familia do `11:05Z` que a passada das 10h21Z gravou a
+                         # frente do relogio neste mesmo campo. A mensagem fica como esta
+                         # (historico nao se reescreve) e a correcao mora aqui e no REGISTRO.md.
+                         # O fecho so foi escrito DEPOIS de a bancada com rede responder (90
+                         # portoes, 0 falha) e DEPOIS de o ar servir a revisao 206 com as 9
+                         # linhas do log dizendo `ok` dentro de uma janela de 15 cuja linha mais
+                         # nova E a de fecho — nada rolou para fora, logo a leitura e COMPLETA e
+                         # nao so verde (20.4, 20.8 e 20.10).
+rede: aberta em 2026-12-09   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 13h17Z e NAO
+                             # herdada deste campo: TRES passadas as 13h16Z-13h17Z,
+                             # rodametria.com.br em 200 nas tres e
+                             # /wp-json/rodametria/v1/status em 200 nas tres. Zero 000 e zero
+                             # 403 de proxy, logo nao houve o que repetir pela regra da secao 4.
+                             # A SONDA DA 20.16 NAO RODOU NESTA PASSADA, e isso e dito em vez de
+                             # omitido: a regra 2 exige um dos tres gatilhos e nenhum venceu — a
+                             # sonda das 10h4xZ de hoje esta a tres horas daqui, nenhuma noticia
+                             # de gesto chegou, e o conserto desta passada e de recontagem do
+                             # banco e nao precisou de host novo. Resondar seria pagar uma
+                             # execucao para reler a mesma recusa. A lista ALTA da 34.5 nao se
+                             # toca.
+                             # O texto abaixo e da reserva das 10h21Z e fica pela 28.4:
+                             # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h21Z e
                              # NAO herdada deste campo: TRES passadas, rodametria.com.br em 200
                              # nas tres, /wp-json/rodametria/v1/status em 200 nas tres,
                              # /wp-json/rodametria/v1/casca em 200 nas tres, e aquametria.com.br
@@ -108,102 +126,59 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  A PRESTACAO DE CONTAS DA PAGINA SUBTRAIA O ACUMULADO DA QUARENTENA DAS OFERTAS
-  LIDAS *HOJE*, E A CONTA QUE O LEITOR FAZ DE CABECA ERRAVA POR DOIS — com os
-  dois numeros no banco, com nome proprio, e o aviso escrito ao lado do certo.
-  COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA: a fila foi relida no dado e
-  segue vazia; a serie da 34.1 era ZERO (a passada de 08/12 as 19h18Z entregou
-  byte de tela na revisao 202), logo a 34.2 nao se aplicava e esta execucao tinha
-  de achar trabalho. A pergunta foi a que a passada anterior pre-registrou: QUAL
-  NUMERO DESTA ILHA TEM PROCEDENCIA, DATA E NOME E AINDA RESPONDE A PERGUNTA
-  ERRADA?
-  A AUDITORIA QUE VEIO PRIMEIRO E DEU NEGATIVO: o caso-limite nomeado era
-  `vendas_na_medicao`, e ele SERVE. 121 dos 177 anuncios do banco (68%) tem
-  `vendas: 0`, e entre os que servem sao 45 de 84 (54%) — o que tornava a
-  suspeita plausivel. Mas a ordem publicada foi conferida NO AR: as 49 linhas da
-  tabela de /veiculos/patinete-eletrico/, casadas uma a uma pelo LINK DE
-  AFILIADO (o casamento por titulo erra, ha titulos repetidos), saem em vendas
-  decrescente e, nos empates, em preco crescente — ZERO quebra em 48
-  comparacoes, inclusive dentro do bloco de 29 linhas empatadas em zero.
-  O DEFEITO estava duas casas ao lado, medido as 10h3xZ no HTML da revisao 202:
-    "60 ofertas, 9 ficaram de fora ... Outras 3 sairam da lista depois dessa
-     leitura ... E uma ficou de fora porque e a mesma oferta que a propria loja
-     anuncia duas vezes"
-  e a tabela tem 49 linhas:  60 - 9 - 3 - 1 = 47.
-  E A FRASE ERRAVA A CRONOLOGIA JUNTO COM O NUMERO: as tres foram aposentadas em
-  11/11, 13/11 e 04/12, todas ANTES da leitura de 08/12 que ela diz postergar. A
-  aposentadoria e mais velha que a leitura que ela afirma suceder.
-  A CAUSA: `aposentadas` chegava a tela de `ofertas_aposentadas`, o ACUMULADO da
-  quarentena daquela consulta; so UM dos tres estava dentro das 60 lidas em
-  08/12 — os outros dois sao de coletas anteriores que a loja nao devolveu
-  naquela leitura, logo NUNCA estiveram dentro das 60. E o numero certo existia,
-  com nome proprio e com o aviso escrito ao lado dele:
-    "QUANTOS APOSENTADOS ESTAVAM DENTRO DO `ofertas_lidas` DESTA COLETA. E o
-     numero que faz a soma da pagina fechar, e ele NAO e `ofertas_aposentadas`."
-  A conta certa JA ERA COBRADA um andar abaixo, por
-  aplicar-aposentadoria-de-anuncio.py --conferir, e FECHAVA: 60 = 59 + 1. O banco
-  estava certo e a regua do banco estava certa; o campo errado era lido na
-  TRAVESSIA para a tela, em gerar-vitrine-de-produto.py. 20.7 com o sinal de
-  sempre: dois nomes para o mesmo fato, a regua em um dos dois.
-  POR QUE FICOU NO AR SEM SER VISTO, com 86 portoes verdes: na
-  /veiculos/bicicleta-eletrica/ a conta fecha perfeita (60 = 33 + 27), porque os
-  dois contadores extras sao ZERO la. O defeito so aparece na pagina onde houve
-  aposentadoria ou anuncio repetido.
-  O CONSERTO, com cada numero na pergunta que ele responde:
-  (a) gerar-vitrine-de-produto.py publica `aposentadas_nesta_leitura` (de
-      `ofertas_aposentadas_nesta_coleta`) AO LADO do acumulado;
-  (b) a tela subtrai das `lidas` APENAS o desta leitura, com a frase do que de
-      fato aconteceu ("Mais uma a busca devolveu nesta leitura e nao entrou: ela
-      ja estava fora da lista porque nao vende"), sem a cronologia invertida;
-  (c) o acumulado sai por ULTIMO, depois de todas as subtracoes, com a causa em
-      palavras da 25.11 e declarando que fica fora ("...eles podem ser de
-      leituras anteriores, e por isso nao entram na conta acima"). A ordem
-      importa: posta no meio, a frase tinha uma subtracao DEPOIS dela e o
-      "acima" apontava para metade da conta;
-  (d) campo AUSENTE deixa a tela CALADA sobre a conta em vez de afirmar um numero
-      que ela nao tem — a diferenca entre nao saber e errar.
-  PORTAO NOVO, 31.2 com o defeito nomeado por URL e data:
-  ferramentas/teste-conta-da-prestacao.php. E PHP porque a frase e decidida em
-  PHP (secao 8) e porque o defeito NAO era de forma do arquivo — o codigo estava
-  legivel, comentado, e com a intencao certa escrita nele ("sem este numero a
-  conta nao fecha para quem a soma"). O que faltava era LER a frase que sai.
-  Ele CHAMA a funcao e extrai os numeros do PORTUGUES DO LEITOR, nunca dos campos
-  que o alimentam: 9 mundos, o primeiro e o paragrafo que estava no ar hoje
-  (COBRADO), o segundo e o acumulado posto no lugar do desta-leitura (cobrado em
-  60 - 9 - 3 - 1 = 47). Ele cobra cinco coisas: a soma lida na frase fecha com
-  `n`; `aposentadas_nesta_leitura` tem de ESTAR quando ha aposentadoria; o
-  acumulado nunca e menor que o desta leitura; as causas DITAS na frase somam o
-  total que a mesma frase publica (e assim que rotulo sem frase de leitor se
-  denuncia — o defeito de 16/11 nesta mesma funcao); e a frase do acumulado diz
-  que ele fica fora da conta.
-  A LICAO DE METODO, e e a de 08/12 virada em instrumento: PORTAO QUE CONTA NAO E
-  PORTAO QUE LE. Ontem foi `ofertas_na_medicao`, que respondia QUANTAS e nunca
-  QUAIS. Hoje foi `ofertas_aposentadas`, que responde QUANTAS HOJE onde a frase
-  pergunta QUANTAS DESTA LEITURA. As duas tinham procedencia, data e nome.
-  NO AR, revisao 205 as 10h39Z, conferido pela 18.4: 10 itens aplicados e os 10
-  dizendo `ok` numa janela de 15 linhas de log; `rodametria-produto` 1.26.0 lido
-  em /casca; a conta refeita no HTML servido fecha nas duas paginas (49 de 49 e
-  33 de 33, linhas contadas pelo link de afiliado) e a frase antiga tem ZERO
-  ocorrencia. Bancada: 90 portoes COM REDE, 0 falha. A 32.5 foi remedida porque o
-  snippet mudou: 12 de 12 dentro do teto, pior compra 1.366 px de 1.400, as
-  quatro fontes do DESIGN carregadas nas 12 por interceptacao de rota a partir de
-  fontes/ — a medicao nao dependeu da lista de dominios permitidos desta nuvem
-  (20.17).
-  PROXIMO PASSO: nenhum despacho desta ilha aberto para a Fundacao (conferido em
-  dados/despachos.md, nao herdado daqui) e a fila de construcao segue vazia.
-  Gatilhos de calendario: 11/12 (scooter, pela 30.9), 14/12 (cadencia), 15/12
-  (releitura da loja). Os cinco gestos do Raphael seguem sendo o que trava esta
-  ilha de verdade — lista unica na ALTA da 34.5, e a sonda de hoje nao a move.
-  E A PERGUNTA PARA A PROXIMA PASSADA DE FILA VAZIA, pre-registrada como as
-  anteriores foram: QUAL NUMERO QUE ESTA PAGINA PUBLICA TEM A PROCEDENCIA CERTA
-  E O RECORTE ERRADO? Hoje o recorte errado era TEMPORAL — acumulado onde cabia o
-  desta-leitura. O caso-limite ja tem nome e e irmao deste: `lojas: 30` e
-  `mesmo_titulo_em_outras_lojas: 4`, publicados em /veiculos/patinete-eletrico/
-  na frase "4 deles servem o mesmo titulo, em 4 lojas diferentes". A pergunta e
-  se esses dois contam sobre as 49 que ENTRARAM ou sobre as 60 que a busca
-  devolveu — e, se for sobre as 49, se "4 lojas diferentes" inclui a loja do
-  proprio anuncio ou sao 4 ALEM dela. As duas leituras dao frases diferentes para
-  o leitor, e ela se responde NO REPOSITORIO, recontando do banco, sem rede.
+  A FRASE DE REPETICAO PUBLICAVA O *MAIOR GRUPO* NA CASA DO *TOTAL*: a bicicleta
+  dizia "3 deles servem o mesmo titulo" com TREZE dos 33 anuncios dentro de
+  titulo repetido, e o patinete dizia "4" com ONZE dos 49.
+  COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA: a fila foi relida NO DADO
+  (dados/despachos.md, nunca este cabecalho) e segue vazia — nenhum despacho desta
+  ilha aberto para a Fundacao, e os tres gatilhos de calendario (11/12 scooter pela
+  30.9, 14/12 cadencia, 15/12 releitura dos cartoes) nao venceram. A serie da 34.1
+  era ZERO (a passada das 10h21Z entregou byte de tela na revisao 205), logo a 34.2
+  nao se aplicava. A pergunta foi a que a passada anterior pre-registrou: QUAL
+  NUMERO QUE ESTA PAGINA PUBLICA TEM A PROCEDENCIA CERTA E O RECORTE ERRADO?
+  O CASO-LIMITE PRE-REGISTRADO FOI AUDITADO PRIMEIRO E AS DUAS PERGUNTAS DELE
+  TEM RESPOSTA, AS DUAS A FAVOR DA PAGINA: `lojas: 30` e o grupo de titulo contam
+  sobre as 49 QUE ENTRARAM (a funcao recebe `servem`, que e `entra_na_pagina` com
+  link e preco — a populacao da tabela), e "4 lojas diferentes" sao as 4 lojas dos
+  4 anuncios, cada uma contada uma vez, nunca 4 ALEM da propria. O recorte errado
+  estava no OUTRO numero da mesma frase, que e o numero que ela publica.
+  O DEFEITO, medido no HTML servido as 13h2xZ na revisao 205: o paragrafo pergunta
+  "sobre os N anuncios de M lojas que a gente conferiu" e a frase seguinte responde
+  quantos dos N nao sao observacao independente. `contagem_do_mesmo_preco` devolvia
+  so o MAIOR grupo, e era esse numero que ia a tela — sem a palavra "maior" na
+  frase, no nome do campo (`mesmo_titulo_em_outras_lojas`) nem no molde.
+  Recontado do banco: patinete 4 titulos cobrindo 11 de 49 (42 distintos);
+  bicicleta 6 titulos cobrindo 13 de 33 (26 distintos). Na bicicleta o numero
+  publicado era menos de UM QUARTO do fato, e um dos cinco grupos omitidos e o TETO
+  da faixa publicada (R$ 13.999,00, a mesma oferta em duas vitrines).
+  E A BANCADA ESTAVA VERDE: a segunda regua do --conferir, escrita para nao
+  acreditar no gerador, recontava o MESMO campo errado. Duas reguas medindo o campo
+  errado e verde por ignorancia — terceira vez em tres dias nesta ilha (20.7).
+  O CONSERTO: dicionario no lugar da tupla, com `maior_grupo_de_titulo` e
+  `anuncios_em_titulo_repetido` separados, mais `titulos_repetidos`,
+  `titulos_distintos` e `sem_chave_de_titulo`. A tela publica o TOTAL com o maior
+  grupo como detalhe nomeado e com a subtracao escrita por extenso; o pronome
+  "deles", que chegava a tela como primeira palavra quando o ramo do preco cala,
+  saiu. SEGUNDA AFIRMACAO DA MESMA FRASE, LATENTE E NAO NO AR: "A mediana e igual
+  ao menor preco" era texto FIXO e e falsa quando a maioria se concentra num preco
+  que nao e o piso; passa a depender da comparacao dos dois numeros. E a LOJA passa
+  a ser contada por `shop_id` e nunca por nome de vitrine, nas duas reguas, igual a
+  irma de 16/11 — medido hoje, as duas dao o MESMO numero nas tres consultas (30,
+  15 e 1), logo isso nao move byte de tela; move no dia em que mover.
+  PORTAO: ZERO arquivo novo (31.2) — a regua que faltava mora no arquivo que decide
+  a frase, e um teste-*.py importando a mesma funcao seria a segunda declaracao da
+  mesma regua, que e o defeito desta passada. Sete mundos, e os DOIS primeiros sao
+  os paragrafos que estavam no ar hoje, com pedaco EXIGIDO e pedaco PROIBIDO; a
+  conta e lida do PORTUGUES do leitor por expressao regular (n - repetidos +
+  titulos = distintos), nunca dos campos que a alimentam. Tres mutacoes rodadas
+  antes de ir ao ar: a forma antiga literal cobra 23 falhas, o maior grupo na casa
+  do total cobra 13, e o texto fixo da mediana cobra 2.
+  O PROXIMO PASSO desbloqueado: a fila de construcao segue VAZIA e os gatilhos sao
+  de calendario. A pergunta pre-registrada para a proxima passada de fila vazia
+  esta no fim da entrada de hoje no REGISTRO.md, com o numero que a sustenta.
+  O comentario anterior, da execucao de 09/12 as 10h21Z: a prestacao de contas da
+  pagina subtraia o ACUMULADO da quarentena das ofertas lidas HOJE, e a conta do
+  leitor errava por dois.
   O comentario anterior, da execucao de 08/12 as 19h18Z: o piso da 25.2 contava a
   prateleira e nunca a lia — tres botoes de compra desta ilha abriam uma
   prateleira de acessorio, e um deles ficava ao lado de um preco de R$ 8.244 de

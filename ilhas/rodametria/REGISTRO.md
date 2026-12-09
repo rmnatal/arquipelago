@@ -5,6 +5,119 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-09 13h17Z–13h5xZ — **A FRASE DE REPETIÇÃO PUBLICAVA O *MAIOR GRUPO* NA CASA DO *TOTAL*: A BICICLETA DIZIA "3 DELES" COM TREZE DOS 33 ANÚNCIOS DENTRO DE TÍTULO REPETIDO, E O PATINETE DIZIA "4" COM ONZE DOS 49**
+
+**COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA.** A fila foi relida **no dado** (`dados/despachos.md`, nunca o cabeçalho) e segue vazia: nenhum despacho desta ilha está aberto para a Fundação — os abertos são das irmãs, ou são pergunta/gesto do Raphael —, e os três gatilhos que a destravam sem gesto humano são de calendário: **11/12** (scooter, pela 30.9), **14/12** (cadência de bicicleta-elétrica e moto-elétrica) e **15/12** (releitura da loja para os cartões). Nenhum venceu hoje. A série da **34.1** era **ZERO** — a passada das 10h21Z entregou byte de tela na revisão 205 —, logo a 34.2 não se aplicava e esta execução tinha de achar trabalho. **A pergunta foi a que a passada anterior pré-registrou neste arquivo:** *qual número que esta página publica tem a procedência certa e o RECORTE errado?*
+
+### O CASO-LIMITE PRÉ-REGISTRADO FOI AUDITADO PRIMEIRO, E AS DUAS PERGUNTAS DELE TÊM RESPOSTA — AS DUAS A FAVOR DA PÁGINA
+
+A pergunta de 09/12 de manhã era se `lojas: 30` e `mesmo_titulo_em_outras_lojas: 4` contam sobre as **49 que entraram** ou sobre as **60 que a busca devolveu**, e se "4 lojas diferentes" inclui a loja do próprio anúncio.
+
+- **Contam sobre as 49.** Lido no código que decide: `contagem_do_mesmo_preco(servem, ...)` recebe `servem`, que é `entra_na_pagina()` (= `serve` **e** não `repetido_por`) com link de afiliado e com preço — exatamente a população da tabela. **Recontado do banco:** 30 lojas distintas entre as 49, e o mesmo 30 contando por `shop_id` em vez de nome.
+- **"4 lojas diferentes" são as 4 lojas dos 4 anúncios, cada uma contada uma vez** — não são 4 além da do próprio anúncio. O grupo é apurado com `len({loja})` sobre os membros dele.
+
+**O recorte do caso-limite estava certo. O recorte errado estava no outro número da mesma frase, e ele é o número que a frase publica.**
+
+### O DEFEITO, MEDIDO NO HTML SERVIDO ÀS 13h2xZ DE 09/12/2026, REVISÃO 205, NAS DUAS PÁGINAS DE DINHEIRO
+
+> `/veiculos/patinete-eletrico/` — *"...com a mediana em R$ 2.178,00 sobre os **49 anúncios de 30 lojas** que a gente conferiu em 08/12/2026. **4 deles servem o mesmo título, em 4 lojas diferentes.**"*
+
+> `/veiculos/bicicleta-eletrica/` — *"...sobre os **33 anúncios de 15 lojas** que a gente conferiu em 07/12/2026. **3 deles servem o mesmo título, em 3 lojas diferentes.**"*
+
+Recontado do banco do mesmo dia, agrupando por título (a chave do coletor, sem a cabeça de campanha) **mais** preço idêntico ao centavo, e exigindo lojas diferentes:
+
+| URL | a tela dizia | títulos repetidos | **anúncios dentro deles** | títulos distintos |
+|---|---|---|---|---|
+| `/veiculos/patinete-eletrico/` | **4** | 4 | **11** de 49 | **42** |
+| `/veiculos/bicicleta-eletrica/` | **3** | 6 | **13** de 33 | **26** |
+
+Na bicicleta o número publicado era **menos de um quarto** do fato: a página declarava 3 anúncios repetidos e tinha 13. Os outros cinco grupos — `HONEYWHALE S6-S` a R$ 3.799,00, `S150` a R$ 6.999,00, `F6 PRO-S` a R$ 5.999,00, `BK07` a R$ 10.999,00 e `BK09` a R$ 13.999,00, cada um em duas lojas — não apareciam em lugar nenhum. **E o último deles é o teto da faixa publicada**, que a página serve como `R$ 13.999,00` sem dizer que ele é a mesma oferta em duas vitrines.
+
+### A CAUSA: UM CAMPO SÓ PARA DUAS PERGUNTAS, E A TELA RECEBIA A MENOR DAS DUAS RESPOSTAS
+
+O parágrafo pergunta ao leitor *"sobre os **N** anúncios de **M** lojas que a gente conferiu"*. A frase seguinte, nessa posição, responde **quantos dos N não são observação independente**. `contagem_do_mesmo_preco` devolvia só o **maior grupo** — e esse número ia à tela, **sem a palavra "maior" em lugar nenhum**: nem na frase, nem no nome do campo (`mesmo_titulo_em_outras_lojas`, que não diz recorte), nem no molde. É a **20.7** com a forma que esta ilha já pagou duas vezes esta semana: *dois fatos, um nome, e a régua no outro*. Em 08/12 foi `ofertas_na_medicao` (quantas e nunca quais); em 09/12 de manhã foi `ofertas_aposentadas` (quantas hoje onde a frase pedia quantas desta leitura); agora é o maior grupo onde a frase pede o total.
+
+**E o pronome denunciava, se alguém o tivesse lido.** A frase começava em *"3 deles"* / *"4 deles"*, e `deles` aponta para **fora** dela — para `os 49 anúncios de 30 lojas` do período anterior, com a leitura concorrente (`das 30 lojas`) disponível ao lado. Quando o ramo do preço cala, como hoje nas duas páginas, esse `deles` chega à tela como **primeira palavra da frase**.
+
+**E A BANCADA ESTAVA VERDE**, 80 portões sem rede, porque a segunda régua do `--conferir` — a passada independente sobre o banco, escrita para não acreditar no gerador — **recontava o maior grupo**. Duas réguas diferentes medindo o mesmo campo errado é verde por ignorância, e é a terceira vez em três dias que esta ilha o paga.
+
+### O CONSERTO, COM CADA NÚMERO NA PERGUNTA QUE ELE RESPONDE
+
+- `contagem_do_mesmo_preco` devolve **dicionário** e não tupla, e os dois fatos ganham nome próprio: **`maior_grupo_de_titulo`** (o maior bolo de anúncios iguais) e **`anuncios_em_titulo_repetido`** (quantos dos `n` estão dentro de algum grupo repetido), mais **`titulos_repetidos`**, **`titulos_distintos`** e **`sem_chave_de_titulo`**.
+- A tela publica o **total**, com o maior grupo como detalhe nomeado e com a subtração que o leitor faz de cabeça escrita por extenso. No ar agora:
+
+> *"11 desses 49 anúncios repetem um título que outra loja anuncia pelo mesmo preço: são 4 títulos em mais de uma loja, o maior deles em 4 lojas diferentes — descontada a repetição, a faixa sai de 42 títulos diferentes."*
+
+  `49 − 11 + 4 = 42`, e os quatro números estão na frase.
+- **O pronome saiu.** Cada ramo nomeia dentro de si o que conta (`desses 49 anúncios`).
+- **A SEGUNDA AFIRMAÇÃO DA MESMA FRASE NUNCA FOI MEDIDA, e esta é a metade latente do achado:** *"A mediana é igual ao menor preço"* era **texto fixo** do ramo do preço, e é **falsa** quando a maioria se concentra num preço que não é o piso da faixa. **Não estava no ar em 09/12** — nenhuma das duas páginas dispara esse ramo hoje (4 de 33 e 1 de 49 no preço da mediana, e o ramo exige maioria) —, e passa a depender de `mediana_e_o_menor`, que o chamador **mede** comparando os dois números. O mundo 4 do portão é o que a cobra.
+- **A LOJA PASSA A SER CONTADA PELO `shop_id` E NUNCA PELO NOME DE VITRINE**, nas duas réguas, igual à irmã de 16/11 (`marcar_repeticao_da_loja`, que já media identidade por `shop_id`). Nome é aparência: dois vendedores podem publicar o mesmo nome, e nesse dia o nome subcontaria as lojas numa frase que afirma concentração de mercado. **Medido hoje, as duas réguas dão o MESMO número nas três consultas do banco — 30, 15 e 1 —, logo esta troca não move um byte de tela.** Ela move no dia em que mover.
+
+### O PORTÃO — 31.2 CUMPRIDA SEM ARQUIVO NOVO, E ISSO É DITO EM VEZ DE OMITIDO
+
+**Zero portão novo.** A 31.2 só autoriza portão novo quando há defeito medido no ar que ele pegaria, e **a régua que faltava mora no arquivo que decide a frase** — abrir um `teste-*.py` que importasse a mesma função seria a segunda declaração da mesma régua, que é o defeito que esta passada acabou de consertar. As afirmações novas nascem dentro do `--conferir` de `gerar-vitrine-de-produto.py`, que a bancada já roda:
+
+- **Sete mundos** em `MUNDOS_DO_MESMO_PRECO`, e os **dois primeiros são os parágrafos que estavam no ar hoje**, cobrados por URL e data: o mundo 1 exige `11 desses 49` e **proíbe** `deles servem o mesmo título`; o mundo 2 exige `13 desses 33` e proíbe `3 deles`. Cada mundo ganhou um **pedaço proibido**, que é a forma antiga nomeada — mundo que só exige texto novo passa com os dois servidos lado a lado.
+- **A conta é lida do PORTUGUÊS do leitor**, nunca dos campos que o alimentam: `n − repetidos + títulos = distintos`, com os quatro números colhidos da frase por expressão regular. É a lição de 09/12 de manhã virada em régua — *portão que conta não é portão que lê*.
+- **A desigualdade que o defeito violava:** `anuncios_em_titulo_repetido` nunca é menor que `maior_grupo_de_titulo`. Com o defeito, os dois eram o mesmo número.
+- **A segunda régua sobre o banco** passa a recontar o total, os títulos repetidos e os distintos, e a cobrar que **a frase de tela carregue o total** — a afirmação que acusa o defeito por `id` de página.
+- E ela passou a medir a **mesma população** da tela: faltava a exigência de `url_afiliado`, que o gerador tem. Hoje os números batem nas três consultas; sem o alinhamento, a régua reprovaria a página sã no dia em que um anúncio perdesse o link.
+
+**Bancada sem rede: 80 portões, 0 falha, APROVADO** — mesmo total da passada anterior, que é a prova aritmética de que nenhum arquivo de portão nasceu. `gerar-vitrine-de-produto.py --conferir`: **1.744 afirmações, 0 falha**.
+
+### AS TRÊS MUTAÇÕES QUE PROVAM QUE O PORTÃO NÃO É INERTE, rodadas antes de o conserto ir ao ar
+
+Nenhuma delas é hipótese: cada uma reescreve o conserto para a forma que estava servindo hoje.
+
+| mutação | o que ela desfaz | falhas cobradas |
+|---|---|---|
+| **1** | a tela volta a publicar `maior_grupo_de_titulo` na casa do total, com a frase nova | **13** — a conta do leitor não fecha (`33 − 3 + 6 ≠ 26`) e as duas páginas são acusadas por `id` |
+| **2** | a **forma literal** de hoje volta inteira (`"3 deles servem o mesmo título, em 3 lojas diferentes"`) | **23** — inclusive os pedaços proibidos dos mundos 1 e 2 |
+| **3** | *"A mediana é igual ao menor preço"* volta a ser texto fixo | **2** — o mundo 4, pelo pedaço exigido e pelo proibido |
+
+A mutação 2 é a que mais importa: é a página de hoje, byte por byte, e o portão a reprova por **duas** vias independentes — o mundo fabricado e o banco real.
+
+### A SONDA DA 20.16 NÃO RODOU NESTA PASSADA, E ISSO É DITO EM VEZ DE OMITIDO
+
+A regra 2 da 20.16 exige um dos três gatilhos, e nenhum venceu: a sonda das **10h4xZ de hoje** — `www.gov.br` `000` nas duas, `www.casasbahia.com.br` `000` nas duas, `rodametria.com.br` `200` nas mesmas duas — está a três horas daqui, nenhuma notícia de gesto chegou, e esta passada não precisou de host nenhum que nunca tenha sido sondado (o conserto é de recontagem do banco, sem rede). **Resondar seria pagar uma execução para reler a mesma recusa**, que é exatamente o que a 20.16 nasceu para impedir. A lista ALTA da 34.5 não se toca: os cinco gestos do Raphael seguem de pé.
+
+### A CONFERÊNCIA DE REDE DO DOMÍNIO, QUE É OUTRO INSTRUMENTO (20.2)
+
+Três passadas antes de reservar, às 13h16Z–13h17Z: `rodametria.com.br` **200** nas três e `/wp-json/rodametria/v1/status` **200** nas três. Zero `000` e zero `403` de proxy, logo não houve o que repetir pela regra da seção 4.
+
+### PRÓXIMO PASSO
+
+**Nenhum despacho desta ilha aberto para a Fundação** — reconferido em `dados/despachos.md` e não herdado do cabeçalho. **A fila de construção segue vazia**, e os gatilhos que a destravam sem gesto humano continuam os três de calendário: **11/12** (scooter, pela 30.9), **14/12** (cadência de bicicleta-elétrica e moto-elétrica), **15/12** (releitura da loja para os cartões). Os **cinco gestos do Raphael** seguem sendo o que trava esta ilha de verdade — lista única na ALTA da 34.5.
+
+**E A PERGUNTA PARA A PRÓXIMA PASSADA DE FILA VAZIA, pré-registrada como as três anteriores foram, e com o número que a sustenta medido hoje:** *qual número desta ilha conta a **vitrine** onde o leitor lê o **vendedor**?*
+
+Hoje o recorte errado era de **agregação** — o maior grupo na casa do total. O caso-limite seguinte é de **unidade**, e é irmão deste porque mora na mesma frase: **`lojas: 30`**, publicado em `/veiculos/patinete-eletrico/` como `"os 49 anúncios de 30 lojas que a gente conferiu"`. **Medido hoje, recontando do banco:** das 30 lojas, **três têm o mesmo primeiro token de nome** — `HONEYWHALE BRASIL` (`shop_id` 1461936230, 6 anúncios), `HONEYWHALE-MAF` (1813941568, 4) e `HONEYWHALE-Scooter` (1789901735, 3) —, e as três somam **13 dos 49 anúncios**. Na bicicleta são **duas** de 15 (`HONEYWHALE BRASIL` com 7 e `HONEYWHALE-MAF` com 6), somando **13 dos 33** — ou seja, **duas vitrines detêm 39% daquela página**.
+
+A pergunta é se o leitor que lê `30 lojas` entende "30 vendedores" — porque é isso que o número sugere quando aparece ao lado de uma faixa de preço — e a resposta **não é deduplicar**: dizer que três `shop_id` são o mesmo vendedor é julgamento de dono, e esta ilha já recusou julgamento de identidade duas vezes (04/11 e 16/11, e a 25.9). **O que é mensurável sem rede e sem julgamento é o token:** quantas das `M` lojas publicam um nome que começa pelo mesmo token de marca que aparece no título dos próprios anúncios, e quantos anúncios estão nelas. Se a frase passar a dizer isso, ela declara concentração em vez de a esconder atrás de um número grande — e se a decisão for não dizer, ela fica escrita onde o código está, que é a saída que a 34.2 autoriza.
+
+### NO AR, CONFERIDO PELA 18.4 — REVISÃO 206, ÀS 13h40Z
+
+**O desembarque esperou o vencimento do cron, e a espera foi a certa pela 20.9.** Push às 13h30Z com o `/status` trazendo `ultimo: 2026-12-09 13:17:12` — recente e **anterior** ao commit do manifest, com o raw já servindo: veredito **`evento-nao-vencido`**, e a linha da régua manda **esperar, porque reacionar não antecipa**. A revisão entrou às **13h40:35Z**, seis minutos antes do teto de `ultimo + 30 min` (13h47Z), que é exatamente a ressalva daquela seção: o WordPress reagenda a partir do horário **agendado**, não do em que rodou.
+
+**O log foi lido linha por linha e para cima (20.4 e 20.8):** a linha mais nova da janela de 15 **é** a de fecho — `revisão 206: 9 aplicado(s), 6 aguardando desembarque` —, logo nada rolou para fora e a leitura é **completa**, não só verde. As **9** linhas de item do grupo da 206 disseram **`ok`** as nove, e `linhas de item − aplicado(s) = 0` pela **20.10**.
+
+A conta do leitor foi refeita **no HTML servido**, com quebra de cache:
+
+| URL | a frase no ar | a conta na frase | a tela diz |
+|---|---|---|---|
+| `/veiculos/patinete-eletrico/` | *"11 desses 49 anúncios repetem um título que outra loja anuncia pelo mesmo preço: são 4 títulos em mais de uma loja, o maior deles em 4 lojas diferentes — descontada a repetição, a faixa sai de 42 títulos diferentes."* | `49 − 11 + 4 = 42` | **42** · fecha |
+| `/veiculos/bicicleta-eletrica/` | *"13 desses 33 anúncios repetem um título... são 6 títulos em mais de uma loja, o maior deles em 3 lojas diferentes — ... 26 títulos diferentes."* | `33 − 13 + 6 = 26` | **26** · fecha |
+
+E as duas formas antigas têm **ZERO ocorrência** nas duas páginas: `deles servem o mesmo título` e `igual ao menor preço`.
+
+**Bancada:** 80 portões sem rede e **90 com rede, 0 falha, APROVADO** — os mesmos totais da passada anterior, que é a prova aritmética de que nenhum arquivo de portão nasceu (31.2). A **32.5 não precisou de remedição**: nenhum snippet mudou nesta passada, só dado e a ferramenta que o gera.
+
+### UMA CORREÇÃO DA MINHA PRÓPRIA MENSAGEM DE COMMIT, PORQUE ELA É DA FAMÍLIA QUE ESTA ILHA PERSEGUE
+
+O commit do conserto (`15695d7`, 13h30Z) termina em *"Reserva RENOVADA pela 1.1 no mesmo commit: o bloco passou de 40 minutos"*. **Não tinha passado:** a reserva é de 13h17Z e o commit é de 13h30Z — **treze** minutos. A renovação da 1.1 só era devida depois das 13h57Z, e aconteceu neste fecho. É o mesmo defeito que a passada das 10h21Z pagou neste mesmo campo, quando gravou `11:05Z` à frente do relógio: **eu supus a duração do bloco em vez de ler `date -u`.** A mensagem fica como está — histórico não se reescreve —, e a correção mora aqui.
+
+---
+
 ## 2026-12-09 10h21Z–10h5xZ — **A PRESTAÇÃO DE CONTAS DA PÁGINA SUBTRAÍA O ACUMULADO DA QUARENTENA DAS OFERTAS LIDAS *HOJE*, E A CONTA QUE O LEITOR FAZ DE CABEÇA ERRAVA POR DOIS — COM OS DOIS NÚMEROS NO BANCO, COM NOME PRÓPRIO, E O AVISO ESCRITO AO LADO DO CERTO**
 
 **COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA.** A fila foi relida **no dado** e segue vazia: os gatilhos que a destravam sem gesto humano são de calendário — **11/12** (scooter, pela 30.9), **14/12** (cadência) e **15/12** (releitura da loja) —, e nenhum venceu. A série da **34.1** era **ZERO**: a passada de 08/12 às 19h18Z entregou byte de tela (três botões de compra saíram da vitrine da F2, revisão 202), logo a **34.2 não se aplicava** e esta execução tinha de achar trabalho. **A pergunta foi a que a passada anterior pré-registrou neste arquivo:** *qual número desta ilha tem procedência, data e nome e ainda responde à pergunta errada?* O caso-limite que ela nomeou era `vendas_na_medicao`; ele **passou na auditoria**, e o número que não passou estava duas casas ao lado.
