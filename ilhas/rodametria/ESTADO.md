@@ -56,7 +56,14 @@ ultima_execucao: 2026-12-09T13:17Z   # A FRASE DE REPETICAO PUBLICAVA O
                          # O CASO-LIMITE PRE-REGISTRADO PASSOU NA AUDITORIA: `lojas: 30` e o
                          # grupo de titulo contam sobre as 49 QUE ENTRARAM, e "4 lojas
                          # diferentes" sao as 4 lojas dos 4 anuncios e nunca 4 ALEM da propria.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+executando_desde: 2026-12-09T16:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), com a hora LIDA de
+                         # `date -u` na mesma linha de comando que a grava, nunca digitada. Ilha
+                         # em FOCO pela 1.2 (`foco.md` nomeia a rodametria desde 27/10). Rede
+                         # conferida ANTES de reservar, pela 20.2, em tres passadas: home 200 e
+                         # /status 200 nas tres.
+                         # || HISTORICO DO CAMPO (o anterior fica porque e o registro do fecho de
+                         # 09/12 as 13h5xZ, pela 28.4):
+                         # LIMPO no fecho desta execucao (passo 7 da secao 1), as
                          # 13h5xZ. A reserva foi aberta as 13h17Z com a hora LIDA de `date -u`, e
                          # RENOVADA aqui pela 1.1 porque o bloco passou de 40 minutos — o
                          # vencimento era 13h57Z e nao 13h30Z.
