@@ -13112,3 +13112,102 @@ obrigatoria), nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecal
 fila executado, nenhum Sync acionado, nada publicado, nenhum `publicar: true`, nenhum site verificado,
 nenhuma conta criada, nenhuma reformatacao nem "melhoria" na saida do script — a saida entrou inteira, byte a
 byte, como o script a emitiu. Nenhum segredo e nenhum contato pessoal de terceiro escrito aqui.
+
+---
+
+## Disparo de 09/12/2026, 17h09–17h18 de Brasilia (20h09–20h18 UTC) — DESPACHO DA LEITURA SEMANAL DA SENTINELA: 14 arquivos nomeados nas quatro ilhas
+
+**Assunto conferido ANTES do `git fetch`:** Arquipelago — ilhas `rodametria`, `aquametria`, `robometria` e
+`clubedomosaico`, arquivos de `dados/`, `PROMPT.md` e `ESTADO.md`. Passou a trava. Nenhum assunto de outro
+projeto na instrucao.
+
+Parti do `main` real: `git fetch origin main && git checkout -B trabalho origin/main`, que entrou em
+`b61504c`. Os 14 arquivos vieram nomeados um a um, com ancora literal em cada um, e foram gravados byte a
+byte como a instrucao os trouxe. Antes de gravar conferi que cada ancora existia e era UNICA no arquivo —
+as duas de insercao (`aquametria/dados/indexacao.md` e `clubedomosaico/dados/indexacao.md`) deram 1
+ocorrencia cada, a de `PROMPT.md` deu 1, o separador de tabela de `consertos.md` deu 1, e as cinco linhas de
+cabecalho substituidas (`ultima_ronda` nas quatro ilhas e `primeira_indexacao` na rodametria) deram 1 cada.
+
+`git status --porcelain` depois de aplicar e antes do commit:
+
+```
+ M ilhas/aquametria/ESTADO.md
+ M ilhas/aquametria/dados/indexacao.md
+ M ilhas/aquametria/dados/posicoes.md
+ M ilhas/clubedomosaico/ESTADO.md
+ M ilhas/clubedomosaico/dados/indexacao.md
+ M ilhas/clubedomosaico/dados/posicoes.md
+ M ilhas/robometria/ESTADO.md
+ M ilhas/robometria/dados/indexacao.md
+ M ilhas/robometria/dados/posicoes.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+ M ilhas/rodametria/dados/indexacao.md
+ M ilhas/rodametria/dados/posicoes.md
+```
+
+`git diff --stat`:
+
+```
+ ilhas/aquametria/ESTADO.md              |  2 +-
+ ilhas/aquametria/dados/indexacao.md     |  1 +
+ ilhas/aquametria/dados/posicoes.md      | 50 ++++++++++++++++++++++++
+ ilhas/clubedomosaico/ESTADO.md          |  2 +-
+ ilhas/clubedomosaico/dados/indexacao.md |  1 +
+ ilhas/clubedomosaico/dados/posicoes.md  | 34 +++++++++++++++++
+ ilhas/robometria/ESTADO.md              |  2 +-
+ ilhas/robometria/dados/indexacao.md     |  1 +
+ ilhas/robometria/dados/posicoes.md      | 20 ++++++++++
+ ilhas/rodametria/ESTADO.md              |  4 +-
+ ilhas/rodametria/PROMPT.md              | 67 +++++++++++++++++++++++++++++++++
+ ilhas/rodametria/dados/consertos.md     |  2 +
+ ilhas/rodametria/dados/indexacao.md     |  1 +
+ ilhas/rodametria/dados/posicoes.md      | 26 +++++++++++++
+ 14 files changed, 208 insertions(+), 5 deletions(-)
+```
+
+**Hash do commit que foi ao `main`: `1b45430fcbe595e72bf5b0633dbdd0500f2a2813`** (`1b45430`), empurrado com
+`git push origin HEAD:main` de primeira, sem recusa, sem rebase e sem force. Confirmado com
+`git fetch origin main && git log -1 origin/main`, que mostrou este mesmo hash e este mesmo assunto:
+`Leitura semanal da Sentinela — 2026-12-09 (indexacao, posicoes, despacho rodametria, teste de vida da
+quarentena, ultima_ronda das 4 ilhas)`. O `main` saiu de `b61504c` para `1b45430`.
+
+**A contagem do que mudou, conferida relendo os arquivos DEPOIS de gravar (e nao pelo que eu achei que
+escrevi):** 14 arquivos, 208 linhas acrescentadas e 5 apagadas. As 5 apagadas sao exatamente as 5 linhas de
+cabecalho que a instrucao mandou SUBSTITUIR — `ultima_ronda` nas quatro ilhas e `primeira_indexacao` na
+rodametria —, uma apagada por uma escrita no mesmo lugar. Por arquivo:
+
+```
+ilhas/rodametria/dados/indexacao.md       +1   (linha nova no FIM, depois da ERRATA de 02/12)
+ilhas/rodametria/dados/posicoes.md       +26   (bloco novo no FIM, precedido de linha em branco)
+ilhas/aquametria/dados/indexacao.md       +1   (inserida logo APOS a ancora de 02/12, na linha 19)
+ilhas/aquametria/dados/posicoes.md       +50   (bloco novo no FIM)
+ilhas/robometria/dados/indexacao.md       +1   (linha nova no FIM)
+ilhas/robometria/dados/posicoes.md       +20   (bloco novo no FIM)
+ilhas/clubedomosaico/dados/indexacao.md   +1   (inserida logo APOS a ancora de 02/12, na linha 19)
+ilhas/clubedomosaico/dados/posicoes.md   +34   (bloco novo no FIM)
+ilhas/rodametria/dados/consertos.md       +2   (as duas linhas do teste de vida, logo APOS o separador
+                                               da tabela na linha 6, antes da linha de 2026-12-09 "ZERO
+                                               consertos")
+ilhas/rodametria/PROMPT.md               +67   (despacho de 5 itens inserido ANTES do despacho da ronda
+                                               diaria tecnica, que era a linha 68, seguido de linha em
+                                               branco, --- e linha em branco)
+ilhas/rodametria/ESTADO.md            +2  -2   (ultima_ronda e primeira_indexacao, linhas 23 e 24)
+ilhas/aquametria/ESTADO.md            +1  -1   (ultima_ronda, linha 81)
+ilhas/robometria/ESTADO.md            +1  -1   (ultima_ronda, linha 9)
+ilhas/clubedomosaico/ESTADO.md        +1  -1   (ultima_ronda, linha 141)
+--------------------------------------------------
+                                       208  -5   em 14 arquivos
+```
+
+**Nenhum passo falhou neste disparo.** Nenhuma ancora faltou, nenhuma apareceu duas vezes, o push nao foi
+recusado e nao houve PR a abrir.
+
+**O que NAO foi tocado:** nenhum arquivo fora dos 14 nomeados (mais este log, que e a excecao obrigatoria),
+nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabecalho de estado que a instrucao nao mandou
+tocar, nenhum bloco de fila executado, nenhum Sync acionado, nada publicado, nenhum `publicar: true`,
+nenhum site verificado, nenhuma conta criada. Nao reformatei, nao "melhorei", nao corrigi nada que me
+pareceu estranho e nao acrescentei uma linha que nao estivesse na instrucao. Nao li o `ARQUIPELAGO.md` para
+decidir nada — a decisao veio na instrucao. Nenhum segredo e nenhum contato pessoal de terceiro escrito
+aqui, e a instrucao nao trazia nenhum.
