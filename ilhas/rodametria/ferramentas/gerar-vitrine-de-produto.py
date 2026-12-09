@@ -382,7 +382,7 @@ def frase_da_carga(n, declaram, menor, maior):
 # e quem le sabe que a mediana e igual ao piso porque o mercado publica um preco
 # so. Numero que ninguem explica e numero que engana sem mentir.
 def contagem_do_mesmo_preco(servem, mediana):
-    """(lojas, no_preco_da_mediana, maior_grupo_de_titulo, lojas_desse_grupo).
+    """Um dicionario com SETE fatos, porque nenhum deles responde pelo outro.
 
     O grupo de titulo e a chave do COLETOR (`chave_de_oferta_da_loja`, que tira
     a cabeca de campanha do titulo) MAIS o preco identico ao centavo, e ele so
@@ -395,46 +395,120 @@ def contagem_do_mesmo_preco(servem, mediana):
     letra e preco IGUAL ao centavo e um fato publicado pelas lojas, nao um
     julgamento nosso sobre qual produto e qual. Ela nao tira ninguem da tela:
     declara.
+
+    O RECORTE, CONSERTADO EM 09/12/2026 — ATE HOJE ESTA FUNCAO DEVOLVIA SO O
+    MAIOR GRUPO, E A TELA PUBLICAVA ESSE NUMERO COMO SE FOSSE O TOTAL.
+    `maior_grupo_de_titulo` responde "qual e o maior bolo de anuncios iguais";
+    `anuncios_em_titulo_repetido` responde "quantos dos N nao sao observacao
+    independente", que e a pergunta que o paragrafo faz ao leitor quando diz
+    "sobre os N anuncios de M lojas que a gente conferiu". As duas eram o MESMO
+    campo, e o menor dos dois ia a tela. Medido no ar em
+    `/veiculos/bicicleta-eletrica/`: a pagina servia *"3 deles servem o mesmo
+    titulo, em 3 lojas diferentes"* e o banco do mesmo dia tem SEIS titulos
+    repetidos cobrindo TREZE dos 33 anuncios.
+
+    A LOJA E CONTADA PELO `shop_id` E NUNCA PELO NOME, pela mesma razao que a
+    repeticao da propria loja e medida por `shop_id` em
+    `marcar_repeticao_da_loja`: nome de loja e aparencia, `shop_id` e
+    identidade. Dois vendedores diferentes podem publicar o mesmo nome de
+    vitrine, e nesse dia o nome subcontaria as lojas numa frase que afirma
+    concentracao de mercado. Em 09/12/2026 as duas reguas davam o MESMO numero
+    nas tres consultas do banco (30, 15 e 1), entao esta troca nao move um byte
+    de tela hoje — ela move no dia em que mover, que e o dia em que o nome
+    mentiria sozinho.
     """
-    lojas = len({(a.get('loja') or '').strip() for a in servem})
+    def _loja(a):
+        return a.get('shop_id')
+
+    lojas = len({_loja(a) for a in servem})
 
     no_preco = sum(1 for a in servem if a.get('preco') == mediana)
 
     grupos = {}
+    sem_chave = 0
     for a in servem:
         chave = (rel.chave_de_oferta_da_loja(a.get('titulo')), a.get('preco'))
         if not chave[0] or chave[1] is None:
+            sem_chave += 1
             continue
         grupos.setdefault(chave, []).append(a)
 
+    # OS GRUPOS QUE CONTAM, apurados UMA vez e lidos por todos os numeros daqui
+    # (20.7): grupo de dois ou mais, em duas ou mais lojas.
+    repetidos = [g for g in grupos.values()
+                 if len(g) > 1 and len({_loja(a) for a in g}) > 1]
+
     maior, lojas_do_maior = 1, 1
-    for grupo in grupos.values():
-        lojas_do_grupo = {(a.get('loja') or '').strip() for a in grupo}
-        if len(grupo) > maior and len(lojas_do_grupo) > 1:
-            maior, lojas_do_maior = len(grupo), len(lojas_do_grupo)
+    for grupo in repetidos:
+        if len(grupo) > maior:
+            maior, lojas_do_maior = len(grupo), len({_loja(a) for a in grupo})
 
-    return lojas, no_preco, maior, lojas_do_maior
+    em_repetido = sum(len(g) for g in repetidos)
+
+    return {
+        'lojas': lojas,
+        'no_preco_da_mediana': no_preco,
+        'maior_grupo_de_titulo': maior,
+        'lojas_do_maior_grupo': lojas_do_maior,
+        # QUANTOS DOS `n` ESTAO DENTRO DE ALGUM GRUPO REPETIDO. E o numero que
+        # faz a conta do leitor fechar, e ele NAO e `maior_grupo_de_titulo`.
+        'anuncios_em_titulo_repetido': em_repetido,
+        'titulos_repetidos': len(repetidos),
+        # DESCONTADA A REPETICAO: cada grupo de k anuncios vale UM titulo, logo
+        # o excesso e (em_repetido - titulos_repetidos). Anuncio sem chave de
+        # titulo conta como titulo proprio, porque nao ha com que o casar.
+        'titulos_distintos': len(servem) - (em_repetido - len(repetidos)),
+        'sem_chave_de_titulo': sem_chave,
+    }
 
 
-def frase_do_mesmo_preco(n, lojas, no_preco, preco_txt, mesmo_titulo, lojas_do_titulo):
-    """A frase que explica a mediana colada no piso. Forma muda com o mundo.
+def frase_do_mesmo_preco(n, c, preco_txt, mediana_e_o_menor):
+    """A frase que explica a mediana colada no piso e a repeticao entre lojas.
 
-    `no_preco` e quantos dos `n` anuncios custam exatamente `preco_txt` (o preco
-    da mediana). `mesmo_titulo` e o maior grupo de anuncios que servem o MESMO
-    titulo — depois de tirada a cabeca de campanha, pela mesma chave do coletor —
-    ao MESMO preco, em `lojas_do_titulo` lojas diferentes.
+    `c` e o dicionario de `contagem_do_mesmo_preco`. A forma muda com o mundo, e
+    os dois ramos CALAM sozinhos: sem preco repetido nao ha mediana a explicar, e
+    sem titulo repetido nao ha repeticao a declarar.
+
+    O PRONOME SAIU EM 09/12/2026. A forma antiga comecava com *"3 deles"* e,
+    quando o ramo do preco calava, esse `deles` chegava a tela como primeira
+    palavra da frase, apontando para fora dela — para `os N anuncios de M lojas`
+    do paragrafo anterior, se o leitor fizesse a ligacao, ou para as lojas, que e
+    a outra leitura possivel. Agora cada ramo nomeia o que conta dentro de si.
+
+    E A SEGUNDA AFIRMACAO DESTA FRASE NUNCA FOI MEDIDA: *"A mediana e igual ao
+    menor preco"* era texto fixo do ramo, e ela e FALSA quando a maioria se
+    concentra num preco que nao e o piso da faixa. Nao estava no ar em 09/12
+    (nenhuma das duas paginas dispara este ramo hoje), e passa a depender de
+    `mediana_e_o_menor`, que o chamador mede comparando os dois numeros.
     """
     pedacos = []
     # O RAMO QUE CALA: sem preco repetido a frase nao tem o que explicar, e
-    # inventar uma seria prosa sobre o nada. A pagina do patinete de hoje cai
-    # aqui (14 anuncios, 13 precos distintos).
-    if no_preco >= 2 and no_preco * 2 > n:
-        pedacos.append('A mediana é igual ao menor preço porque %d dos %d anúncios '
-                       'custam exatamente %s' % (no_preco, n, preco_txt))
+    # inventar uma seria prosa sobre o nada.
+    if c['no_preco_da_mediana'] >= 2 and c['no_preco_da_mediana'] * 2 > n:
+        if mediana_e_o_menor:
+            pedacos.append('A mediana é igual ao menor preço porque %d dos %d '
+                           'anúncios custam exatamente %s'
+                           % (c['no_preco_da_mediana'], n, preco_txt))
+        else:
+            pedacos.append('%d dos %d anúncios custam exatamente %s, que é a '
+                           'mediana' % (c['no_preco_da_mediana'], n, preco_txt))
 
-    if mesmo_titulo >= 2:
-        pedacos.append('%d deles servem o mesmo título, em %d lojas diferentes'
-                       % (mesmo_titulo, lojas_do_titulo))
+    # O RAMO DA REPETICAO. Ele publica o TOTAL, e o maior grupo entra como
+    # detalhe nomeado — nunca mais sozinho, fazendo as vezes do total.
+    if c['titulos_repetidos'] == 1:
+        pedacos.append('%d desses %d anúncios são o mesmo título, em %d lojas '
+                       'diferentes e pelo mesmo preço — descontada a repetição, '
+                       'a faixa sai de %d títulos diferentes'
+                       % (c['anuncios_em_titulo_repetido'], n,
+                          c['lojas_do_maior_grupo'], c['titulos_distintos']))
+    elif c['titulos_repetidos'] >= 2:
+        pedacos.append('%d desses %d anúncios repetem um título que outra loja '
+                       'anuncia pelo mesmo preço: são %d títulos em mais de uma '
+                       'loja, o maior deles em %d lojas diferentes — descontada '
+                       'a repetição, a faixa sai de %d títulos diferentes'
+                       % (c['anuncios_em_titulo_repetido'], n,
+                          c['titulos_repetidos'], c['lojas_do_maior_grupo'],
+                          c['titulos_distintos']))
 
     if not pedacos:
         return ''
@@ -442,22 +516,71 @@ def frase_do_mesmo_preco(n, lojas, no_preco, preco_txt, mesmo_titulo, lojas_do_t
     return '%s.' % ', e '.join(pedacos) if len(pedacos) == 2 else '%s.' % pedacos[0]
 
 
+def _mundo_do_mesmo_preco(no_preco, maior, lojas_do_maior, em_repetido,
+                          titulos_repetidos, titulos_distintos, lojas=0):
+    """Monta o dicionario de contagem de um mundo de teste, sem banco nenhum."""
+    return {
+        'lojas': lojas,
+        'no_preco_da_mediana': no_preco,
+        'maior_grupo_de_titulo': maior,
+        'lojas_do_maior_grupo': lojas_do_maior,
+        'anuncios_em_titulo_repetido': em_repetido,
+        'titulos_repetidos': titulos_repetidos,
+        'titulos_distintos': titulos_distintos,
+        'sem_chave_de_titulo': 0,
+    }
+
+
 MUNDOS_DO_MESMO_PRECO = (
-    # (n, lojas, no_preco, preco_txt, mesmo_titulo, lojas_do_titulo, pedaco exigido)
-    # O MUNDO MEDIDO HOJE na bicicleta, e ele e a razao desta frase existir.
-    (7, 7, 6, 'R$ 2.299,99', 3, 3, 'porque 6 dos 7 anúncios custam exatamente'),
-    (7, 7, 6, 'R$ 2.299,99', 3, 3, '3 deles servem o mesmo título, em 3 lojas'),
-    # O MUNDO DO PATINETE DE HOJE: preco repetido DUAS vezes em 14 nao arrasta a
-    # mediana e nao engana ninguem — a frase CALA. Dizer todo numero que se conta
-    # vira ruido na pagina sa, e ruido e o que faz leitor parar de ler numero.
-    (14, 14, 2, 'R$ 1.369,55', 1, 1, ''),
-    # SO A METADE DO TITULO: preco minoritario, titulo repetido entre lojas. Ela
-    # sai sozinha porque titulo identico em duas lojas e informacao para quem
-    # compara, em qualquer proporcao de preco.
-    (10, 10, 2, 'R$ 1.000,00', 2, 2, 'servem o mesmo título, em 2 lojas'),
-    # O MUNDO LIMPO: nada repetido, frase VAZIA. Ramo que cala e ramo, e sem
-    # mundo para ele a funcao passaria a afirmar repeticao onde nao ha.
-    (5, 5, 1, 'R$ 1.000,00', 1, 1, ''),
+    # (n, contagem, preco_txt, mediana_e_o_menor, pedaco exigido, pedaco proibido)
+    #
+    # MUNDO 1 — O PARAGRAFO QUE ESTAVA NO AR EM 09/12/2026 em
+    # `/veiculos/patinete-eletrico/`, revisao 205, COBRADO: 4 era o maior grupo e
+    # 11 dos 49 estavam dentro de algum grupo repetido. A frase antiga publicava
+    # o 4.
+    (49, _mundo_do_mesmo_preco(1, 4, 4, 11, 4, 42), 'R$ 2.178,00', False,
+     '11 desses 49 anúncios repetem um título', 'deles servem o mesmo título'),
+    (49, _mundo_do_mesmo_preco(1, 4, 4, 11, 4, 42), 'R$ 2.178,00', False,
+     'são 4 títulos em mais de uma loja, o maior deles em 4 lojas diferentes', ''),
+    (49, _mundo_do_mesmo_preco(1, 4, 4, 11, 4, 42), 'R$ 2.178,00', False,
+     'a faixa sai de 42 títulos diferentes', ''),
+    #
+    # MUNDO 2 — A OUTRA PAGINA NO AR NO MESMO DIA, `/veiculos/bicicleta-eletrica/`,
+    # e e a pior das duas: a tela dizia 3 e o banco tem 13 de 33 em SEIS titulos.
+    (33, _mundo_do_mesmo_preco(4, 3, 3, 13, 6, 26), 'R$ 2.299,99', False,
+     '13 desses 33 anúncios repetem um título', '3 deles'),
+    (33, _mundo_do_mesmo_preco(4, 3, 3, 13, 6, 26), 'R$ 2.299,99', False,
+     'são 6 títulos em mais de uma loja', ''),
+    #
+    # MUNDO 3 — O MUNDO DE 18/11/2026 na bicicleta, que e a razao desta frase
+    # existir: SEIS dos sete no preco da mediana, e ela era o piso da faixa.
+    (7, _mundo_do_mesmo_preco(6, 3, 3, 3, 1, 5), 'R$ 2.299,99', True,
+     'A mediana é igual ao menor preço porque 6 dos 7 anúncios custam exatamente', ''),
+    (7, _mundo_do_mesmo_preco(6, 3, 3, 3, 1, 5), 'R$ 2.299,99', True,
+     '3 desses 7 anúncios são o mesmo título, em 3 lojas diferentes', ''),
+    #
+    # MUNDO 4 — A AFIRMACAO QUE NUNCA FOI MEDIDA: maioria concentrada num preco
+    # que NAO e o piso. A frase nao pode dizer que a mediana e o menor preco.
+    (7, _mundo_do_mesmo_preco(6, 1, 1, 0, 0, 7), 'R$ 2.299,99', False,
+     '6 dos 7 anúncios custam exatamente R$ 2.299,99, que é a mediana',
+     'igual ao menor preço'),
+    #
+    # MUNDO 5 — O MUNDO LIMPO: nada repetido e preco minoritario, frase VAZIA.
+    # Ramo que cala e ramo, e sem mundo para ele a funcao passaria a afirmar
+    # repeticao onde nao ha.
+    (5, _mundo_do_mesmo_preco(1, 1, 1, 0, 0, 5), 'R$ 1.000,00', True, '', ''),
+    #
+    # MUNDO 6 — SO A METADE DO TITULO: preco minoritario, UM titulo repetido em
+    # duas lojas. Ela sai sozinha porque titulo identico em duas lojas e
+    # informacao para quem compara, em qualquer proporcao de preco.
+    (10, _mundo_do_mesmo_preco(2, 2, 2, 2, 1, 9), 'R$ 1.000,00', True,
+     '2 desses 10 anúncios são o mesmo título, em 2 lojas diferentes', 'títulos em mais de uma'),
+    #
+    # MUNDO 7 — UM GRUPO DE DOIS E OUTRO DE DOIS: dois titulos, quatro anuncios,
+    # e o maior grupo (2) seria a metade do total. E o mundo em que a forma
+    # antiga errava por dois sem nenhum grupo grande para disfarcar.
+    (12, _mundo_do_mesmo_preco(1, 2, 2, 4, 2, 10), 'R$ 1.000,00', True,
+     '4 desses 12 anúncios repetem um título', ''),
 )
 
 
@@ -1131,15 +1254,29 @@ def montar(bloco, editorial_da_pagina):
                                                      par_so_v, par_so_ah),
             # ITEM 4 DO DESPACHO DE 18/11/2026 — A FRASE CONTA O QUE ELA CONTA.
             # `lojas` vai a tela porque "7 anuncios" e "7 lojas" sao dois fatos
-            # diferentes e a frase afirmava um so; as outras tres sao o que
-            # explica a mediana colada no piso. Ver `frase_do_mesmo_preco`.
-            'lojas': _mp[0],
-            'no_preco_da_mediana': _mp[1],
-            'mesmo_titulo_em_outras_lojas': _mp[2],
-            'lojas_do_mesmo_titulo': _mp[3],
+            # diferentes e a frase afirmava um so; as outras sao o que explica a
+            # mediana colada no piso e a repeticao entre lojas. Ver
+            # `frase_do_mesmo_preco`.
+            #
+            # OS TRES CAMPOS NOVOS DE 09/12/2026, e eles existem porque o campo
+            # que ia a tela respondia a pergunta errada: `maior_grupo_de_titulo`
+            # e o MAIOR BOLO de anuncios iguais e
+            # `anuncios_em_titulo_repetido` e QUANTOS DOS `n` nao sao observacao
+            # independente. A tela publicava o primeiro numa frase que o leitor
+            # soma como se fosse o segundo. O nome antigo era
+            # `mesmo_titulo_em_outras_lojas`, que nao dizia "maior" em lugar
+            # nenhum — e nome que nao diz o recorte e como a tela o perdeu.
+            'lojas': _mp['lojas'],
+            'no_preco_da_mediana': _mp['no_preco_da_mediana'],
+            'maior_grupo_de_titulo': _mp['maior_grupo_de_titulo'],
+            'lojas_do_maior_grupo': _mp['lojas_do_maior_grupo'],
+            'anuncios_em_titulo_repetido': _mp['anuncios_em_titulo_repetido'],
+            'titulos_repetidos': _mp['titulos_repetidos'],
+            'titulos_distintos': _mp['titulos_distintos'],
+            'sem_chave_de_titulo': _mp['sem_chave_de_titulo'],
             'frase_do_mesmo_preco': frase_do_mesmo_preco(
-                len(servem), _mp[0], _mp[1], real(statistics.median(precos)),
-                _mp[2], _mp[3]),
+                len(servem), _mp, real(statistics.median(precos)),
+                round(statistics.median(precos), 2) == precos[0]),
             'lidas': bloco['resumo']['ofertas_lidas'],
             'recusadas': bloco['resumo']['ofertas_recusadas'],
             'recusas_por_causa': recusas,
@@ -1507,29 +1644,68 @@ def conferir():
             falhas.append('frase_do_rotulo(%d,%d,%d) escreve "1" onde o portugues '
                           'pede "o unico": %r' % (n, decl_w, dizem, frase))
 
-    # OS MUNDOS DA FRASE DO MESMO PRECO (item 4 do despacho de 18/11/2026). O
-    # banco de hoje produz DOIS deles: a bicicleta, que e a razao da frase
-    # existir, e o silencio do patinete. Os outros dois sao fabricados — e o
-    # VAZIO e o mais importante, porque frase que nao sabe calar afirma
-    # repeticao onde nao ha.
-    for n, lojas, no_preco, preco_txt, mt, lmt, pedaco in MUNDOS_DO_MESMO_PRECO:
+    # OS MUNDOS DA FRASE DO MESMO PRECO (item 4 do despacho de 18/11/2026,
+    # recortado em 09/12/2026). O banco de hoje produz os DOIS primeiros — e os
+    # dois sao o paragrafo que estava no ar quando a frase publicava o maior
+    # grupo no lugar do total. Os outros sao fabricados, e o VAZIO e o mais
+    # importante, porque frase que nao sabe calar afirma repeticao onde nao ha.
+    for n, cont, preco_txt, med_menor, pedaco, proibido in MUNDOS_DO_MESMO_PRECO:
+        frase = frase_do_mesmo_preco(n, cont, preco_txt, med_menor)
         afirmacoes += 1
-        frase = frase_do_mesmo_preco(n, lojas, no_preco, preco_txt, mt, lmt)
         if pedaco not in frase:
-            falhas.append('frase_do_mesmo_preco(%s,%s,%s,%r,%s,%s) nao traz %r: %r'
-                          % (n, lojas, no_preco, preco_txt, mt, lmt, pedaco, frase))
+            falhas.append('frase_do_mesmo_preco(n=%s, %r, %r, %s) nao traz %r: %r'
+                          % (n, cont, preco_txt, med_menor, pedaco, frase))
+        afirmacoes += 1
+        # O PEDACO PROIBIDO E A FORMA ANTIGA, NOMEADA: mundo que a cobra e mundo
+        # que reprova o conserto se ele for desfeito.
+        if proibido and proibido in frase:
+            falhas.append('frase_do_mesmo_preco(n=%s, %r) traz a forma PROIBIDA '
+                          '%r: %r' % (n, cont, proibido, frase))
         afirmacoes += 1
         # O RAMO QUE CALA TEM DE CALAR: pedaco vazio e mundo que exige frase
         # vazia, e nao mundo que aceita qualquer frase.
         if pedaco == '' and frase != '':
-            falhas.append('frase_do_mesmo_preco(%s,%s,%s,%r,%s,%s) deveria CALAR e '
-                          'falou: %r' % (n, lojas, no_preco, preco_txt, mt, lmt, frase))
+            falhas.append('frase_do_mesmo_preco(n=%s, %r) deveria CALAR e falou: %r'
+                          % (n, cont, frase))
         afirmacoes += 1
         # NUMERO DIGITADO NAO ENTRA NA FRASE: se o preco nao vem do argumento, a
         # frase esta afirmando um preco que o banco nao mediu.
-        if frase and no_preco >= 2 and no_preco * 2 > n and preco_txt not in frase:
+        if frase and cont['no_preco_da_mediana'] >= 2 \
+                and cont['no_preco_da_mediana'] * 2 > n and preco_txt not in frase:
             falhas.append('frase_do_mesmo_preco nao imprime o preco que recebeu '
                           '(%r): %r' % (preco_txt, frase))
+        # A CONTA DO LEITOR, LIDA DA PROPRIA FRASE E NAO DOS CAMPOS QUE A
+        # ALIMENTAM — a licao de 09/12/2026 virada em regua: portao que conta nao
+        # e portao que le. `n - repetidos + titulos = distintos` e a subtracao que
+        # quem le faz de cabeca, e os quatro numeros sao colhidos do portugues.
+        if cont['titulos_repetidos'] >= 1:
+            afirmacoes += 1
+            lido = _re.search(r'(\d+) desses (\d+) anúncios', frase)
+            distintos = _re.search(r'faixa sai de (\d+) títulos diferentes', frase)
+            if not lido or not distintos:
+                falhas.append('frase_do_mesmo_preco(n=%s) tem repeticao a declarar '
+                              'e a frase nao publica os numeros da conta: %r'
+                              % (n, frase))
+            else:
+                rep, dito_n = int(lido.group(1)), int(lido.group(2))
+                afirmacoes += 1
+                if dito_n != n:
+                    falhas.append('frase_do_mesmo_preco(n=%s) diz "desses %s '
+                                  'anuncios": %r' % (n, dito_n, frase))
+                afirmacoes += 1
+                if dito_n - rep + cont['titulos_repetidos'] != int(distintos.group(1)):
+                    falhas.append('a conta da frase NAO FECHA: %s - %s + %s != %s '
+                                  'em %r' % (dito_n, rep, cont['titulos_repetidos'],
+                                             distintos.group(1), frase))
+            afirmacoes += 1
+            # O TOTAL NUNCA E MENOR QUE O MAIOR GRUPO, e e esta desigualdade que
+            # o defeito de 09/12 violava: a tela publicava o maior grupo na casa
+            # do total, logo os dois numeros eram o mesmo.
+            if cont['anuncios_em_titulo_repetido'] < cont['maior_grupo_de_titulo']:
+                falhas.append('contagem incoerente: %s anuncios em titulo repetido '
+                              'e maior grupo de %s'
+                              % (cont['anuncios_em_titulo_repetido'],
+                                 cont['maior_grupo_de_titulo']))
 
     # O `alt` DA FOTO DIZ A CLASSE DO VEICULO DAQUELA PAGINA (item 1 do despacho
     # de 18/11/2026). Tres afirmacoes, separadas porque o conserto de cada uma e
@@ -1583,26 +1759,39 @@ def conferir():
         bloco = next((b for b in ler(ANUNCIOS)['consultas'] if b['id'] == g['id']), None)
         if bloco is None:
             continue
+        # A POPULACAO E A MESMA DA TELA, INCLUSIVE O `url_afiliado` (09/12/2026):
+        # ela estava sem essa exigencia aqui e com ela no gerador, e regua que
+        # mede outra populacao reprova a pagina sa no dia em que um anuncio
+        # perder o link. Hoje os dois numeros batem nas tres consultas.
         ad = [a for a in bloco['anuncios']
-              if _coletor().entra_na_pagina(a) and a.get('preco') is not None]
+              if _coletor().entra_na_pagina(a) and a.get('url_afiliado')
+              and a.get('preco') is not None]
         mediana_num = round(statistics.median(sorted(a['preco'] for a in ad)), 2)
 
+        # A LOJA E O `shop_id`, igual ao gerador e igual a irma de 16/11: nome de
+        # vitrine e aparencia, e dois vendedores podem publicar o mesmo nome.
         lojas_vistas, grupos = set(), {}
         for a in ad:
-            lojas_vistas.add((a.get('loja') or '').strip())
+            lojas_vistas.add(a.get('shop_id'))
             ch = (rel.chave_de_oferta_da_loja(a.get('titulo')), a.get('preco'))
             if ch[0] and ch[1] is not None:
-                grupos.setdefault(ch, set()).add((a.get('loja') or '').strip())
-                grupos[ch].add((a.get('loja') or '').strip())
+                grupos.setdefault(ch, set()).add(a.get('shop_id'))
         quantos = {}
         for a in ad:
             ch = (rel.chave_de_oferta_da_loja(a.get('titulo')), a.get('preco'))
             if ch[0] and ch[1] is not None:
                 quantos[ch] = quantos.get(ch, 0) + 1
         maior_mt, maior_lojas = 1, 1
+        # E AS DUAS CONTAGENS QUE A PRIMEIRA VERSAO DESTA REGUA NAO FAZIA, e e
+        # por isso que ela ficou VERDE as 80 passadas em que a tela publicava o
+        # maior grupo como total: ela media exatamente o campo errado.
+        em_repetido, titulos_rep = 0, 0
         for ch, n_ad in quantos.items():
-            if n_ad > maior_mt and len(grupos[ch]) > 1:
-                maior_mt, maior_lojas = n_ad, len(grupos[ch])
+            if n_ad > 1 and len(grupos[ch]) > 1:
+                em_repetido += n_ad
+                titulos_rep += 1
+                if n_ad > maior_mt:
+                    maior_mt, maior_lojas = n_ad, len(grupos[ch])
 
         afirmacoes += 1
         if g['numeros']['lojas'] != len(lojas_vistas):
@@ -1615,22 +1804,48 @@ def conferir():
                           'conta %s' % (g['id'], g['numeros']['no_preco_da_mediana'],
                                         no_preco))
         afirmacoes += 1
-        if (g['numeros']['mesmo_titulo_em_outras_lojas'],
-                g['numeros']['lojas_do_mesmo_titulo']) != (maior_mt, maior_lojas):
-            falhas.append('%s: o grupo de titulo igual gravado %r e a segunda regua '
+        if (g['numeros']['maior_grupo_de_titulo'],
+                g['numeros']['lojas_do_maior_grupo']) != (maior_mt, maior_lojas):
+            falhas.append('%s: o maior grupo de titulo igual gravado %r e a segunda '
+                          'regua acha %r' % (g['id'],
+                                             (g['numeros']['maior_grupo_de_titulo'],
+                                              g['numeros']['lojas_do_maior_grupo']),
+                                             (maior_mt, maior_lojas)))
+        afirmacoes += 1
+        if (g['numeros']['anuncios_em_titulo_repetido'],
+                g['numeros']['titulos_repetidos']) != (em_repetido, titulos_rep):
+            falhas.append('%s: o TOTAL da repeticao gravado %r e a segunda regua '
                           'acha %r' % (g['id'],
-                                       (g['numeros']['mesmo_titulo_em_outras_lojas'],
-                                        g['numeros']['lojas_do_mesmo_titulo']),
-                                       (maior_mt, maior_lojas)))
+                                       (g['numeros']['anuncios_em_titulo_repetido'],
+                                        g['numeros']['titulos_repetidos']),
+                                       (em_repetido, titulos_rep)))
+        afirmacoes += 1
+        if g['numeros']['titulos_distintos'] != len(ad) - (em_repetido - titulos_rep):
+            falhas.append('%s: `titulos_distintos` gravado %s e a segunda regua '
+                          'acha %s' % (g['id'], g['numeros']['titulos_distintos'],
+                                       len(ad) - (em_repetido - titulos_rep)))
         # O GRUPO NUNCA E DE UMA LOJA SO: dentro de uma loja a repeticao ja sai
         # da pagina desde 16/11, e conta-la aqui seria a mesma oferta duas vezes.
         afirmacoes += 1
-        if g['numeros']['mesmo_titulo_em_outras_lojas'] > 1 and \
-                g['numeros']['lojas_do_mesmo_titulo'] < 2:
+        if g['numeros']['maior_grupo_de_titulo'] > 1 and \
+                g['numeros']['lojas_do_maior_grupo'] < 2:
             falhas.append('%s: grupo de titulo igual com %s anuncios e %s loja(s): '
                           'repeticao de UMA loja nao entra nesta contagem'
-                          % (g['id'], g['numeros']['mesmo_titulo_em_outras_lojas'],
-                             g['numeros']['lojas_do_mesmo_titulo']))
+                          % (g['id'], g['numeros']['maior_grupo_de_titulo'],
+                             g['numeros']['lojas_do_maior_grupo']))
+        # E O NUMERO QUE A TELA PUBLICA E O TOTAL, NUNCA O MAIOR GRUPO: esta
+        # afirmacao e a que acusa o defeito de 09/12/2026 por URL. Quando ha mais
+        # de um titulo repetido, os dois numeros DIVERGEM, e a frase tem de
+        # carregar o maior dos dois.
+        afirmacoes += 1
+        if g['numeros']['titulos_repetidos'] >= 1 and \
+                str(g['numeros']['anuncios_em_titulo_repetido']) not in \
+                (g['numeros']['frase_do_mesmo_preco'] or ''):
+            falhas.append('%s: a frase de tela nao publica o TOTAL da repeticao '
+                          '(%s de %s): %r'
+                          % (g['id'], g['numeros']['anuncios_em_titulo_repetido'],
+                             g['numeros']['n'],
+                             g['numeros']['frase_do_mesmo_preco']))
 
     # OS CINCO MUNDOS DA FRASE DA CARGA, e o banco de hoje produz DOIS deles (o
     # vazio na bicicleta e a faixa no patinete). Os outros tres sao fabricados
