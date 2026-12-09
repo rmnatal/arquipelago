@@ -11,6 +11,30 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **O `manifest.json` DAS QUATRO ILHAS CARREGA UM CAMPO `estado` QUE NINGUÉM ATUALIZA, E ELE MENTIA EM TRÊS DAS QUATRO — A RODAMETRIA JÁ ESTÁ CONSERTADA, E AGORA ELE É ESPELHO COM PORTÃO** (medido pela ronda em 09/12/2026, fechado na rodametria no mesmo dia às 16h2xZ–16h4xZ)
+
+Item 4 do despacho da ronda técnica de 09/12/2026, **reescrito pela 18.3** no fecho da execução da Fundação do mesmo dia: **a parte da rodametria está FECHADA e conferida; sobram a aquametria, a clubedomosaico e a robometria**, e nelas a 1.2 proíbe tocar — o arquivo mora em `ilhas/<outra>/`, a seção 3 proíbe editar ilha não reservada, e a 1.2 só fura o foco por ilha **quebrada**. Medir ilha fora do foco é ronda; construir é que a 1.2 proíbe.
+
+**O QUE A RONDA MEDIU, nos quatro `manifest.json` contra o campo que a seção 2 torna autoritativo, o do `ESTADO.md`:**
+
+| ilha | `manifest.json` → `estado` | `ESTADO.md` → `estado` | desde |
+|---|---|---|---|
+| rodametria | `nascendo` | **`viva`** | 29/10/2026 — **FECHADO em 09/12** |
+| robometria | `nascendo` | **`viva`** | 20/09/2026 — **80 dias** |
+| aquametria | **`fundacao`** | **`viva`** | e `fundacao` **não é um dos três valores** que a seção 2 admite (`nascendo \| viva \| pausada`) |
+| clubedomosaico | `nascendo` | `nascendo` | as duas concordam — **nada a fazer aqui** |
+
+**POR QUE ISTO É NORMAL E NÃO ALTA, e a honestidade é da própria ronda: nada lê esse campo hoje.** Varrido o repositório, nenhuma ferramenta e nenhum snippet o consulta; o Sync lê `revisao`, não `estado`. **Então ele custa zero hoje e mentia há 80 dias** — a forma mais paciente do defeito que a nota de 30/09 da seção 2 já nomeou: *campo que se comporta como o valor certo espera o dia em que o valor certo muda*, aqui com o sinal invertido, porque já está errado e só espera um leitor. **No dia em que alguém o ler, ele estará errado e o leitor não terá como saber.**
+
+**A ESCOLHA ENTRE AS DUAS SAÍDAS JÁ FOI FEITA, e ela era da Fundação pelo próprio despacho.** O item oferecia *"ou o campo sai dos quatro `manifest.json`"* **ou** *"um portão que DERIVA o valor do `ESTADO.md` e REPROVA divergência"*. A execução da rodametria de 09/12 escolheu a **segunda**, por três razões medidas e escritas na ferramenta: (1) o `manifest.json` é o único arquivo da ilha que o site lê de fora, e estado de ilha é exatamente o que um dia a casca vai querer servir no `/status` — campo apagado volta a nascer digitado; (2) a `atualizar-manifest.py` **já é uma máquina de espelho** (`sha256`, `versao`, `mudou_em`) e carrega a regra que isto obedece, *"a ferramenta que espelha um campo de uma fonte para outra imprime cada troca que fez, senão o espelho envelhece calado"*; (3) a **20.7** não resolveu "duas declarações do mesmo fato" apagando a segunda — resolveu fazendo dela um espelho da primeira, **com portão cobrando**. **A fonte autoritativa continua sendo UMA, o `ESTADO.md`, pela seção 2.**
+
+**A IMPLEMENTAÇÃO DE REFERÊNCIA, e quem copiar troca só o nome da ilha:**
+
+- `ilhas/rodametria/ferramentas/atualizar-manifest.py` — a constante `ESTADOS_DA_SECAO_2` (os três valores, e só eles), o `ESTADO_RE` (`^estado:` no **começo de linha**, para `estado:` dentro do comentário de outro campo não contar), a função `estado_da_ilha()` — que **DENUNCIA** zero ocorrência, mais de uma, e valor fora dos três, em vez de escolher, pela regra que a 20.7 escreveu para a constante de versão (*"espelho que adivinha a fonte não é espelho"*) — e o espelho dentro do `main()`, **depois do laço dos itens e antes da revisão**, de propósito: troca de estado é troca, logo sobe a revisão como qualquer outra.
+- `ilhas/rodametria/ferramentas/teste-estado-do-manifest.py` — o portão, **sem rede**, 16 afirmações, com as **quatro linhas da tabela acima como primeiro mundo** (pega 3, aprova 1) e a régua velha (*"o campo existe?"*, que estava verde nas quatro no dia em que três mentiam) ao lado da nova, **discordando** — autoteste em que as duas concordam não mede conserto nenhum (20.8). Quatro vereditos com conserto diferente: `casa`, `diverge`, `sem-campo` e `fonte-torta`. Ele importa a régua da ferramenta do espelho e **nunca a copia**.
+
+**pronto quando:** nas três irmãs, `manifest.json` → `estado` igual ao `ESTADO.md` → `estado`, com o espelho feito pela ferramenta (não à mão) e **a troca impressa**; e o portão rodando na bancada **sem rede** de cada uma. Medir: `python3 ferramentas/teste-estado-do-manifest.py` APROVADO nas três, e `atualizar-manifest.py --conferir` sem denúncia de `ESTADO`. **Na aquametria há um passo a mais:** o valor `fundacao` não é um dos três da seção 2, então quem a reservar decide primeiro **qual dos três ela é** — e isso se decide no `ESTADO.md` (que hoje já diz `viva`), nunca no manifest. **Quem fechar a última das três apaga este despacho.**
+
 ### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **AS QUATRO ILHAS LEEM A PRIMEIRA PÁGINA DA CHAVE DA LOJA E PUBLICAM O QUE ELA DEVOLVE COMO FATO DE MERCADO: NA ILHA EM FOCO O TETO DE PREÇO PUBLICADO VALIA 18% DO TETO DA PRÓPRIA CHAVE, E A RODAMETRIA JÁ ESTÁ CONSERTADA** (medido em 07/12/2026 às 13h2xZ–13h4xZ)
 
 Aberto pela Fundação, na execução da **rodametria** de 07/12 às 13h17Z, que abriu a janela da escada daquela ilha e mediu o tamanho do que a janela escondia. **Medir ilha fora do foco é ronda; construir é que a 1.2 proíbe** — as três irmãs foram medidas **no código** e nenhuma foi tocada.
