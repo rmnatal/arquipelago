@@ -1150,6 +1150,25 @@ def montar(bloco, editorial_da_pagina):
             # ofertas a busca devolveu e quantas ficaram de fora — sem este
             # numero a conta nao fecha para quem a soma, e conta que nao fecha
             # na tela e pior que conta ausente.
+            # O NUMERO QUE FECHA A SOMA E O `nesta_coleta`, E NAO O ACUMULADO —
+            # consertado em 09/12/2026, com o defeito medido no ar em
+            # `/veiculos/patinete-eletrico/`: a tela servia *"Outras 3 sairam da
+            # lista depois dessa leitura"* contra `ofertas_aposentadas_nesta_coleta:
+            # 1`, e a subtracao do leitor dava 60 - 9 - 3 - 1 = 47 contra as 49
+            # linhas da tabela. Aposentado de coleta VELHA que a loja nao devolveu
+            # nesta leitura nunca esteve dentro das `lidas` desta leitura, e o
+            # proprio coletor escreve isso ao lado do campo: *"e o numero que faz a
+            # soma da pagina fechar, e ele NAO e `ofertas_aposentadas`"*. A conta
+            # certa ja era cobrada no BANCO por `aplicar-aposentadoria-de-anuncio.py
+            # --conferir` (`ofertas_lidas == anuncios + nesta_coleta`) — o campo
+            # errado era lido UM ANDAR ACIMA, na travessia para a tela. E a 20.7
+            # com o sinal de sempre: dois nomes para o mesmo fato, a regua em um dos
+            # dois. Os DOIS vao daqui, cada um com o nome da pergunta que responde.
+            'aposentadas_nesta_leitura': int(
+                bloco['resumo'].get('ofertas_aposentadas_nesta_coleta') or 0),
+            # O ACUMULADO, que e outra pergunta: quantos anuncios desta consulta
+            # estao em quarentena HOJE, de todas as coletas. Ele NAO se subtrai das
+            # `lidas` e a tela o diz em frase propria, com as causas da 25.11.
             'aposentadas': int(bloco['resumo'].get('ofertas_aposentadas') or 0),
             # QUANTAS FICARAM DE FORA PORQUE A PROPRIA LOJA AS REPETE
             # (16/11/2026). Mesma razao de `aposentadas` existir: `lidas` e

@@ -4,8 +4,8 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 202,
-  "atualizado_em": "2026-12-08",
+  "revisao": 205,
+  "atualizado_em": "2026-12-09",
   "estado": "nascendo",
   "desembarque": {
     "aprovado": true,
@@ -80,9 +80,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "27675c662c1463052a22d0d6fad45cae6380b67d77d9145e35ef807f1d799d7b",
-      "versao": "1.25.0",
-      "mudou_em": "2026-12-07",
+      "sha256": "9959474525ecb785b0a96547aa5cadd23f097086ce43dc4dc662225084f4b375",
+      "versao": "1.26.0",
+      "mudou_em": "2026-12-09",
       "renderiza": [
         "veiculos",
         "patinete-eletrico",
@@ -186,8 +186,8 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "564a7b51b6b7a7d0cde9449bcf071368eec8c8ecb945ef9d5805230564d66580",
-      "mudou_em": "2026-12-08",
+      "sha256": "41afbb924197c7ca940fde4971f572e74a1c1d349cf0202926480f83389af227",
+      "mudou_em": "2026-12-09",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
     {
@@ -249,8 +249,8 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "95da78d18b386e86591d664b7ad0eabc9ebf771baf38b1f35121104c1d1853ed",
-      "mudou_em": "2026-12-08",
+      "sha256": "776ceb6e7d9cfa17d867063a7b08222e94b814273d108da14ccfef8e15fa4104",
+      "mudou_em": "2026-12-09",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },
     {

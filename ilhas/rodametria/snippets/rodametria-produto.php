@@ -118,7 +118,7 @@
    do primeiro cartao comecava por `11.11`. A regra mora no coletor; o que muda
    aqui e a frase: sem ela a conta do leitor nao fecha com o tamanho da tabela. */
 if ( ! defined( 'RODAMETRIA_PRODUTO_VERSAO' ) ) {
-	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.25.0' );
+	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.26.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -1501,8 +1501,27 @@ if ( ! function_exists( 'rdm_produto_recusas_html' ) ) {
  */
 function rdm_produto_recusas_html( $pagina ) {
 	$n           = $pagina['vitrine']['numeros'];
-	$aposentadas = isset( $n['aposentadas'] ) ? (int) $n['aposentadas'] : 0;
+	/* DOIS NUMEROS, DUAS PERGUNTAS — e a tela servia o acumulado na frase do
+	   leitor, consertado em 09/12/2026 com o defeito medido no ar em
+	   `/veiculos/patinete-eletrico/`: ela dizia "Outras 3 sairam da lista depois
+	   dessa leitura" quando UMA das tres estava dentro das 60 lidas, e a
+	   subtracao que o leitor faz de cabeca dava 60 - 9 - 3 - 1 = 47 contra as 49
+	   linhas da tabela. `$nesta_leitura` e o unico que se subtrai das `lidas`:
+	   aposentado de coleta velha que a loja nao devolveu nesta leitura nunca
+	   esteve dentro dela. `$aposentadas` continua indo a tela, em frase propria,
+	   porque e a verdade da quarentena de HOJE e a 25.11 pede a causa em
+	   palavras — o que ele nao pode e entrar na conta das `lidas`. */
+	$aposentadas   = isset( $n['aposentadas'] ) ? (int) $n['aposentadas'] : 0;
+	$nesta_leitura = isset( $n['aposentadas_nesta_leitura'] )
+		? (int) $n['aposentadas_nesta_leitura']
+		: null;
 	$repetidas   = isset( $n['repetidas'] ) ? (int) $n['repetidas'] : 0;
+	/* A FRASE DO ACUMULADO SAI POR ULTIMO, DEPOIS DE TODAS AS SUBTRACOES, e a
+	   ordem e a propria tese do conserto: primeiro o que sai das 60 (recusadas,
+	   aposentadas DESTA leitura, repetidas), e so depois o numero que NAO sai
+	   dela. Posta no meio, a frase "nao entra na conta acima" tinha uma
+	   subtracao depois dela e o "acima" apontava para metade da conta. */
+	$fora_da_conta = '';
 	if ( empty( $n['recusadas'] ) && ! $aposentadas && ! $repetidas ) {
 		return '';
 	}
@@ -1558,13 +1577,38 @@ function rdm_produto_recusas_html( $pagina ) {
 		   `$frases` e o comentario que o explica mudaram de lugar, nao de
 		   conteudo. */
 		$causa_dita = rdm_produto_causa_da_quarentena( $por_causa );
-		$frase .= ' ' . ( 1 === $aposentadas
-			? sprintf( 'Outra saiu da lista depois dessa leitura, quando fomos abrir a '
-				. 'página dela%s — e oferta que não vende não entra na tabela nem nas '
-				. 'contas de preço desta página.', $causa_dita )
-			: sprintf( 'Outras %d saíram da lista depois dessa leitura, quando fomos abrir '
-				. 'as páginas delas%s — e oferta que não vende não entra na tabela nem '
-				. 'nas contas de preço desta página.', $aposentadas, $causa_dita ) );
+
+		/* PRIMEIRO A PARTE QUE ENTRA NA CONTA DAS `lidas`, e so ela.
+		   `$nesta_leitura` conta os aposentados que a loja DEVOLVEU nesta
+		   leitura: sao eles, e mais ninguem, que saem das `lidas` e precisam de
+		   frase para a soma do leitor fechar. Quando ele e `null` a pagina esta
+		   servindo um `vitrine-de-produto.json` anterior a 09/12/2026, que nao
+		   tinha o campo; aqui a tela fica CALADA sobre a conta em vez de
+		   afirmar um numero que ela nao tem, que e a diferenca entre nao saber e
+		   errar. */
+		if ( null !== $nesta_leitura && $nesta_leitura > 0 ) {
+			$frase .= ' ' . ( 1 === $nesta_leitura
+				? 'Mais uma a busca devolveu nesta leitura e não entrou: ela já '
+					. 'estava fora da lista porque não vende, e oferta que não vende '
+					. 'não entra na tabela nem nas contas de preço desta página.'
+				: sprintf( 'Mais %d a busca devolveu nesta leitura e não entraram: '
+					. 'elas já estavam fora da lista porque não vendem, e oferta que '
+					. 'não vende não entra na tabela nem nas contas de preço desta '
+					. 'página.', $nesta_leitura ) );
+		}
+
+		/* DEPOIS O ACUMULADO, FORA DA CONTA, com a causa em palavras (25.11).
+		   Ele responde outra pergunta — quantos anuncios desta busca estao fora
+		   da lista HOJE, de todas as leituras — e a frase diz isso com todas as
+		   letras, para ninguem o somar com as de cima. Era este numero que a
+		   tela subtraia das `lidas` ate 09/12/2026. */
+		$fora_da_conta = ( 1 === $aposentadas
+			? sprintf( 'Somando todas as leituras desta busca, um anúncio está fora '
+				. 'da lista por não vender%s — ele pode ser de uma leitura anterior, '
+				. 'e por isso não entra na conta acima.', $causa_dita )
+			: sprintf( 'Somando todas as leituras desta busca, %d anúncios estão fora '
+				. 'da lista por não vender%s — eles podem ser de leituras anteriores, '
+				. 'e por isso não entram na conta acima.', $aposentadas, $causa_dita ) );
 	}
 
 	/* A OFERTA QUE A PROPRIA LOJA REPETE — 16/11/2026, medido em
@@ -1585,6 +1629,10 @@ function rdm_produto_recusas_html( $pagina ) {
 			: sprintf( 'E %d ficaram de fora porque são ofertas que a própria loja '
 				. 'anuncia mais de uma vez: de cada uma ficou a mais barata, para o '
 				. 'mesmo veículo não ocupar dois lugares da lista.', $repetidas ) );
+	}
+
+	if ( '' !== $fora_da_conta ) {
+		$frase .= ' ' . $fora_da_conta;
 	}
 
 	return '<p class="rdm-recusas">' . esc_html( $frase ) . '</p>';

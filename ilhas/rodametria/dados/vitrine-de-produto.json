@@ -55,6 +55,7 @@
      "fora_da_familia": 12,
      "acessorio": 15
     },
+    "aposentadas_nesta_leitura": 0,
     "aposentadas": 0,
     "repetidas": 0,
     "aposentadas_por_causa": {}
@@ -1473,6 +1474,7 @@
      "sem_qualificador": 1,
      "acessorio": 1
     },
+    "aposentadas_nesta_leitura": 1,
     "aposentadas": 3,
     "repetidas": 1,
     "aposentadas_por_causa": {
