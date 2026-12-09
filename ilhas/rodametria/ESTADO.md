@@ -59,18 +59,14 @@ ultima_execucao: 2026-12-09T10:21Z   # A PRESTACAO DE CONTAS DA PAGINA
                          # anuncios do banco tem `vendas: 0`, o que tornava a suspeita plausivel,
                          # mas as 49 linhas no ar saem em vendas decrescente com preco como
                          # desempate, ZERO quebra em 48 comparacoes.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 10h5xZ. A reserva foi aberta as 10h21Z e RENOVADA as 10h33Z pela 1.1,
-                         # porque o bloco passou de 40 minutos — e esse commit de renovacao
-                         # tambem CORRIGIU o campo, que a passada anterior deste mesmo bloco
-                         # gravou como `11:05Z`, um horario A FRENTE do relogio: eu supus a
-                         # duracao do bloco em vez de ler `date -u`. Reserva com data futura
-                         # esconderia a ilha da proxima execucao por 40 minutos a mais do que o
-                         # devido, e e a familia do numero digitado que esta ilha persegue.
-                         # O fecho so foi escrito DEPOIS de a bancada com rede responder (90
-                         # portoes, 0 falha) e DEPOIS de o ar servir a revisao 205 com as 10
-                         # linhas do log dizendo `ok` dentro de uma janela de 15 — nada rolou
-                         # para fora, logo a leitura e COMPLETA e nao so verde (20.4 e 20.8).
+executando_desde: 2026-12-09T13:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
+                         # aberta as 13h17Z com a hora LIDA de `date -u` e nunca suposta — a
+                         # cicatriz que a passada das 10h21Z pagou neste mesmo campo, quando
+                         # gravou `11:05Z` a frente do relogio. A fila foi relida NO DADO antes
+                         # de reservar e a rede do dominio foi conferida em TRES passadas
+                         # (20.2), com a home e o /status em 200 nas tres. A serie da 34.1 e
+                         # ZERO: a passada das 10h21Z entregou byte de tela (revisao 205), logo
+                         # a 34.2 nao se aplica e esta execucao tem de achar trabalho.
 rede: aberta em 2026-12-09   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h21Z e
                              # NAO herdada deste campo: TRES passadas, rodametria.com.br em 200
                              # nas tres, /wp-json/rodametria/v1/status em 200 nas tres,
