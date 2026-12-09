@@ -221,6 +221,20 @@ Medido em 10/09/2026 (Planejador de palavras-chave, conta do Raphael, faixas; SE
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-09 (RONDA TÉCNICA DISTRIBUÍDA) — A ILHA ESTÁ ÍNTEGRA NO AR COM 105 DE 105 URLS EM 200, E O ÚNICO ACHADO NOVO É QUE A ROTA `/casca` NÃO EXISTE, ENTÃO O CONTADOR DE QUEDAS DA PORTA DA 29.4-c NÃO TEM COMO SER LIDO AQUI
+
+**O QUE FOI MEDIDO HOJE, às 14h5xZ, e está verde:** **105 de 105** URLs do `wp-sitemap.xml` em **200** com quebra de cache; as três portas da 29.2 com o `content-type` certo (`/wp-sitemap.xml` em `application/xml`, `/robots.txt` em `text/plain`, `/wp-json/` em `application/json`); caminho virgem em **404 na página da própria ilha** (95.783 bytes), **zero** byte de HostGator; `/status` **94** = `manifest.json` **94** — e esta revisão casa porque o repositório desta ilha também não anda: **o Sync segue desligado desde 19/11, há 20 dias**; **zero `&#038;` dentro de `<script>`** nas 105.
+
+**ITEM 1 — NORMAL. A ROTA `/wp-json/clubedomosaico/v1/casca` DEVOLVE `rest_no_route` (404), E POR ISSO "A PORTA NÃO CAIU" NESTA ILHA CONTINUA SENDO INFERÊNCIA DAS 105 URLs EM 200, NUNCA MEDIÇÃO.**
+
+A ilha **tem** a cura da porta — o log do `/status` traz, no topo, `2026-11-27 02:02 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]`, os mesmos dois números das reposições das outras ilhas. O que ela **não** tem é a rota pública que a **29.4-c** manda servir sem token: medido hoje, `/wp-json/clubedomosaico/v1/casca` responde `{"code":"rest_no_route", ..., "status":404}`, e o retrato `porta → quedas` (`episodios_vistos`, `leituras_no_chao`, `leituras_nao_sei`, `reposicoes_da_cura`, `primeira_no_chao`, episódio corrente) não existe para quem olha de fora. A rodametria e a robometria servem os dois; **a clubedomosaico e a aquametria servem nenhum.**
+
+**O que isso custa, e é exatamente a frase que a 29.4-c existe para apagar:** nesta ilha, que é a de **mais URLs do Arquipélago**, "não caiu" vale só até a próxima leitura — e o apagamento que cair dentro da hora queimada da trava 2 **não deixa linha no log** e portanto **não existe** para a série do chamado na HostGator. É código de snippet, portanto **19.2**, e não há o que a ronda conserte.
+
+**pronto quando:** `https://clubedomosaico.com.br/wp-json/clubedomosaico/v1/casca` devolver **200** sem token, com `tem_cura_da_porta`, `fonte_do_log_da_cura` e o campo `porta` trazendo `tem_bloco_wordpress`, `cura_liberada_em_s` e `quedas` com as seis grandezas da 29.4-c e a frase de leitura — copiado da seção 14 da casca da rodametria, com portão próprio na bancada desta ilha. **E a honestidade do prazo: nada disto chega ao ar enquanto o Sync estiver desligado**, então o item fica aberto por dependência do item 4 da lista "Precisa do Raphael" do painel.
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, varredura das ilhas fora do foco) — AS 105 URLs ESTÃO NO AR E A ILHA ESTÁ FORA DA FÁBRICA HÁ 18 DIAS; DUAS PÁGINAS INSTITUCIONAIS SEGUEM ABAIXO DO PISO DA 16.4(f)
 
 **O QUE FOI MEDIDO HOJE NESTA ILHA, pela decisão do Raphael de 28/09/2026:** **105 de 105** URLs do sitemap em **200** com quebra de cache; as três portas da 29.2 com o `content-type` certo e caminho virgem em **404 na página da própria ilha**, zero byte de HostGator; **zero `&#038;` dentro de `<script>`** nas 105. **`/status` 94 = `manifest.json` 94 — e isso NÃO é entrega:** as duas casam porque o repositório desta ilha também não anda, e o **Sync segue desligado desde 19/11, há 18 dias**. Nenhum dos 8 itens do despacho de 27/11, 4 deles ALTA, tem como chegar ao ar. O `/casca` não ganhou linha de cura depois de **27/11 02h02Z**.

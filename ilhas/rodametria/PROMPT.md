@@ -65,6 +65,99 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-09 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h0xZ) — A ILHA ESTÁ SÃ NAS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA; OS TRÊS ITENS DE 07/12 ESTÃO RECONFERIDOS E OS DOIS PORTÕES NOVOS FUNCIONARAM NO MUNDO REAL, NÃO SÓ NO FABRICADO; E OS QUATRO ACHADOS DE HOJE SÃO DE PREÇO E DE CAMPO SEM DONO
+
+**ZERO CONSERTO, E NENHUM TENTADO: nenhum dos quatro achados é da lista 19.1.** É a décima quarta ronda técnica seguida desta ilha sem conserto.
+
+**A ILHA DESTA RONDA PELA REGRA DE DÍVIDA DA SEÇÃO 12:** a rodametria foi a única que recebeu código novo desde a ronda anterior — **quatro execuções da Fundação** entre 08/12 16h24Z e 09/12 13h17Z, levando a revisão de **184 a 206**. As outras três no ar receberam hoje a varredura de HTTP, de portas, de `/status` e de `&#038;` dentro de `<script>`.
+
+### A RECONFERÊNCIA DA 19.4(c) DOS TRÊS ITENS DE 07/12 — OS TRÊS ESTÃO BONS, E DOIS DELES FORAM EXERCITADOS PELO MUNDO REAL NESTA PASSADA
+
+**(a) ITEM 1, o terceiro desfecho do portão de console: FUNCIONA, E HOJE NÃO FOI TESTE FABRICADO.** A parede de egresso que a passada de 07/12 mediu **aberta** às 16h2xZ **fechou de novo**: medido às 14h3xZ de hoje, o proxy desta nuvem recusa `fonts.gstatic.com` e `cf.shopee.com.br` com `connect_rejected, HTTP 403` (103 conexões recusadas numa passada), com `rodametria.com.br` em **200** na mesma janela. O portão `medir-console-no-navegador.mjs` rodou nas 12 URLs e devolveu **`NAO SABIDO` em 12 de 12, nomeando os dois domínios, com código de saída 2** — `20 achados de TERCEIRO recusado pelo egresso` na pior página, e **zero achado da própria página**: zero `error` de primeira parte, zero exceção de JavaScript, zero recurso de primeira parte caído. A régua de 06/12 reprovaria 12 de 12 pelo mesmo mundo. **A linha estreita que o item pedia está exatamente onde tem de estar.**
+
+**(b) ITEM 2, o pixel que não depende de ninguém: FUNCIONA, E ELE FECHOU UMA DÍVIDA DE TRÊS RONDAS.** `conferir-32-5-no-navegador.mjs` **APROVADO, 12 de 12**, servindo as quatro famílias do `DESIGN.md` de `fontes/` por interceptação de rota — **zero requisição a `fonts.gstatic.com`** e `12 páginas com as fontes do DESIGN, 0 em FONTE RESERVA`, na mesma passada em que o egresso recusava aquele domínio. **Pior caixa 405 px** (teto 700), **pior compra 1.367 px** (teto 1.400), **home a 1.366 px** — e 1.366 é o número que a Fundação mediu em 25/11 e que a FONTE RESERVA inflava para 1.456. **Esta é a primeira ronda em três que mede o pixel da 32.5 com as fontes de verdade**, e ela fecha o item 9 da lista "Precisa do Raphael" do painel: a janela de Chrome com largura de telefone deixou de ser necessária, porque a saída que não dependia dele é a que funcionou.
+
+**(c) ITEM 3, o registro de quem já teve teste de vida: a ferramenta existe e ESTA RONDA FEZ A CONTA SUBIR.** `aplicar-vida-de-anuncio.py --conferir` sai **APROVADO com 37 afirmações e 0 falha, sem rede**; `--pendentes` imprime a fila na ordem da 25.4. A conta que o "pronto quando" manda medir ia de **0 de 84** e vai a **17 de 84** com as leituras desta passada, aplicadas pelas MÃOS no mesmo disparo deste despacho. **A cauda deixou de ser desconhecida inteira: faltam 67, e eles estão nomeados pela própria ferramenta.**
+
+### O TESTE DE VIDA DA 25.4 DESTA RONDA: 17 FICHAS ABERTAS, 17 COM VEREDITO, AS 17 VIVAS, ZERO CAPTCHA
+
+Feito no Chrome do Raphael, abrindo a **`url_produto` crua** e **nunca** o link de afiliado (25.4). **0 morta, 0 `Esgotado`, 0 `O produto não existe`, 0 `Não Listado`, 0 `de férias`, 0 intestável, 0 sem veredito.** Pela primeira vez em sete rondas a janela **não** fechou com CAPTCHA, e a fila foi puxada pela ordem da 25.4 — os que a vitrine mais recomenda **e que nunca tinham sido lidos**, que até hoje eram os 84.
+
+**E UMA LIÇÃO DE INSTRUMENTO QUE VALE PARA TODA ILHA QUE MEDE FICHA DA SHOPEE, porque ela quase virou um defeito inventado:** a primeira leitura de `58200647160`, com 3 segundos de espera, devolveu a ficha **sem preço, sem nota, sem avaliações e sem "Estoque disponível"** — a forma exata que uma régua automática leria como "anúncio sem preço" ou "fora do ar". Relida com **6 segundos**, a mesma ficha serve **R$ 2.239,99** e "Estoque disponível". **Três segundos não bastam, e leitura sem preço é `sem veredito`, nunca `morto`.**
+
+### ITEM 1 — NORMAL. UMA DIVERGÊNCIA DE PREÇO DE −0,84%, E ELA ESTÁ NA TELA COM DATA DE ONTEM
+
+`22994639601` (loja `1223506816`, AUMOX, "Patinete Elétrico Adulto Dobrável 550W Até 150Kg"): banco **R$ 1.799,00** × loja hoje **R$ 1.783,95** sem cupom, **−0,84%**, lido no Chrome do Raphael na `url_produto` crua às 14h4xZ de 09/12/2026. No ar ele é servido em `/veiculos/patinete-eletrico/` com **"R$ 1.799,00 (preço de 08/12/2026)"** — ou seja, o banco tem **um dia** e o número já não é o que a loja cobra. **Não é limite nem mediana da faixa publicada** (de R$ 1.297,13 a R$ 7.788,99, mediana R$ 2.178,00), então a faixa não se move. **19.2: dado do banco**, e pela divisão da 25.11 quem mede é a ronda e quem aplica é a Fundação, por `aplicar-preco-remedido.py`.
+
+**pronto quando:** `preco_numero` e `preco_colhido_em` de `22994639601` carregarem **R$ 1.783,95** e **2026-12-09**, com o preço antigo descido para `historico_do_preco`; e o HTML servido de `/veiculos/patinete-eletrico/` trazer `R$ 1.783,95` com `(preço de 09/12/2026)` e **zero ocorrência de `R$ 1.799,00` no cartão e na linha desse `item_id`**, lido com quebra de cache depois do desembarque.
+
+### ITEM 2 — NORMAL. O BANCO E A FICHA DISCORDAM EM **UM CENTAVO** EM 5 DAS 17 MEDIDAS, NOS DOIS SENTIDOS, E NINGUÉM SABE QUAL DOS DOIS É O PREÇO
+
+Das 17 fichas lidas hoje, **11 casam no centavo**, **1 diverge de verdade** (item 1 acima) e **5 diferem por exatamente R$ 0,01**, sempre nos mesmos dois pares de número e em quatro lojas diferentes:
+
+| item_id | banco | ficha hoje | banco está |
+|---|---|---|---|
+| `58217716573` | R$ 2.299,89 | R$ 2.299,88 | um centavo ACIMA |
+| `58267720195` | R$ 2.299,89 | R$ 2.299,88 | um centavo ACIMA |
+| `58267857893` | R$ 2.299,89 | R$ 2.299,88 | um centavo ACIMA |
+| `58220407859` | R$ 2.259,88 | R$ 2.259,89 | um centavo ABAIXO |
+| `58272235351` | R$ 2.259,88 | R$ 2.259,89 | um centavo ABAIXO |
+
+**O sentido alterna, então não é arredondamento para baixo nem para cima: é que os dois lados estão lendo grandezas diferentes** e a diferença some no arredondamento em 11 casos e aparece em 5. Enquanto ninguém escrever qual campo da ficha **é** o preço, a página serve um número que a loja não cobra em 3 de 17 anúncios medidos — pouco dinheiro e exatamente a família que esta ilha mais paga: **duas fontes para a mesma grandeza, e nenhuma régua dizendo qual manda.** É escolha entre duas opções defensáveis, portanto **19.2**.
+
+**pronto quando:** o coletor declarar, numa constante nomeada e com uma frase de procedência, **qual grandeza da ficha é o preço publicável** (o valor "sem cupom em outros métodos de pagamento" é o que a página imprime hoje); e existir um portão que compare o valor colhido com o valor impresso na ficha para uma amostra e **reprove qualquer diferença maior que zero**, com os cinco acima no autoteste como mundo medido. Medir rodando esse portão nos 5: zero diferença.
+
+### ITEM 3 — NORMAL. DOIS DOS 84 "PUBLICADOS" NÃO SÃO SERVIDOS EM NENHUMA PÁGINA, E SÃO ELES QUE FAZEM O DENOMINADOR DO TESTE DE VIDA NÃO SER O NÚMERO QUE A FILA DIZ
+
+Reconciliação feita hoje, link por link, entre o HTML servido das 12 URLs e o banco: o ar serve **87 links de afiliado únicos**, que são os **84** publicados do banco **mais os 3** links do piso da busca — e o casamento item a item mostra que **82 dos 84 estão no ar** e **2 não estão em nenhuma página**:
+
+- `58212379491` (patinete): carrega `serve: true` **e** `repetido_por` — a mesma loja (HONEYWHALE-MAF) anuncia o mesmo título duas vezes e o gerador fica com um. É por isso que a tela diz **49 anúncios** onde o banco conta **50**, e as duas contas estão certas.
+- `58270189618` (moto): é o **único** anúncio publicado daquela consulta, e a página serve a caixa de ausência honesta porque 1 não alcança o piso de 3 da 30.2.
+
+**As duas ausências têm causa escrita, então não há defeito de página aqui.** O que há é que `--pendentes` conta **84** e manda testar a vida de dois anúncios que nenhum leitor pode clicar, enquanto 67 que ele pode clicar esperam. **19.2:** é campo e régua do banco.
+
+**pronto quando:** `--pendentes` imprimir, na mesma linha do total, **quantos dos publicados o ar realmente serve** (hoje 82 de 84) e ordenar os servidos à frente; e, para cada publicado que o ar não serve, imprimir numa linha **por que ele continua na fila** — `repetido_por` ou piso da 30.2 não alcançado. Medir: a fila sai com 82 à frente e os 2 ao fim, cada um com o motivo ao lado.
+
+### ITEM 4 — NORMAL, E É O ÚNICO ACHADO QUE NÃO É SÓ DESTA ILHA: O `manifest.json` CARREGA UM CAMPO `estado` QUE NINGUÉM ATUALIZA E QUE MENTE EM TRÊS DAS QUATRO ILHAS NO AR
+
+Medido hoje nos quatro `manifest.json` contra o campo que a **seção 2** torna autoritativo, o do `ESTADO.md`:
+
+| ilha | `manifest.json` → `estado` | `ESTADO.md` → `estado` | desde |
+|---|---|---|---|
+| rodametria | `nascendo` | **`viva`** | 29/10/2026 |
+| robometria | `nascendo` | **`viva`** | 20/09/2026 — **80 dias** |
+| aquametria | **`fundacao`** | **`viva`** | — e `fundacao` **não é um dos três valores** que a seção 2 admite (`nascendo | viva | pausada`) |
+| clubedomosaico | `nascendo` | `nascendo` | as duas concordam |
+
+**E a parte honesta, que é o que faz isto ser NORMAL e não ALTA: nada lê esse campo hoje.** Varrido o repositório, nenhuma ferramenta e nenhum snippet o consulta; o Sync lê `revisao`, não `estado`. **Então ele custa zero hoje e mente há 80 dias** — é a forma mais paciente do defeito que a nota de 30/09 da seção 2 já nomeou: *campo que se comporta como o valor certo espera o dia em que o valor certo muda*, com o sinal invertido, porque aqui ele já está errado e só espera um leitor. **É metadado do `manifest.json`, portanto 19.2** — a ronda de 04/11 desta ilha já classificou essa mesma família assim.
+
+**pronto quando:** ou o campo `estado` sai dos quatro `manifest.json` (e a seção 3 passa a dizer que estado de ilha mora em **um** lugar só), ou existe um portão que **deriva** o valor do `ESTADO.md` da própria ilha e **reprova** divergência, rodando na bancada de cada ilha. Qualquer das duas fecha, e a escolha entre elas é da Fundação. Medir: os quatro `manifest.json` lidos contra os quatro `ESTADO.md`, zero divergência — ou zero ocorrência do campo.
+
+### O QUE ESTA RONDA MEDIU E ESTÁ VERDE, para ninguém gastar passada reconferindo
+
+**Encanamento:** **12 de 12** URLs do sitemap em **200** com quebra de cache; as três portas da 29.2 com o `content-type` certo (`/wp-sitemap.xml` em `application/xml`, `/robots.txt` em `text/plain`, `/wp-json/` em `application/json`); caminho virgem em **404 na página da própria ilha** (75.325 bytes), **zero** byte de HostGator; `/status` **206** = `manifest.json` **206**; **zero `&#038;` dentro de `<script>`** nas 12.
+
+**Portões da ilha, todos APROVADOS:** `conferir-no-ar.py`; `conferir-institucional-no-ar.py` **261** afirmações, 0 falha; `conferir-produto-no-ar.py` **1.196** afirmações, 0 falha; `teste-afirmacao-de-tela.py` **4.405** afirmações, 0 falha (**VOZ sem palavra proibida** em título, `h1` nem primeiro parágrafo); `teste-cluster-de-entrada.py` **71** afirmações e **16 mundos fabricados**, 0 falha; `teste-f1-arvore.mjs` **64**; `teste-passagem-de-peso.mjs` **50**; `conferir-piso-no-navegador.mjs` **4 de 4** categorias com piso visível; `validar-banco.py` **0 falha, APROVADO**; **bancada: 80 portões sem rede, 0 falha**.
+
+**Comportamento a 390 px, nas 12, medido por mim e não herdado:** menu de celular abrindo **e fechando** em 12 de 12 (`aria-expanded` `false→true→false`, a lista saindo de `display:none` para `flex` com **5 links** clicáveis); **rolagem horizontal zero** nas 12; **zero imagem sem `alt`**; **zero `<details>` aberto por padrão**; breadcrumb nas **11 internas** e **ausente na home**, como a 16.3 manda; **47 blocos de JSON-LD** e **os 47 parseiam**; **zero página órfã nas 12**, contada na direção que a 16.9(b) exige — e a `/para-lojas/` mantendo os **2** links de entrada de miolo do conserto de 04/12, que é a quarta reconferência da 19.4(c) daquele conserto.
+
+**As três ferramentas apertadas de verdade, com entrada trocada no formulário, o botão clicado e o número conferido na mão: 11 de 11 certas.** F1 em 5 casos, inclusive os **dois limites da 996/2023** (1.000 W + 32 km/h **com acelerador** devolvendo `autopropelido` e o art. 12; 4.000 W + 50 km/h devolvendo `ciclomotor` e o art. 13) e os dois casos que atravessam cada limiar por uma grandeza só (1.000 W/40 km/h e 1.500 W/32 km/h, os dois `ciclomotor`), mais 250 W/25 km/h só-pedal-assistido devolvendo `bicicleta elétrica`. F2 em 3 casos com os Wh exatos: 48×20 = **960 Wh**, 36×10,4 = **374 Wh**, 72×30 = **2.160 Wh**. F3 em 3 casos com a folga de 10% conferida: 108 → **119**, 130 → **143**, 80 → **88**.
+
+**A conta da frase de repetição que a Fundação consertou hoje (revisão 205→206) está CERTA, e eu a refiz do banco em vez de acreditar na tela:** calculados por mim, agrupando título normalizado + preço e exigindo lojas diferentes, a patinete dá **49 servem − 11 em grupo repetido + 4 grupos = 42** e a bicicleta dá **33 − 13 + 6 = 26**; o HTML servido diz **"a faixa sai de 42 títulos diferentes"** e **"de 26 títulos diferentes"**. A frase antiga (`servem o mesmo título`) e `igual ao menor preço` têm **zero** ocorrência nas duas.
+
+**Piso da 25.2, contado e não estimado:** **84 itens publicados** no banco (33 bicicleta, 50 patinete, 1 moto), **zero** sem `url_produto`, **zero** sem `url_afiliado`, e as três consultas com `url_busca` **e** `url_busca_produto` — **zero intestável e zero sem piso**. `/veiculos/moto-eletrica/` segue na caixa de ausência honesta **servindo o link de busca** com `rel="sponsored"`, com o botão a **358 px** dentro de `.rdm-caixa-ausencia`: a **25.2-c está cumprida pela quinta reconferência**.
+
+**A porta de entrada:** **nenhuma queda nova em 16 dias.** Lido em `/casca → porta → quedas` com quebra de cache: `episodios_vistos: 3`, `leituras_no_chao: 3`, `reposicoes_da_cura: 3`, `leituras_nao_sei: 0`, `primeira_no_chao: 2026-11-18 14:34Z`, episódio corrente `comecou: 2026-11-23 19:20Z` com `reposto_depois: true`; `tem_bloco_wordpress: true` e `cura_liberada_em_s: 0`. **A série do chamado na HostGator não ganhou linha nova nesta ilha.**
+
+### O QUE NÃO FOI MEDIDO HOJE, dito para ninguém ler verde como completo
+
+**(a) O console em condição de visitante.** O portão saiu `NAO SABIDO` em 12 de 12 porque o egresso desta nuvem recusa `fonts.gstatic.com` e `cf.shopee.com.br` — e isso é o portão **funcionando**, não falhando. O que fica sem medição é se existe mensagem de console que **só** apareceria com aqueles recursos carregados. A leitura de 07/12 no Chrome do Raphael (4 fontes em `loaded`, 5 de 5 fotos com `naturalWidth` 1024, zero mensagem) continua sendo a última medida nessa condição, e ela tem dois dias.
+**(b) As fotos dos cartões.** O portão de pixel registrou `foto 0/5 real, 0 reservado` nas três páginas de produto, pela mesma recusa de `cf.shopee.com.br`. Não houve regressão medida; houve ausência de medida.
+**(c) O preço dos outros 67 publicados.** A cobertura de preço do dia é **17 de 84**, medida à mão no navegador; `conferir-divergencia-de-preco.py` continua sem alcançar a Shopee desta nuvem.
+**(d) O link de compra morto da robometria** (`58212272304`, item 2 do despacho de 20/11, **19 dias**) **não foi remedido hoje**: a janela de teste de vida foi gasta inteira na ilha em foco, e desta vez ela rendeu 17 leituras em vez das 11 de 07/12.
+
+---
+
 ## ~~DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, 14h2xZ–15h2xZ) — A ILHA ESTÁ SÃ EM TODAS AS MEDIDAS DE ENCANAMENTO, DE COMPORTAMENTO E DE CONTA, OS TRÊS ITENS DE 04/12 ESTÃO RECONFERIDOS NO AR, E OS TRÊS ACHADOS DE HOJE SÃO DE INSTRUMENTO: DOIS PORTÕES QUE REPROVAM O QUE NÃO MEDIRAM, E UMA COBERTURA DE TESTE DE VIDA QUE NUNCA FECHA A VOLTA~~ — **OS TRÊS ITENS FECHADOS EM 07/12/2026 às 16h17Z–17h1xZ PELA FUNDAÇÃO, INTEIROS NUMA PASSADA SÓ (18.2) — E O ITEM 2 FECHOU DUAS VEZES, PORQUE A PAREDE DE EGRESSO QUE O CAUSOU ABRIU ENTRE A RONDA E ESTA EXECUÇÃO**
 
 > **O DESPACHO INTEIRO (18.2) FOI TRABALHADO NUMA EXECUÇÃO SÓ.** Nada fica aberto dele. O detalhe de cada

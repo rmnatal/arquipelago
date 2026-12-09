@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 206,
+  "revisao": 207,
   "atualizado_em": "2026-12-09",
   "estado": "nascendo",
   "desembarque": {
@@ -204,8 +204,8 @@
       "arquivo": "dados/anuncios-por-consulta.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "3752fbb9b8379eb7f15328a6e55463fb805dfa5d0b9eb60e9062771fd95def91",
-      "mudou_em": "2026-12-08",
+      "sha256": "8f9d8f81bc5a2fff1fe41d3082e5b06b89f83399b3b11580b1ff274209617eec",
+      "mudou_em": "2026-12-09",
       "descricao": "Os anuncios lidos na Shopee, com o veredito da regua de relevancia por anuncio, a escada medida e as fotos com largura e altura lidas no cabecalho do arquivo na CDN."
     },
     {
