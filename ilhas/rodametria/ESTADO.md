@@ -85,16 +85,13 @@ ultima_execucao: 2026-12-10T16:52Z   # A FILA DE CONSTRUCAO ESTAVA VAZIA
                          # passada entrega e a porta, e o byte que ela pode render e da
                          # ronda e da passada seguinte. A causa de nao haver byte nao e
                          # escolha de trabalho — e a lista ALTA da 34.5 (34.3).
-executando_desde: 2026-12-10T19:16Z   # RESERVA desta execucao, passo 5 da secao 1, pelo
-                         # foco TOTAL da 1.2 em rodametria (foco.md, 27/10/2026). A HORA SAIU
-                         # DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
-                         # Cabecalho lido no estado real do main (9ed5bc8): executando_desde
-                         # estava `null`, logo pela 1.1 nao havia bloco da Fundacao vivo e nao
-                         # houve reserva vencida para o git desempatar. Zero branch claude/*
-                         # com commit fora do main e zero PR aberto (passo 1).
-                         # O comentario anterior, do fecho das 16h52Z de 10/12: a reserva foi
-                         # aberta as 16h19Z, o bloco passou de 40 minutos e ela foi RENOVADA no
-                         # commit do fecho como a 1.1 manda.
+executando_desde: 2026-12-10T19:41Z   # RESERVA RENOVADA pela 1.1 no commit do desembarque: a
+                         # reserva foi aberta as 19h16Z e este bloco passou de 40 minutos
+                         # (coleta de rede, duas baterias de portao e a bancada inteira),
+                         # e reserva viva se prova por commit, nao por campo preenchido.
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
+                         # Foco TOTAL da 1.2 em rodametria (foco.md, 27/10/2026); zero
+                         # branch claude/* com commit fora do main e zero PR aberto.
 rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 16h19Z e
                              # NAO herdada deste campo: TRES passadas com
                              # `?v=<agora>`, rodametria.com.br em 200 nas tres.

@@ -371,6 +371,12 @@ def fila_da_quarentena(banco, em=None, intervalo=None):
             shop_id = int(m.group('loja'))
             aposentado_em = m.group('em')
             dias = (agora - date.fromisoformat(aposentado_em)).days
+            # A ULTIMA LEITURA DE CATALOGO DESTA FICHA, e ela decide QUAL das
+            # fichas vale o clique do navegador (10/12/2026). Quem a escreve e o
+            # coletor, no caminho do `--gravar`, para TODA ficha da quarentena do
+            # bloco — logo `None` aqui e NAO SABIDO (coleta anterior ao campo) e
+            # nunca "a chave nao devolveu", que e `devolvido: False`.
+            catalogo = ((bloco.get('quarentena_no_catalogo') or {}).get(str(item_id)))
             saida.append({
                 'item_id': item_id,
                 'shop_id': shop_id,
@@ -382,6 +388,12 @@ def fila_da_quarentena(banco, em=None, intervalo=None):
                 'url_produto': 'https://shopee.com.br/product/%d/%d' % (shop_id, item_id),
                 'devido': True if intervalo is None else (dias >= intervalo),
                 'denuncia': None,
+                'catalogo': catalogo,
+                # A CAUSA GRAVADA QUE A MEDICAO DESMENTE, e so esta: produto que
+                # a loja ANUNCIA existe. `esgotado` NAO entra aqui, porque a rota
+                # de catalogo nao traz estoque (25.4 continua pedindo a ficha).
+                'causa_desmentida': bool(catalogo and catalogo.get('devolvido')
+                                         and m.group('causa') == 'produto-nao-existe'),
             })
     # A ORDEM TEM DOIS GRUPOS, e o portao pegou isto no desenho e nao no ar: a
     # linha DENUNCIADA nao tem data, e `''` ordena antes de qualquer AAAA-MM-DD —
@@ -597,6 +609,26 @@ def imprimir_pendentes(banco, limite):
         print('   . %-13s %-12s aposentado em %s (%d dia(s)) pela causa %r — %s'
               % (i['item_id'], i['consulta'], i['aposentado_em'], i['dias'], i['causa'], marca))
         print('       %s' % i['url_produto'])
+        c = i.get('catalogo')
+        if not c:
+            print('       CATALOGO DA CHAVE: NAO SABIDO — a ultima coleta deste bloco e '
+                  'anterior ao campo que grava isto. Rode coletar-por-consulta.py --gravar.')
+        elif c.get('devolvido'):
+            print('       CATALOGO DA CHAVE: DEVOLVEU em %s, pela chave %r (degrau %s)%s. '
+                  'Esta e ficha que vale o clique: anuncio fora do catalogo nao rende link '
+                  'nem vivo (25.8).'
+                  % (c.get('medido_em'), c.get('chave'), c.get('degrau'),
+                     (' por R$ %s' % c.get('preco_no_catalogo')) if c.get('preco_no_catalogo')
+                     else ''))
+        else:
+            print('       CATALOGO DA CHAVE: NAO devolveu em %s (chave %r). Isto e sobre o '
+                  'catalogo DESTA CHAVE e nao sobre a vida do anuncio — a rota por item id '
+                  'pode acha-lo fora da janela da chave.'
+                  % (c.get('medido_em'), c.get('chave')))
+        if i.get('causa_desmentida'):
+            print('       A CAUSA GRAVADA ESTA DESMENTIDA PELA MEDICAO: a loja anuncia este '
+                  'item, logo %r e falso. A causa original NAO se apaga (25.4-b.3); o que '
+                  'esta linha diz e que a ULTIMA medicao a contradiz.' % i['causa'])
     return 0
 
 
@@ -903,6 +935,39 @@ def conferir():
         diz(d_none is None and 'criterio_da_proxima_remedicao' in por_que,
             'sem criterio no dado, o intervalo tinha de sair NAO SABIDO com a causa: %r'
             % (por_que,))
+    # A ULTIMA LEITURA DE CATALOGO DA FICHA DE QUARENTENA (10/12/2026), e o que
+    # este ramo prova e a DISCORDANCIA entre tres mundos que antes eram um
+    # silencio so (20.8): campo ausente, `devolvido: False` e `devolvido: True`.
+    sem_campo, _i, _d = fila_da_quarentena(banco_q, em='2026-12-10', intervalo=18)
+    diz(all(i.get('catalogo') is None for i in sem_campo),
+        'bloco SEM `quarentena_no_catalogo` tinha de sair NAO SABIDO, nunca "nao devolveu"')
+    diz(not any(i.get('causa_desmentida') for i in sem_campo),
+        'sem leitura de catalogo nenhuma causa pode ser declarada desmentida')
+    banco_cat = {'consultas': [dict(banco_q['consultas'][0], quarentena_no_catalogo={
+        '999': {'devolvido': True, 'medido_em': '2026-12-10', 'chave': 'k', 'degrau': 1,
+                'preco_no_catalogo': '1599.99'},
+        '777': {'devolvido': False, 'medido_em': '2026-12-10', 'chave': 'k', 'degrau': 1},
+    })]}
+    q_cat, _i, _d = fila_da_quarentena(banco_cat, em='2026-12-10', intervalo=18)
+    por_id = {i['item_id']: i for i in q_cat if i['item_id']}
+    diz(por_id[999]['catalogo']['devolvido'] is True
+        and por_id[777]['catalogo']['devolvido'] is False,
+        'a leitura de catalogo tinha de chegar por item_id, cada ficha com a sua: %r'
+        % ({k: (v.get('catalogo') or {}).get('devolvido') for k, v in por_id.items()},))
+    # E A CAUSA SO SE DECLARA DESMENTIDA ONDE A MEDICAO ALCANCA A CAUSA: o
+    # catalogo desmente `produto-nao-existe` (produto que a loja anuncia existe) e
+    # NAO alcanca `esgotado`, porque esta rota nao traz estoque.
+    diz(por_id[999]['causa_desmentida'] is True,
+        'devolvido pela chave + causa `produto-nao-existe` tinha de sair DESMENTIDA')
+    banco_esg = {'consultas': [dict(banco_q['consultas'][0], quarentena_no_catalogo={
+        '777': {'devolvido': True, 'medido_em': '2026-12-10', 'chave': 'k', 'degrau': 1},
+    })]}
+    q_esg, _i, _d = fila_da_quarentena(banco_esg, em='2026-12-10', intervalo=18)
+    esg = {i['item_id']: i for i in q_esg if i['item_id']}[777]
+    diz(esg['catalogo']['devolvido'] is True and esg['causa_desmentida'] is False,
+        'devolvido pela chave com causa `esgotado` NAO pode sair desmentida: catalogo nao '
+        'traz estoque, e isso e veredito de ficha pela 25.4: %r' % (esg['causa_desmentida'],))
+
     q2, intervalo2, _ = fila_da_quarentena(banco_q, em='2026-12-10', intervalo=None)
     if intervalo2 is None:
         diz(all(i['devido'] for i in q2),

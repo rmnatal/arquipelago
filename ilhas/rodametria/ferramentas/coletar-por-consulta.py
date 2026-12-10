@@ -606,6 +606,61 @@ def atravessar_a_coleta(novo_bloco, bloco_antigo):
     for a in fora:
         print('  QUARENTENA: a loja devolveu de novo o item %s (%s) e ele esta APOSENTADO; '
               'nao entra.' % (a.get('item_id'), (a.get('titulo') or '')[:60]))
+    # E A IDENTIDADE DE QUEM A CHAVE DEVOLVEU FICA GRAVADA, porque antes de
+    # 10/12/2026 ela morria neste `print` (10/12/2026, 19h5xZ).
+    #
+    # O QUE FOI MEDIDO, e nao e dedução: a recoleta da `patinete-eletrico` desta
+    # mesma manhã (10h16Z, com `--gravar`) imprimiu a linha `QUARENTENA` acima
+    # para o item 23898889810 — aposentado em 13/11 pela causa
+    # `produto-nao-existe`, 27 dias sem ninguém reler — e o bloco gravado NÃO
+    # guardou nada disso. O único rastro era o NÚMERO
+    # (`ofertas_aposentadas_nesta_coleta`), que diz QUANTOS e nunca QUEM. Logo a
+    # fila da quarentena que a execução anterior abriu (`aplicar-vida-de-anuncio.py
+    # --pendentes`) não tinha como dizer à ronda qual das fichas a loja ainda
+    # devolve — e é essa a única das três que vale o clique do navegador do
+    # Raphael, porque anúncio fora do catálogo não rende link nem se estiver vivo
+    # (25.8: o link sai da Open API, nunca da mão).
+    #
+    # É A MESMA FAMÍLIA DO CONSERTO DE 10/12 ÀS 16h2xZ: lá a lista existia e
+    # faltava PORTA; aqui a medição acontece e falta RASTRO. `20.7` em uma linha
+    # — campo que ninguém lê é rastro e não mecanismo —, com o sinal invertido:
+    # medição que ninguém grava não é nem rastro.
+    #
+    # POR QUE ELE É ESCRITO PARA TODAS AS FICHAS DA QUARENTENA, e não só para as
+    # devolvidas: AUSÊNCIA TEM DE SIGNIFICAR UMA COISA SÓ. Se o campo só
+    # nascesse para quem a chave devolve, a ficha sem campo seria ao mesmo tempo
+    # "a chave não a devolveu" e "esta coleta é velha e não mediu isso" — duas
+    # leituras opostas no mesmo silêncio, que é o defeito que a `20.8` nomeia.
+    # Com o campo escrito para as três, `devolvido: false` é medição e campo
+    # ausente é NÃO SABIDO.
+    #
+    # E O VEREDITO DE VIDA NÃO MORA AQUI, de propósito (25.4): `devolvido` diz
+    # que o catálogo DESTA CHAVE trouxe o anúncio, e isso não afirma estoque. A
+    # causa `produto-nao-existe` ele desmente — produto que a loja anuncia
+    # existe —; a causa `esgotado` ele não alcança, porque esta rota não traz
+    # estoque. Quem dá veredito é a ficha, no navegador do Raphael.
+    devolvidos = {int(a.get('item_id') or 0): a for a in fora}
+    if quarentena:
+        no_catalogo = {}
+        for item_id in sorted(quarentena):
+            a = devolvidos.get(item_id)
+            no_catalogo[str(item_id)] = {
+                'devolvido': a is not None,
+                'medido_em': HOJE,
+                'chave': novo_bloco.get('chave_escolhida'),
+                'degrau': novo_bloco.get('degrau_escolhido'),
+                'titulo_no_catalogo': (a or {}).get('titulo'),
+                'preco_no_catalogo': (a or {}).get('preco'),
+                'o_que_isto_afirma': (
+                    'A chave devolveu este anuncio nesta coleta: ele existe e esta no '
+                    'catalogo de afiliado. NAO afirma estoque — quem da veredito de vida '
+                    'e a ficha, pela 25.4.'
+                    if a is not None else
+                    'A chave NAO devolveu este anuncio nesta coleta. Isso e sobre o '
+                    'catalogo DESTA CHAVE, nao sobre a vida do anuncio: a rota por item '
+                    'id pode ache-lo fora da janela da chave.'),
+            }
+        novo_bloco['quarentena_no_catalogo'] = no_catalogo
     if fora:
         novo_bloco['anuncios'] = [a for a in novo_bloco['anuncios']
                                   if int(a.get('item_id') or 0) not in quarentena]
@@ -1237,6 +1292,91 @@ def conferir():
     finally:
         globals()['JANELA_DE_PAGINAS'] = janela_antes
 
+    # A IDENTIDADE DO APOSENTADO QUE A LOJA DEVOLVEU FICA GRAVADA (10/12/2026).
+    # A DISCORDANCIA QUE PROVA O CONSERTO (20.8): a regua VELHA guardava so o
+    # NUMERO (`ofertas_aposentadas_nesta_coleta`), e com ele a fila da quarentena
+    # nao sabe QUAL ficha a loja ainda devolve. Mundo fabricado com DOIS
+    # aposentados, UM devolvido pela chave e outro nao.
+    ENC = 'https://s.shopee.com.br/9zzNAOABRIR'
+    def _linha(item, loja, causa):
+        return ('APOSENTADO EM 2026-11-10 — item %d da loja %d — Patinete de mentira — '
+                'R$ 100,00, preco de 2026-11-01, degrau 1 da escada de chaves, encurtado '
+                '%s, loja "LOJA" — CAUSA (%s): fabricada pelo portao '
+                '|| ULTIMA MEDICAO: fabricada pelo portao' % (item, loja, ENC, causa))
+    velho = {'anuncios_aposentados': [_linha(777, 888, 'produto-nao-existe'),
+                                      _linha(555, 666, 'esgotado')]}
+    novo_b = {
+        'id': 'x', 'consulta': 'x', 'chave_escolhida': 'k', 'degrau_escolhido': 1,
+        'anuncios': [
+            {'item_id': 777, 'serve': True, 'titulo': 'Devolvido pela chave',
+             'preco': '1599.99', 'shop_id': 888, 'url_afiliado': 'u', 'vendas': 0,
+             'imagem': None, 'rotulo_de_potencia': 'watt_sem_rotulo', 'recusado_por': None,
+             'nota': None, 'loja': 'LOJA', 'url_produto': 'p'},
+            {'item_id': 10, 'serve': True, 'titulo': 'Vivo', 'preco': '1.0',
+             'shop_id': 1, 'url_afiliado': 'u', 'vendas': 0, 'imagem': None,
+             'rotulo_de_potencia': 'watt_sem_rotulo', 'recusado_por': None,
+             'nota': None, 'loja': 'LOJA', 'url_produto': 'p'}],
+        'resumo': {}, 'escada_medida': [],
+    }
+    atravessar_a_coleta(novo_b, velho)
+    cat = novo_b.get('quarentena_no_catalogo') or {}
+    afirmacoes += 1
+    if sorted(cat) != ['555', '777']:
+        falhas.append('a leitura de catalogo tinha de nascer para TODA ficha da quarentena '
+                      '(ausencia tem de significar NAO SABIDO, nunca "nao devolveu"): %r'
+                      % (sorted(cat),))
+    afirmacoes += 1
+    if not (cat.get('777', {}).get('devolvido') is True
+            and cat.get('555', {}).get('devolvido') is False):
+        falhas.append('o devolvido pela chave e o nao devolvido tinham de sair separados: %r'
+                      % ({k: v.get('devolvido') for k, v in cat.items()},))
+    afirmacoes += 1
+    if cat.get('777', {}).get('preco_no_catalogo') != '1599.99':
+        falhas.append('a ficha devolvida tinha de guardar o preco que a loja anuncia hoje: %r'
+                      % (cat.get('777'),))
+    afirmacoes += 1
+    if cat.get('555', {}).get('titulo_no_catalogo') is not None:
+        falhas.append('ficha que a chave NAO devolveu nao pode ganhar titulo nem preco: %r'
+                      % (cat.get('555'),))
+    # E O APOSENTADO CONTINUA FORA DOS `anuncios`, que e a trava que o rastro nao
+    # pode afrouxar: gravar a leitura NAO e republicar o anuncio.
+    afirmacoes += 1
+    if 777 in [int(a['item_id']) for a in novo_b['anuncios']]:
+        falhas.append('gravar a leitura de catalogo nao pode devolver o aposentado a vitrine')
+    afirmacoes += 1
+    if novo_b['resumo'].get('ofertas_aposentadas_nesta_coleta') != 1:
+        falhas.append('o numero antigo tinha de continuar certo ao lado da identidade: %r'
+                      % (novo_b['resumo'].get('ofertas_aposentadas_nesta_coleta'),))
+    # BLOCO SEM QUARENTENA NAO GANHA O CAMPO, para ausencia seguir sendo NAO SABIDO.
+    sem_q = {'id': 'x', 'consulta': 'x', 'chave_escolhida': 'k', 'degrau_escolhido': 1,
+             'anuncios': [], 'resumo': {}, 'escada_medida': []}
+    atravessar_a_coleta(sem_q, {})
+    afirmacoes += 1
+    if 'quarentena_no_catalogo' in sem_q:
+        falhas.append('bloco sem quarentena nao pode ganhar o campo vazio: ele viraria '
+                      '"medido e nada devolvido" onde nao houve o que medir')
+
+    # A JANELA ALCANCADA, E NAO SO A CONSTANTE (10/12/2026). FALHA e ESGOTAMENTO
+    # sao mundos diferentes, e a discordancia e o que prova a regua (20.8).
+    por_falha = {'escada_medida': [{'degrau': 1, 'chave': 'k', 'paginas_lidas': 2,
+                                    'paginas_da_janela': 3, 'ofertas_lidas': 40,
+                                    'paginas_que_falharam': [{'pagina': 3,
+                                                              'erro': 'ErroDaShopee'}]}]}
+    por_esgotamento = {'escada_medida': [{'degrau': 1, 'chave': 'k', 'paginas_lidas': 2,
+                                          'paginas_da_janela': 3, 'ofertas_lidas': 28,
+                                          'paginas_que_falharam': []}]}
+    afirmacoes += 1
+    if not janela_incompleta(por_falha):
+        falhas.append('janela com pagina FALHADA tinha de ser recusada: foi assim que a '
+                      'patinete-eletrico quase publicou 30 cartoes no lugar de 49')
+    afirmacoes += 1
+    if janela_incompleta(por_esgotamento):
+        falhas.append('catalogo que ACABA antes da janela foi lido INTEIRO e nao pode ser '
+                      'recusado: isso barraria toda chave com menos de 60 ofertas')
+    afirmacoes += 1
+    if janela_incompleta({'escada_medida': []}):
+        falhas.append('bloco sem escada medida nao pode sair degradado')
+
     for f in falhas:
         print('FALHA: ' + f)
     print('\n%d afirmacao(oes), %d falha(s).' % (afirmacoes, len(falhas)))
@@ -1246,6 +1386,39 @@ def conferir():
 
 
 # ---------------------------------------------------------------------------
+def janela_incompleta(bloco):
+    """Os degraus deste bloco em que a janela da chave veio INCOMPLETA POR FALHA.
+
+    MEDIDO EM 10/12/2026 as 19h4xZ, e nao e hipotese: um `--gravar` da
+    `patinete-eletrico` voltou com a **pagina 3 de 3** em
+    `error [10000]: System Error` nas QUATRO tentativas, e o bloco foi gravado
+    assim mesmo — **40 de 60 ofertas lidas, 49 cartoes caindo para 30, e a
+    mediana publicada indo de R$ 2.299,00 para R$ 1.844,99** na pagina de mais
+    intencao de compra desta ilha. O dado saiu HONESTO (o
+    `paginas_que_falharam` do degrau registra a falha pelo nome), e foi so isso
+    que permitiu desfazer: nada no caminho do `--gravar` RECUSOU a escrita.
+
+    E a familia que a 20.8 nomeia, no caso mais caro dela: *o instrumento
+    responde, e a resposta nao e sobre o que se perguntou* — aqui a resposta e
+    sobre um catalogo DOIS TERCOS menor, e o numero que ela produz tem a mesma
+    cara do numero certo. O bloco 8 desta ilha (07/12/2026) existiu para medir
+    que UMA pagina de janela era insuficiente e fixar a janela em TRES; o
+    `--conferir` chegou a cobrar a CONSTANTE (`JANELA_DE_PAGINAS >= 2`) e nunca
+    a janela ALCANCADA. Constante conferida com janela nao conferida e a metade
+    da regra.
+
+    FALHA E ESGOTAMENTO SAO COISAS DIFERENTES, e por isso esta regua le
+    `paginas_que_falharam` e nunca `paginas_lidas < paginas_da_janela`: catalogo
+    que ACABA na pagina 2 foi lido inteiro (e o caso de toda chave com menos de
+    60 ofertas), e barrar esse seria barrar a leitura certa.
+    """
+    ruins = []
+    for e in bloco.get('escada_medida') or []:
+        if e.get('paginas_que_falharam'):
+            ruins.append(e)
+    return ruins
+
+
 def laudo(bloco):
     r = bloco['resumo']
     print('\n=== %s (%s)' % (bloco['consulta'], bloco['id']))
@@ -1328,6 +1501,29 @@ def main():
     if a.ensaio:
         print('\n--ensaio: nada foi gravado.')
         return 0
+
+    # A ESCRITA E RECUSADA QUANDO A JANELA DA CHAVE VEIO INCOMPLETA POR FALHA
+    # (10/12/2026). Ver `janela_incompleta`: o custo desta linha nao faltar esta
+    # medido em ofertas e em mediana, nesta mesma data.
+    degradados = [(b, janela_incompleta(b)) for b in blocos]
+    degradados = [(b, r) for b, r in degradados if r]
+    if degradados:
+        print('')
+        for b, ruins in degradados:
+            for e in ruins:
+                for f in e['paginas_que_falharam']:
+                    print('  JANELA INCOMPLETA: %s, degrau %s (%r) — pagina %s de %s falhou '
+                          '(%s). Lidas %s oferta(s) de uma janela de %s pagina(s).'
+                          % (b['id'], e['degrau'], e['chave'], f.get('pagina'),
+                             e.get('paginas_da_janela'), f.get('erro'),
+                             e.get('ofertas_lidas'), e.get('paginas_da_janela')))
+        print('  RECUSADO: nada foi gravado. Numero proprio contado sobre janela incompleta e')
+        print('  numero sobre um catalogo menor com a cara do catalogo inteiro (20.8) — e o')
+        print('  que ele move na tela e a faixa, a mediana e a contagem de cartoes.')
+        print('  A API respondeu `System Error` nas quatro tentativas em 10/12/2026: pela')
+        print('  secao 4 isso e a API fora do ar, e o certo e VOLTAR DEPOIS, nao publicar')
+        print('  dois tercos do catalogo. Rode de novo quando a chave fechar a janela.')
+        return 1
 
     for b in blocos:
         antigo[b['id']] = b
