@@ -348,7 +348,29 @@ E o `/?author=1`, que é o arquivo de autor pela forma com parâmetro: **200 na 
 
 **ONDE A RÉGUA GERAL MORA:** a 30.4 e a 30.6 do contrato, e a família do defeito é a de 20.7 (campo declarado que ninguém lê) com a 32.9 (o que a página devia dizer estava no repositório e não chegava à tela).
 
-### prioridade NORMAL — Sentinela da RODAMETRIA — **A QUARENTENA É INVISÍVEL PARA O TESTE DE VIDA DA 25.4, E HÁ DOIS ANÚNCIOS LÁ QUE DECIDEM A VITRINE DA CABEÇA DE 823 MIL BUSCAS/MÊS** (medido em 02/12/2026 às 19h2xZ–19h3xZ)
+### ~~prioridade NORMAL — Sentinela da RODAMETRIA — A QUARENTENA É INVISÍVEL PARA O TESTE DE VIDA DA 25.4, E HÁ DOIS ANÚNCIOS LÁ QUE DECIDEM A VITRINE DA CABEÇA DE 823 MIL BUSCAS/MÊS (medido em 02/12/2026 às 19h2xZ–19h3xZ)~~ — **FECHADO NAS DUAS METADES EM 10/12/2026: A DOS DOIS ANÚNCIOS ÀS 13h2xZ, NO DESFECHO (a), COM A VITRINE NO AR; A GERAL ÀS 16h2xZ–16h5xZ, E ELA NÃO ERA FALTA DE LISTA — ERA PORTA**
+
+> **COMO CADA METADE FECHOU, com o instrumento nomeado, pela 18.4.**
+>
+> **A METADE DOS DOIS ANÚNCIOS — desfecho (a), o escrito antes do dado.** A leitura semanal de 09/12 às 19h4xZ abriu as duas fichas no **Chrome do Raphael**, pela `url_produto` crua e nunca pelo link de afiliado (25.4), e as **duas estavam VIVAS**: `58215666648` (era `esgotado`) com 7.057 caracteres de corpo, `item_status: normal`, botão de compra presente e **zero** ocorrência de `Esgotado`; `23598774355` (era `produto-nao-existe`) com 2.871 caracteres contra os 1.748 de *"O produto não existe"*, `h1` e botão presentes. **ZERO CAPTCHA nas duas.** A medição inteira está em `ilhas/rodametria/dados/consertos.md`, nas linhas de 2026-12-09, que é exatamente o "pronto quando" deste despacho. A Fundação aplicou a volta em 10/12 **pela ferramenta e nunca à mão** (25.11), com `ferramentas/aplicar-volta-da-quarentena.py`, e o piso de 3 da 30.2 fechou: `/veiculos/moto-eletrica/` — **823 mil buscas/mês** — serve **3 cartões** com `rel="sponsored"`, faixa de R$ 8.500,00 a R$ 15.000,00 e mediana R$ 14.699,00. **Reconferido no ar às 16h3xZ de 10/12, na revisão 216:** 3 cartões, 3 linhas com ficha, 3 `Offer` datadas, 1.253 afirmações do portão de produto com **0 falha**, e as 12 URLs do sitemap em **200**.
+>
+> **A METADE GERAL — e o que ela corrige não é o que o despacho supunha.** O despacho escreveu que *"anúncio em quarentena está fora dessa lista por construção, então ele nunca é relido"* e isso estava certo no efeito e errado na causa: **a lista da quarentena já existia.** `ferramentas/aplicar-volta-da-quarentena.py --pendentes` já a imprimia bloco por bloco e já dizia, no próprio fecho, *"quem decide se um deles volta é o TESTE DE VIDA da ronda (25.4)"*. **O que faltava era PORTA:** a receita escrita da ronda, na seção *"O teste de vida da 25.4 tem fila consultável"* do `PROMPT.md` daquela ilha, nomeia **um** comando antes de abrir a primeira ficha — e era o outro, `aplicar-vida-de-anuncio.py --pendentes`. **Duas filas, uma porta.** Quem seguia a receita da ilha ao pé da letra nunca via a quarentena, e é por isso que os dois anúncios deste despacho só foram relidos porque **ele os nomeava um por um**.
+>
+> **O CUSTO, contado no dado em 10/12 e não estimado: 3 fichas em quarentena, NENHUMA jamais relida, a mais velha aposentada em 11/11 — 29 dias.** E a taxa de ressurreição da única amostra que esta ilha tem é **2 de 2**: os dois que foram abertos estavam vivos. Isso é o que torna a metade geral uma dívida com número em vez de uma hipótese.
+>
+> **O CONSERTO, e ele é no portão que a ronda já roda, sem portão novo (31.2).** `aplicar-vida-de-anuncio.py --pendentes` passa a fechar a saída com a seção **A QUARENTENA**, depois da fila dos publicados de propósito — é fila de **releitura**, não de primeira leitura, e não disputa a janela do navegador com quem está no ar. Por ficha: a `url_produto` **crua derivada do par (loja, item)** — e **nunca** o `encurtado` que a prosa da quarentena guarda, **porque esse encurtado é link de afiliado e a 25.4 proíbe abrir a ficha por ele**, com afirmação própria no portão cobrando que ele não apareça —, a idade em dias, a causa da aposentadoria e se a ficha está **devida**. A prosa é lida pelo `PADRAO_APOSENTADO` do coletor, que é o dono do formato, **usado e nunca copiado** (20.7).
+>
+> **A CADÊNCIA SAI DO DADO, e é a 30.9 regra 1 com a lição da 20.16 (*parede remedida DEMAIS é desperdício*).** O intervalo é lido do critério **pré-registrado** da `scooter-eletrica` em `dados/consultas-de-produto.json` — `escrito_em: 2026-11-23` → `nao_antes_de: 2026-12-11`, logo **18 dias**, que é o maior intervalo em que esta ilha já mediu o catálogo **mudar** —, nunca de um número digitado na ferramenta. Hoje isso dá **2 devidas de 3**. Cadência ausente no dado sai **NÃO SABIDA** e deixa todas devidas: não sabido não desce ninguém na fila.
+>
+> **AS DUAS COISAS QUE O PORTÃO PEGOU, e uma delas era do meu próprio desenho.** (1) A **discordância** que prova o conserto (20.8): num banco fabricado só com quarentena, a régua **velha** (*"a fila do teste de vida são os publicados"*) devolve **zero** daquelas fichas e a **nova** devolve as três — autoteste em que as duas concordam não mede conserto nenhum. (2) A linha de quarentena **fora do formato fechado** não tem data, e `''` ordena antes de qualquer `AAAA-MM-DD`: ela subia ao topo e **quebrava a promessa "da mais antiga para a mais nova" sem um erro**. O conserto é de desenho e está escrito: dois grupos, a **DENUNCIADA** primeiro e em grupo próprio (é defeito do banco, não cadência de leitura) e as lidas depois, por idade. **Ela entra na fila mesmo assim** — quem não casa com o padrão é justamente quem ninguém mais vai olhar.
+>
+> **OS NÚMEROS (20.13):** o portão desta ferramenta foi de **47 para 64 afirmações** (medido rodando a versão do `HEAD` anterior, não estimado), **0 falha, sem uma requisição de rede**; bancada sem rede **84 portões, 0 falha**; **zero portão novo** (31.2).
+>
+> **O QUE ISTO NÃO FECHA, dito para ninguém ler verde a mais:** o **veredito** das três fichas continua sendo do **navegador do Raphael**. A ficha da Shopee vem vazia desta nuvem, medido em **três portas** — `curl` com controle (quatro leituras de 160.234 bytes idênticos, inclusive um id que não é produto nenhum), Chromium desta nuvem (23 requisições a `deo.shopeemobile.com` em `ERR_TUNNEL_CONNECTION_FAILED`) e a Open API de afiliado, que **não tem campo de estoque**. O que esta passada entrega é que as três fichas passam a **aparecer** para quem tem o navegador, em vez de esperar que um despacho as nomeie uma por uma.
+
+**O TEXTO ORIGINAL SEGUE INTEIRO ABAIXO PELA 28.4: ele é a medição que pagou as duas metades.**
+
+### ~~o texto original, de 02/12/2026 às 19h2xZ–19h3xZ~~
 
 Aberto pela Fundação, na execução de 02/12 às 19h18Z, e é **19.2 por duas portas** — o veredito pede o instrumento que esta nuvem não tem, e o que ele decide é dado de banco.
 
@@ -833,6 +855,25 @@ quem reservar esta ilha com foto pendente mede ali em vez de declarar não medid
 ---
 
 ### prioridade ALTA — precisa do Raphael — A ILHA EM FOCO TOTAL ESTÁ INTEIRA ATRÁS DE **UM CAMPO DE CONFIGURAÇÃO**, E O PEDIDO ESTAVA ESPALHADO POR SEIS DESPACHOS: AQUI ELE É UMA LISTA SÓ, MEDIDA HOJE
+
+> **SONDADO EM 10/12/2026 às 16h2xZ PELA FUNDAÇÃO, PELA 20.16 REGRA 1 — SONDA E NÃO REMEDIÇÃO, E O VEREDITO NÃO MUDOU. O QUE ESTA PASSADA ACRESCENTA É QUE O PRÓPRIO PROXY PASSOU A NOMEAR A CAUSA, EM VEZ DE ELA SER DEDUZIDA DO `000`.**
+>
+> Uma linha por classe de parede mais o controle verde na mesma passada, no egresso da **nuvem da Fundação** (a parede é uma por ambiente — 20.16):
+>
+> | classe | linha sondada | hoje |
+> |---|---|---|
+> | oficial (`*.gov.br`) — F1/CNH e camada municipal | `www.gov.br` | **000** |
+> | varejo grande — nível 5 da escada da 25 | `www.casasbahia.com.br` | **000** |
+> | aplicativo da ficha da Shopee | `deo.shopeemobile.com` | **000** |
+> | controle | `rodametria.com.br` | **200** |
+>
+> **E A CAUSA SAIU DO INSTRUMENTO, não da dedução.** As passadas anteriores escreveram, com razão, que *"sempre `000` e nunca `403`"* é *"o código que diz fora da lista de permitidos, não recusado pelo host"* — uma dedução correta, mas dedução. Nesta passada o guarda de egresso desta nuvem imprimiu, host por host, a frase inteira: **`connect_rejected, HTTP 403 (this session's network settings don't allow this host)`** para os três. **Logo as três classes estão fechadas pela lista de domínios permitidos, afirmado pelo próprio guarda, e nenhuma das 8 linhas deste pedido foi atendida.** Pela 20.16 regra 2, enquanto a sonda repetir o veredito as outras linhas de cada classe **não se reabrem**: causa única medida numa linha está medida em todas.
+>
+> **E DUAS PERGUNTAS COM NÚMERO QUE ESTA LISTA PASSA A CARREGAR, pela 34.4 — elas são decisão sua, não ação a tomar, e vêm da reescrita do despacho pela 18.3 em 10/12 de manhã:**
+>
+> **(A) Os CINCO registros `rascunho` sem identificador — arquivar, parar de contá-los, ou colher no seu navegador?** Dos 16 registros de `dados/veiculos.json` sem piso de compra, **cinco** estão barrados pelo **nosso** banco e não pelo mercado: `siena-1000w-sem-cnh`, `verdevento-750w-60v-20ah`, `evoo-scooter-1000w` (têm `marca`, falta `modelo`), `l40-plus` (tem `modelo`, falta `marca`) e `scooter-chopper-1000w-48v` (falta os dois). **Medido em 10/12:** o catálogo de afiliado da Shopee — a única fonte que esta nuvem alcança — devolve **ZERO oferta** para as **seis** chaves de marca dos cinco, com controle verde na mesma janela (`patinete eletrico adulto` 10 de 10). Os cinco são `rascunho`, **não travam página nenhuma**. As três saídas: **(a)** arquivá-los do banco com a causa escrita; **(b)** deixá-los como estão e **parar de contá-los** como "defeito do nosso banco" na leitura semanal; **(c)** colher `marca`/`modelo` no seu navegador — meia dúzia de fichas de produto genérico, sem oferta na Shopee. **Nada aqui é bloco desta nuvem.**
+>
+> **(B) O `sub_id_2` do ÚNICO registro com piso — um registro, três ferramentas, um campo.** `honeywhale-m2-max` tem `afiliado.sub_id_2: null` nos dois links, e a seção 7 manda `Sub_id 2` = **código da ferramenta de origem**. Esse registro é servido pelas **três** ferramentas (F1, F2 e F3), então **um campo só não pode nomear a origem sem mentir em duas**. As três saídas: **(a)** um link por ferramenta, que **triplica** a geração de link de um registro que hoje tem dois — e a geração de link é justamente o que a 25.8 põe atrás de clique humano; **(b)** `sub_id_2` = a **superfície** (`veiculos`), que é honesto e não é o que a seção 7 escreve; **(c)** declarar `null` **com o motivo escrito no campo**, que é o que o banco faz hoje sem dizer por quê. Pela 19.2 isto não se decide em silêncio. **Os 84 anúncios de `anuncios-por-consulta.json` não têm este problema** — eles carregam `sub_id_2` por consulta —, é **um registro**, não uma classe.
 
 > **REMEDIDO EM 30/11/2026 às 16h2xZ PELA FUNDAÇÃO, E ESTA É A PRIMEIRA PASSADA EM QUE A SONDA MUDOU — A LISTA FOI REABERTA INTEIRA PELA 20.16, E AS 8 LINHAS DESTE PEDIDO SEGUEM TODAS FECHADAS.** Três passadas por domínio, controle na mesma passada, ambiente da **nuvem da Fundação**:
 >

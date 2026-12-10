@@ -85,6 +85,8 @@ A Fundação fechou os itens que eram dela numa passada só (18.2), conferiu no 
 - **ITEM 4 — nada da Fundação, como o próprio item dizia.** `primeira_indexacao: 2026-11-11` está no cabeçalho.
 - **ITEM 5 — não é fila da Fundação.** Os dois números envelhecidos são para o despacho ALTA de `dados/despachos.md` e para a conversa com o Raphael.
 
+> **AS DUAS PERGUNTAS DESTAS DUAS SEÇÕES ESTÃO AGORA NO DESPACHO **ALTA** DE `dados/despachos.md`, COMO PERGUNTA COM NÚMERO (34.4), ESCRITAS LÁ ÀS 16h4xZ DE 10/12/2026 — e é lá que o Raphael as lê.** Elas ficam aqui pela 28.4, porque este é o lugar onde a medição que as pagou está inteira; o que **pede decisão** mora na lista única da 34.5, que é o canal dele. A 34.5 é literal: *"seis despachos pedindo pedaços do mesmo gesto"* é o ruído que faz um pedido de 29 dias ficar sem resposta.
+
 ### O QUE FICA ABERTO — 1. ITEM 3 MEDIDO E NÃO FECHADO: O CONSERTO DA 25.9 NÃO SERVE A ESTES CINCO, E A MEDIÇÃO ESTÁ NA MESA
 
 O item propõe campo próprio de identificador (25.9). **Os cinco registros não têm identificador EMPACOTADO: eles não têm o NOME.** A escada combina três partes e o `termo` sai do `tipo_comercial`:
@@ -2629,6 +2631,29 @@ python3 ferramentas/aplicar-vida-de-anuncio.py --pendentes --quantos 0  # a fila
 A fila sai na ordem da 25.4: quem **nunca foi lido** (ou saiu `sem_veredito_captcha`) primeiro, com os
 que a **vitrine** mais recomenda na frente; depois os já lidos, **do mais velho para o mais novo**. Ela
 imprime a `url_produto` **crua** de cada um — é essa que se abre, nunca o link de afiliado (25.4).
+
+**E DESDE 10/12/2026 O MESMO COMANDO FECHA A FILA COM A QUARENTENA, porque era aqui que a metade geral
+do despacho de 02/12 estava aberta: a lista da quarentena já existia, atrás de OUTRA porta.** O
+despacho mediu o que valia mais que os dois anúncios que ele pedia — *"anúncio em quarentena está fora
+dessa lista por construção, então ele nunca é relido; um anúncio pode ressuscitar e ninguém olha"* — e a
+metade dos dois fechou em 09 e 10/12 com os **dois vivos** e a vitrine da cabeça de 823 mil buscas/mês
+nascendo. A metade geral não havia fechado, **e não por falta de lista**:
+`aplicar-volta-da-quarentena.py --pendentes` já imprimia a quarentena bloco por bloco e já dizia que
+*"quem decide se um deles volta é o teste de vida da ronda"*. **O que faltava era porta:** esta seção
+mandava a ronda rodar **um** comando antes de abrir a primeira ficha, e era o outro. Duas filas, uma
+porta — quem seguia a receita da ilha ao pé da letra nunca via a quarentena. Contado em 10/12: **3
+fichas, nenhuma jamais relida, a mais velha aposentada em 11/11 (29 dias)**, e os **únicos dois** que
+esta ilha já releu — e só porque um despacho os nomeava um por um — estavam **vivos os dois**.
+
+A seção da quarentena traz, por ficha, a `url_produto` **crua derivada do par (loja, item)** e nunca o
+`encurtado` que a prosa da quarentena guarda, **porque esse encurtado é link de afiliado e a 25.4
+proíbe abrir a ficha por ele** — o portão cobra isso numa afirmação própria. Ela traz a idade em dias,
+a causa da aposentadoria e se a ficha está **devida**: a cadência é a da **30.9 regra 1** e sai **lida
+do dado**, do critério pré-registrado da `scooter-eletrica` em `dados/consultas-de-produto.json`
+(`escrito_em` → `nao_antes_de` = **18 dias**), nunca de um número digitado na ferramenta. Cadência
+ausente no dado sai **NÃO SABIDA** e deixa todas devidas — não sabido não desce ninguém na fila. Linha
+de quarentena fora do formato fechado do coletor é **DENUNCIADA** em grupo próprio, no topo, e entra na
+fila mesmo assim: quem não casa com o padrão é justamente quem ninguém mais vai olhar.
 
 **DEPOIS DE LER, A RONDA NÃO ESCREVE O BANCO: ela entrega a medição, e a Fundação aplica** (25.11). O
 lado de aplicar é a mesma ferramenta, e ela aceita as catorze fichas de uma passada num arquivo só:

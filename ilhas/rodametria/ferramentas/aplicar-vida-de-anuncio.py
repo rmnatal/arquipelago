@@ -71,6 +71,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from datetime import date
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -84,6 +85,7 @@ AQUI = os.path.join(RAIZ, 'ferramentas')
 # temporario, e le o que ficou gravado. O arquivo de verdade nao e tocado.
 BANCO = os.environ.get('RDM_BANCO') or os.path.join(RAIZ, 'dados', 'anuncios-por-consulta.json')
 VITRINE = os.path.join(RAIZ, 'dados', 'vitrine-de-produto.json')
+CONSULTAS = os.path.join(RAIZ, 'dados', 'consultas-de-produto.json')
 COLETOR = os.path.join(AQUI, 'coletar-por-consulta.py')
 
 DATA_ISO = re.compile(r'^\d{4}-\d{2}-\d{2}$')
@@ -271,6 +273,127 @@ def por_que_o_ar_nao_serve(anuncio, consulta, vitrine):
             'denuncia, nao causa: a ronda tem de olhar.' % (consulta or {}).get('id'))
 
 
+# ---------------------------------------------------------------------------
+# A QUARENTENA TAMBEM E FILA DE LEITURA — metade GERAL do despacho NORMAL de
+# 02/12/2026, fechada em 10/12/2026 as 16h2xZ
+# ---------------------------------------------------------------------------
+# O DEFEITO, medido no dado e nao suposto. O despacho de 02/12 escreveu, com
+# todas as letras, o que valia mais que os dois anuncios que ele pedia:
+# *"o teste de vida da 25.4 que a ronda roda em toda passada le as FICHAS VIVAS.
+# Anuncio em quarentena esta fora dessa lista por construcao, entao ele nunca e
+# relido. Um anuncio pode ressuscitar e ninguem olha."* A metade dos dois
+# anuncios fechou em 09 e 10/12 — os dois estavam VIVOS e a vitrine da cabeca de
+# 823 mil buscas/mes nasceu. **A metade geral nao tinha fechado.**
+#
+# E A LISTA DA QUARENTENA EXISTE — o erro nao era ausencia de lista, era PORTA.
+# `aplicar-volta-da-quarentena.py --pendentes` ja a imprime bloco por bloco, e
+# ate diz *"quem decide se um deles volta e o TESTE DE VIDA da ronda (25.4)"*. Mas
+# a receita escrita da ronda, no `PROMPT.md` desta ilha, nomeia **UM** comando
+# antes de abrir a primeira ficha, e e este arquivo. Duas filas, uma porta: quem
+# segue a receita da ilha ao pe da letra nunca ve a quarentena.
+#
+# O CUSTO, contado em 10/12/2026: 3 anuncios em quarentena, nenhum NUNCA relido,
+# o mais velho aposentado em 11/11 (29 dias). E os UNICOS dois que esta ilha ja
+# releu — e so porque um despacho os nomeava um por um — estavam **vivos os
+# dois**. Taxa de ressurreicao da unica amostra que existe: 2 de 2.
+#
+# A URL QUE ESTA FILA IMPRIME E A CRUA, DERIVADA DO PAR (loja, item), E NUNCA O
+# ENCURTADO QUE A PROSA DA QUARENTENA GUARDA. A linha de quarentena carrega
+# `encurtado https://s.shopee.com.br/...`, que e LINK DE AFILIADO, e a 25.4 e
+# literal: o teste de vida se faz pela `url_produto` crua. Fila que imprimisse o
+# encurtado convidaria a ronda a quebrar a 25.4 em toda passada.
+#
+# A CADENCIA SAI DO DADO, NUNCA DE UM NUMERO DIGITADO AQUI (30.9 regra 1 e a
+# licao da 20.16: parede remedida DEMAIS e desperdicio). O intervalo e pelo menos
+# o maior em que esta ilha ja mediu o catalogo MUDAR, e esse numero ja esta
+# pre-registrado em `dados/consultas-de-produto.json`, no criterio da scooter:
+# `nao_antes_de` menos `escrito_em`. Ele e LIDO de la; ausencia dele e NAO
+# SABIDO, e nao sabido nao desce ninguem na fila — sem o numero, todos saem como
+# devidos, dizendo que a cadencia nao foi sabida.
+def intervalo_de_releitura_da_30_9(caminho=None):
+    """Quantos dias antes de reabrir uma ficha de quarentena — LIDO do dado.
+
+    Devolve `(dias, de_onde)` ou `(None, por_que_nao_sabido)`. A fonte e o
+    criterio pre-registrado da `scooter-eletrica`, que a 1.2-b.4 obriga a existir
+    escrito ANTES do dado: a distancia entre a data em que ele foi escrito e a
+    data em que ele libera a remedicao E o intervalo da 30.9 desta ilha.
+    """
+    destino = caminho or CONSULTAS
+    try:
+        d = carregar(destino)
+    except OSError as e:
+        return None, 'o arquivo %s nao pode ser lido (%s)' % (os.path.basename(destino), e)
+    for c in d.get('consultas') or []:
+        crit = c.get('criterio_da_proxima_remedicao') or {}
+        de = crit.get('escrito_em')
+        ate = crit.get('nao_antes_de')
+        if not (DATA_ISO.match(de or '') and DATA_ISO.match(ate or '')):
+            continue
+        dias = (date.fromisoformat(ate) - date.fromisoformat(de)).days
+        if dias <= 0:
+            continue
+        return dias, ('o criterio pre-registrado de %r: %s -> %s'
+                      % (c.get('id'), de, ate))
+    return None, ('nenhuma consulta de %s traz `criterio_da_proxima_remedicao` com '
+                  '`escrito_em` e `nao_antes_de` em AAAA-MM-DD'
+                  % os.path.basename(destino))
+
+
+def fila_da_quarentena(banco, em=None, intervalo=None):
+    """As fichas em quarentena, na ordem da mais antiga, com a idade e a causa.
+
+    A prosa da quarentena e lida pelo `PADRAO_APOSENTADO` do COLETOR, que e o
+    dono do formato — usado e nunca copiado (20.7). Linha fora do formato fechado
+    e DENUNCIADA e entra na fila mesmo assim: quem nao casa com o padrao e
+    justamente quem ninguem mais vai olhar.
+    """
+    col = _modulo('coletar_por_consulta', COLETOR)
+    hoje_iso = em or hoje()
+    agora = date.fromisoformat(hoje_iso)
+    if intervalo is None:
+        intervalo, de_onde = intervalo_de_releitura_da_30_9()
+    else:
+        de_onde = 'passado pelo portao'
+    saida = []
+    for bloco in banco.get('consultas') or []:
+        for linha in col.aposentados_de(bloco):
+            texto = (linha or '').strip()
+            m = col.PADRAO_APOSENTADO.match(texto)
+            if not m:
+                saida.append({'item_id': None, 'shop_id': None, 'consulta': bloco.get('id'),
+                              'aposentado_em': None, 'causa': None, 'dias': None,
+                              'url_produto': None, 'devido': True,
+                              'denuncia': 'linha de quarentena FORA do formato fechado do '
+                                          'coletor, logo item e causa nao foram lidos: %r'
+                                          % texto[:90]})
+                continue
+            item_id = int(m.group('item'))
+            shop_id = int(m.group('loja'))
+            aposentado_em = m.group('em')
+            dias = (agora - date.fromisoformat(aposentado_em)).days
+            saida.append({
+                'item_id': item_id,
+                'shop_id': shop_id,
+                'consulta': bloco.get('id'),
+                'aposentado_em': aposentado_em,
+                'causa': m.group('causa'),
+                'dias': dias,
+                # DERIVADA do par, nunca o `encurtado` da prosa: 25.4.
+                'url_produto': 'https://shopee.com.br/product/%d/%d' % (shop_id, item_id),
+                'devido': True if intervalo is None else (dias >= intervalo),
+                'denuncia': None,
+            })
+    # A ORDEM TEM DOIS GRUPOS, e o portao pegou isto no desenho e nao no ar: a
+    # linha DENUNCIADA nao tem data, e `''` ordena antes de qualquer AAAA-MM-DD —
+    # entao ela subia ao topo e quebrava a promessa "da mais antiga para a mais
+    # nova" sem nenhum erro. Ela VEM primeiro de proposito, porque e defeito do
+    # banco e nao cadencia de leitura, mas vem num grupo proprio: a ordem por
+    # idade e uma afirmacao sobre as linhas que FORAM LIDAS.
+    saida.sort(key=lambda i: (0 if i['denuncia'] else 1,
+                              i['aposentado_em'] or '', i['item_id'] or 0))
+    return saida, intervalo, de_onde
+
+
 def fila_de_leitura(banco, vitrine=None):
     """A ORDEM DA 25.4, e ela tem tres degraus — devolve (fila, ja_testados).
 
@@ -440,6 +563,40 @@ def imprimir_pendentes(banco, limite):
         print('  OS %d PUBLICADO(S) QUE O AR NAO SERVE, no fim da fila por desenho:' % len(fora))
         for i in fora:
             print('   . %-13s %-12s %s' % (i['item_id'], i['consulta'], i['por_que_fora_do_ar']))
+
+    # A QUARENTENA, E ELA VEM DEPOIS DE PROPOSITO — e fila de releitura, nao de
+    # primeira leitura, e nao disputa a janela do navegador com quem esta no ar.
+    # Mas ela VEM, porque antes de 10/12/2026 a receita da ronda nomeava so o
+    # comando acima e ninguem a abria: tres fichas, a mais velha de 29 dias,
+    # nenhuma nunca relida, e os unicos dois que esta ilha ja releu estavam VIVOS
+    # os dois.
+    quarentena, intervalo, de_onde = fila_da_quarentena(banco)
+    print('')
+    if not quarentena:
+        print('  A QUARENTENA ESTA VAZIA: zero anuncio aposentado neste banco.')
+        return 0
+    devidos = [i for i in quarentena if i['devido']]
+    print('  A QUARENTENA — %d ficha(s), FORA da conta dos publicados por construcao.'
+          % len(quarentena))
+    if intervalo is None:
+        print('    CADENCIA NAO SABIDA (%s), entao as %d saem como DEVIDAS: nao sabido nao '
+              'desce ninguem na fila.' % (de_onde, len(quarentena)))
+    else:
+        print('    Cadencia da 30.9: %d dia(s), lida de %s. DEVIDAS hoje: %d de %d.'
+              % (intervalo, de_onde, len(devidos), len(quarentena)))
+    print('    Abra a `url_produto` CRUA abaixo. A prosa da quarentena guarda um link')
+    print('    ENCURTADO, que e link de afiliado, e a 25.4 proibe abrir por ele.')
+    print('    O veredito e do navegador do Raphael (a ficha da Shopee vem vazia desta')
+    print('    nuvem, medido em tres portas) e a volta e por ferramenta, nunca a mao:')
+    print('    aplicar-volta-da-quarentena.py (25.11).')
+    for i in quarentena:
+        if i['denuncia']:
+            print('   ! %s' % i['denuncia'])
+            continue
+        marca = 'DEVIDA' if i['devido'] else 'ainda nao devida'
+        print('   . %-13s %-12s aposentado em %s (%d dia(s)) pela causa %r — %s'
+              % (i['item_id'], i['consulta'], i['aposentado_em'], i['dias'], i['causa'], marca))
+        print('       %s' % i['url_produto'])
     return 0
 
 
@@ -617,7 +774,6 @@ def conferir():
     #    por linha de comando, com `--gravar`, contra um banco FABRICADO num
     #    arquivo temporario — e o portao LE o que ficou gravado.
     import subprocess
-    import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         alvo = os.path.join(tmp, 'banco-de-mentira.json')
         gravar_banco({'id': 'de-mentira', 'consultas': [
@@ -663,6 +819,96 @@ def conferir():
         a99c = carregar(alvo)['consultas'][0]['anuncios'][0]
         diz(a99c.get('vida_veredito') == 'sem_veredito_captcha',
             'a recusa NAO podia ter gravado nada por cima')
+
+    # 9. A QUARENTENA ENTRA NA FILA — metade GERAL do despacho de 02/12/2026.
+    #    O mundo e fabricado para que o portao prove o ramo em vez de esperar que
+    #    o banco de verdade tenha uma linha torta no dia certo.
+    ENCURTADO = 'https://s.shopee.com.br/9zzNAOABRIR'
+    linha_velha = ('APOSENTADO EM 2026-11-10 — item 777 da loja 888 — Patinete de mentira — '
+                   'R$ 100,00, preco de 2026-11-01, degrau 1 da escada de chaves, encurtado '
+                   '%s, loja "LOJA" — CAUSA (esgotado): a ficha serve a palavra Esgotado '
+                   'colada ao titulo || ULTIMA MEDICAO: fabricada pelo portao' % ENCURTADO)
+    linha_nova = ('APOSENTADO EM 2026-12-08 — item 999 da loja 111 — Outro de mentira — '
+                  'R$ 200,00, preco de 2026-12-01, degrau 1 da escada de chaves, encurtado '
+                  '%s, loja "LOJA" — CAUSA (produto-nao-existe): a ficha devolve "O produto '
+                  'nao existe" || ULTIMA MEDICAO: fabricada pelo portao' % ENCURTADO)
+    torta = 'APOSENTADO: o item sumiu (prosa escrita a mao, fora do formato fechado)'
+    banco_q = {'consultas': [
+        {'id': 'patinete-eletrico', 'anuncios': [dict(base, item_id=10, serve=True)],
+         'anuncios_aposentados': [linha_nova, linha_velha, torta]},
+    ]}
+
+    q, intervalo, de_onde = fila_da_quarentena(banco_q, em='2026-12-10', intervalo=18)
+    diz(len(q) == 3, 'a fila da quarentena tinha de trazer as TRES linhas: %r' % (len(q),))
+    lidas = [i for i in q if not i['denuncia']]
+    diz([i['item_id'] for i in lidas] == [777, 999],
+        'a ordem das LIDAS tinha de ser da mais ANTIGA para a mais nova: %r'
+        % ([i['item_id'] for i in lidas],))
+    diz(q[0]['denuncia'] is not None,
+        'a linha DENUNCIADA vem primeiro, em grupo proprio: ela e defeito do banco e nao '
+        'cadencia de leitura, e sem data ela nao pode disputar a ordem por idade')
+    velha = lidas[0]
+    diz(velha['dias'] == 30 and velha['devido'] is True,
+        'a de 2026-11-10 lida em 2026-12-10 tinha de ter 30 dias e ser DEVIDA: %r' % (velha,))
+    diz(velha['causa'] == 'esgotado' and velha['shop_id'] == 888,
+        'a causa e a loja saem do PADRAO_APOSENTADO do coletor: %r' % (velha,))
+    diz(velha['url_produto'] == 'https://shopee.com.br/product/888/777',
+        'a url tinha de ser a CRUA, derivada do par (loja, item): %r' % (velha['url_produto'],))
+    # A TRAVA QUE IMPORTA MAIS QUE A URL ESTAR CERTA: o encurtado da prosa e LINK
+    # DE AFILIADO, e a 25.4 proibe abrir a ficha por ele. Fila que o carregasse
+    # convidaria a ronda a quebrar a 25.4 em toda passada.
+    diz(all(ENCURTADO not in (i.get('url_produto') or '') for i in q),
+        'NENHUM item da fila podia carregar o link ENCURTADO (25.4)')
+    nova = [i for i in q if i['item_id'] == 999][0]
+    diz(nova['dias'] == 2 and nova['devido'] is False,
+        'a de 2 dias NAO podia ser devida com cadencia de 18: %r' % (nova,))
+    denunciada = [i for i in q if i['denuncia']]
+    diz(len(denunciada) == 1 and denunciada[0]['item_id'] is None,
+        'a linha fora do formato tinha de ser DENUNCIADA, nao lida: %r' % (denunciada,))
+    diz(denunciada[0]['devido'] is True,
+        'linha torta entra na fila mesmo assim: quem nao casa com o padrao e justamente '
+        'quem ninguem mais vai olhar')
+
+    # A DISCORDANCIA QUE PROVA O CONSERTO (20.8): a regua VELHA — "a fila do teste
+    # de vida sao os publicados" — nao ve nenhuma das tres, e a nova ve as tres.
+    # Autoteste em que as duas concordam nao mede conserto nenhum.
+    fila_velha, _ = fila_de_leitura(banco_q, {'paginas': []})
+    ids_velha = {i['item_id'] for i in fila_velha}
+    diz(777 not in ids_velha and 999 not in ids_velha,
+        'a regua velha NAO podia ver a quarentena — se vir, este conserto nao e sobre nada')
+    diz(len(fila_velha) == 1,
+        'a fila dos publicados tinha de seguir com UM: a quarentena nao entra nela')
+
+    # E A QUARENTENA NAO MOVE A CONTA DOS PUBLICADOS, nos dois sentidos.
+    c_sem = contar({'consultas': [{'id': 'patinete-eletrico',
+                                   'anuncios': [dict(base, item_id=10, serve=True)]}]},
+                   {'paginas': []})
+    c_com = contar(banco_q, {'paginas': []})
+    diz(c_sem['publicados'] == c_com['publicados'] == 1,
+        'a quarentena nao podia mexer em `publicados`: %r vs %r' % (c_sem, c_com))
+
+    # A CADENCIA E LIDA DO DADO DE VERDADE, nunca digitada aqui.
+    dias_reais, onde_reais = intervalo_de_releitura_da_30_9()
+    diz(dias_reais == 18,
+        'o intervalo da 30.9 desta ilha tinha de sair do criterio pre-registrado da '
+        'scooter (2026-11-23 -> 2026-12-11 = 18 dias): %r (%s)' % (dias_reais, onde_reais))
+    diz('scooter-eletrica' in (onde_reais or ''),
+        'a procedencia do intervalo tinha de nomear de onde ele saiu: %r' % (onde_reais,))
+    # AUSENCIA E NAO SABIDO, e nao sabido nao desce ninguem na fila.
+    with tempfile.TemporaryDirectory() as tmp:
+        vazio = os.path.join(tmp, 'consultas.json')
+        with open(vazio, 'w', encoding='utf-8') as f:
+            json.dump({'consultas': [{'id': 'x'}]}, f)
+        d_none, por_que = intervalo_de_releitura_da_30_9(vazio)
+        diz(d_none is None and 'criterio_da_proxima_remedicao' in por_que,
+            'sem criterio no dado, o intervalo tinha de sair NAO SABIDO com a causa: %r'
+            % (por_que,))
+    q2, intervalo2, _ = fila_da_quarentena(banco_q, em='2026-12-10', intervalo=None)
+    if intervalo2 is None:
+        diz(all(i['devido'] for i in q2),
+            'cadencia NAO SABIDA tinha de deixar todas DEVIDAS, nunca nenhuma')
+    else:
+        diz(intervalo2 == 18, 'a cadencia do arquivo de verdade tinha de ser 18: %r' % intervalo2)
 
     print('')
     for f in falhas:
