@@ -3,79 +3,66 @@
  "ilha": "rodametria",
  "publicar": false,
  "o_que_este_arquivo_e": "O RASTRO do portao `conferir-divergencia-de-preco.py`, que precisa de rede. A bancada SEM rede (`teste-cadencia-de-recoleta.py`) REPROVA quando este arquivo esta ausente ou mais velho que o `colhido_em` do banco — rastro mais velho que o dado e rastro sobre outro dado. Mesma funcao que `dados/ultimo-pixel.json` cumpre para o teto da 32.5.",
- "medido_em": "2026-12-09T13:43Z",
- "medido_em_data": "2026-12-09",
- "colhido_em_do_banco": "2026-12-08",
+ "medido_em": "2026-12-10T11:01Z",
+ "medido_em_data": "2026-12-10",
+ "colhido_em_do_banco": "2026-12-10",
  "canal": "Open API de afiliado da Shopee, productOfferV2 por palavra-chave (nunca o link de afiliado)",
  "por_que_este_canal": "Medido em 02/12/2026 nesta nuvem: a `url_produto` crua devolve 200 com 160 KB e ZERO preco (a ficha e casca de JavaScript); em Chromium desta nuvem o corpo vem vazio; e a rota `productOfferV2` por `itemId` devolve `wrong type`. A releitura por CHAVE responde, e foi validada no centavo contra a leitura humana da ronda de 02/12 nos item_id 20998008328 (R$ 2.486,99) e 21599581551 (R$ 2.499,99).",
  "teto_pct": 10.0,
  "aviso_pct": 5.0,
  "de_onde_sai_o_teto": "As 10 fichas medidas em 02/12/2026 se separam em dois grupos com um vazio entre eles: 6 casaram no centavo, 2 deram ruido de cupom (-0,9% e +1,2%) e 2 andaram de verdade (-28,6% e -30,9%). Entre 1,2% e 28,6% nao ha nada medido, e 10% cai nesse vazio.",
- "amostra": 82,
- "relidos": 75,
- "nao_relidos": 7,
+ "amostra": 85,
+ "relidos": 53,
+ "nao_relidos": 32,
  "maior_divergencia": {
-  "item_id": 40580407306,
-  "shop_id": 1430676030,
-  "nome": "Patinete Elétrico 800W Pico 1000W 40km/h Bateria 36V 15Ah Pneu 10” Off",
-  "preco_banco": 1799.0,
-  "preco_na_tela": "R$ 1.799,00",
-  "url_produto": "https://shopee.com.br/product/1430676030/40580407306",
-  "no_carrossel": false,
-  "preco_loja": 1699.0,
-  "divergencia_pct": -5.56,
-  "veredito": "aviso"
+  "item_id": 58217716573,
+  "shop_id": 1927337589,
+  "nome": "Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Com",
+  "preco_banco": 2299.88,
+  "preco_na_tela": "R$ 2.299,88",
+  "url_produto": "https://shopee.com.br/product/1927337589/58217716573",
+  "no_carrossel": true,
+  "preco_loja": 2299.88,
+  "divergencia_pct": 0.0,
+  "veredito": "ok"
  },
  "reprovados": [],
- "avisos": [
-  {
-   "item_id": 40580407306,
-   "shop_id": 1430676030,
-   "nome": "Patinete Elétrico 800W Pico 1000W 40km/h Bateria 36V 15Ah Pneu 10” Off",
-   "preco_banco": 1799.0,
-   "preco_na_tela": "R$ 1.799,00",
-   "url_produto": "https://shopee.com.br/product/1430676030/40580407306",
-   "no_carrossel": false,
-   "preco_loja": 1699.0,
-   "divergencia_pct": -5.56,
-   "veredito": "aviso"
-  }
- ],
+ "avisos": [],
  "veredito": "APROVADO",
  "itens": [
   {
    "item_id": 58217716573,
    "nome": "Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Com",
-   "preco_banco": 2299.89,
+   "preco_banco": 2299.88,
    "preco_loja": 2299.88,
-   "divergencia_pct": -0.0,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": true
   },
   {
    "item_id": 58267720195,
    "nome": "Bicicleta Elétrica Dobrável Para Adultos Com Pedalada Assistida Suport",
-   "preco_banco": 2299.89,
+   "preco_banco": 2299.88,
    "preco_loja": 2299.88,
-   "divergencia_pct": -0.0,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": false
   },
   {
    "item_id": 58267857893,
    "nome": "Bicicleta Dobrável Elétrica Adultos 400W 48V Bateria de Lítio Removíve",
-   "preco_banco": 2299.89,
+   "preco_banco": 2299.88,
    "preco_loja": 2299.88,
-   "divergencia_pct": -0.0,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": false
   },
   {
    "item_id": 58220407859,
    "nome": "Bicicleta Elétrica Adulto Dobrável T1 400W Aro 14 Banco Duplo Bateria ",
-   "preco_banco": 2259.88,
-   "preco_loja": 2259.89,
-   "divergencia_pct": 0.0,
+   "preco_banco": 2259.89,
+   "preco_loja": 2259.88,
+   "divergencia_pct": -0.0,
    "veredito": "ok",
    "no_carrossel": true
   },
@@ -95,15 +82,15 @@
    "preco_loja": 2259.88,
    "divergencia_pct": 0.0,
    "veredito": "ok",
-   "no_carrossel": false
+   "no_carrossel": true
   },
   {
    "item_id": 23893181015,
    "nome": "Bicicleta elétrica dobrável para adultos NUDA, pedal tripulado, compra",
    "preco_banco": 2499.99,
-   "preco_loja": 2499.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": true
   },
   {
@@ -113,14 +100,14 @@
    "preco_loja": 2299.99,
    "divergencia_pct": 0.0,
    "veredito": "ok",
-   "no_carrossel": true
+   "no_carrossel": false
   },
   {
    "item_id": 58272235351,
    "nome": "Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Com",
-   "preco_banco": 2259.88,
-   "preco_loja": 2259.89,
-   "divergencia_pct": 0.0,
+   "preco_banco": 2259.89,
+   "preco_loja": 2259.88,
+   "divergencia_pct": -0.0,
    "veredito": "ok",
    "no_carrossel": false
   },
@@ -128,9 +115,9 @@
    "item_id": 23098804154,
    "nome": "HONEYWHALE B20 Bicicleta Elétrica Adulto, 440W-35KM-25KM/H-120KG, Bike",
    "preco_banco": 2399.0,
-   "preco_loja": 2399.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -164,9 +151,9 @@
    "item_id": 58266718686,
    "nome": "HONEYWHALE S6-S Bicicleta Elétrica, 750W-40KM-35KM/H-125KG, Scooter-Eb",
    "preco_banco": 3799.0,
-   "preco_loja": 3799.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -200,9 +187,9 @@
    "item_id": 58266329767,
    "nome": "Honeywhale BK08 Bicicleta Elétrica Para Adultos, 1050W*2-65KM-55KM/H-1",
    "preco_banco": 8899.0,
-   "preco_loja": 8899.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -272,63 +259,63 @@
    "item_id": 55020059171,
    "nome": "Honeywhale F6 Pro-s Bicicleta Elétrica, 900w-50km-45km/h-120kg, Scoote",
    "preco_banco": 5999.0,
-   "preco_loja": 5999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58267792742,
    "nome": "Honeywhale F6 Pro-s Bicicleta Elétrica, 900w-50km-45km/h-120kg, Scoote",
    "preco_banco": 5999.0,
-   "preco_loja": 5999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 52669970296,
    "nome": "Bicicleta Elétrica HONEYWHALE S150 Adulto com Aro 29 e Autonomia de 10",
    "preco_banco": 6999.0,
-   "preco_loja": 6999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58216411986,
    "nome": "Bicicleta Elétrica HONEYWHALE S150 Adulto com Aro 29 e Autonomia de 10",
    "preco_banco": 6999.0,
-   "preco_loja": 6999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 48969931715,
    "nome": "HONEYWHALE BK07 Bicicleta Elétrica Adulto 2000W, 53KM/H-45KM-180KG, 48",
    "preco_banco": 10999.0,
-   "preco_loja": 10999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 22599879534,
    "nome": "HONEYWHALE BK07 Bicicleta Elétrica Adulto 2000W, 53KM/H-45KM-180KG, 48",
    "preco_banco": 10999.0,
-   "preco_loja": 10999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58266329942,
    "nome": "Bicicleta Elétrica HONEYWHALE BK09 de 19\" para Adulto com e 60 km/h,Au",
    "preco_banco": 13999.0,
-   "preco_loja": 13999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -341,93 +328,147 @@
    "no_carrossel": false
   },
   {
-   "item_id": 22994639601,
-   "nome": "Patinete Elétrico Adulto Dobrável 550W Até 150Kg 40KM Autonomia 40KM/H",
-   "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
+   "item_id": 58215666648,
+   "nome": "Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elét",
+   "preco_banco": 8500.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 58270189618,
+   "nome": "VYRON Moto Elétrica Cross GT600 7500W Pico 72V 30Ah Off Road Trilha Ad",
+   "preco_banco": 14699.0,
+   "preco_loja": 14699.0,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": true
   },
   {
-   "item_id": 58200242793,
-   "nome": "Patinete Elétrico Adulto 650W Dobrável Bluetooth 36V Autonomia Até 40k",
-   "preco_banco": 1799.0,
-   "preco_loja": null,
-   "divergencia_pct": null,
-   "veredito": "nao_relido",
-   "no_carrossel": false
+   "item_id": 23598774355,
+   "nome": "Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré",
+   "preco_banco": 15000.0,
+   "preco_loja": 15000.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 22994639601,
+   "nome": "Patinete Elétrico Adulto Dobrável 550W Até 150Kg 40KM Autonomia 40KM/H",
+   "preco_banco": 1783.95,
+   "preco_loja": 1783.95,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
   },
   {
    "item_id": 40580407306,
    "nome": "Patinete Elétrico 800W Pico 1000W 40km/h Bateria 36V 15Ah Pneu 10” Off",
-   "preco_banco": 1799.0,
+   "preco_banco": 1699.0,
    "preco_loja": 1699.0,
-   "divergencia_pct": -5.56,
-   "veredito": "aviso",
-   "no_carrossel": false
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 58266337915,
+   "nome": "800w Patinete Elétrico Adulto Scooter Elétrica Trailforge-T1 Dobrável ",
+   "preco_banco": 2317.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": true
   },
   {
    "item_id": 23594228589,
    "nome": "Honeywhale M2 Max-b Patinete Elétrico Adulto, 500w Scooter Elétrica, 3",
    "preco_banco": 2599.0,
-   "preco_loja": 2599.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": true
+  },
+  {
+   "item_id": 58265761499,
+   "nome": "Trailforge-X8 Patinete Elétrico Adultos 500W Scooter Eletrica Dobrável",
+   "preco_banco": 1949.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": true
   },
   {
    "item_id": 22494420073,
    "nome": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
    "preco_banco": 2349.0,
-   "preco_loja": 2349.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": true
-  },
-  {
-   "item_id": 18499727676,
-   "nome": "Patinete Elétrico Adulto 550W 36V, Bateria 7.5AH, 40km Alcance, Suport",
-   "preco_banco": 1799.0,
    "preco_loja": null,
    "divergencia_pct": null,
    "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
+   "item_id": 23794063342,
+   "nome": "Patinete Elétrico Adulto Dobrável Turbo 650W - 40km/h, 40km Autonomia ",
+   "preco_banco": 1783.95,
+   "preco_loja": 1783.95,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
    "item_id": 20299836765,
    "nome": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32K",
    "preco_banco": 2299.0,
-   "preco_loja": 2299.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": true
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
   },
   {
    "item_id": 58265620141,
    "nome": "Trailforge-T1 Patinete Elétrico Adulto Dobrável 800w Scooter Elétrica ",
    "preco_banco": 2317.0,
-   "preco_loja": 2317.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": true
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
   },
   {
    "item_id": 22894768710,
    "nome": "Patinete Elétrico 150Kg Profissional para Scooter 550W Adultos em Ação",
-   "preco_banco": 1799.0,
+   "preco_banco": 1783.95,
    "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 20499500115,
+   "nome": "Patinete Elétrico Dobrável Para Adultos 550W Bivolt 36V",
+   "preco_banco": 1783.95,
+   "preco_loja": 1783.95,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": false
   },
   {
    "item_id": 49958957220,
    "nome": "Patinete Elétrico Adulto Dobrável 650W Até 40km/h Autonomia Até 40km P",
-   "preco_banco": 1799.0,
+   "preco_banco": 1783.95,
    "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 22795012305,
+   "nome": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
+   "preco_banco": 2349.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -458,66 +499,39 @@
    "no_carrossel": false
   },
   {
-   "item_id": 23298837518,
-   "nome": "Patinete Elétrico Para Adultos Dobrável 550W Bivolt 36V Capacidade De ",
-   "preco_banco": 1799.0,
+   "item_id": 58211802158,
+   "nome": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32K",
+   "preco_banco": 2299.0,
    "preco_loja": null,
    "divergencia_pct": null,
    "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
-   "item_id": 20499500115,
-   "nome": "Patinete Elétrico Dobrável Para Adultos 550W Bivolt 36V",
-   "preco_banco": 1799.0,
-   "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
-   "item_id": 58211802158,
-   "nome": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32K",
-   "preco_banco": 2299.0,
-   "preco_loja": 2299.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
-   "item_id": 22795012305,
-   "nome": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
-   "preco_banco": 2349.0,
-   "preco_loja": 2349.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
-   "item_id": 58261104256,
-   "nome": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
-   "preco_banco": 2349.0,
-   "preco_loja": 2349.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
    "item_id": 23199675680,
    "nome": "Patinete Elétrico HONEYWHALE H2 1200W, para Adultos, com Autonomia de ",
    "preco_banco": 4399.0,
-   "preco_loja": 4399.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 22494353033,
    "nome": "HONEYWHALE T4B-N Patinete Eletrico Adulto 1000W 55KM/H 50KM",
    "preco_banco": 4599.0,
-   "preco_loja": 4599.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58261104256,
+   "nome": "HONEYWHALE M1 MAX Patinete Elétrico Adulto 500W 32KM/H 22KM",
+   "preco_banco": 6099.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -539,56 +553,38 @@
    "no_carrossel": false
   },
   {
-   "item_id": 58253809160,
-   "nome": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobra",
-   "preco_banco": 1799.0,
-   "preco_loja": null,
-   "divergencia_pct": null,
-   "veredito": "nao_relido",
+   "item_id": 58206076082,
+   "nome": "GM5 P5 Patinete Elétrico Scooter Adulto 500W, 30km/h Velocidade Máxima",
+   "preco_banco": 1699.0,
+   "preco_loja": 1699.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
    "no_carrossel": false
   },
   {
-   "item_id": 58259203469,
-   "nome": "Patinete Elétrico Adulto 650W Scooter Dobrável Suporta 150Kg COM AMORT",
-   "preco_banco": 1799.0,
-   "preco_loja": null,
-   "divergencia_pct": null,
-   "veredito": "nao_relido",
-   "no_carrossel": false
-  },
-  {
-   "item_id": 58215881930,
-   "nome": "Patinete Elétrico Dobrável Adulto 550W Motor Potente Bivolt 36V Até 15",
-   "preco_banco": 1799.0,
-   "preco_loja": null,
-   "divergencia_pct": null,
-   "veredito": "nao_relido",
+   "item_id": 58257047422,
+   "nome": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocid",
+   "preco_banco": 1699.0,
+   "preco_loja": 1699.0,
+   "divergencia_pct": 0.0,
+   "veredito": "ok",
    "no_carrossel": false
   },
   {
    "item_id": 18899612551,
    "nome": "Patinete Elétrico Adulto 550W 36V Bateria 7.5Ah Autonomia 40km Suporta",
-   "preco_banco": 1799.0,
+   "preco_banco": 1783.95,
    "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
-   "item_id": 58223160176,
-   "nome": "Patinete Elétrico 550W Scooter de Alumínio Para Adultos,40 KM/H, Dobra",
-   "preco_banco": 1799.0,
-   "preco_loja": null,
-   "divergencia_pct": null,
-   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 23194768372,
    "nome": "Patinete Elétrico Adulto 550W Suporta 150kg Longa Autonomia Dobrável c",
-   "preco_banco": 1799.0,
+   "preco_banco": 1783.95,
    "preco_loja": 1783.95,
-   "divergencia_pct": -0.84,
+   "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": false
   },
@@ -629,24 +625,6 @@
    "no_carrossel": false
   },
   {
-   "item_id": 58206076082,
-   "nome": "GM5 P5 Patinete Elétrico Scooter Adulto 500W, 30km/h Velocidade Máxima",
-   "preco_banco": 1999.0,
-   "preco_loja": 1999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
-   "item_id": 58257047422,
-   "nome": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocid",
-   "preco_banco": 1999.0,
-   "preco_loja": 1999.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
    "item_id": 58254682986,
    "nome": "Patinete Elétrico Adulto Motorizado, 8.5‘’ Tires, 350W Motor, Capacida",
    "preco_banco": 2178.0,
@@ -665,21 +643,21 @@
    "no_carrossel": false
   },
   {
-   "item_id": 58211187846,
-   "nome": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32K",
-   "preco_banco": 2299.0,
-   "preco_loja": 2299.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
    "item_id": 58212391371,
    "nome": "500W Patinete Elétrico Adulto, Scooter Eletrica, 32KM/H Velocidade, 22",
    "preco_banco": 2299.0,
-   "preco_loja": 2299.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 22698734603,
+   "nome": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32K",
+   "preco_banco": 2299.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -737,37 +715,73 @@
    "no_carrossel": false
   },
   {
-   "item_id": 58261182041,
-   "nome": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocid",
+   "item_id": 55767506305,
+   "nome": "M4 HONEYWHALE 600W Patinete Elétrico Adulto, Scooter Eletrica, Velocid",
    "preco_banco": 3899.0,
-   "preco_loja": 3899.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58262154006,
    "nome": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocid",
    "preco_banco": 3899.0,
-   "preco_loja": 3899.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
-   "no_carrossel": false
-  },
-  {
-   "item_id": 55767506305,
-   "nome": "M4 HONEYWHALE 600W Patinete Elétrico Adulto, Scooter Eletrica, Velocid",
-   "preco_banco": 3899.0,
-   "preco_loja": 3899.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58216497181,
    "nome": "600W Patinete Elétrico Adulto, Scooter Eletrica, Velocidade de 40km/h,",
    "preco_banco": 3899.0,
-   "preco_loja": 3899.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 19399840461,
+   "nome": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, 40km/h ",
+   "preco_banco": 3899.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 23494228535,
+   "nome": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocid",
+   "preco_banco": 3899.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 23698725225,
+   "nome": "HONEYWHALE T8a Patinete Elétrico Adulto, 950 W Scooter Eletrica, 55 Km",
+   "preco_banco": 4599.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58211187846,
+   "nome": "HONEYWHALE M2 MAX Patinete Elétrico Adulto, 500W Scooter Eletrica, 32K",
+   "preco_banco": 5099.0,
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
+   "no_carrossel": false
+  },
+  {
+   "item_id": 58261182041,
+   "nome": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocid",
+   "preco_banco": 7099.0,
+   "preco_loja": 7099.0,
    "divergencia_pct": 0.0,
    "veredito": "ok",
    "no_carrossel": false

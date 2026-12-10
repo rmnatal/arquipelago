@@ -238,6 +238,77 @@ def candidatas(registro, entidade, escada):
     return saida
 
 
+def ingredientes(registro, entidade, escada):
+    """As TRES partes que a escada de palavra-chave combina, e quais existem.
+
+    Devolve [(nome, valor)] na ordem em que a escada as usa. Valor `None` quer
+    dizer que o banco nao tem aquela parte — e a razao de cada ausencia nao e a
+    mesma, que e exatamente o que esta funcao existe para deixar dito.
+
+    POR QUE ELA NASCEU, MEDIDO EM 10/12/2026. A causa que esta regua gravava
+    quando nenhum degrau compoe dizia *"faltam os dois identificadores que a
+    escada combina"* — e nos cinco registros de `dados/veiculos.json` que estavam
+    nesse estado isso era **falso em quatro**: a `siena-1000w-sem-cnh` tem
+    `marca`, a `verdevento-750w-60v-20ah` tem `marca`, a `evoo-scooter-1000w`
+    tem `marca` e a `l40-plus` tem `modelo`. O que faltava para as quatro era a
+    SEGUNDA parte **e** o `termo`, que e `null` porque `tipo_comercial` e
+    `nao_declarado` — e o esquema ja escreve essa aritmetica com todas as
+    letras: *"Sem termo, o registro so compoe chave se tiver marca E modelo"*.
+    A quinta, `scooter-chopper-1000w-48v`, e o caso oposto: ela tem o TERMO
+    (`scooter eletrica`) e mais nada, e nenhum degrau usa o termo sozinho, de
+    proposito, porque `scooter eletrica` sozinha daria a varios registros a
+    MESMA busca.
+
+    O CUSTO DA IMPRECISAO NAO E DE REDACAO, e e a 25.9 ao pe da letra — *"a
+    recusa se disfarca de mercado"*, com uma camada a mais: a causa escrita
+    empacotava TRES estados diferentes numa frase, e a leitura semanal de
+    09/12/2026 leu os cinco como uma classe so (*"o banco nao tem com o que
+    compor chave nenhuma — faltam os dois identificadores"*) e despachou um
+    conserto unico para eles. Tres estados numa frase viram um numero que nao
+    diz o que fazer: um precisa de `modelo`, outro de `marca`, e o terceiro nao
+    tem conserto de dado nenhum do lado da escada.
+    """
+    marca = registro.get("marca")
+    if entidade == "VEICULO":
+        return [("marca", marca), ("modelo", registro.get("modelo")),
+                ("termo", termo_de(escada, "VEICULO", registro.get("tipo_comercial")))]
+    return [("marca", marca),
+            ("termo", termo_de(escada, "PECA", registro.get("tipo"))),
+            ("medida", medida_de_encaixe(registro))]
+
+
+def causa_de_nenhum_degrau(registro, entidade, escada, hoje):
+    """A causa escrita quando `candidatas()` volta vazia, parte por parte.
+
+    Ela nomeia o que o registro TEM, o que FALTA, e — quando o termo e a parte
+    ausente — por que ele e `null`, que e dado CERTO e nao lacuna: o titulo da
+    fonte nao se comprometeu com uma palavra (`tipo_comercial: nao_declarado`),
+    e escolher uma aqui seria a ilha inventando o nome do produto (secao 26).
+    """
+    partes = ingredientes(registro, entidade, escada)
+    tem = [n for n, v in partes if v not in (None, "")]
+    falta = [n for n, v in partes if v in (None, "")]
+    frase_do_termo = ""
+    if "termo" in falta:
+        frase_do_termo = (
+            " O `termo` e null porque `tipo_comercial` e %r, e isso e dado CERTO e nao "
+            "lacuna: o titulo da fonte nao se comprometeu com UMA palavra, e escolher "
+            "uma aqui seria a ilha inventando o nome do produto (secao 26). O esquema ja "
+            "escreve a aritmetica: sem termo, o registro so compoe chave se tiver marca E "
+            "modelo." % (registro.get("tipo_comercial") if entidade == "VEICULO"
+                         else registro.get("tipo"),))
+    return (
+        "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro. A "
+        "escada combina %d partes e este registro tem %s e nao tem %s.%s Compor so pelo "
+        "termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a "
+        "fonte declarou, e o conserto e COLHER a parte que falta (identidade_minima do "
+        "esquema), nunca afrouxar a escada. || ULTIMA TENTATIVA: %s."
+        % (len(partes),
+           ", ".join("`%s`" % n for n in tem) if tem else "NENHUMA das partes",
+           ", ".join("`%s`" % n for n in falta) if falta else "nada",
+           frase_do_termo, hoje))
+
+
 def url_crua(chave):
     return BUSCA_CRUA % quote(chave)
 
@@ -438,11 +509,12 @@ def trabalhar(dados, gravar, so=None):
                             "CAUSA: a medicao da palavra-chave nao chegou a loja. || ULTIMA TENTATIVA: "
                             "%s — %s." % (hoje, por_que))
                     elif not candidatas(r, entidade, escada):
-                        af["motivo_sem_url_busca"] = (
-                            "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — "
-                            "faltam os dois identificadores que a escada combina, e compor so pelo termo "
-                            "daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a "
-                            "fonte declarou. || ULTIMA TENTATIVA: %s." % hoje)
+                        # A CAUSA SAI PARTE POR PARTE, e nao numa frase que
+                        # empacota tres estados diferentes: ver
+                        # `causa_de_nenhum_degrau` e a medicao de 10/12/2026 no
+                        # comentario de `ingredientes`.
+                        af["motivo_sem_url_busca"] = causa_de_nenhum_degrau(
+                            r, entidade, escada, hoje)
                     else:
                         tent = "; ".join(
                             "%s=%s (%s oferta(s), %s servem)"

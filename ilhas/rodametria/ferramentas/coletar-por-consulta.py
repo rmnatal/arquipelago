@@ -532,6 +532,53 @@ CAMPOS_QUE_ATRAVESSAM_A_COLETA = (
 )
 
 
+# O TESTE DE VIDA DA 25.4 ATRAVESSA A COLETA, POR ANUNCIO — e isto e per-ANUNCIO,
+# nao per-bloco, por isso ele nao cabe na lista de cima (10/12/2026).
+#
+# O QUE FOI MEDIDO, e a propria ronda de 09/12/2026 pre-registrou a pergunta: ela
+# fechou a passada dizendo que o que a ronda seguinte tem de reconferir e *"se os
+# 17 `vida_lida_em` de hoje continuam no banco depois de a Fundacao regerar a
+# vitrine"*. A resposta era NAO: `montar()` monta o bloco do zero a partir da
+# API, e tudo o que nao atravessa MORRE na recoleta, em silencio. Contados em
+# 10/12/2026 antes da recoleta da `patinete-eletrico`: 19 anuncios com veredito
+# de vida gravado nos tres blocos, nenhum deles reposto por rede nenhuma — o
+# teste de vida nao e tarefa desta nuvem (25.4), quem o mede e a ronda no
+# navegador do Raphael, e uma recoleta apagaria a fila inteira que
+# `aplicar-vida-de-anuncio.py --pendentes` ordena.
+#
+# POR QUE ELE PODE ATRAVESSAR SEM MENTIR, que e a trava da lista de cima: estes
+# campos carregam a PROPRIA data (`vida_lida_em`) e o proprio instrumento
+# (`vida_lida_por`). Carregar o valor velho nao publica a leitura de anteontem
+# com a data de hoje — publica a leitura de anteontem COM A DATA DE ANTEONTEM,
+# que e o oposto. O preco nao atravessa justamente porque o `coletado_em` dele
+# seria reescrito pela coleta.
+CAMPOS_DE_VIDA_QUE_ATRAVESSAM = ('vida_lida_em', 'vida_veredito', 'vida_lida_por')
+
+
+def vida_atravessa(novo_bloco, bloco_antigo):
+    """Copia o veredito de vida do anuncio ANTIGO para o anuncio NOVO, por item_id.
+
+    Devolve quantos anuncios receberam veredito de volta. Imprime a conta (secao
+    8): o que uma coleta apaga em silencio e o que a passada seguinte redescobre
+    do zero — e aqui o "do zero" custa uma ida ao navegador de uma pessoa.
+    """
+    antigos = {int(a.get('item_id') or 0): a
+               for a in (bloco_antigo or {}).get('anuncios') or []}
+    quantos = 0
+    for a in novo_bloco['anuncios']:
+        velho = antigos.get(int(a.get('item_id') or 0))
+        if not velho or not velho.get('vida_lida_em'):
+            continue
+        for campo in CAMPOS_DE_VIDA_QUE_ATRAVESSAM:
+            if velho.get(campo) is not None:
+                a[campo] = velho[campo]
+        quantos += 1
+    if quantos:
+        print('  VIDA QUE ATRAVESSOU: %d anuncio(s) voltaram com o veredito do teste de '
+              'vida que a ronda mediu (25.4), com a data e o instrumento dela.' % quantos)
+    return quantos
+
+
 def atravessar_a_coleta(novo_bloco, bloco_antigo):
     """Carrega do bloco antigo o que a recoleta nao sabe refazer, e aplica a
     quarentena: RECUSA o anuncio que ela nomeia.
@@ -551,6 +598,8 @@ def atravessar_a_coleta(novo_bloco, bloco_antigo):
     for campo in CAMPOS_QUE_ATRAVESSAM_A_COLETA:
         if bloco_antigo.get(campo) and not novo_bloco.get(campo):
             novo_bloco[campo] = bloco_antigo[campo]
+
+    vida_atravessa(novo_bloco, bloco_antigo)
 
     quarentena = ids_em_quarentena(novo_bloco)
     fora = [a for a in novo_bloco['anuncios'] if int(a.get('item_id') or 0) in quarentena]

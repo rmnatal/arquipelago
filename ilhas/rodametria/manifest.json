@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 211,
+  "revisao": 213,
   "atualizado_em": "2026-12-10",
   "estado": "viva",
   "desembarque": {
@@ -150,8 +150,8 @@
       "arquivo": "dados/veiculos.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "781f068982e47b8785755ff3f835a17806859244a400cdf848287d896bab0f24",
-      "mudou_em": "2026-12-08",
+      "sha256": "1c7c577878820db40be6ec29b8c6d5d47c6fac84c39fbecde85e66ae8a6bf011",
+      "mudou_em": "2026-12-10",
       "descricao": "Banco de veiculos. A F2 conta a prestacao de contas dele."
     },
     {
@@ -159,8 +159,8 @@
       "arquivo": "dados/pecas.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "16b0b0b49d3e65f147804e4d4147f0a8352dc816a014330a070553018df70ef8",
-      "mudou_em": "2026-12-08",
+      "sha256": "3bd90d93124a144bae372dfbbdc0287e7378b154eaafbedac53b175307e3a5f9",
+      "mudou_em": "2026-12-10",
       "descricao": "Banco de pecas."
     },
     {
@@ -186,7 +186,7 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "e7f2f33ff780e2bf41ea05a77176f2f863858dcedbcdaf120cb560ac345bfe93",
+      "sha256": "5206397f58ef53ea831bd1503e11369d2850c3f58f5d5a6cb024f647c0fd40ce",
       "mudou_em": "2026-12-10",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
@@ -204,7 +204,7 @@
       "arquivo": "dados/anuncios-por-consulta.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "0a75a29373ea31a20539d53c2e46bf1eaf887633a1298ec3f8ba35e72f27fa22",
+      "sha256": "6653d39a59cb2c898bedd0c054af3a82d22d6e91b871e505bfce8a1734766a01",
       "mudou_em": "2026-12-10",
       "descricao": "Os anuncios lidos na Shopee, com o veredito da regua de relevancia por anuncio, a escada medida e as fotos com largura e altura lidas no cabecalho do arquivo na CDN."
     },

@@ -764,7 +764,7 @@
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
    "status": "rascunho",
-   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-10-28 e nao suposta.",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-10 e nao suposta.",
    "divergencias": [],
    "afirmacao_do_vendedor": [
     {
@@ -789,8 +789,17 @@
     "sub_id_1": null,
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro. A escada combina 3 partes e este registro tem `marca` e nao tem `modelo`, `termo`. O `termo` e null porque `tipo_comercial` e 'nao_declarado', e isso e dado CERTO e nao lacuna: o titulo da fonte nao se comprometeu com UMA palavra, e escolher uma aqui seria a ilha inventando o nome do produto (secao 26). O esquema ja escreve a aritmetica: sem termo, o registro so compoe chave se tiver marca E modelo. Compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou, e o conserto e COLHER a parte que falta (identidade_minima do esquema), nunca afrouxar a escada. || ULTIMA TENTATIVA: 2026-12-10.",
+    "intestavel": false,
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "medido_em": null,
+    "regua_de_relevancia_aplicada": false,
+    "motivo_sem_regua_de_relevancia": "`tipo_comercial` 'nao_declarado' nao tem consulta declarada, logo nao tem familia a aplicar. O esquema o declara `null` de proposito."
    },
    "imagem": null,
    "fontes": {
@@ -1074,7 +1083,7 @@
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
    "status": "rascunho",
-   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-10-28 e nao suposta.",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-10 e nao suposta.",
    "divergencias": [],
    "afirmacao_do_vendedor": [],
    "alteracao_pos_compra": [],
@@ -1101,8 +1110,17 @@
     "sub_id_1": null,
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro. A escada combina 3 partes e este registro tem `marca` e nao tem `modelo`, `termo`. O `termo` e null porque `tipo_comercial` e 'nao_declarado', e isso e dado CERTO e nao lacuna: o titulo da fonte nao se comprometeu com UMA palavra, e escolher uma aqui seria a ilha inventando o nome do produto (secao 26). O esquema ja escreve a aritmetica: sem termo, o registro so compoe chave se tiver marca E modelo. Compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou, e o conserto e COLHER a parte que falta (identidade_minima do esquema), nunca afrouxar a escada. || ULTIMA TENTATIVA: 2026-12-10.",
+    "intestavel": false,
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "medido_em": null,
+    "regua_de_relevancia_aplicada": false,
+    "motivo_sem_regua_de_relevancia": "`tipo_comercial` 'nao_declarado' nao tem consulta declarada, logo nao tem familia a aplicar. O esquema o declara `null` de proposito."
    },
    "imagem": null,
    "fontes": {
@@ -1294,7 +1312,7 @@
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
    "status": "rascunho",
-   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-10-28 e nao suposta.",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-10 e nao suposta.",
    "divergencias": [],
    "afirmacao_do_vendedor": [],
    "alteracao_pos_compra": [],
@@ -1321,8 +1339,17 @@
     "sub_id_1": null,
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher marca e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro. A escada combina 3 partes e este registro tem `modelo` e nao tem `marca`, `termo`. O `termo` e null porque `tipo_comercial` e 'nao_declarado', e isso e dado CERTO e nao lacuna: o titulo da fonte nao se comprometeu com UMA palavra, e escolher uma aqui seria a ilha inventando o nome do produto (secao 26). O esquema ja escreve a aritmetica: sem termo, o registro so compoe chave se tiver marca E modelo. Compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou, e o conserto e COLHER a parte que falta (identidade_minima do esquema), nunca afrouxar a escada. || ULTIMA TENTATIVA: 2026-12-10.",
+    "intestavel": false,
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "medido_em": null,
+    "regua_de_relevancia_aplicada": false,
+    "motivo_sem_regua_de_relevancia": "`tipo_comercial` 'nao_declarado' nao tem consulta declarada, logo nao tem familia a aplicar. O esquema o declara `null` de proposito."
    },
    "imagem": null,
    "fontes": {
@@ -1402,7 +1429,7 @@
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
    "status": "rascunho",
-   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-10-28 e nao suposta.",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-10 e nao suposta.",
    "divergencias": [],
    "afirmacao_do_vendedor": [
     {
@@ -1437,8 +1464,17 @@
     "sub_id_1": null,
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher modelo e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro. A escada combina 3 partes e este registro tem `marca` e nao tem `modelo`, `termo`. O `termo` e null porque `tipo_comercial` e 'nao_declarado', e isso e dado CERTO e nao lacuna: o titulo da fonte nao se comprometeu com UMA palavra, e escolher uma aqui seria a ilha inventando o nome do produto (secao 26). O esquema ja escreve a aritmetica: sem termo, o registro so compoe chave se tiver marca E modelo. Compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou, e o conserto e COLHER a parte que falta (identidade_minima do esquema), nunca afrouxar a escada. || ULTIMA TENTATIVA: 2026-12-10.",
+    "intestavel": false,
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "medido_em": null,
+    "regua_de_relevancia_aplicada": false,
+    "motivo_sem_regua_de_relevancia": "`tipo_comercial` 'nao_declarado' nao tem consulta declarada, logo nao tem familia a aplicar. O esquema o declara `null` de proposito."
    },
    "imagem": null,
    "fontes": {
@@ -1639,7 +1675,7 @@
    "categoria": null,
    "motivo_categoria_null": "DERIVADO por ferramentas/derivar-banco.py e conferido por ferramentas/validar-banco.py — causa `acelerador_nao_declarado`: a ficha nao declara se o veiculo tem acelerador, e o acelerador e o PIVO da arvore (1.1 da especificacao): sem ele nenhuma potencia classifica. Falta declarado neste registro: `acelerador`, `potencia_nominal_w`, `velocidade_max_kmh`. O status de `limiares-categoria-contran-996-2023`, lido em dados/constantes.json nesta passada, e `publicavel`.",
    "status": "rascunho",
-   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-10-28 e nao suposta.",
+   "motivo_do_status": "`rascunho` por falta de PISO (25.2), e a causa esta em `afiliado.motivo_sem_url_busca`, medida em 2026-12-10 e nao suposta.",
    "divergencias": [],
    "afirmacao_do_vendedor": [],
    "alteracao_pos_compra": [],
@@ -1666,8 +1702,17 @@
     "sub_id_1": null,
     "sub_id_2": null,
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `marca` + `modelo`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-08 — colher marca e modelo e trabalho de coleta, nao de casamento.",
-    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro — faltam os dois identificadores que a escada combina, e compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou. || ULTIMA TENTATIVA: 2026-10-28.",
-    "intestavel": false
+    "motivo_sem_url_busca": "CAUSA: o banco nao tem com o que compor chave nenhuma para este registro. A escada combina 3 partes e este registro tem `termo` e nao tem `marca`, `modelo`. Compor so pelo termo daria a varios registros a MESMA busca. Nao e lacuna de regua: e o que a fonte declarou, e o conserto e COLHER a parte que falta (identidade_minima do esquema), nunca afrouxar a escada. || ULTIMA TENTATIVA: 2026-12-10.",
+    "intestavel": false,
+    "palavra_chave": null,
+    "degrau_da_palavra_chave": null,
+    "ofertas_na_medicao": null,
+    "ofertas_pedidas_na_medicao": null,
+    "ofertas_que_servem": null,
+    "titulos_do_piso": null,
+    "medido_em": null,
+    "regua_de_relevancia_aplicada": true,
+    "motivo_sem_regua_de_relevancia": null
    },
    "imagem": null,
    "fontes": {
@@ -2022,6 +2067,6 @@
    }
   }
  ],
- "piso_de_compra_colhido_em": "2026-12-08",
+ "piso_de_compra_colhido_em": "2026-12-10",
  "casamento_de_oferta_colhido_em": "2026-12-08T13:24Z"
 }
