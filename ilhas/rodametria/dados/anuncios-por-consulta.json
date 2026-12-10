@@ -2366,7 +2366,7 @@
    ],
    "resumo": {
     "ofertas_lidas": 60,
-    "ofertas_que_servem": 1,
+    "ofertas_que_servem": 3,
     "ofertas_recusadas": 57,
     "recusas_por_causa": {
      "fora_da_familia": 5,
@@ -2375,22 +2375,27 @@
      "outra_familia_na_cabeca": 8,
      "outro_veiculo": 23
     },
-    "ofertas_com_link_de_afiliado": 1,
-    "abre_o_portao_da_30_2": false,
+    "ofertas_com_link_de_afiliado": 3,
+    "abre_o_portao_da_30_2": true,
     "numero_proprio_pedido": "faixa_de_preco",
-    "numero_proprio": null,
-    "motivo_sem_numero_proprio": "menos de 3 anuncios com preco",
+    "numero_proprio": {
+     "de": 8500.0,
+     "ate": 15000.0,
+     "mediana": 14699.0,
+     "sobre_quantas_ofertas": 3
+    },
+    "motivo_sem_numero_proprio": null,
     "contagem_de_rotulo_de_potencia": {
      "sem_watt": 0,
-     "watt_sem_rotulo": 0,
+     "watt_sem_rotulo": 2,
      "nominal": 0,
      "pico": 1,
      "os_dois": 0,
-     "declaram_watt": 1,
+     "declaram_watt": 3,
      "dizem_qual_watt": 1
     },
-    "ofertas_aposentadas_nesta_coleta": 2,
-    "ofertas_aposentadas": 2,
+    "ofertas_aposentadas_nesta_coleta": 0,
+    "ofertas_aposentadas": 0,
     "ofertas_repetidas_pela_loja": 0
    },
    "anuncios": [
@@ -4204,12 +4209,95 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt"
+    },
+    {
+     "item_id": 23598774355,
+     "shop_id": 1329464417,
+     "titulo": "Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré",
+     "preco": 15000.0,
+     "moeda": "BRL",
+     "loja": "GTRBSHOP",
+     "nota": "0",
+     "vendas": 0,
+     "tipo_de_loja": [],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/br-11134207-7r98o-mcunyd8qilflc6",
+      "largura": 1024,
+      "altura": 1024,
+      "alt": "Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-10",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/1329464417/23598774355",
+     "url_afiliado": "https://s.shopee.com.br/9V3hY6l9Du",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "motoeletrica",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-10",
+     "chave_que_achou": "moto eletrica adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "moto",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-10",
+     "vida_lida_em": "2026-12-09",
+     "vida_veredito": "vivo",
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4), com a API de ficha /api/v4/pdp/get_pc confirmando o veredito"
+    },
+    {
+     "item_id": 58215666648,
+     "shop_id": 1136378529,
+     "titulo": "Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elétrica Adulto Bateria Litio Painel Led - SEM CNH",
+     "preco": 8500.0,
+     "moeda": "BRL",
+     "loja": "RWX BIKES LTDA.",
+     "nota": "0",
+     "vendas": 0,
+     "tipo_de_loja": [],
+     "imagem": {
+      "url": "https://cf.shopee.com.br/file/br-11134207-820m4-mrft526utedjf2",
+      "largura": 1024,
+      "altura": 1024,
+      "alt": "Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elétrica Adulto Bateria Litio Painel Led - SEM CNH",
+      "fonte": "anuncio-shopee",
+      "coletado_em": "2026-12-10",
+      "como_a_dimensao_foi_medida": "cabecalho do arquivo na CDN, nunca digitada"
+     },
+     "motivo_sem_imagem": null,
+     "url_produto": "https://shopee.com.br/product/1136378529/58215666648",
+     "url_afiliado": "https://s.shopee.com.br/9zzy99fwaW",
+     "motivo_sem_link": null,
+     "sub_id_1": "rodametria",
+     "sub_id_2": "motoeletrica",
+     "fonte": "anuncio-shopee",
+     "coletado_em": "2026-12-10",
+     "chave_que_achou": "moto eletrica adulto",
+     "degrau_da_escada": 1,
+     "serve": true,
+     "recusado_por": null,
+     "exigencia_que_faltou": null,
+     "exigencias_atendidas": [
+      "moto",
+      "eletric",
+      "adulto"
+     ],
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "url_afiliado_gerada_em": "2026-12-10",
+     "vida_lida_em": "2026-12-09",
+     "vida_veredito": "vivo",
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4), com a API de ficha /api/v4/pdp/get_pc confirmando o veredito"
     }
    ],
-   "anuncios_aposentados": [
-    "APOSENTADO EM 2026-11-16 — item 23598774355 da loja 1329464417 — Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré — R$ 15000,00, preco de 2026-11-16, degrau 1 da escada de chaves, encurtado https://s.shopee.com.br/20x4K92xyI, loja \"GTRBSHOP\" — CAUSA (produto-nao-existe): a ficha abre e a Shopee serve \"O produto nao existe\" no corpo, sem h1, sem botao de compra e com 1.748 bytes de corpo. NAO e `Esgotado`, que e o outro desfecho da 25.4: aqui o anuncio sumiu da loja. O `<title>` voltou o generico \"Shopee Brasil | Ofertas incriveis...\", que pela 25.4 nao serve de teste, e o veredito e do CORPO. Oferta que nao existe sai da vitrine inteira, porque o `ate: R$ 15.000,00` da faixa de preco desta pagina SAIA DESTE ANUNCIO e publicava um preco que ninguem pode pagar || ULTIMA MEDICAO: 2026-11-16, ronda diaria tecnica das 15h3xZ-15h5xZ, no Chrome do Raphael, abrindo a url_produto crua https://shopee.com.br/product/1329464417/23598774355 e NUNCA o link de afiliado (25.4), em duas leituras (iframe no dominio e navegacao direta). Reescolher ficha nova nao foi tentado a mao e nao e omissao: quem repoe a vaga e a coleta pela ordem da secao 7, e ela rodou nesta mesma passada",
-    "APOSENTADO EM 2026-11-18 — item 58215666648 da loja 1136378529 — Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elétrica Adulto Bateria Litio Painel Led - SEM CNH — R$ 8500,00, preco de 2026-11-18, degrau 1 da escada de chaves, encurtado https://s.shopee.com.br/3B91iHuXPR, loja \"RWX BIKES LTDA.\" — CAUSA (esgotado): a Shopee serve a palavra Esgotado colada ao titulo da ficha: o anuncio existe, abre e responde 200, e nao vende (25.4) || ULTIMA MEDICAO: lida em 18/11/2026 no Chrome do Raphael, na url_produto crua https://shopee.com.br/product/1136378529/58215666648: corpo renderizado inteiro (7.935 caracteres, 751 favoritos, preco na tela, botao de carrinho presente) com UMA ocorrencia de Esgotado logo depois do titulo; o <title> voltou o nome do produto e pela 25.4 nao serve de teste"
-   ],
+   "anuncios_aposentados": [],
    "piso_da_busca": {
     "chave": "moto eletrica adulto",
     "url_busca_produto": "https://shopee.com.br/search?keyword=moto%20eletrica%20adulto",
@@ -4218,7 +4306,11 @@
     "encurtamento_tentado_em": "2026-11-16",
     "medido_em": "2026-11-16",
     "por_que_existe": "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e a saida que a pessoa ja tinha na tela."
-   }
+   },
+   "anuncios_que_voltaram": [
+    "VOLTOU EM 2026-12-10 — item 23598774355 da loja 1329464417 — Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré — R$ 15000,00, preco de 2026-12-10, encurtado https://s.shopee.com.br/9V3hY6l9Du, loja \"GTRBSHOP\" — APOSENTADO EM 2026-11-16 PELA CAUSA (produto-nao-existe): a ficha abre e a Shopee serve \"O produto nao existe\" no corpo, sem h1, sem botao de compra e com 1.748 bytes de corpo. NAO e `Esgotado`, que e o outro desfecho da 25.4: aqui o anuncio sumiu da loja. O `<title>` voltou o generico \"Shopee Brasil | Ofertas incriveis...\", que pela 25.4 nao serve de teste, e o veredito e do CORPO. Oferta que nao existe sai da vitrine inteira, porque o `ate: R$ 15.000,00` da faixa de preco desta pagina SAIA DESTE ANUNCIO e publicava um preco que ninguem pode pagar || ULTIMA MEDICAO: leitura semanal de 09/12/2026 as 19h4xZ, no Chrome do Raphael pela url_produto crua https://shopee.com.br/product/1329464417/23598774355 e NUNCA pelo link de afiliado (25.4): corpo renderizado de 2.871 caracteres contra os 1.748 de \"O produto nao existe\" de 16/11, 1,8 mil favoritos, API de ficha em HTTP 200 com item_status normal, ZERO ocorrencia de \"O produto nao existe\", h1 e botao de compra presentes, ZERO CAPTCHA. Preco na tela R$ 14.100,00 no Pix com cupom, de R$ 15.000,00, e a API devolve price 1500000000 = R$ 15.000,00, que bate com a prosa da quarentena. RESSALVA QUE A DECISAO PRECISA TER: a ficha declara 0 Vendidos, e vivo nao e o mesmo que vendendo (25.10). E EM 10/12/2026 a Fundacao releu o par (itemId, shopId) na Open API de afiliados: o catalogo devolve o anuncio, com preco de R$ 15.000,00, e a chave `moto eletrica adulto` tambem o devolve na janela de tres paginas. Medicao inteira em dados/consertos.md, linha de 2026-12-09",
+    "VOLTOU EM 2026-12-10 — item 58215666648 da loja 1136378529 — Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elétrica Adulto Bateria Litio Painel Led - SEM CNH — R$ 8500,00, preco de 2026-12-10, encurtado https://s.shopee.com.br/9zzy99fwaW, loja \"RWX BIKES LTDA.\" — APOSENTADO EM 2026-11-18 PELA CAUSA (esgotado): a Shopee serve a palavra Esgotado colada ao titulo da ficha: o anuncio existe, abre e responde 200, e nao vende (25.4) || ULTIMA MEDICAO: leitura semanal de 09/12/2026 as 19h4xZ, no Chrome do Raphael pela url_produto crua https://shopee.com.br/product/1136378529/58215666648 e NUNCA pelo link de afiliado (25.4): ficha renderizada inteira com 7.057 caracteres de corpo e 836 favoritos, API de ficha em HTTP 200 com item_status normal, ZERO ocorrencia de \"Esgotado\" no corpo (que era a causa de 18/11), zero \"O produto nao existe\", zero \"Nao Listado\", zero \"ferias\", botao de compra PRESENTE, ZERO CAPTCHA. Preco na tela em faixa de R$ 7.900,00 a R$ 8.500,00 e a API devolve price 850000000 = R$ 8.500,00, exatamente o preco gravado na prosa da quarentena. E EM 10/12/2026 a Fundacao mediu as DUAS metades que a prosa da quarentena nao separava: o par (itemId, shopId) na Open API de afiliados DEVOLVE o anuncio, com preco de R$ 8.500,00 — logo ele esta vivo e no catalogo de afiliado —, e a CHAVE desta pagina NAO o devolve: `moto eletrica adulto` foi lida em quatro paginas ate o fim do catalogo (65 ofertas) e ele nao esta em nenhuma, e `moto eletrica`, `moto eletrica sem cnh`, `moto eletrica adulto 1000w` e `scooter moto eletrica adulto` tambem nao o devolvem. Ficha viva e catalogo de chave sao dois fatos diferentes. Medicao inteira em dados/consertos.md, linha de 2026-12-09"
+   ]
   },
   {
    "id": "patinete-eletrico",

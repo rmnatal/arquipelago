@@ -110,9 +110,29 @@ query($palavra: String, $pagina: Int, $quantos: Int) {
 }
 '''
 
+# A CONSULTA DE UM ITEM LEVA OS IDS *DENTRO* DO TEXTO, E NAO COMO VARIAVEL —
+# MEDIDO EM 10/12/2026 e nao suposto. Com `query($itemId: Int64, $shopId: Int64)`
+# a Shopee devolve `erro da API: wrong type` para QUALQUER par de ids, inclusive
+# os tres que respondem 200 com os mesmos ids escritos no corpo da consulta. O
+# tipo `Int64` do esquema deles nao e aceito na DECLARACAO de variavel, so na
+# posicao do argumento; a mensagem nao diz qual variavel, nem que o problema e a
+# declaracao. `buscar()` nunca sofreu disso porque as variaveis dela sao `String`
+# e `Int`, que o esquema aceita declarar.
+#
+# POR QUE ISSO FICOU DOIS MESES SEM APARECER: nenhuma ferramenta desta fabrica
+# chamava `por_item()`. Ela nasceu com o modulo, em 29/10/2026, e a primeira
+# chamada de verdade foi a da ferramenta que devolve anuncio da quarentena
+# (`aplicar-volta-da-quarentena.py`, 10/12/2026) — a familia que esta fabrica
+# mais paga, escrita com todas as letras no `bancada.py` desta ilha: *"a licao
+# mais cara da Robometria nao foi uma regua errada: foi uma regua certa que
+# nunca rodou"*.
+#
+# INTERPOLAR TEXTO NUMA CONSULTA GRAPHQL E INJECAO quando o valor vem de fora, e
+# aqui ele nao vem: `por_item()` passa os dois pelo `int()` ANTES de montar, e
+# `int()` ou devolve um inteiro ou levanta. Nao ha cadeia a escapar.
 CONSULTA_ITEM = '''
-query($itemId: Int64, $shopId: Int64) {
-  productOfferV2(itemId: $itemId, shopId: $shopId) {
+query {
+  productOfferV2(itemId: %d, shopId: %d) {
     nodes {
       itemId
       shopId
@@ -331,11 +351,20 @@ def buscar(palavra, quantos=10, pagina=1):
     return [_normalizar(n) for n in (oferta.get('nodes') or [])]
 
 
-def por_item(item_id, shop_id=None):
-    variaveis = {'itemId': int(item_id)}
-    if shop_id is not None:
-        variaveis['shopId'] = int(shop_id)
-    dados = _chamar({'query': CONSULTA_ITEM, 'variables': variaveis})
+def por_item(item_id, shop_id):
+    """A oferta de UM anuncio, pelo par (itemId, shopId).
+
+    OS DOIS IDS SAO OBRIGATORIOS desde 10/12/2026. O `shop_id=None` de antes
+    montava `shopId: None` no texto da consulta e a Shopee recusava com a mesma
+    `wrong type` do defeito acima — argumento opcional que nao funciona e pior
+    que argumento ausente, porque ele promete um caminho que nao existe.
+
+    Devolve lista: vazia quando o anuncio nao esta mais no catalogo de afiliado,
+    e UM elemento quando esta. Lista vazia e informacao — ela e a diferenca
+    entre *"a loja nao vende mais"* e *"a chave de busca nao o devolve"*, que
+    sao os dois mundos que a quarentena da 25.11 nao distinguia.
+    """
+    dados = _chamar({'query': CONSULTA_ITEM % (int(item_id), int(shop_id))})
     oferta = (dados.get('productOfferV2') or {})
     return [_normalizar(n) for n in (oferta.get('nodes') or [])]
 
@@ -398,7 +427,8 @@ def main():
 
     i = sub.add_parser('item', help='buscar uma oferta por itemId')
     i.add_argument('item_id')
-    i.add_argument('--shop-id', default=None)
+    i.add_argument('--shop-id', required=True,
+                   help='obrigatorio: a Shopee recusa a consulta sem a loja')
     i.add_argument('--sub-id', default=None)
 
     l = sub.add_parser('link', help='encurtar uma URL com o sub-id da ilha')

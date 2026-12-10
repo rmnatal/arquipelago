@@ -477,6 +477,23 @@ CHAVES_DE_BASTIDOR = {
     # prosa de bastidor como afirmacao de tela reprovaria a ilha por ter feito o
     # conserto certo.
     "anuncios_aposentados",
+    # `anuncios_que_voltaram` ENTROU EM 10/12/2026, PELA MESMA NATUREZA E PELA
+    # MESMA CAUSA MEDIDA — e esta linha nasce no mesmo commit que o campo.
+    # A prosa da VOLTA da quarentena (25.11 no sentido inverso) tambem nao vai
+    # para a tela: o que a tela recebe daquele bloco continua sendo a CONTAGEM, e
+    # a volta nem contagem tem, porque anuncio que voltou e simplesmente um
+    # anuncio vivo — ele aparece na vitrine como todos os outros.
+    #
+    # E O QUE ELA ACUSOU E, LETRA POR LETRA, O QUE A ENTRADA DE 16/11 ACIMA
+    # DESCREVE: a linha de volta guarda o TITULO da loja inteiro, e os dois
+    # titulos devolvidos em 10/12 dizem `Sem Cnh` e `- SEM CNH`; e guarda, por
+    # exigencia da 25.4-b.3, a PROSA DA CAUSA ANTIGA inteira, que e uma frase de
+    # bastidor escrita por ferramenta. Ler isso como afirmacao DA ILHA reprovaria
+    # a ilha por ter guardado a causa em vez de a apagar — que e o oposto do que
+    # a regra manda. O portao proprio e `aplicar-volta-da-quarentena.py
+    # --conferir`: ele cobra o formato fechado, o rotulo de causa conhecido, a
+    # data da volta posterior a da aposentadoria e a soma da coleta.
+    "anuncios_que_voltaram",
 }
 
 # O TITULO DO ANUNCIO, COLHIDO. Ele VAI para a tela — e vai como CITACAO, que e a

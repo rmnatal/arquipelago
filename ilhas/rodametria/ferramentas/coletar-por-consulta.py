@@ -399,6 +399,45 @@ PADRAO_APOSENTADO = re.compile(
     r'\|\| ULTIMA MEDICAO: .+$', re.S)
 
 
+# O FORMATO FECHADO DA LINHA DE VOLTA DA QUARENTENA (10/12/2026), E ELE MORA AQUI
+# PELO MESMO MOTIVO QUE O DE CIMA: este arquivo e o dono do banco.
+#
+# POR QUE A VOLTA DEIXA RASTRO EM VEZ DE APAGAR A LINHA. A 25.4-b.3 separa duas
+# coisas com vidas diferentes dentro do mesmo campo: a CAUSA, que nao muda
+# nunca, e a ULTIMA MEDICAO, que se reescreve a cada passada. Anuncio que volta
+# da quarentena sai da LISTA DE BLOQUEIO — tem de sair, senao a coleta seguinte
+# o recusa com uma causa que hoje e falsa (*"motivo velho manda nao tentar"*) —,
+# e a causa pela qual ele ficou fora NAO pode ir embora com ela. Entao a linha
+# de bloqueio morre e nasce uma linha de HISTORIA, com a causa antiga inteira
+# dentro e a medicao de hoje do lado.
+#
+# E ELA NAO E LISTA DE BLOQUEIO: `ids_em_quarentena` nao a le, de proposito.
+# Anuncio que volta, morre e e aposentado de novo fica nas DUAS listas — a de
+# bloqueio, que decide, e a de historia, que nao decide nada. Isso e desejado:
+# a segunda aposentadoria pela MESMA causa e o sinal da 19.4(b) (*"defeito que
+# volta nao e defeito, e sintoma de causa que ela nao enxerga"*), e quem a ve e
+# quem le o laudo da coleta.
+PADRAO_VOLTOU = re.compile(
+    r'^VOLTOU EM (?P<em>\d{4}-\d{2}-\d{2}) — item (?P<item>\d+) '
+    r'da loja (?P<loja>\d+) — .*APOSENTADO EM (?P<aposentado_em>\d{4}-\d{2}-\d{2}) '
+    r'PELA CAUSA \((?P<causa>[a-z][a-z-]*)\): .+ \|\| ULTIMA MEDICAO: .+$', re.S)
+
+
+def voltaram_de(bloco):
+    """As linhas de HISTORIA de quem voltou da quarentena neste bloco."""
+    return list(bloco.get('anuncios_que_voltaram') or [])
+
+
+def ids_que_voltaram(bloco):
+    """{item_id: a linha} de quem voltou — HISTORIA, nunca lista de bloqueio."""
+    achados = {}
+    for linha in voltaram_de(bloco):
+        m = PADRAO_VOLTOU.match((linha or '').strip())
+        if m:
+            achados[int(m.group('item'))] = linha
+    return achados
+
+
 def aposentados_de(bloco):
     return list(bloco.get('anuncios_aposentados') or [])
 
@@ -484,6 +523,12 @@ CAMPOS_QUE_ATRAVESSAM_A_COLETA = (
     'anuncios_aposentados',
     # quem escreve: coletar-piso-da-vitrine.py (o piso da 25.2, com rede)
     'piso_da_busca',
+    # quem escreve: aplicar-volta-da-quarentena.py (a volta da 25.11, 10/12/2026)
+    # Ela ENTRA AQUI no mesmo commit em que nasce, pela regra do paragrafo acima.
+    # Sem isto a historia da volta morreria na primeira recoleta, em silencio —
+    # e a proxima passada releria do zero se aquele anuncio ja esteve fora e por
+    # que, que e a metade que a 25.11 chama de "o conserto se desfaz calado".
+    'anuncios_que_voltaram',
 )
 
 
@@ -520,6 +565,37 @@ def atravessar_a_coleta(novo_bloco, bloco_antigo):
     # aposentado de coleta velha que a loja NAO devolveu hoje nunca foi lido hoje.
     # Ver a afirmacao 3 de `aplicar-aposentadoria-de-anuncio.py`.
     novo_bloco['resumo']['ofertas_aposentadas_nesta_coleta'] = len(fora)
+
+    # QUEM JA VOLTOU DA QUARENTENA E A LOJA DEVOLVEU DE NOVO: uma linha por
+    # anuncio, com a causa antiga pelo nome. E o unico leitor da lista de
+    # historia, e ele existe para a segunda aposentadoria pela MESMA causa nao
+    # passar como rotina (19.4(b)). Campo que ninguem le e rastro, nao
+    # mecanismo (20.7).
+    historia = ids_que_voltaram(novo_bloco)
+    if historia:
+        vivos = {int(a.get('item_id') or 0) for a in novo_bloco['anuncios']}
+        quarentena_agora = ids_em_quarentena(novo_bloco)
+        for item_id, linha in sorted(historia.items()):
+            m = PADRAO_VOLTOU.match(linha.strip())
+            if item_id in vivos:
+                print('  VOLTOU UMA VEZ: o item %d esta vivo nesta coleta e ja foi '
+                      'aposentado em %s pela causa %r, com a volta medida em %s.'
+                      % (item_id, m.group('aposentado_em'), m.group('causa'), m.group('em')))
+            elif item_id not in quarentena_agora:
+                # A SAIDA SILENCIOSA QUE ESTA LINHA EXISTE PARA IMPEDIR: o
+                # anuncio voltou da quarentena por teste de vida medido, e a
+                # CHAVE desta pagina deixou de o devolver. Ele sai da vitrine
+                # sem nenhuma causa escrita em lugar nenhum — e quem ler o banco
+                # amanha vai supor que ele morreu. Ele nao morreu: ele esta fora
+                # do catalogo DESTA CHAVE, e isso se mede com `por_item()`.
+                print('  FORA DO CATALOGO DA CHAVE: o item %d voltou da quarentena em %s '
+                      '(causa antiga %r, de %s) e esta chave NAO o devolveu nesta coleta. '
+                      'Ele sai da pagina, e a saida e do catalogo da chave — nao da vida do '
+                      'anuncio. Quem quiser o veredito de vida roda: python3 '
+                      '../../ferramentas/shopee-api.py item %d --shop-id %s'
+                      % (item_id, m.group('em'), m.group('causa'),
+                         m.group('aposentado_em'), item_id, m.group('loja')))
+
     recontar_resumo(novo_bloco)
     return len(fora)
 

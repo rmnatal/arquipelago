@@ -127,7 +127,7 @@
       ]
     },
     "peso-maximo-patinete-eletrico": {
-      "data": "2026-12-08",
+      "data": "2026-12-10",
       "itens": [
         {
           "id": "rodametria-casca",
@@ -136,8 +136,8 @@
         },
         {
           "id": "rodametria-f3",
-          "versao": "1.11.1",
-          "mudou_em": "2026-12-08"
+          "versao": "1.12.0",
+          "mudou_em": "2026-12-10"
         }
       ]
     },

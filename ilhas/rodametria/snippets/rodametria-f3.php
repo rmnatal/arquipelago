@@ -45,7 +45,7 @@
  */
 
 if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
-	define( 'RODAMETRIA_F3_VERSAO', '1.11.1' );
+	define( 'RODAMETRIA_F3_VERSAO', '1.12.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR (20.7). A CHAVE E O `id` DO manifest.json, e
@@ -69,24 +69,144 @@ if ( ! defined( 'RODAMETRIA_ID_DADOS_F3' ) ) {
 	define( 'RODAMETRIA_ID_DADOS_F3', 'f3-respostas' );
 }
 
-/* A pagina entra no mapa da casca por filtro: a casca nao conhece o nome dela
-   (32.6-b — a casca nao cresce quando a ilha cresce). */
-add_filter( 'rodametria_paginas', function ( $mapa ) {
-	$mapa[ RODAMETRIA_F3_SLUG ] = array(
-		'nome'    => 'Carga máxima',
-		'titulo'  => 'Peso máximo suportado por patinete elétrico — quanto você precisa',
-		'tipo'    => 'ferramenta',
-		'pai'     => 'inicio',
-		'no_menu' => false,
-		/* 160 e o teto que o portao de ar cobra (item 5 do despacho de 30/10).
-		   E ela PROMETE O QUE A PAGINA ENTREGA: a carga minima a procurar, que
-		   nao depende do banco. Nao promete vitrine, porque a vitrine esta
-		   vazia — descricao que promete o que a primeira tela recusa e a
-		   pagina se desdizendo na propria aba, e foi o defeito que a F1
-		   consertou na `description` dela hoje de manha. */
+/* ---------------------------------------------------------------------------
+ * O <title> E A `description` DESTA PAGINA SAEM DO DADO, E ISTO E O ITEM 1 DO
+ * DESPACHO DA LEITURA SEMANAL DE 09/12/2026 (ESCRITO EM 10/12/2026).
+ *
+ * O QUE FOI MEDIDO, e e a primeira consulta nomeada da historia desta ilha: na
+ * janela 01->07/12 o Search Console serviu 16 impressoes, 0 clique, posicao
+ * media 8,7 na pagina e 8,0 na consulta `quantos quilos um patinete eletrico
+ * aguenta` — banda 4-10 da 12.1, que e literal sobre o que fazer aqui: *"esta
+ * na primeira pagina e ainda nao e clicada. O trabalho aqui e de CTR, nao de
+ * conteudo"*. O corpo da pagina NAO foi tocado e a URL NAO mudou (32.3).
+ *
+ * O TITULO ANTERIOR — "Peso maximo suportado por patinete eletrico — quanto
+ * voce precisa" — nao tinha NENHUMA das palavras com que a pessoa pergunta
+ * (`quantos quilos`, `aguenta`) e nao tinha numero. As duas faltas sao as que a
+ * 12.1 manda consertar nesta banda: o titulo promete o NUMERO e a description
+ * promete a FAIXA e a FONTE. `aguenta` e palavra do `VOZ.md` ("aguenta", "nao
+ * aguenta", "no limite"), nao invencao de SEO.
+ *
+ * NENHUM NUMERO E DIGITADO AQUI, e a casca escreve a regra com todas as letras
+ * na secao 1 dela: *"quando a pagina quer numero na description, ela o passa
+ * pelo filtro com o numero ja derivado"*. Os quatro numeros saem da option que
+ * o Sync grava de `dados/f3-respostas.json`: o teto e `compra.teto_do_banco_kg`,
+ * quantos declaram e `compra.quantos_declaram_carga`, o total e
+ * `compra.total_registros_veiculos` e a folga e `margem_pct`. Banco ausente
+ * (instalacao, option nao gravada) devolve a forma SEM numero, que e a unica
+ * degradacao honesta: titulo com numero inventado e o defeito que esta ilha paga
+ * mais caro, e titulo e campo que o Google guarda.
+ *
+ * O TETO DE 160 DA `description` E COBRADO AQUI DENTRO, nao confiado ao
+ * comprimento de hoje: com os numeros de 10/12 ela sai com 159 caracteres, um
+ * abaixo do teto que `conferir-no-ar.py` cobra. Numero maior no banco (mais
+ * registros, teto com casa decimal) estouraria, e o estouro cairia no ar e nao
+ * aqui. Entao a forma longa e TENTADA e a curta e o desfecho, com o corte
+ * medido pelo proprio filtro.
+ * ------------------------------------------------------------------------- */
+
+/** O numero como a tela desta ilha o escreve: sem casa decimal quando e inteiro. */
+if ( ! function_exists( 'rodametria_f3_meta_numero' ) ) {
+function rodametria_f3_meta_numero( $v ) {
+	if ( null === $v || '' === $v ) {
+		return null;
+	}
+
+	return rodametria_f3_numero( $v );
+}
+}
+
+/**
+ * O par (titulo, description) desta pagina, DERIVADO do banco.
+ *
+ * Devolve sempre as duas chaves. Sem banco, as duas saem na forma sem numero.
+ */
+if ( ! function_exists( 'rodametria_f3_titulo_e_description' ) ) {
+function rodametria_f3_titulo_e_description() {
+	$sem_numero = array(
+		'titulo'      => 'Quantos quilos um patinete elétrico aguenta?',
 		'description' => 'Diga o seu peso e o que você carrega: a conta devolve a carga '
 			. 'máxima que o patinete precisa declarar na ficha, com a folga que a gente '
 			. 'exige e o motivo dela.',
+	);
+
+	$d = rodametria_casca_banco( RODAMETRIA_ID_DADOS_F3 );
+	if ( ! is_array( $d ) || empty( $d['compra'] ) || ! is_array( $d['compra'] ) ) {
+		return $sem_numero;
+	}
+
+	$c       = $d['compra'];
+	$teto    = rodametria_f3_meta_numero( isset( $c['teto_do_banco_kg'] ) ? $c['teto_do_banco_kg'] : null );
+	$quantos = isset( $c['quantos_declaram_carga'] ) ? (int) $c['quantos_declaram_carga'] : 0;
+	$total   = isset( $c['total_registros_veiculos'] ) ? (int) $c['total_registros_veiculos'] : 0;
+	$folga   = rodametria_f3_meta_numero( isset( $d['margem_pct'] ) ? $d['margem_pct'] : null );
+
+	/* SEM TETO NAO HA NUMERO A PROMETER. Zero registro declarando carga e um
+	   estado real deste banco (os 11 de hoje em `nao_declaram_carga` seriam 14
+	   amanha), e nesse dia o titulo volta a ser a pergunta sem numero — nunca a
+	   pergunta com um numero que ninguem declarou. */
+	if ( null === $teto || $quantos < 1 ) {
+		return $sem_numero;
+	}
+
+	$titulo = sprintf(
+		'Quantos quilos um patinete elétrico aguenta? As fichas que declaram dizem %s kg',
+		$teto
+	);
+
+	$longa = sprintf(
+		'Dos %d veículos que a gente leu, %d declaram carga máxima — e os %d dizem %s kg, '
+		. 'lido em ficha de varejo. A conta soma o seu peso e a mochila, com %s%% de folga.',
+		$total, $quantos, $quantos, $teto, $folga
+	);
+	$curta = sprintf(
+		'Os %d veículos do nosso banco que declaram carga máxima dizem %s kg, lido em ficha '
+		. 'de varejo. A conta soma o seu peso e a mochila, com %s%% de folga.',
+		$quantos, $teto, $folga
+	);
+
+	foreach ( array( $longa, $curta ) as $tentativa ) {
+		if ( mb_strlen( $tentativa, 'UTF-8' ) <= 160 ) {
+			return array( 'titulo' => $titulo, 'description' => $tentativa );
+		}
+	}
+
+	/* As duas estouraram: a description perde a promessa da fonte e nao o teto
+	   do ar. Titulo com numero fica — ele nao tem teto cobrado. */
+	return array(
+		'titulo'      => $titulo,
+		'description' => sprintf(
+			'Os %d que declaram carga máxima dizem %s kg. A conta soma o seu peso e a '
+			. 'mochila, com %s%% de folga.',
+			$quantos, $teto, $folga
+		),
+	);
+}
+}
+
+/* A pagina entra no mapa da casca por filtro: a casca nao conhece o nome dela
+   (32.6-b — a casca nao cresce quando a ilha cresce). */
+add_filter( 'rodametria_paginas', function ( $mapa ) {
+	$meta = rodametria_f3_titulo_e_description();
+
+	$mapa[ RODAMETRIA_F3_SLUG ] = array(
+		'nome'    => 'Carga máxima',
+		/* O TITULO E A PERGUNTA DA PESSOA MAIS O NUMERO (item 1 do despacho de
+		   09/12/2026). Ver o comentario longo acima: as palavras sao as da
+		   consulta medida no Search Console e o numero sai do banco. */
+		'titulo'  => $meta['titulo'],
+		'tipo'    => 'ferramenta',
+		'pai'     => 'inicio',
+		'no_menu' => false,
+		/* 160 e o teto que o portao de ar cobra (item 5 do despacho de 30/10),
+		   e ele e cobrado DENTRO de `rodametria_f3_titulo_e_description()`.
+		   E ela PROMETE O QUE A PAGINA ENTREGA: a faixa que as fichas declaram,
+		   de onde ela foi lida, e a conta da carga minima com a folga. Nao
+		   promete vitrine, porque a vitrine esta vazia — descricao que promete o
+		   que a primeira tela recusa e a pagina se desdizendo na propria aba.
+		   A FRASE ANTERIOR ("Diga o seu peso e o que voce carrega: ...") nao
+		   tinha numero nenhum e segue viva como a forma SEM BANCO, logo acima. */
+		'description' => $meta['description'],
 	);
 
 	return $mapa;

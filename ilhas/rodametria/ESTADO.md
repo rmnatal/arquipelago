@@ -71,12 +71,11 @@ ultima_execucao: 2026-12-09T19:43Z   # A PAGINA DA MAIOR CABECA DO NICHO
                          # `evento-nao-vencido` as 19h3xZ (ultimo 19:16:38, anterior ao commit do
                          # manifest), revisao 209 as 19h40:15Z, fecho declarando 9 aplicado(s) com 9
                          # linhas de ITEM dizendo `ok` — 9 - 9 = 0 pela conta da 20.10.
-executando_desde: 2026-12-10T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), hora LIDA de
-                         # `date -u` e nao arredondada. Ilha em FOCO TOTAL (1.2), reservada
-                         # com `executando_desde: null` no cabecalho, logo sem reserva viva a
-                         # desempatar pelo git (1.1). Rede reconferida ANTES da reserva pela
-                         # 20.2 e NAO herdada do campo `rede`: tres passadas com `?v=<agora>`,
-                         # rodametria.com.br em 200 nas tres.
+executando_desde: 2026-12-10T10:44Z   # RESERVA RENOVADA (1.1), hora LIDA de `date -u`:
+                         # o bloco passou dos 40 minutos da janela do passo 3. A reserva
+                         # desta execucao foi aberta as 10h16Z e esta e a PRIMEIRA
+                         # renovacao. Ilha em FOCO TOTAL (1.2). Rede reconferida antes da
+                         # reserva pela 20.2: tres passadas com `?v=<agora>`, 200 nas tres.
 rede: aberta em 2026-12-09   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 19h17Z e NAO
                              # herdada deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero 403 de

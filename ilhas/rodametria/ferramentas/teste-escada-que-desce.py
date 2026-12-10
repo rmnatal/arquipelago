@@ -87,11 +87,64 @@ def familia_da_moto():
 # O ID E A LINHA DE QUARENTENA SAO OS REAIS do bloco no banco, lidos e nunca
 # digitados: no dia em que a quarentena desta consulta mudar, estas afirmacoes
 # mudam com ela, e e o que se quer.
+#
+# E ESSA FRASE ESTAVA MEIO CERTA, MEDIDO EM 10/12/2026 — "mudam com ela" incluia
+# o caso de a quarentena FICAR VAZIA, e nesse caso o portao nao mudava: ele
+# DESABAVA. Naquela manha a Fundacao devolveu as duas fichas da moto da
+# quarentena (teste de vida da ronda de 09/12: as duas VIVAS), a lista ficou em
+# zero, e este portao devolveu ONZE falhas sobre uma ilha sa — a primeira delas
+# dizendo que o mundo 1 "nasceu de um bloco que tinha" quarentena, e as outras
+# dez sendo o mundo 1 montado sobre `ap = 999`, um id que nenhuma linha
+# bloqueia. Portao que reprova a coisa certa pelo motivo errado e o caminho mais
+# curto para alguem ignora-lo (20.5), e aqui ele reprovava justamente o conserto.
+#
+# A CORRECAO E DE DEPENDENCIA, NAO DE SEVERIDADE: o que este portao mede e a
+# ESCADA — se ela desce quando o degrau de cima nao alcanca o piso —, e a
+# quarentena entra nele como INGREDIENTE do mundo, nao como fato sob prova. Com
+# quarentena no banco ele continua usando a real (o mundo fica amarrado ao dia
+# medido); sem ela, ele FABRICA a linha com o id historico de 16/11/2026, pela
+# `montar_linha()` da ferramenta que aposenta — a mesma funcao que escreve as
+# linhas de verdade, nunca uma copia (20.7). O mundo nao muda; a procedencia
+# dele passa a ser dita em voz alta.
+def _irma_que_aposenta():
+    espec = importlib.util.spec_from_file_location(
+        'aposentar', os.path.join(AQUI, 'aplicar-aposentadoria-de-anuncio.py'))
+    mod = importlib.util.module_from_spec(espec)
+    espec.loader.exec_module(mod)
+    return mod
+
+
+# O ID DO MUNDO 1, E ELE E HISTORICO: o anuncio aposentado em 16/11/2026 por
+# "O produto nao existe", que foi o dia em que o defeito da escada foi medido.
+ID_DO_MUNDO_1 = 23598774355
+LOJA_DO_MUNDO_1 = 1329464417
+
+
 def quarentena_real():
-    for c in col.declaracao.__globals__['json'].load(
-            open(col.BANCO, encoding='utf-8'))['consultas']:
-        if c['id'] == 'moto-eletrica':
+    banco = col.declaracao.__globals__['json'].load(open(col.BANCO, encoding='utf-8'))
+    for c in banco['consultas']:
+        if c['id'] != 'moto-eletrica':
+            continue
+        if col.ids_em_quarentena(c):
             return c
+        linha = _irma_que_aposenta().montar_linha(
+            '2026-11-16',
+            {'item_id': ID_DO_MUNDO_1, 'shop_id': LOJA_DO_MUNDO_1,
+             'titulo': 'Scooter Moto Eletrica 1000w Adulto Sem Cnh Bluetooth Re',
+             'preco': 15000.0, 'coletado_em': '2026-11-16', 'degrau_da_escada': 1,
+             'url_afiliado': 'https://s.shopee.com.br/XXXXXXXXXX', 'loja': 'GTRBSHOP'},
+            'produto-nao-existe',
+            'MUNDO FABRICADO deste portao: a ficha abre e a Shopee serve "O produto nao '
+            'existe" no corpo. E a causa real de 16/11/2026, e a linha e fabricada porque '
+            'a quarentena desta consulta esta VAZIA no banco de hoje',
+            'quarentena vazia no banco em %s: o mundo 1 deste portao e fabricado com o id '
+            'historico, e a escada continua sob prova' % col.HOJE)
+        print('  . a quarentena real da moto esta VAZIA: o mundo 1 foi fabricado com o id '
+              'historico %d (16/11/2026), pela montar_linha() da irma que aposenta.'
+              % ID_DO_MUNDO_1)
+        fabricado = dict(c)
+        fabricado['anuncios_aposentados'] = [linha]
+        return fabricado
     raise SystemExit('o bloco moto-eletrica saiu do banco')
 
 
