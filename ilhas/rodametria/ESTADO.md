@@ -20,6 +20,14 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 10/12, e a fila de
                          # piso de 3). Quando isso acontecer sera o catalogo da loja se movendo,
                          # nao defeito desta passada, e o coletor imprime FORA DO CATALOGO DA
                          # CHAVE em vez de deixar a saida calada.
+                         # ESSA RESSALVA ESTA MEDIDA E DESMENTIDA as 13h2xZ-13h4xZ de 10/12/2026,
+                         # UMA HORA E MEIA DEPOIS DE ESCRITA, e a RECOLETA e quem a desmente: a
+                         # chave devolve 58215666648 na PAGINA 1, POSICAO 9 de 66 ofertas, igual
+                         # nas TRES leituras seguidas da janela do coletor, e o `--gravar` de
+                         # hoje fechou `lidas=60 servem=3 entram=3 piso=SIM` com 3 links de
+                         # afiliado e o portao da 30.2 em true. NAO HA QUEDA PREVISTA: 2 cartoes
+                         # naquela pagina passam a ser DEFEITO ate medicao em contrario. O texto
+                         # acima fica pela 28.4 — ele e a previsao que esta linha corrige.
 ultima_ronda: 2026-12-09T20:05Z   # LEITURA SEMANAL de 09/12/2026 (secao 12.2, item 3), 19h4xZ-20h2xZ. SUBSTITUI o valor 2026-12-09T15:07Z, da RONDA DIARIA TECNICA do mesmo dia, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL (1.2). A QUEDA MONOTONICA DE QUATRO SEMANAS QUEBROU PARA CIMA: 8 -> 2 -> 1 -> 0 -> 16 impressoes, posicao media 8,7, 0 clique, janela 01->07/12, medido pelos DOIS instrumentos (nuvem e Chrome do Raphael) que bateram EXATAMENTE. AS 16 SAIRAM DE UMA PAGINA SO, /peso-maximo-patinete-eletrico/, a unica URL que nasceu desde 16/11 (publicada em 04/12) — as outras 11 seguem em zero. PRIMEIRA CONSULTA NOMEADA DA HISTORIA DESTA ILHA: "quantos quilos um patinete eletrico aguenta", posicao 8,0, banda 4-10, trabalho de CTR pela 12.1. INDEXACAO URL A URL: n/d pela SEXTA leitura seguida, com os DOIS caminhos de sitemap em 403 Forbidden do proxy do ambiente das MAOS — falta rodametria.com.br nos Dominios permitidos, gesto do Raphael de 04/11, 35 dias, ja na lista ALTA da 34.5. Propriedade: 11 indexadas, 30 nao. TESTE DE VIDA DA QUARENTENA (despacho NORMAL de 02/12), no Chrome do Raphael pela url_produto crua e NUNCA pelo link de afiliado: AS DUAS FICHAS ESTAO VIVAS — 58215666648 (era `esgotado`) e 23598774355 (era `produto-nao-existe`), as duas com item_status normal, botao de compra e zero CAPTCHA; desfecho (a) com DUAS, logo o piso de 3 da 30.2 FECHA e a vitrine de /veiculos/moto-eletrica/ (823 mil buscas/mes, 21 dias sem vitrine) pode nascer. Medicao inteira em dados/consertos.md. 31.1: 10 EM 10, zero trava humana — a proporcao de 3 em 10 de 02/12 esta superada. PISO DA 25.2: 84 anuncios publicados, ZERO sem url_produto, ZERO sem piso; veiculos.json com 1 de 17 com piso e os 16 com a causa escrita, dos quais CINCO sao defeito do NOSSO banco (sem identificador) e nao do mercado — 25.9. ZERO link gerado pela 5a semana (25.8) e ZERO correcao de Sentinela. Despacho de 5 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
 ultima_execucao: 2026-12-10T11:45Z   # O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU
@@ -100,8 +108,9 @@ bloco_atual: |
   eletrico aguenta` contra as 16 impressoes e os 0 cliques de 01->07/12. Subiu,
   ou seguiu em 0% com a mesma posicao: as duas respostas sao informacao, e e a
   segunda metade do "pronto quando" do item 1.
-  E A COISA QUE A PROXIMA EXECUCAO PRECISA SABER ANTES DE COMEMORAR A VITRINE: o
-  TERCEIRO CARTAO DA MOTO CAI NA PROXIMA RECOLETA. O anuncio 58215666648 esta
+  A COISA QUE A PASSADA ANTERIOR MANDOU A PROXIMA SABER — `o TERCEIRO CARTAO DA
+  MOTO CAI NA PROXIMA RECOLETA` — FOI MEDIDA E ESTA DESMENTIDA, e quem a desmentiu
+  foi a propria recoleta. O anuncio 58215666648 esta
   vivo e no catalogo de afiliado (lido por item id hoje, R$ 8.500,00) e a CHAVE
   desta pagina nao o devolve mais — `moto eletrica adulto` foi lida ate o fim do
   catalogo (65 ofertas em 4 paginas) sem ele, e nenhuma das cinco chaves sondadas
