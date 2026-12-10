@@ -145,8 +145,16 @@ function rodametria_casca_banco( $id ) {
 			/* Uma semana de distancia entre filhas: datas DISTINTAS, validas e em
 			   ordem crescente de indice, para `max()` ser sempre a ultima. */
 			$data = gmdate( 'Y-m-d', strtotime( $base . ' +' . ( $i * 7 ) . ' days' ) );
-			$d['paginas'][ $i ]['colhido_em']  = $data;
-			$GLOBALS['DIVERGENTE_DATAS'][ $i ] = $data;
+			$d['paginas'][ $i ]['colhido_em'] = $data;
+			/* `data_da_pagina` ENTRA NO MUNDO FABRICADO (10/12/2026) porque e ELE
+			   que a casca passou a ler para o `dateModified` — e o mundo que
+			   reescreve so o `colhido_em` deixa de exercer a cadeia no dia em que
+			   o campo lido muda de nome. Foi o que aconteceu nesta passada: as
+			   duas afirmacoes do mundo divergente reprovaram com as filhas
+			   servindo as datas REAIS, porque o campo fabricado nao era mais o
+			   campo lido. Mundo que nao acompanha o campo lido mede outra coisa. */
+			$d['paginas'][ $i ]['data_da_pagina'] = $data;
+			$GLOBALS['DIVERGENTE_DATAS'][ $i ]    = $data;
 		}
 		/* A FILHA DEGRADADA ENTRA NO MUNDO DIVERGENTE (23/11/2026), porque desde
 		   hoje ela TAMBEM move a data da mae. Sem esta linha o mundo fabricado
@@ -430,11 +438,21 @@ foreach ( (array) ( isset( $dados_selo['paginas'] ) ? $dados_selo['paginas'] : a
 	$esperado[ (string) $pg['slug'] ] = max( (string) $dados_selo['gerado_em'],
 	                                         (string) $dados_f1['gerado_em'] );
 }
+/* A ESPERADA DA FILHA COM VITRINE SAI DE `data_da_pagina`, E NAO DE `colhido_em`
+   (10/12/2026). Os dois campos respondem perguntas diferentes e passaram a ter
+   respostas diferentes no dia em que um cartao ganhou preco mais novo que a
+   busca: `colhido_em` e a data da BUSCA, impressa na prestacao de contas ao
+   leitor, e `data_da_pagina` e a mais recente do que a pagina SERVE, que e o que
+   `dateModified` responde. Esta regua le o MESMO campo que a casca le — se lesse
+   `colhido_em` ela aprovaria exatamente o defeito que o portao de ar pegou.
+   `colhido_em` fica como reserva para vitrine gravada antes do campo existir. */
 $datas_das_filhas = array();
 foreach ( $dados_vit['paginas'] as $pg ) {
 	$pedacos = explode( '/', (string) $pg['slug'] );
-	$esperado[ (string) end( $pedacos ) ] = (string) $pg['colhido_em'];
-	$datas_das_filhas[] = (string) $pg['colhido_em'];
+	$da_filha = ! empty( $pg['data_da_pagina'] )
+		? (string) $pg['data_da_pagina'] : (string) $pg['colhido_em'];
+	$esperado[ (string) end( $pedacos ) ] = $da_filha;
+	$datas_das_filhas[] = $da_filha;
 }
 /* A FILHA DEGRADADA TAMBEM TEM DATA E TAMBEM MOVE A MAE (23/11/2026): a data
    dela e a da ULTIMA TENTATIVA de coleta, e recolher sem alcancar o piso tambem

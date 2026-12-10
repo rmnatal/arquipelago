@@ -1216,6 +1216,34 @@ def montar(bloco, editorial_da_pagina):
     # mesmo numero, nunca cada um a sua conta (20.7).
     _mp = contagem_do_mesmo_preco(servem, round(statistics.median(precos), 2))
 
+    # A DATA DA PAGINA E A MAIS RECENTE DO QUE ELA SERVE, E ELA NAO E O
+    # `colhido_em` — medido no ar em 10/12/2026, e o portao de ar foi quem pegou.
+    #
+    # O DEFEITO: `/veiculos/moto-eletrica/` servia *"(preco de 10/12/2026)"* em
+    # dois cartoes com `dateModified: 2026-12-09`, e o `conferir-no-ar.py`
+    # reprovou com a frase certa — *"a pagina exibe dado mais novo do que a
+    # propria modificacao"*. A causa e de VOCABULARIO: `colhido_em` responde
+    # *quando a BUSCA foi feita* (07/12, e isso e fato da coleta, impresso na
+    # prestacao de contas ao leitor), e `dateModified` responde *quando a PAGINA
+    # mudou*. Os dois eram o mesmo campo, e no dia em que um anuncio ganhou preco
+    # mais novo que a busca — pela volta da quarentena de hoje, e antes dela pelo
+    # `aplicar-preco-remedido.py`, que escreve `preco_colhido_em` por anuncio —
+    # as duas perguntas passaram a ter respostas diferentes.
+    #
+    # POR QUE NAO SE CONSERTA SUBINDO O `colhido_em`: a pagina imprime
+    # `colhido_em_br` na frase que presta contas da busca (*"a busca devolveu N
+    # ofertas"*). Subi-lo faria a pagina afirmar que a busca foi feita hoje, que
+    # e falso — e trocar um defeito de data por uma afirmacao falsa e pior, pela
+    # mesma razao que a 25.11 da para a conta que nao fecha na tela.
+    #
+    # ELA E DERIVADA E DIZ DE ONDE VEIO, porque data sem procedencia na tela e o
+    # que a 23.4 proibe.
+    datas_do_que_serve = [bloco['colhido_em']] + [
+        c['preco_colhido_em'] for c in cartoes if c.get('preco_colhido_em')]
+    data_da_pagina = max(d for d in datas_do_que_serve if d)
+    de_onde = ('a busca (`colhido_em`)' if data_da_pagina == bloco['colhido_em']
+               else 'o preco mais novo de um cartao (`preco_colhido_em`), mais recente que a busca')
+
     return {
         'id': bloco['id'],
         'consulta': bloco['consulta'],
@@ -1224,6 +1252,8 @@ def montar(bloco, editorial_da_pagina):
         'degrau_da_escada': bloco['degrau_escolhido'],
         'colhido_em': bloco['colhido_em'],
         'colhido_em_br': data_br(bloco['colhido_em']),
+        'data_da_pagina': data_da_pagina,
+        'data_da_pagina_de_onde': de_onde,
         'numeros': {
             'n': len(servem),
             'de': real(precos[0]),

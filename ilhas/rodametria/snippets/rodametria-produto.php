@@ -118,7 +118,7 @@
    do primeiro cartao comecava por `11.11`. A regra mora no coletor; o que muda
    aqui e a frase: sem ela a conta do leitor nao fecha com o tamanho da tabela. */
 if ( ! defined( 'RODAMETRIA_PRODUTO_VERSAO' ) ) {
-	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.26.0' );
+	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.27.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -2125,21 +2125,51 @@ add_shortcode( 'rodametria_veiculos', 'rdm_produto_mae_html' );
    mae — mesmo sendo a MAE quem passou a lista-la desde esta mesma passada. A
    mae muda no dia em que QUALQUER filha e recolhida, e recolher sem alcancar o
    piso tambem e recolher: foi o que mudou na pagina da moto hoje. */
+/* A DATA QUE O `dateModified` RECEBE E A DO QUE A PAGINA SERVE, E ELA NAO E O
+   `colhido_em` (10/12/2026). As duas respondem perguntas diferentes:
+   `colhido_em` diz QUANDO A BUSCA FOI FEITA — e e ele que a prestacao de contas
+   imprime ao leitor —, e `dateModified` diz QUANDO A PAGINA MUDOU. Eram o mesmo
+   campo, e o dia em que um cartao ganhou preco mais novo que a busca (a volta da
+   quarentena de hoje; antes dela, `aplicar-preco-remedido.py`) a moto foi ao ar
+   servindo *"(preco de 10/12/2026)"* com `dateModified: 2026-12-09`. Quem pegou
+   foi o portao de ar, com a frase certa: "a pagina exibe dado mais novo do que a
+   propria modificacao". O campo derivado mora no gerador da vitrine, com a
+   procedencia escrita ao lado (`data_da_pagina_de_onde`), e aqui ele e LIDO —
+   derivar de novo seria a segunda conta do mesmo numero que a 20.7 proibe. O
+   `colhido_em` fica como RESERVA para vitrine gravada antes deste campo existir. */
 add_filter( 'rodametria_data_da_pagina', function ( $data, $slug ) {
 	$prontas = rdm_produto_paginas_prontas();
 
+	/* A LEITURA DO CAMPO MORA DENTRO DESTE CALLBACK, e nao numa funcao ao lado,
+	   por uma razao de INSTRUMENTO que ja custou uma passada: o
+	   `teste-data-da-pagina.php` recorta do fonte APENAS a chamada
+	   `add_filter(...)` deste gancho e a executa com `eval` — funcao auxiliar
+	   declarada fora dela nao existe no mundo do portao, e a primeira versao
+	   deste conserto morreu em `Call to undefined function`. Regua que executa
+	   um recorte do codigo so ve o que esta dentro do recorte. */
+	$da_vitrine = function ( $vitrine ) {
+		if ( ! is_array( $vitrine ) ) {
+			return '';
+		}
+		if ( ! empty( $vitrine['data_da_pagina'] ) ) {
+			return (string) $vitrine['data_da_pagina'];
+		}
+
+		return ! empty( $vitrine['colhido_em'] ) ? (string) $vitrine['colhido_em'] : '';
+	};
+
 	foreach ( $prontas as $pagina ) {
-		if ( $pagina['slug'] === $slug && ! empty( $pagina['vitrine']['colhido_em'] ) ) {
-			return rodametria_casca_data_mais_recente( $data,
-				(string) $pagina['vitrine']['colhido_em'] );
+		$minha = $da_vitrine( isset( $pagina['vitrine'] ) ? $pagina['vitrine'] : null );
+		if ( $pagina['slug'] === $slug && '' !== $minha ) {
+			return rodametria_casca_data_mais_recente( $data, $minha );
 		}
 	}
 
 	if ( RODAMETRIA_PRODUTO_SECAO === $slug ) {
 		foreach ( $prontas as $pagina ) {
-			if ( ! empty( $pagina['vitrine']['colhido_em'] ) ) {
-				$data = rodametria_casca_data_mais_recente( $data,
-					(string) $pagina['vitrine']['colhido_em'] );
+			$minha = $da_vitrine( isset( $pagina['vitrine'] ) ? $pagina['vitrine'] : null );
+			if ( '' !== $minha ) {
+				$data = rodametria_casca_data_mais_recente( $data, $minha );
 			}
 		}
 		foreach ( rdm_produto_nao_nasceram() as $ident => $linha ) {

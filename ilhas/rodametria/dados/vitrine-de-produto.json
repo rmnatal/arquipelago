@@ -19,6 +19,8 @@
    "degrau_da_escada": 1,
    "colhido_em": "2026-12-07",
    "colhido_em_br": "07/12/2026",
+   "data_da_pagina": "2026-12-09",
+   "data_da_pagina_de_onde": "o preco mais novo de um cartao (`preco_colhido_em`), mais recente que a busca",
    "numeros": {
     "n": 33,
     "de": "R$ 2.239,99",
@@ -1440,6 +1442,8 @@
    "degrau_da_escada": 1,
    "colhido_em": "2026-12-07",
    "colhido_em_br": "07/12/2026",
+   "data_da_pagina": "2026-12-10",
+   "data_da_pagina_de_onde": "o preco mais novo de um cartao (`preco_colhido_em`), mais recente que a busca",
    "numeros": {
     "n": 3,
     "de": "R$ 8.500,00",
@@ -1712,6 +1716,8 @@
    "degrau_da_escada": 1,
    "colhido_em": "2026-12-10",
    "colhido_em_br": "10/12/2026",
+   "data_da_pagina": "2026-12-10",
+   "data_da_pagina_de_onde": "a busca (`colhido_em`)",
    "numeros": {
     "n": 49,
     "de": "R$ 1.297,13",
