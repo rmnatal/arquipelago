@@ -30,58 +30,48 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 10/12, e a fila de
                          # acima fica pela 28.4 — ele e a previsao que esta linha corrige.
 ultima_ronda: 2026-12-09T20:05Z   # LEITURA SEMANAL de 09/12/2026 (secao 12.2, item 3), 19h4xZ-20h2xZ. SUBSTITUI o valor 2026-12-09T15:07Z, da RONDA DIARIA TECNICA do mesmo dia, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL (1.2). A QUEDA MONOTONICA DE QUATRO SEMANAS QUEBROU PARA CIMA: 8 -> 2 -> 1 -> 0 -> 16 impressoes, posicao media 8,7, 0 clique, janela 01->07/12, medido pelos DOIS instrumentos (nuvem e Chrome do Raphael) que bateram EXATAMENTE. AS 16 SAIRAM DE UMA PAGINA SO, /peso-maximo-patinete-eletrico/, a unica URL que nasceu desde 16/11 (publicada em 04/12) — as outras 11 seguem em zero. PRIMEIRA CONSULTA NOMEADA DA HISTORIA DESTA ILHA: "quantos quilos um patinete eletrico aguenta", posicao 8,0, banda 4-10, trabalho de CTR pela 12.1. INDEXACAO URL A URL: n/d pela SEXTA leitura seguida, com os DOIS caminhos de sitemap em 403 Forbidden do proxy do ambiente das MAOS — falta rodametria.com.br nos Dominios permitidos, gesto do Raphael de 04/11, 35 dias, ja na lista ALTA da 34.5. Propriedade: 11 indexadas, 30 nao. TESTE DE VIDA DA QUARENTENA (despacho NORMAL de 02/12), no Chrome do Raphael pela url_produto crua e NUNCA pelo link de afiliado: AS DUAS FICHAS ESTAO VIVAS — 58215666648 (era `esgotado`) e 23598774355 (era `produto-nao-existe`), as duas com item_status normal, botao de compra e zero CAPTCHA; desfecho (a) com DUAS, logo o piso de 3 da 30.2 FECHA e a vitrine de /veiculos/moto-eletrica/ (823 mil buscas/mes, 21 dias sem vitrine) pode nascer. Medicao inteira em dados/consertos.md. 31.1: 10 EM 10, zero trava humana — a proporcao de 3 em 10 de 02/12 esta superada. PISO DA 25.2: 84 anuncios publicados, ZERO sem url_produto, ZERO sem piso; veiculos.json com 1 de 17 com piso e os 16 com a causa escrita, dos quais CINCO sao defeito do NOSSO banco (sem identificador) e nao do mercado — 25.9. ZERO link gerado pela 5a semana (25.8) e ZERO correcao de Sentinela. Despacho de 5 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-10T11:45Z   # O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU
-                         # NUMA PASSADA SO NA PARTE QUE E DA FUNDACAO (18.2), e TRES paginas
-                         # mudaram para o visitante: (1) a VITRINE DE 3 CARTOES nasceu em
-                         # /veiculos/moto-eletrica/ — 823 mil buscas/mes, 22 dias sem vitrine —,
-                         # com faixa de R$ 8.500,00 a R$ 15.000,00, mediana R$ 14.699,00 e
-                         # `abre_o_portao_da_30_2` em true; (2) o <title> e a meta description de
-                         # /peso-maximo-patinete-eletrico/, a UNICA pagina desta ilha com
-                         # impressao, passaram a dizer a pergunta da pessoa com o numero
-                         # (`Quantos quilos um patinete eletrico aguenta? As fichas que declaram
-                         # dizem 120 kg`), com os quatro numeros DERIVADOS do banco e nenhum
-                         # digitado; (3) /veiculos/patinete-eletrico/ parou de servir CINCO
-                         # precos que a loja nao cobra mais, o maior deles +159,6% (banco R$
-                         # 2.349,00 x loja R$ 6.099,00) — achado por ESTA passada, nao pelo
-                         # despacho, e pela 18.5 ele veio antes de qualquer pagina nova.
-                         # A FERRAMENTA INVERSA DA 25.11 NASCEU:
-                         # ferramentas/aplicar-volta-da-quarentena.py, com portao proprio de 16
-                         # afirmacoes, mundo fabricado e regua velha obrigada a discordar (20.8).
-                         # Ela NAO acredita na prosa da quarentena: le o par (itemId, shopId) na
-                         # Open API antes de devolver o anuncio. A causa antiga NAO se apaga
-                         # (25.4-b.3): a linha de bloqueio morre e nasce uma de HISTORIA em
-                         # `anuncios_que_voltaram`, que atravessa a coleta e tem leitor no laudo.
-                         # E O VEREDITO DO TESTE DE VIDA PASSOU A ATRAVESSAR A COLETA, por
-                         # anuncio: a ronda de 09/12 pre-registrou essa pergunta e a resposta era
-                         # NAO — 19 vereditos medidos no navegador de uma pessoa morreriam na
-                         # recoleta, em silencio, e nenhum deles e reponivel por rede (25.4).
-                         # DOIS PORTOES CONSERTADOS, os dois reprovando a ilha SA:
-                         # teste-escada-que-desce.py desabava em 11 falhas quando a quarentena da
-                         # moto ficava vazia (20.5), e a prosa da volta entrou em
-                         # CHAVES_DE_BASTIDOR do teste-afirmacao-de-tela.py. E UM DEFEITO DA
-                         # FABRICA: `por_item()` de ferramentas/shopee-api.py NUNCA funcionou —
-                         # `wrong type` para qualquer par de ids, e zero chamadas em todo o
-                         # repositorio, logo a regua certa nunca tinha rodado.
-                         # ITEM 3 DO DESPACHO: medido e NAO fechado, com a premissa desmentida —
-                         # os cinco registros nao tem identificador EMPACOTADO (o conserto da
-                         # 25.9), eles nao tem o NOME, e quatro dos cinco tem um dos dois
-                         # identificadores contra a causa que dizia `faltam os dois`. Reescrito
-                         # pela 18.3 no topo do PROMPT.md, com a conta das duas pontas: 0 sairam
-                         # para com piso, 5 continuam sem, e colher a parte que falta nao e bloco
-                         # desta nuvem (ZERO oferta nas seis chaves de marca, com controle).
-executando_desde: 2026-12-10T13:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), com a hora
-                         # LIDA de `date -u` e nunca arredondada. A anterior fechou as
-                         # 11h45Z e o ultimo commit da ilha e de 11h46Z — fora da janela
-                         # de 40 minutos da 1.1, logo a ilha estava livre e nao houve
-                         # reserva orfa a limpar (1.2-b.5). ILHA EM FOCO TOTAL (1.2).
-rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h16Z e NAO
+ultima_execucao: 2026-12-10T13:45Z   # A RECOLETA DESMENTIU A PREVISAO QUE A
+                         # PASSADA DAS 10h16Z DE HOJE ESCREVEU EM TRES LUGARES: `o TERCEIRO
+                         # CARTAO DA MOTO CAI NA PROXIMA RECOLETA`. Medido em tres camadas que
+                         # nao se herdam: (1) a chave `moto eletrica adulto` devolve
+                         # 58215666648 na PAGINA 1, POSICAO 9 de 66 ofertas lidas ate o fim do
+                         # catalogo — nao e borda de catalogo, e a nona oferta da primeira
+                         # pagina; (2) a janela do coletor lida TRES vezes seguidas devolve o
+                         # item na mesma posicao nas tres, logo nao e catalogo oscilando; (3) a
+                         # recoleta `--gravar` fechou `lidas=60 servem=3 entram=3 piso=SIM`,
+                         # com 3 links de afiliado e `abre_o_portao_da_30_2` em true, faixa de
+                         # R$ 8.500,00 a R$ 15.000,00 e mediana R$ 14.699,00.
+                         # O BYTE DE TELA: os TRES cartoes de /veiculos/moto-eletrica/ — 823 mil
+                         # buscas/mes — passaram a dizer `preco de 10/12/2026` no lugar de
+                         # 07/12, e `data_da_pagina_de_onde` voltou a ser `a busca
+                         # (colhido_em)`, porque com busca e preco do mesmo dia nao existe dado
+                         # mais novo que a propria modificacao — a assimetria que a passada da
+                         # manha teve de consertar no mecanismo, desfeita na origem.
+                         # A CAUSA DO ERRO FICA ABERTA e nao arredondada (20.8): ou a leitura da
+                         # manha mediu a lista QUE ENTRA (quarentena ainda excluindo os dois
+                         # itens) e a escreveu como CATALOGO DA CHAVE, ou o catalogo se moveu em
+                         # 90 minutos. A segunda e a menos provavel pelas tres medicoes, e
+                         # nenhuma das duas e afirmada como fato.
+                         # ZERO PORTAO NOVO NESTA PASSADA, de proposito: a 31.2 exige defeito
+                         # medido NO AR para portao novo e o ar estava sao: o defeito era prosa
+                         # de registro. A trava desta classe e de METODO — quem escreve `a chave
+                         # nao devolve mais` diz com qual chamada mediu, e separa `o catalogo
+                         # nao traz` de `a nossa regua nao deixa entrar`.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         # 2026-12-10T13:45Z. A reserva foi aberta as 13h17Z e NAO
+                         # precisou de renovacao pela 1.1 dentro da primeira janela; o bloco
+                         # passou de 40 minutos por causa do cron, que nao roda por relogio
+                         # (20.6) — o evento venceu as ~13h46 e a pagina foi aberta em laco ate
+                         # a revisao 216 subir, as 13h39, com as 9 linhas da revisao corrente
+                         # lidas uma por uma e todas em `ok`.
+rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 13h17Z e NAO
                              # herdada deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero 403
                              # de proxy, logo nao houve o que repetir pela secao 4.
                              # A OPEN API DA SHOPEE RESPONDEU NESTA NUVEM A PASSADA
-                             # INTEIRA, e isto fica dito porque a passada toda depende
-                             # dela: busca por chave, consulta por itemId (a que foi
-                             # consertada hoje) e geracao de link, com o transitorio
+                             # INTEIRA — busca por chave em quatro paginas, tres
+                             # releituras da janela do coletor, a recoleta `--gravar`
+                             # e a geracao dos 3 links —, com o transitorio
                              # `error [10000]: System Error` aparecendo e sendo
                              # repetido pelo proprio shopee-api.py, como a 20.8 manda.
                              # A SONDA DA 20.16 NAO RODOU nesta passada, e isso vai
@@ -94,35 +84,40 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU NUMA PASSADA SO NA PARTE QUE E DA
-  FUNDACAO (18.2), E O QUE SOBROU ESTA REESCRITO PELA 18.3 NO TOPO DO PROMPT.md.
-  TRES PAGINAS MUDARAM PARA O VISITANTE: a vitrine de 3 cartoes nasceu em
-  /veiculos/moto-eletrica/ (823 mil buscas/mes, 22 dias sem vitrine), o titulo e
-  a meta description de /peso-maximo-patinete-eletrico/ passaram a dizer a
-  pergunta da pessoa com o numero (a unica pagina desta ilha com impressao), e
-  /veiculos/patinete-eletrico/ parou de servir CINCO precos que a loja nao cobra
-  mais — o maior deles +159,6% (banco R$ 2.349,00 x loja R$ 6.099,00), achado
-  por esta passada e nao pelo despacho.
-  O PROXIMO PASSO DESBLOQUEADO, e ele e de MEDICAO e nao de construcao: a
-  leitura semanal de 16/12 mede o CTR da consulta `quantos quilos um patinete
-  eletrico aguenta` contra as 16 impressoes e os 0 cliques de 01->07/12. Subiu,
-  ou seguiu em 0% com a mesma posicao: as duas respostas sao informacao, e e a
-  segunda metade do "pronto quando" do item 1.
-  A COISA QUE A PASSADA ANTERIOR MANDOU A PROXIMA SABER — `o TERCEIRO CARTAO DA
-  MOTO CAI NA PROXIMA RECOLETA` — FOI MEDIDA E ESTA DESMENTIDA, e quem a desmentiu
-  foi a propria recoleta. O anuncio 58215666648 esta
-  vivo e no catalogo de afiliado (lido por item id hoje, R$ 8.500,00) e a CHAVE
-  desta pagina nao o devolve mais — `moto eletrica adulto` foi lida ate o fim do
-  catalogo (65 ofertas em 4 paginas) sem ele, e nenhuma das cinco chaves sondadas
-  da familia alcanca o piso de 3. A saida deixou de ser silenciosa: o coletor
-  imprime FORA DO CATALOGO DA CHAVE com o comando que mede a vida do anuncio.
-  Quem recoletar a moto vai ver a vitrine voltar a 2 cartoes, e isso e o catalogo
-  da loja se movendo, nao defeito desta passada.
-  FILA DE CONSTRUCAO: segue VAZIA, relida NO DADO. Pagina nova pelo nome do
-  produto continua travada — a `scooter eletrica` tem remedicao em 11/12 pela
-  regra 1 da 30.9, que proibe antecipar, e as duas `nao-medida` esperam o Chrome
-  do Raphael (30.8). O que trava esta ilha hoje continua sendo a lista de gestos
-  da 34.5 em dados/despachos.md, nao falta de site.
+  A RECOLETA DA CHAVE DA MOTO DESMENTIU A PREVISAO QUE A PASSADA DAS 10h16Z DE HOJE
+  ESCREVEU EM TRES LUGARES — `o TERCEIRO CARTAO DA MOTO CAI NA PROXIMA RECOLETA` —,
+  e quem a desmentiu foi a propria recoleta que ela previa. Tres camadas que nao se
+  herdam: a chave `moto eletrica adulto` devolve 58215666648 na PAGINA 1, POSICAO 9
+  de 66 ofertas lidas ate o fim do catalogo; a janela do coletor lida TRES vezes
+  seguidas o devolve na mesma posicao nas tres; e o `--gravar` fechou `lidas=60
+  servem=3 entram=3 piso=SIM`, com 3 links de afiliado e o portao da 30.2 em true.
+  NO AR (revisao 216, conferida pela 18.4): os TRES cartoes de
+  /veiculos/moto-eletrica/ dizem `preco de 10/12/2026` no lugar de 07/12, e
+  `data_da_pagina_de_onde` voltou a ser `a busca (colhido_em)`. 1.253 afirmacoes do
+  portao de produto, conferir-no-ar APROVADO, pixel 12 de 12 com a moto em 1.340 px
+  de 1.400, bancada 84 portoes com 0 falha, divergencia de preco 85 de 85 em 0,0%.
+  O QUE A PROXIMA EXECUCAO PRECISA SABER, e e o inverso do que estava escrito aqui:
+  NAO HA QUEDA PREVISTA naquela vitrine. 2 CARTOES EM /veiculos/moto-eletrica/ SAO
+  DEFEITO ate que uma medicao diga o contrario. Previsao de defeito escrita como
+  fato pre-autoriza a regressao: a frase anterior mandava ler 2 cartoes como `o
+  catalogo da loja se movendo, nao defeito desta passada`, e quem a lesse fecharia
+  a passada sem investigar a maior cabeca do nicho.
+  A CAUSA DO ERRO FICA ABERTA (20.8): ou a leitura da manha mediu a lista QUE ENTRA,
+  com a quarentena ainda excluindo os dois itens, e a escreveu como CATALOGO DA
+  CHAVE; ou o catalogo se moveu em 90 minutos. A segunda e a menos provavel.
+  ZERO PORTAO NOVO, de proposito (31.2 e 31.3): o ar estava sao e o defeito era
+  prosa de registro.
+  O PROXIMO PASSO DESBLOQUEADO, E ELE TEM DATA DE AMANHA: a remedicao da `scooter
+  eletrica` abre em 11/12/2026 pelo criterio pre-registrado em 23/11 (30.9, regra 1,
+  que proibe antecipar), e ela NAO e bloco sozinha — pega carona numa execucao que
+  ja tenha outra coisa para entregar no ar. Os tres desfechos estao escritos em
+  dados/consultas-de-produto.json desde antes de qualquer numero chegar.
+  FILA DE CONSTRUCAO: segue VAZIA, relida NO DADO. As duas caudas `nao-medida`
+  esperam o Chrome do Raphael (30.8), `bike eletrica` e `motos eletricas para
+  adultos` sao sinonimo pela 30.4 e ja tem ancora servida, e o bloco 5 depende de
+  pauta.md, que a rotina *Pauta das ilhas* nunca gravou. O que trava esta ilha
+  continua sendo a lista de gestos da 34.5 em dados/despachos.md, nao falta de site.
+
 ---
 
 # Estado da ilha RODAMETRIA

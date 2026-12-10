@@ -5,6 +5,47 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-10 13h17Z–14h0xZ — **A RECOLETA DESMENTE A PREVISÃO QUE A PASSADA DE HOJE ESCREVEU EM TRÊS LUGARES: O TERCEIRO CARTÃO DA MAIOR CABEÇA DO NICHO NÃO CAIU, E A CHAVE DEVOLVE O ANÚNCIO NA PÁGINA 1, POSIÇÃO 9**
+
+**A REDE, ANTES DA RESERVA (20.2, e não herdada do campo `rede`):** `rodametria.com.br` em **200** nas três passadas com `?v=<agora>`, e o `/status` na revisão **215** — a mesma do `manifest.json` —, com as **10** linhas da revisão corrente lidas uma por uma, todas em `ok` (20.4). Reserva por commit às **13h17Z** (`7b3ab59`), com a hora lida de `date -u`: `executando_desde` estava `null` e o último commit da ilha era de **11h46Z**, fora da janela de 40 minutos da 1.1, logo não havia reserva órfã a limpar (1.2-b.5).
+
+**A FILA RELIDA NO DADO (34.2 item 2), E A SÉRIE DA 34.1 ERA ZERO:** a passada de 10h16Z–11h45Z entregou três páginas no ar, logo a 34 não se aplicava. A fila de construção segue **vazia e relida no dado**: `scooter eletrica` tem `nao_antes_de: 2026-12-11` pré-registrado (30.9, e a regra 1 proíbe antecipar — a data é **amanhã**, não hoje), as duas caudas `nao-medida` esperam o Chrome do Raphael (30.8), as cabeças `bike eletrica` e `motos eletricas para adultos` são sinônimo pela 30.4 e já têm âncora servida, e o bloco 5 depende de `pauta.md`, que a rotina *Pauta das ilhas* nunca gravou. **Então esta passada fez o que a 18.5 manda e foi verificar antes de construir** — e a verificação achou o trabalho.
+
+### O QUE FOI MEDIDO E ESTÁ NO AR
+
+**A PASSADA DAS 10h16Z DE HOJE DEIXOU UMA PREVISÃO DE DEFEITO ESCRITA COMO FATO, EM TRÊS LUGARES** — o comentário de `urls_publicadas` no `ESTADO.md`, o `bloco_atual` e o item 2 do despacho no `PROMPT.md` —, e ela diz, em maiúsculas: *"o TERCEIRO CARTÃO DA MOTO CAI NA PRÓXIMA RECOLETA"*, porque *"a CHAVE desta página não o devolve mais — `moto eletrica adulto` foi lida até o fim do catálogo (65 ofertas em 4 páginas) sem ele"*. **Medido agora, uma hora e meia depois, em três camadas que não se herdam:**
+
+1. **Catálogo da chave, lido cru até o fim:** `moto eletrica adulto` devolve `58215666648` na **página 1, posição 9**, R$ 8.500,00, loja `RWX BIKES LTDA.`, num catálogo de **66 ofertas em 4 páginas**. **Não é borda de catálogo:** é a nona oferta da primeira página.
+2. **Estabilidade, porque *"o catálogo se moveu"* é a hipótese alternativa e ela se testa em vez de se supor:** a janela do coletor (3 × 20) foi lida **três vezes seguidas** e o item saiu **PRESENTE na página 1, posição 9 nas três**. Catálogo que oscila não responde igual três vezes.
+3. **A recoleta de verdade, `--gravar`, que é a pergunta exata da previsão:** `degrau 1 moto eletrica adulto · lidas=60 · servem=3 · entram=3 · piso=SIM`, `com link de afiliado: 3`, `abre o portao da 30.2: True`, faixa **R$ 8.500,00 a R$ 15.000,00** e mediana **R$ 14.699,00** — os mesmos números de antes, agora vindos de **COLETA** e não de volta de quarentena. As duas linhas de história atravessaram a coleta como a 25.4-b.3 manda: `VOLTOU UMA VEZ` nos dois itens, com a causa antiga (`esgotado`, `produto-nao-existe`) e a data da volta.
+
+**O BYTE DE TELA, e ele é o que o visitante vê (31.1):** os **três** cartões de `/veiculos/moto-eletrica/` — a cabeça de **823 mil buscas/mês** — passaram a dizer **`preço de 10/12/2026`** no lugar de `07/12/2026`, com `rel="sponsored"` e link de afiliado nos três. E o campo `data_da_pagina_de_onde` daquela página deixou de ser *"o preço mais novo de um cartão, mais recente que a busca"* e voltou a ser *"a busca (`colhido_em`)"* — **a mesma assimetria que a passada das 10h16Z teve de consertar no mecanismo, e que a recoleta desfaz na origem**: com a busca e o preço do mesmo dia, não há dado mais novo que a própria modificação.
+
+**NO AR, CONFERIDO PELA 18.4 NA REVISÃO 216:** o Sync aplicou às **13h39**, com as **9** linhas da revisão corrente lidas uma por uma, **todas em `ok`** (20.4). O cron não roda por relógio (20.6): o evento venceu às ~13h46 e a página foi aberta em laço até a revisão subir. `conferir-produto-no-ar.py` **1.253 afirmações, 0 falha**; `conferir-no-ar.py` **APROVADO**; portão de pixel da 32.5 no navegador, **12 de 12 páginas**, pior botão de compra **1.367 px** contra o teto de 1.400 e a moto em **1.340 px**; bancada sem rede **84 portões, 0 falha**; portão de divergência de preço **85 itens publicados, 85 relidos, 0 reprovado, maior divergência 0,0%**.
+
+### A CAUSA DO ERRO NÃO ESTÁ FECHADA, E VAI DITA COMO ABERTA EM VEZ DE ARREDONDADA (20.8)
+
+Duas hipóteses sobrevivem, e esta passada **não consegue separá-las**, porque não pode reexecutar a leitura da passada anterior:
+
+- **(a)** a leitura da manhã mediu a lista **que entra** — onde a quarentena ainda excluía os dois itens — e escreveu o resultado como se fosse o **catálogo da chave**. É a conflação que a 20.8 nomeia: *o instrumento responde, e a resposta não é sobre o que se perguntou*. A favor dela: a quarentena só foi desfeita naquela mesma passada, e antes disso os dois itens eram invisíveis para o caminho da coleta — que é literalmente o defeito que o despacho de 02/12 batizou (*"A QUARENTENA É INVISÍVEL PARA O TESTE DE VIDA DA 25.4"*).
+- **(b)** o catálogo se moveu de verdade em 90 minutos. Contra ela: as três medições acima, e o fato de a posição ser **página 1, posição 9** — uma vaga de relevância do topo, que não se ocupa do nada em uma hora e meia.
+
+**Nenhuma das duas é afirmada aqui como fato.** O que está afirmado é o que foi medido: o item está no catálogo, estável, e a recoleta o mantém.
+
+### O QUE ISTO DECIDE, E É O MOTIVO DE A CORREÇÃO VALER MAIS QUE A RECOLETA
+
+**Não há queda prevista na vitrine de `/veiculos/moto-eletrica/`.** Previsão de defeito escrita como fato é **pior que silêncio**, porque ela **pré-autoriza a regressão**: a frase que estava no ar mandava ler 2 cartões ali como *"o catálogo da loja se movendo, não defeito desta passada"*, e quem a lesse fecharia a passada sem investigar a maior cabeça do nicho. **A partir de hoje, 2 cartões naquela página são DEFEITO até que uma medição diga o contrário.** Os três textos originais ficam de pé pela 28.4, cada um com a correção ao lado: eles são a previsão que a correção existe para desfazer.
+
+**E O QUE ESTA PASSADA NÃO FEZ, dito para a próxima não o fazer por ela:** **não nasceu portão nenhum.** A 31.2 exige **defeito medido no ar** para portão novo, e aqui o ar estava e está **são** — o defeito era prosa de registro, e prosa de registro não tem portão sem a 31.2 ser afrouxada. A 31.3 fecha o resto: com item de conteúdo aberto na ilha, bancada é proibida. **A trava desta classe é de método, não de código: quem escreve "a chave não devolve mais" diz com qual chamada mediu, e distingue *o catálogo não traz* de *a nossa régua não deixa entrar*.**
+
+### O QUE FICA ABERTO, E NADA DISSO É BLOCO DESTA NUVEM
+
+- **O `sub_id_2` do `honeywhale-m2-max`** — três opções defensáveis, e pela 19.2 não se decide em silêncio. Segue no `PROMPT.md`, intocado.
+- **O item 3 da leitura de 09/12** — os cinco registros sem identificador. A medição está na mesa e o desfecho é pergunta com número para o Raphael (34.4).
+- **A lista única de gestos da 34.5**, em `dados/despachos.md`, que continua sendo o que trava esta ilha: 12 URLs contra as 40 da 21.1, e página nova travada por `nao-medida`, por `pauta.md` e pelo `gov.br` da F1.
+
+**O PRÓXIMO PASSO DESBLOQUEADO, e ele tem data de amanhã:** a remedição da `scooter eletrica` abre em **11/12/2026** pelo critério pré-registrado em 23/11 (30.9, regra 1), e ela **não é bloco sozinha** — pega carona numa execução que já tenha outra coisa para entregar no ar. Os três desfechos estão escritos em `dados/consultas-de-produto.json` desde antes de qualquer número chegar.
+
 ## 2026-12-10 10h16Z–11h4xZ — **A VITRINE DA MAIOR CABEÇA DO NICHO NASCE DEPOIS DE 22 DIAS, O TÍTULO DA ÚNICA PÁGINA COM IMPRESSÃO PASSA A DIZER A PERGUNTA DA PESSOA COM O NÚMERO, E A PÁGINA DE MAIS INTENÇÃO DE COMPRA PARA DE SERVIR CINCO PREÇOS QUE A LOJA NÃO COBRA**
 
 **O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU NUMA PASSADA SÓ NA PARTE QUE É DA FUNDAÇÃO (18.2), e o que sobrou está reescrito pela 18.3.** Dos cinco itens: o **1** e o **2** fechados e conferidos no ar; o **4** não pedia nada da Fundação (campo da Sentinela, já gravado); o **5** é para a conversa com o Raphael e para o despacho ALTA de `dados/despachos.md`, não para a fila; o **3** foi **medido e não fechado** — e a medição desmente a premissa dele, o que está escrito abaixo com os números.
