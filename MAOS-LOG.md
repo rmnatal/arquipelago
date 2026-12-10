@@ -13211,3 +13211,61 @@ nenhum site verificado, nenhuma conta criada. Nao reformatei, nao "melhorei", na
 pareceu estranho e nao acrescentei uma linha que nao estivesse na instrucao. Nao li o `ARQUIPELAGO.md` para
 decidir nada — a decisao veio na instrucao. Nenhum segredo e nenhum contato pessoal de terceiro escrito
 aqui, e a instrucao nao trazia nenhum.
+
+## Disparo de 10/12/2026, 14h15 de Brasilia (17h15 UTC) — BUSSOLA CACADORA: 21 LINHAS NO FIM DE `bussola/cacados.md`
+
+Checagem de assunto primeiro, antes do `git fetch`: a instrucao pediu `bussola/cacados.md` — a Bussola,
+cacada de termos para as ilhas. Assunto do Arquipelago. Passou. Nenhum contato pessoal de terceiro nas 21
+linhas (sao termos de busca, volumes mensais e custo por venda em top-3); nada deixado de fora.
+
+Parti do `main` real: `git fetch origin main && git checkout -B trabalho origin/main`, saindo de 821408e.
+
+O arquivo veio como tar.gz em base64 com o caminho `bussola/cacados.md`, para substituicao completa.
+Decodifiquei fora do repositorio, conferi o sha256 do arquivo final antes de copiar para dentro:
+
+```
+f36ecfb155f19e03697f3c8a069da3e078f482b6e0fee5400d338d2c537ce430  bussola/cacados.md
+```
+
+Bate com o sha256 que a instrucao deu. Conferi tambem que a mudanca e so acrescimo no fim: `diff` do
+arquivo atual contra o novo deu `303a304,324` — 21 linhas novas, nenhuma linha alterada e nenhuma
+removida. De 303 para 324 linhas.
+
+`git status --porcelain`:
+
+```
+ M bussola/cacados.md
+```
+
+`git diff --stat`:
+
+```
+ bussola/cacados.md | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+```
+
+Commit que foi ao `main`, com a mensagem que a instrucao deu ("Bussola cacadora — 10/12/2026"):
+
+```
+93c123695d460a40bdd9dbe17c941f279328c837
+```
+
+`git push origin HEAD:main` aceito de primeira, sem rebase e sem force: `821408e..93c1236  HEAD -> main`.
+
+Confirmacao pelo remoto, nao pelo que eu acho que empurrei — `git fetch origin main && git log -1 origin/main`:
+
+```
+93c123695d460a40bdd9dbe17c941f279328c837
+Bussola cacadora — 10/12/2026
+```
+
+Contagem conferida relendo o arquivo DEPOIS de gravar (`wc -l` e `grep -c` no arquivo em disco, nao na
+minha lembranca): 324 linhas no total, 21 delas datadas 10/12/2026. Linhas 10/12/2026 por tipo de achado:
+2 de `SERP tomada` (sofa, celular por modelo/Redmi Note 14) e 19 de `volume`.
+
+Nenhum passo falhou. Nenhum arquivo fora do que a instrucao nomeou, com a excecao obrigatoria deste
+`MAOS-LOG.md`: nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabecalho de estado
+tocado, nenhum bloco de fila executado, nenhum Sync acionado, nada publicado, nenhum `publicar: true`,
+nenhum site verificado, nenhuma conta criada. Nao reformatei, nao "melhorei", nao corrigi nada e nao
+acrescentei uma linha que nao estivesse na instrucao. Nao li o `ARQUIPELAGO.md` para decidir nada — a
+decisao veio na instrucao. Secoes de disparos anteriores intactas: so acrescentei no fim.
