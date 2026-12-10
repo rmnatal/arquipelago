@@ -301,3 +301,24 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 07/12/2026 | câmera veicular (dashcam) | volume | 22,2 mil/mês |
 | 07/12/2026 | depilador a laser | volume | 12,1 mil/mês |
 | 07/12/2026 | mop giratório, máquina de lavar portátil, óculos de natação, banco de supino | volume | 3,6 mil / 6,6 mil / 3,6 mil / 2,9 mil/mês |
+| 10/12/2026 | sofá | SERP tomada (Tok&Stok, Komfort House, Sofá na Caixa, Casas Bahia, Mobly + mapa local + carrossel de produtos) | 368 mil tomada |
+| 10/12/2026 | celular por modelo (Redmi Note 14) | SERP tomada (Xiaomi oficial ×2, TudoCelular, Magalu, KaBuM! + carrossel + IA) | 301 mil tomada (−63% no ano) |
+| 10/12/2026 | porta de madeira | volume | 135 mil/mês → exigiria ≈ R$ 113 por venda em top-3 |
+| 10/12/2026 | cabeceira de cama | volume | 110 mil/mês → exigiria ≈ R$ 139 por venda em top-3 |
+| 10/12/2026 | pia de cozinha | volume | 74 mil/mês → exigiria ≈ R$ 206 por venda em top-3 |
+| 10/12/2026 | cadeira de balanço | volume | 60,5 mil/mês → exigiria ≈ R$ 252 por venda em top-3 |
+| 10/12/2026 | espelho grande | volume | 49,5 mil/mês → exigiria ≈ R$ 308 por venda em top-3 |
+| 10/12/2026 | banheira de bebê | volume | 49,5 mil/mês → exigiria ≈ R$ 308 por venda em top-3 |
+| 10/12/2026 | serra mármore | volume | 40,5 mil/mês → exigiria ≈ R$ 377 por venda em top-3 |
+| 10/12/2026 | escorregador e playground infantil | volume | 40,5 mil + 22,2 mil/mês |
+| 10/12/2026 | macaco hidráulico | volume | 40,5 mil/mês → exigiria ≈ R$ 377 por venda em top-3 |
+| 10/12/2026 | poltrona de amamentação | volume | 40,5 mil/mês → exigiria ≈ R$ 377 por venda em top-3 |
+| 10/12/2026 | corrente de ouro | volume | 33,1 mil/mês → exigiria ≈ R$ 461 por venda em top-3 |
+| 10/12/2026 | andador infantil e cercadinho | volume | 33,1 mil + 27,1 mil/mês |
+| 10/12/2026 | box para banheiro e cuba de banheiro | volume | 22,2 mil + 12,1 mil/mês |
+| 10/12/2026 | estante e armário de aço | volume | 22,2 mil/mês cada |
+| 10/12/2026 | mesa de tênis de mesa | volume | 22,2 mil/mês |
+| 10/12/2026 | torneira gourmet | volume | 18,1 mil/mês |
+| 10/12/2026 | balanço infantil | volume | 18,1 mil/mês |
+| 10/12/2026 | aquecedor de piscina | volume | 18,1 mil/mês |
+| 10/12/2026 | rede de dormir | volume | 6,6 mil/mês |
