@@ -2647,7 +2647,28 @@ esta ilha já releu — e só porque um despacho os nomeava um por um — estava
 
 A seção da quarentena traz, por ficha, a `url_produto` **crua derivada do par (loja, item)** e nunca o
 `encurtado` que a prosa da quarentena guarda, **porque esse encurtado é link de afiliado e a 25.4
-proíbe abrir a ficha por ele** — o portão cobra isso numa afirmação própria. Ela traz a idade em dias,
+proíbe abrir a ficha por ele** — o portão cobra isso numa afirmação própria.
+
+**E DESDE 10/12/2026 ÀS 19h4xZ ELA DIZ QUAL DAS FICHAS VALE O CLIQUE, porque nem toda ficha da
+quarentena vale o mesmo.** Por ficha, a fila imprime a **última leitura do catálogo da chave**:
+`DEVOLVEU em <data>` (com a chave, o degrau e o preço que a loja anuncia hoje), `NÃO devolveu em
+<data>`, ou **NÃO SABIDO** quando a última coleta daquele bloco é anterior ao campo. Quem escreve é
+`coletar-por-consulta.py` no caminho do `--gravar`, em `quarentena_no_catalogo`, **para TODA ficha da
+quarentena do bloco** — é isso que faz ausência significar *não sabido* e `devolvido: false` ser
+**medição** (20.8). Antes disso a linha existia e **morria no `print`** do coletor: o bloco gravado
+guardava só o NÚMERO (`ofertas_aposentadas_nesta_coleta`), que diz **quantos** e nunca **quem**.
+
+**POR QUE ISSO MUDA A ORDEM DE QUEM ABRE O NAVEGADOR:** anúncio fora do catálogo da chave **não rende
+link nem se estiver vivo** (25.8 — o link sai da Open API, nunca da mão), então a ficha que a chave
+devolve é a que pode virar cartão hoje. Medido em 10/12/2026 nas três fichas desta ilha: só
+`23898889810` é devolvida pela chave `patinete eletrico adulto`, no degrau 1, por R$ 1.599,99.
+
+**E A FILA DECLARA CAUSA DESMENTIDA SÓ ONDE A MEDIÇÃO ALCANÇA A CAUSA.** O catálogo desmente
+`produto-nao-existe` — produto que a loja anuncia existe — e **não alcança `esgotado`**, porque a rota
+de catálogo não traz estoque. O veredito dos cinco da 25.4 continua sendo da **ficha**, no navegador do
+Raphael; o que a fila passou a dizer é que a **última medição contradiz a causa gravada**, com a causa
+original intacta (25.4-b.3). O portão cobra as duas metades, e a que ele cobra mais é a segunda: ficha
+`esgotado` devolvida pela chave **não** pode sair desmentida. Ela traz a idade em dias,
 a causa da aposentadoria e se a ficha está **devida**: a cadência é a da **30.9 regra 1** e sai **lida
 do dado**, do critério pré-registrado da `scooter-eletrica` em `dados/consultas-de-produto.json`
 (`escrito_em` → `nao_antes_de` = **18 dias**), nunca de um número digitado na ferramenta. Cadência

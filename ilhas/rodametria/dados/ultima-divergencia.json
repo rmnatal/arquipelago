@@ -3,7 +3,7 @@
  "ilha": "rodametria",
  "publicar": false,
  "o_que_este_arquivo_e": "O RASTRO do portao `conferir-divergencia-de-preco.py`, que precisa de rede. A bancada SEM rede (`teste-cadencia-de-recoleta.py`) REPROVA quando este arquivo esta ausente ou mais velho que o `colhido_em` do banco — rastro mais velho que o dado e rastro sobre outro dado. Mesma funcao que `dados/ultimo-pixel.json` cumpre para o teto da 32.5.",
- "medido_em": "2026-12-10T16:33Z",
+ "medido_em": "2026-12-10T19:43Z",
  "medido_em_data": "2026-12-10",
  "colhido_em_do_banco": "2026-12-10",
  "canal": "Open API de afiliado da Shopee, productOfferV2 por palavra-chave (nunca o link de afiliado)",
@@ -12,8 +12,8 @@
  "aviso_pct": 5.0,
  "de_onde_sai_o_teto": "As 10 fichas medidas em 02/12/2026 se separam em dois grupos com um vazio entre eles: 6 casaram no centavo, 2 deram ruido de cupom (-0,9% e +1,2%) e 2 andaram de verdade (-28,6% e -30,9%). Entre 1,2% e 28,6% nao ha nada medido, e 10% cai nesse vazio.",
  "amostra": 85,
- "relidos": 85,
- "nao_relidos": 0,
+ "relidos": 75,
+ "nao_relidos": 10,
  "maior_divergencia": {
   "item_id": 58217716573,
   "shop_id": 1927337589,
@@ -97,9 +97,9 @@
    "item_id": 58259744161,
    "nome": "Bicicleta elétrica dobrável para adultos NUDA, pedal tripulado, compra",
    "preco_banco": 2299.99,
-   "preco_loja": 2299.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -124,27 +124,27 @@
    "item_id": 21599581551,
    "nome": "Bicicleta elétrica dobrável NIUDA para adultos, ideal para viagens e d",
    "preco_banco": 2499.99,
-   "preco_loja": 2499.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58200647160,
    "nome": "Bicicleta Elétrica Dobrável para Adultos com Pedalada Assistida e Supo",
    "preco_banco": 2239.99,
-   "preco_loja": 2239.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 22295188137,
    "nome": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Líti",
    "preco_banco": 2299.99,
-   "preco_loja": 2299.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -160,27 +160,27 @@
    "item_id": 22694816995,
    "nome": "Bicicleta Elétrica Dobrável NUDA 400W Motor Potente Para Adultos Mobil",
    "preco_banco": 2239.99,
-   "preco_loja": 2239.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 58215248915,
    "nome": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Líti",
    "preco_banco": 2299.99,
-   "preco_loja": 2299.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 20998008328,
    "nome": "Bicicleta elétrica dobrável para adultos, pedal tripulado, compras ao ",
    "preco_banco": 2486.99,
-   "preco_loja": 2486.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -196,9 +196,9 @@
    "item_id": 57419888772,
    "nome": "2100W Honeywhale BK08 Bicicleta Elétrica Para Adultos, 65KM-55KM/H-150",
    "preco_banco": 8899.0,
-   "preco_loja": 8899.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -241,18 +241,18 @@
    "item_id": 58215248310,
    "nome": "Bicicleta Elétrica Dobrável Adulto com Pneus A Vácuo e Bateria de Líti",
    "preco_banco": 2299.99,
-   "preco_loja": 2299.99,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
    "item_id": 55219893898,
    "nome": "HONEYWHALE S6-S Bicicleta Elétrica, 750W-40KM-35KM/H-125KG, Scooter-Eb",
    "preco_banco": 3799.0,
-   "preco_loja": 3799.0,
-   "divergencia_pct": 0.0,
-   "veredito": "ok",
+   "preco_loja": null,
+   "divergencia_pct": null,
+   "veredito": "nao_relido",
    "no_carrossel": false
   },
   {
@@ -553,8 +553,8 @@
    "no_carrossel": false
   },
   {
-   "item_id": 58206076082,
-   "nome": "GM5 P5 Patinete Elétrico Scooter Adulto 500W, 30km/h Velocidade Máxima",
+   "item_id": 58257047422,
+   "nome": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocid",
    "preco_banco": 1699.0,
    "preco_loja": 1699.0,
    "divergencia_pct": 0.0,
@@ -562,8 +562,8 @@
    "no_carrossel": false
   },
   {
-   "item_id": 58257047422,
-   "nome": "GM5 P5 Patinete Elétrico Adulto, 500W Scooter Eletrica, 30km/h Velocid",
+   "item_id": 58206076082,
+   "nome": "GM5 P5 Patinete Elétrico Scooter Adulto 500W, 30km/h Velocidade Máxima",
    "preco_banco": 1699.0,
    "preco_loja": 1699.0,
    "divergencia_pct": 0.0,
@@ -715,8 +715,8 @@
    "no_carrossel": false
   },
   {
-   "item_id": 55767506305,
-   "nome": "M4 HONEYWHALE 600W Patinete Elétrico Adulto, Scooter Eletrica, Velocid",
+   "item_id": 58262154006,
+   "nome": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocid",
    "preco_banco": 3899.0,
    "preco_loja": 3899.0,
    "divergencia_pct": 0.0,
@@ -724,8 +724,8 @@
    "no_carrossel": false
   },
   {
-   "item_id": 58262154006,
-   "nome": "HONEYWHALE M4 Patinete Elétrico Adulto, 600W Scooter Eletrica, Velocid",
+   "item_id": 55767506305,
+   "nome": "M4 HONEYWHALE 600W Patinete Elétrico Adulto, Scooter Eletrica, Velocid",
    "preco_banco": 3899.0,
    "preco_loja": 3899.0,
    "divergencia_pct": 0.0,

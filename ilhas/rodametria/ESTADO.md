@@ -3,7 +3,17 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 10/12, e a fila de
+urls_publicadas: 12      # ZERO LEVA NESTA PASSADA DAS 19h16Z, e este e o campo que mede
+                         # leva: nenhuma URL nasceu e a fila de construcao segue vazia,
+                         # relida no dado e nao herdada deste cabecalho. O que mudou para o
+                         # visitante nas 12 paginas que ja existiam e so a ORDEM de dois
+                         # cartoes de preco identico no carrossel do patinete e os links de
+                         # afiliado recunhados pela recoleta — zero anuncio entrando, zero
+                         # saindo, zero preco mudando, faixa e mediana iguais (R$ 1.297,13 a
+                         # R$ 7.788,99, mediana R$ 2.299,00 sobre 49). A entrega desta
+                         # passada e de DADO e de RECUSA, nao de leva, e isso vai dito pela
+                         # 31.1 em vez de maquiado.
+                         # O comentario anterior, da passada das 16h19Z de 10/12:
                          # construcao segue vazia, relida NO DADO e nao herdada deste cabecalho
                          # (34.2 item 2). O que mudou para o visitante foram TRES das 12 paginas
                          # que ja existiam, e esta linha e a que mede LEVA: zero leva nesta
@@ -37,139 +47,114 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 10/12, e a fila de
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-09T20:05Z   # LEITURA SEMANAL de 09/12/2026 (secao 12.2, item 3), 19h4xZ-20h2xZ. SUBSTITUI o valor 2026-12-09T15:07Z, da RONDA DIARIA TECNICA do mesmo dia, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL (1.2). A QUEDA MONOTONICA DE QUATRO SEMANAS QUEBROU PARA CIMA: 8 -> 2 -> 1 -> 0 -> 16 impressoes, posicao media 8,7, 0 clique, janela 01->07/12, medido pelos DOIS instrumentos (nuvem e Chrome do Raphael) que bateram EXATAMENTE. AS 16 SAIRAM DE UMA PAGINA SO, /peso-maximo-patinete-eletrico/, a unica URL que nasceu desde 16/11 (publicada em 04/12) — as outras 11 seguem em zero. PRIMEIRA CONSULTA NOMEADA DA HISTORIA DESTA ILHA: "quantos quilos um patinete eletrico aguenta", posicao 8,0, banda 4-10, trabalho de CTR pela 12.1. INDEXACAO URL A URL: n/d pela SEXTA leitura seguida, com os DOIS caminhos de sitemap em 403 Forbidden do proxy do ambiente das MAOS — falta rodametria.com.br nos Dominios permitidos, gesto do Raphael de 04/11, 35 dias, ja na lista ALTA da 34.5. Propriedade: 11 indexadas, 30 nao. TESTE DE VIDA DA QUARENTENA (despacho NORMAL de 02/12), no Chrome do Raphael pela url_produto crua e NUNCA pelo link de afiliado: AS DUAS FICHAS ESTAO VIVAS — 58215666648 (era `esgotado`) e 23598774355 (era `produto-nao-existe`), as duas com item_status normal, botao de compra e zero CAPTCHA; desfecho (a) com DUAS, logo o piso de 3 da 30.2 FECHA e a vitrine de /veiculos/moto-eletrica/ (823 mil buscas/mes, 21 dias sem vitrine) pode nascer. Medicao inteira em dados/consertos.md. 31.1: 10 EM 10, zero trava humana — a proporcao de 3 em 10 de 02/12 esta superada. PISO DA 25.2: 84 anuncios publicados, ZERO sem url_produto, ZERO sem piso; veiculos.json com 1 de 17 com piso e os 16 com a causa escrita, dos quais CINCO sao defeito do NOSSO banco (sem identificador) e nao do mercado — 25.9. ZERO link gerado pela 5a semana (25.8) e ZERO correcao de Sentinela. Despacho de 5 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-10T16:52Z   # A FILA DE CONSTRUCAO ESTAVA VAZIA
-                         # (relida NO DADO, nunca neste cabecalho) E O TRABALHO ESTAVA NA
-                         # METADE GERAL DE UM DESPACHO DE OITO DIAS. O despacho NORMAL de
-                         # 02/12 pedia o teste de vida de DOIS anuncios em quarentena e
-                         # escreveu, logo abaixo do pedido, o que valia mais: `anuncio em
-                         # quarentena esta fora dessa lista por construcao, entao ele nunca
-                         # e relido`. A metade dos dois fechou em 09 e 10/12 — os dois
-                         # VIVOS, a vitrine de 823 mil buscas/mes nascida. A geral nao.
-                         # E A CAUSA DELA NAO ERA A QUE O DESPACHO SUPUNHA, e isso muda o
-                         # conserto: NAO era falta de lista. A lista existia —
-                         # `aplicar-volta-da-quarentena.py --pendentes` ja imprimia a
-                         # quarentena bloco por bloco e ja dizia que `quem decide e o teste
-                         # de vida da ronda`. O que faltava era PORTA: a receita escrita da
-                         # ronda, no PROMPT.md, manda rodar UM comando antes de abrir a
-                         # primeira ficha, e era o OUTRO. Duas filas, uma porta.
-                         # O CUSTO, CONTADO NO DADO: 3 fichas em quarentena, NENHUMA jamais
-                         # relida — 58212105781 de 11/11 (29 dias), 23898889810 de 13/11
-                         # (27 dias) e 23399661765 de 04/12 (6 dias), as tres do `patinete
-                         # eletrico`. E os UNICOS dois que esta ilha ja releu, so porque um
-                         # despacho os nomeava um por um, estavam VIVOS os dois: 2 de 2.
-                         # O CONSERTO, SEM PORTAO NOVO (31.2): `aplicar-vida-de-anuncio.py
-                         # --pendentes` fecha a saida com a secao A QUARENTENA, depois da
-                         # fila dos publicados de proposito (releitura nao disputa a janela
-                         # do navegador com quem esta no ar). Por ficha: idade em dias,
-                         # causa, se esta DEVIDA, e a `url_produto` CRUA derivada do par
-                         # (loja, item) — NUNCA o `encurtado` da prosa, que e link de
-                         # afiliado e a 25.4 proibe abrir por ele; o portao cobra isso numa
-                         # afirmacao propria. A prosa e lida pelo PADRAO_APOSENTADO do
-                         # coletor, usado e nunca copiado (20.7). A cadencia sai do DADO
-                         # (30.9 regra 1): o criterio pre-registrado da scooter,
-                         # 2026-11-23 -> 2026-12-11 = 18 dias, logo 2 DEVIDAS de 3 hoje.
-                         # Cadencia ausente sai NAO SABIDA e deixa todas devidas.
-                         # O PORTAO PEGOU DUAS COISAS, E UMA ERA DO DESENHO DESTA ENTREGA:
-                         # (1) a discordancia que prova o conserto (20.8) — a regua velha ve
-                         # ZERO daquelas fichas e a nova ve as tres; (2) linha de quarentena
-                         # fora do formato fechado nao tem data, e `''` ordena ANTES de
-                         # qualquer AAAA-MM-DD: ela subia ao topo e quebrava a promessa `da
-                         # mais antiga para a mais nova` SEM UM ERRO. Dois grupos agora: a
-                         # DENUNCIADA primeiro, em grupo proprio, e as lidas por idade.
-                         # NUMEROS (20.13): o portao desta ferramenta foi de 47 para 64
-                         # afirmacoes, 0 falha, sem rede — e o 47 foi MEDIDO rodando a
-                         # versao do HEAD anterior. Bancada sem rede 84 portoes, 0 falha;
-                         # com rede 94 portoes, 0 falha, com o ramo da 20.17 regra 3
-                         # exercitado de verdade (o host sob `.invalid` recusado duas vezes).
-                         # ZERO REVISAO SE MOVEU e zero byte de tela (31.1): o que esta
-                         # passada entrega e a porta, e o byte que ela pode render e da
-                         # ronda e da passada seguinte. A causa de nao haver byte nao e
-                         # escolha de trabalho — e a lista ALTA da 34.5 (34.3).
-executando_desde: 2026-12-10T19:41Z   # RESERVA RENOVADA pela 1.1 no commit do desembarque: a
-                         # reserva foi aberta as 19h16Z e este bloco passou de 40 minutos
-                         # (coleta de rede, duas baterias de portao e a bancada inteira),
+ultima_execucao: 2026-12-10T19:45Z   # A FILA DE CONSTRUCAO SEGUE VAZIA, RELIDA NO
+                         # DADO (34.2 item 2) E NUNCA HERDADA DESTE CABECALHO, E O TRABALHO
+                         # ESTAVA NUMA MEDICAO QUE O COLETOR FAZIA E JOGAVA FORA. As TRES
+                         # fichas da quarentena desta ilha nunca foram relidas (29, 27 e 6
+                         # dias) e UMA e devolvida HOJE pela chave `patinete eletrico adulto`
+                         # no degrau 1: o item 23898889810, por R$ 1.599,99 — com a causa
+                         # gravada sendo literalmente `produto-nao-existe`. A linha que dizia
+                         # isso EXISTIA e morria no `print` do coletor; o bloco gravado
+                         # guardava so o NUMERO (`ofertas_aposentadas_nesta_coleta`), que diz
+                         # QUANTOS e nunca QUEM.
+                         # E O DEFEITO QUE ESTA PASSADA MEDIU FAZENDO: um `--gravar` voltou
+                         # com a pagina 3 de 3 em `System Error` nas QUATRO tentativas e o
+                         # bloco foi gravado assim — 40 de 60 ofertas, 49 cartoes caindo para
+                         # 30 e a mediana publicada indo de R$ 2.299,00 para R$ 1.844,99, na
+                         # pagina de mais intencao de compra da ilha. NADA recusava a escrita.
+                         # Desfeito antes de ir ao ar, e agora o `--gravar` RECUSA.
+                         # Revisao 217, /status em 217, 9 linhas da revisao corrente lidas uma
+                         # por uma, todas em `ok` (20.4). A HORA SAIU DO `date -u` NA MESMA
+                         # LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-10T19:44Z.
+                         # A reserva foi aberta as 19h16Z e RENOVADA as 19h41Z no commit do
+                         # desembarque, pela 1.1: o bloco passou de 40 minutos (coleta de
+                         # rede, duas recoletas, tres baterias de portao e a bancada inteira),
                          # e reserva viva se prova por commit, nao por campo preenchido.
-                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
-                         # Foco TOTAL da 1.2 em rodametria (foco.md, 27/10/2026); zero
-                         # branch claude/* com commit fora do main e zero PR aberto.
-rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 16h19Z e
+rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 19h16Z e
                              # NAO herdada deste campo: TRES passadas com
                              # `?v=<agora>`, rodametria.com.br em 200 nas tres.
-                             # Zero 000 e zero 403 de proxy, logo nao houve o que
-                             # repetir pela secao 4.
-                             # A SONDA DA 20.16 RODOU NESTA PASSADA, uma linha por
-                             # classe mais o controle: www.gov.br 000,
-                             # www.casasbahia.com.br 000, deo.shopeemobile.com 000,
-                             # rodametria.com.br 200. Mesmo veredito de 09/12, logo
-                             # pela regra 2 as outras linhas das classes NAO se
-                             # reabrem. O QUE MUDOU E A PROCEDENCIA: o guarda de
-                             # egresso desta nuvem escreveu a causa host por host —
-                             # `connect_rejected, HTTP 403 (this session's network
-                             # settings don't allow this host)` nos tres —, entao a
-                             # deducao de `sempre 000 e nunca 403` virou afirmacao
-                             # do instrumento.
-                             # A OPEN API DA SHOPEE NAO FOI CHAMADA nesta passada, e
-                             # isso vai dito em vez de herdado: nada aqui precisou
-                             # de catalogo.
+                             # Zero 000 e zero 403 de proxy, logo nao houve o
+                             # que repetir pela secao 4.
+                             # A SONDA DA 20.16 RODOU NA MESMA LINHA DE COMANDO,
+                             # uma por classe mais o controle: www.gov.br 000,
+                             # www.casasbahia.com.br 000, rodametria.com.br 200
+                             # nas TRES passadas. Mesmo veredito de 09/12 e das
+                             # duas passadas de 10/12, logo pela regra 2 as
+                             # outras linhas das classes NAO se reabrem. O guarda
+                             # de egresso desta nuvem escreveu a causa host por
+                             # host — `connect_rejected, HTTP 403 (this session's
+                             # network settings don't allow this host)` nos dois.
+                             # A OPEN API DA SHOPEE FOI CHAMADA NESTA PASSADA, e
+                             # ela NAO esteve estavel: `error [10000]: System
+                             # Error` derrubou a pagina 3 de 3 da janela da
+                             # `patinete eletrico adulto` nas QUATRO tentativas
+                             # as 19h3xZ, e voltou a derrubar 10 releituras da
+                             # `bicicleta eletrica adulto` as 19h5xZ. A segunda
+                             # recoleta, minutos depois, fechou a janela inteira.
+                             # Isso NAO e bloqueio de egresso (o host responde);
+                             # e a API da loja intermitente, e e o que paga a
+                             # recusa de janela incompleta desta passada.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br
                          # para a F1, as prefeituras para a camada municipal, as tres etiquetas do
                          # Mercado Livre, e agora o 4xx fora do cache de pagina) trava a FABRICA e
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  A FILA DE CONSTRUCAO ESTAVA VAZIA E O TRABALHO ESTAVA NA METADE GERAL DE UM DESPACHO
-  DE OITO DIAS. O despacho NORMAL de 02/12 pedia o teste de vida de DOIS anuncios em
-  quarentena e escreveu, logo abaixo do pedido, o que valia mais que eles: "anuncio em
-  quarentena esta fora dessa lista por construcao, entao ele nunca e relido; um anuncio
-  pode ressuscitar e ninguem olha". A metade dos dois fechou em 09 e 10/12 — os dois
-  VIVOS, piso de 3 da 30.2 fechado, vitrine de 823 mil buscas/mes nascida. A GERAL NAO.
-  E A CAUSA DA METADE GERAL NAO ERA A QUE O DESPACHO SUPUNHA: nao era falta de lista.
-  A LISTA EXISTIA — `aplicar-volta-da-quarentena.py --pendentes` ja a imprimia bloco por
-  bloco e ja dizia "quem decide se um deles volta e o TESTE DE VIDA da ronda (25.4)".
-  O QUE FALTAVA ERA PORTA: a receita escrita da ronda, neste PROMPT.md, manda rodar UM
-  comando antes de abrir a primeira ficha, e era o OUTRO (`aplicar-vida-de-anuncio.py
-  --pendentes`). Duas filas, uma porta — quem segue a receita ao pe da letra nunca ve a
-  quarentena. E a familia que a bancada desta ilha ja nomeou em 08/12: "portao novo aqui
-  nao nasce procurando dado errado; nasce perguntando ONDE A REGUA QUE JA EXISTE NAO E
-  CHAMADA".
-  O CUSTO, CONTADO NO DADO: 3 fichas em quarentena, NENHUMA jamais relida —
-  58212105781 de 11/11 (29 dias, `esgotado`), 23898889810 de 13/11 (27 dias,
-  `produto-nao-existe`) e 23399661765 de 04/12 (6 dias, `esgotado`), as tres da consulta
-  `patinete eletrico`, que e a vitrine mais cheia desta ilha (49 anuncios). E os UNICOS
-  dois que esta ilha ja releu estavam VIVOS os dois: 2 de 2, e so foram abertos porque um
-  despacho os nomeava um por um.
-  O CONSERTO, SEM PORTAO NOVO (31.2): a secao A QUARENTENA fecha a saida de
-  `--pendentes`, DEPOIS da fila dos publicados de proposito — releitura nao disputa com
-  quem esta no ar a janela que o CAPTCHA fecha na 14a ficha. Por ficha: idade, causa, se
-  esta DEVIDA, e a `url_produto` CRUA derivada do par (loja, item). NUNCA o `encurtado`
-  da prosa, que e LINK DE AFILIADO e a 25.4 proibe abrir a ficha por ele — fila que o
-  imprimisse convidaria a ronda a quebrar a 25.4 em toda passada, e o portao cobra isso
-  numa afirmacao propria. Cadencia LIDA DO DADO (30.9 regra 1): o criterio pre-registrado
-  da scooter, 2026-11-23 -> 2026-12-11 = 18 dias. Hoje 2 DEVIDAS de 3.
-  O PORTAO PEGOU UM DEFEITO DO DESENHO DESTA PROPRIA ENTREGA, antes de ela ir a lugar
-  nenhum: linha de quarentena fora do formato fechado nao tem data, e `''` ordena ANTES
-  de qualquer AAAA-MM-DD — ela subia ao topo e quebrava a promessa "da mais antiga para a
-  mais nova" SEM UM UNICO ERRO. Dois grupos agora: a DENUNCIADA primeiro, em grupo
-  proprio, e as lidas por idade. Ela entra na fila mesmo assim: quem nao casa com o
-  padrao e justamente quem ninguem mais vai olhar.
-  ZERO BYTE DE TELA NESTA PASSADA, e isso vai dito em vez de maquiado (31.1): nenhuma
-  revisao se moveu. O que esta passada entrega e a PORTA, e o byte que ela pode render e
-  da ronda e da passada seguinte. A causa nao e escolha de trabalho — e a lista ALTA da
-  34.5 (34.3), sondada hoje e fechada nas tres classes.
-  O PROXIMO PASSO DESBLOQUEADO, E ELE TEM DATA DE AMANHA: a remedicao da `scooter
-  eletrica` abre em 11/12/2026 pelo criterio pre-registrado em 23/11 (30.9 regra 1, que
-  proibe antecipar), e ela NAO e bloco sozinha — pega carona numa execucao que ja tenha
-  outra coisa para entregar no ar. Os tres desfechos estao em
-  dados/consultas-de-produto.json desde antes de qualquer numero chegar.
-  FILA DE CONSTRUCAO: segue VAZIA, relida NO DADO. As duas caudas `nao-medida` esperam o
-  Chrome do Raphael (30.8), as outras tres caudas estao `tomada` com veredito final,
-  `bike eletrica` e `motos eletricas para adultos` sao sinonimo pela 30.4 e ja tem ancora
-  servida em tres paginas, e o bloco 5 depende de pauta.md, que a rotina *Pauta das
-  ilhas* nunca gravou em 90 dias. O que trava esta ilha continua sendo a lista de gestos
-  da 34.5 em dados/despachos.md, nao falta de site.
-  NAO HA QUEDA PREVISTA na vitrine de /veiculos/moto-eletrica/: 2 CARTOES ALI SAO DEFEITO
-  ate que uma medicao diga o contrario. Repetido de proposito — previsao de defeito
-  escrita como fato pre-autoriza a regressao.
+  A IDENTIDADE DO APOSENTADO QUE A LOJA AINDA DEVOLVE PAROU DE MORRER NO STDOUT, E A
+  COLETA PASSOU A RECUSAR JANELA INCOMPLETA. Revisao 217, /status em 217, as 9 linhas
+  da revisao corrente lidas uma por uma, todas em `ok` (20.4).
+  A MEDICAO QUE PAGA AS DUAS, e ela nao e deducao: as TRES fichas da quarentena desta
+  ilha nunca foram relidas — 58212105781 (29 dias, `esgotado`), 23898889810 (27 dias,
+  `produto-nao-existe`) e 23399661765 (6 dias, `esgotado`). As TRES respondem pela rota
+  por item id da Open API, com titulo, loja e preco. E UMA delas e devolvida pela
+  CHAVE `patinete eletrico adulto`, no degrau 1, por R$ 1.599,99: a 23898889810 — cuja
+  causa gravada e literalmente `produto-nao-existe`. A causa esta DESMENTIDA por
+  medicao, e por duas portas independentes.
+  A LINHA EXISTIA E MORRIA NO `print`. O coletor ja imprimia `QUARENTENA: a loja
+  devolveu de novo o item X` — imprimiu para este item na recoleta das 10h16Z de hoje —
+  e o bloco gravado guardava so o NUMERO (`ofertas_aposentadas_nesta_coleta`), que diz
+  QUANTOS e nunca QUEM. E a irma do conserto das 16h2xZ de hoje: la a lista existia e
+  faltava PORTA; aqui a medicao acontece e falta RASTRO.
+  O CONSERTO, SEM PORTAO NOVO (31.2): `coletar-por-consulta.py` grava
+  `quarentena_no_catalogo` para TODA ficha da quarentena do bloco — com data, chave,
+  degrau e o preco de quem foi devolvido —, e `aplicar-vida-de-anuncio.py --pendentes`,
+  que e o comando que a receita manda a ronda rodar, le esse rastro SEM REDE e nomeia
+  ficha por ficha quem a chave devolveu. Escrito para TODAS de proposito: so assim
+  ausencia significa NAO SABIDO e `devolvido: false` e medicao (20.8).
+  E A CAUSA SO SE DECLARA DESMENTIDA ONDE A MEDICAO ALCANCA A CAUSA: o catalogo
+  desmente `produto-nao-existe` e NAO alcanca `esgotado`, porque a rota nao traz
+  estoque. O veredito dos cinco da 25.4 continua sendo da FICHA, no navegador do
+  Raphael — o que mudou e que ele agora sabe QUAL das tres vale o clique, porque
+  anuncio fora do catalogo nao rende link nem vivo (25.8).
+  O DEFEITO QUE ESTA PASSADA MEDIU FAZENDO, e ele quase foi ao ar: o primeiro
+  `--gravar` voltou com a pagina 3 de 3 da janela em `error [10000]: System Error` nas
+  QUATRO tentativas, e o bloco foi gravado assim mesmo — 40 de 60 ofertas lidas, 49
+  cartoes caindo para 30 e a mediana indo de R$ 2.299,00 para R$ 1.844,99 na pagina de
+  mais intencao de compra da ilha. O dado saiu HONESTO (`paginas_que_falharam` registra
+  a falha pelo nome) e foi so isso que permitiu desfazer: NADA recusava a escrita. O
+  bloco 8 de 07/12 fixou a janela em TRES paginas e o portao cobrava a CONSTANTE
+  (`JANELA_DE_PAGINAS >= 2`) e nunca a janela ALCANCADA — constante conferida com janela
+  nao conferida e metade da regra. Agora o `--gravar` RECUSA bloco com
+  `paginas_que_falharam`, e distingue FALHA de ESGOTAMENTO: catalogo que acaba na
+  pagina 2 foi lido inteiro e continua passando.
+  A RECOLETA REFEITA COM A JANELA FECHADA DEU OS MESMOS NUMEROS: 60 lidas, 51 servem,
+  49 entram, piso SIM, faixa R$ 1.297,13 a R$ 7.788,99, mediana R$ 2.299,00 sobre 49 —
+  zero anuncio entrando, zero saindo, zero preco mudando.
+  OS NUMEROS DOS PORTOES (20.13): coletor 779 -> 789 afirmacoes, fila de vida 64 -> 69,
+  bancada sem rede 84 portoes 0 falha, `conferir-produto-no-ar.py` 1.253 afirmacoes 0
+  falha, `conferir-no-ar.py` APROVADO, divergencia de preco 85 publicados / 75 relidos /
+  0 reprovado / maior 0,0% (os 10 nao relidos sao a MESMA instabilidade da API, na chave
+  da bicicleta), portao de pixel 12 de 12 paginas, pior botao de compra 1.367 px contra
+  o teto de 1.400. ZERO portao novo.
+  31.1 — O QUE O VISITANTE VE POR CAUSA DESTA PASSADA E QUASE NADA, E ISSO VAI DITO: a
+  revisao subiu e o que mudou na tela foi a ORDEM de dois cartoes de preco identico no
+  carrossel do patinete e os links de afiliado recunhados pela recoleta. A entrega e de
+  DADO e de RECUSA. A causa de nao haver leva nao e escolha de trabalho — a fila de
+  construcao esta vazia e o que a trava sao os gestos da lista ALTA da 34.5 (34.3).
+  PROXIMO PASSO DESBLOQUEADO: a remedicao da `scooter eletrica` ABRE AMANHA, 11/12/2026,
+  pelo critario pre-registrado em 23/11 (30.9 regra 1), e ela nao e bloco sozinha — pega
+  carona numa execucao que ja tenha outra coisa para entregar no ar.
 ---
 
 # Estado da ilha RODAMETRIA
