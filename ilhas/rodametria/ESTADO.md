@@ -61,15 +61,11 @@ ultima_execucao: 2026-12-10T11:45Z   # O DESPACHO DA LEITURA SEMANAL DE 09/12 SA
                          # pela 18.3 no topo do PROMPT.md, com a conta das duas pontas: 0 sairam
                          # para com piso, 5 continuam sem, e colher a parte que falta nao e bloco
                          # desta nuvem (ZERO oferta nas seis chaves de marca, com controle).
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 2026-12-10T11h45Z. A reserva foi aberta as 10h16Z e RENOVADA duas
-                         # vezes, as 10h44Z e as 11h03Z, as duas com a hora LIDA de `date -u` e
-                         # nunca arredondada para a frente. O bloco passou de uma hora e meia
-                         # porque o despacho saiu inteiro pela 18.2 e porque o portao de
-                         # divergencia achou cinco precos errados no ar no meio dele, que pela
-                         # 18.5 vieram antes de qualquer pagina nova, e porque o proprio
-                         # desembarque criou um defeito de `dateModified` que o portao de ar
-                         # pegou e que foi consertado no mecanismo.
+executando_desde: 2026-12-10T13:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), com a hora
+                         # LIDA de `date -u` e nunca arredondada. A anterior fechou as
+                         # 11h45Z e o ultimo commit da ilha e de 11h46Z — fora da janela
+                         # de 40 minutos da 1.1, logo a ilha estava livre e nao houve
+                         # reserva orfa a limpar (1.2-b.5). ILHA EM FOCO TOTAL (1.2).
 rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h16Z e NAO
                              # herdada deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero 403
