@@ -57,13 +57,13 @@ ultima_execucao: 2026-12-10T13:45Z   # A RECOLETA DESMENTIU A PREVISAO QUE A
                          # de registro. A trava desta classe e de METODO — quem escreve `a chave
                          # nao devolve mais` diz com qual chamada mediu, e separa `o catalogo
                          # nao traz` de `a nossa regua nao deixa entrar`.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 2026-12-10T13:45Z. A reserva foi aberta as 13h17Z e NAO
-                         # precisou de renovacao pela 1.1 dentro da primeira janela; o bloco
-                         # passou de 40 minutos por causa do cron, que nao roda por relogio
-                         # (20.6) — o evento venceu as ~13h46 e a pagina foi aberta em laco ate
-                         # a revisao 216 subir, as 13h39, com as 9 linhas da revisao corrente
-                         # lidas uma por uma e todas em `ok`.
+executando_desde: 2026-12-10T16:19Z   # RESERVA desta execucao (passo 5 da secao 1),
+                         # escrita ANTES de qualquer trabalho. A ilha estava LIVRE:
+                         # `executando_desde: null` no fecho das 13h45Z, e pela 1.1
+                         # campo nulo ja significa que nao ha bloco em andamento —
+                         # nao houve o que desempatar com o git. Rede conferida ANTES
+                         # da reserva pela 20.2: TRES passadas com `?v=<agora>`,
+                         # rodametria.com.br em 200 nas tres, zero 000 e zero 403.
 rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 13h17Z e NAO
                              # herdada deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero 403
