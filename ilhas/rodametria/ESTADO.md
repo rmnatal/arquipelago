@@ -71,20 +71,12 @@ ultima_execucao: 2026-12-09T19:43Z   # A PAGINA DA MAIOR CABECA DO NICHO
                          # `evento-nao-vencido` as 19h3xZ (ultimo 19:16:38, anterior ao commit do
                          # manifest), revisao 209 as 19h40:15Z, fecho declarando 9 aplicado(s) com 9
                          # linhas de ITEM dizendo `ok` — 9 - 9 = 0 pela conta da 20.10.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-09T19:43Z.
-                         # A reserva foi aberta as 19h17Z com a hora LIDA de `date -u` e RENOVADA
-                         # UMA vez, as 19h38Z, no commit do conserto. A PRIMEIRA ESCRITA DESSA
-                         # RENOVACAO TRAZIA 19h50Z — hora no FUTURO, escrita porque eu arredondei
-                         # para a frente em vez de ler o relogio — e foi corrigida para 19h38Z no
-                         # mesmo minuto, antes de qualquer push. Fica dita porque numero de relogio
-                         # inventado neste campo e o que faz a proxima execucao respeitar reserva
-                         # que nao existe (1.1).
-                         # E O RABO ORFAO FOI REMOVIDO AQUI: a renovacao das 19h38Z trocou a
-                         # PRIMEIRA linha do campo e deixou DEZ linhas de comentario das duas
-                         # reservas anteriores penduradas embaixo, uma delas descrevendo a reserva
-                         # das 16h17Z como se fosse desta. E a mesma familia do rabo que a nota de
-                         # 17/11 removeu neste cabecalho: comentario que sobrevive ao campo que
-                         # explicava passa a explicar o campo errado.
+executando_desde: 2026-12-10T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), hora LIDA de
+                         # `date -u` e nao arredondada. Ilha em FOCO TOTAL (1.2), reservada
+                         # com `executando_desde: null` no cabecalho, logo sem reserva viva a
+                         # desempatar pelo git (1.1). Rede reconferida ANTES da reserva pela
+                         # 20.2 e NAO herdada do campo `rede`: tres passadas com `?v=<agora>`,
+                         # rodametria.com.br em 200 nas tres.
 rede: aberta em 2026-12-09   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 19h17Z e NAO
                              # herdada deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero 403 de
