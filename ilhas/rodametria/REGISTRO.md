@@ -5,7 +5,7 @@ próximo passo desbloqueado.
 
 ---
 
-## 2026-12-10 10h16Z–11h2xZ — **A VITRINE DA MAIOR CABEÇA DO NICHO NASCE DEPOIS DE 22 DIAS, O TÍTULO DA ÚNICA PÁGINA COM IMPRESSÃO PASSA A DIZER A PERGUNTA DA PESSOA COM O NÚMERO, E A PÁGINA DE MAIS INTENÇÃO DE COMPRA PARA DE SERVIR CINCO PREÇOS QUE A LOJA NÃO COBRA**
+## 2026-12-10 10h16Z–11h4xZ — **A VITRINE DA MAIOR CABEÇA DO NICHO NASCE DEPOIS DE 22 DIAS, O TÍTULO DA ÚNICA PÁGINA COM IMPRESSÃO PASSA A DIZER A PERGUNTA DA PESSOA COM O NÚMERO, E A PÁGINA DE MAIS INTENÇÃO DE COMPRA PARA DE SERVIR CINCO PREÇOS QUE A LOJA NÃO COBRA**
 
 **O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU NUMA PASSADA SÓ NA PARTE QUE É DA FUNDAÇÃO (18.2), e o que sobrou está reescrito pela 18.3.** Dos cinco itens: o **1** e o **2** fechados e conferidos no ar; o **4** não pedia nada da Fundação (campo da Sentinela, já gravado); o **5** é para a conversa com o Raphael e para o despacho ALTA de `dados/despachos.md`, não para a fila; o **3** foi **medido e não fechado** — e a medição desmente a premissa dele, o que está escrito abaixo com os números.
 
@@ -74,6 +74,28 @@ O item diz que **cinco** dos 16 registros sem piso estão barrados pelo *nosso* 
 **A CONTA DAS DUAS PONTAS, que o "pronto quando" pede:** **0** saíram de "sem chave" para **com piso**, e **5** continuam sem — agora com a causa separada em três. **E a razão de não ser 1 ou 2 está medida, não suposta:** o campo que falta só se resolve **colhendo** (identidade mínima do esquema, nunca afrouxando a escada), e das marcas em questão o catálogo de afiliado da Shopee — a única fonte que esta nuvem alcança — devolve **ZERO oferta** para `siena bicicleta eletrica 1000w`, `siena scooter eletrica`, `verdevento bicicleta eletrica`, `l40 plus patinete eletrico`, `evoo scooter eletrica` e `scooter eletrica chopper 1000w 48v`. **Com controle, porque medição sem controle é artefato de instrumento:** `patinete eletrico adulto` devolve 10 de 10 e `honeywhale` devolve 4, na mesma janela. As outras fontes dessas fichas (Casas Bahia, site de fabricante) estão atrás da parede de egresso medida em **000** em 09/12. **Logo: colher `marca`/`modelo` destes cinco não é bloco desta nuvem — é gesto, e os cinco seguem `rascunho` sem travar página nenhuma.**
 
 **E A PROVA DE QUE NADA AFROUXOU, que a 25.9 exige em vez de afirmação:** **nenhuma régua foi alterada** — nem a trava da 25.7, nem `identidade_minima`, nem `candidatas()`. O que mudou foi a **prosa da causa**. Logo não há veredito novo a comparar: os cinco continuam sem piso, pelas mesmas travas, com a diferença de que agora a causa diz o que fazer.
+
+### O DEFEITO QUE O PRÓPRIO DESEMBARQUE DESTA PASSADA CRIOU, E QUE O PORTÃO DE AR PEGOU: A PÁGINA EXIBIA DADO MAIS NOVO QUE A PRÓPRIA MODIFICAÇÃO
+
+Medido às 11h1xZ, depois da revisão 213 entrar: `/veiculos/moto-eletrica/` servia *"(preço de 10/12/2026)"* em dois cartões com `dateModified: 2026-12-09`, e o `conferir-no-ar.py` reprovou com a frase certa — *"a página exibe dado mais novo do que a própria modificação"*.
+
+**A causa é de VOCABULÁRIO, não de calendário, e os dois campos eram um só.** `colhido_em` responde **quando a busca foi feita** — 07/12 na moto, e é esse número que a prestação de contas imprime ao leitor (*"a busca devolveu 60 ofertas"*) — e `dateModified` responde **quando a página mudou**. As duas perguntas passaram a ter respostas diferentes no dia em que um cartão ganhou preço mais novo que a busca: hoje pela volta da quarentena, e antes dela pelo `aplicar-preco-remedido.py`, que escreve `preco_colhido_em` **por anúncio**. **Era latente:** em 09/12 a data do código (09/12) coincidiu com a do preço remediado (09/12), e a coincidência escondeu o defeito.
+
+**E ele NÃO se conserta subindo o `colhido_em`:** isso faria a página afirmar que a busca foi feita hoje, que é falso. Trocar defeito de data por afirmação falsa é pior, pela mesma razão que a 25.11 dá para a conta que não fecha na tela.
+
+**O conserto, com a derivação num lugar só (20.7):** `gerar-vitrine-de-produto.py` grava `data_da_pagina` = a mais recente entre o `colhido_em` da busca e o `preco_colhido_em` dos cartões servidos, com `data_da_pagina_de_onde` dizendo qual das duas venceu — data sem procedência na tela é o que a 23.4 proíbe. O snippet de produto **lê** esse campo (1.27.0) e o `teste-data-da-pagina.php` espelha o **mesmo** campo: se lesse `colhido_em`, aprovaria exatamente o defeito que o portão de ar pegou. Hoje: moto **2026-12-10** (pelo preço), bicicleta **2026-12-09** (pelo preço), patinete **2026-12-10** (pela busca).
+
+**DUAS LIÇÕES DE INSTRUMENTO, as duas medidas aqui e as duas escritas no código.** (1) O portão de data **recorta do fonte apenas a chamada `add_filter(...)`** daquele gancho e a executa com `eval` — função auxiliar declarada fora dela não existe no mundo do portão, e a primeira versão deste conserto morreu em `Call to undefined function`; a leitura do campo passou para **dentro** do callback. **Régua que executa um recorte do código só vê o que está dentro do recorte.** (2) O mundo fabricado do `--divergente` reescrevia **só** o `colhido_em`, e no dia em que o campo **lido** mudou de nome ele parou de exercer a cadeia: as duas afirmações dele reprovaram com as filhas servindo as datas **reais**. **Mundo que não acompanha o campo lido mede outra coisa.**
+
+### A VERIFICAÇÃO FINAL, pela 18.4 e pela régua de CINCO da 20.9
+
+**Três desembarques nesta passada, e os três com o log lido linha por linha (20.4 e 20.10):** revisão **211** às 10h45 (`10 aplicado(s)`, 10 linhas de ITEM, as dez `ok`), **213** às 11h09 (`9 aplicado(s)`, 9 linhas, as nove `ok`) e **215** às 11h40 (`10 aplicado(s)`, 10 linhas, as dez `ok`). `N − N = 0` nos três. **E a espera da 213 foi decidida pela régua e não por palpite:** veredito `evento-nao-vencido` — Sync vivo com `ultimo` **anterior** ao commit do manifest, logo *"esperar; reacionar NÃO antecipa"* —, com teto previsto 11:15:31 e a revisão entrando às **11:09:42**, antes do teto, exatamente como a 20.9 avisa.
+
+**Os cinco preços corrigidos foram conferidos pelo PAR ESTRUTURADO do JSON-LD (url → price), nunca por janela de texto:** os cinco batem no centavo com o banco, e a lição é da passada de 09/12 — *"preço é um número COMUM"*, e procurar o número na página apanha o cartão vizinho. Na mesma leitura, os três cartões da moto saem com `rel="sponsored"`, os três preços no texto visível **e** no `ItemList` do JSON-LD, e **zero** ocorrência de `Esgotado`.
+
+**Pixel da 32.5 remedido no navegador desta nuvem, sobre a 215: APROVADO, 12 de 12 páginas**, pior caixa 405 px de 700 e pior botão de compra 1.367 px de 1.400, com as fontes do `DESIGN.md` servidas da pasta da ilha nas 12 — zero requisição a `fonts.gstatic.com`, logo a medição **não** dependeu da lista de domínios permitidos. A moto entra com botão a **1.340 px** e **foto 3/3 REAL, zero reservado**. O portão do pixel havia **reprovado de propósito** quando o snippet de produto trocou de sha sem a medição ser refeita, que é exatamente o trabalho dele.
+
+**Portão de ar: APROVADO**, com 144 linhas de registro e as duas ausências que ele mesmo declara (a 32.5, medida à parte e aprovada acima, e a leitura sem quebra de cache). **Bancada sem rede: 84 portões, 0 falha.**
 
 ### O FECHO
 

@@ -22,7 +22,7 @@ urls_publicadas: 12      # NENHUMA URL NOVA NESTA PASSADA DE 10/12, e a fila de
                          # CHAVE em vez de deixar a saida calada.
 ultima_ronda: 2026-12-09T20:05Z   # LEITURA SEMANAL de 09/12/2026 (secao 12.2, item 3), 19h4xZ-20h2xZ. SUBSTITUI o valor 2026-12-09T15:07Z, da RONDA DIARIA TECNICA do mesmo dia, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL (1.2). A QUEDA MONOTONICA DE QUATRO SEMANAS QUEBROU PARA CIMA: 8 -> 2 -> 1 -> 0 -> 16 impressoes, posicao media 8,7, 0 clique, janela 01->07/12, medido pelos DOIS instrumentos (nuvem e Chrome do Raphael) que bateram EXATAMENTE. AS 16 SAIRAM DE UMA PAGINA SO, /peso-maximo-patinete-eletrico/, a unica URL que nasceu desde 16/11 (publicada em 04/12) — as outras 11 seguem em zero. PRIMEIRA CONSULTA NOMEADA DA HISTORIA DESTA ILHA: "quantos quilos um patinete eletrico aguenta", posicao 8,0, banda 4-10, trabalho de CTR pela 12.1. INDEXACAO URL A URL: n/d pela SEXTA leitura seguida, com os DOIS caminhos de sitemap em 403 Forbidden do proxy do ambiente das MAOS — falta rodametria.com.br nos Dominios permitidos, gesto do Raphael de 04/11, 35 dias, ja na lista ALTA da 34.5. Propriedade: 11 indexadas, 30 nao. TESTE DE VIDA DA QUARENTENA (despacho NORMAL de 02/12), no Chrome do Raphael pela url_produto crua e NUNCA pelo link de afiliado: AS DUAS FICHAS ESTAO VIVAS — 58215666648 (era `esgotado`) e 23598774355 (era `produto-nao-existe`), as duas com item_status normal, botao de compra e zero CAPTCHA; desfecho (a) com DUAS, logo o piso de 3 da 30.2 FECHA e a vitrine de /veiculos/moto-eletrica/ (823 mil buscas/mes, 21 dias sem vitrine) pode nascer. Medicao inteira em dados/consertos.md. 31.1: 10 EM 10, zero trava humana — a proporcao de 3 em 10 de 02/12 esta superada. PISO DA 25.2: 84 anuncios publicados, ZERO sem url_produto, ZERO sem piso; veiculos.json com 1 de 17 com piso e os 16 com a causa escrita, dos quais CINCO sao defeito do NOSSO banco (sem identificador) e nao do mercado — 25.9. ZERO link gerado pela 5a semana (25.8) e ZERO correcao de Sentinela. Despacho de 5 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-10T11:2xZ   # O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU
+ultima_execucao: 2026-12-10T11:45Z   # O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU
                          # NUMA PASSADA SO NA PARTE QUE E DA FUNDACAO (18.2), e TRES paginas
                          # mudaram para o visitante: (1) a VITRINE DE 3 CARTOES nasceu em
                          # /veiculos/moto-eletrica/ — 823 mil buscas/mes, 22 dias sem vitrine —,
@@ -61,11 +61,15 @@ ultima_execucao: 2026-12-10T11:2xZ   # O DESPACHO DA LEITURA SEMANAL DE 09/12 SA
                          # pela 18.3 no topo do PROMPT.md, com a conta das duas pontas: 0 sairam
                          # para com piso, 5 continuam sem, e colher a parte que falta nao e bloco
                          # desta nuvem (ZERO oferta nas seis chaves de marca, com controle).
-executando_desde: 2026-12-10T11:03Z   # RESERVA RENOVADA pela SEGUNDA vez (1.1), hora
-                         # LIDA de `date -u`. Reserva aberta as 10h16Z; renovacoes as
-                         # 10h44Z e agora. O bloco e longo porque o despacho sai inteiro
-                         # pela 18.2 e porque o portao de divergencia achou cinco precos
-                         # errados no ar no meio dele, que pela 18.5 vem antes.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         # 2026-12-10T11h45Z. A reserva foi aberta as 10h16Z e RENOVADA duas
+                         # vezes, as 10h44Z e as 11h03Z, as duas com a hora LIDA de `date -u` e
+                         # nunca arredondada para a frente. O bloco passou de uma hora e meia
+                         # porque o despacho saiu inteiro pela 18.2 e porque o portao de
+                         # divergencia achou cinco precos errados no ar no meio dele, que pela
+                         # 18.5 vieram antes de qualquer pagina nova, e porque o proprio
+                         # desembarque criou um defeito de `dateModified` que o portao de ar
+                         # pegou e que foi consertado no mecanismo.
 rede: aberta em 2026-12-10   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h16Z e NAO
                              # herdada deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero 403
