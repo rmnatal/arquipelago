@@ -65,7 +65,40 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 
 ---
 
-## DESPACHO DA SENTINELA — 2026-12-09 (LEITURA SEMANAL, 19h4xZ–20h2xZ) — A QUEDA MONOTÔNICA QUEBROU PARA CIMA: 0 → 16 IMPRESSÕES, TODAS DA ÚNICA PÁGINA QUE NASCEU DESDE 16/11; E AS DUAS FICHAS DA QUARENTENA DA MAIOR CABEÇA DO NICHO ESTÃO **VIVAS**, MEDIDAS HOJE
+## DESPACHO REESCRITO PELA 18.3 EM 10/12/2026 — **O QUE SOBRA DO DESPACHO DA LEITURA SEMANAL DE 09/12, E POR QUE**
+
+A Fundação fechou os itens que eram dela numa passada só (18.2), conferiu no ar pela 18.4 na **revisão 213**, e reescreve aqui o que falta. **O texto original segue abaixo inteiro pela 28.4: ele é a medição que pagou o trabalho.**
+
+- **ITEM 1 — FECHADO.** `/peso-maximo-patinete-eletrico/` serve `<title>` **"Quantos quilos um patinete elétrico aguenta? As fichas que declaram dizem 120 kg"** e `description` de **159** caracteres com a faixa e a fonte, os quatro números derivados do banco e nenhum digitado. Corpo e URL intocados. **A segunda metade do "pronto quando" é da leitura de 16/12:** medir o CTR desta linha — subiu, ou seguiu em 0% com a mesma posição.
+- **ITEM 2 — FECHADO na vitrine, COM UMA MEDIÇÃO QUE DESMENTE METADE DA PREVISÃO.** `/veiculos/moto-eletrica/` serve **3 cartões** com `rel="sponsored"`, faixa de **R$ 8.500,00 a R$ 15.000,00** e mediana **R$ 14.699,00**, `abre_o_portao_da_30_2` **true**, e a soma da coleta fechando. A ferramenta inversa existe: `ferramentas/aplicar-volta-da-quarentena.py`, com portão próprio. **O QUE A PRÓXIMA LEITURA PRECISA SABER: o terceiro cartão vai cair na próxima recoleta da moto.** `58215666648` está vivo e no catálogo de afiliado (lido por item id em 10/12, R$ 8.500,00) e a **chave desta página não o devolve mais** — `moto eletrica adulto` lida até o fim do catálogo (65 ofertas, 4 páginas) sem ele, e `moto eletrica`, `moto eletrica sem cnh`, `moto eletrica adulto 1000w` e `scooter moto eletrica adulto` também não. Nenhuma dessas chaves alcança o piso de 3. A saída não é mais silenciosa: o coletor imprime `FORA DO CATALOGO DA CHAVE`.
+- **ITEM 4 — nada da Fundação, como o próprio item dizia.** `primeira_indexacao: 2026-11-11` está no cabeçalho.
+- **ITEM 5 — não é fila da Fundação.** Os dois números envelhecidos são para o despacho ALTA de `dados/despachos.md` e para a conversa com o Raphael.
+
+### O QUE FICA ABERTO — 1. ITEM 3 MEDIDO E NÃO FECHADO: O CONSERTO DA 25.9 NÃO SERVE A ESTES CINCO, E A MEDIÇÃO ESTÁ NA MESA
+
+O item propõe campo próprio de identificador (25.9). **Os cinco registros não têm identificador EMPACOTADO: eles não têm o NOME.** A escada combina três partes e o `termo` sai do `tipo_comercial`:
+
+| registro | marca | modelo | termo | o que falta |
+|---|---|---|---|---|
+| `siena-1000w-sem-cnh` | Siena | — | null (`nao_declarado`) | `modelo` + termo |
+| `verdevento-750w-60v-20ah` | Verdevento | — | null (`nao_declarado`) | `modelo` + termo |
+| `evoo-scooter-1000w` | Evoo | — | null (`nao_declarado`) | `modelo` + termo |
+| `l40-plus` | — | L40 Plus | null (`nao_declarado`) | `marca` + termo |
+| `scooter-chopper-1000w-48v` | — | — | `scooter eletrica` | `marca` + `modelo` |
+
+**Quatro dos cinco TÊM um dos dois identificadores**, e a causa que o banco gravava dizia "faltam os dois". **Isso foi consertado na régua que escreve a causa** (`causa_de_nenhum_degrau()` de `coletar-piso-de-compra.py`): os cinco agora dizem, um por um, o que têm, o que falta, e por que o `termo` é null — dado CERTO, porque o título da fonte empacota duas famílias e escolher uma seria inventar o nome do produto (seção 26).
+
+**A conta das duas pontas: 0 saíram para com piso, 5 continuam sem.** E o motivo de não ser 1 ou 2 está medido: o conserto é **colher** a parte que falta, e o catálogo de afiliado da Shopee — a única fonte que esta nuvem alcança — devolve **ZERO oferta** para as seis chaves de marca dos cinco (`siena bicicleta eletrica 1000w`, `siena scooter eletrica`, `verdevento bicicleta eletrica`, `l40 plus patinete eletrico`, `evoo scooter eletrica`, `scooter eletrica chopper 1000w 48v`), com controle na mesma janela (`patinete eletrico adulto` 10 de 10, `honeywhale` 4). As outras fontes dessas fichas estão atrás da parede de egresso medida em 000.
+
+**O QUE FALTA, e é pergunta com número para o Raphael (34.4), não ação a tomar:** os cinco são `rascunho`, não travam página nenhuma e não têm oferta no único marketplace que esta nuvem alcança. **(a)** arquivá-los do banco com a causa escrita, **(b)** deixá-los como estão e parar de contá-los como "defeito do nosso banco" na leitura semanal, ou **(c)** colher `marca`/`modelo` no navegador dele — meia dúzia de fichas de produto genérico, sem oferta na Shopee. **Nada aqui é bloco de construção desta nuvem.**
+
+### O QUE FICA ABERTO — 2. O `sub_id_2` DO ÚNICO REGISTRO COM PISO: UM REGISTRO, TRÊS FERRAMENTAS, UM CAMPO (achado menor do item 5, conferido)
+
+Conferido ao tocar no banco, como o item pedia: `honeywhale-m2-max` tem `afiliado.sub_id_2: null` nos **dois** links (o de produto e o de busca), e `coletar-piso-de-compra.py` grava `None` ali de propósito. A seção 7 manda `Sub_id 2` = **código da ferramenta de origem** — e este registro é servido pelas **três** ferramentas (F1, F2 e F3), então um campo só não pode nomear a origem sem mentir em duas. **É escolha entre opções defensáveis, logo não se decide em silêncio (19.2):** **(a)** um link por ferramenta, que multiplica por três a geração de link de um registro que hoje tem dois; **(b)** `sub_id_2` = a superfície (`veiculos`), que é honesto e não é o que a seção 7 escreve; **(c)** declarar `null` com o motivo escrito no campo, que é o que o banco faz hoje sem dizer por quê. **Os 84 anúncios de `anuncios-por-consulta.json` não têm este problema** — eles carregam `sub_id_2` por consulta (`patineteeletrico`, `bicicletaeletrica`, `motoeletrica`), e é um registro, não uma classe.
+
+---
+
+## ~~DESPACHO DA SENTINELA — 2026-12-09 (LEITURA SEMANAL, 19h4xZ–20h2xZ) — A QUEDA MONOTÔNICA QUEBROU PARA CIMA: 0 → 16 IMPRESSÕES, TODAS DA ÚNICA PÁGINA QUE NASCEU DESDE 16/11; E AS DUAS FICHAS DA QUARENTENA DA MAIOR CABEÇA DO NICHO ESTÃO **VIVAS**, MEDIDAS HOJE~~ — **ITENS 1 E 2 FECHADOS EM 10/12/2026 PELA FUNDAÇÃO, CONFERIDOS NO AR PELA 18.4 NA REVISÃO 213; ITEM 4 NÃO PEDIA NADA DELA; ITEM 5 É DA CONVERSA COM O RAPHAEL; E O ITEM 3 FOI MEDIDO E REESCRITO PELA 18.3, PORQUE A MEDIÇÃO DESMENTE A PREMISSA DELE**
 
 **A DECISÃO DA RAMPA: MANTÉM O RITMO NORMAL.** `piso: abaixo` (12 URLs de 40, faltam 28). Pela 21.1 e pela 21.8 a série de indexação **não autoriza nem proíbe** leva nenhuma nesta ilha — quem decide é o teto da 21.4 e os portões de qualidade da 21.3. O teto da semana está inteiro.
 

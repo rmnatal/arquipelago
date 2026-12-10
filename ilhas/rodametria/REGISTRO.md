@@ -5,6 +5,88 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-10 10h16Z–11h2xZ — **A VITRINE DA MAIOR CABEÇA DO NICHO NASCE DEPOIS DE 22 DIAS, O TÍTULO DA ÚNICA PÁGINA COM IMPRESSÃO PASSA A DIZER A PERGUNTA DA PESSOA COM O NÚMERO, E A PÁGINA DE MAIS INTENÇÃO DE COMPRA PARA DE SERVIR CINCO PREÇOS QUE A LOJA NÃO COBRA**
+
+**O DESPACHO DA LEITURA SEMANAL DE 09/12 SAIU NUMA PASSADA SÓ NA PARTE QUE É DA FUNDAÇÃO (18.2), e o que sobrou está reescrito pela 18.3.** Dos cinco itens: o **1** e o **2** fechados e conferidos no ar; o **4** não pedia nada da Fundação (campo da Sentinela, já gravado); o **5** é para a conversa com o Raphael e para o despacho ALTA de `dados/despachos.md`, não para a fila; o **3** foi **medido e não fechado** — e a medição desmente a premissa dele, o que está escrito abaixo com os números.
+
+**A REDE, ANTES DA RESERVA (20.2, e não herdada do campo `rede`):** `rodametria.com.br` em **200** nas três passadas com `?v=<agora>`. Reserva por commit às **10h16Z** (`75645ee`), renovada **duas vezes** pela 1.1, às **10h44Z** e às **11h03Z**, com a hora lida de `date -u`.
+
+**A FILA RELIDA NO DADO (34.2 item 2), e a série da 34.1 era ZERO:** a passada de 09/12 19h17Z entregou byte de tela na revisão 209, logo a 34 não se aplicava e esta passada **devia** procurar trabalho — e achou trabalho escrito: o despacho da leitura semanal de 09/12, aberto às 20h0xZ, **depois** do fecho daquela execução.
+
+### ITEM 1 — O CTR DA ÚNICA LINHA COM IMPRESSÃO DESTA ILHA
+
+A consulta é `quantos quilos um patinete elétrico aguenta`, posição **8,0**, **16 impressões** e **0 clique** na janela 01→07/12, na `/peso-maximo-patinete-eletrico/`. O `<title>` servido era *"Peso máximo suportado por patinete elétrico — quanto você precisa"*: **nenhuma** das palavras com que a pessoa pergunta (`quantos quilos`, `aguenta`) e **nenhum** número. A 12.1 é literal para a banda 4-10 — *"o trabalho aqui é de CTR, não de conteúdo"* —, então **o corpo não foi tocado e a URL não mudou** (32.3).
+
+**O que foi ao ar, conferido no HTML servido com quebra de cache:**
+- `<title>` e `og:title`: **"Quantos quilos um patinete elétrico aguenta? As fichas que declaram dizem 120 kg"** (80 caracteres).
+- `description` e `og:description`: **"Dos 17 veículos que a gente leu, 3 declaram carga máxima — e os 3 dizem 120 kg, lido em ficha de varejo. A conta soma o seu peso e a mochila, com 10% de folga."** — **159** caracteres contra o teto de **160** que o portão de ar cobra.
+
+**NENHUM NÚMERO É DIGITADO, e a regra não é minha: está na seção 1 da casca** — *"quando a página quer número na description, ela o passa pelo filtro com o número já derivado"*. Os quatro saem da option que o Sync grava de `dados/f3-respostas.json`: `compra.teto_do_banco_kg` (120), `compra.quantos_declaram_carga` (3), `compra.total_registros_veiculos` (17) e `margem_pct` (10). **As três degradações foram exercitadas com o banco real, não supostas:** sem banco e com `teto` nulo o par volta à forma **sem número** (a pergunta sozinha, 44 caracteres, com a `description` antiga inteira); e com o total inflado a `description` longa estoura 160 e o filtro escolhe a **curta** (148), que perde a contagem do banco e **não** o teto do ar. A palavra `aguenta` é do `VOZ.md` ("aguenta", "não aguenta", "no limite"), não invenção de SEO.
+
+**O que esta metade NÃO prova, e a prova tem data:** se isto move CTR, quem diz é a leitura semanal de **16/12** — subiu, ou seguiu em 0% com a mesma posição, que também é informação. O "pronto quando" do item pede exatamente essas duas medições e a primeira está feita.
+
+### ITEM 2 — A VITRINE DE 823 MIL BUSCAS/MÊS, E A FERRAMENTA INVERSA DA 25.11 QUE NÃO EXISTIA
+
+As duas fichas em quarentena da `/veiculos/moto-eletrica/` estavam **VIVAS** (teste de vida da ronda de 09/12, no Chrome do Raphael, pela `url_produto` crua e nunca pelo link de afiliado), e tirar anúncio da quarentena **só por ferramenta** (25.11). Ela nasce: **`ferramentas/aplicar-volta-da-quarentena.py`**, com portão próprio de **16 afirmações**, mundo fabricado que monta a linha ali dentro (a lição de 18/11 na irmã: a montagem era o único caminho que o portão não exercia, e um erro de precedência de `%` derrubou o único caminho que grava com 81 afirmações verdes) e **régua velha obrigada a discordar** (20.8): o desfecho antigo era *apagar a linha*, e apagar não deixa causa nenhuma.
+
+**O QUE ELA NÃO ACREDITA, e é a metade que vale:** ela **não** aceita a prosa da quarentena como preço. Antes de devolver o anúncio ela lê o par `(itemId, shopId)` na Open API — a prosa guarda o preço do dia da aposentadoria, que aqui tinha **três semanas**, e o teto do `teste-cadencia-de-recoleta.py` é de **7 dias** porque banco de sete dias já produziu divergência de 52,2% num cartão de topo. `serve`, `recusado_por`, `exigencias_atendidas` e `rotulo_de_potencia` saem do `julgar_oferta()` do coletor, nunca de uma segunda régua (20.7). O **ensaio não chama o encurtador**: link gerado é objeto que passa a existir na conta do Raphael, e a 25.8 trata geração de link como coisa contada, não como efeito colateral de um ensaio.
+
+**A CAUSA ANTIGA NÃO FOI APAGADA (25.4-b.3).** A linha de bloqueio morre — tem de morrer, senão a coleta seguinte recusa o anúncio por uma causa que hoje é falsa — e nasce uma linha de **história** em `anuncios_que_voltaram`, com a causa inteira dentro e a medição de hoje do outro lado do `||`. O campo **atravessa a coleta** (lista do coletor, no mesmo commit em que nasce, pela regra que aquele arquivo já escreve) e tem **leitor**: o laudo da coleta imprime `VOLTOU UMA VEZ` quando a loja devolve um anúncio que já voltou, porque segunda aposentadoria pela MESMA causa é sinal da 19.4(b), não rotina — campo que ninguém lê é rastro, não mecanismo (20.7).
+
+**O RESULTADO, contado e não estimado:** `ofertas_que_servem` **1 → 3**, `ofertas_com_link_de_afiliado` **1 → 3**, `abre_o_portao_da_30_2` **false → TRUE**, número próprio de **R$ 8.500,00 a R$ 15.000,00 com mediana R$ 14.699,00 sobre 3 ofertas**. `ofertas_lidas` e `ofertas_recusadas` não mudaram (fato da coleta de 07/12), e `ofertas_aposentadas_nesta_coleta` desceu de 2 para 0 — a soma `ofertas_lidas == anúncios + aposentados desta coleta` continua fechando, e é a trava que faz a ferramenta **recusar** a volta quando o anúncio não foi lido naquela coleta.
+
+**CONFERIDO NO AR (18.4), com quebra de cache:** `/veiculos/moto-eletrica/` serve **3 cartões de compra**, `rel="sponsored"` presente, os três preços no texto visível **e** no `ItemList` do `application/ld+json` (`8500.00`, `14699.00`, `15000.00`), `mediana` uma vez, **zero** ocorrência de `Esgotado` e **zero** da frase de oferta que saiu da lista — porque não há mais nenhuma aposentada.
+
+**E A METADE DA PREVISÃO DO DESPACHO QUE A MEDIÇÃO DESMENTIU, dita porque a próxima passada precisa dela:** `58215666648` (Foston X15 Max, RWX BIKES) está **vivo e no catálogo de afiliado** — lido hoje por item id, R$ 8.500,00 — e a **chave desta página não o devolve mais**. Medido hoje: `moto eletrica adulto` foi lida até o **fim do catálogo** (65 ofertas em 4 páginas, a 5ª vazia) e ele não está em nenhuma; `moto eletrica`, `moto eletrica sem cnh`, `moto eletrica adulto 1000w` e `scooter moto eletrica adulto` também não o devolvem — e **nenhuma** dessas chaves alcança o piso de 3 da 30.2 (a melhor devolve 1). **Ficha viva e catálogo de chave são dois fatos diferentes**, e a quarentena não os distinguia. Logo: a recoleta seguinte da moto **derruba** este cartão e a vitrine volta a 2. A saída deixou de ser silenciosa — o coletor imprime `FORA DO CATALOGO DA CHAVE` com o comando que mede a vida do anúncio —, e o portão de divergência de preço já o classifica como `?` (*"não relido: saiu das 60 primeiras da chave"*), não como falha.
+
+### O QUE ESTA PASSADA ACHOU SOZINHA E QUE VALIA MAIS QUE O ITEM 3: CINCO PREÇOS QUE A LOJA NÃO COBRA, NA PÁGINA DE MAIS INTENÇÃO DE COMPRA
+
+Medido às 11h3xZ pelo `conferir-divergencia-de-preco.py`, com rede, no canal `productOfferV2` por chave e **nunca** pelo link de afiliado. `patinete-eletrico` **REPROVA**, maior divergência **+159,6%**:
+
+| item_id | banco | loja hoje | divergência |
+|---|---|---|---|
+| `58261104256` | R$ 2.349,00 | R$ 6.099,00 | **+159,6%** |
+| `58211187846` | R$ 2.299,00 | R$ 5.099,00 | **+121,8%** |
+| `58261182041` | R$ 3.899,00 | R$ 7.099,00 | **+82,1%** |
+| `58206076082` | R$ 1.999,00 | R$ 1.699,00 | **−15,0%** |
+| `58257047422` | R$ 1.999,00 | R$ 1.699,00 | **−15,0%** |
+
+Três deles são **HONEYWHALE**, a marca do único registro de `veiculos.json` com piso. O banco tinha **três dias** — dentro do teto de 7 do portão de cadência —, e isso é a lição da própria régua escrita nesta ilha: *"banco de 2 dias com 30,9% de divergência prova que idade não limita divergência"*. **Pela 18.5 isto vinha antes de qualquer página nova**, e veio: recoleta da `patinete-eletrico` com `--gravar`, vitrine regerada, e o novo número próprio é **R$ 1.297,13 a R$ 7.788,99, mediana R$ 2.299,00 sobre 49 ofertas**.
+
+**E A RECOLETA IA APAGAR, EM SILÊNCIO, A MEDIÇÃO QUE UMA PESSOA FEZ NO NAVEGADOR — a própria ronda de 09/12 pré-registrou a pergunta.** Ela fechou dizendo que o que a ronda seguinte tem de reconferir é *"se os 17 `vida_lida_em` de hoje continuam no banco depois de a Fundação regerar a vitrine"*. A resposta era **não**: `montar()` monta o bloco do zero a partir da API e tudo o que não atravessa morre na recoleta. Contados antes de recolher: **19** anúncios com veredito de vida gravado nos três blocos, **nenhum** reponível por rede nenhuma — teste de vida não é tarefa desta nuvem (25.4). Então o veredito de vida passou a **atravessar a coleta, por anúncio** (`vida_atravessa()`, chaveado por `item_id`), e a recoleta imprimiu `VIDA QUE ATRAVESSOU: 5 anuncio(s)`. **Ele pode atravessar sem mentir porque carrega a própria data e o próprio instrumento** — publica a leitura de anteontem **com a data de anteontem**, que é o oposto do defeito que a lista de campos daquele arquivo existe para impedir.
+
+### ITEM 3 — MEDIDO, NÃO FECHADO, E A MEDIÇÃO DESMENTE A PREMISSA
+
+O item diz que **cinco** dos 16 registros sem piso estão barrados pelo *nosso* banco e propõe o conserto da 25.9: *"o identificador que o fabricante publica separado do nome ganha campo próprio no esquema"*. **Esse conserto não serve a estes cinco, e o motivo é aritmético.** A escada combina **três** partes (`marca`, `modelo`, `termo`) em quatro degraus, e o `termo` sai do `tipo_comercial` pelo esquema:
+
+| registro | marca | modelo | tipo_comercial → termo | o que falta |
+|---|---|---|---|---|
+| `siena-1000w-sem-cnh` | Siena | — | `nao_declarado` → null | `modelo` **e** o termo |
+| `verdevento-750w-60v-20ah` | Verdevento | — | `nao_declarado` → null | `modelo` **e** o termo |
+| `evoo-scooter-1000w` | Evoo | — | `nao_declarado` → null | `modelo` **e** o termo |
+| `l40-plus` | — | L40 Plus | `nao_declarado` → null | `marca` **e** o termo |
+| `scooter-chopper-1000w-48v` | — | — | `scooter` → `scooter eletrica` | `marca` **e** `modelo` |
+
+**Quatro dos cinco TÊM um dos dois identificadores** — a causa que o banco gravava dizia *"faltam os dois"*, e era falsa em quatro. **O `termo` é `null` por dado CERTO**, não por lacuna: o título da fonte empacota duas famílias (*"Bicicleta eletrica Siena 1000W adulto sem CNH scooter"*, *"Verdevento bicicleta/moto eletrica"*, *"Evoo scooter/moto eletrica"*), e o esquema já escreve que escolher uma seria a ilha inventando o nome do produto (seção 26) — e já escreve a aritmética: *"sem termo, o registro só compõe chave se tiver marca E modelo"*. O quinto é o caso oposto: tem **só** o termo, e nenhum degrau usa o termo sozinho, de propósito, porque `scooter eletrica` daria a vários registros a MESMA busca.
+
+**É a 25.9 com uma camada a mais:** lá a recusa se disfarçava de mercado; aqui **três estados diferentes se disfarçavam de um**, e a frase que os empacotava foi lida como uma classe só. **O conserto que couber nesta passada foi feito no lugar certo — a régua que escreve a causa:** `causa_de_nenhum_degrau()` em `coletar-piso-de-compra.py` nomeia, por registro, o que ele **tem**, o que **falta** e por que o termo é null; os cinco receberam a causa de hoje por `--gravar --so`.
+
+**A CONTA DAS DUAS PONTAS, que o "pronto quando" pede:** **0** saíram de "sem chave" para **com piso**, e **5** continuam sem — agora com a causa separada em três. **E a razão de não ser 1 ou 2 está medida, não suposta:** o campo que falta só se resolve **colhendo** (identidade mínima do esquema, nunca afrouxando a escada), e das marcas em questão o catálogo de afiliado da Shopee — a única fonte que esta nuvem alcança — devolve **ZERO oferta** para `siena bicicleta eletrica 1000w`, `siena scooter eletrica`, `verdevento bicicleta eletrica`, `l40 plus patinete eletrico`, `evoo scooter eletrica` e `scooter eletrica chopper 1000w 48v`. **Com controle, porque medição sem controle é artefato de instrumento:** `patinete eletrico adulto` devolve 10 de 10 e `honeywhale` devolve 4, na mesma janela. As outras fontes dessas fichas (Casas Bahia, site de fabricante) estão atrás da parede de egresso medida em **000** em 09/12. **Logo: colher `marca`/`modelo` destes cinco não é bloco desta nuvem — é gesto, e os cinco seguem `rascunho` sem travar página nenhuma.**
+
+**E A PROVA DE QUE NADA AFROUXOU, que a 25.9 exige em vez de afirmação:** **nenhuma régua foi alterada** — nem a trava da 25.7, nem `identidade_minima`, nem `candidatas()`. O que mudou foi a **prosa da causa**. Logo não há veredito novo a comparar: os cinco continuam sem piso, pelas mesmas travas, com a diferença de que agora a causa diz o que fazer.
+
+### O FECHO
+
+**31.1 nesta passada: SIM, com byte de tela em TRÊS páginas** — a vitrine de 3 cartões em `/veiculos/moto-eletrica/`, o título e a meta description de `/peso-maximo-patinete-eletrico/`, e os cinco preços corrigidos em `/veiculos/patinete-eletrico/`. **Zero trava humana.**
+
+**Bancada:** 84 portões sem rede com **0 falha**; com rede, `conferir-no-ar.py` e `conferir-divergencia-de-preco.py` reconferidos depois do desembarque. **Dois portões foram consertados nesta passada, e os dois reprovavam a ilha SÃ:** `teste-escada-que-desce.py` desabava em **11 falhas** quando a quarentena da moto ficava vazia — o mundo 1 dele nascia de um id real do banco, e a passada que devolveu os dois anúncios esvaziou a lista; agora ele usa a quarentena real quando existe e **fabrica** a linha com o id histórico de 16/11 quando não, pela `montar_linha()` da irmã (20.5: portão que reprova a coisa certa pelo motivo errado é o caminho mais curto para alguém ignorá-lo). E a prosa da volta entrou em `CHAVES_DE_BASTIDOR` do `teste-afirmacao-de-tela.py`, pela mesma natureza e a mesma causa medida que puseram a prosa da quarentena lá em 16/11: a linha guarda o título da loja (que diz `Sem Cnh`) e a prosa da causa antiga, e ler isso como afirmação DA ILHA reprovaria a ilha por ter guardado a causa em vez de a apagar.
+
+**DEFEITO DE INFRAESTRUTURA DA FÁBRICA, consertado no caminho porque a ferramenta nova precisava dele:** `por_item()` de `ferramentas/shopee-api.py` **nunca funcionou**. Ela devolvia `erro da API: wrong type` para qualquer par de ids — o tipo `Int64` do esquema da Shopee não é aceito na **declaração** de variável, só na posição do argumento, e a mensagem não diz qual nem que o problema é a declaração. **Nenhuma ferramenta das quatro ilhas a chamava** (`grep` em todo o repositório: zero chamadas fora do próprio módulo), e por isso a régua certa nunca tinha rodado — a frase que o `bancada.py` desta ilha carrega no cabeçalho, *"a lição mais cara da Robometria não foi uma régua errada: foi uma régua certa que nunca rodou"*. Agora os ids vão no texto da consulta, passados por `int()` antes (não há cadeia a escapar), e `--shop-id` é **obrigatório**: argumento opcional que não funciona é pior que argumento ausente.
+
+**O PRÓXIMO PASSO DESBLOQUEADO** está no `bloco_atual` do `ESTADO.md`.
+
+---
+
 ## 2026-12-09 19h17Z–19h4xZ — **A PÁGINA DA MAIOR CABEÇA DO NICHO PROMETIA SERVIR A PALAVRA QUE A PRÓPRIA RÉGUA DELA RECUSA, E AFIRMAVA A BUSCA DE UMA LOJA QUE INSTRUMENTO NENHUM DESTA ILHA JAMAIS PEDIU**
 
 **COMO A PASSADA ACHOU TRABALHO COM A FILA VAZIA, e a fila foi relida NO DADO e não herdada do cabeçalho (34.2 item 2).** O despacho da ronda de hoje está fechado e reconferido na revisão 208; os despachos não riscados do `PROMPT.md` são leitura semanal (itens passivos, de contagem e de pergunta ao Raphael) ou pedido de gesto dele; em `dados/despachos.md` o topo de ABERTOS é das **três irmãs**, e a seção 3 proíbe editar ilha não reservada. Página nova pelo nome do produto segue travada — a `scooter elétrica` tem remedição marcada para **11/12** pela regra 1 da 30.9, que proíbe antecipar, e as duas `nao-medida` esperam o Chrome do Raphael (30.8). **Série da 34.1 era ZERO** (a passada das 16h17Z entregou preço no ar na revisão 208), logo a 34.2 não se aplicava e esta passada **devia** procurar trabalho. O que ela fez foi a pergunta pré-registrada pela passada anterior — *"qual outro número que esta página publica tem duas fontes e nenhuma régua dizendo qual manda?"* — virada de lado: em vez de número, **afirmação**.
