@@ -91,13 +91,18 @@ ultima_execucao: 2026-12-11T16:47Z   # O DESPACHO DA RONDA DE 11/12 INTEIRO
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-11T16:47Z.
-                         # A reserva foi aberta as 16h16Z (`7e7df53`) e ela foi a
-                         # PRIMEIRA acao desta passada: zero arquivo tocado, zero
-                         # medicao feita, zero byte lido do banco antes do commit.
-                         # E o conserto do defeito de ordem que a passada das
-                         # 13h34Z registrou neste mesmo campo — ela reservou
-                         # depois de medir o catalogo e tocar tres arquivos.
+executando_desde: 2026-12-11T19:16Z   # RESERVA da execucao da Fundacao de
+                         # 11/12/2026 as 19h16Z (passo 5 da secao 1), e ela e a
+                         # PRIMEIRA acao desta passada: zero arquivo de dado tocado,
+                         # zero medicao feita, zero byte lido do banco antes deste
+                         # commit. Ilha em FOCO TOTAL pela 1.2, achada livre
+                         # (`executando_desde: null`, `ultima_execucao` 16h47Z) e com o
+                         # ultimo commit da pasta as 16h50Z, fora da janela de 40
+                         # minutos da 1.1.
+                         # O valor anterior deste campo, da passada das 16h16Z:
+                         # null, LIMPO no fecho dela (passo 7 da secao 1), as
+                         # 2026-12-11T16:47Z. A reserva foi aberta as 16h16Z
+                         # (`7e7df53`) e ela foi a PRIMEIRA acao daquela passada.
 rede: aberta em 2026-12-11   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
                              # deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e
