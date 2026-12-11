@@ -66,7 +66,7 @@ ultima_execucao: 2026-12-10T19:45Z   # A FILA DE CONSTRUCAO SEGUE VAZIA, RELIDA 
                          # Revisao 217, /status em 217, 9 linhas da revisao corrente lidas uma
                          # por uma, todas em `ok` (20.4). A HORA SAIU DO `date -u` NA MESMA
                          # LINHA DE COMANDO QUE A GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-10T19:44Z.
+executando_desde: 2026-12-11T10:16Z   # RESERVA desta execucao da Fundacao (passo 5 da secao 1), pelo foco TOTAL da 1.2 em foco.md. Hora do `date -u` na mesma linha de comando que a grava, nunca digitada. ANTERIOR: limpo no fecho de 2026-12-10T19:44Z.
                          # A reserva foi aberta as 19h16Z e RENOVADA as 19h41Z no commit do
                          # desembarque, pela 1.1: o bloco passou de 40 minutos (coleta de
                          # rede, duas recoletas, tres baterias de portao e a bancada inteira),
