@@ -13430,3 +13430,128 @@ Contagem relida do arquivo em disco, nao de memoria (`wc -l` e `grep -c "^## 202
 linhas** no total e **1** titulo de secao datado 2026-12-11 — este. `git status --porcelain` vazio: zero
 arquivo de ilha modificado. `git push origin HEAD:main` aceito de primeira, sem rebase e sem force:
 `87724af..02ef516  HEAD -> main`. Este paragrafo entra no commit seguinte, como a secao 27.1 permite.
+
+---
+
+## 2026-12-11, 13h05 de Brasilia (16h05 UTC) — SEGUNDO DISPARO DA MESMA RONDA TECNICA DE 11/12: AS CINCO GRAVACOES DE TEXTO FORAM AO `main` NUM COMMIT SO, COM A BANCADA APROVADA ANTES E O HASH CONFERIDO DEPOIS
+
+**Este disparo e o SEGUNDO da mesma RONDA DIARIA TECNICA da Sentinela de 11/12/2026** — o primeiro
+e a secao de 12h44 de Brasilia logo acima, que parou na gravacao 1 de 6 porque a `bancada.py`
+reprovou em 2 casos de `ferramentas/mutacoes-banco.py`. **A GRAVACAO DE BANCO SAIU DESTE DISPARO DE
+PROPOSITO:** a propria Sentinela decidiu assim na instrucao, as 20 leituras de vida ficam **nao
+gravadas** e viram item ALTA de despacho, e a instrucao deste disparo proibiu explicitamente rodar
+`aplicar-vida-de-anuncio.py` e `atualizar-manifest.py` e tocar em `dados/anuncios-por-consulta.json`
+ou em qualquer `manifest.json`. Nao rodei nenhum dos dois e nao toquei em nenhum desses arquivos.
+Foram **cinco** gravacoes, todas de texto, nenhuma de banco, num commit so.
+
+### O que a instrucao mandou e o que eu fiz, gravacao por gravacao
+
+1. **`ilhas/rodametria/PROMPT.md`** — inseri o `## DESPACHO DA SENTINELA — 2026-12-11 (RONDA DIARIA
+   TECNICA, 14h3xZ–16h0xZ)` (4 itens, o 1 em ALTA) imediatamente ANTES da linha
+   `## DESPACHO REESCRITO PELA 18.3 EM 10/12/2026`, seguido de linha em branco, uma linha com tres
+   hifens e outra linha em branco. Nada apagado.
+2. **`ilhas/rodametria/dados/consertos.md`** — inseri a linha unica de `2026-12-11` imediatamente
+   depois da linha `|---|---|---|---|`, como primeira linha de dado. Uma linha so, nao quebrada.
+3. **`ilhas/rodametria/ESTADO.md`** — substitui a linha inteira que comecava com `ultima_ronda:`
+   pela linha nova (`2026-12-11T16:05Z`). A linha seguinte, `primeira_indexacao:`, ficou intacta.
+   Uma linha trocada por uma linha, e nada mais no cabecalho.
+4. **`ilhas/robometria/PROMPT.md`** — inseri o `## DESPACHO DA SENTINELA — 2026-12-11 (RONDA DIARIA
+   TECNICA, varredura das ilhas no ar)` (1 item, ALTA, o link morto `58212272304`) imediatamente
+   ANTES da linha `## DESPACHO DA SENTINELA — 2026-12-07`, com o mesmo fecho de linha em branco,
+   tres hifens e linha em branco. Nada apagado, e **nenhum outro arquivo da robometria tocado**.
+5. **`dados/PAINEL.md`** na raiz — reescrito INTEIRO, do comeco ao fim, com o conteudo da instrucao.
+
+**NAO escrevi `executando_desde` em ilha nenhuma** (secao 12.2, item 3: a ronda nao reserva ilha), nao
+publiquei, nao acionei Sync, nao criei conta, nao force-pushei, e nao mexi em arquivo que a instrucao
+nao nomeou — com a excecao obrigatoria deste `MAOS-LOG.md`. As secoes de disparos anteriores estao
+intactas: so acrescentei no fim.
+
+### O portao da propria ilha, rodado ANTES do commit como a instrucao mandou
+
+`python3 ferramentas/bancada.py` de `ilhas/rodametria`, com as cinco gravacoes aplicadas em disco:
+
+```
+84 portao(oes) rodado(s) sem rede.
+0 falha(s).
+APROVADO
+```
+
+Era o que a instrucao previa: as cinco gravacoes sao de texto, nenhuma toca banco, e por isso os dois
+casos de `ferramentas/mutacoes-banco.py` que reprovaram no primeiro disparo passaram aqui — a fixture
+deles depende de o anuncio `58215248310` continuar com `vida_lida_em` e `vida_veredito` vazios, e
+neste disparo o banco nao foi tocado.
+
+### `git status --porcelain` e `git diff --stat` com as cinco gravacoes aplicadas, antes do commit
+
+```
+ M dados/PAINEL.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+```
+ dados/PAINEL.md                     | 109 +++++++++++++++++-------------------
+ ilhas/robometria/PROMPT.md          |  13 +++++
+ ilhas/rodametria/ESTADO.md          |   2 +-
+ ilhas/rodametria/PROMPT.md          |  26 +++++++++
+ ilhas/rodametria/dados/consertos.md |   1 +
+ 5 files changed, 91 insertions(+), 60 deletions(-)
+```
+
+Cinco arquivos, exatamente os cinco que a instrucao nomeou. **Zero arquivo de banco na lista:** nem
+`dados/anuncios-por-consulta.json`, nem `manifest.json` de ilha nenhuma.
+
+### O hash no `main`, confirmado no remoto e nao no local (27.3)
+
+`git push origin HEAD:main` aceito de primeira, sem rebase e sem force: `287f7ec..5fd564f  HEAD -> main`.
+`git fetch origin main && git log -1 origin/main` devolve:
+
+```
+5fd564f04c61a4e69897102c18812a8ec880729e
+Sentinela 11/12: ronda tecnica rodametria, despacho de 4 itens com a fixture da mutacoes-banco em ALTA, link morto remedido na robometria, consertos.md, ultima_ronda, PAINEL.md
+```
+
+```
+ dados/PAINEL.md                     | 109 +++++++++++++++++-------------------
+ ilhas/robometria/PROMPT.md          |  13 +++++
+ ilhas/rodametria/ESTADO.md          |   2 +-
+ ilhas/rodametria/PROMPT.md          |  26 +++++++++
+ ilhas/rodametria/dados/consertos.md |   1 +
+ 5 files changed, 91 insertions(+), 60 deletions(-)
+```
+
+### A contagem, relida dos arquivos COMO ELES ESTAO EM `origin/main` depois de gravar, nao de memoria
+
+Conferida com `git show origin/main:<arquivo>` e `grep -n` / `wc` sobre o que o remoto devolveu:
+
+- **`ilhas/rodametria/PROMPT.md`**: o despacho novo de 2026-12-11 esta na **linha 68**, que era onde
+  comecava o despacho de 10/12 — e esse de 10/12 agora comeca na **linha 94**, ou seja, desceu 26
+  linhas e **nao foi apagado**. As 26 linhas inseridas sao o bloco mais o fecho de tres hifens.
+- **`ilhas/rodametria/dados/consertos.md`**: a linha `| 2026-12-11 | — (ZERO conse...` e a **primeira
+  linha de dado**, na linha 7, logo abaixo do `|---|---|---|---|` da linha 6. O arquivo tem agora
+  **26** linhas de dado comecando por `| 2026-`, contra 25 antes: **uma** linha acrescentada, nenhuma
+  perdida.
+- **`ilhas/rodametria/ESTADO.md`**: `ultima_ronda: 2026-12-11T16:05Z` esta na **linha 64**, a mesma
+  linha que a antiga ocupava; `primeira_indexacao: 2026-11-11` segue na 65, intacta. Uma linha
+  trocada, zero linha inserida ou removida no arquivo (`1 insertion, 1 deletion`).
+- **`ilhas/robometria/PROMPT.md`**: o despacho novo de 2026-12-11 esta na **linha 48**, que era onde
+  comecava o de 07/12 — e esse de 07/12 agora comeca na **linha 61**, desceu 13 linhas e **nao foi
+  apagado**.
+- **`dados/PAINEL.md`**: **81 linhas e 17.941 bytes**, identico byte a byte ao conteudo que a
+  instrucao mandou gravar entre os marcadores (conferido por comparacao do arquivo gravado com o
+  conteudo da instrucao). Tem as quatro secoes do painel: `## Ilhas`, `## Despachos abertos`,
+  `## Precisa do Raphael` e `## Consertos das ultimas 24 h`.
+
+### O que ficou DE FORA, dito para o rastro nao mentir por omissao
+
+As **20 leituras de teste de vida de 11/12/2026** continuam **NAO GRAVADAS no banco** desta ilha, por
+decisao da Sentinela neste disparo, e nao por falha de execucao. Elas estao nomeadas uma a uma em
+dois lugares que foram ao `main`: na secao de 12h44 de Brasilia deste mesmo `MAOS-LOG.md` (commit
+`02ef516`) e agora tambem no `## DESPACHO DA SENTINELA — 2026-12-11` do `ilhas/rodametria/PROMPT.md`
+(commit `5fd564f`), como item 1 ALTA. A cobertura gravada no banco segue em **19 de 86** com veredito,
+e nao em 39. Nenhum byte de `dados/anuncios-por-consulta.json` e nenhum `manifest.json` foi tocado
+neste disparo, e a revisao da rodametria segue em **219**.
+
+Este paragrafo e a secao inteira entram no commit seguinte, como a secao 27.1 permite.
