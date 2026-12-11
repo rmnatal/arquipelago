@@ -62,7 +62,22 @@ ultima_execucao: 2026-12-11T10:41Z   # A REMEDICAO PRE-REGISTRADA DA `scooter el
                          # 9 aplicados e as 9 linhas lidas uma por uma, todas em `ok`
                          # (20.4). A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO
                          # QUE A GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-11T10:41Z.
+executando_desde: 2026-12-11T13:34Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), com a hora
+                         # lida de `date -u` na MESMA linha de comando que a grava.
+                         # E ELA FOI ABERTA TARDE, E ISSO VAI DITO EM VEZ DE
+                         # MAQUIADO: o passo 5 manda reservar ANTES do trabalho, e
+                         # esta execucao mediu o catalogo, escolheu a regua e mexeu
+                         # em tres arquivos antes de escrever este campo. Nenhuma
+                         # colisao aconteceu — conferido no `main` no minuto da
+                         # reserva: `executando_desde: null`, ultimo commit da ilha
+                         # as 10h42Z (tres horas antes) e zero commit novo no
+                         # `main` desde o fecho das 10h41Z —, mas a ausencia de
+                         # dano nao conserta a ordem: se uma segunda execucao
+                         # tivesse chegado as 13h2xZ ela teria achado a ilha livre
+                         # e as duas teriam tocado a mesma regua. A causa esta no
+                         # REGISTRO.md desta passada.
+                         # O valor anterior era `null`, LIMPO no fecho da execucao
+                         # das 10h16Z-10h4xZ as 2026-12-11T10:41Z.
                          # A reserva foi aberta as 10h16Z (`45c0293`) e o bloco nao
                          # passou de 40 minutos de trabalho de repositorio: o que o
                          # alongou foi esperar o cache do raw do GitHub e o cron por
