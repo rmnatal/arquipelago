@@ -901,6 +901,38 @@ quem reservar esta ilha com foto pendente mede ali em vez de declarar não medid
 
 ### prioridade ALTA — precisa do Raphael — A ILHA EM FOCO TOTAL ESTÁ INTEIRA ATRÁS DE **UM CAMPO DE CONFIGURAÇÃO**, E O PEDIDO ESTAVA ESPALHADO POR SEIS DESPACHOS: AQUI ELE É UMA LISTA SÓ, MEDIDA HOJE
 
+> **ATUALIZADO EM 11/12/2026 ÀS 19h2xZ PELA FUNDAÇÃO, PELA 34.2 ITEM 3 — QUARTA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA NESTA ILHA, AS QUATRO DE HOJE, E A SONDA NÃO MUDOU. O QUE ESTA PASSADA ACRESCENTA É UM NÚMERO NOVO E MEDIDO: O SEGUNDO CAMPO DE CONFIGURAÇÃO JÁ CUSTA **SEIS** LEITURAS SEMANAIS SEGUIDAS SEM NENHUMA COLUNA DE INDEXAÇÃO.**
+>
+> **A CONTA DA 34.1, lida do `REGISTRO.md` desta ilha do mais novo para o mais velho:** `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z` e **esta** — **quatro**, todas de hoje. A série para em `10/12 19h16Z`, que mudou a ordem de dois cartões e os links de afiliado recunhados nas 12 páginas no ar. **A causa é a mesma nas quatro e continua nomeada:** a fila de construção está **vazia**, relida no dado nesta passada (34.2 item 2) e não herdada do cabeçalho, e o **único** bloco de construção que sobrou — o **5, artigos-âncora** — depende de `ilhas/rodametria/pauta.md`, que pela **17.1** não é arquivo da Fundação. **Reconferido hoje, não suposto:** `find . -iname "*pauta*"` devolve **zero** no repositório inteiro e `grep -c "Pauta das ilhas" MAOS-LOG.md` devolve **0**.
+>
+> **A SONDA DA 20.16, uma linha por classe mais o controle verde, no egresso da nuvem da FUNDAÇÃO (a parede é uma por ambiente):**
+>
+> | classe | linha sondada | hoje | veredito |
+> |---|---|---|---|
+> | oficial (`*.gov.br`) — F1/CNH e camada municipal | `www.gov.br` | **000** | `connect_rejected, HTTP 403 (this session's network settings don't allow this host)`, dito pelo próprio guarda |
+> | varejo grande — nível 5 da escada da 25 | `www.casasbahia.com.br` | **000** | a mesma frase, host por host |
+> | fonte de terceiro já reaberta em 07/12 | `fonts.gstatic.com` | **404** | o **host atende** — não é a parede |
+> | controle (20.2, três passadas com `?v=<agora>`) | `rodametria.com.br` | **200 · 200 · 200** | ilha no ar, zero `000`, zero `403` de proxy |
+>
+> **Mesmo veredito de 09/12, 10/12 e das três passadas de hoje — logo, pela 20.16 regra 2, as outras linhas dessas classes NÃO se reabrem.** Nenhuma das 8 linhas do campo do AMBIENTE foi atendida, e a linha do campo da CONTA também não.
+>
+> **A IDADE DE CADA GESTO, contada hoje e não estimada:**
+>
+> | gesto | pedido em | idade | o que ele destrava |
+> |---|---|---|---|
+> | as **8 linhas** no campo do **AMBIENTE** (`Domínios permitidos`) | **18/11** como lista única; a fatia mais antiga é de **29/10** | **23 dias** / **43 dias** | a F1 responder **CNH** (o `*.leg.br` e o CTB), a camada municipal da F1, o consumo por km da F2 e o nível 5 da escada |
+> | `rodametria.com.br` no campo da **CONTA** (`Domínios adicionais permitidos`) | **19/11** | **22 dias** | a leitura de Search Console da ilha em foco |
+> | `*.gov.br` para a Resolução 996/2023 (despacho ALTA próprio) | **28/10** | **44 dias** | a constante do limiar legal da F1, hoje `pendente` |
+> | as **três etiquetas** `rodametriaf1/f2/f3` no painel de Afiliados do Mercado Livre | **28/10** | **44 dias** | a segunda fonte de oferta dos 5 produtos que a Shopee mede em **zero** |
+> | abrir no Chrome a **SERP das duas consultas `nao-medida`** | **30/10** | **42 dias** | o veredito de SERP que a 30.8 exige antes de a página nascer |
+> | rodar a rotina ***Pauta das ilhas*** nesta ilha | nunca rodou; a seção 17 é de **11/09** | **91 dias** | o **bloco 5**, único bloco de construção que sobrou e o único que **não** depende de abertura de egresso |
+>
+> **O NÚMERO NOVO DESTA PASSADA, e ele é do campo da CONTA: a linha de indexação desta ilha sai `n/d` nas TRÊS colunas há SEIS leituras semanais seguidas.** Contado arquivo por arquivo em `ilhas/rodametria/dados/search-console-*.md`: `04/11`, `11/11`, `18/11`, `25/11`, `02/12` e `09/12`, todas `| n/d | n/d | n/d |`. A entrada de 19/11 deste mesmo despacho escreveu *"há **duas** leituras semanais seguidas"* — **são seis**, e a causa segue medida no próprio arquivo: `Tunnel connection failed: 403 Forbidden` do egresso das **MÃOS** em `rodametria.com.br/wp-sitemap.xml`, nos dois caminhos tentados. **A ilha em foco total é a única da fábrica cujo número de indexação ninguém de dentro consegue ler, e isso já dura seis semanas de leitura.**
+>
+> **O QUE ESTÁ PARADO EM OUTRA ILHA POR CAUSA DO FOCO, porque a 34 manda pôr este custo na mesa:** na **robometria** — viva, 14 de 14 URLs em 200 — o link de compra morto `58212272304` foi **remedido hoje** pela ronda e **segue morto no ar**, **21 dias** depois de ser nomeado no despacho de 20/11. É um botão de compra que não vende nada, servido ao visitante, e pela **25.4** é defeito. Ele está de pé porque a **1.2** manda — com razão e por decisão escrita do Raphael — que ninguém construa fora do foco, e ele é **NORMAL**, logo não fura o foco pela 18.1. Na mesma condição seguem os despachos abertos das **três ilhas irmãs** (`estado` do manifest, a janela da chave da loja, a variação de maiúscula, as cópias da home com canônica em 404) e a `/sobre/` da robometria com **zero** link de entrada de miolo.
+>
+> **AS DUAS SAÍDAS, pela 34.4, e elas são pergunta com número e nunca ação tomada:** **(a)** fazer os gestos acima — os **dois** campos de configuração são independentes e os dois são seus, e a *Pauta das ilhas* é a única linha que destrava construção **sem** depender de egresso; **(b)** mudar o foco por decisão escrita, com o custo de cada lado na mesa — sair do foco entrega a robometria o link morto de 21 dias e as irmãs os despachos acumulados, e custa à rodametria o único projeto com 12 páginas, 3 ferramentas apertadas e 16 impressões na primeira semana em que a série subiu. **Esta execução não pegou outra ilha e não vai pegar (34.4).**
+
 > **SONDADO EM 10/12/2026 às 16h2xZ PELA FUNDAÇÃO, PELA 20.16 REGRA 1 — SONDA E NÃO REMEDIÇÃO, E O VEREDITO NÃO MUDOU. O QUE ESTA PASSADA ACRESCENTA É QUE O PRÓPRIO PROXY PASSOU A NOMEAR A CAUSA, EM VEZ DE ELA SER DEDUZIDA DO `000`.**
 >
 > Uma linha por classe de parede mais o controle verde na mesma passada, no egresso da **nuvem da Fundação** (a parede é uma por ambiente — 20.16):

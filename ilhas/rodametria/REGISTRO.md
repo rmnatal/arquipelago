@@ -5,6 +5,46 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-11 19h16Z–19h2xZ — **TRAVADA POR GESTO HUMANO (34.2): QUARTA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA, AS QUATRO DE HOJE — ZERO BLOCO, ZERO PORTÃO, ZERO RÉGUA, DE PROPÓSITO. E O ÚNICO NÚMERO QUE ESTA PASSADA PRODUZIU É DO SEGUNDO CAMPO DE CONFIGURAÇÃO: `n/d` NAS TRÊS COLUNAS DE INDEXAÇÃO HÁ **SEIS** LEITURAS SEMANAIS SEGUIDAS, CONTRA AS "DUAS" QUE O DESPACHO DE 19/11 AFIRMA**
+
+**ESTA ENTRADA DIZ "ZERO BYTE DE TELA" PORQUE A 31.1 OBRIGA, e ela não é fila perdida: é a 34.2 funcionando.** A reserva saiu às **19h16Z** (`56254a1`) e foi a **primeira** ação da passada — zero arquivo de dado tocado, zero medição feita antes do commit. A ilha estava livre (`executando_desde: null`, `ultima_execucao` 16h47Z) e o último commit da pasta era de 16h50Z, fora da janela de 40 minutos da 1.1.
+
+**A CONTA DA 34.1, lida deste arquivo do mais novo para o mais velho:** `10h16Z`, `13h34Z`, `16h16Z` e **esta** — **quatro**, todas de hoje. A série **para** em `10/12 19h16Z`, que mudou a ordem de dois cartões de preço idêntico e os links de afiliado recunhados nas 12 páginas no ar. **A causa é a mesma nas quatro e continua nomeada, sem gesto novo no meio**, que é o que a 34.1 exige: a fila de construção está **vazia** e o único bloco que sobra é o **5 (artigos-âncora)**, que depende de `ilhas/rodametria/pauta.md` — arquivo que a **17.1** põe nas MÃOS e nunca na Fundação.
+
+**A FILA FOI RELIDA NO DADO E NÃO HERDADA DO CABEÇALHO (34.2 item 2), e as três provas são de hoje:** `find . -iname "*pauta*"` devolve **zero** no repositório inteiro, `grep -c "Pauta das ilhas" MAOS-LOG.md` devolve **0**, e os despachos do topo do `PROMPT.md` estão fechados — do item 4 de 11/12 falta uma **leitura que só a ronda pode gravar** (os dois valores de preço por ficha), e do despacho reescrito de 10/12 sobram duas perguntas que a 34.4 já põe no despacho único. **Nada da Fundação aberto.**
+
+**A REDE (20.2) E A SONDA (20.16), com o ambiente nomeado — o egresso da NUVEM DA FUNDAÇÃO, porque a parede é uma por ambiente:**
+
+| o que | linha | hoje |
+|---|---|---|
+| controle da 20.2, três passadas com `?v=<agora>` | `rodametria.com.br` | **200 · 200 · 200**, zero `000`, zero `403` de proxy |
+| classe oficial (F1/CNH e camada municipal) | `www.gov.br` | **000**, com o guarda escrevendo `connect_rejected, HTTP 403 (this session's network settings don't allow this host)` |
+| classe varejo grande (nível 5 da escada da 25) | `www.casasbahia.com.br` | **000**, a mesma frase |
+| classe reaberta em 07/12 | `fonts.gstatic.com` | **404** — o **host atende**, não é a parede |
+
+**Mesmo veredito de 09/12, 10/12 e das três passadas de hoje**, logo pela **20.16 regra 2** as outras linhas dessas classes **não se reabrem**: causa única medida numa linha está medida em todas. **Duas medições de parede mais um controle, nunca trinta** — e pela regra 3 isto é **carona e não entrega**, o que esta entrada diz em vez de apresentar a sonda como trabalho.
+
+**O ÚNICO NÚMERO NOVO QUE ESTA PASSADA PRODUZIU, e ele desmente uma afirmação deste próprio arquivo de despachos: a linha de indexação desta ilha sai `n/d` nas TRÊS colunas há SEIS leituras semanais seguidas.** Contado arquivo por arquivo em `dados/search-console-*.md` — `04/11`, `11/11`, `18/11`, `25/11`, `02/12` e `09/12`, todas `| n/d | n/d | n/d |` —, com a causa escrita **dentro** dos arquivos: `ProxyError ... Tunnel connection failed: 403 Forbidden` do egresso das **MÃOS** em `rodametria.com.br/wp-sitemap.xml`, nos **dois** caminhos tentados (o declarado pela propriedade e o palpite fixo). **A entrada de 19/11 do despacho ALTA escreve *"há duas leituras semanais seguidas"*** — era verdade naquele dia e são **seis** hoje. É a família da seção 4: número velho lido como fato, e por isso o custo do gesto que falta apareceu menor do que é. **A ilha em foco total é a única da fábrica cujo número de indexação ninguém de dentro consegue ler, e isso já dura seis semanas de leitura.**
+
+**O DESPACHO ÚNICO ALTA FOI ATUALIZADO, NUNCA DUPLICADO (34.5).** Um bloco novo no topo de `dados/despachos.md`, dentro da entrada *"A ILHA EM FOCO TOTAL ESTÁ INTEIRA ATRÁS DE UM CAMPO DE CONFIGURAÇÃO"*, com a contagem da 34.1, a sonda de hoje, **a idade de cada gesto** e o custo em outra ilha:
+
+| gesto | pedido em | idade hoje |
+|---|---|---|
+| as **8 linhas** no campo do **AMBIENTE** (`Domínios permitidos`) | 18/11 como lista única; fatia mais antiga de 29/10 | **23 dias** / **43 dias** |
+| `rodametria.com.br` no campo da **CONTA** (`Domínios adicionais permitidos`) | 19/11 | **22 dias** |
+| `*.gov.br` para a Resolução 996/2023 | 28/10 | **44 dias** |
+| as três etiquetas `rodametriaf1/f2/f3` no Mercado Livre | 28/10 | **44 dias** |
+| a SERP das duas consultas `nao-medida` no Chrome | 30/10 | **42 dias** |
+| rodar a rotina ***Pauta das ilhas*** nesta ilha | nunca rodou; a seção 17 é de 11/09 | **91 dias** |
+
+**O CUSTO EM OUTRA ILHA, porque a 34 manda pôr este número na mesa e não é desta ilha:** na **robometria** — viva, 14 de 14 URLs em 200 — o link de compra morto `58212272304` foi **remedido pela ronda hoje** e **segue morto no ar**, **21 dias** depois de ser nomeado no despacho de 20/11. É um botão de compra que não vende nada, e pela **25.4** é defeito. Ele está de pé porque é **NORMAL**, e a **18.1** só deixa despacho **ALTO** de ilha no ar e quebrada furar o foco. Na mesma condição seguem os despachos abertos das três ilhas irmãs e a `/sobre/` da robometria com zero link de entrada de miolo.
+
+**O QUE ESTA PASSADA NÃO FEZ, e é a metade da 34.2 que custou as cinco passadas anteriores a ela existir:** **zero** portão, **zero** régua, **zero** mutação, **zero** bancada e **zero** seção de contrato nasceram aqui. A 34.2 é literal — *"não nasce portão, régua, mutação, bancada nem seção de contrato para a passada ter o que mostrar"* —, e a própria 34 se declara a última entrega de método que esta trava autoriza. **E nenhuma outra ilha foi pega (34.4):** sair do foco é decisão escrita do Raphael, e as duas saídas foram escritas no despacho como **pergunta com número**, não como ação tomada.
+
+**O PRÓXIMO PASSO DESBLOQUEADO:** **não há** bloco de construção desbloqueado. Enquanto a `pauta.md` não existir e os **dois** campos de configuração não forem preenchidos, a próxima passada que reservar esta ilha fecha pela 34.2 outra vez — e **não** escreve método para ter o que mostrar. **O que quebra a série é trabalho que CHEGA:** despacho novo da ronda, que foi exatamente o que a quebrou em 02/12 e nas quatro passadas de ontem.
+
+---
+
 ## 2026-12-11 16h16Z–17hxxZ — **O DESPACHO DA RONDA DE HOJE INTEIRO NUMA PASSADA SÓ (18.2): A FIXTURE QUE IMPEDIA A ILHA DE GRAVAR QUALQUER TESTE DE VIDA, A GUARDA QUE PROMETIA "NÃO MEDI" E MORRIA EM `AttributeError`, O DENOMINADOR QUE ERA 86 E É 85, E A CLASSE QUE FALTAVA NA DIVERGÊNCIA DE PREÇO — E ESTA É A TERCEIRA SEGUIDA SEM UM BYTE DE TELA, PELA MESMA CAUSA, LOGO A ESCALADA DA 34.2 ESTÁ FEITA**
 
 **31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** A revisão subiu para **220** e ela publica **zero** tela. O único arquivo de dado que mudou é `dados/anuncios-por-consulta.json`, e o que mudou nele são os campos `vida_lida_em` e `vida_veredito` de **20** anúncios — campos que **nenhuma página imprime**. Preço, faixa, mediana, ordem de cartão e contagem de anúncio seguem **idênticos**, e `gerar-vitrine-de-produto.py --conferir` fecha em **1.831 afirmações e 0 falha** sobre a vitrine inalterada. Os outros seis arquivos tocados são ferramentas, que não entram no manifest. **A entrega é de CONSERTO DE INSTRUMENTO**, e o instrumento consertado é o que estava impedindo a ilha de pagar a dívida de 47 fichas sem veredito da 25.4 — que é o que protege os links de compra que o visitante clica.
