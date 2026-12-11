@@ -87,7 +87,18 @@ ultima_execucao: 2026-12-11T13:41Z   # A ESCOLHA DE REGUA QUE DECIDE A PAGINA DE
                          # 9 aplicados e as 9 linhas lidas uma por uma, todas em `ok`
                          # (20.4). A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO
                          # QUE A GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-11T13:41Z.
+executando_desde: 2026-12-11T16:16Z   # RESERVA DESTA EXECUCAO DA FUNDACAO (passo 5 da secao 1),
+                         # ABERTA ANTES DE QUALQUER TRABALHO — zero arquivo tocado, zero
+                         # medicao feita, zero byte lido do banco antes deste commit. E a
+                         # ordem que a passada das 13h34Z de hoje registrou ter invertido,
+                         # no comentario guardado abaixo, e que esta cumpre na primeira acao.
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
+                         # Estado lido no minuto da reserva e nao suposto: `main` em 7227622,
+                         # `executando_desde` null, nenhuma branch claude/* a frente do main,
+                         # nenhum PR aberto. Ilha EM FOCO TOTAL pela 1.2 (`foco.md` nomeia a
+                         # rodametria desde 27/10), logo nao houve rotacao a aplicar.
+                         # O REGISTRO DA PASSADA ANTERIOR, guardado pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-11T13:41Z.
                          # A reserva foi aberta as 13h34Z (`f5b8f76`) e ELA SAIU
                          # TARDE: o passo 5 manda reservar ANTES do trabalho, e esta
                          # execucao mediu o catalogo em tres chaves, escolheu a regua
