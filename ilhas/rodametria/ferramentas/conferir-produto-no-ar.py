@@ -72,10 +72,12 @@ try:
     _spec = _ilu.spec_from_file_location(
         "rodametria_envelope_do_itemlist",
         os.path.join(AQUI, "teste-envelope-do-itemlist.py"))
-    _REGUA_DO_ENVELOPE = _ilu.module_from_spec(_spec)
-    _spec.loader.exec_module(_REGUA_DO_ENVELOPE)
+    _mod = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)   # so DEPOIS disto o nome publico recebe o modulo
+    _REGUA_DO_ENVELOPE = _mod
 except Exception as _e:  # noqa: BLE001 — qualquer falha aqui e "nao medi"
-    _POR_QUE_SEM_ENVELOPE = str(_e)
+    _REGUA_DO_ENVELOPE = None   # a promessa de "nao medi" (20.8): o nome VOLTA a None
+    _POR_QUE_SEM_ENVELOPE = "teste-envelope-do-itemlist.py: %s: %s" % (type(_e).__name__, _e)
 
 falhas = []
 registros = []
@@ -331,7 +333,8 @@ try:
     _spec2.loader.exec_module(_COLETOR_DO_PISO)
     SUB_ID_1 = _COLETOR_DO_PISO.SUB_ID_1
 except Exception as _e2:  # noqa: BLE001 — qualquer falha aqui e "nao medi"
-    _POR_QUE_SEM_SUB_ID = str(_e2)
+    SUB_ID_1 = None   # esta guarda ja voltava a None: le um ATRIBUTO, nao o modulo
+    _POR_QUE_SEM_SUB_ID = "coletar-piso-da-vitrine.py: %s: %s" % (type(_e2).__name__, _e2)
 
 
 # A REGUA DA VOZ SEM VITRINE VEM DO DONO DA CAMADA DECLARADA, nunca reescrita
@@ -352,7 +355,46 @@ try:
     _spec3.loader.exec_module(_GERADOR)
     VOZ_SEM_VITRINE = _GERADOR.voz_sem_vitrine
 except Exception as _e3:  # noqa: BLE001 — qualquer falha aqui e "nao medi"
-    _POR_QUE_SEM_VOZ = str(_e3)
+    VOZ_SEM_VITRINE = None   # esta guarda ja voltava a None: le um ATRIBUTO, nao o modulo
+    _POR_QUE_SEM_VOZ = "gerar-vitrine-de-produto.py: %s: %s" % (type(_e3).__name__, _e3)
+
+
+
+_REGUAS_IRMAS = (
+    ("envelope do ItemList", _REGUA_DO_ENVELOPE, "ferramentas/teste-envelope-do-itemlist.py", _POR_QUE_SEM_ENVELOPE),
+    ("sub_id do link de afiliado", SUB_ID_1, "ferramentas/coletar-piso-da-vitrine.py", _POR_QUE_SEM_SUB_ID),
+    ("voz sem vitrine", VOZ_SEM_VITRINE, "ferramentas/gerar-vitrine-de-produto.py", _POR_QUE_SEM_VOZ),
+)
+
+# ------------------------------------------------------------------ 20.8
+# A AUSENCIA DE UMA REGUA IRMA SE DIZ EM VOZ ALTA, NO COMECO DE TODO MODO
+# (item 2 do despacho de 11/12/2026).
+#
+# A guarda de import acima devolve `None` quando o irmao nao carrega — e isso,
+# sozinho, so faz a medicao daquela regua desaparecer em silencio no meio de uma
+# saida de milhares de afirmacoes. A 20.8 manda a ausencia se dizer, e e isto:
+# uma linha por regua ausente, com o ARQUIVO e o MOTIVO, antes de qualquer
+# medicao. Com os arquivos todos no lugar esta funcao devolve lista vazia e nao
+# imprime nada, que e o dia de hoje.
+#
+# `--guardas` imprime so este bloco e sai 0: e o modo SEM REDE que
+# `teste-guarda-de-import.py` roda sobre uma copia da ilha com um auxiliar
+# estragado de proposito.
+def reguas_ausentes():
+    """[(regua, arquivo do irmao, motivo)] das reguas que nao carregaram."""
+    ausentes = []
+    for nome, valor, arquivo, motivo in _REGUAS_IRMAS:
+        if valor is None:
+            ausentes.append((nome, arquivo, motivo or "motivo nao registrado"))
+    return ausentes
+
+
+def dizer_as_reguas_ausentes():
+    ausentes = reguas_ausentes()
+    for nome, arquivo, motivo in ausentes:
+        print("NAO MEDI: a regua `%s` nao carregou, entao o que ela cobra NAO foi medido "
+              "nesta passada. Arquivo: %s. Motivo: %s" % (nome, arquivo, motivo))
+    return ausentes
 
 
 def editorial_do_repositorio():
@@ -903,6 +945,7 @@ def sem_vitrine_do_repositorio():
 
 
 def main():
+    dizer_as_reguas_ausentes()
     ancoras = ancoras_liberadas()
     cod, urls = urls_do_sitemap()
     if not afirma(cod == 200, "o wp-sitemap.xml nao respondeu 200 (deu %s)" % cod):
@@ -1705,4 +1748,9 @@ def encerrar():
 
 
 if __name__ == "__main__":
+    if "--guardas" in sys.argv:
+        # modo SEM REDE: diz as reguas ausentes e sai. Com tudo no lugar, nao
+        # imprime nada e sai 0 — o mesmo codigo de saida de hoje.
+        dizer_as_reguas_ausentes()
+        sys.exit(0)
     sys.exit(main())

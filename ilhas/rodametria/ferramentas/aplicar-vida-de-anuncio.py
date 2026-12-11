@@ -273,6 +273,25 @@ def por_que_o_ar_nao_serve(anuncio, consulta, vitrine):
             'denuncia, nao causa: a ronda tem de olhar.' % (consulta or {}).get('id'))
 
 
+SEM_CAUSA = 'SEM CAUSA ESCRITA'
+
+
+def ausencia_tem_causa_escrita(causa):
+    """`True` so quando a ausencia do ar tem CAUSA, nunca quando e denuncia.
+
+    ESTA DISTINCAO E O QUE SALVOU O ITEM 3 DE VIRAR DEFEITO (11/12/2026). A
+    primeira escrita tirava da fila TODO publicado que o ar nao serve, e o
+    autoteste reprovou na hora, com o mundo que ja existia: com a vitrine VAZIA
+    ninguem e servido, entao a fila inteira saia vazia e NINGUEM seria lido — o
+    conserto de uma ficha indevida custaria 85 devidas.
+    So sai da oferta quem tem causa ESCRITA de nao estar no ar — `repetido_por`,
+    ou a consulta que nao virou pagina pelo piso da 30.2. Ausencia SEM causa e
+    denuncia e CONTINUA na fila, no fim dela: e justamente a que a ronda tem de
+    olhar, e tirar denuncia da fila e a 20.8 por omissao.
+    """
+    return bool(causa) and not causa.startswith(SEM_CAUSA)
+
+
 # ---------------------------------------------------------------------------
 # A QUARENTENA TAMBEM E FILA DE LEITURA — metade GERAL do despacho NORMAL de
 # 02/12/2026, fechada em 10/12/2026 as 16h2xZ
@@ -469,15 +488,27 @@ def fila_de_leitura(banco, vitrine=None):
     #
     # `o_ar_serve is None` (vitrine ilegivel) conta como SERVE, de proposito:
     # ausencia de vitrine e NAO SABIDO, e nao sabido nunca desce ninguem na fila.
-    fora_do_ar = lambda i: 1 if i['o_ar_serve'] is False else 0
+    #
+    # E EM 11/12/2026 ELES SAIRAM DA FILA, pelo item 3 do despacho daquele dia:
+    # "fim da fila" ainda e OFERECER. Quem le a fila com a janela do navegador
+    # fechando por CAPTCHA por volta da 14a ficha nunca chega ao fim dela, mas
+    # quem a le INTEIRA — ou quem a consome por programa — recebia uma ficha que
+    # a tela nao serve como se fosse leitura devida. Elas passam a sair numa
+    # LISTA SEPARADA, com a causa de cada uma, e nao na fila de leitura.
     chave_rec = lambda i: (i['recomendado'] is None, i['recomendado'] or 0, i['item_id'] or 0)
     nunca.sort(key=chave_rec)
     testados.sort(key=lambda i: (i['vida_lida_em'], chave_rec(i)))
-    # O degrau continua decidindo DENTRO de cada lado do ar: `nunca` antes de
-    # `testados`, e a ordem de cada um e a que acabou de ser calculada. A
-    # ordenacao e ESTAVEL, logo `sorted` por `fora_do_ar` preserva as duas.
-    fila = sorted(nunca + testados, key=fora_do_ar)
-    return fila, testados
+    # O degrau continua decidindo a ordem: `nunca` antes de `testados`.
+    todos = nunca + testados
+    sai = lambda i: (i['o_ar_serve'] is False
+                     and ausencia_tem_causa_escrita(i['por_que_fora_do_ar']))
+    fora = [i for i in todos if sai(i)]
+    # Quem o ar nao serve SEM causa escrita e denuncia: fica na fila, no fim dela,
+    # pela mesma regra de 09/12 — nao disputa a janela com quem o leitor clica,
+    # mas nao desaparece.
+    resto = [i for i in todos if not sai(i)]
+    fila = sorted(resto, key=lambda i: 1 if i['o_ar_serve'] is False else 0)
+    return fila, testados, fora
 
 
 def contar(banco, vitrine=None):
@@ -496,23 +527,47 @@ def contar(banco, vitrine=None):
     publicados = com_leitura = com_veredito = 0
     no_ar = None if servidos is None else 0
     por_veredito = {}
+    # ITEM 3 DO DESPACHO DE 11/12/2026 — TRES NUMEROS, NAO UM.
+    # `publicados` contava 86 e a linha dizia "o AR serve: 85 de 86" sem dizer
+    # QUAL nem POR QUE, e a conta do teste de vida (`FALTAM x de 86`) usava o 86
+    # como denominador. 86 nao e o denominador: um dos publicados e a MESMA oferta
+    # que a propria loja anunciou duas vezes (`repetido_por`), e o gerador fica com
+    # UM — logo nenhum leitor pode clicar no outro, e cobrar veredito de vida dele
+    # e cobrar leitura de uma ficha que a tela nao oferece. Os `item_id` saem
+    # NOMEADOS na mesma linha, porque numero de denominador sem o nome do que saiu
+    # dele e numero sem procedencia (23.4).
+    repetidos, fora_do_ar = [], []
     for consulta in banco.get('consultas') or []:
         for a in consulta.get('anuncios') or []:
             if not a.get('serve'):
                 continue
             publicados += 1
-            if servidos is not None and a.get('item_id') is not None \
-                    and int(a['item_id']) in servidos:
-                no_ar += 1
+            ident = a.get('item_id')
+            if a.get('repetido_por'):
+                repetidos.append(ident)
+            if servidos is not None and ident is not None:
+                if int(ident) in servidos:
+                    no_ar += 1
+                elif ausencia_tem_causa_escrita(
+                        por_que_o_ar_nao_serve(a, consulta, vitrine)):
+                    # MESMA regra da fila: so sai do denominador quem tem causa
+                    # ESCRITA de nao estar no ar. Denuncia continua no
+                    # denominador, porque ela DEVERIA estar no ar.
+                    fora_do_ar.append(ident)
             if a.get('vida_lida_em'):
                 com_leitura += 1
                 v = a.get('vida_veredito')
                 por_veredito[v] = por_veredito.get(v, 0) + 1
                 if v not in NAO_E_TESTADO:
                     com_veredito += 1
+    # O DENOMINADOR E O QUE A TELA OFERECE, e `None` continua sendo NAO SABIDO:
+    # sem vitrine o denominador volta a ser `publicados`, porque nao sabido nunca
+    # tira ninguem da conta.
+    denominador = publicados if servidos is None else publicados - len(fora_do_ar)
     return {'publicados': publicados, 'com_leitura': com_leitura,
             'com_veredito': com_veredito, 'por_veredito': por_veredito,
-            'no_ar': no_ar}
+            'no_ar': no_ar, 'repetidos': repetidos, 'fora_do_ar': fora_do_ar,
+            'denominador': denominador}
 
 
 def achar(banco, consulta_id, item_id):
@@ -529,7 +584,7 @@ def achar(banco, consulta_id, item_id):
 # -------------------------------------------------------------------- impressao
 def imprimir_pendentes(banco, limite):
     c = contar(banco)
-    fila, _ = fila_de_leitura(banco)
+    fila, _, fora_da_oferta = fila_de_leitura(banco)
     print('TESTE DE VIDA DA 25.4 — A FILA DE LEITURA DESTA ILHA')
     print('')
     # A CONTA DO AR VAI NA MESMA LINHA DO TOTAL, e o despacho de 09/12 pede isso
@@ -541,11 +596,25 @@ def imprimir_pendentes(banco, limite):
         do_ar = '   o AR serve: %d de %d' % (c['no_ar'], c['publicados'])
     print('  publicados: %d%s   com leitura gravada: %d   com VEREDITO (fora do CAPTCHA): %d'
           % (c['publicados'], do_ar, c['com_leitura'], c['com_veredito']))
+    # OS TRES NUMEROS DO ITEM 3 DO DESPACHO DE 11/12/2026, com os `item_id` na
+    # mesma linha: `publicados`, quantos a propria loja repetiu, e o DENOMINADOR
+    # do teste de vida — que e o que a tela oferece a um leitor.
+    print('  publicados: %d   repetidos_por_outro: %d%s   DENOMINADOR do teste de vida: %d%s'
+          % (c['publicados'], len(c['repetidos']),
+             (' (' + ', '.join(str(i) for i in c['repetidos']) + ')') if c['repetidos'] else '',
+             c['denominador'],
+             '' if c['no_ar'] is not None else '  [vitrine ilegivel: NAO SABIDO, '
+             'entao o denominador volta a ser `publicados`]'))
+    outros = [i for i in c['fora_do_ar'] if i not in c['repetidos']]
+    if outros:
+        print('    e mais %d publicado(s) que o ar nao serve por OUTRA causa (%s) — a causa de '
+              'cada um sai na fila abaixo.'
+              % (len(outros), ', '.join(str(i) for i in outros)))
     if c['por_veredito']:
         print('  por veredito: ' + '  '.join('%s=%d' % (k, v) for k, v in sorted(c['por_veredito'].items())))
-    faltam = c['publicados'] - c['com_veredito']
-    print('  FALTAM %d de %d publicados sem veredito de vida — e isto e DIVIDA NOMEADA, '
-          'nunca `vivo` por omissao.' % (faltam, c['publicados']))
+    faltam = c['denominador'] - c['com_veredito']
+    print('  FALTAM %d de %d que a TELA OFERECE sem veredito de vida — e isto e DIVIDA NOMEADA, '
+          'nunca `vivo` por omissao.' % (faltam, c['denominador']))
     print('')
     print('  A ORDEM DA 25.4: quem nunca foi lido (ou saiu sem veredito) primeiro, com os que a')
     print('  vitrine mais recomenda na frente; depois os ja lidos, do mais velho para o mais novo.')
@@ -569,10 +638,12 @@ def imprimir_pendentes(banco, limite):
     # O FIM DA FILA E DITO MESMO QUANDO A JANELA CORTA, porque e justamente la
     # que moram os que o ar nao serve: quem le 20 linhas de uma fila de 84 nao
     # saberia que eles existem.
-    fora = [i for i in fila if i['o_ar_serve'] is False]
+    fora = fora_da_oferta
     if fora:
         print('')
-        print('  OS %d PUBLICADO(S) QUE O AR NAO SERVE, no fim da fila por desenho:' % len(fora))
+        print('  OS %d PUBLICADO(S) QUE O AR NAO SERVE, FORA DA FILA por desenho (item 3 do '
+              'despacho de 11/12/2026): nenhum leitor pode clicar neles, entao eles NAO sao '
+              'leitura devida — e nao entram no denominador do teste de vida.' % len(fora))
         for i in fora:
             print('   . %-13s %-12s %s' % (i['item_id'], i['consulta'], i['por_que_fora_do_ar']))
 
@@ -718,7 +789,7 @@ def conferir():
     diz(c['com_leitura'] == 3, 'com_leitura tinha de contar as tres leituras: %r' % (c,))
     diz(c['com_veredito'] == 2,
         'com_veredito tinha de EXCLUIR o sem_veredito_captcha: %r' % (c,))
-    fila, _ = fila_de_leitura(banco, vitrine)
+    fila, _, _fora = fila_de_leitura(banco, vitrine)
     ids = [i['item_id'] for i in fila]
     diz(ids == [12, 10, 14, 11],
         'a fila tinha de ser: sem veredito e nunca lido primeiro (na ordem da vitrine: 12, 10), '
@@ -766,15 +837,22 @@ def conferir():
     c_ar = contar(banco_ar, vitrine_ar)
     diz(c_ar['publicados'] == 4 and c_ar['no_ar'] == 2,
         'a conta tinha de dizer 4 publicados e 2 no AR: %r' % (c_ar,))
-    fila_ar, _ = fila_de_leitura(banco_ar, vitrine_ar)
+    fila_ar, _, fora_ar = fila_de_leitura(banco_ar, vitrine_ar)
     ids_ar = [i['item_id'] for i in fila_ar]
-    diz(ids_ar[:2] == [20, 21],
-        'os DOIS que o ar serve tinham de vir na frente, cada um na ordem do seu degrau: %r'
-        % (ids_ar,))
-    diz(set(ids_ar[2:]) == {22, 23},
-        'os DOIS que o ar nao serve tinham de ir para o FIM DA FILA INTEIRA, mesmo sendo '
-        '`nunca lido`: %r' % (ids_ar,))
-    por_id = {i['item_id']: i for i in fila_ar}
+    ids_fora = [i['item_id'] for i in fora_ar]
+    diz(ids_ar == [20, 21],
+        'a fila OFERECIDA tinha de ser SO os dois que o ar serve, cada um na ordem do seu '
+        'degrau: %r' % (ids_ar,))
+    # ITEM 3 DO DESPACHO DE 11/12/2026: ate 11/12 estes dois iam para o FIM da
+    # fila e a afirmacao de 09/12 cobrava exatamente isso. "Fim da fila" ainda e
+    # oferecer, e quem a consome por programa recebia leitura que a tela nao
+    # serve. Agora eles saem da fila e vem numa lista SEPARADA, com a causa.
+    diz(set(ids_fora) == {22, 23},
+        'os DOIS que o ar nao serve tinham de sair da fila e vir na lista separada: %r'
+        % (ids_fora,))
+    diz(all(i not in ids_ar for i in (22, 23)),
+        'a fila OFERECIDA nao pode trazer ficha que nenhum leitor pode clicar: %r' % (ids_ar,))
+    por_id = {i['item_id']: i for i in fila_ar + fora_ar}
     diz(por_id[22]['o_ar_serve'] is False and 'repetido_por' in (por_id[22]['por_que_fora_do_ar'] or ''),
         'o repetido tinha de sair com a causa `repetido_por` e o item irmao nomeados')
     diz(por_id[23]['o_ar_serve'] is False
@@ -785,9 +863,17 @@ def conferir():
 
     # A REGUA VELHA AO LADO DA NOVA, E AS DUAS DISCORDAM (20.8): a velha e "conta
     # os publicados", e ela mandaria testar a vida dos dois que ninguem clica.
-    diz(c_ar['publicados'] == 4 and c_ar['no_ar'] == 2 and ids_ar[-2:] != [20, 21],
-        'a regua velha ("84 publicados, ordem pelo degrau") discorda da nova ("82 no ar, eles '
-        'primeiro"): sem isso o autoteste nao mede conserto nenhum')
+    diz(c_ar['publicados'] == 4 and c_ar['no_ar'] == 2 and len(ids_ar) == 2,
+        'a regua velha ("4 publicados, todos na fila") discorda da nova ("2 oferecidos, 2 na '
+        'lista separada"): sem isso o autoteste nao mede conserto nenhum')
+    # OS TRES NUMEROS DO ITEM 3, no mundo fabricado: 4 publicados, 1 repetido
+    # pela propria loja, denominador 2 — porque o outro que o ar nao serve esta
+    # fora pelo piso da 30.2, que e causa diferente e sai nomeada a parte.
+    diz(c_ar['repetidos'] == [22],
+        'a conta tinha de NOMEAR o repetido pela propria loja: %r' % (c_ar,))
+    diz(c_ar['denominador'] == 2,
+        'o DENOMINADOR do teste de vida e o que a tela oferece (2), nunca os publicados (4): %r'
+        % (c_ar,))
 
     # 5-c. SEM VITRINE, `no_ar` E NAO SABIDO — e nao sabido nao desce ninguem.
     diz(servidos_pelo_ar({'paginas': []}) == set(),
@@ -795,7 +881,15 @@ def conferir():
     c_sem = contar(banco_ar, {})
     diz(c_sem['no_ar'] == 0,
         'vitrine vazia conta 0 no ar — e quem imprime diz 0 de 4, nunca aprova por omissao')
-    fila_sem, _ = fila_de_leitura(banco_ar, {'paginas': []})
+    # E O DENOMINADOR COM VITRINE VAZIA MEDE DE ONDE VEM CADA CAUSA: o repetido
+    # sai (a causa mora no PROPRIO anuncio, `repetido_por`, e sobrevive a vitrine
+    # ilegivel); o do piso da 30.2 VOLTA ao denominador, porque sem vitrine a
+    # causa dele nao existe e a ausencia vira denuncia. 4 - 1 = 3, e nao 2 nem 0.
+    c_vazia = contar(banco_ar, {'paginas': []})
+    diz(c_vazia['denominador'] == 3 and c_vazia['repetidos'] == [22],
+        'com vitrine vazia so o repetido sai do denominador (a causa dele e do anuncio); o do '
+        'piso volta, porque sem vitrine a ausencia dele e DENUNCIA: %r' % (c_vazia,))
+    fila_sem, _, _fora_sem = fila_de_leitura(banco_ar, {'paginas': []})
     diz([i['item_id'] for i in fila_sem][:1] == [20],
         'com vitrine vazia TODOS caem no mesmo lado e a ordem volta a ser a do degrau: %r'
         % ([i['item_id'] for i in fila_sem],))
@@ -904,7 +998,7 @@ def conferir():
     # A DISCORDANCIA QUE PROVA O CONSERTO (20.8): a regua VELHA — "a fila do teste
     # de vida sao os publicados" — nao ve nenhuma das tres, e a nova ve as tres.
     # Autoteste em que as duas concordam nao mede conserto nenhum.
-    fila_velha, _ = fila_de_leitura(banco_q, {'paginas': []})
+    fila_velha, _, _fora_velha = fila_de_leitura(banco_q, {'paginas': []})
     ids_velha = {i['item_id'] for i in fila_velha}
     diz(777 not in ids_velha and 999 not in ids_velha,
         'a regua velha NAO podia ver a quarentena — se vir, este conserto nao e sobre nada')

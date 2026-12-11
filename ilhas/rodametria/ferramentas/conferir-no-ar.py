@@ -81,17 +81,36 @@ DOMINIO = "https://rodametria.com.br"
 #
 # Se o irmao nao estiver no disco, este portao DIZ e segue — mas as duas
 # afirmacoes ficam sem medir, e isso vai para o relatorio em vez de passar calado.
+# ITEM 2 DO DESPACHO DE 11/12/2026 — A GUARDA PROMETIA "NAO MEDI" E ENTREGAVA
+# `AttributeError`, PORQUE `module_from_spec` JA DEVOLVE UM MODULO E O
+# `exec_module` E QUE PODE FALHAR.
+#
+# O desenho velho escrevia o nome publico ANTES de executar o irmao:
+#
+#     _REGUA_X = _ilu.module_from_spec(_spec)   # aqui o nome JA e um modulo
+#     _spec.loader.exec_module(_REGUA_X)        # e so AQUI pode falhar
+#
+# Com isso o `except` guardava o motivo e deixava o nome apontando para um modulo
+# VAZIO e VERDADEIRO — entao toda guarda `if _REGUA_X is None` ficava calada e o
+# portao morria em `AttributeError` na primeira chamada, no lugar de dizer que
+# nao mediu. Medido quatro vezes na ronda de 11/12/2026, em dois portoes.
+# O desenho novo executa num nome PRIVADO e so promove o nome publico depois de
+# o irmao carregar inteiro; na falha o nome volta a `None` e o motivo carrega o
+# ARQUIVO e a CLASSE do erro, que e o que a 20.8 cobra da ausencia.
 _REGUA_DE_AFIRMACAO = None
+_POR_QUE_SEM_REGUA = ""
 try:
     import importlib.util as _ilu
 
     _spec = _ilu.spec_from_file_location(
         "rodametria_afirmacao_de_tela",
         os.path.join(AQUI, "teste-afirmacao-de-tela.py"))
-    _REGUA_DE_AFIRMACAO = _ilu.module_from_spec(_spec)
-    _spec.loader.exec_module(_REGUA_DE_AFIRMACAO)
+    _mod = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)   # so DEPOIS disto o nome publico recebe o modulo
+    _REGUA_DE_AFIRMACAO = _mod
 except Exception as _e:  # noqa: BLE001 — qualquer falha aqui e "nao medi"
-    _POR_QUE_SEM_REGUA = str(_e)
+    _REGUA_DE_AFIRMACAO = None   # a promessa de "nao medi" (20.8): o nome VOLTA a None
+    _POR_QUE_SEM_REGUA = "teste-afirmacao-de-tela.py: %s: %s" % (type(_e).__name__, _e)
 
 
 # A REGUA DA REMISSAO DE CAMADA, pelo MESMO desenho e pela mesma razao
@@ -108,10 +127,12 @@ try:
     _spec2 = _ilu2.spec_from_file_location(
         "rodametria_remissao_de_camada",
         os.path.join(AQUI, "teste-remissao-de-camada.py"))
-    _REGUA_DE_REMISSAO = _ilu2.module_from_spec(_spec2)
-    _spec2.loader.exec_module(_REGUA_DE_REMISSAO)
+    _mod = _ilu2.module_from_spec(_spec2)
+    _spec2.loader.exec_module(_mod)   # so DEPOIS disto o nome publico recebe o modulo
+    _REGUA_DE_REMISSAO = _mod
 except Exception as _e2:  # noqa: BLE001
-    _POR_QUE_SEM_REMISSAO = str(_e2)
+    _REGUA_DE_REMISSAO = None   # a promessa de "nao medi" (20.8): o nome VOLTA a None
+    _POR_QUE_SEM_REMISSAO = "teste-remissao-de-camada.py: %s: %s" % (type(_e2).__name__, _e2)
 
 
 # A REGUA DO ENVELOPE DO `ItemList`, pelo MESMO desenho e pela mesma razao
@@ -129,10 +150,12 @@ try:
     _spec3 = _ilu3.spec_from_file_location(
         "rodametria_envelope_do_itemlist",
         os.path.join(AQUI, "teste-envelope-do-itemlist.py"))
-    _REGUA_DO_ENVELOPE = _ilu3.module_from_spec(_spec3)
-    _spec3.loader.exec_module(_REGUA_DO_ENVELOPE)
+    _mod = _ilu3.module_from_spec(_spec3)
+    _spec3.loader.exec_module(_mod)   # so DEPOIS disto o nome publico recebe o modulo
+    _REGUA_DO_ENVELOPE = _mod
 except Exception as _e3:  # noqa: BLE001
-    _POR_QUE_SEM_ENVELOPE = str(_e3)
+    _REGUA_DO_ENVELOPE = None   # a promessa de "nao medi" (20.8): o nome VOLTA a None
+    _POR_QUE_SEM_ENVELOPE = "teste-envelope-do-itemlist.py: %s: %s" % (type(_e3).__name__, _e3)
 
 
 # As marcacoes que carregam PROSA nesta ilha. `label` e `option` ficam FORA de
@@ -291,6 +314,44 @@ def descontar_citacoes(texto, citacoes):
             texto = texto.replace(c, " ")
 
     return texto
+
+
+
+_REGUAS_IRMAS = (
+    ("vocabulario de tela (afirmacao)", _REGUA_DE_AFIRMACAO, "ferramentas/teste-afirmacao-de-tela.py", _POR_QUE_SEM_REGUA),
+    ("remissao de camada", _REGUA_DE_REMISSAO, "ferramentas/teste-remissao-de-camada.py", _POR_QUE_SEM_REMISSAO),
+    ("envelope do ItemList", _REGUA_DO_ENVELOPE, "ferramentas/teste-envelope-do-itemlist.py", _POR_QUE_SEM_ENVELOPE),
+)
+
+# ------------------------------------------------------------------ 20.8
+# A AUSENCIA DE UMA REGUA IRMA SE DIZ EM VOZ ALTA, NO COMECO DE TODO MODO
+# (item 2 do despacho de 11/12/2026).
+#
+# A guarda de import acima devolve `None` quando o irmao nao carrega — e isso,
+# sozinho, so faz a medicao daquela regua desaparecer em silencio no meio de uma
+# saida de milhares de afirmacoes. A 20.8 manda a ausencia se dizer, e e isto:
+# uma linha por regua ausente, com o ARQUIVO e o MOTIVO, antes de qualquer
+# medicao. Com os arquivos todos no lugar esta funcao devolve lista vazia e nao
+# imprime nada, que e o dia de hoje.
+#
+# `--guardas` imprime so este bloco e sai 0: e o modo SEM REDE que
+# `teste-guarda-de-import.py` roda sobre uma copia da ilha com um auxiliar
+# estragado de proposito.
+def reguas_ausentes():
+    """[(regua, arquivo do irmao, motivo)] das reguas que nao carregaram."""
+    ausentes = []
+    for nome, valor, arquivo, motivo in _REGUAS_IRMAS:
+        if valor is None:
+            ausentes.append((nome, arquivo, motivo or "motivo nao registrado"))
+    return ausentes
+
+
+def dizer_as_reguas_ausentes():
+    ausentes = reguas_ausentes()
+    for nome, arquivo, motivo in ausentes:
+        print("NAO MEDI: a regua `%s` nao carregou, entao o que ela cobra NAO foi medido "
+              "nesta passada. Arquivo: %s. Motivo: %s" % (nome, arquivo, motivo))
+    return ausentes
 
 
 def problemas_de_vocabulario_servido(onde, textos, citacoes):
@@ -1839,6 +1900,7 @@ def conferir_classe_no_site(caminho, texto, ancoras):
 
 
 def main():
+    dizer_as_reguas_ausentes()
     manifest = json.load(open(os.path.join(ILHA, "manifest.json"), encoding="utf-8"))
     revisao_esperada = int(manifest["revisao"])
 
@@ -3803,6 +3865,7 @@ def encerrar():
 
 
 def autoteste():
+    dizer_as_reguas_ausentes()
     """O CORTE DO LOG, MEDIDO SEM REDE — e o primeiro mundo e o mundo de verdade.
 
         python3 ferramentas/conferir-no-ar.py --autoteste
@@ -4969,4 +5032,9 @@ def autoteste():
 
 
 if __name__ == "__main__":
+    if "--guardas" in sys.argv:
+        # modo SEM REDE: diz as reguas ausentes e sai. Com tudo no lugar, nao
+        # imprime nada e sai 0 — o mesmo codigo de saida de hoje.
+        dizer_as_reguas_ausentes()
+        sys.exit(0)
     sys.exit(autoteste() if "--autoteste" in sys.argv else main())

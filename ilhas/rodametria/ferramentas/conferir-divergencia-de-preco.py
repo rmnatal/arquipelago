@@ -122,6 +122,73 @@ SHOPEE_API = os.path.join(REPO, 'ferramentas', 'shopee-api.py')
 TETO_DIVERGENCIA = 10.0
 AVISO_DIVERGENCIA = 5.0
 
+# ---------------------------------------------------------------------------
+# QUAL GRANDEZA DA FICHA E "O PRECO" — ITEM 4 DO DESPACHO DE 11/12/2026
+#
+# ESTE ARQUIVO COMPARAVA DOIS NUMEROS SEM DIZER DE QUE GRANDEZA ELES SAO. O dono
+# da declaracao e `coletar-por-consulta.py`, que a fechou em 09/12/2026 na
+# constante `GRANDEZA_DO_PRECO_PUBLICAVEL`; aqui ela e IMPORTADA e nunca
+# reescrita, porque segunda copia da mesma declaracao e o que a 20.7 proibe nesta
+# ilha — duas copias erram juntas no dia em que a grandeza mudar.
+#
+# O QUE A RONDA DE 11/12/2026 MEDIU, e e o que obriga esta declaracao a existir
+# aqui: **a ficha da Shopee serve DOIS valores** — o de TABELA e o DESCONTADO (de
+# cupom ou de cartao) —, e nas 22 fichas lidas naquele dia o banco casou com o de
+# TABELA em 22 de 22. Exemplo com os dois numeros na mao, o unico par registrado
+# daquela passada: item `58270189618`, tabela R$ 14.699,00 e descontado
+# R$ 14.049,00, com o banco em R$ 14.699,00.
+#
+# A CONSEQUENCIA QUE ESTA FERRAMENTA PRECISA SABER: um coletor que um dia pegue o
+# DESCONTADO produz uma divergencia de alguns por cento que, sem esta declaracao,
+# este portao chamaria de "o preco andou" — e o preco nao andou, mudou a
+# grandeza. Classificacao errada manda a Fundacao remediar o numero certo.
+# (o carregamento esta logo depois de `_modulo()`, que e quem o faz — ver abaixo)
+GRANDEZA_DO_PRECO = None
+PROCEDENCIA_DA_GRANDEZA = None
+_POR_QUE_SEM_GRANDEZA = ''
+
+# UM CENTAVO NAO E PRECO QUE ANDOU, E TAMBEM NAO E GRANDEZA DIFERENTE — SAO TRES
+# CLASSES E NAO DUAS (medido em 09/12 e em 11/12/2026).
+#
+# O despacho de 09/12 nomeou 5 fichas em 17 divergindo em EXATAMENTE um centavo,
+# nos dois sentidos, em quatro lojas (estao em `dados/preco-na-ficha-2026-12-09.json`).
+# Um centavo nao e a diferenca entre tabela e descontado — essa, medida em 11/12,
+# e de R$ 650,00 em R$ 14.699,00 —, entao as duas classes sao DIFERENTES e dizer
+# "comparou grandeza diferente" para um centavo seria trocar um nome errado por
+# outro. O que um centavo e: RUIDO DO ESPELHO, o `priceMin` da Open API contra o
+# valor que a ficha imprime, a MESMA grandeza lida por dois instrumentos.
+RUIDO_DO_ESPELHO_EM_REAIS = 0.01
+RUIDO_DO_ESPELHO = 'ruido_do_espelho'
+GRANDEZA_DIFERENTE = 'comparou_grandeza_diferente'
+PRECO_ANDOU = 'preco_andou'
+
+
+def classe_da_divergencia(preco_banco, preco_loja, preco_descontado=None):
+    """A CLASSE da divergencia, que decide o que a Fundacao remedia.
+
+    Devolve `None` quando nao ha o que classificar (casou, ou nao foi relido).
+
+      `ruido_do_espelho`           ate um centavo: a MESMA grandeza por dois
+                                   instrumentos, a API e a ficha. Nao e defeito
+                                   de tela e nao se remedia com recoleta.
+      `comparou_grandeza_diferente` o valor relido casa com o DESCONTADO da
+                                   ficha, nao com o de tabela. O preco nao andou:
+                                   quem leu pegou a outra grandeza, e o conserto
+                                   e no LEITOR, nunca no banco.
+      `preco_andou`                 o resto. Este sim e recoleta.
+    """
+    if preco_banco in (None, 0) or preco_loja is None:
+        return None
+    banco, loja = float(preco_banco), float(preco_loja)
+    if banco == loja:
+        return None
+    if abs(loja - banco) <= RUIDO_DO_ESPELHO_EM_REAIS:
+        return RUIDO_DO_ESPELHO
+    if preco_descontado is not None and abs(loja - float(preco_descontado)) <= \
+            RUIDO_DO_ESPELHO_EM_REAIS:
+        return GRANDEZA_DIFERENTE
+    return PRECO_ANDOU
+
 
 # O RECUO DOS ARQUIVOS DE `dados/` SAI DA CONSTANTE DO COLETOR, NUNCA DE UM
 # NUMERO AQUI — ver `ferramentas/teste-recuo-do-banco.py`, que varre este
@@ -166,6 +233,20 @@ def _modulo(nome, caminho):
     return mod
 
 
+# A GRANDEZA, carregada do DONO dela (ver o bloco do topo deste arquivo).
+try:
+    _COLETOR_DA_GRANDEZA = _modulo('rodametria_coletar_por_consulta',
+                                   os.path.join(RAIZ, 'ferramentas', 'coletar-por-consulta.py'))
+    GRANDEZA_DO_PRECO = _COLETOR_DA_GRANDEZA.GRANDEZA_DO_PRECO_PUBLICAVEL
+    PROCEDENCIA_DA_GRANDEZA = _COLETOR_DA_GRANDEZA.PROCEDENCIA_DO_PRECO_PUBLICAVEL
+    _POR_QUE_SEM_GRANDEZA = ''
+except Exception as _eg:  # noqa: BLE001 — qualquer falha aqui e "nao medi" (20.8)
+    GRANDEZA_DO_PRECO = None
+    PROCEDENCIA_DA_GRANDEZA = None
+    _POR_QUE_SEM_GRANDEZA = ('coletar-por-consulta.py: %s: %s'
+                             % (type(_eg).__name__, _eg))
+
+
 # --------------------------------------------------------------------------
 # A CONTA, PURA — nenhuma rede aqui dentro, para o autoteste poder exercita-la
 # --------------------------------------------------------------------------
@@ -198,6 +279,17 @@ def julgar(itens, teto=TETO_DIVERGENCIA, aviso=AVISO_DIVERGENCIA):
         else:
             relidos += 1
             linha['divergencia_pct'] = round(d, 2)
+            # A CLASSE AO LADO DO PERCENTUAL — item 4 do despacho de 11/12/2026.
+            # O percentual diz QUANTO; a classe diz DE QUE, e sao perguntas
+            # diferentes: um centavo e ruido do espelho (API x ficha, mesma
+            # grandeza) e nao "o preco andou", e o valor DESCONTADO da ficha e
+            # grandeza diferente — este, medido em -4,42% no par de 11/12, nem
+            # chega ao aviso de 5%, entao sem a classe ele passa CALADO.
+            # `preco_descontado` e opcional porque quem o le e a ronda, no
+            # navegador (25.11): ausente, a classe nao afirma grandeza nenhuma.
+            linha['classe'] = classe_da_divergencia(
+                it.get('preco_banco'), it.get('preco_loja'), it.get('preco_descontado'))
+            linha['grandeza_declarada'] = GRANDEZA_DO_PRECO
             if abs(d) >= teto:
                 linha['veredito'] = 'reprovado'
                 falhas.append(linha)
@@ -223,6 +315,10 @@ def julgar(itens, teto=TETO_DIVERGENCIA, aviso=AVISO_DIVERGENCIA):
         'nada_medido': nada_medido,
         'teto_pct': teto,
         'aviso_pct': aviso,
+        'grandeza_declarada': GRANDEZA_DO_PRECO,
+        'por_que_sem_grandeza': _POR_QUE_SEM_GRANDEZA or None,
+        'por_classe': {c: sum(1 for l in linhas if l.get('classe') == c)
+                       for c in (RUIDO_DO_ESPELHO, GRANDEZA_DIFERENTE, PRECO_ANDOU)},
         'aprovado': (not falhas) and (not nada_medido) and len(linhas) > 0,
     }
 

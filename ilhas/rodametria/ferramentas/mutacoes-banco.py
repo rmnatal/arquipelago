@@ -857,6 +857,26 @@ def anuncio_publicado(d):
     raise AssertionError("o banco de anuncios nao tem um publicado para mutar")
 
 
+def anuncio_publicado_sem_teste_de_vida(d):
+    """O mesmo anuncio, com as DUAS metades do teste de vida APAGADAS antes de mutar.
+
+    ITEM 1 ALTA DO DESPACHO DE 11/12/2026, E A CAUSA CABE NUMA FRASE: mundo
+    fabricado que conta com um registro REAL continuar vazio deixa de ser o mundo
+    que ele diz ser no dia em que o dado chega. As duas quebras "pela metade"
+    escreviam SO uma das metades no primeiro anuncio que serve e contavam que a
+    OUTRA estivesse ausente no arquivo; a ronda de 11/12 mediu 22 fichas de vida,
+    e com as 20 leituras novas gravadas o anuncio escolhido (`58215248310`) passou
+    a ter as duas metades. O mundo "pela metade" virou um mundo COMPLETO, o
+    validador o aprovou COM RAZAO, e a bancada reprovou — com o alarme no TESTE e
+    nao no banco, travando toda gravacao de teste de vida nesta ilha.
+    Quem fabrica a ausencia de um campo APAGA o campo; nao o supoe ausente.
+    """
+    a = anuncio_publicado(d)
+    a.pop("vida_lida_em", None)
+    a.pop("vida_veredito", None)
+    return a
+
+
 @caso("teste de vida COMPLETO e `vivo` num anuncio publicado", passa=True)
 def _(d):
     a = anuncio_publicado(d)
@@ -875,13 +895,13 @@ def _(d):
 
 @caso("DATA de teste de vida SEM veredito", "esta PELA METADE")
 def _(d):
-    anuncio_publicado(d)["vida_lida_em"] = "2026-12-07"
+    anuncio_publicado_sem_teste_de_vida(d)["vida_lida_em"] = "2026-12-07"
     return d
 
 
 @caso("VEREDITO de teste de vida SEM data", "esta PELA METADE")
 def _(d):
-    anuncio_publicado(d)["vida_veredito"] = "vivo"
+    anuncio_publicado_sem_teste_de_vida(d)["vida_veredito"] = "vivo"
     return d
 
 
@@ -958,9 +978,10 @@ def _(d):
 
 
 # --------------------------------------------------------------------- execucao
-def rodar():
+def rodar(dados0=None):
     falhas_da_bateria = []
-    dados0 = base()
+    if dados0 is None:
+        dados0 = base()
     for nome, espera, passa, fn in CASOS:
         d = copy.deepcopy(dados0)
         d = fn(d) or d
@@ -983,6 +1004,54 @@ def rodar():
     return falhas_da_bateria
 
 
+def encher_o_teste_de_vida(d):
+    """Preenche as DUAS metades do teste de vida em TODOS os anuncios que servem.
+
+    Devolve quantos recebeu. E o mundo do dia em que a divida de vereditos da 25.4
+    estiver paga — hoje 19 de 86 tem veredito, e a ronda de 11/12 ja mediu 22
+    fichas de uma vez.
+    """
+    n = 0
+    for consulta in d["anuncios"]["consultas"]:
+        for a in consulta["anuncios"]:
+            if a.get("serve"):
+                a["vida_lida_em"] = "2026-12-11"
+                a["vida_veredito"] = "vivo"
+                n += 1
+    return n
+
+
+def bateria_sobre_banco_cheio():
+    """A BATERIA INTEIRA RODADA SOBRE O BANCO CHEIO DE VEREDITOS (11/12/2026).
+
+    POR QUE ESTE PORTAO EXISTE, e a 31.2 exige o defeito medido com data: em
+    11/12/2026 as 15h4xZ a ronda diaria mediu 22 fichas de teste de vida, as 22
+    vivas, e as 20 leituras novas NAO entraram no banco — `bancada.py` passou de
+    `0 falha` para `2 falhas`, as duas NESTE arquivo, porque duas quebras "pela
+    metade" contavam que o anuncio `58215248310` continuasse com as duas metades
+    vazias. O banco estava SAO nas duas pontas (`validar-banco.py` aprovou os
+    dois estados); o alarme era do teste.
+
+    O conserto do helper, sozinho, nao se prova: ele e invisivel enquanto o
+    arquivo de verdade estiver vazio, que e exatamente a condicao que escondeu o
+    defeito por quatro dias. Entao este portao FABRICA a condicao que vem — todos
+    os anuncios que servem com veredito — e cobra que a bateria chegue ao MESMO
+    veredito nela. Mundo fabricado que depende do estado do arquivo real nao e
+    mundo fabricado: e uma coincidencia com cara de teste.
+    """
+    d = base()
+    n = encher_o_teste_de_vida(d)
+    if not n:
+        return ["BANCO CHEIO: nenhum anuncio que SERVE foi achado para encher — a propria "
+                "fabricacao deste mundo nao mediu nada"]
+    falhas, _avisos, _c = VB.validar(copy.deepcopy(d))
+    if falhas:
+        return ["BANCO CHEIO: o banco com as duas metades em %d anuncio(s) que servem REPROVOU "
+                "no validador, e ele e um banco valido: %r" % (n, falhas[:3])]
+    return ["BANCO CHEIO (%d anuncios com veredito): %s" % (n, f)
+            for f in rodar(d)]
+
+
 def autoteste():
     """Um validador de mentira, que aprova tudo, tem de fazer esta bateria reprovar."""
     original = VB.validar
@@ -1003,13 +1072,16 @@ def main():
         print("")
         print("%d caso(s) + 1 autoteste." % len(CASOS))
         return 0
-    falhas = autoteste() + discordancia_da_20_8() + rodar()
+    falhas = (autoteste() + discordancia_da_20_8() + rodar()
+              + bateria_sobre_banco_cheio())
     for f in falhas:
         print("FALHA %s" % f)
     print("")
     print("%d caso(s) rodado(s) (%d mundos que passam, %d quebras) + 1 autoteste da bateria "
-          "+ 2 mundos da discordancia da 20.8."
-          % (len(CASOS), sum(1 for c in CASOS if c[2]), sum(1 for c in CASOS if not c[2])))
+          "+ 2 mundos da discordancia da 20.8 + a bateria inteira DE NOVO sobre o banco "
+          "cheio de vereditos de vida (%d casos x 2 bancos)."
+          % (len(CASOS), sum(1 for c in CASOS if c[2]), sum(1 for c in CASOS if not c[2]),
+             len(CASOS)))
     print("%d falha(s)." % len(falhas))
     print("APROVADO" if not falhas else "REPROVADO")
     return 1 if falhas else 0
