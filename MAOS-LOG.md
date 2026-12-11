@@ -13269,3 +13269,144 @@ tocado, nenhum bloco de fila executado, nenhum Sync acionado, nada publicado, ne
 nenhum site verificado, nenhuma conta criada. Nao reformatei, nao "melhorei", nao corrigi nada e nao
 acrescentei uma linha que nao estivesse na instrucao. Nao li o `ARQUIPELAGO.md` para decidir nada — a
 decisao veio na instrucao. Secoes de disparos anteriores intactas: so acrescentei no fim.
+
+---
+
+## 2026-12-11, 12h44 de Brasilia (15h44 UTC) — RONDA DIARIA TECNICA DA SENTINELA DE 11/12 NA RODAMETRIA: **PARADA NO PORTAO DA BANCADA, NA GRAVACAO 1 DE 6. NADA DO TRABALHO FOI AO `main`; SO ESTE LOG FOI.**
+
+O disparo trouxe SEIS gravacoes para um commit so. A gravacao 1 manda rodar a ferramenta de vida da
+ilha e, em seguida (item 1e), manda rodar `validar-banco.py` e `bancada.py`, com a frase literal: *"As
+duas tinham de passar. Se alguma reprovar, PARE e responda com a saida."* **A `bancada.py` REPROVOU.**
+Por isso as gravacoes 2 a 6 nao foram executadas, nenhum commit de trabalho foi criado, e as duas
+mudancas que a gravacao 1 havia escrito em disco foram desfeitas (`git checkout --`) para o `main` nao
+receber estado que o portao da propria ilha rejeita, nem um pedaco de um commit que a instrucao pediu
+atomico.
+
+### O que a gravacao 1 fez antes de parar
+
+`/tmp/lote-vida-2026-12-11.json` criado byte a byte como veio no disparo (JSON valido, 20 leituras).
+De `ilhas/rodametria`:
+
+```
+python3 ferramentas/aplicar-vida-de-anuncio.py --lote /tmp/lote-vida-2026-12-11.json --gravar
+```
+
+As duas linhas que o item 1c manda conferir e transcrever **sairam exatamente como a instrucao previa**:
+
+```
+  publicados 86: com leitura 19 -> 39, com veredito 19 -> 39
+  GRAVADO em /home/user/arquipelago/ilhas/rodametria/dados/anuncios-por-consulta.json
+```
+
+E o item 1d (`atualizar-manifest.py`) tambem saiu certo, com a **revisao nova 220**:
+
+```
+manifest atualizado:
+  sha256   dados:anuncios-por-consulta  50ecf6f39adc -> 2714d61331ee
+  mudou_em dados:anuncios-por-consulta  2026-12-10 -> 2026-12-11  (o sha256 trocou hoje)
+  revisao  219 -> 220
+```
+
+`git status --porcelain` e `git diff --stat` do estado que existiu em disco, **antes de eu desfazer**:
+
+```
+ M ilhas/rodametria/dados/anuncios-por-consulta.json
+ M ilhas/rodametria/manifest.json
+```
+
+```
+ ilhas/rodametria/dados/anuncios-por-consulta.json | 100 +++++++++++++++++-----
+ ilhas/rodametria/manifest.json                    |   6 +-
+ 2 files changed, 83 insertions(+), 23 deletions(-)
+```
+
+### O portao que reprovou, com a saida inteira
+
+`validar-banco.py` **APROVOU** (0 falhas; os quatro AVISOS dele sao os de sempre: 47 de 86 sem veredito,
+a intersecao vazia entre piso e dado tecnico, zero `potencia_nominal_w` e zero municipio publicavel).
+
+`bancada.py` **REPROVOU**, em 1 dos 84 portoes:
+
+```
+FALHOU mutacoes-banco.py 
+
+84 portao(oes) rodado(s) sem rede.
+1 falha(s).
+REPROVADO
+```
+
+Rodado direto, `python3 ferramentas/mutacoes-banco.py --conferir` diz quais casos:
+
+```
+FALHA DATA de teste de vida SEM veredito: o validador APROVOU o banco estragado
+FALHA VEREDITO de teste de vida SEM data: o validador APROVOU o banco estragado
+
+92 caso(s) rodado(s) (7 mundos que passam, 85 quebras) + 1 autoteste da bateria + 2 mundos da discordancia da 20.8.
+2 falha(s).
+REPROVADO
+```
+
+### A medicao da causa, feita com os dois estados na mao e nao por leitura de codigo
+
+Com o `main` intocado (`git stash -u`), o mesmo portao da **APROVADO, 0 falhas**. Com a gravacao 1
+aplicada, da **REPROVADO, 2 falhas**. Entao a causa esta na mudanca de hoje, e e de FIXTURE, nao de banco:
+
+o helper `anuncio_publicado(d)` (linha 851 de `ferramentas/mutacoes-banco.py`) devolve, com comentario
+explicito, *"o primeiro anuncio que SERVE"*. Esse anuncio e o **`58215248310`** (consulta `bicicleta
+elétrica`), que no `origin/main` esta com `vida_lida_em: None` e `vida_veredito: None`, e que e o **16o
+item do lote de hoje**. Os dois casos que falharam fabricam o mundo quebrado escrevendo **so uma** das
+duas metades nesse anuncio (`a["vida_lida_em"] = "2026-12-07"` na linha 878, `a["vida_veredito"] =
+"vivo"` na linha 884), contando que a outra metade esteja ausente. Depois da gravacao de hoje as duas
+metades existem nele, o mundo "pela metade" deixa de ser pela metade, e o validador aprova — **com
+razao**. Ou seja: **o alarme e do teste, nao do banco.** O banco esta integro (o proprio
+`validar-banco.py` o aprova nas duas pontas), e a ferramenta de mutacao e que esta fragil por depender
+de um registro real continuar vazio.
+
+**Nao consertei**, e nao e timidez: eu sou as maos, o conserto nao estava na instrucao, e o arquivo
+`ferramentas/mutacoes-banco.py` nao foi nomeado por gravacao nenhuma deste disparo.
+
+### A medicao que foi feita e nao pode se perder, para a Fundacao regravar num comando
+
+As 20 leituras do lote, todas `vivo`, em `2026-12-11`, pelo instrumento do disparo (Chrome do Raphael,
+ficha renderizada da `url_produto` crua, nunca o link de afiliado, leitura aceita so depois de o
+`innerText` estabilizar E a `meta og:url` casar com o `item_id`):
+
+```
+moto-eletrica      58270189618
+patinete-eletrico  40580407306  58266337915  58265761499
+bicicleta-eletrica 22295188137  58266718686  22694816995  58215248915  20998008328
+                   58266329767  57419888772  58272583220  58222557876  23099877235
+                   58222468592  58215248310  55219893898  55020059171  58267792742
+                   52669970296
+```
+
+O comando que as grava e, de `ilhas/rodametria`, o mesmo de 1b, com o lote reconstruido do texto do
+disparo. Quando a fixture da `mutacoes-banco.py` deixar de depender de um registro real estar vazio, a
+gravacao 1 inteira sai em um comando, e com ela as gravacoes 2 a 6.
+
+### O que NAO foi ao `main`, dito sem maquiar
+
+Gravacao 1 (banco e `manifest.json`, revisao 220): **desfeita em disco, nao commitada**. Gravacoes 2
+(despacho no `PROMPT.md` da rodametria), 3 (linha em `dados/consertos.md` da rodametria), 4
+(`ultima_ronda` no `ESTADO.md` da rodametria), 5 (despacho no `PROMPT.md` da robometria) e 6
+(`dados/PAINEL.md` da raiz): **nao executadas**. A mensagem de commit que o disparo deu nao foi usada,
+porque ela descreve um trabalho que nao aconteceu.
+
+`git status --porcelain` depois de desfazer, e a `bancada.py` rodada outra vez para provar que o `main`
+como esta segue sao:
+
+```
+(vazio)
+```
+
+```
+84 portao(oes) rodado(s) sem rede.
+0 falha(s).
+APROVADO
+```
+
+Nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabecalho de estado tocado, nenhum
+bloco de fila executado, nenhum Sync acionado, nada publicado, nenhum `publicar: true`, nenhum site
+verificado, nenhuma conta criada, nenhum force push. Nenhum arquivo fora do que a instrucao nomeou, com
+a excecao obrigatoria deste `MAOS-LOG.md` — e as secoes de disparos anteriores estao intactas: so
+acrescentei no fim.
