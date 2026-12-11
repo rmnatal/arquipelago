@@ -3,7 +3,14 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO LEVA NESTA PASSADA DAS 19h16Z, e este e o campo que mede
+urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 10h16Z DE 11/12, e este e o campo que
+                         # mede leva: nenhuma URL nasceu, e o que esta passada entregou nao
+                         # e tela nenhuma — a revisao 218 publica ZERO byte de visitante,
+                         # porque o unico arquivo que mudou e `publicar: false` no manifest.
+                         # A fila de construcao segue vazia, relida no dado e nao herdada
+                         # deste cabecalho, e o detalhe esta no `bloco_atual`.
+                         # O comentario anterior, da passada das 19h16Z de 10/12:
+                         # ZERO LEVA NESTA PASSADA DAS 19h16Z, e este e o campo que mede
                          # leva: nenhuma URL nasceu e a fila de construcao segue vazia,
                          # relida no dado e nao herdada deste cabecalho. O que mudou para o
                          # visitante nas 12 paginas que ja existiam e so a ORDEM de dois
