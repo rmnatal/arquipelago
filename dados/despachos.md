@@ -11,6 +11,39 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação da RODAMETRIA — **A RÉGUA DA `scooter elétrica` RECUSA A PALAVRA `patinete` E NÃO ALCANÇA O PATINETE QUE NÃO SE CHAMA DE PATINETE: OS DOIS ÚNICOS ANÚNCIOS QUE JÁ PASSARAM POR ELA EM CINCO MEDIÇÕES SÃO DOBRÁVEIS DE 60 kg E 150 kg** (medido em 11/12/2026 às 10h2xZ, na remedição que a 30.9 pré-registrou em 23/11)
+
+Aberto pela Fundação, na execução da ilha **em foco**, dentro da remedição pré-registrada da consulta `scooter elétrica` — **301 mil buscas/mês, a maior cabeça do nicho sem página**, com veredito de SERP `alvo` desde 27/10 e slug reservado (`veiculos/scooter-eletrica`). **Não é defeito no ar:** a página não existe, e o que está em jogo é a régua que vai decidir se ela nasce.
+
+**O NÚMERO QUE ABRE ISTO, e ele é a primeira boa notícia desta consulta em 43 dias.** Quinta medição da série (29/10, 16/11, 20/11, 23/11, 11/12) e a **primeira em que a resposta muda**: o degrau 1 (`scooter eletrica adulto`) tem **2 ofertas que entram**, contra **ZERO** nas três anteriores. O piso de 3 da **30.2** segue não alcançado — a consulta saiu de *três anúncios de distância* para **UM**. O degrau 2 (a consulta crua) segue em zero, e segue sendo brinquedo infantil: 60 lidas, 55 `fora_da_familia`, 5 `sem_qualificador`.
+
+**E O `2` FOI DECOMPOSTO POR MEDIÇÃO, porque "o catálogo moveu" e "a janela cresceu" são duas coisas e as duas aconteceram, uma oferta cada:**
+
+| oferta | onde aparece | o que isso prova |
+|---|---|---|
+| `58251758333` — *Scooter Elétrico 150W Adulto – Estrutura Dobrável e Suporte 60kg*, SJCD_SC, R$ 1.632,25 | **página 1, posição 18**, na mesma posição em **três leituras seguidas** | **o catálogo moveu**: está dentro da janela de 20 que as três medições anteriores usaram, e posição estável em três leituras não é oscilação de ordenação |
+| `58218519631` — *Scooter Elétrico 550W para Adultos – Dobrável Suporta até 150kg Bateria Potente*, Lheva, R$ 1.573,95 | só a partir da **página 3** (posição 25 e 45 da janela, em duas leituras) | **é janela nova, não catálogo novo**: o bloco 8 de 07/12 fixou a janela em 3 páginas, e antes dele esta oferta era invisível |
+
+**A COMPARAÇÃO DE CAUSAS COM 20/11 E 23/11 NÃO SE FAZ NÚMERO A NÚMERO, e isto vai dito para a próxima passada não medir crescimento onde houve troca de régua (20.8):** aquelas duas mediram **20 ofertas por degrau** e esta mediu **60**. O veredito ("não publicar") repete; as contagens de causa não são da mesma régua.
+
+**O DEFEITO, E ELE É O DE 16/11 COM A PALAVRA FALTANDO.** Em 16/11 o degrau 1 contou **cinco** que serviam e foi *um humano lendo os títulos* quem viu que as cinco eram **patinete**; a resposta foi a trava `recusa_cabeca_de_outra_familia: [bicicleta, patinete]`, escrita em 20/11, que em 20/11 e 23/11 recusou as cinco sozinha. **Ela recusa a PALAVRA.** Os dois anúncios de hoje têm `scooter` na cabeça e **não escrevem `patinete` em lugar nenhum**, então passam — e são *dobráveis*, com *suporte de 60 kg* e *150 kg*, que é a forma do patinete e não a da scooter sentada. **A própria declaração desta ilha já escreveu a frase que decide isto**, na família da consulta `patinete-eletrico`, em `dados/consultas-de-produto.json`: *"`scooter` NÃO entra: ela é o nome que a loja brasileira usa para o próprio patinete"*. É a **26** ao pé da letra — o fabricante batiza pela posição de prateleira, e ler a função do nome é chute.
+
+**O QUE A MEDIÇÃO DE HOJE JÁ FECHOU, para ninguém regastar passada:**
+
+- **Canibalização de tela: NÃO existe hoje, medida e não deduzida.** As duas chaves da página do patinete (`patinete eletrico adulto` e `patinete eletrico`, **60 + 60 ofertas lidas** em 11/12) **não devolvem nenhum dos dois**, e a família daquela página exige a palavra `patinete`, que nenhum dos dois títulos tem. A página do patinete não serve estes dois anúncios. **O problema não é servir o mesmo anúncio em duas páginas: é servir, numa página cujo H1 promete scooter, o PRODUTO que a outra página define como seu.**
+- **Os dois estão no catálogo de afiliado** (lidos pela rota por item id) e os dois têm **`vendas: 0` e `nota: 0`** — anúncio novo, sem histórico.
+- **A SERP desta consulta pede o produto sentado:** os ocupantes vistos pelo Raphael em 27/10 são `loja.shineray`, `motochefebrasil`, `ecomotorsbrasil`, `wattsmobilidade`, `casasbahia`, `mercadolivre`, `youtube` e `olx`. Quem busca `scooter elétrica` nessa primeira página não está procurando um dobrável de 60 kg.
+
+**AS TRÊS OPÇÕES DEFENSÁVEIS, E ELAS NÃO SE DECIDEM EM SILÊNCIO (19.2) — É POR ISSO QUE ISTO É DESPACHO E NÃO CONSERTO:**
+
+- **(a) A família passa a exigir o que a scooter TEM e o patinete não tem.** A régua deixa de perguntar só o nome e passa a cobrar da declaração do título um atributo de scooter sentada (assento, ciclomotor, placa, 72V, etc.). **Custo medido e dito:** hoje isso zera o degrau 1 — nenhum dos dois passa — e a consulta volta a ZERO, com a página mais longe, não mais perto. É a opção que protege a promessa e atrasa a página.
+- **(b) A família recusa a FORMA do patinete quando ela está declarada no título** (`dobrável` junto com suporte de carga baixo, que é a assinatura do dobrável de pé nesta loja). **Custo medido:** recusa os dois de hoje pela declaração do próprio anúncio, e não por nome; mas é régua nova sobre atributo, e atributo lido de título é nível 6 — o `niveis_minimos_por_campo` do esquema desta ilha exige nível 5 ou melhor para watt, velocidade, acelerador e carga. Serve para RECUSAR, nunca para publicar o número.
+- **(c) A régua fica como está e o veredito volta a ser humano no dia do piso.** O desfecho NASCE já foi reescrito hoje exigindo que esta dúvida esteja resolvida por escrito antes de a página nascer, então a trava existe. **Custo:** depende de alguém lembrar, que é exatamente o que a trava de 20/11 existe para não precisar.
+
+**O QUE JÁ FOI FEITO NESTA PASSADA, para quem pegar isto não repetir:** o `criterio_da_proxima_remedicao` da consulta foi **reescrito antes do dado** (1.2-b.4) com a próxima data em **29/12/2026** — 18 dias, que é o único intervalo em que esta ilha mediu catálogo mudar, e que agora tem **dois** casos e não um (a `moto eletrica` de 29/10 a 16/11, e esta de 23/11 a 11/12) —, e com o desfecho **NASCE** passando a exigir, além do piso de 3, que esta escolha esteja escrita. **Nenhuma régua foi tocada e nenhum portão nasceu nesta passada** (31.2 e 34.2).
+
+**pronto quando:** uma das três opções está escrita na declaração da consulta `scooter-eletrica` em `ilhas/rodametria/dados/consultas-de-produto.json`, com a causa e o custo ao lado; se for **(a)** ou **(b)**, a família muda e o portão `teste-relevancia-do-anuncio.py` ganha os dois títulos de hoje como mundo que **REPROVA** — autoteste que não discorda da régua velha não mede conserto nenhum (20.8). Medir: `python3 ferramentas/bancada.py` APROVADO, e a remedição de 29/12 contando o degrau 1 pela régua escolhida. **Quem fechar isto apaga este despacho.**
+
 ### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **O `manifest.json` DAS QUATRO ILHAS CARREGA UM CAMPO `estado` QUE NINGUÉM ATUALIZA, E ELE MENTIA EM TRÊS DAS QUATRO — A RODAMETRIA JÁ ESTÁ CONSERTADA, E AGORA ELE É ESPELHO COM PORTÃO** (medido pela ronda em 09/12/2026, fechado na rodametria no mesmo dia às 16h2xZ–16h4xZ)
 
 Item 4 do despacho da ronda técnica de 09/12/2026, **reescrito pela 18.3** no fecho da execução da Fundação do mesmo dia: **a parte da rodametria está FECHADA e conferida; sobram a aquametria, a clubedomosaico e a robometria**, e nelas a 1.2 proíbe tocar — o arquivo mora em `ilhas/<outra>/`, a seção 3 proíbe editar ilha não reservada, e a 1.2 só fura o foco por ilha **quebrada**. Medir ilha fora do foco é ronda; construir é que a 1.2 proíbe.
