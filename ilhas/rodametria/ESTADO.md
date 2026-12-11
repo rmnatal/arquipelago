@@ -3,7 +3,16 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 10h16Z DE 11/12, e este e o campo que
+urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 13h34Z DE 11/12, e este e o campo que
+                         # mede leva: nenhuma URL nasceu. A revisao 219 publica ZERO byte de
+                         # visitante — o unico arquivo dela e `dados/consultas-de-produto.json`,
+                         # que e `publicar: false` por decisao escrita, e os outros dois
+                         # arquivos tocados sao ferramentas, que nao entram no manifest. A
+                         # entrega desta passada e de REGUA e de DECISAO ESCRITA, e isso vai
+                         # dito pela 31.1 em vez de maquiado. A fila de construcao segue vazia,
+                         # relida no dado nesta passada e nao herdada deste cabecalho.
+                         # O comentario anterior, da passada das 10h16Z de 11/12:
+                         # ZERO LEVA NA PASSADA DAS 10h16Z DE 11/12, e este e o campo que
                          # mede leva: nenhuma URL nasceu, e o que esta passada entregou nao
                          # e tela nenhuma — a revisao 218 publica ZERO byte de visitante,
                          # porque o unico arquivo que mudou e `publicar: false` no manifest.
@@ -54,7 +63,23 @@ urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 10h16Z DE 11/12, e este e o 
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-09T20:05Z   # LEITURA SEMANAL de 09/12/2026 (secao 12.2, item 3), 19h4xZ-20h2xZ. SUBSTITUI o valor 2026-12-09T15:07Z, da RONDA DIARIA TECNICA do mesmo dia, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL (1.2). A QUEDA MONOTONICA DE QUATRO SEMANAS QUEBROU PARA CIMA: 8 -> 2 -> 1 -> 0 -> 16 impressoes, posicao media 8,7, 0 clique, janela 01->07/12, medido pelos DOIS instrumentos (nuvem e Chrome do Raphael) que bateram EXATAMENTE. AS 16 SAIRAM DE UMA PAGINA SO, /peso-maximo-patinete-eletrico/, a unica URL que nasceu desde 16/11 (publicada em 04/12) — as outras 11 seguem em zero. PRIMEIRA CONSULTA NOMEADA DA HISTORIA DESTA ILHA: "quantos quilos um patinete eletrico aguenta", posicao 8,0, banda 4-10, trabalho de CTR pela 12.1. INDEXACAO URL A URL: n/d pela SEXTA leitura seguida, com os DOIS caminhos de sitemap em 403 Forbidden do proxy do ambiente das MAOS — falta rodametria.com.br nos Dominios permitidos, gesto do Raphael de 04/11, 35 dias, ja na lista ALTA da 34.5. Propriedade: 11 indexadas, 30 nao. TESTE DE VIDA DA QUARENTENA (despacho NORMAL de 02/12), no Chrome do Raphael pela url_produto crua e NUNCA pelo link de afiliado: AS DUAS FICHAS ESTAO VIVAS — 58215666648 (era `esgotado`) e 23598774355 (era `produto-nao-existe`), as duas com item_status normal, botao de compra e zero CAPTCHA; desfecho (a) com DUAS, logo o piso de 3 da 30.2 FECHA e a vitrine de /veiculos/moto-eletrica/ (823 mil buscas/mes, 21 dias sem vitrine) pode nascer. Medicao inteira em dados/consertos.md. 31.1: 10 EM 10, zero trava humana — a proporcao de 3 em 10 de 02/12 esta superada. PISO DA 25.2: 84 anuncios publicados, ZERO sem url_produto, ZERO sem piso; veiculos.json com 1 de 17 com piso e os 16 com a causa escrita, dos quais CINCO sao defeito do NOSSO banco (sem identificador) e nao do mercado — 25.9. ZERO link gerado pela 5a semana (25.8) e ZERO correcao de Sentinela. Despacho de 5 itens no topo do PROMPT.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-11T10:41Z   # A REMEDICAO PRE-REGISTRADA DA `scooter eletrica` MOVEU A
+ultima_execucao: 2026-12-11T13:41Z   # A ESCOLHA DE REGUA QUE DECIDE A PAGINA DE 301 MIL
+                         # BUSCAS/MES ANTES DE ELA NASCER: a familia da `scooter
+                         # eletrica` passa a cobrar a declaracao da forma SENTADA
+                         # (`cnh`, `ciclomotor`, `72v`), que e a opcao (a) do
+                         # despacho NORMAL de 11/12 — FECHADO hoje. Medido e nao
+                         # deduzido: a janela do degrau 1 relida inteira (60
+                         # ofertas, 3 de 3 paginas) e julgada pelas DUAS reguas
+                         # lado a lado, `SERVEM pela NOVA = 0` contra `pela BASE =
+                         # 2`. A consulta volta de UM anuncio de distancia do piso
+                         # para TRES, e isso e a escolha: a 30.8 diz que errar para
+                         # o lado de nao publicar e o lado barato. Revisao 219,
+                         # /status em 219 as 13:40:46 — ANTES do teto de 13:46:22
+                         # que a 20.9 preve —, 9 aplicados e as 9 linhas lidas uma
+                         # por uma, todas em `ok` (20.4), com `9 linhas - 9
+                         # aplicados = 0` pela 20.10. A HORA SAIU DO `date -u` NA
+                         # MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                         # O valor anterior era 2026-12-11T10:41Z.
                          # SERIE PELA 1a VEZ EM 43 DIAS: 2 que entram no degrau 1
                          # contra ZERO nas tres medicoes anteriores, com o piso de 3
                          # da 30.2 ainda nao alcancado — a consulta saiu de tres
@@ -62,50 +87,45 @@ ultima_execucao: 2026-12-11T10:41Z   # A REMEDICAO PRE-REGISTRADA DA `scooter el
                          # 9 aplicados e as 9 linhas lidas uma por uma, todas em `ok`
                          # (20.4). A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO
                          # QUE A GRAVA, nunca digitada.
-executando_desde: 2026-12-11T13:34Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), com a hora
-                         # lida de `date -u` na MESMA linha de comando que a grava.
-                         # E ELA FOI ABERTA TARDE, E ISSO VAI DITO EM VEZ DE
-                         # MAQUIADO: o passo 5 manda reservar ANTES do trabalho, e
-                         # esta execucao mediu o catalogo, escolheu a regua e mexeu
-                         # em tres arquivos antes de escrever este campo. Nenhuma
-                         # colisao aconteceu — conferido no `main` no minuto da
-                         # reserva: `executando_desde: null`, ultimo commit da ilha
-                         # as 10h42Z (tres horas antes) e zero commit novo no
-                         # `main` desde o fecho das 10h41Z —, mas a ausencia de
-                         # dano nao conserta a ordem: se uma segunda execucao
-                         # tivesse chegado as 13h2xZ ela teria achado a ilha livre
-                         # e as duas teriam tocado a mesma regua. A causa esta no
-                         # REGISTRO.md desta passada.
-                         # O valor anterior era `null`, LIMPO no fecho da execucao
-                         # das 10h16Z-10h4xZ as 2026-12-11T10:41Z.
-                         # A reserva foi aberta as 10h16Z (`45c0293`) e o bloco nao
-                         # passou de 40 minutos de trabalho de repositorio: o que o
-                         # alongou foi esperar o cache do raw do GitHub e o cron por
-                         # visita (20.5), com a reserva RENOVADA neste commit.
-rede: aberta em 2026-12-11   # 20.2, RECONFERIDA ANTES DA RESERVA DAS 10h16Z e
-                             # NAO herdada deste campo: TRES passadas com
-                             # `?v=<agora>`, rodametria.com.br em 200 nas tres.
-                             # Zero 000 e zero 403 de proxy, logo nao houve o
-                             # que repetir pela secao 4.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-11T13:41Z.
+                         # A reserva foi aberta as 13h34Z (`f5b8f76`) e ELA SAIU
+                         # TARDE: o passo 5 manda reservar ANTES do trabalho, e esta
+                         # execucao mediu o catalogo em tres chaves, escolheu a regua
+                         # e tocou tres arquivos antes de escrever o campo. Nenhuma
+                         # colisao aconteceu — conferido no minuto da reserva: `main`
+                         # identico ao do inicio (`9ea49e8`), `executando_desde`
+                         # ainda `null` e ultimo commit da ilha as 10h42Z, tres horas
+                         # antes —, mas a ausencia de dano nao conserta a ordem: a
+                         # reserva por commit so protege se for a PRIMEIRA coisa. A
+                         # causa esta no REGISTRO.md desta passada.
+rede: aberta em 2026-12-11   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
+                             # deste campo: TRES passadas com `?v=<agora>`,
+                             # rodametria.com.br em 200 nas tres. Zero 000 e
+                             # zero 403 de proxy, logo nao houve o que repetir
+                             # pela secao 4.
                              # A SONDA DA 20.16 RODOU NA MESMA LINHA DE COMANDO,
-                             # uma por classe mais o controle: www.gov.br 000,
-                             # www.casasbahia.com.br 000, rodametria.com.br 200
-                             # nas TRES passadas. Mesmo veredito de 09/12 e das
-                             # tres passadas de 10/12, logo pela regra 2 as
-                             # outras linhas das classes NAO se reabrem. O guarda
-                             # de egresso desta nuvem escreveu a causa host por
-                             # host — `connect_rejected, HTTP 403 (this session's
-                             # network settings don't allow this host)` nos dois.
-                             # AMBIENTE NOMEADO, porque a parede e uma por
-                             # ambiente: nuvem do Claude Code.
-                             # A OPEN API DA SHOPEE FOI CHAMADA NESTA PASSADA, e
-                             # ela NAO esteve estavel: `error [10000]: System
-                             # Error` derrubou tentativas isoladas e UMA leitura
-                             # de janela perdeu a PAGINA 1 (40 de 60 lidas). Isso
-                             # NAO e bloqueio de egresso (o host responde), e pela
-                             # secao 4 so viraria bloqueio depois de repetir: as
-                             # leituras que sustentam os numeros desta passada
-                             # fecharam a janela inteira, 3 de 3 paginas, zero
+                             # uma por classe mais o controle, no egresso da
+                             # NUVEM DO CLAUDE CODE (a parede e uma por
+                             # ambiente): www.gov.br 000, www.casasbahia.com.br
+                             # 000 — com o guarda de egresso escrevendo a causa
+                             # host por host, `connect_rejected, HTTP 403 (this
+                             # session's network settings don't allow this
+                             # host)` —, e rodametria.com.br 200 nas TRES
+                             # passadas. Mesmo veredito de 09/12, 10/12 e da
+                             # passada das 10h16Z de hoje, logo pela regra 2 as
+                             # outras linhas dessas classes NAO se reabrem.
+                             # UMA LINHA NOVA NESTA PASSADA: fonts.gstatic.com
+                             # respondeu 404 a raiz — e o HOST respondendo, nao
+                             # a parede, o que confirma daqui a reabertura que a
+                             # 20.16 registra para essa classe desde 07/12.
+                             # A OPEN API DA SHOPEE FOI CHAMADA e ela NAO esteve
+                             # estavel: `error [10000]: System Error` derrubou
+                             # tentativas isoladas e UMA leitura de janela
+                             # perdeu a PAGINA 2 (40 de 60 lidas). Isso NAO e
+                             # bloqueio de egresso (o host responde), e pela
+                             # secao 4 so viraria bloqueio depois de repetir: a
+                             # releitura que sustenta o numero desta passada
+                             # fechou a janela inteira, 3 de 3 paginas, zero
                              # pagina falhada.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br
                          # para a F1, as prefeituras para a camada municipal, as tres etiquetas do
@@ -113,65 +133,74 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  A REMEDICAO PRE-REGISTRADA DA MAIOR CABECA DO NICHO SEM PAGINA MOVEU A SERIE PELA
-  PRIMEIRA VEZ EM 43 DIAS. Quinta medicao da `scooter eletrica` (301 mil buscas/mes,
-  SERP `alvo` desde 27/10, slug `veiculos/scooter-eletrica` reservado): degrau 1
-  `scooter eletrica adulto` com 60 lidas em 3 de 3 paginas, 2 servem, 2 ENTRAM —
-  contra ZERO em 16/11, 20/11 e 23/11. O piso de 3 da 30.2 NAO foi alcancado, entao a
-  pagina nao nasce; a consulta saiu de tres anuncios de distancia para UM. Degrau 2
-  (a consulta crua) segue em zero e segue sendo brinquedo infantil: 55
-  `fora_da_familia`, 5 `sem_qualificador`.
+  A ESCOLHA DE REGUA QUE DECIDE UMA PAGINA DE 301 MIL BUSCAS/MES ANTES DE ELA NASCER.
+  O despacho NORMAL de 11/12 esta FECHADO, nas tres metades do "pronto quando": a
+  familia da `scooter eletrica` ganhou `exige_declaracao_de_forma: [cnh, ciclomotor,
+  72v]` — a opcao (a), exigencia POSITIVA de que o titulo declare um atributo do
+  veiculo SENTADO —, o portao da regua ganhou os dois titulos de hoje como mundo que
+  REPROVA e os mesmos dois como mundo que SERVE sem a trava (a discordancia da 20.8),
+  e a bancada fechou APROVADO.
   31.1 — O VISITANTE NAO VE UM BYTE POR CAUSA DESTA PASSADA, E ISSO VAI DITO: a
-  revisao subiu para 218 e `dados/consultas-de-produto.json` e `publicar: false` no
-  manifest, por decisao escrita. A entrega e de DADO, de CRITERIO e de uma DUVIDA DE
-  REGUA. A causa de nao haver leva nao e escolha de trabalho — a fila de construcao
-  esta vazia, relida no dado nesta passada, e o que a trava sao os gestos da lista
-  ALTA da 34.5 (34.3). Pela 30.9 regra 2 a remedicao so e bloco sozinha quando a ilha
-  nao tem mais nada, "e ai a execucao DIZ isso": a ilha nao tinha, e esta dito.
-  AS DUAS HIPOTESES DO `2` FORAM SEPARADAS POR MEDICAO, E AS DUAS SAO VERDADE, UMA
-  OFERTA CADA: 58251758333 (`Scooter Eletrico 150W Adulto - Dobravel e Suporte 60kg`,
-  R$ 1.632,25) esta na PAGINA 1, POSICAO 18 — dentro da janela de 20 das tres medicoes
-  anteriores — e na MESMA posicao em TRES leituras seguidas, logo o CATALOGO MOVEU e
-  nao e oscilacao de ordenacao; 58218519631 (`Scooter Eletrico 550W para Adultos -
-  Dobravel Suporta ate 150kg`, R$ 1.573,95) so aparece a partir da PAGINA 3, logo e
-  JANELA NOVA do bloco 8 de 07/12 e nao catalogo novo.
-  E AS CAUSAS NAO SE COMPARAM NUMERO A NUMERO COM 20/11 E 23/11: aquelas mediram 20
-  ofertas por degrau e esta mediu 60. Repete o VEREDITO; as contagens sao de
-  instrumentos diferentes (20.8). Por isso o desfecho SAI DA SERIE foi reescrito hoje
-  em cima de OFERTAS e nao de contagem de causa.
-  O ACHADO QUE VALE MAIS QUE O `2`: A REGUA RECUSA A PALAVRA `patinete`, NAO O
-  PATINETE. Os dois que passaram sao dobraveis de 60 kg e 150 kg, com zero venda, e
-  nenhum dos dois escreve `patinete` no titulo — e e so isso que os deixa passar. A
-  trava de 20/11 nasceu para este defeito e conta a PALAVRA. E a frase que decide isto
-  ja estava escrita neste repositorio, na familia da consulta `patinete-eletrico`:
-  "`scooter` NAO entra: ela e o nome que a loja brasileira usa para o proprio
-  patinete" (secao 26). CANIBALIZACAO DE TELA NAO EXISTE HOJE, e foi MEDIDA: as duas
-  chaves da pagina do patinete (60 + 60 lidas) nao devolvem nenhum dos dois. O risco
-  nao e servir o mesmo anuncio em duas paginas — e servir, numa pagina cujo H1 promete
-  scooter, o PRODUTO que a outra pagina define como seu.
-  A ESCOLHA NAO FOI FEITA EM SILENCIO (19.2): despacho NORMAL de 11/12 no topo de
-  dados/despachos.md, com as tres opcoes e o custo medido de cada uma. ZERO regua
-  tocada e ZERO portao novo (31.2 e 34.2).
-  O CRITERIO DA PROXIMA, ESCRITO ANTES DO DADO (1.2-b.4): `nao_antes_de: 2026-12-29`,
-  18 dias — o unico intervalo em que esta ilha mediu catalogo MUDAR, e ele agora tem
-  DOIS casos e nao um (a moto de 29/10 a 16/11, e esta de 23/11 a 11/12). Nao ha
-  motivo medido para encurtar, e encurtar porque "falta so um anuncio" seria o palpite
-  que a 30.9 nasceu para proibir. E o desfecho NASCE passou a exigir DUAS coisas: o
-  piso de 3 E a duvida de regua resolvida por escrito.
-  OS NUMEROS DOS PORTOES (20.13): bancada sem rede 84 portoes, 0 falha, APROVADO.
-  Antes do commit ela acusava DUAS falhas, e as duas eram a mesma causa certa — o
-  manifest nao espelhava o repositorio depois de o dado mudar. `atualizar-manifest.py
-  --conferir` fecha em "manifest em dia, revisao 218, 7 constantes de versao
-  espelhadas". ENSAIO DA 25.3: nada gravado em anuncios-por-consulta.json e NENHUM
-  link de afiliado gerado — a pergunta do dia era de CATALOGO. A regua que julgou e a
-  da ILHA: as funcoes de coletar-por-consulta.py foram chamadas de um script
-  descartavel no scratchpad, porque o `--so` dela so alcanca consulta com
-  `publicar_declarado: true`, sem tocar uma linha das ferramentas.
-  PROXIMO PASSO DESBLOQUEADO: a escolha entre as tres opcoes do despacho NORMAL de
-  11/12. Ela NAO precisa de rede, NAO precisa de gesto do Raphael e decide a pagina de
-  301 mil buscas/mes antes de ela nascer — e e o unico trabalho desta ilha que nao
-  depende de abertura de egresso, de pauta.md nem do Chrome do Raphael. Depois dela, a
-  remedicao de 29/12 conta o degrau 1 pela regua escolhida.
+  revisao 219 publica zero tela, porque o unico arquivo dela e
+  `dados/consultas-de-produto.json`, que e `publicar: false` por decisao escrita, e os
+  outros dois tocados sao ferramentas, que nao entram no manifest. A causa de nao haver
+  leva NAO e escolha de trabalho — a fila de construcao esta vazia, relida no dado
+  nesta passada, e o que a trava sao os gestos da lista ALTA da 34.5 (34.3).
+  A SERIE DA 34.1 ESTA EM DOIS, CONTADA NO REGISTRO.md: esta passada e a das 10h16Z de
+  hoje. A terceira candidata, 10/12 as 19h16Z, NAO conta, porque a entrada dela NOMEIA
+  o que mudou na tela (a ordem de dois cartoes e os links de afiliado recunhados), e a
+  34.1 manda contar a que fechou "sem nada que um visitante veja". A 34.2 nao disparou.
+  AVISO PARA A PROXIMA: se ela fechar sem byte de tela, ela e a TERCEIRA, e a escalada
+  da 34.2 passa a ser devida — um despacho ALTA atualizado em dados/despachos.md, com
+  a contagem e a idade de cada gesto, e o fecho em "travada por gesto humano".
+  A PROPORCAO DA 31.1 NAS DEZ ULTIMAS E 7 EM 10, EXATAMENTE NO PISO: sem tela em tres
+  (hoje, 11/12 10h16Z e 10/12 16h19Z) e com tela em sete. Pela 34.3 o numero vai com a
+  causa: as tres sem tela nomeiam a MESMA causa nao tecnica.
+  A RESERVA DO PASSO 5 SAIU TARDE NESTA PASSADA, e isso esta dito no proprio campo
+  `executando_desde` e no REGISTRO.md. Nenhuma colisao aconteceu, e a ausencia de dano
+  nao conserta a ordem.
+  O NUMERO DA ESCOLHA: janela do degrau 1 relida inteira (60 ofertas, 3 de 3 paginas) e
+  julgada pelas DUAS reguas lado a lado — SERVEM pela NOVA = 0, pela BASE = 2, com
+  58251758333 e 58218519631 saindo em `sem_declaracao_de_forma`. A consulta volta de UM
+  anuncio de distancia do piso de 3 da 30.2 para TRES, e isso e a escolha e nao um
+  efeito colateral: a (a) protege a promessa do H1 e ATRASA a pagina (30.8).
+  AS TRES PALAVRAS SAEM DE TITULOS REAIS dos tres sentados que a ilha serve no ar, e a
+  contagem prova que separam: `cnh` em 2 dos 179 titulos colhidos (os dois sentados),
+  `72v` em 1 (o terceiro), `ciclomotor` em 0 — e as tres em ZERO nos 119 titulos de
+  patinete e bicicleta. `assento` NAO entrou, e e medicao: a chave `scooter eletrica com
+  assento` devolve ZERO scooter sentada e QUATRO patinetes COM assento. `placa` e
+  `selim` ficaram fora por ausencia — lista POSITIVA que aceita palavra nao medida
+  admite o desconhecido.
+  O QUE ESTA PASSADA ACHOU E NAO DECIDIU: com a trava ligada, os DOIS titulos que
+  passam sao o 2o e o 3o cartao de /veiculos/moto-eletrica/, e aquela pagina declara
+  `scooter eletrica` como SINONIMO proprio e serve a palavra no ar (medido as 13h3xZ,
+  com FAQ). Logo a consulta nao tem pagina propria por NENHUMA das duas leituras — com
+  a forma do patinete canibaliza o patinete, com a forma sentada serve os MESMOS
+  anuncios da moto. NAO foi fechada pela 30.4: o desfecho pre-registrado reserva essa
+  decisao a leitura semanal, e reescreve-lo no dia do dado seria criterio dobrado
+  (1.2-b.4). Ficou o PAR CORRIGIDO (a moto, nao o patinete) para a leitura de 16/12.
+  E A CONTAGEM DO `SAI DA SERIE` REINICIA, ENDURECENDO: o zero de hoje e da regua NOVA
+  e os de 20/11 e 23/11 eram da velha; contar os quatro juntos mediria queda onde houve
+  troca de instrumento (20.8). A primeira das "duas medicoes seguidas em zero" e a de
+  29/12. O `nao_antes_de: 2026-12-29` nao foi tocado.
+  O BURACO QUE FICA ABERTO EM VEZ DE ARREDONDADO (20.8): a lista e positiva, entao um
+  `Scooter Eletrico Adulto Dobravel 60kg Sem CNH` passaria. ZERO titulo dessa forma
+  apareceu em cinco medicoes nem nos 179 colhidos, e por isso NAO nasceu trava para ele
+  (31.2 — "pode acontecer" nao basta). Quem medir um escreve o titulo na declaracao.
+  OS NUMEROS DOS PORTOES (20.13): bancada sem rede 84 portoes, 0 falha, APROVADO — o
+  MESMO numero de antes, porque NENHUM portao novo nasceu (31.2 e 34.2). O portao da
+  regua fechou em 104 casos e 281 afirmacoes, 0 falha. A prova da 25.9 em 179 anuncios,
+  8 divergencias, 0 falha, todas no sentido True -> False. ENSAIO DA 25.3: nada gravado
+  em anuncios-por-consulta.json e NENHUM link de afiliado gerado.
+  PROXIMO PASSO DESBLOQUEADO: a fila de construcao segue VAZIA, e os gatilhos que a
+  destravam sem gesto humano continuam de calendario — 14/12 (cadencia de
+  bicicleta-eletrica e moto-eletrica), 15/12 (releitura da loja para os cartoes) e
+  29/12 (a remedicao da scooter, agora pela regua escolhida). Nenhum vence antes de
+  14/12. Logo a proxima passada provavelmente fecha SEM byte de tela, e e ela a
+  TERCEIRA da serie da 34.1: ela faz os cinco passos da 34.2, nesta ordem, e nada alem
+  — rede e sonda, releitura da fila no dado, UM despacho ALTA atualizado, o fecho em
+  "travada por gesto humano" e o sinal ao Raphael. NAO nasce portao, regua, mutacao
+  nem secao de contrato para ela ter o que mostrar.
 ---
 
 # Estado da ilha RODAMETRIA

@@ -5,6 +5,93 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-11 13h34Z–14hxxZ — **A ESCOLHA DE RÉGUA QUE DECIDE UMA PÁGINA DE 301 MIL BUSCAS/MÊS ANTES DE ELA NASCER: A FAMÍLIA DA `scooter elétrica` PASSA A COBRAR A DECLARAÇÃO DA FORMA SENTADA, E A MEDIÇÃO TIROU DUAS DAS QUATRO PALAVRAS QUE O PRÓPRIO DESPACHO SUGERIA**
+
+**31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** A revisão subiu para **219** e ela publica **zero** tela: o único arquivo que mudou no `manifest.json` é `dados/consultas-de-produto.json`, que é **`publicar: false`** por decisão escrita. Os outros dois arquivos tocados são ferramentas, que não entram no manifest. **A entrega é de RÉGUA e de DECISÃO ESCRITA** — a dúvida que a passada das 10h16Z abriu e deixou aberta por não se decidir em silêncio (19.2) está fechada, com a causa, o custo e o buraco que ela não mediu. **A causa de não haver leva não é escolha de trabalho:** a fila de construção segue vazia, relida **no dado** nesta passada e não herdada do cabeçalho (34.2 item 2), e o que a trava são os gestos da lista **ALTA** da 34.5 (34.3).
+
+**A SÉRIE DA 34.1 ESTÁ EM DOIS, E A PRÓXIMA PASSADA SEM TELA É A TERCEIRA — isto vai escrito para ela não precisar recontar.** Lido do mais novo para o mais velho neste arquivo: **esta** passada (sem tela) e a de **11/12 às 10h16Z** (*"o visitante não vê um byte"*). A terceira candidata, **10/12 às 19h16Z**, **não** conta: a entrada dela **nomeia o que mudou na tela** — a ordem de dois cartões de preço idêntico no carrossel do patinete e os links de afiliado recunhados pela recoleta —, e a 34.1 manda contar a execução que fechou *"sem nada que um visitante veja"*, dito pela própria entrada. Logo a série é **2**, a **34.2 não disparou** e esta execução podia trabalhar dentro da ilha. **Mas o aviso é o que importa: se a próxima fechar sem byte de tela, ela é a terceira, e a escalada da 34.2 passa a ser devida** — um despacho ALTA atualizado em `dados/despachos.md`, com a contagem e a idade de cada gesto, e o fecho em *"travada por gesto humano"*.
+
+**A PROPORÇÃO DA 31.1 NAS DEZ ÚLTIMAS É 7 EM 10, EXATAMENTE NO PISO**, contada neste arquivo e não estimada: sem tela em três (hoje, 11/12 10h16Z e 10/12 16h19Z) e com tela em sete (10/12 19h16Z, 13h17Z e 10h16Z; 09/12 19h17Z, 16h17Z, 13h17Z e 10h21Z). Pela **34.3** o número vai com a causa ao lado: as três sem tela nomeiam a **mesma** causa não técnica, e isso é leitura sobre a fábrica, não sobre a escolha de trabalho de quem executa.
+
+### A RESERVA DO PASSO 5 FOI ABERTA TARDE, E ISSO É DEFEITO DE ORDEM DESTA PASSADA — NÃO DA FÁBRICA
+
+O passo 5 da seção 1 manda reservar **antes** do trabalho, e esta execução mediu o catálogo em três chaves, escolheu a régua e tocou três arquivos **antes** de escrever `executando_desde`. A reserva saiu às **13h34Z** (`f5b8f76`), com a hora lida de `date -u` na mesma linha de comando que a grava.
+
+**Nenhuma colisão aconteceu, e a prova foi tirada no minuto da reserva:** o `main` estava **idêntico** ao que esta execução leu no começo (`9ea49e8`), `executando_desde` seguia `null`, e o último commit da ilha era de **10h42Z** — três horas antes. Zero branch `claude/*` com commit fora do `main` e zero PR aberto (passo 1).
+
+**A ausência de dano não conserta a ordem, e é por isso que isto está escrito aqui e no próprio campo do `ESTADO.md`:** se uma segunda execução tivesse chegado às 13h2xZ, ela teria lido `executando_desde: null`, teria concluído pela **1.1** que não havia bloco da Fundação em andamento — *"a reserva é escrita ANTES do trabalho (passo 5), então `executando_desde: null` já significa que não há bloco em andamento"* — e as duas teriam tocado a **mesma régua**. A reserva por commit da seção 1 é o que impede isso, e ela só funciona se for a **primeira** coisa.
+
+### O QUE O DESPACHO PEDIA, E POR QUE A ESCOLHA FOI A (a)
+
+O despacho NORMAL de 11/12 (aberto às 10h2xZ pela quinta remedição da consulta) punha três opções defensáveis na mesa, porque a `recusa_cabeca_de_outra_familia` desta consulta **recusa a PALAVRA `patinete`** e um patinete cujo título não escreve `patinete` passa por ela. Era o caso dos dois únicos anúncios que a régua já aprovou em cinco medições: `Scooter Eletrico 150W Adulto – Estrutura Dobravel e Suporte 60kg` (58251758333) e `Scooter Eletrico 550W para Adultos – Dobravel Suporta ate 150kg` (58218519631) — dobráveis de 60 kg e 150 kg, que é a **forma** do patinete de pé.
+
+**A escolha é a (a): exigência POSITIVA de que o título declare um atributo do veículo SENTADO.** E a frase que decide **já estava neste repositório**, no topo de `ferramentas/teste-relevancia-do-anuncio.py`: *"a exigência desta ilha é POSITIVA e não negativa (…) perdoar por presença de palavra é adivinhar, e o avesso vale igual"*.
+
+- **Por que não a (b)** (recusar a forma declarada — `dobrável` com carga baixa): é **outra lista de palavras**, que o título seguinte dribla por não escrever a palavra. É o **mesmo** defeito que esta cicatriz é, com outro nome — e a trava de 20/11 já é esse defeito uma vez.
+- **Por que não a (c)** (régua como está, veredito humano no dia do piso): deixa o veredito dependendo de alguém lembrar, que é exatamente o que a trava de 20/11 nasceu para não precisar.
+
+### O NÚMERO DA ESCOLHA, MEDIDO E NÃO DEDUZIDO
+
+A janela do degrau 1 foi **relida inteira** e julgada pelas **duas réguas lado a lado**, num script descartável do scratchpad que **importa** as funções da ilha e não copia nenhuma: **`SERVEM pela régua NOVA = 0`, `SERVEM pela régua BASE = 2`**, sobre **60 ofertas em 3 de 3 páginas**, com os dois item id de sempre saindo em `sem_declaracao_de_forma`. A **primeira** tentativa perdeu a página 2 (`ErroDaShopee`) e leu 40; pela seção 4 falha de rede só vira bloqueio depois de repetir, e a segunda fechou a janela inteira sem página falhada. **ENSAIO DA 25.3: nada gravado em `dados/anuncios-por-consulta.json` e NENHUM link de afiliado gerado** — a pergunta do dia era de régua.
+
+**A consulta volta de UM anúncio de distância do piso de 3 da 30.2 para TRÊS, e isso é a escolha e não um efeito colateral.** A (a) protege a promessa do `<h1>` e **atrasa** a página; a 30.8 diz que esse é o lado barato da assimetria.
+
+### AS TRÊS PALAVRAS SAEM DE TÍTULOS REAIS, E A CONTAGEM PROVA QUE SEPARAM
+
+`exige_declaracao_de_forma: [cnh, ciclomotor, 72v]`, cada uma com o título que a paga — e os três são os veículos **sentados** que esta ilha serve **hoje** em `/veiculos/moto-eletrica/`:
+
+| palavra | o título real que a paga | nos 179 títulos colhidos |
+|---|---|---|
+| `cnh` | `Scooter (Bike) Elétrica Foston X15 Max … - SEM CNH` (58215666648) e `Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré` (23598774355) | **2**, e os dois são os sentados |
+| `72v` | `VYRON Moto Elétrica Cross GT600 7500W Pico 72V 30Ah` (58270189618) | **1**, o terceiro sentado |
+| `ciclomotor` | `Ciclomotor Elétrico Dobrável 48V com Acelerador e Cesta` (58212114432), 1 veículo de verdade em 20 ofertas da chave `ciclomotor eletrico`, as outras 19 sendo peça | **0** |
+
+**Nos 59 títulos da página do patinete e nos 60 da bicicleta, as três aparecem ZERO vezes.** `cnh` é a única medida **nos dois sentidos** — presente nos dois sentados e ausente nos 119 —, e é o eixo desta ilha: a F1 pergunta *"precisa de CNH e placa?"*.
+
+**`assento` NÃO ENTROU, E ISSO É MEDIÇÃO E NÃO ESQUECIMENTO.** O despacho a sugeria. A chave `scooter eletrica com assento`, lida hoje, devolve em 20 ofertas **ZERO** scooter sentada e **QUATRO patinetes COM assento** — 46371671703, 58271772143, 58270465799 e 58207244583 —, mais capa e almofada de assento. **Nesta loja o assento é acessório de patinete antes de ser atributo de scooter.** `placa`, `emplacáv` e `selim` ficaram fora por **ausência**: zero ocorrência nos 179 títulos, e **lista POSITIVA que aceita palavra não medida admite o desconhecido**, que é o avesso da assimetria deste portão. **Sobraram duas das quatro palavras que o despacho sugeria, mais uma que ele não sugeria.**
+
+### ONDE A TRAVA DECIDE, E POR QUE ELA É A ÚLTIMA DE TODAS
+
+`declaracao_de_forma` em `julgar()`, **depois** das `RECUSAS` e **depois** da cabeça de outra família. Não é simetria de leitura: posta junto das outras duas exigências positivas, um **acessório** sem a declaração de forma sairia como `sem_declaracao_de_forma` em vez de `acessorio` — e `aplicar-regua-de-relevancia.py --conferir` **reprova** troca de nome de recusa que já existia, porque é assim que a prova da 25.9 mede a diferença certa. Na última posição ela só pode **tirar o que passava**.
+
+**E A PROVA DA 25.9 PASSOU A DESLIGAR AS DUAS TRAVAS DECLARADAS.** Ela desligava só a de 16/11 para ter a régua base; com uma segunda trava declarada, a régua "antiga" dela voltaria a incluir a nova e a ferramenta **deixaria de medir a diferença**. O docstring dela já avisava disso com estas palavras, e agora o aviso tem a linha que ele pedia — mais uma frase dizendo que cada trava declarada que nascer precisa da sua. Medido depois: **179 anúncios, 8 divergências, 0 falha**, todas no sentido `True -> False`.
+
+### O MUNDO QUE REPROVA, E A DISCORDÂNCIA QUE A 20.8 EXIGE
+
+O portão ganhou **os dois títulos de hoje como mundo que REPROVA** (`sem_declaracao_de_forma`) **e os mesmos dois como mundo que SERVE sem a trava** — autoteste em que a régua velha e a nova concordam não mede conserto nenhum. E mais três mundos que o conserto **não pode** quebrar: os dois sentados que a ilha serve no ar têm de **PASSAR** (trava positiva que barra o produto certo não é trava, é a página fechada por outro nome); o `Patinete Elétrico Dobrável 800W … Com Assento` tem de cair por `fora_da_familia`, não pela trava nova; e a `Capa De Assento De Scooter Elétrica` tem de sair como `acessorio`. Fechou em **104 casos e 281 afirmações, 0 falha**.
+
+**`bancada.py`: 84 portões sem rede, 0 falha, APROVADO — o MESMO número de antes**, porque **nenhum portão novo nasceu** (31.2 e 34.2 — *"não nasce portão, régua, mutação, bancada nem seção de contrato para a passada ter o que mostrar"*). O que nasceu foi um parâmetro declarado num portão que já existia, pedido por despacho aberto.
+
+### O QUE ESTA PASSADA ACHOU E NÃO DECIDIU, PORQUE A DECISÃO NÃO É DA FUNDAÇÃO
+
+Com a trava de forma ligada, os **dois** títulos que passam são o **2º e o 3º cartão de `/veiculos/moto-eletrica/`** — conferido nos casos do portão, não suposto. E aquela página **declara `scooter elétrica` como sinônimo próprio e serve a palavra no ar**: medido às 13h3xZ com `?v=<agora>`, ela imprime *"scooters elétricas de adulto à venda hoje"* e uma pergunta de FAQ *"… e scooter elétrica são a mesma coisa?"*, com dois dos três cartões trazendo `Scooter` na cabeça do título.
+
+**Ou seja: a consulta `scooter elétrica` não tem página própria por NENHUMA das duas leituras.** Com a forma do patinete ela canibalizaria `/veiculos/patinete-eletrico/`; com a forma sentada ela serviria os **mesmos anúncios** de `/veiculos/moto-eletrica/`.
+
+**E esta execução não fechou a consulta pela 30.4, de propósito.** O desfecho `VIRA DECISAO DE OUTRA CAMADA`, pré-registrado **antes** do dado, diz com todas as letras que essa decisão *"NÃO é da Fundação"* e que *"só a leitura semanal lê o Search Console"*. Reescrever isso no dia em que o dado chegou seria **critério dobrado para caber no dado que veio** (1.2-b.4). O que ficou escrito foi só o **par corrigido** — a moto, e não o patinete —, em `criterio_da_proxima_remedicao`, para a leitura de **16/12** olhar a página certa. O texto da manhã fica de pé pela 28.4: ele é a leitura que esta linha corrige.
+
+### E A TROCA DE RÉGUA REINICIA A CONTAGEM DO `SAI DA SERIE` — ENDURECENDO, NÃO AFROUXANDO
+
+O desfecho `SAI DA SERIE` pede *"VOLTAR a ZERO que entram nos dois degraus … por DUAS medições seguidas"*. Com a trava declarada, o degrau 1 **já está em ZERO hoje** — e esse zero é da régua **nova**, enquanto os de 20/11 e 23/11 eram da régua que contava a palavra. Contar os quatro na mesma série seria medir queda onde houve **troca de instrumento**, que é a 20.8 ao pé da letra e o erro que a própria entrada das 10h2xZ nomeia sobre as contagens de causa. **Logo a contagem das "duas medições seguidas em zero" reinicia, e a primeira delas é a de 29/12/2026** — o desfecho não pode disparar antes de 29/12 **e** da remedição seguinte a ela. **Sem esta linha, o zero de hoje mais o de 29/12 fechariam `SAI DA SERIE` com uma medição só feita pela régua nova.** O `nao_antes_de: 2026-12-29` não foi tocado.
+
+### O BURACO QUE ESTA ESCOLHA NÃO FECHOU, E ELE VAI ABERTO EM VEZ DE ARREDONDADO (20.8)
+
+A lista é **positiva**, então patinete que declare uma das três palavras passa. Um `Patinete … Scooter … Sem CNH` cairia pela trava da cabeça (escreve `patinete`), mas um **`Scooter Eletrico Adulto Dobravel 60kg Sem CNH` passaria**. **ZERO** título dessa forma apareceu nas cinco medições desta consulta nem nos 179 títulos colhidos — e por isso **não nasceu trava nenhuma para ele**: a 31.2 exige defeito medido e *"pode acontecer"* não basta. Quem medir um desses escreve o título na declaração e a trava nasce com ele ao lado.
+
+### O DESEMBARQUE, E ELE CONFIRMOU A RESSALVA DA 20.9 EM VEZ DE SÓ OBEDECÊ-LA
+
+O push das 13h36Z pôs o `manifest.json` na revisão **219** e o `raw` já a servia. O `/status` ficou em **218** com `ultimo: 13:16:22` — e o veredito saiu do portão da própria ilha (`conferir-no-ar.py`, função pura da 20.9), não da cabeça: **`evento-nao-vencido`**, porque o Sync está **vivo** e a última rodada dele é **anterior** ao commit do manifest. O que a régua manda nesse veredito é **esperar**, e `reacionar não antecipa vencimento` — então **nenhuma rodada de Sync foi desperdiçada**, e os três GETs na home foram só a receita da 20.6 (*roda por visita E quando devido*).
+
+**A revisão 219 entrou às 13:40:46 — cinco minutos e meio ANTES do teto de 13:46:22 que o próprio portão imprimiu.** É a ressalva da 20.9 medida outra vez: o WordPress reagenda evento recorrente a partir do horário **agendado** e não do horário em que ele rodou, então `ultimo` + 30 min é **limite superior** e nunca a hora exata. Portão que imprimisse a hora prevista como certa estaria errado aqui pela segunda vez.
+
+**20.4 e 20.10, lidas e não supostas:** a revisão 219 declara **9 aplicados**, e as **9 linhas de item** dela foram lidas **uma por uma**, todas dizendo `ok` — `9 linhas − 9 aplicados = 0` itens que não disseram `ok`. **`conferir-no-ar.py`: 1.216 afirmações, 0 falha, APROVADO**, com **12 URLs publicadas** no sitemap e as 12 servidas. **A bancada com rede não acusou nada que esta passada tenha mexido**, e era de esperar: nenhuma página mudou.
+
+### A REDE E A SONDA DE PAREDE, ANTES DA RESERVA (20.2 e 20.16), E NÃO HERDADAS DO CAMPO `rede`
+
+`rodametria.com.br` em **200** nas **três** passadas com `?v=<agora>`, zero `000` e zero `403` de proxy, logo não houve o que repetir pela seção 4. A **sonda da 20.16** rodou na mesma linha de comando, uma linha por classe mais o controle, no egresso da **nuvem do Claude Code** (a parede é uma por ambiente): `www.gov.br` **000**, `www.casasbahia.com.br` **000** — com o guarda de egresso escrevendo a causa host por host, `connect_rejected, HTTP 403 (this session's network settings don't allow this host)` — e `rodametria.com.br` **200**. **Mesmo veredito de 09/12, 10/12 e 11/12 de manhã, logo pela regra 2 da 20.16 as outras linhas dessas classes NÃO se reabrem.** E uma linha **nova** nesta passada: `fonts.gstatic.com` respondeu **404** à raiz — é o **host respondendo**, não a parede, o que confirma daqui a reabertura que a 20.16 registra desde 07/12 para essa classe.
+
+**A Open API da loja NÃO esteve estável**, como nas passadas anteriores: `error [10000]: System Error` derrubou tentativas isoladas e uma leitura de janela perdeu a página 2. Isso **não** é bloqueio de egresso (o host responde), e pela seção 4 só viraria bloqueio depois de repetir: as leituras que sustentam os números acima fecharam a janela inteira, 3 de 3 páginas, zero página falhada.
+
 ## 2026-12-11 10h16Z–11hxxZ — **A REMEDIÇÃO PRÉ-REGISTRADA DA MAIOR CABEÇA DO NICHO SEM PÁGINA MOVEU A SÉRIE PELA PRIMEIRA VEZ EM 43 DIAS — E OS DOIS ÚNICOS ANÚNCIOS QUE JÁ PASSARAM PELA RÉGUA DELA SÃO DOBRÁVEIS DE 60 kg E 150 kg, NUMA PÁGINA QUE PROMETERIA SCOOTER**
 
 **31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** A revisão subiu para **218** e ela publica **zero** tela: o único arquivo que mudou é `dados/consultas-de-produto.json`, que é **`publicar: false`** no `manifest.json` por decisão escrita (*"é cheio do vocabulário de bastidor que a 32.4 proíbe na página pública"*). A entrega é de **dado**, de **critério pré-registrado** e de uma **dúvida de régua** que decide uma página antes de ela nascer. **A causa de não haver leva não é escolha de trabalho:** a fila de construção está vazia, relida no dado nesta passada, e o que a trava são os gestos da lista ALTA da 34.5 (34.3).
