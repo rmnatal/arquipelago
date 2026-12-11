@@ -345,7 +345,8 @@ def _contem(texto_normalizado, termo):
 
 
 def julgar(titulo, exige_todas, exige_alguma=(), recusas_desligadas=(),
-           substantivo=None, cabeca_de_outra_familia=()):
+           substantivo=None, cabeca_de_outra_familia=(),
+           declaracao_de_forma=()):
     """Devolve (serve, recusado_por, exigencia_que_faltou, exigencias_atendidas).
 
     `recusas_desligadas` existe para a consulta cujo produto E o que outra
@@ -381,6 +382,69 @@ def julgar(titulo, exige_todas, exige_alguma=(), recusas_desligadas=(),
     chamam de bike eletrica e de e-bike"* (`bike` e sinonimo ali). Lista global
     barraria o anuncio 58215666648, *"Scooter (Bike) Eletrica Foston X15 Max
     ... Moto Eletrica Adulto"*, que e o produto certo da pagina da moto.
+
+    `declaracao_de_forma` E A TRAVA DE 11/12/2026, e ela e a OPCAO (a) do
+    despacho NORMAL daquele dia: a exigencia POSITIVA de que o titulo declare um
+    atributo do veiculo SENTADO. Ela tambem e DECLARADA na consulta, pelo mesmo
+    motivo das outras duas.
+
+    O QUE ELA CONSERTA, e e a `recusa_cabeca_de_outra_familia` com a palavra
+    faltando: aquela trava recusa a PALAVRA `patinete`, e um patinete cujo titulo
+    NAO escreve `patinete` passa por ela. Medido em 11/12/2026 na quinta medicao
+    da `scooter eletrica`: os dois unicos anuncios que a regua ja aprovou em
+    cinco medicoes sao `Scooter Eletrico 150W Adulto - Estrutura Dobravel e
+    Suporte 60kg` (58251758333) e `Scooter Eletrico 550W para Adultos - Dobravel
+    Suporta ate 150kg` (58218519631) — dobraveis de 60 kg e 150 kg, que e a
+    FORMA do patinete de pe, numa pagina cujo H1 prometeria a scooter sentada que
+    a SERP mostra (loja.shineray, motochefebrasil, ecomotorsbrasil).
+
+    POR QUE POSITIVA E NAO NEGATIVA, e a razao nao e nova: e a mesma frase que o
+    topo deste arquivo ja escreve sobre o qualificador `adulto` — *"a exigencia
+    desta ilha e POSITIVA e nao negativa (...) perdoar por presenca de palavra e
+    adivinhar, e o avesso vale igual"*. A opcao (b) do despacho era recusar a
+    FORMA declarada (`dobravel` com carga baixa), e ela e uma lista de palavras
+    que o titulo seguinte dribla por nao escrever a palavra — o MESMO defeito que
+    esta trava existe para fechar, com outra palavra.
+
+    AS TRES DECLARACOES DA LISTA, e cada uma tem o titulo REAL que a paga, dos
+    tres veiculos SENTADOS que esta ilha serve hoje em `/veiculos/moto-eletrica/`:
+      · `cnh`        — `Scooter (Bike) Eletrica Foston X15 Max ... - SEM CNH`
+                       (58215666648) e `Scooter Moto Eletrica 1000w Adulto Sem Cnh
+                       Bluetooth Re` (23598774355). E o eixo desta ilha (a F1
+                       pergunta "precisa de CNH e placa?"), e e a palavra que o
+                       patinete nao tem motivo de escrever.
+      · `ciclomotor` — a categoria legal do veiculo sentado, e a propria pagina
+                       da moto declara que *"na loja ela aparece como moto, como
+                       scooter e como ciclomotor eletrico"*. Medida em 11/12 na
+                       chave `ciclomotor eletrico`: 1 veiculo de verdade
+                       (`Ciclomotor Eletrico Dobravel 48V com Acelerador e Cesta`,
+                       58212114432) em 20 ofertas, as outras 19 sendo peca.
+      · `72v`        — `VYRON Moto Eletrica Cross GT600 7500W Pico 72V 30Ah`
+                       (58270189618). Patinete desta loja e 36V ou 48V.
+
+    E A CONTAGEM QUE PROVA QUE AS TRES SEPARAM, sobre os 179 titulos ja colhidos
+    em `dados/anuncios-por-consulta.json` (11/12/2026): `cnh` aparece em 2, e os
+    DOIS sao os veiculos sentados da pagina da moto; `72v` em 1, o terceiro
+    sentado; `ciclomotor` em ZERO. Nos 59 titulos da pagina do patinete e nos 60
+    da bicicleta, as tres aparecem ZERO vezes.
+
+    `assento` NAO ESTA NA LISTA, E ISSO E MEDICAO E NAO ESQUECIMENTO. O despacho
+    a sugeria; a chave `scooter eletrica com assento`, lida em 11/12/2026, devolve
+    em 20 ofertas ZERO scooter sentada e QUATRO patinetes COM assento — `Patinete
+    Eletrico M4 800 W - Patinete Bolin M4 Com Assento` (46371671703), `Com Assento
+    Suspensao Dupla 800W Trailforge-T1 Patinete Eletrico` (58271772143) e os dois
+    `Patinete Eletrico Dobravel 800W 48V 10Ah Com Assento` (58270465799 e
+    58207244583) —, mais capa e almofada de assento. Nesta loja o assento e
+    ACESSORIO de patinete antes de ser atributo de scooter. `placa`, `emplacav` e
+    `selim` tambem ficaram fora, por ausencia: ZERO ocorrencia nos 179 titulos
+    colhidos, e lista POSITIVA que aceita palavra nao medida admite o
+    desconhecido, que e o avesso da assimetria deste portao.
+
+    O CUSTO DELA VAI DITO, porque e o lado caro da escolha (30.8): com esta trava
+    o degrau 1 da `scooter eletrica` cai de 2 que entram para ZERO em 11/12/2026,
+    e a consulta fica MAIS LONGE do piso de 3 da 30.2, nao mais perto. O caminho
+    de compra que sobra para ela e o Mercado Livre, onde a 25.6 exige clique
+    humano — que e o desfecho `SAI DA SERIE` ja pre-registrado nela.
 
     ELA E A ULTIMA A DECIDIR, DEPOIS DAS `RECUSAS`, de proposito: assim ela so
     pode tirar o que passava, nunca TROCAR o nome de uma recusa que ja existia —
@@ -426,10 +490,26 @@ def julgar(titulo, exige_todas, exige_alguma=(), recusas_desligadas=(),
         if 0 <= onde < onde_o_produto:
             return (False, 'outra_familia_na_cabeca', palavra, atendidas)
 
+    # A EXIGENCIA POSITIVA DE FORMA — ver o docstring. Ela e a ULTIMA de todas,
+    # pelo mesmo motivo que a trava da cabeca e a penultima: assim ela so pode
+    # TIRAR o que passava, e nunca trocar o NOME de uma recusa que ja existia —
+    # que e exatamente o que `aplicar-regua-de-relevancia.py --conferir` REPROVA.
+    # Ela NAO esta junto das outras duas exigencias positivas por isso, e nao por
+    # simetria de leitura: ali, um acessorio sem a declaracao de forma sairia
+    # como `sem_declaracao_de_forma` em vez de `acessorio`, e a prova da 25.9
+    # mediria a diferenca errada.
+    if declaracao_de_forma:
+        achou = next((p for p in declaracao_de_forma if _contem(t, p)), None)
+        if not achou:
+            return (False, 'sem_declaracao_de_forma',
+                    ' ou '.join(declaracao_de_forma), atendidas)
+        atendidas.append(achou)
+
     return (True, None, None, atendidas)
 
 
-def julgar_declaracao(titulo, familia, sem_cabeca_de_outra_familia=False):
+def julgar_declaracao(titulo, familia, sem_cabeca_de_outra_familia=False,
+                      sem_declaracao_de_forma=False):
     """`julgar` lendo a DECLARACAO da consulta, e ela e a unica traducao dela.
 
     POR QUE ELA EXISTE, E E A 20.7 AO PE DA LETRA: ate 16/11/2026 a traducao de
@@ -442,6 +522,13 @@ def julgar_declaracao(titulo, familia, sem_cabeca_de_outra_familia=False):
 
     `sem_cabeca_de_outra_familia=True` devolve o veredito da REGUA ANTIGA, sem
     nenhuma copia do codigo antigo: e com ele que a prova da 25.9 e feita.
+
+    `sem_declaracao_de_forma=True` faz o mesmo pela trava de 11/12/2026, e os
+    dois ANDAM JUNTOS na prova da 25.9: `aplicar-regua-de-relevancia.py` desliga
+    as duas para ter a regua base. Cada trava declarada que nascer daqui para
+    frente precisa da sua linha aqui, senao a ferramenta da prova deixa de medir
+    a diferenca em vez de medir a diferenca errada — e o docstring dela ja avisa
+    disso com estas palavras.
     """
     return julgar(
         titulo,
@@ -451,7 +538,10 @@ def julgar_declaracao(titulo, familia, sem_cabeca_de_outra_familia=False):
         substantivo=familia.get('substantivo'),
         cabeca_de_outra_familia=(
             () if sem_cabeca_de_outra_familia
-            else tuple(familia.get('recusa_cabeca_de_outra_familia') or ())))
+            else tuple(familia.get('recusa_cabeca_de_outra_familia') or ())),
+        declaracao_de_forma=(
+            () if sem_declaracao_de_forma
+            else tuple(familia.get('exige_declaracao_de_forma') or ())))
 
 
 # ---------------------------------------------------------------------------
@@ -876,12 +966,64 @@ MOTO = dict(exige_todas=('moto', 'eletric'), exige_alguma=QUALIFICADOR_ADULTO,
 # AS TRES FAMILIAS COM A LISTA DE CABECA DE 16/11/2026, para o autoteste
 # exercer a trava nova. A lista de verdade mora no `consultas-de-produto.json`;
 # aqui ela e repetida so para o caso de teste, como as outras tres acima.
+# A FAMILIA DA `scooter eletrica`, QUE AINDA NAO TEM PAGINA, COM E SEM A TRAVA
+# DE 11/12/2026. A declaracao de verdade mora no `consultas-de-produto.json`;
+# aqui ela e repetida so para o caso de teste, como as outras.
+SCOOTER = dict(exige_todas=('scooter', 'eletric'), exige_alguma=QUALIFICADOR_ADULTO,
+               substantivo='scooter',
+               recusa_cabeca_de_outra_familia=('bicicleta', 'patinete'))
+SCOOTER_COM_FORMA = dict(SCOOTER,
+                         exige_declaracao_de_forma=('cnh', 'ciclomotor', '72v'))
+
 MOTO_COM_CABECA = dict(MOTO, recusa_cabeca_de_outra_familia=('bicicleta', 'patinete'))
 BICICLETA_COM_CABECA = dict(BICICLETA, recusa_cabeca_de_outra_familia=('patinete', 'moto'))
 PATINETE_COM_CABECA = dict(PATINETE, recusa_cabeca_de_outra_familia=('bicicleta', 'moto'))
 
 CASOS = (
     # (titulo, familia, serve_esperado, recusa_esperada)
+    # ---- A EXIGENCIA POSITIVA DE FORMA (opcao (a) do despacho de 11/12/2026)
+    # OS DOIS TITULOS REAIS QUE PAGARAM A TRAVA, colhidos em 11/12/2026 na chave
+    # `scooter eletrica adulto` (60 ofertas, 3 de 3 paginas): os UNICOS dois que
+    # a regua aprovou em CINCO medicoes desta consulta, e os dois sao dobraveis
+    # de 60 kg e 150 kg — a forma do patinete de pe.
+    ('Scooter Elétrico 150W Adulto – Estrutura Dobrável e Suporte 60kg',
+     SCOOTER_COM_FORMA, False, 'sem_declaracao_de_forma'),
+    ('Scooter Elétrico 550W para Adultos – Dobrável Suporta até 150kg Bateria Potente',
+     SCOOTER_COM_FORMA, False, 'sem_declaracao_de_forma'),
+    # E A METADE QUE FAZ O AUTOTESTE MEDIR CONSERTO (20.8): sem a trava, os
+    # MESMOS dois SERVEM. Autoteste em que a regua velha e a nova concordam nao
+    # mede nada — e eram justamente estes dois que a passada de 11/12 contou
+    # como `2 que entram`.
+    ('Scooter Elétrico 150W Adulto – Estrutura Dobrável e Suporte 60kg',
+     SCOOTER, True, None),
+    ('Scooter Elétrico 550W para Adultos – Dobrável Suporta até 150kg Bateria Potente',
+     SCOOTER, True, None),
+    # O MUNDO QUE TEM DE PASSAR, e os dois titulos sao REAIS e estao NO AR hoje:
+    # sao o 2o e o 3o cartao de `/veiculos/moto-eletrica/`, os dois veiculos
+    # SENTADOS que esta ilha serve. Trava positiva que nao deixa passar o produto
+    # certo nao e trava, e sim a pagina fechada por outro nome.
+    ('Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elétrica '
+     'Adulto Bateria Litio Painel Led - SEM CNH',
+     SCOOTER_COM_FORMA, True, None),
+    ('Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré',
+     SCOOTER_COM_FORMA, True, None),
+    # E O PATINETE COM ASSENTO, QUE E A RAZAO DE `assento` NAO ESTAR NA LISTA:
+    # titulo real da chave `scooter eletrica com assento`, lida em 11/12/2026.
+    # Ele cai pela trava da CABECA (ele escreve `patinete`), e e o par que mostra
+    # que a trava nova nao rouba recusa de quem ja caia.
+    ('Patinete Elétrico Dobrável 800W 48V 10Ah Com Assento, Amortecimento Duplo, '
+     'Velocidade 50km/h',
+     SCOOTER_COM_FORMA, False, 'fora_da_familia'),
+    # A TRAVA NOVA E A ULTIMA DE TODAS, e este e o mundo que o prova: acessorio
+    # SEM declaracao de forma continua saindo como `acessorio`, e nao como
+    # `sem_declaracao_de_forma`. Titulo real da mesma chave, 11/12/2026.
+    ('Capa De Assento De Scooter Elétrica De 1/2 Unidades-Almofada De Proteção À '
+     'Prova D\'água-Para Adultos',
+     SCOOTER_COM_FORMA, False, 'acessorio'),
+    # E ELA E POR CONSULTA E NUNCA GLOBAL: o mesmo titulo que a scooter recusa
+    # por falta de forma SERVE na pagina do patinete, que e de quem ele e.
+    ('Patinete Elétrico Adulto Dobrável 30km/h Original Premium',
+     PATINETE_COM_CABECA, True, None),
     # ---- A TRAVA DA CABECA DE OUTRA FAMILIA (item 2 do despacho de 16/11/2026)
     # O TITULO REAL, 1o cartao de `/veiculos/moto-eletrica/` em 16/11/2026: a
     # cabeca diz "Bicicleta Bike" e a descricao do anuncio lista "Pedais para

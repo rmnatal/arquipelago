@@ -16,10 +16,11 @@ conserto, e nunca mais — e a regua seguinte muda sem ninguem refazer a conta.
 
 E ELA NAO GUARDA COPIA DA REGUA ANTIGA, que seria a maneira obvia e errada de
 fazer isto (duas declaracoes do mesmo fato comecam iguais e so uma sobe, 20.7).
-A trava nova de 16/11/2026 e DECLARADA na consulta
-(`recusa_cabeca_de_outra_familia`), entao a regua antiga e a MESMA FUNCAO com a
-declaracao vazia — `rel.julgar_declaracao(titulo, familia,
-sem_cabeca_de_outra_familia=True)`. No dia em que a trava mudar de forma, esta
+As travas novas sao DECLARADAS na consulta
+(`recusa_cabeca_de_outra_familia`, de 16/11/2026, e `exige_declaracao_de_forma`,
+de 11/12/2026), entao a regua antiga e a MESMA FUNCAO com as declaracoes vazias —
+`rel.julgar_declaracao(titulo, familia, sem_cabeca_de_outra_familia=True,
+sem_declaracao_de_forma=True)`. No dia em que uma trava mudar de forma, esta
 ferramenta deixa de medir a diferenca em vez de medir a diferenca errada.
 
 O QUE ELA GRAVA: `serve`, `recusado_por`, `exigencia_que_faltou` e
@@ -103,8 +104,14 @@ def comparar(banco, decl):
             continue
         f = c['familia']
         for a in bloco['anuncios']:
+            # A REGUA BASE E A QUE TEM AS DUAS TRAVAS DECLARADAS DESLIGADAS, e
+            # a segunda entrou em 11/12/2026 (`exige_declaracao_de_forma`). Quem
+            # acrescentar trava declarada e nao a desligar aqui faz esta prova
+            # deixar de medir a diferenca, em vez de medir a diferenca errada —
+            # o docstring do topo ja avisa disso.
             antigo = rel.julgar_declaracao(a['titulo'], f,
-                                           sem_cabeca_de_outra_familia=True)
+                                           sem_cabeca_de_outra_familia=True,
+                                           sem_declaracao_de_forma=True)
             novo = rel.julgar_declaracao(a['titulo'], f)
             reg = {
                 'consulta': bloco['id'],
