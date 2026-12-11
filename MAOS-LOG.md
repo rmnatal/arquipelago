@@ -13410,3 +13410,23 @@ bloco de fila executado, nenhum Sync acionado, nada publicado, nenhum `publicar:
 verificado, nenhuma conta criada, nenhum force push. Nenhum arquivo fora do que a instrucao nomeou, com
 a excecao obrigatoria deste `MAOS-LOG.md` — e as secoes de disparos anteriores estao intactas: so
 acrescentei no fim.
+
+### O hash e a contagem, conferidos no remoto e relendo o arquivo DEPOIS de gravar (27.1 e 27.3)
+
+O unico commit deste disparo, que leva so este `MAOS-LOG.md`, confirmado em `origin/main` por
+`git fetch origin main && git log -1 origin/main`:
+
+```
+02ef516cafd09cb2e61a92de078285fea1e1c814
+MAOS-LOG 11/12: ronda tecnica da rodametria PARADA no portao da bancada na gravacao 1 de 6, mutacoes-banco.py REPROVADO em 2 casos, nada do trabalho foi ao main
+```
+
+```
+ MAOS-LOG.md | 141 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 141 insertions(+)
+```
+
+Contagem relida do arquivo em disco, nao de memoria (`wc -l` e `grep -c "^## 2026-12-11"`): **13.412
+linhas** no total e **1** titulo de secao datado 2026-12-11 — este. `git status --porcelain` vazio: zero
+arquivo de ilha modificado. `git push origin HEAD:main` aceito de primeira, sem rebase e sem force:
+`87724af..02ef516  HEAD -> main`. Este paragrafo entra no commit seguinte, como a secao 27.1 permite.
