@@ -5,6 +5,69 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-11 10h16Z–11hxxZ — **A REMEDIÇÃO PRÉ-REGISTRADA DA MAIOR CABEÇA DO NICHO SEM PÁGINA MOVEU A SÉRIE PELA PRIMEIRA VEZ EM 43 DIAS — E OS DOIS ÚNICOS ANÚNCIOS QUE JÁ PASSARAM PELA RÉGUA DELA SÃO DOBRÁVEIS DE 60 kg E 150 kg, NUMA PÁGINA QUE PROMETERIA SCOOTER**
+
+**31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** A revisão subiu para **218** e ela publica **zero** tela: o único arquivo que mudou é `dados/consultas-de-produto.json`, que é **`publicar: false`** no `manifest.json` por decisão escrita (*"é cheio do vocabulário de bastidor que a 32.4 proíbe na página pública"*). A entrega é de **dado**, de **critério pré-registrado** e de uma **dúvida de régua** que decide uma página antes de ela nascer. **A causa de não haver leva não é escolha de trabalho:** a fila de construção está vazia, relida no dado nesta passada, e o que a trava são os gestos da lista ALTA da 34.5 (34.3).
+
+**A REDE, ANTES DA RESERVA (20.2, e não herdada do campo `rede`):** `rodametria.com.br` em **200** nas três passadas com `?v=<agora>`, zero `000` e zero `403` de proxy, logo não houve o que repetir pela seção 4. Reserva por commit às **10h16Z** (`45c0293`), com a hora lida de `date -u` na mesma linha de comando que a grava: `executando_desde` estava `null`, e pela **1.1** campo nulo já significa que não há bloco da Fundação em andamento, então não havia reserva vencida para o git desempatar nem reserva órfã a limpar (1.2-b.5). Zero branch `claude/*` com commit fora do `main` e zero PR aberto (passo 1) — a `claude/dreamy-mccarthy-w8999y` existe e está **idêntica** ao `main`. Clone **raso** (`.git/shallow`), e por isso **nenhuma contagem de história foi feita aqui**: a conta da 31.1 sai deste arquivo, nunca do `git log` (1.1).
+
+**A SONDA DA 20.16, REGRA 1 — SONDA E NÃO REMEDIÇÃO:** uma linha por classe mais o controle verde, na mesma linha de comando e nas mesmas três passadas: `www.gov.br` **000**, `www.casasbahia.com.br` **000**, `rodametria.com.br` **200**. Mesmo veredito de 09/12 e das três passadas de 10/12, logo pela regra 2 as outras linhas das classes **não se reabrem**. O guarda de egresso desta nuvem escreveu a causa host por host — `connect_rejected, HTTP 403 (this session's network settings don't allow this host)` nos dois. **Ambiente nomeado, porque a parede é uma por ambiente:** nuvem do Claude Code.
+
+**A FILA RELIDA NO DADO (34.2 item 2), E A SÉRIE DA 34.1 ERA ZERO AO ENTRAR.** A passada de 10/12 às 19h16Z declarou que o visitante veria *"quase nada"* mas nomeia o que mudou na tela (ordem de dois cartões e links recunhados), e as três anteriores de 10/12 entregaram. A fila de construção segue **vazia**: as duas caudas `nao-medida` esperam o Chrome do Raphael (30.8), `moto eletrica 1000w`, `melhor patinete eletrico` e `patinete eletrico adulto` estão `tomada` com veredito final, `bike eletrica` e `motos eletricas para adultos` são sinônimo pela 30.4 com âncora já servida, e o bloco 5 depende de `pauta.md`, que a rotina *Pauta das ilhas* nunca gravou em 91 dias. **O que mudou hoje em relação a ontem é uma linha só, e ela é a razão desta passada existir:** `scooter eletrica` tinha `nao_antes_de: 2026-12-11` pré-registrado em 23/11, e **hoje é 11/12**. Pela segunda metade da **30.9** a remedição não é bloco sozinha — ela pega carona —, e *"só vira bloco sozinha quando a ilha não tiver mais nada, e aí a execução DIZ isso"*. **A ilha não tinha mais nada, e está dito.**
+
+### O NÚMERO, PRIMEIRO: A SÉRIE MOVEU, E É A PRIMEIRA VEZ EM CINCO MEDIÇÕES
+
+Quinta medição da série — **29/10, 16/11, 20/11, 23/11, 11/12** — da consulta `scooter elétrica`, **301 mil buscas/mês**, a maior cabeça do nicho **sem página**, com veredito de SERP `alvo` visto pelo Raphael em 27/10 e slug reservado (`veiculos/scooter-eletrica`) desde o bloco 5b. O único degrau que lhe faltava era o **comercial** da 30.2.
+
+| degrau | chave | páginas | lidas | servem | **entram** | piso de 3 |
+|---|---|---|---|---|---|---|
+| 1 | `scooter eletrica adulto` | 3 de 3, zero falhada | 60 | 2 | **2** | NÃO |
+| 2 | `scooter eletrica` (crua) | 3 de 3, zero falhada | 60 | 0 | 0 | NÃO |
+
+**Contra ZERO nos dois degraus em 16/11, 20/11 e 23/11.** O degrau 2 não mudou de natureza: 55 `fora_da_familia` que seguem sendo **brinquedo infantil** (moto elétrica infantil 6V, quadriciclo 6V, triciclo, carrinho esportivo) e 5 `sem_qualificador` (película de painel, capa de assento). **A consulta deixou de estar a três anúncios do piso e passou a estar a UM.**
+
+### AS DUAS HIPÓTESES DO `2` FORAM SEPARADAS POR MEDIÇÃO, E AS DUAS SÃO VERDADE — UMA OFERTA CADA
+
+Esta é a metade da passada que não é número, é método: *"o catálogo moveu"* e *"a janela do instrumento cresceu"* explicariam as duas o mesmo `2`, e elas decidem coisas opostas sobre a próxima data.
+
+| oferta | onde aparece | o que prova |
+|---|---|---|
+| `58251758333` — *Scooter Elétrico 150W Adulto – Estrutura Dobrável e Suporte 60kg*, SJCD_SC, R$ 1.632,25 | **página 1, posição 18**, e na **mesma posição em três leituras seguidas** da página 1 | **o catálogo MOVEU**: está dentro da janela de 20 que as três medições anteriores usaram, e posição estável em três leituras não é oscilação de ordenação da loja |
+| `58218519631` — *Scooter Elétrico 550W para Adultos – Dobrável Suporta até 150kg Bateria Potente*, Lheva, R$ 1.573,95 | só a partir da **página 3** (posição 25 e 45 da janela, em duas leituras) | **é janela nova, não catálogo novo**: o bloco 8 de 07/12 fixou a janela em 3 páginas, e antes dele esta oferta era invisível para esta ilha |
+
+**E DAÍ SAI UMA LINHA QUE A PRÓXIMA PASSADA PRECISA, SENÃO ELA MEDE CRESCIMENTO ONDE HOUVE TROCA DE RÉGUA (20.8):** as contagens de causa de hoje — 29 `fora_da_familia`, 25 `outra_familia_na_cabeca`, 3 `outro_veiculo`, 1 `acessorio` no degrau 1 — **não se comparam número a número** com as de 20/11 e 23/11 (13/5/2 e 19/1). Aquelas foram medidas sobre **20 ofertas por degrau** e estas sobre **60**. O que repete é o **veredito**; as contagens são de instrumentos diferentes. A identidade de causas que pagou a 30.9 em 23/11 **não é mais mensurável nessa forma**, e é por isso que o desfecho `SAI DA SÉRIE` foi reescrito hoje em cima de **ofertas**, não de contagem de causa.
+
+**NENHUM DOS TRÊS DESFECHOS PRÉ-REGISTRADOS DISPAROU, e isso é o critério funcionando e não falhando:** `NASCE` pede **3** que entram e há 2; `SAI DA SÉRIE` pedia **ZERO** nos dois degraus com as **mesmas** causas pela terceira vez seguida, e não houve zero; `VIRA DECISÃO DE OUTRA CAMADA` pede impressão com a palavra `scooter` em `/veiculos/patinete-eletrico/`, e as 16 impressões da janela de 01 a 07/12 saíram **todas** de `/peso-maximo-patinete-eletrico/`, com as outras 11 URLs em zero.
+
+### O ACHADO QUE VALE MAIS QUE O `2`: A RÉGUA RECUSA A PALAVRA `patinete`, E NÃO O PATINETE
+
+**Os dois anúncios que passaram são dobráveis, com suporte de 60 kg e 150 kg.** Nenhum dos dois escreve `patinete` no título — e é só isso que a trava os deixa passar. A trava `recusa_cabeca_de_outra_familia: [bicicleta, patinete]` nasceu em **20/11** exatamente para este defeito: em 16/11 o degrau 1 contou **cinco** que serviam, e foi *um humano lendo os títulos* quem viu que as cinco eram patinete. Em 20/11 e 23/11 ela recusou as cinco sozinha, e a passada de 23/11 celebrou com razão que *"a procedência mudou de um humano leu os títulos para a régua contou"*. **O que hoje mostra é que ela conta a palavra.**
+
+**E a frase que decide isto já estava escrita nesta ilha, no mesmo arquivo, na família da consulta `patinete-eletrico`:** *"`scooter` NÃO entra: ela é o nome que a loja brasileira usa para o próprio patinete"*. É a **26** ao pé da letra — o fabricante batiza pela posição de prateleira, e ler a função do nome é chute. **A SERP desta consulta pede o produto sentado:** os ocupantes vistos em 27/10 são `loja.shineray`, `motochefebrasil`, `ecomotorsbrasil`, `wattsmobilidade`, `casasbahia`, `mercadolivre`, `youtube` e `olx`.
+
+**O QUE A MEDIÇÃO FECHOU HOJE, para ninguém regastar passada:**
+
+- **Canibalização de tela NÃO existe hoje, e foi medida e não deduzida.** As duas chaves da página do patinete (`patinete eletrico adulto` e `patinete eletrico`, **60 + 60 ofertas lidas**) **não devolvem nenhum dos dois**, e a família daquela página exige a palavra `patinete`, que nenhum dos dois títulos tem. **O risco não é servir o mesmo anúncio em duas páginas: é servir, numa página cujo H1 promete scooter, o PRODUTO que a outra página define como seu.**
+- **Os dois estão no catálogo de afiliado**, lidos pela rota por `item id`, e os dois têm **`vendas: 0` e `nota: 0`** — anúncio novo, sem histórico.
+
+**E A ESCOLHA NÃO FOI FEITA EM SILÊNCIO (19.2):** é **despacho NORMAL** de 11/12 no topo de `dados/despachos.md`, com as três opções defensáveis e o custo medido de cada uma — **(a)** exigir atributo de scooter sentada, que **zera** o degrau 1 hoje e afasta a página; **(b)** recusar a forma do dobrável quando ela está declarada no título, que recusa os dois pela declaração do próprio anúncio mas é atributo de nível 6; **(c)** deixar a régua e devolver o veredito ao humano no dia do piso, que é o que a trava de 20/11 existia para não precisar. **Zero régua tocada e zero portão novo nesta passada (31.2 e 34.2):** a dúvida nasceu de medição, e escrever régua porque a passada precisava mostrar algo é exatamente o que a 34.2 proíbe.
+
+### O CRITÉRIO DA PRÓXIMA, ESCRITO ANTES DO DADO (1.2-b.4), E A DATA SAI DA SÉRIE (30.9)
+
+**`nao_antes_de: 2026-12-29`** — 11/12 + **18 dias**. Os 18 dias seguem sendo o único intervalo em que esta ilha mediu catálogo **mudar**, e agora ele tem **DOIS casos e não um**: a `moto eletrica` de 29/10 a 16/11, e esta consulta de 23/11 a 11/12. A regra 1 da 30.9 (*nunca menor que o anterior*) **não obriga a alongar** aqui, porque ela só alonga enquanto veredito **e** causas repetem, e hoje não repetiram; **e também não há motivo medido para encurtar** — encurtar porque *"falta só um anúncio"* seria o palpite que a 30.9 nasceu para proibir, com o sinal invertido. **Não se sabe em que dia dos 18 a oferta apareceu:** o que está medido é *dentro de 18 dias*, nos dois casos.
+
+E o desfecho **NASCE** passou a exigir **duas** coisas e não uma: o piso de 3 **e** a dúvida de régua resolvida por escrito. Com os anúncios de hoje, alcançar o piso publicaria patinete numa página que promete scooter — a **30.4** construída de propósito.
+
+### OS NÚMEROS DOS PORTÕES (20.13)
+
+Bancada **sem rede: 84 portões, 0 falha, APROVADO**. Antes do commit ela acusava **duas** falhas, e as duas eram a **mesma** causa e a causa certa: `atualizar-manifest.py --conferir` e `teste-datas-de-codigo.py` apontando que o `manifest.json` não espelhava o repositório depois de o dado mudar. Com a revisão em **218** e o `atualizado_em` no dia do commit, as duas ficaram verdes — e o `--conferir` fecha com *"manifest em dia, revisão 218, 7 constantes de versão espelhadas"*. **Zero portão novo.**
+
+**A API DA LOJA NÃO ESTEVE ESTÁVEL, e isso vai dito porque decide o que se pode afirmar:** `error [10000]: System Error` derrubou tentativas isoladas ao longo da passada, e **uma** leitura de janela perdeu a **página 1** (40 lidas de 60, `paginas_que_falharam: [1]`). Pela seção 4 isso só vira bloqueio depois de repetir, e não virou: **as leituras que sustentam os números acima fecharam a janela inteira, 3 de 3 páginas, zero página falhada**. A recusa de janela incompleta que a passada de 10/12 escreveu no `--gravar` não foi exercida aqui porque **nada foi gravado no banco** — e teria sido útil se fosse.
+
+**ENSAIO DA 25.3:** nada foi gravado em `dados/anuncios-por-consulta.json` e **nenhum link de afiliado foi gerado** — a pergunta do dia era de **catálogo**, e catálogo se lê no título. **A régua que julgou é a da ILHA:** as funções de `coletar-por-consulta.py` foram chamadas de um script descartável no scratchpad, porque o `--so` dela só alcança consulta com `publicar_declarado: true`, **sem tocar uma linha das ferramentas**.
+
+**PRÓXIMO PASSO DESBLOQUEADO:** a escolha entre as três opções do despacho NORMAL de 11/12 — ela **não** precisa de rede, não precisa de gesto do Raphael e decide a página de 301 mil buscas/mês antes de ela nascer. É o único trabalho desta ilha hoje que não depende de abertura de egresso, de `pauta.md` nem do Chrome do Raphael. Depois dela, a remedição de **29/12** conta o degrau 1 pela régua escolhida. **O que continua travado é a lista ALTA da 34.5, e nada nesta passada a moveu.**
+
 ## 2026-12-10 19h16Z–19h4xZ — **A MEDIÇÃO QUE DECIDE QUAL FICHA DA QUARENTENA VALE O CLIQUE JÁ ACONTECIA E MORRIA NO `print`: O COLETOR GUARDAVA QUANTOS APOSENTADOS A LOJA DEVOLVEU E NUNCA QUAIS — E, NO MEIO DO CONSERTO, UM `--gravar` DEGRADADO QUASE PUBLICOU DOIS TERÇOS DO CATÁLOGO COMO SE FOSSE O CATÁLOGO**
 
 **A REDE, ANTES DA RESERVA (20.2, e não herdada do campo `rede`):** `rodametria.com.br` em **200** nas três passadas com `?v=<agora>`, zero `000` e zero `403` de proxy, logo não houve o que repetir pela seção 4. Reserva por commit às **19h16Z** (`3385e38`), com a hora lida de `date -u`: `executando_desde` estava `null`, e pela **1.1** campo nulo já significa que não há bloco da Fundação em andamento — *"a reserva é escrita ANTES do trabalho (passo 5)"* —, então não havia reserva vencida para o git desempatar nem reserva órfã a limpar (1.2-b.5). Zero branch `claude/*` com commit fora do `main` e zero PR aberto (passo 1). Clone **raso** (`.git/shallow`), e por isso **nenhuma contagem de história foi feita aqui**: a conta da 31.1 sai do `REGISTRO.md`, nunca do `git log` (1.1). Reserva **RENOVADA** às 19h41Z no commit do desembarque, pela 1.1.
