@@ -13555,3 +13555,65 @@ e nao em 39. Nenhum byte de `dados/anuncios-por-consulta.json` e nenhum `manifes
 neste disparo, e a revisao da rodametria segue em **219**.
 
 Este paragrafo e a secao inteira entram no commit seguinte, como a secao 27.1 permite.
+
+---
+
+## DISPARO DE 14/12/2026 — 05h24 de Brasilia (08h24Z) — ENTREGA DA AUDITORIA PENTE FINO DE 14/12/2026
+
+**Assunto conferido antes do `git fetch`:** Arquipelago (auditoria de coerencia do contrato `ARQUIPELAGO.md`,
+`dados/despachos.md` e relatorio do Pente Fino na raiz). Aprovado, executado ao pe da letra.
+
+**Por que pelas maos:** a rotina do Pente Fino teve o `git push origin HEAD:main` recusado pelo proxy de git
+com "rmnatal/arquipelago is not in this session's authorized repository set" (HTTP 403), e a mensagem do proxy
+manda nao repetir a tentativa. Terceira semana seguida pela mesma causa. Leitura funciona, escrita nao.
+
+**Tres coisas, um commit so, como a instrucao mandou:** (1) arquivo novo
+`AUDITORIA-PENTE-FINO-2026-12-14.md` na raiz; (2) correcoes 1 e 2 em `ARQUIPELAGO.md`; (3) correcao 3
+(insercao, sem substituir) em `dados/despachos.md`.
+
+**Os tres TRECHO A foram encontrados exatamente uma vez cada, conferidos antes de gravar.** Nenhum falhou,
+nenhum precisou de adivinhacao. Nenhum `dados/*.json` de ilha e nenhuma pasta de `ilhas/` foi tocada.
+
+`git status --porcelain` (antes do commit):
+
+```
+ M ARQUIPELAGO.md
+ M dados/despachos.md
+?? AUDITORIA-PENTE-FINO-2026-12-14.md
+```
+
+`git diff --stat` (dos dois arquivos ja versionados, antes do commit):
+
+```
+ ARQUIPELAGO.md     | 4 ++--
+ dados/despachos.md | 6 ++++++
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+```
+
+**Hash do commit que foi ao `main`: `7de3f21291e80060b9dbeb0a95a3aa68490b4d34`** (`7de3f21`), mensagem
+`pente fino: auditoria de coerencia do contrato`. O push passou de primeira:
+`4245a99..7de3f21  HEAD -> main`, sem rebase e sem force. Confirmado com
+`git fetch origin main && git log -1 origin/main`: `origin/main` esta em `7de3f21`, 14/12/2026 08h24:55Z.
+
+`git show --stat` do commit em `origin/main`:
+
+```
+ ARQUIPELAGO.md                     |   4 +-
+ AUDITORIA-PENTE-FINO-2026-12-14.md | 272 +++++++++++++++++++++++++++++++++++++
+ dados/despachos.md                 |   6 +
+ 3 files changed, 280 insertions(+), 2 deletions(-)
+```
+
+**Contagem do que mudou, conferida relendo os arquivos DEPOIS de gravar, nunca pelo que eu achei que escrevi:**
+`AUDITORIA-PENTE-FINO-2026-12-14.md` tem **272** linhas. `ARQUIPELAGO.md` tem **1** ocorrencia de
+`PONTEIRO DO PENTE FINO, 14/12/2026` (correcao 1) e **1** de `a frase sobre parede do paragrafo` (correcao 2),
+somando as 2 linhas trocadas do diff. `dados/despachos.md` tem **1** ocorrencia de
+`PONTEIRO DO PENTE FINO, 14/12/2026` e ganhou **6** linhas, nenhuma removida — o TRECHO A daquele arquivo
+continua la, como a instrucao mandou.
+
+**Nenhum passo falhou neste disparo.** Nada foi reformatado, nada foi "melhorado", nenhuma linha fora da
+instrucao foi acrescentada, nenhum cabecalho de estado foi tocado, nenhuma ilha foi reservada, nada foi
+publicado. Nenhum contato pessoal de terceiro entrou: o relatorio cita o herdado 46 pelo que ele e, sem
+escrever o endereco.
+
+Esta secao entra no commit seguinte, como a secao 27.1 permite.
