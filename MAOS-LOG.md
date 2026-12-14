@@ -13709,3 +13709,77 @@ foi executado, nenhum banco de dados foi tocado, nada foi publicado e o Sync nao
 e o unico arquivo fora dos quatro, e e a excecao obrigatoria.
 
 Esta secao entra no commit seguinte, como a secao 27.1 permite.
+
+## 2026-12-14, 14h15 de Brasilia (17h15Z) — BUSSOLA CACADORA DE 14/12/2026: as 13 linhas foram ao `main`, com byte e sha256 conferidos ANTES do commit
+
+Disparo da Bussola (rotina das 14h10 de Brasilia). Assunto: `bussola/cacados.md` — Arquipelago, passou a checagem.
+
+Instrucao: acrescentar 13 linhas no FIM de `bussola/cacados.md`, verbatim, logo depois da ultima linha
+(`| 10/12/2026 | rede de dormir | volume | 6,6 mil/mes |`), sem linha em branco entre elas e terminando com
+quebra de linha. UMA mudanca so no arquivo. Foi isso e nada mais.
+
+Conferencia exigida pela instrucao, feita ANTES do commit:
+
+```
+antes:   34451 bytes  f36ecfb155f19e03697f3c8a069da3e078f482b6e0fee5400d338d2c537ce430
+esperado: 35469 bytes  202247bbc87875bd49d2a0e45c1e9512b8b2109bf2251457bd9ef47b3bdb2c79
+obtido:   35469 bytes  202247bbc87875bd49d2a0e45c1e9512b8b2109bf2251457bd9ef47b3bdb2c79
+```
+
+BATEU nos dois. Delta de 1018 bytes, igual ao tamanho exato do bloco das 13 linhas. Commit liberado.
+
+`git status --porcelain` (antes do commit, ja com `git add`):
+
+```
+M  bussola/cacados.md
+```
+
+`git diff --stat` (`--cached`):
+
+```
+ bussola/cacados.md | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+```
+
+Commit que foi ao `main`, com a mensagem exata que a instrucao deu (`Bussola cacadora — 14/12/2026`):
+
+```
+ca90426120b4ae91417f230392944c01472cd94f
+```
+
+Push direto em `git push origin HEAD:main`, sem recusa, sem rebase, sem force, sem PR:
+
+```
+To https://github.com/rmnatal/arquipelago
+   7c1951d..ca90426  HEAD -> main
+```
+
+Confirmacao em `git fetch origin main && git log -1 origin/main`:
+
+```
+ca90426120b4ae91417f230392944c01472cd94f
+Bussola cacadora — 14/12/2026
+```
+
+CONTAGEM, conferida RELENDO o arquivo DEPOIS de gravar (nao pelo que eu achei que escrevi):
+
+```
+$ grep -c '^| 14/12/2026 |' bussola/cacados.md
+13
+$ tail -14 bussola/cacados.md | head -1
+| 10/12/2026 | rede de dormir | volume | 6,6 mil/mes |
+$ tail -c 1 bussola/cacados.md | od -c
+0000000  \n
+0000001
+```
+
+13 linhas novas, todas com data 14/12/2026, imediatamente depois da linha da rede de dormir, sem linha em
+branco entre elas, arquivo terminando em quebra de linha. Nenhuma linha anterior foi tocada, reformatada ou
+reordenada: o diff e 13 insercoes e zero remocoes.
+
+**NADA ALEM DISTO.** Nenhum outro arquivo foi aberto para decidir coisa alguma, nenhuma ilha foi reservada,
+nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado, nenhum banco de dados foi tocado,
+nada foi publicado e o Sync nao foi acionado. O `MAOS-LOG.md` e o unico arquivo fora do que a instrucao
+nomeou, e e a excecao obrigatoria.
+
+Esta secao entra no commit seguinte, como o passo 6 permite.
