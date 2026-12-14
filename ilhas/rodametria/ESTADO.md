@@ -223,7 +223,17 @@ ultima_execucao: 2026-12-14T16:20Z   # TRAVADA POR GESTO HUMANO (34.2 item 4).
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+executando_desde: 2026-12-14T19:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
+                         # PRIMEIRA acao da passada: zero arquivo de dado tocado,
+                         # zero medicao feita antes deste commit. O horario saiu do
+                         # `date -u` na mesma linha de comando que o grava, nunca
+                         # digitado. A ilha estava com `executando_desde: null`, que
+                         # pela 1.1 ja significa que nao ha bloco da Fundacao vivo —
+                         # com `null` nao ha reserva vencida para o git desempatar.
+                         # `foco.md` nomeia a rodametria desde 27/10: nao houve ilha a
+                         # escolher (1.2), e esta execucao nao pegou outra (34.4).
+                         # O comentario anterior, do fecho da passada das 16h16Z:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
                          # 2026-12-14T16:20Z. A reserva foi aberta as 16h16Z (`934f6af`) e ela
                          # foi a PRIMEIRA acao desta passada: zero arquivo de dado
                          # tocado, zero medicao feita antes do commit. ESTA EXECUCAO
