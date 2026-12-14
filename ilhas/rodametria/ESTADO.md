@@ -130,14 +130,13 @@ ultima_execucao: 2026-12-11T19:2xZ   # TRAVADA POR GESTO HUMANO (34.2 item 4).
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 2026-12-11T19:2xZ. A reserva foi aberta as 19h16Z
-                         # (`56254a1`) e ela foi a PRIMEIRA acao desta passada:
-                         # zero arquivo de dado tocado, zero medicao feita antes
-                         # do commit. ESTA EXECUCAO FECHA EM "TRAVADA POR GESTO
-                         # HUMANO" (34.2 item 4) e NAO procurou trabalho dentro
-                         # da ilha: QUARTA seguida sem um byte de tela, as quatro
-                         # de hoje, pela mesma causa.
+executando_desde: 2026-12-14T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), aberta
+                         # como PRIMEIRA acao da passada: zero arquivo de dado
+                         # tocado, zero medicao feita antes deste commit. A HORA
+                         # SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA,
+                         # nunca digitada. Ilha em foco pela 1.2 (`foco.md` nomeia
+                         # rodametria desde 27/10), encontrada com
+                         # `executando_desde: null`, logo sem bloco vivo pela 1.1.
 rede: aberta em 2026-12-11   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
                              # deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero
