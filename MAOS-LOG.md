@@ -13617,3 +13617,95 @@ publicado. Nenhum contato pessoal de terceiro entrou: o relatorio cita o herdado
 escrever o endereco.
 
 Esta secao entra no commit seguinte, como a secao 27.1 permite.
+
+---
+
+## 2026-12-14, 12h06 de Brasilia (15h06Z) — SENTINELA, RONDA DIARIA DA CLUBEDOMOSAICO: as QUATRO escritas gravadas e no `main`, num commit so
+
+**ASSUNTO CONFERIDO ANTES DO `git fetch`:** Arquipelago — ilha `clubedomosaico`, mais o `dados/PAINEL.md` da raiz.
+Nenhum arquivo de outro projeto foi tocado. Nenhum contato pessoal de terceiro entrou: o texto cita o
+Raphael pelo nome e o navegador dele, e nada mais.
+
+**AS QUATRO ESCRITAS SAIRAM TODAS. Nenhuma ficou de fora, nenhuma ficou ambigua.**
+
+1. `ilhas/clubedomosaico/PROMPT.md` — bloco novo INSERIDO imediatamente antes da linha que comeca com
+   `## DESPACHO DA SENTINELA — 2026-12-09 (RONDA TÉCNICA DISTRIBUÍDA)`. A ancora foi achada **na linha 224**,
+   exatamente onde a instrucao disse que estaria. **ZERO linha apagada** (o `diff --stat` abaixo mostra
+   60 insercoes e nenhuma delecao), entao nenhum despacho anterior desta ilha saiu.
+2. `ilhas/clubedomosaico/ESTADO.md` — a linha inteira `ultima_ronda: 2026-12-09T20:05Z ...` SUBSTITUIDA pela
+   linha unica da instrucao. A linha trocada era **a 141**, como a instrucao disse, e e a unica do arquivo que
+   comeca com `ultima_ronda:`. Nenhum outro campo do cabecalho foi tocado.
+3. `ilhas/clubedomosaico/dados/consertos.md` — append no FIM, precedido de uma linha em branco. Nada sobrescrito.
+4. `dados/PAINEL.md` — arquivo inteiro substituido, como manda a secao 23.
+
+**A CONFERENCIA DO YAML QUE A INSTRUCAO PEDIU, rodada depois de gravar:**
+
+```
+$ python3 -c "import io,yaml;d=yaml.safe_load(...ESTADO.md...split('---')[1]);..."
+YAML ok
+```
+
+Os oito campos estao de pe: `ilha`, `estado`, `prioridade`, `ultima_execucao`, `executando_desde`,
+`bloco_atual`, `ultima_ronda`, `bloqueada_por`.
+
+**`git status --porcelain` antes do commit:**
+
+```
+ M dados/PAINEL.md
+ M ilhas/clubedomosaico/ESTADO.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/clubedomosaico/dados/consertos.md
+```
+
+**`git diff --stat` antes do commit:**
+
+```
+ dados/PAINEL.md                         | 94 +++++++++++++++++----------------
+ ilhas/clubedomosaico/ESTADO.md          |  2 +-
+ ilhas/clubedomosaico/PROMPT.md          | 60 +++++++++++++++++++++
+ ilhas/clubedomosaico/dados/consertos.md | 20 +++++++
+ 4 files changed, 129 insertions(+), 47 deletions(-)
+```
+
+**O COMMIT QUE FOI AO `main`:**
+
+```
+ac4ff2f9b39cb8a0c4a8ad4dc1696b0aaa9d8011
+Sentinela 14/12: ronda tecnica clubedomosaico, 9 links de compra mortos de 24, despacho, ultima_ronda, consertos, PAINEL
+```
+
+Push aceito de primeira, sem recusa e sem rebase:
+
+```
+$ git push origin HEAD:main
+To https://github.com/rmnatal/arquipelago
+   54b06ea..ac4ff2f  HEAD -> main
+
+$ git fetch origin main && git log -1 --format='%H %s' origin/main
+ac4ff2f9b39cb8a0c4a8ad4dc1696b0aaa9d8011 Sentinela 14/12: ronda tecnica clubedomosaico, 9 links de compra mortos de 24, despacho, ultima_ronda, consertos, PAINEL
+```
+
+**A CONTAGEM, CONFERIDA RELENDO OS ARQUIVOS DO DISCO DEPOIS DE GRAVAR — nao pelo que eu achei que escrevi:**
+
+```
+$ wc -l (depois de gravar)
+  3731 ilhas/clubedomosaico/PROMPT.md      (era 3671; +60)
+   855 ilhas/clubedomosaico/ESTADO.md      (igual; 1 linha trocada)
+   435 ilhas/clubedomosaico/dados/consertos.md   (era 415; +20)
+    83 dados/PAINEL.md                     (era 81; reescrito inteiro, 16.458 bytes)
+
+$ grep -c '^## DESPACHO DA SENTINELA — 2026-12-14' PROMPT.md  -> 1   (o bloco novo entrou uma vez)
+$ grep -c '^## DESPACHO DA SENTINELA — 2026-12-09' PROMPT.md  -> 1   (o despacho anterior continua la)
+$ grep -c '^## ' PROMPT.md                                    -> 43  secoes
+$ grep -c '^ultima_ronda:' ESTADO.md                          -> 1
+$ grep -o '^ultima_ronda: [^ ]*' ESTADO.md                    -> ultima_ronda: 2026-12-14T14:56Z
+```
+
+O bloco do `PROMPT.md` entrou com os **5 itens** (`grep -c '^\*\*ITEM'` -> 5) mais os tres paragrafos de
+fecho (O QUE ESTA VERDE / O QUE NAO FOI MEDIDO HOJE / UM FATO DE METODO).
+
+**NADA ALEM DISTO.** Nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila
+foi executado, nenhum banco de dados foi tocado, nada foi publicado e o Sync nao foi acionado. O `MAOS-LOG.md`
+e o unico arquivo fora dos quatro, e e a excecao obrigatoria.
+
+Esta secao entra no commit seguinte, como a secao 27.1 permite.
