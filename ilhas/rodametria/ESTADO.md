@@ -152,14 +152,16 @@ ultima_execucao: 2026-12-14T10:22Z   # TRAVADA POR GESTO HUMANO (34.2 item 4).
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 2026-12-14T10:22Z. A reserva foi aberta as 10h16Z
-                         # (`1abedac`) e ela foi a PRIMEIRA acao desta passada:
-                         # zero arquivo de dado tocado, zero medicao feita antes
-                         # do commit. ESTA EXECUCAO FECHA EM "TRAVADA POR GESTO
-                         # HUMANO" (34.2 item 4) e NAO procurou trabalho dentro
-                         # da ilha: QUINTA seguida sem um byte de tela, e a
-                         # PRIMEIRA que nao e do mesmo dia das outras.
+executando_desde: 2026-12-14T13:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1),
+                         # PRIMEIRA acao da passada: zero arquivo de dado
+                         # tocado e zero medicao feita antes deste commit.
+                         # O horario saiu do `date -u` na mesma linha de
+                         # comando que o grava, nunca digitado.
+                         # O comentario anterior, do fecho das 10h22Z de 14/12:
+                         # LIMPO no fecho daquela execucao, que reservou as
+                         # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
+                         # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
+                         # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
 rede: aberta em 2026-12-14   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
                              # deste campo: TRES passadas com `?v=<agora>`,
                              # rodametria.com.br em 200 nas tres. Zero 000 e zero
