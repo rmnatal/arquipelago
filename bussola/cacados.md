@@ -322,3 +322,16 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 10/12/2026 | balanço infantil | volume | 18,1 mil/mês |
 | 10/12/2026 | aquecedor de piscina | volume | 18,1 mil/mês |
 | 10/12/2026 | rede de dormir | volume | 6,6 mil/mês |
+| 14/12/2026 | martelete | volume | 90,5 mil/mês → exigiria ≈ R$ 169 por venda em top-3 |
+| 14/12/2026 | lixadeira | volume | 90,5 mil/mês → exigiria ≈ R$ 169 por venda em top-3 |
+| 14/12/2026 | serra tico-tico | volume | 60,5 mil/mês → exigiria ≈ R$ 252 por venda em top-3 |
+| 14/12/2026 | porta de vidro | volume | 49,5 mil/mês → exigiria ≈ R$ 309 por venda em top-3 |
+| 14/12/2026 | rastreador veicular | volume | 33,1 mil/mês → exigiria ≈ R$ 462 por venda em top-3 |
+| 14/12/2026 | câmera instantânea (instax) | volume | 27,1 mil/mês → exigiria ≈ R$ 564 por venda em top-3 |
+| 14/12/2026 | tupia | volume | 27,1 mil/mês |
+| 14/12/2026 | mesa de som | volume | 27,1 mil/mês |
+| 14/12/2026 | geladeira portátil | volume | 14,8 mil/mês |
+| 14/12/2026 | aquecedor de água | volume | 14,8 mil/mês |
+| 14/12/2026 | vídeo porteiro | volume | 6,6 mil/mês |
+| 14/12/2026 | overloque | volume | 5,4 mil/mês |
+| 14/12/2026 | carregador de bateria automotiva | volume | 4,4 mil/mês |
