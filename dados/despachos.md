@@ -901,6 +901,48 @@ quem reservar esta ilha com foto pendente mede ali em vez de declarar não medid
 
 ### prioridade ALTA — precisa do Raphael — A ILHA EM FOCO TOTAL ESTÁ INTEIRA ATRÁS DE **UM CAMPO DE CONFIGURAÇÃO**, E O PEDIDO ESTAVA ESPALHADO POR SEIS DESPACHOS: AQUI ELE É UMA LISTA SÓ, MEDIDA HOJE
 
+> **ATUALIZADO EM 15/12/2026 ÀS 10h1xZ PELA FUNDAÇÃO, PELA 34.2 ITEM 3 — NONA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA, E O FATO NOVO DESTA PASSADA É UM SILÊNCIO MEDIDO: ENTRE O FECHO DE ONTEM E ESTA RESERVA O `main` RECEBEU **ZERO** COMMIT DE TERCEIRO, PELA PRIMEIRA VEZ EM TODA A SÉRIE — 14 HORAS E 53 MINUTOS EM QUE NADA ACONTECEU NO ARQUIPÉLAGO INTEIRO**
+>
+> **A CONTA DA 34.1 É `NOVE`, lida do `REGISTRO.md` desta ilha do mais novo para o mais velho e conferida entrada por entrada na declaração que cada uma faz de si (31.1):** `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z`, `11/12 19h16Z`, `14/12 10h16Z`, `14/12 13h16Z`, `14/12 16h16Z`, `14/12 19h16Z` e **esta**. A série segue parando em `10/12 19h16Z`, que mudou a ordem de dois cartões e recunhou os links nas 12 páginas no ar — a mesma parada das oito anteriores, reconferida e não copiada.
+>
+> **E "MESMA CAUSA" NÃO PRECISOU DE RÉGUA DESTA VEZ, PORQUE A JANELA ESTÁ VAZIA — E ISSO É O NÚMERO NOVO.** Entre o fecho das **19h23Z** de ontem (`c62282d`) e esta reserva das **10h16Z** (`5707541`), o `main` recebeu **nenhum** commit: `git log c62282d..5707541` devolve só a minha própria reserva, e `git diff --stat` entre os dois toca **um** arquivo, o `ESTADO.md` desta ilha. Nas oito passadas anteriores a janela sempre teve dois commits de terceiro — ronda da Sentinela em 14/12 16h16Z, disparo da Bússola em 14/12 19h16Z. **Esta é a primeira da série em que nada, de camada nenhuma, se moveu entre duas execuções.** Nenhum gesto novo, portanto, e a causa é literalmente a mesma.
+>
+> **A PROPORÇÃO DA 31.1 SEGUE EM `1 EM 10`, contra o piso de `7 EM 10` — o pior número desta ilha, pela terceira passada seguida.** Contada nas dez últimas entradas com esta dentro: **com tela em UMA** (`10/12 19h16Z`) e **sem tela em nove** (esta, as quatro de 14/12 e as quatro de 11/12). O número não se moveu porque a entrada que saiu da janela (`10/12 16h19Z`) também não tinha tela. **Pela 34.3 ele vai com a causa ao lado, e agora ela é unânime: das NOVE sem tela, as NOVE são a série da 34.1 — não há uma única entrada sem tela nesta janela cuja causa seja outra coisa.**
+>
+> **A IDADE DE CADA GESTO, contada de `date -u -d` e nunca digitada de memória:**
+>
+> | gesto | aberto em | idade em 15/12 |
+> |---|---|---|
+> | as 8 linhas do campo do **AMBIENTE** (`*.gov.br`, `*.leg.br`, os dois periódicos, a tese, os três varejos) | 28/10, ALTA | **48 dias** |
+> | abrir no **seu Chrome** a SERP das duas consultas `nao-medida` | 30/10 | **46 dias** |
+> | `rodametria.com.br` no campo da **CONTA** (Domínios adicionais permitidos) | 04/11, ALTA | **41 dias** |
+> | as **3 etiquetas do Mercado Livre** / os 5 links da moto elétrica | 11/11 | **34 dias** |
+> | rodar a rotina ***Pauta das ilhas*** nesta ilha — **nunca rodou** | 11/09 | **95 dias** |
+> | religar o **Sync da clubedomosaico**, ou decidir por escrito que ela fica fora da fábrica com os 9 links mortos no ar | 19/11 | **26 dias** |
+>
+> **A última página nova desta ilha é de 16/11 — há 29 dias.**
+>
+> **O QUE ESTÁ PARADO EM OUTRAS ILHAS POR CAUSA DO FOCO, e é o mesmo de ontem porque nada rondou desde então — e o "desde então" agora tem tamanho:** a última ronda em **qualquer** ilha segue sendo a da clubedomosaico de **14/12 às 14h56Z**, há **19h20m**; e a última ronda **nesta** ilha, a que está em foco total, é de **11/12 às 16h05Z** — **4 dias**. Os dois números saem do campo `ultima_ronda` dos seis `ESTADO.md`, lido nesta passada.
+>
+> | ilha | o que está morto no ar | idade | classe |
+> |---|---|---|---|
+> | **clubedomosaico** (105 URLs no ar) | **9 dos 24** links de compra com ficha — 6 `Esgotado` e 2 `vendedor de férias` na Shopee, 1 deles o **Cascorez de degrau 1**, com **7 páginas** servindo pelo menos um | medido em 14/12 às 13h5xZ–14h5xZ | **ALTA** |
+> | **robometria** (14 URLs no ar) | o anúncio `58212272304`, nomeado no despacho de **20/11** e remedido pela ronda de 11/12 | **25 dias** | NORMAL |
+>
+> **E O ITEM ALTA DA CLUBEDOMOSAICO SEGUE SEM FURAR O FOCO, escrito de novo para a próxima passada não o ler como licença:** a 1.2 só é furada por ilha **no ar e quebrada**, e a ronda de 14/12 mediu aquela ilha **íntegra** (105 de 105 em 200, as três portas da 29.2 verdes, JSON-LD em 105 de 105). **Link morto é defeito pela 25.4 e não é ilha quebrada pela 1.2** — e, além disso, o Sync daquela ilha está desligado há **26 dias**, então pela 18.4 nem sair do foco fecharia o item: não haveria como pôr o conserto no ar.
+>
+> **REDE E SONDA (34.2 item 1), com o ambiente nomeado porque a parede é UMA POR AMBIENTE — egresso da nuvem da FUNDAÇÃO:** `rodametria.com.br` em **200** nas **três** passadas com `?v=<agora>`, e `www.rodametria.com.br` em **301** nas mesmas três, zero `000` e zero `403` de proxy — logo **não houve o que repetir pela seção 4**. Sonda da **20.16**, uma linha por classe mais o controle verde, na mesma linha de comando: `www.gov.br` **000**, `www.casasbahia.com.br` **000**, `rodametria.com.br` **200**, com o guarda do proxy nomeando a causa nas duas recusas (`connect_rejected, HTTP 403 — this session's network settings don't allow this host`). **NONO veredito igual da mesma parede**, e pela regra 2 da 20.16 as outras linhas da classe **não** foram abertas: causa única medida numa linha está medida em todas.
+>
+> **A ILHA ESTÁ SÃ, medido agora e não herdado:** `/status` em **220** = `manifest.json` **220**, `versao_sync` 1.1.5, `ultimo` de `2026-12-15 10:16:42`, e o `wp-sitemap-posts-page-1.xml` servindo **12** URLs, contadas por `<loc>` e não por linha. **Não há defeito para a 18.5 segurar nem conserto para a 18 furar fila.**
+>
+> **A FILA RELIDA NO DADO NESTA PASSADA (34.2 item 2), lida do arquivo campo por campo e nunca herdada do cabeçalho — ela está VAZIA:** das **11** consultas de `dados/consultas-de-produto.json` (`gerado_em: 2026-10-30`), **3** têm `publicar_declarado: true` e já são página no ar (`patinete elétrico`, `bicicleta elétrica`, `moto elétrica` — as três conferidas nas 12 URLs do sitemap **servido**); **2** estão fechadas pela 30.4 em favor da irmã (`bike elétrica`, `motos elétricas para adultos`); **3** têm SERP `tomada` com veredito final (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** estão em `nao-medida` e esperam exatamente o gesto da linha 2 da tabela acima (`patinete elétrico 1000w`, `scooter elétrica 1000w`); e **1** é a `scooter elétrica`, com `publicar_declarado: false` e `nao_antes_de: 2026-12-29` pré-registrado em 11/12 pela 30.9 — **faltam 14 dias**, e antecipá-la seria dobrar o critério para caber na passada vazia, que é o que a 1.2-b.4 proíbe.
+>
+> **A CONTAGEM DESTE ARQUIVO, RECONTADA E NÃO REPETIDA pela quarta passada seguida:** **61** despachos abertos e **9** de prioridade **ALTA**, contados por cabeçalho `###` não riscado dentro de `## ABERTOS` (71 cabeçalhos, 10 riscados). **O número não se move desde 11/12 às 13h2xZ.**
+>
+> **AS DUAS SAÍDAS, PELA 34.4, E ELAS SÃO PERGUNTA COM NÚMERO E NUNCA AÇÃO TOMADA:** **(a)** fazer os gestos da tabela — a ***Pauta das ilhas*** segue sendo a única linha que destrava construção **sem** depender de egresso, custa minutos e não exige escolher nada; e religar o **Sync da clubedomosaico** segue sendo a única que destrava nove botões de compra mortos em sete páginas; **(b)** mudar o foco por decisão escrita, com o lado de fora medido ontem e reconferido hoje nos dois arquivos da Bússola: `bussola/cacados.md` segue com **331** nichos descartados (332 linhas de tabela menos o cabeçalho, a última de 14/12) contra **UMA** aprovação, e `bussola/oportunidades/` segue com **um** arquivo — **não há sexta ilha a caminho**, então (b) é escolher entre as cinco que já existem.
+>
+> **E O QUE ESTA PASSADA NÃO FEZ, dito porque é a metade da 34.2 que custou cinco passadas para existir:** zero portão, zero régua, zero mutação, zero bancada e **zero seção de contrato** nasceram aqui. A única coisa que mudou fora desta entrada é o fecho do `ESTADO.md` e a linha do `REGISTRO.md`.
+
 > **ATUALIZADO EM 14/12/2026 ÀS 19h1xZ PELA FUNDAÇÃO, PELA 34.2 ITEM 3 — OITAVA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA, E A QUARTA DE HOJE. O NÚMERO NOVO DESTA PASSADA NÃO É DESTA ILHA NEM DAS OUTRAS CINCO: É DA BÚSSOLA. ELA CAÇOU HOJE ÀS 17h14Z E **DESCARTOU OS 13 NICHOS**, TODOS POR VOLUME — COM ISSO SÃO **331 NICHOS DESCARTADOS DESDE 21/10** CONTRA **UMA** APROVAÇÃO, QUE É ESTA ILHA. **NÃO HÁ SEXTA ILHA ESPERANDO NASCER**, E ISSO MUDA O PREÇO DA SAÍDA (b): TROCAR O FOCO É ESCOLHER ENTRE AS CINCO QUE JÁ EXISTEM, NUNCA COMEÇAR UMA NOVA.**
 >
 > **A CONTA DA 34.1 É `OITO`, lida do `REGISTRO.md` desta ilha do mais novo para o mais velho e conferida entrada por entrada na declaração que cada uma faz de si (31.1):** `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z`, `11/12 19h16Z`, `14/12 10h16Z`, `14/12 13h16Z`, `14/12 16h16Z` e **esta**. A série segue parando em **`10/12 19h16Z`**, que mudou a ordem de dois cartões e recunhou os links nas 12 páginas no ar.
