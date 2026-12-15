@@ -189,7 +189,7 @@ urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 10h16Z DE 15/12, e este e o
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-11T16:05Z   # RONDA DIARIA TECNICA de 11/12/2026, 14h3xZ-16h0xZ. SUBSTITUI o valor 2026-12-09T20:05Z, da LEITURA SEMANAL de 09/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL (1.2), e ESCOLHIDA PELA DIVIDA DA SECAO 12 e nao pelo foco: foi a unica ilha que recebeu codigo novo desde a ronda anterior, revisao 206 para 219 em tres execucoes da Fundacao. ZERO CONSERTO, pela DECIMA QUINTA ronda tecnica seguida, e nenhum tentado: nenhum dos cinco achados e da lista 19.1. VERDE, medido e nao suposto: 12 de 12 URLs em 200 com quebra de cache; as tres portas da 29.2 verdes com caminho virgem em 404 na propria ilha e zero byte de HostGator; /status 219 igual ao manifest 219; zero entidade de e-comercial dentro de script; conferir-no-ar.py APROVADO com 1.216 afirmacoes e 0 falha; conferir-produto-no-ar.py 1.247 e 0; conferir-institucional-no-ar.py 261 e 0; teste-afirmacao-de-tela.py 4.627 e 0; teste-cluster-de-entrada.py 71 afirmacoes e 16 mundos, 0 falha; teste-f1-arvore.mjs 64; teste-passagem-de-peso.mjs 50; conferir-piso-no-navegador.mjs 4 de 4; validar-banco.py APROVADO; bancada.py 84 portoes sem rede e 0 falha sobre o main como ele esta. PIXEL DA 32.5 APROVADO 12 de 12 com as fontes do DESIGN servidas da pasta fontes (pior caixa 405 px de 700, pior compra 1.367 px de 1.400, zero pagina em FONTE RESERVA). COMPORTAMENTO a 390 px no navegador desta nuvem (secao 33): 12 de 12 limpas, rolagem horizontal zero, menu abrindo e fechando com aria-expanded alternando e 4 links, zero details aberto por padrao, zero imagem sem alt, 47 blocos de JSON-LD e os 47 parseiam, breadcrumb nas 11 internas e ausente na home, zero console de primeira parte. ZERO PAGINA ORFA nas 12 na direcao de ENTRADA da 16.9(b) medida so dentro de main, com a pagina para-lojas mantendo os 2 links do conserto de 04/12 (QUINTA reconferencia da 19.4(c)). VOZ 15.4 sem palavra proibida em title, h1 e primeiro paragrafo das 12. AS TRES FERRAMENTAS APERTADAS DE VERDADE, com o botao clicado e o numero conferido na mao contra regras/f1.py, f2.py e f3.py: 17 de 17 certas (F1 em 8 casos inclusive os DOIS limites da 996/2023, F2 em 374, 960, 1.800, 187 e 2.160 Wh, F3 em 88, 132, 132 e 77 kg), e a F3 com 120 kg RECUSA recomendar e diz que o maior teto declarado do banco e 120 kg, servindo o piso da busca. TESTE DE VIDA DA 25.4: 22 fichas MEDIDAS, as 22 VIVAS, zero CAPTCHA, e 22 de 22 precos casando no CENTAVO contra o preco de TABELA da ficha. A COBERTURA GRAVADA NO BANCO, PORTANTO, SEGUE EM 19 DE 86 E NAO EM 39: as 20 leituras novas foram escritas em disco pelas MAOS as 15h4xZ, com a conta certa e o manifest em 219 para 220, e foram DESFEITAS antes do commit porque a bancada.py passou de 0 para 2 falhas em mutacoes-banco.py, cuja fixture depende de o anuncio 58215248310 continuar com vida_lida_em e vida_veredito vazios. Causa medida com os dois estados na mao; validar-banco.py aprova o banco nas duas pontas; o alarme e do TESTE e nao do dado. Nao afrouxei o portao e nao consertei a ferramenta (19.2): e o item 1 ALTA do despacho de hoje, e as 20 leituras estao nomeadas la e no MAOS-LOG.md do commit 02ef516. A GUARDA NOVA que vale copiar: quatro leituras precoces trouxeram a ficha ANTERIOR, porque a Shopee troca de rota sem recarregar o documento, e nenhuma virou veredito porque a leitura so e aceita quando o innerText estabiliza E a meta og:url casa com o item_id. NAO MEDIDO HOJE, dito para ninguem ler verde como completo: o console em condicao de visitante (medir-console-no-navegador.mjs saiu NAO SABIDO em 12 de 12 pela recusa de egresso a cf.shopee.com.br e fonts.gstatic.com, com ZERO achado de primeira parte) e as fotos dos cartoes pela mesma recusa. CINCO ACHADOS despachados, um ALTA e quatro NORMAL, no DESPACHO DA SENTINELA 2026-12-11 no topo do PROMPT.md.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-15T10:20Z   # TRAVADA POR GESTO HUMANO (34.2 item 4).
+ultima_execucao: 2026-12-15T13:21Z   # DECIMA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2). Zero byte de tela, de proposito e nao por falta de tentativa: a fila de construcao foi relida NO DADO e esta vazia, a ilha esta sa (/status 220 = manifest 220, 12 URLs no sitemap servido) e as duas paredes de egresso deram o DECIMO veredito igual. A hora saiu do `date -u` na mesma linha de comando que a grava.
                          # NONA execucao seguida sem um byte de tela, e a PRIMEIRA
                          # da serie cuja janela de "mesma causa" esta VAZIA: entre o
                          # fecho de ontem (`c62282d`, 19h23Z) e a reserva de hoje
@@ -280,7 +280,7 @@ ultima_execucao: 2026-12-15T10:20Z   # TRAVADA POR GESTO HUMANO (34.2 item 4).
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-15T13:16Z   # reserva da execucao da Fundacao de 15/12/2026 13h16Z, escrita como PRIMEIRA acao (passo 5 da secao 1), zero trabalho antes. Hora do `date -u` na mesma linha de comando que a grava, nunca digitada.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 13h21Z. A reserva era de 13h16Z (2026-12-15), commit 7968147, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
                          # 2026-12-15T10:20Z. A reserva foi aberta as 10h16Z (`5707541`) e ela
                          # foi a PRIMEIRA acao desta passada: zero arquivo de dado
                          # tocado, zero medicao feita antes do commit. ESTA EXECUCAO
@@ -409,6 +409,40 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  TRAVADA POR GESTO HUMANO (34.2) — ZERO BLOCO, DE PROPOSITO, E ESTA E A DECIMA
+  SEGUIDA SEM UM BYTE DE TELA.
+  A SERIE, lida do `REGISTRO.md` do mais novo para o mais velho e conferida entrada
+  por entrada na declaracao que cada uma faz de si (31.1): 11/12 10h16Z, 13h34Z,
+  16h16Z, 19h16Z, 14/12 10h16Z, 13h16Z, 16h16Z, 19h16Z, 15/12 10h16Z e esta. Para
+  em 10/12 19h16Z, a ultima que mudou algo que um visitante ve.
+  O NUMERO NOVO E DA FABRICA E NAO DESTA ILHA: o `main` virou um registro de porta
+  girando. Os CINCO commits mais novos sao a propria Fundacao abrindo e fechando
+  esta mesma ilha travada (7968147, 72a4a18, 5707541, c62282d, 2fc1056 — cinco
+  commits, duas execucoes, zero tela), e o ultimo commit de TERCEIRO e o MAOS-LOG
+  da Bussola de 14/12 as 17h15Z, ha 20h04m. SEGUNDA passada seguida com a janela de
+  "mesma causa" VAZIA: `git log 72a4a18..7968147` devolve so a minha reserva.
+  E NINGUEM RONDOU NADA HA 22h23m: a ultima ronda em qualquer ilha e a da
+  clubedomosaico de 14/12 as 14h56Z, e a DESTA ilha, em foco total e absoluto, e de
+  11/12 as 16h05Z — 93h14m.
+  O QUE ESTA PASSADA ENTREGOU e o que a 34.2 autoriza e nada alem: a rede da 20.2
+  (3x 200, www em 301), a sonda da 20.16 com UMA LINHA A MAIS DE PROPOSITO — alem de
+  www.gov.br 000 e www.casasbahia.com.br 000 (DECIMO veredito igual, sempre 000 e
+  nunca 403 do host), a classe que REABRIU em 07/12 (`fonts.gstatic.com`) foi
+  remedida pela primeira vez desde 11/12 e deu 404, que e o HOST ATENDENDO: SEGUE
+  ABERTA, e a 20.16 avisa que parede que abriu pode fechar —, a releitura da fila NO
+  DADO (vazia: 11 consultas lidas campo por campo, a `scooter eletrica` com
+  nao_antes_de 2026-12-29 lido na linha 332 do arquivo, faltam 14 dias) e o item 3:
+  UM despacho ALTA atualizado, 61 abertos e 9 ALTA iguais aos de ontem.
+  ZERO portao, ZERO regua, ZERO mutacao, ZERO bancada e ZERO secao de contrato
+  nasceram nesta passada — sexta seguida em que essa metade da 34.2 e cumprida.
+  A PROPORCAO DA 31.1 SEGUE EM 1 EM 10 (piso 7 em 10), pela QUARTA passada seguida,
+  e pela 34.3 ela vai com a causa ao lado: das NOVE sem tela da janela, as NOVE sao
+  trava humana.
+  A ohmetria segue sendo a UNICA ilha com cabecalho incompleto (sem `ultima_ronda` e
+  sem `bloqueada_por`), remedido hoje com a regua de presenca da secao 2: 7 de 7
+  parseiam, 1 incompleta. NAO foi tocada — a secao 2 manda consertar so o cabecalho
+  da ilha que se reservou.
+  O comentario anterior, da passada das 10h16Z de 15/12:
   TRAVADA POR GESTO HUMANO (34.2) — ZERO BLOCO, DE PROPOSITO, E ESTA E A NONA
   SEGUIDA SEM UM BYTE DE TELA.
   A SERIE, lida do `REGISTRO.md` do mais novo para o mais velho e conferida entrada
@@ -766,26 +800,26 @@ bloco_atual: |
   `grep -c "Pauta das ilhas" MAOS-LOG.md` devolve 0.
   O QUE ESTA PASSADA FEZ, e nada alem (34.2):
   1. REDE (20.2): tres passadas com `?v=<agora>` em rodametria.com.br, 200 nas
-     tres, zero 000 e zero 403 de proxy.
+  tres, zero 000 e zero 403 de proxy.
   2. SONDA (20.16): uma linha por classe mais o controle, no egresso da NUVEM DA
-     FUNDACAO. www.gov.br 000 e www.casasbahia.com.br 000, os dois com o guarda
-     nomeando a causa (`connect_rejected, HTTP 403 (this session's network
-     settings don't allow this host)`); fonts.gstatic.com 404, que e o HOST
-     atendendo. Mesmo veredito de 09/12, 10/12 e das tres passadas de hoje, logo
-     pela regra 2 as outras linhas dessas classes NAO se reabrem.
+  FUNDACAO. www.gov.br 000 e www.casasbahia.com.br 000, os dois com o guarda
+  nomeando a causa (`connect_rejected, HTTP 403 (this session's network
+  settings don't allow this host)`); fonts.gstatic.com 404, que e o HOST
+  atendendo. Mesmo veredito de 09/12, 10/12 e das tres passadas de hoje, logo
+  pela regra 2 as outras linhas dessas classes NAO se reabrem.
   3. RELEITURA DA FILA NO DADO: os despachos do topo do PROMPT.md estao fechados;
-     do item 4 de 11/12 falta uma LEITURA que so a ronda pode gravar (os dois
-     valores de preco por ficha), e do despacho de 10/12 sobram duas perguntas
-     que a 34.4 ja poe no despacho unico. Nada da Fundacao aberto.
+  do item 4 de 11/12 falta uma LEITURA que so a ronda pode gravar (os dois
+  valores de preco por ficha), e do despacho de 10/12 sobram duas perguntas
+  que a 34.4 ja poe no despacho unico. Nada da Fundacao aberto.
   4. DESPACHO UNICO ALTA ATUALIZADO (34.5), nunca um novo: com a contagem da 34.1,
-     a sonda de hoje, a IDADE DE CADA GESTO (8 linhas do campo do AMBIENTE 23
-     dias e a fatia mais antiga 43; `rodametria.com.br` no campo da CONTA 22 dias;
-     `*.gov.br` da 996/2023 44 dias; as tres etiquetas do Mercado Livre 44 dias;
-     a SERP das duas `nao-medida` 42 dias; a *Pauta das ilhas* 91 dias sem nunca
-     rodar) e o CUSTO EM OUTRA ILHA: na robometria o link de compra morto
-     `58212272304` foi remedido hoje pela ronda e segue morto no ar, 21 dias
-     depois de nomeado, parado porque e NORMAL e a 1.2 manda nao construir fora
-     do foco.
+  a sonda de hoje, a IDADE DE CADA GESTO (8 linhas do campo do AMBIENTE 23
+  dias e a fatia mais antiga 43; `rodametria.com.br` no campo da CONTA 22 dias;
+  `*.gov.br` da 996/2023 44 dias; as tres etiquetas do Mercado Livre 44 dias;
+  a SERP das duas `nao-medida` 42 dias; a *Pauta das ilhas* 91 dias sem nunca
+  rodar) e o CUSTO EM OUTRA ILHA: na robometria o link de compra morto
+  `58212272304` foi remedido hoje pela ronda e segue morto no ar, 21 dias
+  depois de nomeado, parado porque e NORMAL e a 1.2 manda nao construir fora
+  do foco.
   O NUMERO NOVO DESTA PASSADA, e ele e o unico dado que ela produziu: a linha de
   indexacao desta ilha sai `n/d` nas TRES colunas ha SEIS leituras semanais
   seguidas — 04/11, 11/11, 18/11, 25/11, 02/12 e 09/12, contado arquivo por
