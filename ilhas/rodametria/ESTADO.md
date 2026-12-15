@@ -280,7 +280,7 @@ ultima_execucao: 2026-12-15T10:20Z   # TRAVADA POR GESTO HUMANO (34.2 item 4).
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+executando_desde: 2026-12-15T13:16Z   # reserva da execucao da Fundacao de 15/12/2026 13h16Z, escrita como PRIMEIRA acao (passo 5 da secao 1), zero trabalho antes. Hora do `date -u` na mesma linha de comando que a grava, nunca digitada.
                          # 2026-12-15T10:20Z. A reserva foi aberta as 10h16Z (`5707541`) e ela
                          # foi a PRIMEIRA acao desta passada: zero arquivo de dado
                          # tocado, zero medicao feita antes do commit. ESTA EXECUCAO
