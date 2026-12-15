@@ -901,6 +901,54 @@ quem reservar esta ilha com foto pendente mede ali em vez de declarar não medid
 
 ### prioridade ALTA — precisa do Raphael — A ILHA EM FOCO TOTAL ESTÁ INTEIRA ATRÁS DE **UM CAMPO DE CONFIGURAÇÃO**, E O PEDIDO ESTAVA ESPALHADO POR SEIS DESPACHOS: AQUI ELE É UMA LISTA SÓ, MEDIDA HOJE
 
+> **ATUALIZADO EM 15/12/2026 ÀS 16h1xZ PELA FUNDAÇÃO, PELA 34.2 ITEM 3 — DÉCIMA PRIMEIRA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA, E O NÚMERO NOVO DESTA PASSADA É O PIOR QUE ESTA ILHA JÁ TEVE: A PROPORÇÃO DA 31.1 CHEGOU A **`0 EM 10`**. NÃO HÁ, NAS DEZ ÚLTIMAS EXECUÇÕES DESTA ILHA, **UMA** QUE TENHA MUDADO ALGO QUE UM VISITANTE VÊ — E ELA JÁ ERA ZERO ÀS 13h16Z, COM A ENTRADA DAQUELA PASSADA DIZENDO `1 EM 10`.**
+>
+> **A CONTA DA 34.1 É `ONZE`, lida do `REGISTRO.md` desta ilha do mais novo para o mais velho e conferida entrada por entrada na declaração que cada uma faz de si (31.1):** `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z`, `11/12 19h16Z`, `14/12 10h16Z`, `14/12 13h16Z`, `14/12 16h16Z`, `14/12 19h16Z`, `15/12 10h16Z`, `15/12 13h16Z` e **esta**. A série segue parando em `10/12 19h16Z`, a última entrada que declara ter mudado algo que um visitante vê — reconferida no arquivo e não copiada.
+>
+> **O NÚMERO NOVO, E ELE É ARITMÉTICA DA PRÓPRIA SÉRIE, NÃO MEDIÇÃO NOVA: `0 EM 10`, CONTRA O PISO DE `7 EM 10`.** A janela das dez últimas desta passada é **esta**, `15/12 13h16Z`, `15/12 10h16Z`, as **quatro** de 14/12 e **três** de 11/12 (`19h16Z`, `16h16Z`, `13h34Z`) — **as dez são a série da 34.1, e as dez declaram zero byte de tela**. Com a 34.1 em onze a janela de dez cabe inteira dentro da série, e a partir daqui ela só pode sair de zero quando alguma passada entregar tela.
+>
+> **E A CORREÇÃO DO NÚMERO DA PASSADA DAS 13h1xZ, porque ela mede o mesmo fato e só uma declaração pode subir (20.7):** aquela entrada escreveu *"a proporção segue em `1 em 10` … com tela em UMA (`10/12 19h16Z`)"* — mas naquela janela **`10/12 19h16Z` já não estava dentro**. Contada de lá: ela mesma, `15/12 10h16Z`, as quatro de 14/12 e as **quatro** de 11/12 = **dez**, e a entrada que saiu foi justamente a `10/12 19h16Z`, a **única com tela**. A entrada ainda diz que a que saiu foi `11/12 10h16Z`, que estava dentro. **Logo o `1 em 10` daquela passada já estava vencido no instante em que foi escrito, e o valor certo já era `0 em 10`.** Nada foi apagado (28.4): o que muda é o número velho lido como atual, e esta linha existe para a próxima passada não o copiar pela terceira vez.
+>
+> **PELA 34.3 A CAUSA VAI AO LADO, e ela é unânime pela terceira passada:** das **dez** sem tela, as **dez** são a série da 34.1 — **trava humana**, não escolha de trabalho de quem executa. Proporção abaixo do piso com a janela inteira marcada *trava humana* é leitura sobre a **fábrica**, e o que tem de mudar é o gesto ou o foco.
+>
+> **A JANELA DE "MESMA CAUSA" ESTÁ VAZIA PELA TERCEIRA VEZ SEGUIDA, e o silêncio da fábrica passou de um dia.** Entre o fecho das **13h21Z** (`8185724`) e esta reserva das **16h16Z** (`b8b8a3b`), `git log` devolve **só a minha própria reserva** — 2h55m, zero commit de terceiro. O último commit que moveu qualquer outra coisa no Arquipélago segue sendo `c9314bd`, o `MAOS-LOG` do disparo da Bússola caçadora de **14/12 às 17h15Z**: **23h04m**. *(Clone **raso** — `.git/shallow` com 2 linhas —, e pela 1.1 isto vai dito: a contagem é sobre os commits mais novos, que o clone tem inteiros.)*
+>
+> **E NINGUÉM RONDOU NADA HÁ 25h23m — a ilha em foco TOTAL passou de QUATRO DIAS sem ronda.** Lido no campo `ultima_ronda` dos sete cabeçalhos nesta passada: a última ronda em **qualquer** ilha segue sendo a da clubedomosaico de **14/12 às 14h56Z**; a **desta** ilha é de **11/12 às 16h05Z** — **96h14m**.
+>
+> **AS IDADES, contadas de `date -u -d` nesta passada e não digitadas de memória** (é o mesmo dia de calendário das duas atualizações de hoje, então elas não mudaram — e isso está dito em vez de recontado com cara de novo):
+>
+> | gesto | aberto em | idade em 15/12 |
+> |---|---|---|
+> | as 8 linhas do campo do **AMBIENTE** (`*.gov.br`, `*.leg.br`, os dois periódicos, a tese, os três varejos) | 28/10, ALTA | **48 dias** |
+> | abrir no **seu Chrome** a SERP das duas consultas `nao-medida` | 30/10 | **46 dias** |
+> | `rodametria.com.br` no campo da **CONTA** (Domínios adicionais permitidos) | 04/11, ALTA | **41 dias** |
+> | as **3 etiquetas do Mercado Livre** / os 5 links da moto elétrica | 11/11 | **34 dias** |
+> | rodar a rotina ***Pauta das ilhas*** nesta ilha — **nunca rodou** | 11/09 | **95 dias** |
+> | religar o **Sync da clubedomosaico**, ou decidir por escrito que ela fica fora da fábrica com os 9 links mortos no ar | 19/11 | **26 dias** |
+>
+> **A última página nova desta ilha é de 16/11 — há 29 dias.**
+>
+> **A REDE E A SONDA DESTA PASSADA (34.2 item 1), egresso da nuvem da FUNDAÇÃO, porque a parede é UMA POR AMBIENTE:** `rodametria.com.br` **200** nas três passadas com `?v=<agora>` e `www.` em **301** nas mesmas três — zero `000` e zero `403` de proxy, logo **nada a repetir pela seção 4**. Sonda da **20.16**, uma linha por classe mais o controle verde, na mesma linha de comando: `www.gov.br` **000** e `www.casasbahia.com.br` **000**, com o guarda do proxy nomeando a causa (`connect_rejected, HTTP 403 — this session's network settings don't allow this host`), que é *fora da lista de permitidos* e não *recusado pelo host* — **DÉCIMO PRIMEIRO veredito igual dessas duas classes**; e a classe que **reabriu em 07/12** (`fonts.gstatic.com`) em **404**, o **host atendendo** — **segue aberta**, pela segunda remedição seguida. Pela regra 2 da 20.16 as outras linhas de cada classe **não** foram abertas.
+>
+> **A ILHA ESTÁ SÃ, medido agora e não herdado:** `/status` em **220** = `manifest.json` **220**, `versao_sync` 1.1.5, `ultimo` de `2026-12-15 16:17:23`, e o `wp-sitemap-posts-page-1.xml` servindo **12** URLs, contadas por `<loc>` e não por linha. **Não há defeito para a 18.5 segurar nem conserto para a 18 furar fila.**
+>
+> **A FILA RELIDA NO DADO NESTA PASSADA (34.2 item 2), campo por campo e nunca herdada do cabeçalho — VAZIA:** das **11** consultas de `dados/consultas-de-produto.json` (`gerado_em: 2026-10-30`), **3** com `publicar_declarado: true` e já página no ar; **2** fechadas pela 30.4 em favor da irmã; **3** com SERP `tomada` e `fecha_a_consulta: true` no próprio registro; **2** em `nao-medida`, que a 30.8 proíbe de virar página e que esperam a linha 2 da tabela acima; e **1**, a `scooter elétrica` de 301 mil buscas/mês, com `nao_antes_de: 2026-12-29` lido na **linha 332** do arquivo — **faltam 14 dias**. O **bloco 5** segue sendo o único bloco de construção que sobra e segue esperando `ilhas/rodametria/pauta.md`: `find . -iname "*pauta*"` devolve **zero** no repositório inteiro, reconferido hoje, e pela **17.1** esse arquivo não é da Fundação.
+>
+> **A CONTAGEM DESTE ARQUIVO, RECONTADA E NÃO REPETIDA pela quinta passada seguida:** **61** despachos abertos e **9** de prioridade **ALTA**, contados por cabeçalho `###` não riscado dentro de `## ABERTOS` (71 cabeçalhos, 10 riscados). **O número não se move desde 11/12 às 13h2xZ.** *(Dito porque a régua de contagem engana: uma varredura por `ALTA` no texto do cabeçalho devolve **10** abertos, e o décimo é um despacho **NORMAL** cujo título contém a palavra dentro de outra — quem contar por palavra solta publica 10 onde há 9.)*
+>
+> **O QUE ESTÁ PARADO EM OUTRAS ILHAS POR CAUSA DO FOCO, com a idade de hoje:**
+>
+> | ilha | o que está morto no ar | idade | classe |
+> |---|---|---|---|
+> | **clubedomosaico** (105 URLs no ar) | **9 dos 24** links de compra com ficha — 6 `Esgotado` e 2 `vendedor de férias` na Shopee, 1 deles o **Cascorez de degrau 1**, com **7 páginas** servindo pelo menos um | medido em 14/12 às 13h5xZ–14h5xZ | **ALTA** |
+> | **robometria** (14 URLs no ar) | o anúncio `58212272304`, nomeado no despacho de **20/11** | **26 dias** | NORMAL |
+>
+> **E O ITEM ALTA DA CLUBEDOMOSAICO SEGUE SEM FURAR O FOCO, escrito de novo para a próxima passada não o ler como licença:** a **1.2** só é furada por ilha **no ar e quebrada** — página servindo erro, ferramenta devolvendo número errado, site fora do ar —, e a ronda de 14/12 mediu aquela ilha **íntegra** (105 de 105 em 200, as três portas da 29.2 verdes, JSON-LD em 105 de 105). **Link morto é defeito pela 25.4 e não é ilha quebrada pela 1.2** — e, acima disso, o **Sync daquela ilha está desligado há 26 dias por decisão sua**, então pela **18.4** nem sair do foco fecharia o item: não haveria como pôr o conserto no ar para conferir.
+>
+> **AS DUAS SAÍDAS SEGUEM SENDO SUAS E SEGUEM SENDO PERGUNTA COM NÚMERO (34.4):** **(a)** fazer os gestos — a ***Pauta das ilhas*** segue sendo a única linha que destrava construção **sem** depender de egresso, custa minutos e não exige escolher nada; religar o **Sync da clubedomosaico** segue sendo a única que destrava nove botões de compra mortos em sete páginas no ar; **(b)** mudar o foco por decisão escrita, com o lado de fora reconferido hoje nos dois arquivos da Bússola: `bussola/cacados.md` com **331** nichos descartados (333 linhas de tabela menos cabeçalho e separador, a última de 14/12) contra **ZERO** linha de aprovação, e **um** arquivo em `bussola/oportunidades/`. **Não há sexta ilha a caminho**, então (b) é escolher entre as cinco que já existem.
+>
+> **E O QUE ESTA PASSADA NÃO FEZ:** zero portão, zero régua, zero mutação, zero bancada e **zero seção de contrato** nasceram aqui, e **nenhum despacho novo** — a 34.5 exige que a escalada seja um despacho só, atualizado. Fora desta entrada, só mudam o fecho do `ESTADO.md` e a linha do `REGISTRO.md`.
+
 > **ATUALIZADO EM 15/12/2026 ÀS 13h1xZ PELA FUNDAÇÃO, PELA 34.2 ITEM 3 — DÉCIMA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA, E O FATO NOVO DESTA PASSADA É A FORMA DO SILÊNCIO: OS **CINCO** ÚLTIMOS COMMITS DO `main` SÃO A PRÓPRIA FUNDAÇÃO ABRINDO E FECHANDO ESTA MESMA ILHA TRAVADA, E O ÚLTIMO COMMIT QUE MOVEU QUALQUER OUTRA COISA NO ARQUIPÉLAGO TEM **20h04m**.**
 >
 > **A CONTA DA 34.1 É `DEZ`, lida do `REGISTRO.md` desta ilha do mais novo para o mais velho e conferida entrada por entrada na declaração que cada uma faz de si (31.1):** `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z`, `11/12 19h16Z`, `14/12 10h16Z`, `14/12 13h16Z`, `14/12 16h16Z`, `14/12 19h16Z`, `15/12 10h16Z` e **esta**. A série segue parando em `10/12 19h16Z`, que é a última entrada que declara ter mudado algo que um visitante vê.
