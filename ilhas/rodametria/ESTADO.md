@@ -3,7 +3,33 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 16h16Z DE 15/12, e este e o
+urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 19h16Z DE 15/12, e este e o
+                         # campo que mede leva: nenhuma URL nasceu, nenhuma revisao
+                         # entrou (o manifest segue em 220, igual ao fecho de 11/12),
+                         # zero byte de visitante. E ISSO NAO E FILA PERDIDA: a passada
+                         # fechou pela 34.2 em "travada por gesto humano", DECIMA
+                         # SEGUNDA seguida sem um byte de tela, a QUARTA de hoje.
+                         # O que ela entregou foi o que a 34.2 autoriza e nada alem: a
+                         # rede da 20.2 (3x 200), a sonda da 20.16 em tres classes
+                         # (DECIMO SEGUNDO veredito igual das duas fechadas; a reaberta
+                         # em 07/12 SEGUE ABERTA, hoje com 21.564 BYTES de woff2 e nao
+                         # so com o host atendendo), a releitura da fila NO DADO
+                         # (vazia, as 11 consultas lidas campo por campo) e o item 3 —
+                         # UM despacho ALTA atualizado.
+                         # ZERO portao, ZERO regua, ZERO mutacao, ZERO bancada e ZERO
+                         # secao de contrato nasceram nesta passada.
+                         # O NUMERO NOVO E A FORMA DA SERIE, e ele nao custou medicao
+                         # nova: COM DOZE, ELA COBRE TRES DIAS DE FABRICA INTEIROS —
+                         # as quatro execucoes de 11/12, as quatro de 14/12 e as quatro
+                         # de 15/12. 12 DE 12 DISPAROS, ZERO BYTE DE TELA.
+                         # E o silencio do Arquipelago passou de UM DIA em duas medidas
+                         # independentes: 26h01m sem commit de terceiro (a primeira vez
+                         # que passa de 24h) e 28h20m sem ronda em ilha nenhuma.
+                         # A PROPORCAO DA 31.1 SEGUE EM `0 EM 10` (piso 7 em 10) e nao
+                         # se move mais por aritmetica: com a serie em doze, a janela
+                         # das dez cabe inteira dentro dela. Pela 34.3 a causa vai ao
+                         # lado: das DEZ sem tela, as DEZ sao trava humana.
+                         # O comentario anterior, da passada das 16h16Z de 15/12:
                          # campo que mede leva: nenhuma URL nasceu, nenhuma revisao
                          # entrou (o manifest segue em 220, igual ao fecho de 11/12),
                          # zero byte de visitante. E ISSO NAO E FILA PERDIDA: a passada
@@ -208,7 +234,8 @@ urls_publicadas: 12      # ZERO LEVA NA PASSADA DAS 16h16Z DE 15/12, e este e o
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-11T16:05Z   # RONDA DIARIA TECNICA de 11/12/2026, 14h3xZ-16h0xZ. SUBSTITUI o valor 2026-12-09T20:05Z, da LEITURA SEMANAL de 09/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL (1.2), e ESCOLHIDA PELA DIVIDA DA SECAO 12 e nao pelo foco: foi a unica ilha que recebeu codigo novo desde a ronda anterior, revisao 206 para 219 em tres execucoes da Fundacao. ZERO CONSERTO, pela DECIMA QUINTA ronda tecnica seguida, e nenhum tentado: nenhum dos cinco achados e da lista 19.1. VERDE, medido e nao suposto: 12 de 12 URLs em 200 com quebra de cache; as tres portas da 29.2 verdes com caminho virgem em 404 na propria ilha e zero byte de HostGator; /status 219 igual ao manifest 219; zero entidade de e-comercial dentro de script; conferir-no-ar.py APROVADO com 1.216 afirmacoes e 0 falha; conferir-produto-no-ar.py 1.247 e 0; conferir-institucional-no-ar.py 261 e 0; teste-afirmacao-de-tela.py 4.627 e 0; teste-cluster-de-entrada.py 71 afirmacoes e 16 mundos, 0 falha; teste-f1-arvore.mjs 64; teste-passagem-de-peso.mjs 50; conferir-piso-no-navegador.mjs 4 de 4; validar-banco.py APROVADO; bancada.py 84 portoes sem rede e 0 falha sobre o main como ele esta. PIXEL DA 32.5 APROVADO 12 de 12 com as fontes do DESIGN servidas da pasta fontes (pior caixa 405 px de 700, pior compra 1.367 px de 1.400, zero pagina em FONTE RESERVA). COMPORTAMENTO a 390 px no navegador desta nuvem (secao 33): 12 de 12 limpas, rolagem horizontal zero, menu abrindo e fechando com aria-expanded alternando e 4 links, zero details aberto por padrao, zero imagem sem alt, 47 blocos de JSON-LD e os 47 parseiam, breadcrumb nas 11 internas e ausente na home, zero console de primeira parte. ZERO PAGINA ORFA nas 12 na direcao de ENTRADA da 16.9(b) medida so dentro de main, com a pagina para-lojas mantendo os 2 links do conserto de 04/12 (QUINTA reconferencia da 19.4(c)). VOZ 15.4 sem palavra proibida em title, h1 e primeiro paragrafo das 12. AS TRES FERRAMENTAS APERTADAS DE VERDADE, com o botao clicado e o numero conferido na mao contra regras/f1.py, f2.py e f3.py: 17 de 17 certas (F1 em 8 casos inclusive os DOIS limites da 996/2023, F2 em 374, 960, 1.800, 187 e 2.160 Wh, F3 em 88, 132, 132 e 77 kg), e a F3 com 120 kg RECUSA recomendar e diz que o maior teto declarado do banco e 120 kg, servindo o piso da busca. TESTE DE VIDA DA 25.4: 22 fichas MEDIDAS, as 22 VIVAS, zero CAPTCHA, e 22 de 22 precos casando no CENTAVO contra o preco de TABELA da ficha. A COBERTURA GRAVADA NO BANCO, PORTANTO, SEGUE EM 19 DE 86 E NAO EM 39: as 20 leituras novas foram escritas em disco pelas MAOS as 15h4xZ, com a conta certa e o manifest em 219 para 220, e foram DESFEITAS antes do commit porque a bancada.py passou de 0 para 2 falhas em mutacoes-banco.py, cuja fixture depende de o anuncio 58215248310 continuar com vida_lida_em e vida_veredito vazios. Causa medida com os dois estados na mao; validar-banco.py aprova o banco nas duas pontas; o alarme e do TESTE e nao do dado. Nao afrouxei o portao e nao consertei a ferramenta (19.2): e o item 1 ALTA do despacho de hoje, e as 20 leituras estao nomeadas la e no MAOS-LOG.md do commit 02ef516. A GUARDA NOVA que vale copiar: quatro leituras precoces trouxeram a ficha ANTERIOR, porque a Shopee troca de rota sem recarregar o documento, e nenhuma virou veredito porque a leitura so e aceita quando o innerText estabiliza E a meta og:url casa com o item_id. NAO MEDIDO HOJE, dito para ninguem ler verde como completo: o console em condicao de visitante (medir-console-no-navegador.mjs saiu NAO SABIDO em 12 de 12 pela recusa de egresso a cf.shopee.com.br e fonts.gstatic.com, com ZERO achado de primeira parte) e as fotos dos cartoes pela mesma recusa. CINCO ACHADOS despachados, um ALTA e quatro NORMAL, no DESPACHO DA SENTINELA 2026-12-11 no topo do PROMPT.md.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-15T16:22Z   # DECIMA PRIMEIRA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2). Zero byte de tela, de proposito: a fila de construcao foi relida NO DADO e esta vazia, a ilha esta sa (/status 220 = manifest 220, 12 URLs no sitemap servido) e as duas paredes de egresso deram o DECIMO PRIMEIRO veredito igual. O NUMERO NOVO E A PROPORCAO DA 31.1: ela chegou a `0 EM 10`, o pior desta ilha, e ja era zero as 13h16Z. A hora saiu do `date -u` na mesma linha de comando que a grava.
+ultima_execucao: 2026-12-15T19:22Z   # DECIMA SEGUNDA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2). Zero byte de tela, de proposito: a fila de construcao foi relida NO DADO, campo por campo, e esta vazia; a ilha esta sa (/status 220 = manifest 220, 12 URLs no sitemap servido) e as duas paredes de egresso deram o DECIMO SEGUNDO veredito igual. O NUMERO NOVO E A FORMA DA SERIE: com doze, ela cobre TRES DIAS DE FABRICA INTEIROS, 12 de 12 disparos sem tela — e o silencio do Arquipelago passou de um dia em duas medidas (26h01m sem commit de terceiro, 28h20m sem ronda). A hora saiu do `date -u` na mesma linha de comando que a grava.
+                         # O comentario anterior: DECIMA PRIMEIRA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2), com a proporcao da 31.1 chegando a `0 EM 10`.
                          # ultima_execucao: 2026-12-15T13:21Z   # DECIMA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2). Zero byte de tela, de proposito e nao por falta de tentativa: a fila de construcao foi relida NO DADO e esta vazia, a ilha esta sa (/status 220 = manifest 220, 12 URLs no sitemap servido) e as duas paredes de egresso deram o DECIMO veredito igual. A hora saiu do `date -u` na mesma linha de comando que a grava.
                          # NONA execucao seguida sem um byte de tela, e a PRIMEIRA
                          # da serie cuja janela de "mesma causa" esta VAZIA: entre o
@@ -300,7 +327,7 @@ ultima_execucao: 2026-12-15T16:22Z   # DECIMA PRIMEIRA execucao seguida fechada 
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-15T19:16Z   # RESERVA da execucao da Fundacao de 2026-12-15T19:16Z (passo 5 da secao 1). PRIMEIRA acao desta passada: zero arquivo de dado aberto, zero medicao, zero linha escrita antes deste commit. Hora do `date -u` na mesma linha de comando que a grava. O valor anterior era `null` e o comentario dele segue abaixo.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 19:22Z. A reserva era de 2026-12-15T19:16Z, commit `ba1a123`, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 16:22Z. A reserva era de 16h16Z (2026-12-15), commit b8b8a3b, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
                          # executando_desde: 2026-12-15T16:16Z   # RESERVA da execucao da Fundacao de 2026-12-15T16:16Z (passo 5 da secao 1). PRIMEIRA acao desta passada: zero arquivo de dado aberto, zero medicao, zero linha escrita antes deste commit. Hora do `date -u` na mesma linha de comando que a grava. O valor anterior era `null` e o comentario dele segue abaixo.
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 13h21Z. A reserva era de 13h16Z (2026-12-15), commit 7968147, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
@@ -432,6 +459,44 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  TRAVADA POR GESTO HUMANO (34.2) — ZERO BLOCO, DE PROPOSITO, E ESTA E A DECIMA
+  SEGUNDA SEGUIDA SEM UM BYTE DE TELA, A QUARTA DE HOJE.
+  A SERIE, lida do `REGISTRO.md` do mais novo para o mais velho e conferida entrada
+  por entrada na declaracao que cada uma faz de si (31.1): 11/12 10h16Z, 13h34Z,
+  16h16Z, 19h16Z, 14/12 10h16Z, 13h16Z, 16h16Z, 19h16Z, 15/12 10h16Z, 13h16Z, 16h16Z
+  e esta — DOZE. Para em 10/12 19h16Z, a ultima que mudou algo que um visitante ve.
+  O NUMERO NOVO E A FORMA DA SERIE, e ele nao custou medicao nova — so olhar o
+  calendario: esta fabrica dispara a Fundacao QUATRO vezes por dia util (10h16Z,
+  13h16Z, 16h16Z, 19h16Z), e com doze a serie cobre 11/12, 14/12 e 15/12 POR INTEIRO.
+  12 DE 12 DISPAROS EM TRES DIAS DE FABRICA, ZERO BYTE DE TELA. (12 e 13/12 foram fim
+  de semana e nao tem disparo, entao sao tres dias DE FABRICA consecutivos, dito em
+  vez de arredondado para tres dias de calendario.)
+  E O SILENCIO DO ARQUIPELAGO PASSOU DE UM DIA EM DUAS MEDIDAS INDEPENDENTES: 26h01m
+  sem commit de terceiro no `main` (c9314bd, o MAOS-LOG da Bussola de 14/12 17h15Z — a
+  PRIMEIRA vez que essa medida passa de 24h) e 28h20m sem ronda em ilha NENHUMA (a
+  ultima e a da clubedomosaico de 14/12 14h56Z; a DESTA ilha, em foco total, e de
+  11/12 16h05Z — 99h11m, mais de quatro dias). Isso importa e nao e ruido: despacho
+  novo nasce de ronda, e com a Sentinela parada ha mais de um dia nao ha de onde vir
+  trabalho novo — e essa metade nao e consertavel pela Fundacao.
+  A PROPORCAO DA 31.1 SEGUE EM `0 EM 10` (piso 7 em 10) e nao se move mais por
+  aritmetica: com a serie em doze, a janela das dez ultimas cabe INTEIRA dentro dela,
+  logo so sai de zero no dia em que uma passada entregar tela. Pela 34.3 a causa vai
+  ao lado, unanime pela quarta passada: das DEZ sem tela, as DEZ sao trava humana.
+  A SONDA DA 20.16 GANHOU BYTE NESTA PASSADA: a classe reaberta em 07/12
+  (fonts.gstatic.com) voltou 200 com 21.564 BYTES de um woff2 de verdade, contra os
+  404 das duas passadas anteriores (host atendendo, URL errada) — SEGUE ABERTA, pela
+  terceira remedicao seguida. As duas fechadas (`www.gov.br` e `www.casasbahia.com.br`)
+  deram o DECIMO SEGUNDO veredito igual, sempre 000 e nunca 403 do host.
+  O PROXIMO PASSO DESBLOQUEADO SEGUE SENDO NENHUM DENTRO DESTA NUVEM, e a proxima
+  execucao que reservar esta ilha, se nada mudar, e a DECIMA TERCEIRA da serie: ela
+  confere a rede e a sonda, rele a fila no dado, atualiza o MESMO despacho e fecha —
+  sem nascer portao, regua, mutacao, bancada nem secao de contrato.
+  NOTA DE INSTRUMENTO, porque custou um minuto desta passada: a rota publica e
+  `/wp-json/rodametria/v1/status` (sem o `-sync`); `/wp-json/rodametria-sync/v1/status`
+  devolve `rest_no_route` com 404 e CARA DE ILHA CAIDA. E `wp-sitemap.xml` e o INDICE:
+  tem UM <loc>, que e o `wp-sitemap-posts-page-1.xml` — quem contar <loc> no indice
+  publica "1 URL no ar" onde ha 12.
+  ==== o bloco_atual anterior, da passada das 16h16Z de 15/12, segue abaixo ====
   TRAVADA POR GESTO HUMANO (34.2) — ZERO BLOCO, DE PROPOSITO, E ESTA E A DECIMA
   PRIMEIRA SEGUIDA SEM UM BYTE DE TELA.
   A SERIE, lida do `REGISTRO.md` do mais novo para o mais velho e conferida entrada
