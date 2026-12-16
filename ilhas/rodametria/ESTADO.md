@@ -327,7 +327,12 @@ ultima_execucao: 2026-12-15T19:22Z   # DECIMA SEGUNDA execucao seguida fechada e
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 19:22Z. A reserva era de 2026-12-15T19:16Z, commit `ba1a123`, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
+executando_desde: 2026-12-16T10:16Z   # RESERVA da execucao da Fundacao de 2026-12-16T10:16Z (passo 5 da secao 1).
+                         # PRIMEIRA acao desta passada: zero arquivo de dado aberto, zero medicao,
+                         # zero linha escrita antes deste commit. Hora do `date -u` na mesma linha
+                         # de comando que a grava, nunca digitada. O valor anterior era `null`
+                         # e o comentario dele segue abaixo.
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 19:22Z. A reserva era de 2026-12-15T19:16Z, commit `ba1a123`, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 16:22Z. A reserva era de 16h16Z (2026-12-15), commit b8b8a3b, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
                          # executando_desde: 2026-12-15T16:16Z   # RESERVA da execucao da Fundacao de 2026-12-15T16:16Z (passo 5 da secao 1). PRIMEIRA acao desta passada: zero arquivo de dado aberto, zero medicao, zero linha escrita antes deste commit. Hora do `date -u` na mesma linha de comando que a grava. O valor anterior era `null` e o comentario dele segue abaixo.
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 13h21Z. A reserva era de 13h16Z (2026-12-15), commit 7968147, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
