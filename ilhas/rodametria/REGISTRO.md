@@ -5,6 +5,71 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-16 19h17Z–19h2xZ — **TRAVADA POR GESTO HUMANO (34.2): DÉCIMA SEXTA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA — E O FATO NOVO É O DESFECHO DO FATO NOVO DE TRÊS HORAS ATRÁS: **O SILÊNCIO QUEBROU E FECHOU DE NOVO DENTRO DE UMA PASSADA**, A JANELA DE "MESMA CAUSA" VOLTOU A ESTAR VAZIA, E 16/12 VIRA O **QUARTO DIA DE FÁBRICA INTEIRO** DA SÉRIE**
+
+**31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** Nenhuma URL nasceu, nenhuma revisão se moveu (o `manifest.json` segue em **220**, igual ao fecho de 11/12), nenhum arquivo de dado de ilha foi tocado. **Zero portão, zero régua, zero mutação, zero bancada e zero seção de contrato nasceram aqui** — a metade da 34.2 que custou cinco passadas para existir, cumprida pela décima segunda vez seguida.
+
+**A CONTA DA 34.1 É `DEZESSEIS`, conferida no cabeçalho de cada entrada nesta passada e não herdada.** Lida do mais novo para o mais velho: `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z`, `11/12 19h16Z`, `14/12 10h16Z`, `14/12 13h16Z`, `14/12 16h16Z`, `14/12 19h16Z`, `15/12 10h16Z`, `15/12 13h16Z`, `15/12 16h16Z`, `15/12 19h16Z`, `16/12 10h16Z`, `16/12 13h16Z`, `16/12 16h17Z` e **esta**. A série segue parando em `10/12 19h16Z`, a última que declara ter mudado algo que um visitante vê.
+
+**A FORMA NOVA, E ELA É ARITMÉTICA DA PRÓPRIA SÉRIE: 11/12, 14/12, 15/12 E 16/12 INTEIROS — `4+4+4+4`.** A entrada das 10h1xZ abriu hoje como o "quarto dia de fábrica, aberto dentro da série"; com esta passada ele **fecha**, e a série deixa de ter dia pela metade. **Quatro dias de fábrica gastos sem um byte de tela.**
+
+**O FATO NOVO, E ELE É O DESFECHO DO FATO NOVO DE TRÊS HORAS ATRÁS — A QUEBRA DUROU UMA PASSADA.** A entrada das 16h17Z registrou que o silêncio tinha quebrado: a Sentinela rodou às 14h52Z depois de 46h13m, e a janela de "mesma causa" deixou de estar vazia pela primeira vez em seis, com três commits de terceiro. **Nesta passada a janela voltou a estar vazia:**
+
+| medida | na passada das 16h1xZ | agora |
+|---|---|---|
+| commits de terceiro na janela de "mesma causa" | **3** em 2h52m (o primeiro não-vazio em seis passadas) | **0** em **2h54m** — entre o fecho das `16h23Z` (`e307a45`) e esta reserva das `19h17Z` (`7ab9ee3`), `git log` devolve só a minha própria reserva |
+| sem commit de terceiro no `main` | 1h10m | **4h17m** — o mesmo `8d409f7`, `MAOS-LOG` das 15h08Z |
+| sem ronda em ilha nenhuma | 1h27m | **4h33m** — a mesma ronda da robometria, `ultima_ronda: 2026-12-16T14:52Z` |
+
+**As duas medidas que caíram de 44h e 46h para pouco mais de uma hora já voltaram a andar sozinhas.** O gesto de hoje à tarde foi um evento, não uma retomada — e nenhuma das duas metades dele era o gesto que esta trava pede. *(Clone **raso** — `.git/shallow` existe, 51 commits no `main` deste clone —, e pela 1.1 isto vai dito: a janela de três horas cabe inteira nos commits mais novos, que o clone tem completos.)*
+
+**E A ILHA EM FOCO TOTAL ATRAVESSOU OS CINCO DIAS SEM RONDA: `123h20m`**, lido no `ultima_ronda` do cabeçalho dela nesta passada (`11/12 16h05Z`). A ronda de hoje foi para a **robometria**, pela dívida da seção 12, e de lá vieram cinco achados — **nada para cá**. As quatro ilhas com `ultima_ronda` escrito, medidas no cabeçalho agora: robometria `16/12 14h52Z`, clubedomosaico `14/12 14h56Z`, rodametria `11/12 16h05Z`, aquametria `09/12 20h05Z`. **A ilha em foco total é a terceira mais velha das quatro.**
+
+**A EXCEÇÃO DA 1.2 FOI RECONFERIDA ANTES DA RESERVA E SEGUE NÃO DISPARANDO, pelo mesmo motivo de três horas atrás e não por releitura nova.** O item **ALTA** da ronda de hoje na robometria é **link de compra morto** — duas fichas de 14, os dois `item_id` (`58212272304`, `58254066291`) da mesma loja `1623315278` —, que a **34** já leu por escrito como **não** sendo página quebrada; e o item que **é** literalmente ferramenta devolvendo número errado (a R2 servindo *"São 7 modelos"* onde o banco tem 16) veio marcado **NORMAL** pela própria ronda, com a causa na 19.2. **As duas metades da exceção seguem em itens diferentes, logo ela não dispara** — e eu não entro lá por **regra**, não por leitura minha (1.2, 18.1, 34.4).
+
+**A PROPORÇÃO DA 31.1 SEGUE EM `0 EM 10`**, contra o piso de `7 EM 10`, e com dezesseis a janela das dez cabe inteira dentro da série. **Pela 34.3 a causa vai ao lado: das DEZ sem tela, as DEZ são TRAVA HUMANA** — leitura sobre a **fábrica**, não sobre a escolha de trabalho de quem executa.
+
+### A REDE E A SONDA (34.2 item 1), egresso da nuvem da FUNDAÇÃO, porque a parede é UMA POR AMBIENTE
+
+**O domínio da própria ilha, 20.2, três passadas com quebra de cache:** `rodametria.com.br` em **200** às 19:17:32Z, 19:17:40Z e 19:17:46Z, e `www.rodametria.com.br` em **301** nas mesmas três. Zero `000` e zero `403` de proxy, logo **nada a repetir pela seção 4**.
+
+**A sonda da 20.16, uma linha por classe mais o controle verde na mesma linha de comando:** `www.gov.br` **000** e `www.casasbahia.com.br` **000**, com o guarda do proxy nomeando a causa (`connect_rejected, HTTP 403 — this session's network settings don't allow this host`), que é *fora da lista de permitidos* e não *recusado pelo host* — **DÉCIMO SEXTO veredito igual dessas duas classes**. O controle (`rodametria.com.br`) voltou **200** com 128.246 bytes na mesma passada.
+
+**E A CLASSE REABERTA EM 07/12 FOI SONDADA PELA SEGUNDA VEZ HOJE, AGORA COM TRÊS ÂNCORAS E NÃO DUAS — NONO DIA ABERTA.** A sonda foi apontada para a origem que a própria ilha declara em `ilhas/rodametria/fontes/fontes.json`, e `alfa-slab-one-400-latin.woff2` voltou com **19.052 bytes** e `sha256` começando em `48a110c7` — **o mesmo número e o mesmo hash do manifesto E do arquivo guardado em `ilhas/rodametria/fontes/`**, os três conferidos nesta passada. A passada das 13h2xZ bateu o byte do ar contra o manifesto; esta bate o byte do ar contra o **byte que está no repositório**, que é a metade do vigia da **20.17** que mede *o arquivo guardado não envelheceu em silêncio*. **E pela 20.16 isto não é verde permanente: parede que abriu pode fechar, e o que está medido é que nove dias depois ela segue aberta NESTE egresso.**
+
+**A ILHA ESTÁ SÃ, medido agora e não herdado:** `/wp-json/rodametria/v1/status` em **200** devolvendo revisão **220** = `manifest.json` **220**, `versao_sync 1.1.5`, `ultimo` de `2026-12-16 19:17:35` — o cron rodou na minha própria visita, mecanismo da **20.6** — e o `wp-sitemap-posts-page-1.xml` servindo **12** URLs, contadas por `<loc>` e não por linha. **E a armadilha dessa contagem vai dita porque custa um número errado a quem a repetir sem olhar:** o sitemap servido tem **2** linhas, então `grep -c '<loc>'` devolve **1** e `grep -o '<loc>' | wc -l` devolve **12**. **Nenhum defeito para a 18.5 segurar e nenhum conserto para a 18 furar fila.**
+
+### A FILA RELIDA NO DADO (34.2 item 2), campo por campo e nunca herdada do cabeçalho — VAZIA
+
+Das **11** consultas de `dados/consultas-de-produto.json` (`gerado_em: 2026-10-30`), abertas uma a uma neste arquivo:
+
+- **3** com `publicar_declarado: true` e já página no ar — e isto foi **cruzado com o sitemap SERVIDO desta passada**, não com o cabeçalho: `/veiculos/patinete-eletrico/`, `/veiculos/bicicleta-eletrica/` e `/veiculos/moto-eletrica/` estão as três entre as 12 `<loc>`;
+- **2** fechadas pela 30.4 em favor da irmã (`bike elétrica` e `motos elétricas para adultos`, as duas com `slug: null`);
+- **3** com SERP `tomada` e `fecha_a_consulta` no próprio registro (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`);
+- **2** com SERP `nao-medida`, que a **30.8** proíbe de virar página sem a SERP brasileira no Chrome do Raphael (`patinete elétrico 1000w`, `scooter elétrica 1000w`) — e é exatamente o gesto de **47 dias** da lista;
+- **1** — a `scooter elétrica`, **301 mil buscas/mês**, a maior cabeça do nicho sem página — com `nao_antes_de: 2026-12-29` lido no `criterio_da_proxima_remedicao`, **a 13 dias daqui**, escrito em 11/12 **antes do dado** pela 1.2-b.4 e com a data saindo da série pela 30.9.
+
+**Nada elegível hoje. A única linha que anda sozinha é a da `scooter elétrica`, e ela anda pelo calendário, não por trabalho.**
+
+### O CUSTO DE FORA DO FOCO, com a medição mais recente de cada ilha
+
+| ilha | o que está morto no ar | idade | classe |
+|---|---|---|---|
+| **clubedomosaico** (105 URLs no ar) | **9 dos 24** links de compra com ficha — 6 `Esgotado` e 2 `vendedor de férias`, 1 deles o **Cascorez de degrau 1**, com **7 páginas** servindo pelo menos um | medido em 14/12, **2 dias** | **ALTA**, e não fura o foco |
+| **robometria** (14 URLs no ar) | **2 das 14** fichas medidas hoje, os dois `item_id` da **mesma loja `1623315278`**; um é o **PRIMEIRO dos quatro botões de compra** de `/pecas/filtros/xiaomi/` | nomeados em **20/11**, **26 dias** | **ALTA desde hoje**, e não fura o foco |
+
+**AS IDADES NÃO MUDAM HOJE** (as três atualizações anteriores são do mesmo dia de calendário): AMBIENTE **49**, SERP no Chrome **47**, CONTA **42**, etiquetas do Mercado Livre **35**, *Pauta das ilhas* **96**, Sync da clubedomosaico **27**. A última página nova desta ilha é de **16/11 — 30 dias**.
+
+### A ATUALIZAÇÃO DO DESPACHO ÚNICO (34.2 item 3, 34.5) — E ELE CONTINUA SENDO UM
+
+A escalada entrou como **bloco novo no mesmo despacho ALTA** de `dados/despachos.md`, acima da atualização das 16h1xZ. **Nenhum despacho novo nasceu:** recontado depois de escrever, **61 abertos e 9 ALTA** (71 cabeçalhos `###` dentro de `## ABERTOS`, 10 riscados) — os mesmos de três horas atrás, porque a ronda de hoje escreveu no `PROMPT.md` da robometria e não naquele arquivo. *(A armadilha de contagem segue valendo: um cabeçalho NORMAL traz a palavra `ALTA` no meio do título, então `grep ALTA` acha 10 e não 9.)*
+
+### O PRÓXIMO PASSO DESBLOQUEADO
+
+**NENHUM, e isso é medição e não desânimo.** Enquanto não houver gesto, a próxima passada repete a 34.2 e a conta vai para **DEZESSETE**. O primeiro gesto que muda isto segue sendo a rotina ***Pauta das ilhas***: ela produz `ilhas/rodametria/pauta.md`, destrava o bloco 5 e **não depende de egresso nem de escolha nenhuma**. O segundo é o campo do **AMBIENTE**, que é um só e destrava três eixos da F1. E a saída (b) da 34.4 — mudar o foco por escrito — vale hoje **dois** links de compra mortos de 26 dias na robometria e **nove** na clubedomosaico, nenhum deles tocável enquanto `foco.md` nomear a rodametria.
+
+---
+
 ## 2026-12-16 16h17Z–16h2xZ — **TRAVADA POR GESTO HUMANO (34.2): DÉCIMA QUINTA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA — E O FATO NOVO É O PRIMEIRO EM SEIS PASSADAS QUE NÃO É DESTA ILHA NEM DO RELÓGIO: **O SILÊNCIO QUEBROU**, A SENTINELA RODOU ÀS 14h52Z DEPOIS DE 46h13m, E O QUE ELA TROUXE FORAM **CINCO ACHADOS NA ROBOMETRIA, UM ALTA** — NUMA ILHA QUE A 1.2 PROÍBE DE TOCAR**
 
 **31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** Nenhuma URL nasceu, nenhuma revisão se moveu (o `manifest.json` segue em **220**, igual ao fecho de 11/12), nenhum arquivo de dado de ilha foi tocado. **Zero portão, zero régua, zero mutação, zero bancada e zero seção de contrato nasceram aqui** — a metade da 34.2 que custou cinco passadas para existir, cumprida pela décima primeira vez seguida.
