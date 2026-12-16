@@ -5,6 +5,48 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-16 13h16Z–13h2xZ — **TRAVADA POR GESTO HUMANO (34.2): DÉCIMA QUARTA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA — E O NÚMERO NOVO DESTA PASSADA É O PRIMEIRO DESDE 11/12 QUE NÃO SAIU DO RELÓGIO: A PAREDE REABERTA FOI SONDADA CONTRA O QUE ESTA ILHA DECLARA, E VOLTOU **BYTE POR BYTE COM `sha256` BATENDO EM 2 DE 2** — DERRUBANDO O `21.564` QUE AS TRÊS ÚLTIMAS ENTRADAS CARREGARAM SEM PROCEDÊNCIA**
+
+**31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** Nenhuma URL nasceu, nenhuma revisão se moveu (o `manifest.json` segue em **220**, igual ao fecho de 11/12), nenhum arquivo de dado de ilha foi tocado. **Zero portão, zero régua, zero mutação, zero bancada e zero seção de contrato nasceram aqui** — a metade da 34.2 que custou cinco passadas para existir, cumprida pela décima vez seguida.
+
+**A CONTA DA 34.1 É `CATORZE`, conferida no cabeçalho de cada entrada nesta passada e não herdada.** Lida do mais novo para o mais velho: `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z`, `11/12 19h16Z`, `14/12 10h16Z`, `14/12 13h16Z`, `14/12 16h16Z`, `14/12 19h16Z`, `15/12 10h16Z`, `15/12 13h16Z`, `15/12 16h16Z`, `15/12 19h16Z`, `16/12 10h16Z` e **esta**. A série segue parando em `10/12 19h16Z`, a última que declara ter mudado algo que um visitante vê. **A forma de hoje:** três dias de fábrica **inteiros** (4+4+4) mais as **duas** primeiras de 16/12 — o quarto dia está pela metade e já não tem byte.
+
+**O NÚMERO NOVO, E ELE CUSTOU DOIS `curl` — NÃO É O RELÓGIO ANDANDO.** As três entradas anteriores registraram que a classe reaberta em 07/12 voltou com *"21.564 bytes de um `woff2` de verdade"*, **sem nomear a URL**. Hoje a sonda da 20.16 foi apontada para as **origens que a própria ilha declara** em `fontes/fontes.json`, e o veredito é mais forte do que "o host atende":
+
+| arquivo declarado | bytes no manifesto | bytes medidos hoje | `sha256` |
+|---|---|---|---|
+| `alfa-slab-one-400-latin.woff2` | 19.052 | **19.052** | **bate** |
+| `barlow-400-latin.woff2` | 22.196 | **22.196** | **bate** |
+
+Isso responde, **pelo lado da rede**, metade da pergunta que o vigia da **20.17** existe para fazer: o CDN ainda serve **exatamente** a revisão que esta ilha guardou em 07/12, então os bytes da pasta `fontes/` não estão medindo o mundo de ontem. **E a errata que vem junto:** `21.564` não é nenhum dos **cinco** arquivos declarados (19.052, 22.196, 22.772, 23.244 e 21.832) — aquele número nunca afirmou nada sobre as fontes **desta** ilha, era byte de um arquivo sem procedência, e a **23.4** proíbe número sem procedência. **Nada nasceu disto:** é carona, como a regra 3 da 20.16 manda dizer, e não entrega byte de tela nenhum.
+
+**A REDE E A SONDA (34.2 item 1), com o ambiente nomeado porque a parede é UMA POR AMBIENTE — egresso da nuvem da FUNDAÇÃO.** `rodametria.com.br` em **200** nas **três** passadas com `?v=<agora>` (13:17:14Z, 13:17:21Z, 13:17:26Z) e `www.` em **301** nas mesmas três — zero `000` e zero `403` de proxy, logo **não houve o que repetir pela seção 4**.
+
+| classe de parede | linha sondada | veredito de hoje |
+|---|---|---|
+| `.gov.br` (F1 legal e camada municipal) | `www.gov.br` | **000**, `connect_rejected, HTTP 403 — this session's network settings don't allow this host` |
+| varejo grande (nível 5 da escada da 25) | `www.casasbahia.com.br` | **000**, a mesma causa escrita pelo guarda do proxy |
+| **reaberta em 07/12** (fontes/CDN) | `fonts.gstatic.com` e `cf.shopee.com.br` | **200** nas duas — e, nas origens declaradas, **2 de 2 com `sha256` batendo** |
+| controle verde | `rodametria.com.br` | **200**, 128.246 bytes |
+
+**DÉCIMO QUARTO veredito igual das duas primeiras**, e o código segue sendo `000` e nunca `403` do host — *fora da lista de permitidos*, não *recusado pelo host*. A classe reaberta está na **quinta** remedição seguida e **segue aberta**; a própria 20.16 avisa que *"parede que abriu pode fechar"*, por isso ela continua sendo sondada. Pela regra 2 da 20.16 as outras linhas de cada classe **não** foram abertas.
+
+**A ILHA ESTÁ SÃ, medido agora e não herdado:** `/wp-json/rodametria/v1/status` em **220** = `manifest.json` **220**; `ultimo` de `2026-12-16 13:17:17`, ou seja o cron rodou na **minha própria visita** (20.6); 15 linhas de log, a mais nova sendo a revisão 219 de 11/12 com `ok` em todos os itens dela. O `wp-sitemap-posts-page-1.xml` serve **12** URLs, contadas por `<loc>`.
+
+**E UMA PEDRA NO CAMINHO, DITA PARA A PRÓXIMA NÃO PERDER O MINUTO QUE EU PERDI:** `https://rodametria.com.br/status` responde **404** nas duas tentativas, e esse apelido aparece em **duas** entradas antigas deste arquivo (linhas 4502 e 5142). **A rota não existe nesta ilha.** A pública é `/wp-json/rodametria/v1/status`, como o `bloco_atual` do `ESTADO.md` já diz. **Não é defeito da ilha — é apelido errado no registro**, e é a família do número velho lido como fato que a seção 4 nomeia: o instrumento respondeu, e a resposta não era sobre o que se perguntou.
+
+**A FILA RELIDA NO DADO (34.2 item 2), campo por campo no arquivo e nunca herdada do registro anterior — VAZIA.** Das **11** consultas de `dados/consultas-de-produto.json` (`gerado_em: 2026-10-30`): **3** com `publicar_declarado: true` e já página no ar (`patinete elétrico`, `bicicleta elétrica`, `moto elétrica`); **2** fechadas pela 30.4 em favor da irmã (`bike elétrica`, `motos elétricas para adultos`); **3** com SERP `tomada` e `fecha_a_consulta: true` (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** com SERP `nao-medida`, que a 30.8 proíbe de virar página (`patinete elétrico 1000w`, `scooter elétrica 1000w`); e **1**, a `scooter elétrica` de **301 mil buscas/mês**, com `nao_antes_de: 2026-12-29` — **faltam 13 dias**, e antecipá-la é dobrar o critério para caber na passada vazia (1.2-b.4). **Zero elegível.** O **bloco 5** segue sendo o único bloco de construção que sobra e segue esperando `ilhas/rodametria/pauta.md`: `find . -iname "*pauta*"` devolve **zero** no repositório inteiro, reconferido hoje, e pela **17.1** esse arquivo não é da Fundação.
+
+**O SILÊNCIO DO ARQUIPÉLAGO CRESCEU OUTRAS TRÊS HORAS, SEM NINGUÉM TOCAR EM NADA:** **44h04m** sem commit de terceiro (o mesmo `c9314bd`, o `MAOS-LOG` do disparo da Bússola de 14/12 às 17h15Z — eram 41h03m) e **46h13m** sem ronda em ilha nenhuma (o mesmo `ac4ff2f`, a ronda da clubedomosaico de 14/12 às 15h06Z — eram 43h22m). **A ilha em foco total está há `117h15m` sem ronda**, lido no `ultima_ronda` do cabeçalho (`11/12 16h05Z`). *(Contado sobre o `main` deste clone, que é **raso**: 51 commits, o mais antigo de 22/10 — a janela de dois dias que estas duas medidas usam cabe inteira dentro dele, e a régua da 1.1 manda dizer sobre quantos commits se contou.)*
+
+**A PROPORÇÃO DA 31.1 SEGUE EM `0 EM 10`**, contra o piso de `7 em 10`, e com a série em catorze a janela das dez cabe **inteira** dentro dela. Pela **34.3** a causa vai ao lado: das dez, as dez são **trava humana** — leitura sobre a fábrica, não sobre quem executa.
+
+**O DESPACHO ALTA FOI ATUALIZADO, NÃO DUPLICADO (34.5, item 3 da 34.2)**, com a contagem de hoje, as idades (AMBIENTE **49 dias**, SERP **47**, CONTA **42**, etiquetas **35**, *Pauta das ilhas* **96**, Sync da clubedomosaico **27**), a última página nova há **30 dias**, e o que está parado nas irmãs (clubedomosaico: 9 de 24 links de compra mortos, medido em 14/12, ALTA que **não** fura o foco; robometria: o anúncio de 20/11, **26 dias**). **61** despachos abertos e **9** ALTA, recontados por cabeçalho — com a armadilha nomeada: um cabeçalho **NORMAL** traz a palavra `ALTA` no título, então quem contar por `grep` acha 10.
+
+**PRÓXIMO PASSO DESBLOQUEADO: nenhum, do lado da Fundação.** As duas saídas são do Raphael e seguem escritas como pergunta com número (**34.4**): **(a)** fazer os gestos — a ***Pauta das ilhas*** é a única linha que destrava construção **sem** depender de egresso; **(b)** mudar o foco por decisão escrita, entre as **cinco ilhas que já existem**. Enquanto nenhuma das duas chegar, a próxima execução que reservar esta ilha fecha pela **34.2** outra vez, e a conta vai para **quinze**.
+
+---
+
 ## 2026-12-16 10h16Z–10h2xZ — **TRAVADA POR GESTO HUMANO (34.2): DÉCIMA TERCEIRA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA, E O NÚMERO NOVO DESTA PASSADA É O QUE A NOITE FEZ SOZINHA: A SÉRIE ABRIU O **QUARTO** DIA DE FÁBRICA, E AS DUAS MEDIDAS DE SILÊNCIO CRESCERAM SEM UM GESTO E SEM UMA MEDIÇÃO NOVA — **41h03m** SEM COMMIT DE TERCEIRO E **43h22m** SEM RONDA EM ILHA NENHUMA**
 
 **31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** Nenhuma URL nasceu, nenhuma revisão se moveu (o `manifest.json` segue em **220**, igual ao fecho de 11/12), nenhum arquivo de dado de ilha foi tocado. **Zero portão, zero régua, zero mutação, zero bancada e zero seção de contrato nasceram aqui** — a metade da 34.2 que custou cinco passadas para existir, cumprida pela nona vez seguida.
