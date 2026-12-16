@@ -13960,3 +13960,86 @@ estado tocado, nenhum bloco de fila executado, nada publicado, Sync nao acionado
 O `MAOS-LOG.md` e o unico arquivo que este disparo escreve, e e a excecao obrigatoria do passo 6 — que
 vale inclusive para disparo que nao teve o que fazer, porque "nao havia o que gravar" so e verificavel
 se ficar escrito.
+
+---
+
+## Disparo de 16/12/2026 17:00 (Brasília) — 2026-12-16 20:00 UTC — Leitura Search Console pela nuvem
+
+Instrução do disparo: para cada ilha em `clubedomosaico rodametria robometria aquametria`, rodar
+`python3 ferramentas/search-console.py <ilha> 2>&1 | grep -v '^\[notice\]\|WARNING: Running pip'` e
+gravar a saída inteira em `ilhas/<ilha>/dados/search-console-2026-12-16.md`; conferir `grep -c PRIVATE`
+= 0 em cada arquivo; commit `Leitura Search Console pela nuvem — 2026-12-16`; `git push origin HEAD:main`.
+
+Checagem de assunto: **é do Arquipélago** — dados de ilha (Clube do Mosaico, Rodametria, Robometria,
+Aquametria). Executado.
+
+**O QUE A ÁRVORE MOSTRAVA ANTES DO COMMIT DO TRABALHO:**
+
+```
+$ git status --porcelain
+?? ilhas/aquametria/dados/search-console-2026-12-16.md
+?? ilhas/clubedomosaico/dados/search-console-2026-12-16.md
+?? ilhas/robometria/dados/search-console-2026-12-16.md
+?? ilhas/rodametria/dados/search-console-2026-12-16.md
+```
+
+```
+$ git diff --cached --stat
+ .../aquametria/dados/search-console-2026-12-16.md  |  68 +++++++++++++
+ .../dados/search-console-2026-12-16.md             | 113 +++++++++++++++++++++
+ .../robometria/dados/search-console-2026-12-16.md  |  29 ++++++
+ .../rodametria/dados/search-console-2026-12-16.md  |  24 +++++
+ 4 files changed, 234 insertions(+)
+```
+
+**O COMMIT QUE FOI AO `main`:**
+
+```
+$ git log -1 origin/main --format='%H%n%an%n%s'
+f421b854e8b45809a78f5dd4eb1e402cad3e9aa2
+Claude
+Leitura Search Console pela nuvem — 2026-12-16
+```
+
+Push direto em `origin/main` aceito de primeira (`7f8d6ce..f421b85  HEAD -> main`), sem rebase, sem
+force, sem PR. Conferido depois com `git fetch origin main && git log -1 origin/main`: o hash acima é o
+do topo do `main`, e `git show --stat origin/main` lista os quatro arquivos.
+
+**A CONTAGEM DO QUE MUDOU, conferida relendo os arquivos DEPOIS de gravar (não pelo que eu achei que
+escrevi):**
+
+```
+$ for ilha in clubedomosaico rodametria robometria aquametria; do f="ilhas/$ilha/dados/search-console-2026-12-16.md"; printf '%s | linhas=%s | bytes=%s | PRIVATE=%s\n' "$f" "$(wc -l < $f)" "$(wc -c < $f)" "$(grep -c PRIVATE $f)"; done
+ilhas/clubedomosaico/dados/search-console-2026-12-16.md | linhas=113 | bytes=9268 | PRIVATE=0
+ilhas/rodametria/dados/search-console-2026-12-16.md | linhas=24 | bytes=1987 | PRIVATE=0
+ilhas/robometria/dados/search-console-2026-12-16.md | linhas=29 | bytes=1641 | PRIVATE=0
+ilhas/aquametria/dados/search-console-2026-12-16.md | linhas=68 | bytes=4229 | PRIVATE=0
+```
+
+Quatro arquivos novos, 234 linhas no total, nenhum arquivo apagado ou reescrito. A pasta
+`ilhas/clubedomosaico/dados/` e as demais já existiam; o `mkdir -p` não criou nada novo. Os quatro
+`exit=0` do script vieram no log da execução. **`grep -c PRIVATE` = 0 nos quatro**, conferido arquivo a
+arquivo antes do `git add`; o valor de `GOOGLE_SA_B64` não foi impresso, gravado nem commitado em
+momento nenhum.
+
+**O QUE DEU ERRADO E FICA REGISTRADO, porque disparo que falhou em parte é o que mais precisa de rastro:**
+
+A execução das quatro ilhas levou mais de 10 minutos e passou a rodar em segundo plano; terminou com
+`exit=0` nas quatro. Um hook de parada cobrou commit enquanto o primeiro arquivo ainda estava com 0 byte
+— não foi commitado nesse estado, porque relatório vazio commitado antes da checagem `grep -c PRIVATE` é
+rastro falso, que é justamente o que este log existe para evitar. O commit só saiu com os quatro
+arquivos cheios e conferidos.
+
+Dentro da saída da **rodametria**, o sitemap não pôde ser lido: a rede desta nuvem recusou
+`https://rodametria.com.br/wp-sitemap.xml` e `https://rodametria.com.br/sitemap.xml` com
+`Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)`.
+Por isso a linha de `indexacao.md` da rodametria saiu com `n/d` nas colunas de sitemap/indexadas/%. Os
+totais de propriedade e a dimensão `page` dessa ilha vieram normalmente, porque vêm da API da Search
+Console, não do site. O erro está gravado íntegro dentro do próprio arquivo da ilha, como o script o
+emitiu — **a saída foi gravada byte a byte como veio, sem reformatar, sem corrigir e sem acrescentar
+uma linha**.
+
+**NADA ALÉM DISTO.** Nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de
+estado tocado, nenhum bloco de fila executado, nada publicado, nenhum `publicar: true`, Sync não
+acionado, site não verificado, nenhuma conta criada. Os únicos arquivos escritos são os quatro que a
+instrução nomeou, mais este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6.
