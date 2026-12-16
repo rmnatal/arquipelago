@@ -13783,3 +13783,91 @@ nada foi publicado e o Sync nao foi acionado. O `MAOS-LOG.md` e o unico arquivo 
 nomeou, e e a excecao obrigatoria.
 
 Esta secao entra no commit seguinte, como o passo 6 permite.
+
+---
+
+## 2026-12-16, 12h01 de Brasilia (15h01 UTC) — SENTINELA, RONDA DIARIA TECNICA DA ROBOMETRIA DE 16/12/2026: as QUATRO escritas foram ao `main` num commit so
+
+Disparo manual, com a instrucao inteira no payload. Checagem de assunto ANTES do `git fetch`: ilha
+robometria, Sentinela, `PAINEL.md` da raiz — **e do Arquipelago**, executado. Nenhum dado pessoal de
+terceiro na instrucao, entao nada foi deixado de fora. Nenhum arquivo de conserto: esta ronda nao
+consertou nada (zero defeito da lista 19.1).
+
+Partida: `git fetch origin main && git checkout -B trabalho origin/main`, a partir de `5f84783`.
+
+Os quatro arquivos que a instrucao nomeou, e nenhum outro:
+
+1. `ilhas/robometria/ESTADO.md` — a linha 9, unica do arquivo que comeca com `ultima_ronda:` no inicio
+   da linha, apagada inteira (`ultima_ronda: 2026-12-09T20:05Z   # LEITURA SEMANAL de 09/12/2026 ...`)
+   e substituida pela linha unica de 5.791 caracteres que a instrucao deu.
+2. `ilhas/robometria/PROMPT.md` — bloco novo de 42 linhas (`## DESPACHO DA SENTINELA — 2026-12-16` ate
+   a linha de tres hifens), inserido IMEDIATAMENTE ANTES da linha 48, mais a linha em branco depois dos
+   tres hifens. **Nada foi apagado**: nenhum item dos despachos anteriores saiu.
+3. `ilhas/robometria/dados/consertos.md` — uma linha de tabela, `| 2026-12-16 | — | ...`, inserida logo
+   DEPOIS da linha `| 2026-11-20 | — | **Nenhum conserto, e nenhum tentado` e ANTES da linha em branco
+   que precede `## 14/09/2026 — primeira ronda desta ilha a registrar aqui`.
+4. `dados/PAINEL.md` (raiz) — arquivo inteiro substituido pelo conteudo da instrucao.
+
+`git status --porcelain` depois de aplicar e antes do `git add`:
+
+```
+ M dados/PAINEL.md
+ M ilhas/robometria/ESTADO.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/robometria/dados/consertos.md
+```
+
+`git diff --stat` do commit:
+
+```
+ dados/PAINEL.md                     | 106 +++++++++++++++++++-----------------
+ ilhas/robometria/ESTADO.md          |   2 +-
+ ilhas/robometria/PROMPT.md          |  43 +++++++++++++++
+ ilhas/robometria/dados/consertos.md |   1 +
+ 4 files changed, 100 insertions(+), 52 deletions(-)
+```
+
+Commit que foi ao `main`, num commit so, com a mensagem que a instrucao deu:
+
+```
+6f7a0d45b3b35f9b95ee14de943b2977a4ce6712
+Sentinela 16/12: ronda tecnica robometria (2 fichas mortas de 14, contagem da R2 com universo nao declarado, bloco Exatamente no limiar vazio), ultima_ronda, consertos.md, PAINEL.md
+```
+
+`git push origin HEAD:main` aceito de primeira (`5f84783..6f7a0d4  HEAD -> main`), sem recusa, sem rebase
+e sem force. Confirmacao em `git fetch origin main && git log -1 origin/main`: o hash acima.
+
+CONTAGEM, conferida RELENDO os arquivos DEPOIS de gravar (nao pelo que eu achei que escrevi):
+
+```
+$ wc -l ilhas/robometria/ESTADO.md ilhas/robometria/PROMPT.md ilhas/robometria/dados/consertos.md dados/PAINEL.md
+   751 ilhas/robometria/ESTADO.md
+  2114 ilhas/robometria/PROMPT.md
+   146 ilhas/robometria/dados/consertos.md
+    87 dados/PAINEL.md
+$ grep -c '^ultima_ronda:' ilhas/robometria/ESTADO.md
+1
+$ grep -o '^ultima_ronda: [0-9TZ:-]*' ilhas/robometria/ESTADO.md
+ultima_ronda: 2026-12-16T14:52Z
+$ grep -c '^## DESPACHO DA SENTINELA — 2026-12-16' ilhas/robometria/PROMPT.md
+1
+$ grep -c '^| 2026-12-16 |' ilhas/robometria/dados/consertos.md
+1
+$ head -3 dados/PAINEL.md
+# PAINEL DO ARQUIPELAGO
+
+**Instantaneo de 2026-12-16, 14h5xZ**, reescrito pela RONDA DIARIA TECNICA da robometria ...
+```
+
+Uma linha de `ultima_ronda:` no `ESTADO.md` e ela traz `2026-12-16T14:52Z`, logo a de 09/12 foi
+substituida e nao duplicada. Um unico `## DESPACHO DA SENTINELA — 2026-12-16` no `PROMPT.md`, que subiu
+de 2.071 para 2.114 linhas (43 a mais: as 42 do bloco mais a linha em branco), com zero remocao no diff.
+Uma unica linha `| 2026-12-16 |` no `consertos.md`, que subiu de 145 para 146 linhas, uma insercao e zero
+remocoes. O `PAINEL.md` passou de 83 para 87 linhas, reescrito inteiro.
+
+**NADA ALEM DISTO.** Nenhum outro arquivo foi aberto para decidir coisa alguma, nenhuma ilha foi
+reservada, nenhum `executando_desde` foi escrito, nenhum cabecalho de estado que a instrucao nao mandou
+tocar foi tocado, nenhum bloco de fila foi executado, nada foi publicado e o Sync nao foi acionado. O
+`MAOS-LOG.md` e o unico arquivo fora do que a instrucao nomeou, e e a excecao obrigatoria.
+
+Esta secao entra no commit seguinte, como o passo 6 permite.
