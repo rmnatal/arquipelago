@@ -14043,3 +14043,96 @@ uma linha**.
 estado tocado, nenhum bloco de fila executado, nada publicado, nenhum `publicar: true`, Sync não
 acionado, site não verificado, nenhuma conta criada. Os únicos arquivos escritos são os quatro que a
 instrução nomeou, mais este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6.
+
+---
+
+## Disparo de 2026-12-16, 17h17 de Brasília (20h17 UTC) — LEITURA SEMANAL DA SENTINELA, 16 edições em 4 ilhas
+
+Instrução recebida pelo disparo: 16 edições por busca de texto exato, em 4 ilhas (clubedomosaico,
+rodametria, robometria, aquametria), quatro arquivos por ilha — `dados/indexacao.md`, `dados/posicoes.md`,
+`PROMPT.md` e `ESTADO.md`. **Assunto do Arquipélago: aprovado na checagem** — são as ilhas, seus dados de
+Search Console e seus despachos, nada de outro projeto.
+
+**As 12 âncoras de busca exata foram todas encontradas, cada uma com ocorrência única; nenhuma falhou.**
+As outras 4 edições (2, 6, 10 e 14) são append ao fim do arquivo e não usam âncora. Aplicado byte a byte
+como veio: nada reformatado, nada corrigido, nenhuma linha acrescentada além do que a instrução trouxe.
+
+`git status --porcelain` ANTES do commit:
+
+```
+ M ilhas/aquametria/ESTADO.md
+ M ilhas/aquametria/PROMPT.md
+ M ilhas/aquametria/dados/indexacao.md
+ M ilhas/aquametria/dados/posicoes.md
+ M ilhas/clubedomosaico/ESTADO.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/clubedomosaico/dados/indexacao.md
+ M ilhas/clubedomosaico/dados/posicoes.md
+ M ilhas/robometria/ESTADO.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/robometria/dados/indexacao.md
+ M ilhas/robometria/dados/posicoes.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/indexacao.md
+ M ilhas/rodametria/dados/posicoes.md
+```
+
+`git diff --stat` do commit que foi ao `main`:
+
+```
+ ilhas/aquametria/ESTADO.md              |  2 +-
+ ilhas/aquametria/PROMPT.md              | 15 +++++++++
+ ilhas/aquametria/dados/indexacao.md     |  1 +
+ ilhas/aquametria/dados/posicoes.md      | 47 +++++++++++++++++++++++++++
+ ilhas/clubedomosaico/ESTADO.md          |  2 +-
+ ilhas/clubedomosaico/PROMPT.md          | 14 +++++++++
+ ilhas/clubedomosaico/dados/indexacao.md |  1 +
+ ilhas/clubedomosaico/dados/posicoes.md  | 56 +++++++++++++++++++++++++++++++++
+ ilhas/robometria/ESTADO.md              |  2 +-
+ ilhas/robometria/PROMPT.md              | 14 +++++++++
+ ilhas/robometria/dados/indexacao.md     |  1 +
+ ilhas/robometria/dados/posicoes.md      | 23 ++++++++++++++
+ ilhas/rodametria/ESTADO.md              |  2 +-
+ ilhas/rodametria/PROMPT.md              | 14 +++++++++
+ ilhas/rodametria/dados/indexacao.md     |  1 +
+ ilhas/rodametria/dados/posicoes.md      | 29 +++++++++++++++++
+ 16 files changed, 220 insertions(+), 4 deletions(-)
+```
+
+**Hash do commit que está em `origin/main`, conferido com `git fetch origin main && git log -1 origin/main`:**
+
+```
+d34f610ab2967d24492086e8ac48a84ef6e56a9f
+Leitura semanal da Sentinela — 2026-12-16 (4 ilhas: indexacao, posicoes, despacho e ultima_ronda)
+2026-12-16 20:17:35 +0000
+a000c9c..d34f610  HEAD -> main
+```
+
+O push foi aceito de primeira, sem recusa, sem rebase e sem force. `origin/main` mostra este hash.
+
+**CONTAGEM DO QUE MUDOU, conferida relendo os arquivos NO DISCO DEPOIS de gravar (`grep -c` e `wc -l`),
+não pelo que a execução achou que escreveu:**
+
+```
+ilha             idx 2026-12-16  pos secao 16/12  PROMPT despacho 16/12  ESTADO 20:05Z   linhas idx/pos/PROMPT/ESTADO
+clubedomosaico             1              1                  1                1          141/574/3745/855
+rodametria                 1              1                  1                1           14/169/2772/1486
+robometria                 1              1                  1                1           21/281/2128/751
+aquametria                 1              1                  1                1          274/469/890/601
+```
+
+16 edições pedidas, 16 aplicadas, 16 arquivos tocados. Cada uma das quatro marcas aparece **exatamente uma
+vez** por ilha — nenhuma duplicada, nenhuma faltando. As 4 linhas removidas são exatamente os 4
+`ultima_ronda:` antigos que a instrução mandou trocar (clubedomosaico `2026-12-14T14:56Z`, rodametria
+`2026-12-11T16:05Z`, robometria `2026-12-16T14:52Z`, aquametria `2026-12-09T20:05Z`); nada mais foi apagado.
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** As 12 âncoras exatas foram encontradas, o commit saiu, o push foi
+aceito de primeira e `origin/main` confirma o hash. Não há mensagem de erro a transcrever.
+
+**NADA ALÉM DISTO.** Nenhum banco de dados tocado, nenhum link de afiliado gerado, nenhuma ilha reservada,
+nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado além da linha `ultima_ronda:` que a
+instrução nomeou em cada ESTADO.md, nenhum bloco de fila executado, nada publicado, nenhum `publicar: true`,
+Sync não acionado, site não verificado, nenhuma conta criada. Nenhum contato pessoal de terceiros foi
+escrito — a instrução não trouxe nenhum. Os únicos arquivos escritos são os 16 que a instrução nomeou,
+mais este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6.
