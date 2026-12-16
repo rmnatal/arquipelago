@@ -13871,3 +13871,92 @@ tocar foi tocado, nenhum bloco de fila foi executado, nada foi publicado e o Syn
 `MAOS-LOG.md` e o unico arquivo fora do que a instrucao nomeou, e e a excecao obrigatoria.
 
 Esta secao entra no commit seguinte, como o passo 6 permite.
+
+## 2026-12-16, 12h08 de Brasilia (15h08 UTC) — SEGUNDO DISPARO DA MESMA ESCRITA DE 16/12: **NADA FOI ESCRITO, PORQUE O PRIMEIRO DISPARO TINHA CHEGADO INTEIRO AO `main`. OS QUATRO ARQUIVOS FORAM CONFERIDOS BYTE A BYTE E OS QUATRO FORAM PULADOS.**
+
+O disparo chegou dizendo que a escrita das 14h57Z **nao** tinha chegado ao `main` e **nao** tinha deixado
+secao neste log — conferido no raw as 15h0xZ, com quebra de cache, nos quatro arquivos. **A conferencia
+feita aqui, no repositorio clonado e com `git fetch` na frente, diz o contrario: o primeiro disparo
+chegou inteiro.** O raw do GitHub serviu cache velho; o `git` nao serve.
+
+O que o `origin/main` ja trazia quando este disparo comecou:
+
+```
+877ff50d97483713113d267cce52ca703baf7253  MAOS-LOG: secao do disparo de 16/12/2026 12h01 BRT (15h01Z)
+6f7a0d45b3b35f9b95ee14de943b2977a4ce6712  Sentinela 16/12: ronda tecnica robometria (...)
+```
+
+```
+$ git show --stat --format='' 6f7a0d4
+ dados/PAINEL.md                     | 106 +++++++++++++++++++-----------------
+ ilhas/robometria/ESTADO.md          |   2 +-
+ ilhas/robometria/PROMPT.md          |  43 +++++++++++++++
+ ilhas/robometria/dados/consertos.md |   1 +
+ 4 files changed, 100 insertions(+), 52 deletions(-)
+```
+
+**A CONFERENCIA, ARQUIVO POR ARQUIVO, FEITA POR `diff` CONTRA O TEXTO DO DISPARO E NAO POR LEITURA DE
+OLHO.** O texto pedido em cada um dos quatro foi gravado num arquivo de rascunho e passado por `diff`
+contra o que esta no `main` de hoje. Os quatro voltaram sem uma linha de diferenca:
+
+```
+ARQUIVO 1  ilhas/robometria/ESTADO.md           (linha 9, a unica ^ultima_ronda:)  IDENTICO -> PULADO
+ARQUIVO 2  ilhas/robometria/PROMPT.md           (linhas 48-90, as 43 do bloco)     IDENTICO -> PULADO
+ARQUIVO 3  ilhas/robometria/dados/consertos.md  (linha 20)                         IDENTICO -> PULADO
+ARQUIVO 4  dados/PAINEL.md                      (arquivo inteiro, 87 linhas)       IDENTICO -> PULADO
+```
+
+Posicao conferida junto com o conteudo, porque texto certo em lugar errado nao e texto certo: o bloco do
+`PROMPT.md` esta nas linhas 48 a 90, termina na linha de tres hifens seguida de uma linha em branco, e a
+linha 91 e o `## DESPACHO DA SENTINELA — 2026-12-11`, que era exatamente a linha 48 de antes; a linha do
+`consertos.md` esta na linha 20, logo DEPOIS da `| 2026-11-20 | — | **Nenhum conserto` (linha 19) e ANTES
+da linha em branco (21) que precede o `## 14/09/2026 — primeira ronda desta ilha a registrar aqui`
+(linha 22).
+
+**ZERO DUPLICATA, CONTADO E NAO SUPOSTO:**
+
+```
+$ grep -c '^ultima_ronda:' ilhas/robometria/ESTADO.md                        1
+$ grep -o '^ultima_ronda: [0-9TZ:-]*' ilhas/robometria/ESTADO.md             ultima_ronda: 2026-12-16T14:52Z
+$ grep -c '^## DESPACHO DA SENTINELA — 2026-12-16' ilhas/robometria/PROMPT.md   1
+$ grep -c '^| 2026-12-16 |' ilhas/robometria/dados/consertos.md              1
+```
+
+Uma linha de `ultima_ronda:` e ela traz `2026-12-16T14:52Z` — a de 09/12 foi substituida e nao duplicada.
+Um unico despacho de 2026-12-16 no `PROMPT.md`. Uma unica linha de 2026-12-16 no `consertos.md`.
+
+**CONTAGEM CONFERIDA RELENDO OS ARQUIVOS DEPOIS, nunca pelo que se achou ter escrito:**
+
+```
+$ wc -l
+   751 ilhas/robometria/ESTADO.md
+  2114 ilhas/robometria/PROMPT.md
+   146 ilhas/robometria/dados/consertos.md
+    87 dados/PAINEL.md
+
+$ sha256sum
+7351463fc215325f22a08c77cd34c921a6080b7efb889425fe97a5700edc9fe7  ilhas/robometria/ESTADO.md
+b5146de2897dccee81ad1391b4e22bb2578bbaa4ed21017fb35079c188f859b8  ilhas/robometria/PROMPT.md
+8902c5dd517dabf558a2cd8ac39ceea614bd13ef6bb46669953fbc9a5a440ff7  ilhas/robometria/dados/consertos.md
+3f8281d619bce09c321f87db342ca7384fe81711ad13f9f304344ae37b351b77  dados/PAINEL.md
+```
+
+**O ESTADO DA ARVORE DEPOIS DA CONFERENCIA, que e a prova de que nada foi tocado:**
+
+```
+$ git status --porcelain
+(vazio)
+$ git diff --stat origin/main
+(vazio)
+```
+
+Arvore limpa e zero diferenca contra o `origin/main` — nenhum dos quatro arquivos foi aberto para
+escrita neste disparo. **O commit do trabalho desta escrita e o `6f7a0d4`, do primeiro disparo; este
+disparo nao gerou commit de trabalho porque nao havia o que gravar.** O unico commit deste disparo e o
+desta secao de log.
+
+**NADA ALEM DISTO.** Nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabecalho de
+estado tocado, nenhum bloco de fila executado, nada publicado, Sync nao acionado, nenhuma conta criada.
+O `MAOS-LOG.md` e o unico arquivo que este disparo escreve, e e a excecao obrigatoria do passo 6 — que
+vale inclusive para disparo que nao teve o que fazer, porque "nao havia o que gravar" so e verificavel
+se ficar escrito.
