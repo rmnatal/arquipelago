@@ -138,3 +138,32 @@ Uma linha por leitura semanal, por consulta ou por página. **Nunca sobrescrever
 - **INTERLINKAGEM ENTRE ILHAS: ZERO, medido hoje nas QUATRO homes** (`curl` com quebra de cache, procurando o domínio das outras cinco ilhas no HTML servido). Nenhuma ilha aponta para nenhuma outra. **E isto fica como está, de propósito:** os quatro nichos não se tocam (aquarismo, robô aspirador, mosaico, mobilidade elétrica), então link cruzado aqui seria link sem razão editorial — exatamente o padrão de troca de link que a 12.1 proíbe. A linha existe para a próxima leitura não remedir por hábito.
 - **BACKLINK e MARCA: ainda sem dado.** O selo da 14.7 está no ar desde 04/12 e a metade que o transforma em link é a conversa com as dez lojas, que é gesto do Raphael e está em `dados/despachos.md`.
 - Rampa: **MANTÉM O RITMO NORMAL** — `piso: abaixo` (12 de 40), 21.1 e 21.8.
+
+## Leitura semanal de 2026-12-16 — janela 08→14/12 (7 dias), medida pela nuvem (`dados/search-console-2026-12-16.md`)
+
+**A ILHA EM FOCO TOTAL MAIS QUE TRIPLICOU A IMPRESSÃO: 54, contra 16 em 09/12.** 0 clique, posição média 12,7. A série de seis leituras: 8 → 2 → 1 → 0 → 16 → **54**.
+
+| consulta | página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|---|
+| patinete eletrico suporta quantos kg | /peso-maximo-patinete-eletrico/ | 11,0 | não existia na tabela | 3 | 0 | **11-20** |
+| ncm scooter eletrica | / | 65,3 | não existia na tabela | 3 | 0 | 21+ |
+| ncm 87116000 | /para-lojas/ | 95,0 | não existia na tabela | 1 | 0 | 21+ |
+| quantos quilos um patinete elétrico aguenta | /peso-maximo-patinete-eletrico/ | não apareceu nesta janela | 8,0 | 0 | 0 | — |
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /peso-maximo-patinete-eletrico/ | 8,0 | 8,7 | 47 | 0 | 4-10 |
+| / | 35,5 | sem impressão | 6 | 0 | 21+ |
+| /para-lojas/ | 95,0 | sem impressão | 1 | 0 | 21+ |
+| as outras 9 URLs do sitemap | sem impressão | sem impressão | 0 | 0 | sem impressão |
+
+- **O FATO DA SEMANA, E ELE CONFIRMA O QUE A LEITURA DE 09/12 ESCREVEU:** as 54 impressões saem de TRÊS páginas, e as três são páginas que entraram na disputa recentemente. Esta ilha nunca teve problema de ranqueamento — teve problema de não ter página na disputa. **O custo da trava da seção 34 passou a ser mensurável em impressão:** a última URL nova é de 16/11, há 30 dias, e a curva de impressão responde exatamente às páginas que nasceram.
+- **A PRIMEIRA LINHA DE BANDA DO DINHEIRO DA ILHA EM FOCO:** `patinete eletrico suporta quantos kg` em **11,0**. Pela 12.1 esta é a única banda em que trabalho pequeno vira página um, e ela tem prioridade sobre qualquer outra linha desta ilha. É a proposta 1 do despacho de hoje.
+- **CTR ZERO EM PRIMEIRA PÁGINA, PELA SEGUNDA SEMANA:** `/peso-maximo-patinete-eletrico/` tem **47 impressões em posição 8,0 e ZERO clique** (eram 16 em 8,7 com zero em 09/12). Pela 12.1, banda 4-10 é trabalho de CTR e não de conteúdo. É a proposta 2.
+- **UM EIXO NOVO APARECEU SOZINHO E ESTÁ SERVINDO A PÁGINA ERRADA:** `ncm scooter eletrica` (65,3) é servida pela HOME, enquanto `/para-lojas/` — que é a página do eixo NCM e teve a primeira impressão da vida dela hoje — aparece só em `ncm 87116000`, em 95,0. Pela 12.1, banda 21+ é cobertura de intenção, e a consulta está nomeada. É a proposta 3.
+- **PISO DA 25.2 NESTA ILHA, contado no banco hoje e não estimado:** `dados/anuncios-por-consulta.json` tem **179 ofertas lidas em três consultas, 86 que servem, e as 86 com link de afiliado, `url_produto` e `sub_id_1 = rodametria`** — ZERO sem piso e ZERO sem `url_produto`. Sub_id_2: `patineteeletrico` 50, `bicicletaeletrica` 33, `motoeletrica` 3. As três consultas têm `piso_da_busca` preenchido. Em `dados/veiculos.json` há 1 publicável (com piso, degrau 1) e 16 fora do universo publicável (3 `excluido_do_banco`, 13 `rascunho`); em `dados/pecas.json`, 1 publicável com piso e 2 em rascunho. **Nenhum item publicável desta ilha está sem saída de compra.**
+- **ZERO LINK DE AFILIADO GERADO NESTA PASSADA, pela 6ª semana, e a causa é nomeada e não é esforço:** a 25.8 proíbe gerar link à mão; a rota automática é a Open API da Shopee, que é ferramenta de COLETA da Fundação e **rodou nesta ilha em 07/12 e 10/12** (`canal: API de afiliado da Shopee (productOfferV2), credencial no ambiente`); e não existe item publicável sem piso para gerar link. O que falta é o degrau 2 da 25.1 — os **5 links do Mercado Livre da moto elétrica**, cujo gerador tem reCAPTCHA e exige clique do Raphael, abertos desde 11/11, hoje com **35 dias**. Pela 25.2 isso nunca bloqueia página: é oportunidade, não plano.
+- **VENDAS: ainda sem dado, e medido hoje nos dois programas.** Mercado Livre Afiliados (perfil RMNATAL), últimos 7 dias até 16/dez: **0 clique, 0 pedido, R$ 0**, lido no painel. Shopee Afiliados: **NÃO MEDIDO** — o painel redirecionou para `shopee.com.br/buyer/login` nas DUAS tentativas (dashboard e Relatório de cliques), ou seja, a sessão está deslogada, e a Sentinela não faz login. É gesto do Raphael.
+- **INTERLINKAGEM ENTRE ILHAS: ZERO, REMEDIDO HOJE nas QUATRO homes** (`curl` com quebra de cache, procurando o domínio das outras cinco ilhas no HTML servido: clubedomosaico 124.335 bytes, rodametria 128.204, robometria 103.587, aquametria 97.432 — nenhuma aponta para nenhuma). **E isto fica como está, de propósito:** os quatro nichos não se tocam, então link cruzado seria link sem razão editorial — o padrão de troca de link que a 12.1 proíbe. A linha existe para a próxima leitura não remedir por hábito.
+- **BACKLINK e MARCA: ainda sem dado.** Nenhuma consulta de marca própria apareceu em nenhuma das quatro ilhas nesta janela.
+- Rampa: **MANTÉM O RITMO NORMAL** — `piso: abaixo` (12 de 40), 21.1 e 21.8.

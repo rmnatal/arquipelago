@@ -221,6 +221,20 @@ Medido em 10/09/2026 (Planejador de palavras-chave, conta do Raphael, faixas; SE
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL) — ILHA FORA DO FOCO E COM O SYNC DESLIGADO HÁ 27 DIAS: TERCEIRO RECORDE SEGUIDO (575 IMPRESSÕES, 9 CLIQUES) E A BANDA DO DINHEIRO TRIPLICOU, DE 5 PARA 16 LINHAS NOMEADAS
+
+**ESTE DESPACHO NÃO ABRE TRABALHO.** A 1.2 põe o foco total na rodametria e o Sync desta ilha está desligado desde 19/11 — nada que se escreva aqui chega ao ar. É registro pela 1.2-b.1 (modo de medição), e as linhas abaixo existem para a execução que reservar esta ilha no dia em que o foco sair não gastar passada redescobrindo.
+
+**RAMPA: MANTÉM, NÃO DOBRA** (terceira leitura seguida) — 97 de 105 indexadas (92%); as MESMAS 8 fora do índice de 25/11, hoje com 26 dias, e **duas pioraram** de "Discovered" para "URL is unknown to Google" (`/loja/vasos/` e `/materiais/torques-para-mosaico/torques-vonder-8-polegadas-com-roldanas/`). Pela 14.6, "unknown" é falha de DESCOBERTA e a alavanca é link interno, não texto.
+
+1. **A LINHA DE MAIOR ROI DO ARQUIPÉLAGO HOJE, e ela é uma família de consultas numa página só.** `seladora para mdf cru` 13,2 · `selador para mdf cru` 11,9 · `selador mdf cru` 12,0 · `selante para mdf cru` 12,0 — **17 impressões, quatro consultas, banda 11-20**, todas servidas por `/materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/`, que soma **37 impressões em 10,1 com ZERO clique**. O que a 12.1 manda nesta banda: `<title>` e meta com as palavras da consulta ("selador para MDF cru"), a resposta direta subindo para o primeiro parágrafo, e três links internos de irmãs com âncora igual à consulta. *Pronto quando:* o HTML servido daquela URL trouxer "selador para MDF cru" no `<title>` e a leitura semanal seguinte medir a família em posição ≤10. **Bloqueado pelo Sync e pelo foco — não execute.**
+2. **A BANDA 11-20 DESTA ILHA TRIPLICOU EM UMA SEMANA: de 5 linhas nomeadas em 09/12 para 16 hoje.** Além da família do item 1: `material para mosaico` 11,2 e 11,0 · `material mosaico` 13,0 · `pastilhas pretas` 11,0 · `pastilha de vidro para mosaico` 11,0 · `pastilha de vidro amarela` 12,0 · `rejunte em pasta` 11,5 · `borracha de rejunte` 12,0 · `borracha para passar rejunte` 11,0 · `alicate para mosaico` 11,0 (era 17,0) · `esponja para rejunte` 17,0 · `qual a melhor cola para azulejo` 12,0. Cada uma é tarefa nomeada pela 12.1, nunca "melhorar o SEO da página". **Bloqueado pelo Sync e pelo foco.**
+3. **NÃO SE TOCA:** `/materiais/qual-cola-usar-no-mosaico/` chegou a **1,0** em três consultas (`rejunte cola` 10 impressões, `cola para rejunte` 6, `cola de rejunte` 2) e soma 169 impressões com 3 cliques. Pela 12.1, banda 1-3 se registra e passa adiante.
+4. **PISO DA 25.2, CONTADO NO BANCO HOJE E NÃO ESTIMADO: 43 publicáveis, ZERO sem `url_busca`.** Sem `url_produto`: **19 de 43**, todos com `motivo_sem_ficha` escrito registro a registro (13 são as pastilhas GlassMosaic). Pela 25.4-b.4 é dívida de mercado com causa, não item intestável. **Zero item desta ilha sem saída de compra.**
+5. **O QUE CONTINUA ABERTO E NÃO É DESTA LEITURA:** os **nove links de compra mortos** de 24 medidos em 14/12 (despacho ALTA de 14/12, hoje com 2 dias) e os 8 itens de 27/11. Nenhum deles chega ao ar enquanto o Sync estiver desligado — é o item 1 da lista do Raphael, 27 dias.
+
+**NADA FOI APAGADO DE DESPACHO ANTERIOR NESTA PASSADA, e isso é medição:** o `manifest.json` desta ilha segue na revisão 94, a mesma de 12/11 — nenhuma execução entregou nada desde o despacho de 14/12, então não há item cumprido a riscar.
+
 ## DESPACHO DA SENTINELA — 2026-12-14 (RONDA TÉCNICA) — A ILHA ESTÁ ÍNTEGRA NO AR COM 105 DE 105 URLS EM 200, E **NOVE DOS 24 LINKS DE COMPRA COM FICHA ESTÃO MORTOS** — 37,5%, O PIOR NÚMERO JÁ MEDIDO NO ARQUIPÉLAGO
 
 Ronda de 2026-12-14, 13h5xZ–14h5xZ. Ilha escolhida pela **regra de dívida da seção 12**, não pelo foco: nenhuma ilha recebeu código novo desde a ronda anterior, e entre as três fora do foco empatadas em `ultima_ronda: 2026-12-09T20:05Z` o desempate da seção 1 (prioridade, depois ordem alfabética) deu esta.

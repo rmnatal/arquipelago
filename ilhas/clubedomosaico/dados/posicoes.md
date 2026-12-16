@@ -516,3 +516,59 @@ A tabela por PÁGINA completa, com as 26 páginas que tomaram impressão, está 
 - **A BANDA DO DINHEIRO (11-20) DESTA ILHA TEM CINCO LINHAS NOMEADAS, e elas ficam registradas para quando a ilha voltar ao foco:** `cola para mosaico de azulejo` 11,0 · `selador para mdf cru` 11,0 · `pastilha de vidro para mosaico` 11,5 (na ficha da pastilha preta) · `rejunte acrílico` 14,5 · `alicate para mosaico` 17,0. **Nenhuma ação:** 1.2, e o Sync está desligado há 20 dias de qualquer forma.
 - **A MAIOR CONCENTRAÇÃO DE IMPRESSÃO DESTA ILHA ESTÁ NUMA FICHA SÓ, E ELA ESTÁ NA BORDA DA PRIMEIRA PÁGINA COM ZERO CLIQUE:** `/materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/` soma **17 impressões em quatro consultas** (6,0 a 10,6) e **0 clique**. Pela 12.1 isso é trabalho de CTR — título e meta que prometam o número e a faixa. Fica nomeado para a volta do foco.
 - Indexação: as mesmas 8 URLs fora do índice de 02/12, nenhuma entrou em 7 dias. Pela 14.6, **não dobra**.
+
+## Leitura semanal de 2026-12-16 — janela 08→14/12 (7 dias), medida pela nuvem (`dados/search-console-2026-12-16.md`)
+
+**575 impressões (recorde), 9 cliques (recorde), posição média 8,9** (contra 498, 8 e 10,4 em 09/12). **Terceira semana seguida de recorde nas três grandezas**, e os 9 cliques são TRÊS QUARTOS dos 12 do arquipélago inteiro nesta semana.
+
+| consulta | página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|---|
+| rejunte cola | /materiais/qual-cola-usar-no-mosaico/ | 1,0 | não estava na tabela | 10 | 0 | 1-3 |
+| seladora para mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 13,2 | não estava na tabela | 8 | 0 | **11-20** |
+| selador para mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 11,9 | 11,0 | 7 | 0 | **11-20** |
+| cola para mosaico | /materiais/qual-cola-usar-no-mosaico/ | 9,7 | não estava na tabela | 6 | 0 | 4-10 |
+| cola para rejunte | /materiais/qual-cola-usar-no-mosaico/ | 1,0 | 7,0 | 6 | 0 | 1-3 |
+| material para mosaico | / | 11,2 | 9,5 (em /materiais/) | 6 | 0 | **11-20** |
+| rejunte para mosaico | /materiais/rejunte-para-mosaico/ | 8,0 | 5,7 | 4 | 0 | 4-10 |
+| cola para rejunte de banheiro | /materiais/qual-cola-usar-no-mosaico/ | 10,7 | 10,2 | 3 | 0 | 4-10 |
+| borracha de rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 12,0 | 10,6 | 2 | 0 | **11-20** |
+| borracha para rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 10,5 | 6,0 | 2 | 0 | 4-10 |
+| cola de rejunte | /materiais/qual-cola-usar-no-mosaico/ | 1,0 | não estava na tabela | 2 | 0 | 1-3 |
+| pastilhas pretas | /materiais/pastilha-de-vidro-para-mosaico/pastilha-de-vidro-preta-para-mosaico/ | 11,0 | não estava na tabela | 2 | 0 | **11-20** |
+| rejunte em pasta | /materiais/rejunte-para-mosaico/rejunte-acrilico-quartzolit-branco-1-kg/ | 11,5 | não estava na tabela | 2 | 0 | **11-20** |
+| picassiete | /como-fazer/o-que-e-mosaico-picassiete/ | 1,0 | 6,0 (sem página atribuída) | 1 | **1** | 1-3 |
+| alicate para mosaico | /materiais/alicate-para-mosaico/ | 11,0 | 17,0 | 1 | 0 | **11-20** |
+| borracha para passar rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 11,0 | 10,2 | 1 | 0 | **11-20** |
+| esponja para rejunte | /materiais/rejunte-para-mosaico/esponja-para-limpar-rejunte-kit-3-ou-5-unidades/ | 17,0 | não estava na tabela | 1 | 0 | **11-20** |
+| material mosaico | /materiais/ | 13,0 | não estava na tabela | 1 | 0 | **11-20** |
+| material para mosaico | /materiais/ | 11,0 | 9,5 | 1 | 0 | **11-20** |
+| pastilha de vidro amarela | /materiais/pastilha-de-vidro-para-mosaico/pastilha-de-vidro-amarela-para-mosaico/ | 12,0 | não estava na tabela | 1 | 0 | **11-20** |
+| pastilha de vidro para mosaico | /materiais/pastilha-de-vidro-para-mosaico/pastilha-de-vidro-preta-para-mosaico/ | 11,0 | 11,5 | 1 | 0 | **11-20** |
+| qual a melhor cola para azulejo | /materiais/qual-cola-usar-no-mosaico/ | 12,0 | não estava na tabela | 1 | 0 | **11-20** |
+| selador mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 12,0 | não estava na tabela | 1 | 0 | **11-20** |
+| selante para mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 12,0 | não estava na tabela | 1 | 0 | **11-20** |
+| as outras 16 consultas nomeadas (40 linhas no total) | várias | 1,0 a 74,0 | — | 1 a 2 cada | 0 | várias |
+
+| página | posição hoje | impressões | cliques | banda |
+|---|---|---|---|---|
+| /materiais/qual-cola-usar-no-mosaico/ | 6,3 | 169 | 3 | 4-10 |
+| /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 8,6 | 39 | 0 | 4-10 |
+| /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 10,1 | 37 | 0 | 4-10 |
+| /como-fazer/o-que-e-trencadis/ | 6,5 | 36 | 0 | 4-10 |
+| /materiais/quantas-pastilhas-para-mosaico/ | 7,1 | 35 | 0 | 4-10 |
+| /materiais/rejunte-para-mosaico/esponja-para-limpar-rejunte-kit-3-ou-5-unidades/ | 9,9 | 23 | 0 | 4-10 |
+| /materiais/alicate-para-mosaico/ | 10,3 | 21 | 0 | 4-10 |
+| / | 11,4 | 19 | 1 | **11-20** |
+| /materiais/pastilhas-para-mosaico/ | 15,7 | 19 | 1 | **11-20** |
+| /materiais/acabamento/ | 7,4 | 16 | 3 | 4-10 |
+| /materiais/rejunte-para-mosaico/ | 6,1 | 16 | 0 | 4-10 |
+| /como-fazer/o-que-e-mosaico-picassiete/ | 5,1 | 15 | 1 | 4-10 |
+| /materiais/ | 17,1 | 7 | 0 | **11-20** |
+| /como-fazer/ | 14,0 | 7 | 0 | **11-20** |
+| as outras 28 páginas com impressão | 2,5 a 38,3 | 1 a 12 cada | 0 | várias |
+
+- **A BANDA DO DINHEIRO DESTA ILHA DOBROU DE TAMANHO EM UMA SEMANA: de 5 linhas nomeadas em 09/12 para 16 hoje.** E a maior delas é uma FAMÍLIA numa página só: `seladora para mdf cru` 13,2 · `selador para mdf cru` 11,9 · `selador mdf cru` 12,0 · `selante para mdf cru` 12,0 — **17 impressões em quatro consultas, todas na banda 11-20, todas servidas por `/materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/`**, que soma 37 impressões em posição 10,1 com ZERO clique. Pela 12.1 isso é a linha de maior ROI do arquipélago inteiro hoje. **Nenhuma ação:** 1.2 e Sync desligado há 27 dias.
+- **A PÁGINA DO DINHEIRO DESTA ILHA CHEGOU A 1,0 EM TRÊS CONSULTAS:** `rejunte cola` (10 impressões), `cola para rejunte` (6) e `cola de rejunte` (2) servem `/materiais/qual-cola-usar-no-mosaico/`, que soma **169 impressões, 3 cliques, posição 6,3**. Em 09/12 a mesma página estava em 7,0 e 10,2 nas consultas equivalentes. Pela 12.1 posição 1-3 **não se toca**.
+- **O ÚNICO CLIQUE NOMEADO DA SEMANA:** `picassiete` → `/como-fazer/o-que-e-mosaico-picassiete/`, posição 1,0, CTR 100%. Os outros 8 estão anonimizados.
+- Indexação: as MESMAS 8 URLs fora do índice de 25/11, hoje com 26 dias, e **duas andaram para trás para "URL is unknown to Google"**. Pela 14.6, **não dobra** — e nada chegaria ao ar de qualquer forma.
+- Piso da 25.2 nesta ilha, contado no banco hoje e não estimado: **43 publicáveis nos cinco arquivos `materiais-*.json`, ZERO sem `url_busca`**. Sem `url_produto`: **19 de 43**, todos com `motivo_sem_ficha` escrito registro a registro — 13 deles as pastilhas GlassMosaic. Pela 25.4-b.4 é dívida de mercado com causa escrita, não item intestável.

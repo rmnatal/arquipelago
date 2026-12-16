@@ -97,6 +97,21 @@ e os dois são passo do Raphael. **A receita do Arquipélago em 22/10/2026 é de
 — e nenhum desfecho desta seção pode ser lido como medição dela.
 
 
+## DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL) — ILHA EM MODO DE MEDIÇÃO (1.2-b.1): DUAS PÁGINAS DESABARAM PARA A BANDA 11-20 SOZINHAS, UMA SUBIU VINTE E TRÊS CASAS SOZINHA, E A CANIBALIZAÇÃO `__trashed` CRESCEU DE 11 PARA 16 IMPRESSÕES
+
+**ESTE DESPACHO NÃO ABRE BLOCO E NÃO PROPÕE ACELERAÇÃO.** Ilha fora do foco, modo de medição (1.2-b.1): mede e registra. As linhas abaixo existem para a execução que reservar esta ilha quando o foco sair não gastar passada redescobrindo.
+
+**RAMPA: MANTÉM.** `piso: atingido`; 51 de 52 indexadas (98%), 0 sem veredito, e a série continuaria autorizando dobrar — o que impede leva nova é o foco total e absoluto na rodametria (1.2), nunca a 14.6.
+
+1. **REGISTRO — DUAS PÁGINAS SAÍRAM DA PRIMEIRA PÁGINA SEM NINGUÉM TOCAR NELAS:** `/calculadora-de-iluminacao/` de **8,9 para 18,5** (11 impressões) e `/peixes/tetras/` de **6,3 para 15,1** (11 impressões). As duas estão agora na banda 11-20, que pela 12.1 é a única em que trabalho pequeno vira página um. Para quando o foco sair: `<title>` e meta com as palavras da consulta, resposta direta no primeiro parágrafo, tabela pré-renderizada cobrindo o caso exato, três links internos de irmãs que já rankeiam. **Nenhuma ação agora.**
+2. **REGISTRO — E UMA SUBIU VINTE E TRÊS CASAS, TAMBÉM SOZINHA:** `/calculadora-de-potencia-do-aquecedor/`, de 28,3 para **4,7**. Pela 12.1, página que sobe **não se toca** por mais uma semana.
+3. **REGISTRO — A CANIBALIZAÇÃO POR CAMINHO `__trashed` CRESCEU 45% EM UMA SEMANA: de 11 para 16 impressões.** `/peixes-2__trashed/ciclideos-anoes/quantos-litros-para-ramirezi/` com 14 em 5,2 e `/peixes-2__trashed/acaras/` com 2 em 8,0, nenhuma das duas nas 52 URLs do sitemap. É a segunda leitura seguida com o mesmo achado, e ele está CRESCENDO — quando esta ilha voltar ao foco, isto deixa de ser registro e vira item: são impressões que a ilha ganha num endereço que ela não controla e que não leva ao bloco de compra.
+4. **REGISTRO — OS TRÊS CLIQUES DA SEMANA SAÍRAM DA MESMA PÁGINA:** `/calculadora-de-midia-filtrante/`, 118 impressões em 4,8, CTR 2,5%; e a consulta `quanto de mídia biológica por litro` apareceu nomeada em 5,3. Melhor número de clique desta ilha desde 25/11.
+5. **PISO DA 25.2, CONTADO NOS QUATRO BANCOS DE PRODUTO HOJE E NÃO ESTIMADO: 78 itens, ZERO sem `url_busca`.** Sem `url_produto`: **42 de 78**, **todos com causa escrita registro a registro** (`afiliado.motivo` ou `motivo_sem_url_produto`) — dívida de mercado pela 25.4-b.4, não item intestável. **Nenhum item publicável desta ilha está sem saída de compra.**
+6. **O QUE CONTINUA ABERTO E NÃO É DESTA LEITURA:** a única URL fora do índice, `/peixes/tetras/quantos-litros-para-tetra-neon/`, **quinta leitura em "Crawled - currently not indexed"**; e os dois itens do despacho de 07/12 (links de entrada de miolo e a rota `/casca` em `rest_no_route`).
+
+**NADA FOI APAGADO DE DESPACHO ANTERIOR NESTA PASSADA, e isso é medição:** o `manifest.json` desta ilha segue na revisão 138, a mesma de 21/10 — nenhuma execução entregou nada desde então, então não há item cumprido a riscar.
+
 ## DESPACHO DA SENTINELA — 2026-12-07 (RONDA DIÁRIA TÉCNICA, varredura das ilhas fora do foco) — A ILHA ESTÁ SÃ NO AR, E DUAS PÁGINAS INSTITUCIONAIS SEGUEM ABAIXO DO PISO DE LINK DE ENTRADA DA 16.4(f)
 
 **O QUE FOI MEDIDO HOJE NESTA ILHA, pela decisão do Raphael de 28/09/2026:** **52 de 52** URLs do sitemap em **200** com quebra de cache; as três portas da 29.2 com o `content-type` certo e caminho virgem em **404 na página da própria ilha**, zero byte de HostGator; `/status` **138** = `manifest.json` **138**; **zero `&#038;` dentro de `<script>`** nas 52. **E uma ausência dita em vez de omitida:** o `/casca` desta ilha **não serve o retrato da porta** (`tem_bloco_wordpress` e `quedas` vêm vazios), então "a porta está de pé" aqui é **inferência das 52 URLs em 200 e das três portas verdes**, nunca leitura do contador da 29.4-c — que é o que as outras duas ilhas no ar já têm.
