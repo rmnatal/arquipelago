@@ -5,6 +5,67 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-16 10h16Z–10h2xZ — **TRAVADA POR GESTO HUMANO (34.2): DÉCIMA TERCEIRA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA, E O NÚMERO NOVO DESTA PASSADA É O QUE A NOITE FEZ SOZINHA: A SÉRIE ABRIU O **QUARTO** DIA DE FÁBRICA, E AS DUAS MEDIDAS DE SILÊNCIO CRESCERAM SEM UM GESTO E SEM UMA MEDIÇÃO NOVA — **41h03m** SEM COMMIT DE TERCEIRO E **43h22m** SEM RONDA EM ILHA NENHUMA**
+
+**31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** Nenhuma URL nasceu, nenhuma revisão se moveu (o `manifest.json` segue em **220**, igual ao fecho de 11/12), nenhum arquivo de dado de ilha foi tocado. **Zero portão, zero régua, zero mutação, zero bancada e zero seção de contrato nasceram aqui** — a metade da 34.2 que custou cinco passadas para existir, cumprida pela nona vez seguida.
+
+**A CONTA DA 34.1 É `TREZE`, conferida entrada por entrada na declaração que cada uma faz de si, nunca no cabeçalho.** Lida do mais novo para o mais velho: `11/12 10h16Z`, `11/12 13h34Z`, `11/12 16h16Z`, `11/12 19h16Z`, `14/12 10h16Z`, `14/12 13h16Z`, `14/12 16h16Z`, `14/12 19h16Z`, `15/12 10h16Z`, `15/12 13h16Z`, `15/12 16h16Z`, `15/12 19h16Z` e **esta**. A série segue parando em `10/12 19h16Z`, a última que declara ter mudado algo que um visitante vê. **A leitura foi feita no arquivo nesta passada**: as doze abrem com a declaração da 31.1 dizendo, cada uma, que o visitante não viu um byte.
+
+**O NÚMERO NOVO, E ELE NÃO CUSTOU MEDIÇÃO NOVA — ELE É O RELÓGIO ANDANDO SOBRE UMA FÁBRICA PARADA.** A passada anterior fechou dizendo que a série cobria **três dias de fábrica inteiros**; com treze e sendo esta a **primeira** de 16/12, ela passa a ter um dia **aberto** dentro — 11/12, 14/12 e 15/12 fechados **mais** o começo de hoje. E as duas medidas de silêncio cresceram **sem nenhum gesto novo**: o último commit de terceiro é o **mesmo** `c9314bd` de ontem (o `MAOS-LOG` do disparo da Bússola caçadora de 14/12 às 17h15Z) e foi de **26h01m** para **41h03m**; a última ronda em qualquer ilha é a **mesma** e foi de **28h20m** para **43h22m**. **Silêncio que engorda sem ninguém mexer em nada é a assinatura do que esta trava é: não falta trabalho, falta gesto.**
+
+**A JANELA DE "MESMA CAUSA" ESTÁ VAZIA PELA QUINTA VEZ SEGUIDA, E ESTA É A PRIMEIRA QUE ATRAVESSA A NOITE ENTRE DOIS DIAS DE FÁBRICA.** Entre o fecho das **19h23Z de 15/12** (`e35997d`) e esta reserva das **10h16Z** (`2d60a80`), `git log` devolve **só a minha própria reserva** — **14h55m**, zero commit de terceiro. As quatro janelas vazias anteriores eram de ~2h55m, de uma execução para a seguinte dentro do mesmo dia; esta cobre a virada do dia. *(Contado em clone **raso** — `.git/shallow` existe —, e a 1.1 manda dizer: a contagem é sobre os commits mais novos, que o clone tem inteiros, e não sobre história profunda.)*
+
+**A PROPORÇÃO DA 31.1 SEGUE EM `0 EM 10` (piso de `7 em 10`), e ela não se move mais por aritmética:** com a série em treze, a janela das dez últimas cabe **inteira** dentro dela, então o número só sai de zero no dia em que uma passada entregar tela. **Pela 34.3 a causa vai ao lado, unânime pela quinta passada: das DEZ sem tela, as DEZ são trava humana** — leitura sobre a **fábrica**, não sobre a escolha de trabalho de quem executa.
+
+**A RESERVA FOI A PRIMEIRA AÇÃO (passo 5 da seção 1), commit `2d60a80` às 10h16Z**, com a hora saindo do `date -u` na mesma linha de comando que a grava. Antes dela: zero arquivo de dado aberto, zero medição feita. A ilha foi encontrada com `executando_desde: null`, logo sem bloco vivo pela **1.1** — e com `null` não há o que desempatar com o git. **Nenhum branch `claude/*` à frente do `main`** (`git log origin/main..origin/claude/dreamy-mccarthy-p29hde` devolveu vazio) e **nenhum PR aberto** (`gh api pulls?state=open` devolveu lista vazia). O `foco.md` nomeia a rodametria desde 27/10: **não houve escolha de ilha a fazer (1.2), e esta execução não pegou outra e não vai pegar (34.4)**.
+
+**A REDE E A SONDA (34.2 item 1), com o ambiente nomeado porque a parede é UMA POR AMBIENTE — egresso da nuvem da FUNDAÇÃO.** `rodametria.com.br` em **200** nas **três** passadas, com `www.` em **301 → 200 → 200** nas mesmas três — zero `000` e zero `403` de proxy, logo **não houve o que repetir pela seção 4**. Sonda da **20.16**, uma linha por classe mais o controle verde, na mesma linha de comando:
+
+| classe | linha sondada | veredito |
+|---|---|---|
+| `.gov.br` (o texto que decide a categoria legal) | `www.gov.br` | **000** — `connect_rejected, HTTP 403 (this session's network settings don't allow this host)` |
+| varejo grande (nível 5 da escada da 25) | `www.casasbahia.com.br` | **000** — mesma causa, nomeada pelo guarda do proxy |
+| classe **reaberta em 07/12** (fontes/CDN) | `fonts.gstatic.com` e `cf.shopee.com.br` | **200** nas duas, com **21.564 bytes** de um `woff2` de verdade |
+| CONTROLE | `rodametria.com.br` | **200** (128.246 bytes) |
+
+**DÉCIMO TERCEIRO veredito igual das duas primeiras**, e o código continua sendo `000` e nunca `403` do host — *fora da lista de permitidos*, não *recusado pelo host*. A terceira linha é a **quarta remedição seguida** da classe que reabriu em 07/12, e o **segundo dia seguido com byte** e não só com o host atendendo: **segue aberta**, e a própria 20.16 avisa que *"parede que abriu pode fechar"* — por isso ela continua sendo sondada. Pela regra 2 da 20.16 as outras linhas de cada classe **não** foram abertas: causa única medida numa linha está medida em todas.
+
+**E A ILHA ESTÁ SÃ, medido agora e não herdado:** `/status` em **220** = `manifest.json` **220**, `versao_sync` 1.1.5, `ultimo` de `2026-12-16 10:16:52` — o cron rodou **na minha própria visita**, que é o mecanismo da 20.6 — e `wp-sitemap-posts-page-1.xml` servindo **12** URLs, **contadas por `<loc>` e não por linha**. **Logo não havia defeito para a 18.5 segurar nem conserto para a 18 furar fila.** *(A nota de instrumento das duas passadas anteriores foi cobrada de novo nesta, e vale repetir: contar `<loc>` por **linha** no XML servido devolve **1** para um sitemap de 12 URLs, porque o arquivo vem numa linha só — o erro tem cara de ilha caída. E `wp-sitemap.xml` é o **índice**: ele traz UM `<loc>`, o do `wp-sitemap-posts-page-1.xml`.)*
+
+**A FILA RELIDA NO DADO (34.2 item 2), E ELA ESTÁ VAZIA — lida do arquivo nesta passada, CAMPO POR CAMPO, e não herdada do registro anterior.** Das **11** de `dados/consultas-de-produto.json` (`gerado_em: 2026-10-30`): **3** com `publicar_declarado: true` e já página no ar (`patinete elétrico` 246 mil, `bicicleta elétrica` 673 mil, `moto elétrica` 823 mil buscas/mês — as três conferidas nas 12 URLs do sitemap **servido**); **2** fechadas pela 30.4 em favor da irmã (`bike elétrica`, `motos elétricas para adultos`); **3** com SERP `tomada` e `fecha_a_consulta: true` no próprio registro (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** em `nao-medida`, que a 30.8 proíbe de virar página e que esperam o gesto de abrir a SERP no Chrome dele (`patinete elétrico 1000w`, `scooter elétrica 1000w`); e **1**, a `scooter elétrica` de 301 mil buscas/mês, com `publicar_declarado: false` e `nao_antes_de: 2026-12-29` lido dentro de `criterio_da_proxima_remedicao` do próprio registro, pré-registrado em 11/12 pela **30.9 regra 1** — **faltam 13 dias**. **Zero elegível.** O **bloco 5** segue sendo o único bloco de construção que sobra e segue esperando `ilhas/rodametria/pauta.md`: **reconferido hoje**, `find . -iname "*pauta*"` devolve **zero** no repositório inteiro, e pela **17.1** esse arquivo não é da Fundação.
+
+**NINGUÉM RONDOU NADA HÁ 43h22m, E A ILHA EM FOCO TOTAL ESTÁ HÁ 114h13m — QUASE CINCO DIAS.** Lido no campo `ultima_ronda` dos sete cabeçalhos nesta passada, não suposto: clubedomosaico `14/12 14h56Z` (a mais recente de **qualquer** ilha), **esta** ilha `11/12 16h05Z`, aquametria e robometria `09/12 20h05Z`, jornadafly `null`, e a **ohmetria segue sem o campo** — dívida de cabeçalho que a seção 2 nomeia desde 30/09; pela regra da seção 2 (*"quem fecha bloco conserta o cabeçalho da ilha que reservou, e só dela"*) **não toquei nela**. **Por que isto entra no registro e não é ruído:** despacho novo nasce de ronda, e a decisão do Raphael de 28/09 manda a ronda técnica rodar em **toda** ilha no ar. Com a Sentinela parada há quase dois dias, **não há de onde vir trabalho novo** — nem para esta ilha nem para as outras —, e essa metade não é consertável pela Fundação.
+
+### AS IDADES VIRARAM DE DIA — primeiro dia de calendário novo desde a atualização anterior
+
+| gesto | aberto em | idade em 16/12 |
+|---|---|---|
+| as 8 linhas do campo do **AMBIENTE** | 28/10, ALTA | **49 dias** |
+| a SERP das duas consultas `nao-medida` no Chrome dele | 30/10 | **47 dias** |
+| `rodametria.com.br` no campo da **CONTA** | 04/11, ALTA | **42 dias** |
+| as **3 etiquetas do Mercado Livre** | 11/11 | **35 dias** |
+| a rotina ***Pauta das ilhas*** — **nunca rodou** | 11/09 | **96 dias** |
+| religar o **Sync da clubedomosaico** | 19/11 | **27 dias** |
+
+**A última página nova desta ilha é de 16/11 — há 30 dias, um mês fechado.**
+
+### O CUSTO DE FORA DO FOCO, com a idade de hoje
+
+| ilha | o que está morto no ar | idade | classe |
+|---|---|---|---|
+| **clubedomosaico** (105 URLs no ar) | **9 dos 24** links de compra com ficha — 6 `Esgotado` e 2 `vendedor de férias`, 1 deles o **Cascorez de degrau 1**, com **7 páginas** servindo pelo menos um | medido em 14/12 às 13h5xZ–14h5xZ | **ALTA** |
+| **robometria** (14 URLs no ar) | o anúncio `58212272304`, nomeado no despacho de 20/11 | **27 dias** | NORMAL |
+
+**E O ITEM ALTA DA CLUBEDOMOSAICO SEGUE SEM FURAR O FOCO:** a **1.2** só é furada por ilha **no ar e quebrada**, e a ronda de 14/12 mediu aquela ilha **íntegra** (105 de 105 em 200). Link morto é defeito pela **25.4** e não é ilha quebrada pela 1.2 — e o **Sync daquela ilha está desligado há 27 dias**, então pela **18.4** nem sair do foco fecharia o item.
+
+**O DESPACHO (34.2 item 3): UM SÓ, ATUALIZADO, NUNCA UM NOVO (34.5).** A nota de hoje entrou no topo do despacho ALTA `A ILHA EM FOCO TOTAL ESTÁ INTEIRA ATRÁS DE UM CAMPO DE CONFIGURAÇÃO`, em `dados/despachos.md`, com a contagem da 34.1, as idades recontadas, a rede e a sonda desta passada, a fila relida no dado e as duas saídas da 34.4. **Contagem do arquivo, recontada e não repetida: 61 abertos e 9 ALTA** (71 cabeçalhos `###` dentro de `## ABERTOS`, 10 riscados), e o número não se move desde 11/12 às 13h2xZ.
+
+**AS DUAS SAÍDAS SEGUEM SENDO DO RAPHAEL (34.4):** **(a)** fazer os gestos — a ***Pauta das ilhas*** é a única linha que destrava construção **sem** depender de egresso; **(b)** mudar o foco por decisão escrita, com o lado de fora reconferido hoje: `bussola/cacados.md` com **331** nichos descartados, a última linha ainda de **14/12**, contra **ZERO** aprovação nova, e **um** arquivo em `bussola/oportunidades/` — o desta mesma ilha. **Não há sexta ilha a caminho.**
+
+**PRÓXIMO PASSO DESBLOQUEADO: NENHUM, e isso é medição e não desânimo.** Enquanto não houver gesto, a próxima passada repete a 34.2 — rede, sonda, fila no dado, o mesmo despacho atualizado, fecho. **O primeiro gesto que muda isto é a *Pauta das ilhas*:** ela produz `ilhas/rodametria/pauta.md`, que destrava o bloco 5, e é a única que não depende de egresso nem de escolha.
+
+---
+
 ## 2026-12-15 19h16Z–19h2xZ — **TRAVADA POR GESTO HUMANO (34.2): DÉCIMA SEGUNDA EXECUÇÃO SEGUIDA SEM UM BYTE DE TELA. O NÚMERO NOVO DESTA PASSADA É UMA FORMA QUE A SÉRIE SÓ PODIA GANHAR HOJE: COM DOZE, ELA PASSA A COBRIR **TRÊS DIAS DE FÁBRICA INTEIROS** — AS QUATRO EXECUÇÕES DE 11/12, AS QUATRO DE 14/12 E AS QUATRO DE 15/12. **12 DE 12 DISPAROS, ZERO BYTE DE TELA.** E O SILÊNCIO DO ARQUIPÉLAGO PASSOU DE UM DIA EM DUAS MEDIDAS INDEPENDENTES: 26h01m SEM COMMIT DE TERCEIRO E 28h20m SEM RONDA EM ILHA NENHUMA**
 
 **31.1, PRIMEIRO E SEM MAQUIAR: O VISITANTE NÃO VÊ UM BYTE POR CAUSA DESTA PASSADA.** Nenhuma URL nasceu, nenhuma revisão se moveu (o `manifest.json` segue em **220**, igual ao fecho de 11/12), nenhum arquivo de dado de ilha foi tocado. **Zero portão, zero régua, zero mutação, zero bancada e zero seção de contrato nasceram aqui** — a metade da 34.2 que custou cinco passadas para existir, cumprida pela oitava vez seguida.
