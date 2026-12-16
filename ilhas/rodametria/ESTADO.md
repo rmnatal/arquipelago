@@ -383,7 +383,8 @@ ultima_execucao: 2026-12-16T16:22Z   # DECIMA QUINTA execucao seguida fechada em
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 16:22Z. A reserva era de 2026-12-16T16:17Z, commit 37d5bd1, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
+executando_desde: 2026-12-16T19:17Z   # RESERVA desta passada, PRIMEIRA acao (passo 5 da secao 1): zero arquivo de dado aberto, zero medicao, zero linha escrita antes do commit.
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 16:22Z. A reserva era de 2026-12-16T16:17Z, commit 37d5bd1, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
                          # executando_desde: 2026-12-16T16:17Z   # RESERVA desta passada, PRIMEIRA acao (passo 5 da secao 1): zero arquivo de dado aberto, zero medicao, zero linha escrita antes do commit.
                          # executando_desde: null   # LIMPO no fecho da execucao anterior (passo 7 da secao 1), as 13:24Z. A reserva era de 2026-12-16T13:16Z, commit 086a7e7, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do date -u na mesma linha de comando que a grava.
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 10:22Z. A reserva era de 2026-12-16T10:16Z, commit `2d60a80`, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
