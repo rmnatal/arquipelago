@@ -5,6 +5,60 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-17 16h16Z–17h0xZ — **TERCEIRA EXECUÇÃO SEGUIDA COM BYTE DE TELA, E O QUE ESTA ENTREGA É UMA FORMA: A DATA DE `/para-lojas/` DEIXOU DE SAIR DO SELO DE UM BANCO INTEIRO E PASSOU A SAIR DA **FATIA** DE QUE AQUELA PÁGINA É FEITA — O DESPACHO DAS 14h0xZ FECHADO NUMA TERCEIRA SAÍDA, QUE NÃO ERA NENHUMA DAS DUAS QUE ELE OFERECIA**
+
+**BLOCO: o despacho NORMAL aberto às 14h0xZ deste mesmo dia**, inteiro numa passada só (18.2), pela 18.5 (verificação antes de construção). A ilha em foco é a rodametria (`foco.md`, 27/10, foco total e absoluto), e a reserva saiu às **16h16Z** como primeira ação, antes de qualquer arquivo de dado aberto.
+
+**REVISÃO 225 → 227, aplicada às 16h40Z. BANCADA: 87 portões sem rede, 0 falhas.**
+
+**REDE PELA 20.2, RETESTADA E NÃO HERDADA:** três passadas, `rodametria.com.br` em 200 nas três, com `robometria.com.br` e `aquametria.com.br` em 200 nas mesmas três — nove medições, zero intermitência.
+
+### O QUE MUDOU NA TELA, medido nas duas pontas com quebra de cache
+
+`/para-lojas/` servia `dateModified: 2026-12-08` às **16h2xZ**, antes do desembarque, e serve `2026-12-17` às **16h4xZ**, depois dele. **A mudança é verdadeira e é por isso que ela vale:** o código que desenha aquela página mudou hoje (`rodametria-selo` 1.1.0 → 1.2.0, `mudou_em` 2026-12-04 → 2026-12-17), e a 20.15 manda a data incluir o código. O que a passada tirou do ar não é uma data: é a **capacidade de a página mentir amanhã**.
+
+### O DEFEITO QUE O DESPACHO MEDIU, E POR QUE AS DUAS SAÍDAS DELE DEIXAVAM ELE DE PÉ
+
+O filtro `rodametria_data_da_pagina` do selo pendurava o `gerado_em` do banco **inteiro** da F1 no `dateModified` daquela página. E aquela página consome **duas fatias** daquele banco — `tabela_regra`, que o selo entrega linha por linha, e `constantes_usadas`, de onde sai a data da leitura na fonte — e **mais nada**: das 144 respostas da F1, das frases, dos limiares de tela e do bloco de compra ela não serve um byte. No dia em que a F1 mudasse **uma** resposta, a página voltaria a afirmar ao Google que mudou sem mudar.
+
+- **(a) data só do código** — recusada. Fura a **20.15** pelo outro lado: ela manda publicar a mais recente entre as datas dos bancos de que a página é feita **E** a do código. Tirar o banco da conta faria a página calar no dia em que a Resolução Contran mudasse e a tabela fosse regravada sem uma linha de PHP mudar — que é a única mudança que de fato importa nela.
+- **(b) a data do banco na prosa** — recusada. Não conserta nada: a página continuaria dizendo que mudou no dia em que uma resposta da F1 mudasse, agora também por escrito, na cara do leitor. Seria trocar uma afirmação falsa escondida por uma exposta.
+- **(c) a data da FATIA** — escolhida. A 20.15 fica **inteira**; o que muda é o **grão**: o "banco" passa a ser medido no pedaço que a página consome.
+
+### COMO A DATA DE UMA FATIA NASCE, e nenhuma data é digitada
+
+`regras/selo_de_geracao.py` ganhou `fatia_de`, `fatias_a_gravar`, `fatias_em_falta` e `selos_a_gravar`. No gesto em que o banco é gravado, cada fatia declarada é comparada com a **mesma fatia** do arquivo em disco: igual, a data velha é preservada; diferente, a data de hoje entra **só naquela fatia**. `ferramentas/gerar-f1.py` declara as chaves em `FATIAS` — junto de quem grava o banco, porque é ali que se sabe o que cada chave é — e o snippet lê a data **pronta**, sem recortar o banco de novo (20.7). A única coisa que viaja entre as duas pontas é o **nome**, e o portão confere que as duas dizem a mesma palavra.
+
+**E O CAMPO É O SEGUNDO RELÓGIO, então ele sai da comparação de conteúdo nos dois lados.** Sem isso ele mesmo faria o arquivo "mudar" todo dia — a mordida da própria cauda, pelo campo que existe justamente para dizer que o arquivo **não** mudou.
+
+### A MEDIÇÃO CORRIGIU A PRÓPRIA IMPLEMENTAÇÃO DUAS VEZES, E AS DUAS VÃO DITAS
+
+1. **A PRIMEIRA ESCRITA GRAVOU NADA.** `gerar-f1.py` rodou com `FATIAS` e imprimiu *"já estava em dia"*: como o conteúdo do banco não mudou, o arquivo não era reescrito — e o campo derivado **nunca nasceria**. Daí `fatias_em_falta()`: fatia que o disco não declara obriga a gravar, **sem mover o selo do arquivo**, porque campo derivado que aparece não é resposta que mudou. O banco saiu com `gerado_em` parado em 08/12 e a fatia semeada em 08/12, uma linha a mais e nada mais.
+2. **A ORDEM ESTAVA INVERTIDA, E ELA PUBLICAVA A DATA ERRADA.** A primeira versão calculava as datas das fatias com o "hoje" que o chamador trouxe, e só depois decidia o selo do arquivo — num arquivo cujo selo seria preservado em 08/12, a fatia nasceria em **17/12**. Duas datas do mesmo gesto, e a mais nova indo ao ar. Hoje o selo do arquivo é decidido primeiro e a fatia é semeada contra **ele**.
+
+### O MUNDO QUE O *pronto quando* EXIGIA, FABRICADO NOS DOIS IDIOMAS EM QUE A DECISÃO MORA
+
+- **Python — `teste-selo-de-geracao.py`, 25 → 43 afirmações.** O mundo do despacho (a F1 muda uma RESPOSTA e a fatia FICA em 08/12 enquanto o selo do arquivo anda para 17/12); o controle em que a `tabela_regra` muda e a fatia anda, sem o qual o conserto viraria *"a data nunca anda"*; a outra chave da mesma fatia; a fatia ausente do disco; o segundo relógio fora da comparação; `fatias` vazio que **não** cria o campo; e chave ausente que não é chave nula. **E ELE MORDE:** desfeito o conserto numa cópia da ilha, **4 falhas** — inclusive a que lê, no arquivo do snippet, que ele voltou a tocar o `gerado_em` da F1.
+- **PHP — `teste-data-da-pagina.php`, 202 → 206 afirmações**, e é onde a decisão de fato mora. O mundo: a F1 regerada **uma semana depois** porque uma resposta mudou, com a fatia parada. A forma VELHA publicaria **2026-12-24** e a NOVA diz **2026-12-17**.
+
+> **E O MUNDO EM PHP REPROVOU NA PRIMEIRA ESCRITA, por um acidente de calendário que vale dito.** Ele somava sete dias só à data da **fatia** (08/12), e nesta mesma passada o código daquela página passou a valer 17/12: o mundo fabricado nascia com o selo da F1 em 15/12, **atrás** do código, e as duas formas concordavam em 17/12 sem medir nada. O deslocamento passou a sair do **máximo das três fontes**. Mundo fabricado que não discorda é régua verde que não mede — a **20.8** manda a forma velha ser obrigada a discordar.
+
+### O ACHADO DA PASSADA, E ELE ESTÁ NUM ARQUIVO QUE JURAVA NÃO TER CÓPIA
+
+O docstring de `regras/selo_de_geracao.py`, escrito às **14h3xZ de hoje**, afirma com todas as letras que *"a pergunta 'este arquivo mudou?' tem uma resposta so... por isso as duas chamam esta funcao, daqui, em vez de cada uma escrever a sua (20.7)"*. **E o `--conferir` do `gerar-f1.py` tinha a sua própria `sem_selo()`.** As duas começaram iguais e só uma aprendeu o segundo relógio: a cópia teria **reprovado este banco amanhã**, por causa do campo que nasceu hoje. Foi removida, e o portão passou a cobrar nos **três** geradores que ninguém redefina a neutralização do selo — a mesma forma com que ele já cobrava `selo_a_gravar`.
+
+### O QUE ESTA PASSADA NÃO FEZ, dito para ninguém ler verde como completo
+
+Nenhuma URL nova: seguem **12**, e o piso da 21.1 pede 40. Nenhum dos **nove gestos humanos** da lista ALTA da 34.5 foi feito, e nenhum deles foi tocado aqui — o `*.gov.br` está com **50 dias**, e é dele que depende o item 3 do despacho de 10h4xZ (o NCM de `/para-lojas/`, que esta passada **não** fechou e nem podia). O custo da fatia vai dito: o campo **nasce com o selo do arquivo** (08/12) e não com a data em que a tabela de fato mudou, que o repositório não guarda — é um limite **superior**, nunca uma medição. Do primeiro gesto em diante ele só anda quando a fatia andar, então o erro inicial não cresce.
+
+**A 34 NÃO SE APLICA A ESTA PASSADA, e a conta vai junto:** a série de dezesseis fechos em *"travada por gesto humano"* acabou às 10h41Z de hoje, e esta é a **terceira execução seguida com byte de tela** — 10h16Z (as três âncoras de miolo), 13h16Z (a recoleta das três consultas) e esta. A causa continua sendo a mesma de sempre: existe trabalho que não depende dos nove gestos, e a fila foi relida **no dado**.
+
+### PRÓXIMO PASSO DESBLOQUEADO — a mesma pergunta, na HOME, e o candidato já tem evidência no próprio código
+
+A régua da fatia nasceu nesta passada e **só uma página a usa**. O candidato seguinte está escrito no comentário da própria casca, em `snippets/rodametria-casca.php`: *"os tres numeros dela — 17 veiculos colhidos, 5 com oferta aberta, 24 combinacoes de bateria — sao contados de `f2-respostas.json`, entao a data da home E a data daquele banco"*. **A home consome três CONTAGENS daquele banco e pendura o `gerado_em` dele inteiro** — e o banco da F2 é o que mais anda nesta ilha, porque é o do **preço**: ele está em `2026-12-17` exatamente porque a recoleta das 13h16Z mudou preço. No dia em que um preço andar sem nenhuma das três contagens mudar, a home afirma ao Google que mudou. *(A outra metade da data da home é o banco da F1 **inteiro**, e essa está certa: a home serve a calculadora da F1, logo é feita de todas as respostas dela.)* **O passo:** medir se as três contagens de fato mudam com a recoleta ou não, e, se não mudarem, declarar a fatia da F2 que a home consome e fechar pelo mesmo caminho — a regra, o portão e o mundo fabricado já existem. **Isto não depende de gesto nenhum do Raphael.**
+
+---
+
 ## 2026-12-17 13h16Z–14h4xZ — **A RECOLETA QUE AS DUAS FALHAS DA BANCADA PEDIAM, E ELA FOI A MAIOR MUDANÇA DE DADO PUBLICADO DESDE 16/11 — MAS O QUE ESTA PASSADA ENSINA É A BANCADA DE DEPOIS: ELA ACHOU DOIS DEFEITOS NO AR QUE A PRÓPRIA RECOLETA CRIOU, E NENHUM DELES ERA VISÍVEL ANTES DE A PÁGINA SUBIR**
 
 **BLOCO: a recoleta das três consultas.** Não foi o despacho — foi o *próximo passo desbloqueado* que a passada das 10h16Z deste mesmo dia deixou escrito no `bloco_atual`, e ele não depende de gesto nenhum do Raphael. A fila foi relida **no dado** (34.2 item 2) e os dois portões vermelhos da bancada imprimiam a receita inteira.
