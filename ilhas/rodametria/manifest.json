@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 224,
+  "revisao": 225,
   "atualizado_em": "2026-12-17",
   "estado": "viva",
   "desembarque": {
@@ -186,7 +186,7 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "dc4083d82da502c5073fce71c014f9a63b7b75ac567a1a4e75c9407c829e2bcd",
+      "sha256": "8b755b118f9a81941dc9a688d15b6ed0fa2fb4eae99fdc69740185a3d4427038",
       "mudou_em": "2026-12-17",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
@@ -222,8 +222,8 @@
       "arquivo": "dados/f1-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "8c40824e44995b676b7cb772bac9ad1e5134acf5c5d7bb53e7baed896eedf646",
-      "mudou_em": "2026-12-17",
+      "sha256": "ce71e1ebdad28f03ea01aff1c470f8f4aeb7a7f7aea46f108418df6a3ea08fde",
+      "mudou_em": "2026-12-08",
       "descricao": "Tudo o que a F1 serve na tela, escrito por ferramentas/gerar-f1.py a partir de regras/f1.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), os limiares lidos da resolucao, as duas tabelas pre-renderizadas e a prestacao de contas com a soma fechando o banco."
     },
     {
@@ -231,8 +231,8 @@
       "arquivo": "dados/f3-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "c82a6e49b835da2bacbf3c0d1c94d9928a53e7214d6be0fd44fd575cde70814d",
-      "mudou_em": "2026-12-17",
+      "sha256": "c9d58e1f37ace9e7a6d267f6ffb1ca727039a0b9a6ea3afc01142ee18626706f",
+      "mudou_em": "2026-12-08",
       "descricao": "Tudo o que a F3 serve na tela, escrito por ferramentas/gerar-f3.py a partir de regras/f3.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), a tabela pre-renderizada de 9 pesos com a carga minima de cada um recomputada pela referencia, as DUAS contagens por linha (quantos do banco aguentariam aquele peso e quantos poderiam ser oferecidos — fatos diferentes, e hoje a segunda e zero em toda linha), e a prestacao de contas com a soma fechando os 17 registros do banco."
     },
     {

@@ -31,6 +31,14 @@ from fractions import Fraction
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ILHA = os.path.dirname(AQUI)
+sys.path.insert(0, os.path.join(ILHA, "regras"))
+
+# O SELO `gerado_em` SO ANDA QUANDO O CONTEUDO ANDA, e a regra mora em
+# `regras/selo_de_geracao.py` — medida no ar em 17/12/2026, quando os geradores
+# reescreveram o selo sem mudar um byte de resposta e `/para-lojas/` foi ao ar
+# com `dateModified` de hoje sobre o corpo de 08/12 (20.7: a pergunta "este
+# arquivo mudou?" tem uma resposta so).
+import selo_de_geracao  # noqa: E402
 
 # A regra mora em regras/, fora de ferramentas/, porque a bancada desta ilha
 # denuncia arquivo em ferramentas/ que nao e portao — ver regras/LEIA.md.
@@ -357,6 +365,16 @@ def main():
               "(o selo `gerado_em` fica fora da comparacao, de proposito).")
         return 0
 
+    # A ESCRITA PERGUNTA SE MUDOU ALGO ALEM DO SELO (17/12/2026). Arquivo que nao
+    # mudou nao e reescrito, e o selo VELHO fica — senao esta ferramenta publica
+    # frescor que a resposta nao tem, e o `dateModified` de quem a le vai junto.
+    novo, mudou = selo_de_geracao.selo_a_gravar(
+        novo, selo_de_geracao.ler_se_existe(SAIDA))
+    if not mudou:
+        print("%s ja estava em dia; o selo `gerado_em` FICA em %s, porque nenhuma "
+              "resposta mudou (17/12/2026)." % (SAIDA, novo.get("gerado_em")))
+        return 0
+    texto = json.dumps(novo, ensure_ascii=False, indent=2) + "\n"
     with open(SAIDA, "w", encoding="utf-8") as f:
         f.write(texto)
     c = novo["compra"]

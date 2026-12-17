@@ -813,6 +813,26 @@ def ordenar(servem):
     return sorted(servem, key=chave)
 
 
+def texto_do_cartao(item):
+    r"""A CHAVE DE TEXTO DE UM CARTAO: o que o leitor LE nele, normalizado do mesmo
+    jeito que o portao do ar normaliza. Funcao pura sobre um item (secao 8).
+
+    EXATA, NUNCA PARECIDA, e isto nao e timidez: esta ilha ja decidiu DUAS vezes,
+    por escrito, que titulo PARECIDO entre lojas nao prova produto — em 04/11 no
+    proprio `escolher_carrossel` e em 16/11 no `marcar_repeticao_da_loja` — e a
+    25.9 ja ensinou o que custa casar anuncio por semelhanca. Identidade LETRA POR
+    LETRA depois de colapsar espaco nao e julgamento: e um fato sobre a string, e
+    e exatamente o fato que o portao do ar mede.
+
+    E E CASE-SENSITIVE DE PROPOSITO, pelo mesmo motivo: o
+    `conferir-no-ar.py` compara o texto extraido do HTML com `re.sub(r"\s+", " ")`
+    e `strip()`, sem baixar caixa. Baixar caixa aqui faria esta regua responder uma
+    pergunta que aquele portao nao faz, e duas reguas que respondem perguntas
+    diferentes sobre o mesmo fato e o jeito de ficar com as duas erradas.
+    """
+    return _re.sub(r'\s+', ' ', str(item.get('nome') or '')).strip()
+
+
 def escolher_carrossel(linhas):
     """O CARROSSEL NUNCA REPETE UM PRECO ENQUANTO HOUVER OUTRO PRECO ESPERANDO FORA DELE.
 
@@ -845,10 +865,18 @@ def escolher_carrossel(linhas):
     A ORDEM DA SECAO 7 E PRESERVADA no que sai: a funcao escolhe QUEM entra e nunca
     reordena. Carrossel ordenado por diversidade mentiria sobre o criterio que a
     propria pagina declara no "como sabemos".
+
+    O SEGUNDO EIXO, ACRESCENTADO EM 17/12/2026 E MEDIDO NO AR: **o mesmo TEXTO nao
+    vai duas vezes.** O eixo de preco acima e certo e nao basta — dois anuncios de
+    lojas diferentes podem trazer o titulo igual letra por letra com precos
+    distintos, e foi o que a recoleta de 17/12 pos na pagina da bicicleta. A causa
+    e a mesma em um nivel acima: a regra fala do que esta MEDIDO, e aqui o medido e
+    a string. Ver `texto_do_cartao`, e a razao de a comparacao ser exata esta la.
     """
     escolhidos, sobra, quantas = [], [], {}
+    textos = set()
 
-    # PASSADA 1 — UMA VAGA POR PRECO, na ordem da secao 7.
+    # PASSADA 1 — UMA VAGA POR PRECO **E UMA POR TEXTO**, na ordem da secao 7.
     for item in linhas:
         if len(escolhidos) >= TETO_DO_CARROSSEL:
             break
@@ -856,7 +884,39 @@ def escolher_carrossel(linhas):
         if preco in quantas:
             sobra.append(item)
             continue
+        # O MESMO TEXTO NAO VAI DUAS VEZES AO CARROSSEL — medido no ar em
+        # 17/12/2026, e o eixo de PRECO nao alcanca este caso.
+        #
+        # A recoleta daquele dia colocou em `/veiculos/bicicleta-eletrica/` dois
+        # cartoes que, lado a lado, sao a MESMA frase letra por letra: o titulo
+        # `Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado...`
+        # servido pela loja `9Cavalo` a R$ 2.299,89 e pela `Tecido São Paulo` a
+        # R$ 2.259,89. **O eixo de preco os APROVOU com razao** — os dois precos
+        # sao distintos e nenhum estava na tela —, e nenhum outro portao os via,
+        # porque a 20.4, a 32.5 e o portao de produto contam CARTAO e nao
+        # comparam o texto de um com o do outro. Quem viu foi o
+        # `conferir-no-ar.py`, no ar, na regua de paragrafo repetido: dois
+        # `<li class="rdm-molde-cartao">` identicos em 227 caracteres, diferindo
+        # so na foto, no preco e no link.
+        #
+        # ISTO NAO AFIRMA QUE OS DOIS ANUNCIOS SAO O MESMO PRODUTO, e a diferenca
+        # importa: a regra e sobre a TELA, nao sobre identidade de produto. A
+        # pagina nao pode dizer a mesma coisa duas vezes — e o leitor que compara
+        # nao tem como distinguir dois cartoes cujo texto inteiro e igual, por
+        # mais que o preco difira. Os dois anuncios seguem no banco, seguem na
+        # TABELA (onde a linha carrega loja e preco e a comparacao faz sentido) e
+        # o segundo so perde a vaga da PRIMEIRA TELA.
+        #
+        # E ELA NAO CUSTOU CARTAO NO CASO MEDIDO: recusado o 2o `9Cavalo`, a
+        # passada 1 seguiu para a linha seguinte, que trazia um preco AINDA NAO
+        # mostrado — o carrossel saiu com os mesmos 5 cartoes e 5 precos
+        # distintos, com a faixa da tela MAIOR do que antes.
+        texto = texto_do_cartao(item)
+        if texto and texto in textos:
+            sobra.append(item)
+            continue
         quantas[preco] = 1
+        textos.add(texto)
         escolhidos.append(item)
 
     # PASSADA 2 — AS VAGAS QUE SOBRARAM, com no maximo UMA repeticao por preco.
@@ -870,13 +930,27 @@ def escolher_carrossel(linhas):
         preco = item['preco_numero']
         if quantas.get(preco, 0) >= 2:
             continue
+        # O eixo de TEXTO vale aqui tambem: a segunda oferta de um preco e
+        # informacao porque e outra LOJA com outro anuncio — se o texto e o mesmo,
+        # ela nao e informacao nenhuma, e o paragrafo repetido volta.
+        texto = texto_do_cartao(item)
+        if texto and texto in textos:
+            continue
         quantas[preco] = quantas.get(preco, 0) + 1
+        textos.add(texto)
         escolhidos.append(item)
 
-    # PASSADA 3 — O PISO DE TRES DA 32.1 VENCE O TETO DE DUAS OCORRENCIAS, e so
-    # ele: familia que de fato tem um preco so (quatro ofertas, um valor) sairia
-    # com dois cartoes, e carrossel de dois nao e o molde. Aqui a repeticao e o
-    # que o mercado tem, nao uma escolha nossa.
+    # PASSADA 3 — O PISO DE TRES DA 32.1 VENCE OS DOIS TETOS, o de preco E o de
+    # texto, e so ele: familia que de fato tem um preco so (quatro ofertas, um
+    # valor) sairia com dois cartoes, e carrossel de dois nao e o molde. Aqui a
+    # repeticao e o que o mercado tem, nao uma escolha nossa.
+    #
+    # E O PISO VENCER O EIXO DE TEXTO E DELIBERADO, com o custo na mesa: numa
+    # familia em que a loja repete o MESMO anuncio em tres vitrines e nao ha um
+    # quarto texto, o carrossel sai com paragrafo repetido e o `conferir-no-ar.py`
+    # reprova a pagina. Preferir isso a um carrossel de dois e a escolha da 32.1, e
+    # o dia em que acontecer o defeito aparece NO PORTAO DO AR, nomeado, em vez de
+    # a pagina encolher calada. Hoje nenhuma das tres familias chega nesse caso.
     for item in sobra:
         if len(escolhidos) >= PISO_DA_30_2:
             break
@@ -1644,6 +1718,103 @@ def conferir():
         if fora_fab and len(escolhidos) < TETO_DO_CARROSSEL:
             falhas.append('escolher_carrossel deixou %d preco(s) de fora com vaga sobrando (%d cartoes)'
                           % (len(fora_fab), len(escolhidos)))
+
+    # OS MUNDOS DO EIXO DE TEXTO, acrescentados em 17/12/2026 — e o primeiro e o
+    # MEDIDO NO AR naquele dia, nao um que alguem imaginou. A 20.8 exige que a
+    # regua nova DISCORDE da velha no mundo medido, e ela discorda: a velha (so
+    # preco) escolhe dois cartoes com o MESMO titulo e a nova troca o segundo
+    # pelo proximo preco ainda nao mostrado.
+    _T_9CAVALO = ('Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, '
+                  'Compras Ao Ar Livre, Viagem Bicicleta Scooter EléTric')
+
+    def _linhas_nomeadas(pares):
+        return [{'preco_numero': pr, 'nome': nm} for pr, nm in pares]
+
+    # o mundo medido: as 8 primeiras linhas de `/veiculos/bicicleta-eletrica/` em
+    # 17/12/2026, com os precos e os titulos como estavam no banco daquele dia
+    mundo_17_12 = _linhas_nomeadas([
+        (2299.89, _T_9CAVALO),
+        (2288.00, 'Oimotoo S6 Bicicleta Eletrica Adulto Dobravel'),
+        (2299.89, 'Bicicleta Eletrica Dobravel Para Adultos Com Pedalada Assistida'),
+        (2269.89, 'Bicicleta Eletrica Adulto Dobravel T1 400W Aro 14'),
+        (2299.89, 'Bicicleta Dobravel Eletrica Adultos 400W 48V'),
+        (2268.88, 'Bicicleta Eletrica Adulto Dobravel 400W 48V 10Ah'),
+        (2259.89, _T_9CAVALO),
+        (2399.00, 'HONEYWHALE B20 Bicicleta Eletrica Adulto'),
+    ])
+    _esc = escolher_carrossel(mundo_17_12)
+    afirmacoes += 1
+    if len(_esc) != TETO_DO_CARROSSEL:
+        falhas.append('MUNDO MEDIDO 17/12: o carrossel saiu com %d cartoes e o teto e %d — o eixo '
+                      'de texto NAO pode custar cartao aqui, porque havia preco novo esperando'
+                      % (len(_esc), TETO_DO_CARROSSEL))
+    afirmacoes += 1
+    _txt_esc = [texto_do_cartao(c) for c in _esc]
+    if len(set(_txt_esc)) != len(_txt_esc):
+        falhas.append('MUNDO MEDIDO 17/12: o carrossel ainda serve o MESMO texto duas vezes — %r'
+                      % [t[:40] for t in _txt_esc])
+    afirmacoes += 1
+    if len({c['preco_numero'] for c in _esc}) != 5:
+        falhas.append('MUNDO MEDIDO 17/12: o carrossel devia servir 5 precos distintos e serviu %d'
+                      % len({c['preco_numero'] for c in _esc}))
+    afirmacoes += 1
+    # E A REGUA VELHA, ESCRITA AQUI DENTRO, OBRIGADA A DISCORDAR: so o eixo de
+    # preco, que e exatamente o que esta funcao fazia ate as 14h2xZ de 17/12/2026.
+    _velha, _q = [], {}
+    for _it in mundo_17_12:
+        if len(_velha) >= TETO_DO_CARROSSEL:
+            break
+        if _it['preco_numero'] in _q:
+            continue
+        _q[_it['preco_numero']] = 1
+        _velha.append(_it)
+    _tv = [texto_do_cartao(c) for c in _velha]
+    if len(set(_tv)) == len(_tv):
+        falhas.append('MUNDO MEDIDO 17/12: a regua VELHA (so preco) devia servir texto repetido e '
+                      'nao serviu — sem a discordancia este mundo nao mede conserto nenhum (20.8)')
+    afirmacoes += 1
+    if _T_9CAVALO not in _txt_esc:
+        falhas.append('MUNDO MEDIDO 17/12: o PRIMEIRO `9Cavalo` tem de continuar no carrossel — a '
+                      'regra tira a REPETICAO, nunca o anuncio')
+
+    # CONTROLE: todos os textos distintos — a funcao se comporta como antes.
+    _ctrl = _linhas_nomeadas([(100.0, 'a'), (200.0, 'b'), (300.0, 'c'), (400.0, 'd'), (500.0, 'e')])
+    afirmacoes += 1
+    if len(escolher_carrossel(_ctrl)) != 5:
+        falhas.append('CONTROLE do eixo de texto: com 5 textos distintos o carrossel sai com 5')
+
+    # O PISO VENCE O EIXO DE TEXTO, e o mundo e o da loja que repete o mesmo
+    # anuncio e nao ha quarto texto. A pagina sai com paragrafo repetido DE
+    # PROPOSITO, e o portao do ar reprova — escolha da 32.1, dita e nao escondida.
+    _piso = _linhas_nomeadas([(100.0, 'z'), (200.0, 'z'), (300.0, 'z')])
+    _e3 = escolher_carrossel(_piso)
+    afirmacoes += 1
+    if len(_e3) != PISO_DA_30_2:
+        falhas.append('PISO x TEXTO: tres ofertas do mesmo texto tem de dar %d cartoes (o piso da '
+                      '32.1 vence o eixo de texto) e deram %d' % (PISO_DA_30_2, len(_e3)))
+
+    # TEXTO VAZIO NAO AGRUPA: `nome` ausente em dois itens nao os torna o mesmo
+    # cartao. O `if texto and ...` das tres passadas e o que garante isto, e sem
+    # este mundo ele seria uma linha sem trava.
+    _vazios = [{'preco_numero': 100.0, 'nome': ''}, {'preco_numero': 200.0, 'nome': ''},
+               {'preco_numero': 300.0, 'nome': ''}, {'preco_numero': 400.0, 'nome': ''},
+               {'preco_numero': 500.0, 'nome': ''}]
+    afirmacoes += 1
+    if len(escolher_carrossel(_vazios)) != 5:
+        falhas.append('TEXTO VAZIO: cinco itens sem `nome` sao cinco cartoes, nao um — texto '
+                      'ausente nao e texto igual')
+
+    # E A CHAVE E EXATA: dois titulos que diferem SO na caixa sao textos
+    # diferentes, porque o portao do ar compara sem baixar caixa e as duas reguas
+    # tem de responder a MESMA pergunta.
+    afirmacoes += 1
+    if texto_do_cartao({'nome': 'Bicicleta'}) == texto_do_cartao({'nome': 'bicicleta'}):
+        falhas.append('texto_do_cartao baixou a caixa: o portao do ar compara case-sensitive, '
+                      'entao esta chave tambem compara')
+    afirmacoes += 1
+    if texto_do_cartao({'nome': ' a   b \n'}) != 'a b':
+        falhas.append('texto_do_cartao nao colapsou espaco como o portao do ar colapsa: %r'
+                      % texto_do_cartao({'nome': ' a   b \n'}))
 
     # OS CINCO MUNDOS DA FRASE DO ROTULO, e quatro deles o banco de hoje nao
     # produz. Trava que nunca viu o mundo dela nasce errada sem poder falhar.
