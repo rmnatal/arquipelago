@@ -335,3 +335,23 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 14/12/2026 | vídeo porteiro | volume | 6,6 mil/mês |
 | 14/12/2026 | overloque | volume | 5,4 mil/mês |
 | 14/12/2026 | carregador de bateria automotiva | volume | 4,4 mil/mês |
+| 17/12/2026 | painel ripado | 3.0-e (SERP mista: Leroy, Talatto, Meu Rodapé, Madeiranit, YouTube + carrossel + IA) | ≈ 340 mil/mês no cluster → conservador ≈ 165 visitas/dia, exigiria ≈ R$ 200 por venda |
+| 17/12/2026 | cristaleira | SERP tomada (MadeiraMadeira, Tok&Stok, ML, lojas de móveis + IA) | 110 mil tomada |
+| 17/12/2026 | criado mudo | SERP tomada (ML, Magalu, Tok&Stok, lojas de móveis + IA) | 110 mil tomada |
+| 17/12/2026 | aparador | SERP tomada (MadeiraMadeira, Tok&Stok, Leroy, lojas de móveis + IA) | 90,5 mil tomada |
+| 17/12/2026 | telha | SERP tomada (Telhanorte, Leroy, Sodimac, MadeiraMadeira, fabricantes) | 74 mil tomada |
+| 17/12/2026 | banqueta | volume | 60,5 mil/mês → exigiria ≈ R$ 126 por venda em top-3 |
+| 17/12/2026 | impressora térmica | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 17/12/2026 | lustre | volume | 40,5 mil/mês → exigiria ≈ R$ 188 por venda em top-3 |
+| 17/12/2026 | soprador de folhas | volume | 40,5 mil/mês → exigiria ≈ R$ 188 por venda em top-3 |
+| 17/12/2026 | trena a laser | volume | 40,5 mil/mês → exigiria ≈ R$ 188 por venda em top-3 |
+| 17/12/2026 | moedor de carne | volume | 33,1 mil/mês → exigiria ≈ R$ 230 por venda em top-3 |
+| 17/12/2026 | seladora a vácuo | volume | 27,1 mil/mês |
+| 17/12/2026 | saco de dormir | volume | 22,2 mil/mês |
+| 17/12/2026 | intercomunicador para capacete | volume | 18,1 mil/mês |
+| 17/12/2026 | microscópio | volume | 14,8 mil/mês |
+| 17/12/2026 | detector de metal | volume | 12,1 mil/mês |
+| 17/12/2026 | espuma acústica | volume | 12,1 mil/mês |
+| 17/12/2026 | guincho elétrico | volume | 8,1 mil/mês |
+| 17/12/2026 | jaqueta de moto | volume | 4,4 mil/mês |
+| 17/12/2026 | rack de teto | volume | 4,4 mil/mês |
