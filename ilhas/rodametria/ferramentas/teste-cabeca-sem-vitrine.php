@@ -191,9 +191,15 @@ if (!carregar_funcao($src, 'rdm_produto_declaradas_fora_da_vitrine')) {
    a causa da aposentadoria em palavras, e sem esta linha a metade 6 morre de
    funcao indefinida. Terceira vez que este foreach cresce por isso — e e sinal
    de que a pagina degradada esta deixando de ser escrita a mao. */
+/* `ancora_da_carga` ENTRA AQUI EM 17/12/2026, pela MESMA licao escrita tres
+   vezes acima, agora pela QUARTA: a metade 6 chama `pagina_sem_vitrine_html()`,
+   que desde hoje tira a ancora da F3 de uma funcao por familia, e sem esta linha
+   a metade 6 morre de funcao indefinida — como morreu no minuto em que a funcao
+   nasceu, antes deste acrescimo. */
 foreach (array('rdm_produto_sem_molde', 'rdm_produto_voz_sem_vitrine',
                'rdm_produto_faq_mainentity', 'rdm_produto_paginas_no_ar',
-               'rdm_produto_irmas', 'rdm_produto_causa_da_quarentena') as $f) {
+               'rdm_produto_irmas', 'rdm_produto_causa_da_quarentena',
+               'rdm_produto_ancora_da_carga') as $f) {
 	if (!carregar_funcao($src, $f)) {
 		echo "  FALHA  `$f()` nao existe no snippet\n";
 		exit(1);
@@ -659,8 +665,19 @@ vale(false !== strpos($html, 'consulta patinete-eletrico')
 	'as duas irmas COM vitrine estao linkadas, pela consulta delas (16.4c)');
 vale(false !== strpos($html, 'quantos km o elétrico faz de verdade'),
 	'a F2 esta linkada: ela responde sem depender de anuncio nenhum');
-vale(false !== strpos($html, 'o peso máximo que o elétrico suporta'),
-	'a F3 esta linkada');
+/* A ANCORA DA F3 E A DESTA FAMILIA, E NAO A DE OUTRA (17/12/2026, item 1 do
+   despacho da leitura semanal de 16/12). Este mundo e o da `moto-eletrica`
+   (`rodametria_casca_slug_atual()`, no alto deste arquivo), entao a ancora certa
+   nomeia a MOTO. A segunda afirmacao e a que paga a primeira: ate 17/12 as tres
+   paginas de familia serviam a MESMA string generica, e um portao que so cobra
+   "a F3 esta linkada" aprova a string repetida tres vezes do mesmo jeito que
+   aprova a certa. A 16.4(c) quer a consulta DAQUELA pagina. */
+vale(false !== strpos($html, 'quantos kg uma moto elétrica suporta'),
+	'a F3 esta linkada, e a ancora nomeia a familia desta pagina (16.4c)');
+vale(false === strpos($html, 'quantos kg um patinete elétrico suporta'),
+	'a ancora da F3 nesta pagina NAO e a da familia do patinete',
+	'ancora que nomeia outra familia e ancora falsa, e a 26 desta fabrica '
+	. 'classifica pela funcao e nao pelo nome de prateleira de outro produto');
 vale(false !== strpos($html, 'descobrir se o elétrico precisa de placa e registro'),
 	'a F1 (a home) esta linkada, e a ancora dela fala de CATEGORIA e nao de '
 	. 'habilitacao — esta ilha nao responde sobre CNH, e o '

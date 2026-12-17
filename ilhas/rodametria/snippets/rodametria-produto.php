@@ -118,7 +118,7 @@
    do primeiro cartao comecava por `11.11`. A regra mora no coletor; o que muda
    aqui e a frase: sem ela a conta do leitor nao fecha com o tamanho da tabela. */
 if ( ! defined( 'RODAMETRIA_PRODUTO_VERSAO' ) ) {
-	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.27.0' );
+	define( 'RODAMETRIA_PRODUTO_VERSAO', '1.28.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR, pelo filtro que a casca 1.6.0 abriu
@@ -564,6 +564,67 @@ add_filter( 'rodametria_paginas', function ( $mapa ) {
 
 if ( ! function_exists( 'rdm_produto_pagina_sem_vitrine_html' ) ) {
 /**
+ * A ANCORA DO LINK DE MIOLO PARA A F3, UMA POR FAMILIA (17/12/2026).
+ *
+ * ITEM 1 DO DESPACHO DA LEITURA SEMANAL DE 16/12/2026, E A BANDA DECIDE. Na
+ * janela 08->14/12 o Search Console nomeou a consulta `patinete eletrico
+ * suporta quantos kg` em posicao **11,0**, 3 impressoes, servida por
+ * `/peso-maximo-patinete-eletrico/`. E a PRIMEIRA linha de banda 11-20 da
+ * historia desta ilha, e a 12.1 e literal sobre ela: *"e a unica banda em que
+ * trabalho pequeno vira pagina um. Priorize sempre esta banda antes de qualquer
+ * outra"*. Dos quatro movimentos que ela lista para esta banda, o que cabe aqui
+ * e o quarto: *"tres links internos de paginas irmas, com ancora igual a
+ * consulta"*.
+ *
+ * POR QUE A ANCORA E NAO A PAGINA DE DESTINO, e isto e a metade que protege 47
+ * impressoes para nao perseguir 3. A MESMA pagina esta em posicao 8,0 com 47
+ * impressoes (eram 16 em 8,7), e a 12.1 proibe mexer em pagina que sobe: *"se a
+ * posicao melhorou em relacao a semana passada, a pagina fica como esta por mais
+ * uma semana"*. Entao o `<title>`, a `description`, o H1 e o corpo DAQUELA
+ * pagina nao sao tocados por este item — o trabalho acontece INTEIRO nas irmas,
+ * que e onde a 12.1 o poe.
+ *
+ * POR QUE TROCAR A ANCORA E NAO ACRESCENTAR UMA SEGUNDA. As tres paginas de
+ * familia ja servem UM link de miolo para a F3, e a decisao de malha desta ilha,
+ * escrita em 24/11/2026 em `dados/paginas-de-produto.json`
+ * (`de_onde_sai_a_ancora_de_sinonimo`), proibe o segundo: *"em qualquer outra
+ * pagina do silo o link seria o SEGUNDO para o mesmo destino, e o efeito disso
+ * depende de como o buscador atribui ancora quando ha dois — hipotese que esta
+ * nuvem nao mede, e a 30.8 desta ilha proibe construir mecanismo sobre afirmacao
+ * que nao se mede"*. Logo: mesma quantidade de links, ancora nova.
+ *
+ * E POR QUE UMA POR FAMILIA, QUE E O ACHADO DESTA PASSADA. Medido no ar as
+ * 10h3xZ de 17/12 nas 12 URLs do sitemap servido, link de miolo por link de
+ * miolo: as TRES paginas de familia serviam a MESMA string —
+ * `o peso maximo que o eletrico suporta` — e nenhuma das seis ancoras que
+ * apontam para a F3 carregava as palavras da consulta medida. Ancora identica
+ * repetida tres vezes diz ao buscador uma coisa so; tres ancoras distintas, cada
+ * uma verdadeira na sua propria pagina, dizem tres. A da familia do patinete e a
+ * consulta medida, palavra por palavra na ordem natural da frase; as duas irmas
+ * carregam as mesmas palavras-chave (`quantos kg`, `suporta`) com o nome da
+ * propria familia, porque `patinete` na pagina da bicicleta seria ancora falsa —
+ * a 26 desta fabrica classifica pela funcao, e a 16.4(c) quer a consulta DAQUELA
+ * pagina, nunca a de outra.
+ *
+ * A FUNCAO E PURA sobre o id da familia, que e o que a secao 8 manda: ela nao le
+ * banco, nao le option e nao tem data dentro. Familia desconhecida cai na forma
+ * generica — que e a mesma frase de antes sem o nome, nunca uma string vazia.
+ */
+if ( ! function_exists( 'rdm_produto_ancora_da_carga' ) ) {
+function rdm_produto_ancora_da_carga( $id ) {
+	$por_familia = array(
+		'patinete-eletrico'  => 'quantos kg um patinete elétrico suporta',
+		'bicicleta-eletrica' => 'quantos kg uma bicicleta elétrica suporta',
+		'moto-eletrica'      => 'quantos kg uma moto elétrica suporta',
+	);
+
+	return isset( $por_familia[ $id ] )
+		? $por_familia[ $id ]
+		: 'quantos kg o elétrico suporta';
+}
+}
+
+/**
  * A PAGINA QUE EXISTE E ESTA SEM VITRINE HOJE (18/11/2026).
  *
  * Ela nao inventa numero nenhum: nao ha faixa de preco, nao ha cartao e nao ha
@@ -779,7 +840,7 @@ function rdm_produto_pagina_sem_vitrine_html() {
 		   solta nao carrega nada. */
 		array( 'inicio', 'descobrir se o elétrico precisa de placa e registro' ),
 		array( 'autonomia-patinete-eletrico', 'quantos km o elétrico faz de verdade' ),
-		array( 'peso-maximo-patinete-eletrico', 'o peso máximo que o elétrico suporta' ),
+		array( 'peso-maximo-patinete-eletrico', rdm_produto_ancora_da_carga( $slug ) ),
 	);
 	foreach ( $ferramentas as $f ) {
 		$link = rodametria_casca_link( $f[0], $f[1] );
@@ -1290,7 +1351,7 @@ function rdm_produto_malha_html( $pagina ) {
 	   PAGINA existir — `rodametria_casca_link()` devolve vazio quando nao
 	   existe, que e a trava da secao 16 contra link interno para 404. */
 	$carga = rodametria_casca_link( 'peso-maximo-patinete-eletrico',
-		'o peso máximo que o elétrico suporta' );
+		rdm_produto_ancora_da_carga( $pagina['id'] ) );
 	if ( '' !== $carga ) {
 		$html .= '<li>' . $carga . '</li>';
 	}
