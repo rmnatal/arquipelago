@@ -19,6 +19,55 @@
  * aparecia em seis arquivos, e nenhum deles era codigo de selo.
  *
  * -------------------------------------------------------------------------
+ * 0-b. DE ONDE SAI O `dateModified` DESTA PAGINA — A ESCOLHA, A CAUSA E O CUSTO
+ *      (17/12/2026, 16h4xZ, fechando o despacho NORMAL aberto as 14h0xZ)
+ * -------------------------------------------------------------------------
+ * O DEFEITO MEDIDO, e ele tem duas metades. As 14h3xZ a recoleta do dia rodou os
+ * tres geradores e `f1-respostas.json` mudou UMA linha — o proprio selo, de
+ * 08/12 para 17/12 — sem uma resposta mudar. Esta pagina foi ao ar dizendo ao
+ * Google `dateModified: 2026-12-17` com o corpo de 08/12, porque o filtro daqui
+ * pendurava o `gerado_em` do banco INTEIRO da F1. A primeira metade (o selo
+ * andando com o arquivo parado) fechou no mesmo dia, em
+ * `regras/selo_de_geracao.py`. **A segunda e a FORMA, e e esta.**
+ *
+ * ESTA PAGINA NAO E FEITA DA F1: ela e feita de `widget.json` e de DUAS fatias
+ * daquele banco — `tabela_regra`, que o selo entrega linha por linha, e
+ * `constantes_usadas`, de onde sai a data da leitura na fonte. Das 144 respostas
+ * da F1, das frases, dos limiares de tela e do bloco de compra ela nao serve um
+ * byte. Com o selo do banco inteiro, no dia em que a F1 muda UMA resposta esta
+ * pagina volta a afirmar que mudou sem mudar.
+ *
+ * O DESPACHO OFERECIA DUAS SAIDAS E A ESCOLHIDA E UMA TERCEIRA, com o custo das
+ * tres na mesa:
+ *
+ *   (a) tirar a data do CODIGO que renderiza (`datas-de-codigo`), como a
+ *       robometria faz desde 16/09/2026. RECUSADA: a **20.15** manda publicar a
+ *       MAIS RECENTE entre as datas dos bancos de que a pagina e feita E a do
+ *       codigo — tirar o banco da conta nao e apertar a regua, e furar a 20.15
+ *       pelo outro lado. No dia em que a Resolucao Contran mudar e a tabela
+ *       for regravada sem uma linha de PHP mudar, a pagina calaria sobre a
+ *       unica mudanca que importa nela.
+ *   (b) manter a data do banco e por essa data na PROSA. RECUSADA: ela nao
+ *       conserta nada — a pagina continuaria dizendo que mudou no dia em que uma
+ *       resposta da F1 mudou, so que agora tambem por escrito, na cara do
+ *       leitor. Seria trocar uma afirmacao falsa escondida por uma exposta.
+ *   (c) ESCOLHIDA — a contribuicao da F1 passa a ser a data da FATIA de que esta
+ *       pagina e feita, gravada por `ferramentas/gerar-f1.py` em
+ *       `fatias_mudaram_em` no gesto em que o banco e escrito, e lida aqui
+ *       pronta. A 20.15 fica inteira: continuam sendo as datas dos bancos E a do
+ *       codigo, so que o "banco" passa a ser medido no grao que a pagina
+ *       consome.
+ *
+ * O CUSTO DE (c), e ele vai dito porque a escolha so vale com ele na mesa: o
+ * campo nasce com o selo do ARQUIVO (08/12) e nao com a data em que a tabela de
+ * fato mudou, que o repositorio nao guarda — e um limite SUPERIOR, nunca uma
+ * medicao. A partir do primeiro gesto ele so anda quando a fatia andar, entao o
+ * erro inicial nao cresce. E ele e um campo a mais para manter: fatia declarada
+ * no gerador e consumida aqui, com o NOME conferido nas duas pontas pelo
+ * `teste-selo-de-geracao.py`, porque nome que so uma ponta conhece quebra
+ * calado.
+ *
+ * -------------------------------------------------------------------------
  * A DECISAO QUE MAIS IMPORTA: O SELO E HTML COLADO, NUNCA IFRAME NEM SCRIPT
  * -------------------------------------------------------------------------
  * Iframe NAO da link: o que vale para busca e um `<a href>` dentro do HTML
@@ -97,7 +146,7 @@
    que esta medicao comprou foi o dia. O conserto e INLINE porque ele vale mais na
    LOJA do que aqui. */
 if ( ! defined( 'RODAMETRIA_SELO_VERSAO' ) ) {
-	define( 'RODAMETRIA_SELO_VERSAO', '1.1.0' );
+	define( 'RODAMETRIA_SELO_VERSAO', '1.2.0' );
 }
 
 add_filter( 'rodametria_versoes', function ( $v ) {
@@ -108,6 +157,11 @@ add_filter( 'rodametria_versoes', function ( $v ) {
 
 if ( ! defined( 'RODAMETRIA_ID_DADOS_SELO' ) ) {
 	define( 'RODAMETRIA_ID_DADOS_SELO', 'widget' );
+}
+if ( ! defined( 'RODAMETRIA_SELO_FATIA_F1' ) ) {
+	/* O NOME DA FATIA daquele banco de que ESTA pagina e feita. A lista de chaves
+	   que a compoe mora em `FATIAS`, em `ferramentas/gerar-f1.py`, e nunca aqui. */
+	define( 'RODAMETRIA_SELO_FATIA_F1', 'tabela_e_constantes_da_regra' );
 }
 if ( ! defined( 'RODAMETRIA_ID_DADOS_F1_SELO' ) ) {
 	define( 'RODAMETRIA_ID_DADOS_F1_SELO', 'f1-respostas' );
@@ -148,6 +202,30 @@ function rdm_selo_f1() {
 	$f     = is_array( $bruto ) ? $bruto : array();
 
 	return $f;
+}
+}
+
+if ( ! function_exists( 'rdm_selo_data_da_fatia_f1' ) ) {
+/**
+ * A data em que a FATIA da F1 que esta pagina serve mudou pela ultima vez.
+ *
+ * Ela e LIDA de `fatias_mudaram_em`, gravado por `ferramentas/gerar-f1.py` no
+ * gesto em que o banco e escrito. Nenhuma conta aqui: esta funcao nao sabe de
+ * que chaves a fatia e feita, e e de proposito — segunda declaracao do mesmo
+ * recorte comecaria igual a do gerador e so uma subiria (20.7).
+ *
+ * Devolve `''` quando o campo nao existe, nao e dicionario, ou nao traz esta
+ * fatia. `''` e "nao sabido" e nunca "hoje".
+ */
+function rdm_selo_data_da_fatia_f1() {
+	$f1 = rdm_selo_f1();
+	if ( empty( $f1['fatias_mudaram_em'] ) || ! is_array( $f1['fatias_mudaram_em'] ) ) {
+		return '';
+	}
+	$f = $f1['fatias_mudaram_em'];
+
+	return ! empty( $f[ RODAMETRIA_SELO_FATIA_F1 ] )
+		? (string) $f[ RODAMETRIA_SELO_FATIA_F1 ] : '';
 }
 }
 
@@ -556,19 +634,30 @@ function rdm_selo_pagina_html() {
 add_shortcode( 'rodametria_selo', 'rdm_selo_pagina_html' );
 
 /* A DATA QUE ESTA PAGINA PUBLICA: a MAIS RECENTE entre o `gerado_em` da camada
-   declarada e o da tabela da F1 — as duas fontes de que ela e feita. */
+   declarada e a data da FATIA da F1 de que ela e feita — nunca o `gerado_em` do
+   banco inteiro da F1 (17/12/2026, 16h4xZ; o porque esta na secao 0-b do topo
+   deste arquivo).
+
+   O NOME DA FATIA E A UNICA COISA QUE VIAJA DO GERADOR PARA CA, e ele nao e
+   recortado de novo aqui: quem sabe de que chaves a fatia e feita e
+   `ferramentas/gerar-f1.py`, que as declara em `FATIAS` e grava a data pronta. O
+   `teste-selo-de-geracao.py` confere que as duas pontas dizem a MESMA palavra.
+
+   E A FALTA DO CAMPO NAO CAI NO `gerado_em`: banco sem a fatia nao contribui
+   data nenhuma, e a pagina segue publicando a data da camada declarada e a do
+   codigo. Cair no selo do banco seria voltar exatamente ao defeito — e calado,
+   que e pior. `null` nao vira data, a mesma disciplina do filtro da data do
+   codigo na casca. */
 add_filter( 'rodametria_data_da_pagina', function ( $data, $slug ) {
 	$paginas = rdm_selo_paginas();
 	if ( ! isset( $paginas[ $slug ] ) ) {
 		return $data;
 	}
 	$dec = rdm_selo_declarado();
-	$f1  = rdm_selo_f1();
 	$d   = rodametria_casca_data_mais_recente( $data,
 		( ! empty( $dec['gerado_em'] ) ) ? (string) $dec['gerado_em'] : '' );
 
-	return rodametria_casca_data_mais_recente( $d,
-		( ! empty( $f1['gerado_em'] ) ) ? (string) $f1['gerado_em'] : '' );
+	return rodametria_casca_data_mais_recente( $d, rdm_selo_data_da_fatia_f1() );
 }, 10, 2 );
 
 /* ---------------------------------------------------------------------------

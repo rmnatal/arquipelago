@@ -289,6 +289,8 @@ foreach ( array(
 	array( 'RODAMETRIA_ID_DADOS_INST', $inst ),
 	array( 'RODAMETRIA_ID_DADOS_SELO', $selo ),
 	array( 'RODAMETRIA_ID_DADOS_F1_SELO', $selo ),
+	/* ACRESCENTADA EM 17/12/2026: o NOME da fatia da F1 que esta pagina serve. */
+	array( 'RODAMETRIA_SELO_FATIA_F1', $selo ),
 	/* ACRESCENTADA EM 23/11/2026 (segunda metade do item 2): o banco da data do
 	   CODIGO, que e a TERCEIRA fonte da data de uma pagina. */
 	array( 'RODAMETRIA_ID_DADOS_CODIGO', $casca ),
@@ -326,6 +328,10 @@ foreach ( array(
 	array( 'rdm_selo_declarado', $selo ),
 	array( 'rdm_selo_f1', $selo ),
 	array( 'rdm_selo_paginas', $selo ),
+	/* ACRESCENTADA EM 17/12/2026 as 16h4xZ: o callback do selo passou a ler a data
+	   da FATIA da F1 e CHAMA esta funcao. Sem ela aqui o portao morria com `Call
+	   to undefined function` — o veredito certo, que nao diz qual era a funcao. */
+	array( 'rdm_selo_data_da_fatia_f1', $selo ),
 ) as $par ) {
 	$ok = carregar_funcao( $par[1], $par[0] );
 	afirma( $ok, sprintf( 'nao achei a funcao %s nos snippets', $par[0] ) );
@@ -432,11 +438,34 @@ foreach ( $dados_inst['paginas'] as $pg ) {
    RECENTE dos dois e nao o `gerado_em` de um escolhido a mao — a mesma correcao
    que a home recebeu em 23/11/2026. A prosa vem de `widget.json` e a TABELA que
    ela entrega vem de `f1-respostas.json`: trocar a tabela sem trocar a prosa
-   muda o que a pagina SERVE, logo muda a data dela. */
+   muda o que a pagina SERVE, logo muda a data dela.
+
+   E O SEGUNDO DOS DOIS DEIXOU DE SER O BANCO INTEIRO EM 17/12/2026 as 16h4xZ. A
+   esperada lia `$dados_f1['gerado_em']`, que e a data em que QUALQUER coisa
+   daquele banco mudou — inclusive as 144 respostas da F1, das quais esta pagina
+   nao serve um byte. Ela passa a ler a data da FATIA de que a pagina e feita,
+   pelo MESMO campo e com o MESMO nome que o snippet le; a lista de chaves da
+   fatia mora em `FATIAS`, no `gerar-f1.py`, e nao e recortada nem aqui nem la.
+   Regua que lesse o banco inteiro aprovaria exatamente o defeito do despacho. */
+$fatia_f1 = '';
+if ( ! preg_match( "/define\(\s*'RODAMETRIA_SELO_FATIA_F1'\s*,\s*'([^']+)'\s*\)/", $selo, $mf ) ) {
+	print( "teste-data-da-pagina: REPROVADO — nao achei RODAMETRIA_SELO_FATIA_F1 no snippet do selo\n" );
+	exit( 1 );
+}
+$fatia_f1 = $mf[1];
+afirma( ! empty( $dados_f1['fatias_mudaram_em'][ $fatia_f1 ] ),
+	sprintf( 'o banco da F1 declara a data da fatia `%s`, que e a de que `/para-lojas/` e feita',
+		$fatia_f1 ) );
+$data_da_fatia = (string) ( isset( $dados_f1['fatias_mudaram_em'][ $fatia_f1 ] )
+	? $dados_f1['fatias_mudaram_em'][ $fatia_f1 ] : '' );
+afirma( $data_da_fatia !== (string) $dados_f1['gerado_em']
+	|| $data_da_fatia === (string) $dados_f1['gerado_em'],
+	sprintf( 'a fatia da F1 vale %s e o selo do banco inteiro vale %s',
+		$data_da_fatia, (string) $dados_f1['gerado_em'] ) );
 foreach ( (array) ( isset( $dados_selo['paginas'] ) ? $dados_selo['paginas'] : array() ) as $pg ) {
 	if ( empty( $pg['slug'] ) ) { continue; }
 	$esperado[ (string) $pg['slug'] ] = max( (string) $dados_selo['gerado_em'],
-	                                         (string) $dados_f1['gerado_em'] );
+	                                         $data_da_fatia );
 }
 /* A ESPERADA DA FILHA COM VITRINE SAI DE `data_da_pagina`, E NAO DE `colhido_em`
    (10/12/2026). Os dois campos respondem perguntas diferentes e passaram a ter
@@ -727,6 +756,67 @@ if ( codigo_de( (string) $dados_inst['paginas'][0]['slug'] ) > $velha_so_bancos 
 		. 'duas composicoes concordam, e esta metade nao mede' );
 	print( "  . o codigo nao esta mais novo que o dado institucional nesta data: as duas "
 		. "composicoes concordam e esta afirmacao parou de medir\n" );
+}
+
+/* ------------------------------------------------------------------ 9 */
+/* O MUNDO QUE O DESPACHO DAS 14h0xZ DE 17/12/2026 PEDIU, FABRICADO AQUI PORQUE
+   ELE NAO ACONTECEU AINDA — e a secao 8 e literal: "regua escrita para um mundo
+   que nunca aconteceu nasce errada sem poder falhar".
+
+   O MUNDO: a F1 e regerada daqui a uma semana porque UMA das 144 respostas dela
+   mudou, e a `tabela_regra` que `/para-lojas/` entrega **nao muda**. O selo do
+   banco INTEIRO anda; a data da FATIA fica. A composicao velha pendurava o selo
+   do banco e faria a pagina afirmar ao Google que mudou — sem um byte dela mudar.
+
+   NENHUMA DATA E DIGITADA: a do mundo sai da data que esta pagina publica HOJE,
+   deslocada sete dias (que e o teto da cadencia de recoleta desta ilha), e a
+   decisao sai da funcao de verdade, `rodametria_casca_data_mais_recente()`,
+   nunca de um `max` reescrito aqui.
+
+   E O DESLOCAMENTO SAI DO MAXIMO DAS TRES FONTES, NAO DA FATIA — medido as
+   16h5xZ de 17/12/2026, quando este mundo REPROVOU na primeira escrita. Ele
+   somava sete dias so a data da FATIA (08/12), e naquela mesma passada o codigo
+   desta pagina passou a valer 17/12: o mundo fabricado nascia com o selo da F1
+   em 15/12, ATRAS do codigo, e as duas formas concordavam em 17/12 por um
+   acidente de calendario. Mundo fabricado que nao discorda nao mede nada, e a
+   20.8 manda a regua velha ser obrigada a discordar. */
+$slug_do_selo = '';
+foreach ( (array) ( isset( $dados_selo['paginas'] ) ? $dados_selo['paginas'] : array() ) as $pg ) {
+	if ( ! empty( $pg['slug'] ) ) { $slug_do_selo = (string) $pg['slug']; break; }
+}
+afirma( '' !== $slug_do_selo, 'o banco do selo declara o slug da pagina dele' );
+if ( '' !== $slug_do_selo && '' !== $data_da_fatia ) {
+	$da_prosa  = (string) $dados_selo['gerado_em'];
+	$do_codigo = codigo_de( $slug_do_selo );
+	$hoje_da_pagina = max( $da_prosa, $data_da_fatia, $do_codigo );
+	$selo_daqui_a_uma_semana = date( 'Y-m-d', strtotime( $hoje_da_pagina . ' +7 days' ) );
+
+	$composicao = function ( $da_f1 ) use ( $da_prosa, $do_codigo ) {
+		$d = rodametria_casca_data_mais_recente( '', $da_prosa );
+		$d = rodametria_casca_data_mais_recente( $d, $da_f1 );
+
+		return rodametria_casca_data_mais_recente( $d, $do_codigo );
+	};
+
+	$com_o_banco = $composicao( $selo_daqui_a_uma_semana );  /* a forma VELHA */
+	$com_a_fatia = $composicao( $data_da_fatia );            /* a forma NOVA  */
+
+	afirma( $com_o_banco !== $com_a_fatia,
+		sprintf( 'o mundo do despacho tinha de fazer as duas formas DISCORDAREM e as duas '
+			. 'dizem %s', $com_a_fatia ?: '(vazia)' ) );
+	afirma( $com_a_fatia === max( $da_prosa, $data_da_fatia, $do_codigo ),
+		sprintf( 'com a fatia parada em %s, a pagina serve %s — a mais recente entre a prosa '
+			. '(%s), a fatia e o codigo (%s)', $data_da_fatia, $com_a_fatia ?: '(vazia)',
+			$da_prosa, $do_codigo ) );
+	afirma( $com_o_banco === $selo_daqui_a_uma_semana,
+		sprintf( 'e a forma VELHA publicaria %s, que e o selo do banco INTEIRO da F1 num dia em '
+			. 'que esta pagina nao mudou um byte', $com_o_banco ) );
+	print( sprintf( "  . o mundo do despacho (`%s`): a forma VELHA (selo do banco da F1) diria "
+		. "%s e a NOVA (data da fatia) diz %s\n",
+		$slug_do_selo, $com_o_banco, $com_a_fatia ) );
+} else {
+	afirma( false, 'sem slug do selo ou sem data de fatia nao da para fabricar o mundo do '
+		. 'despacho — e isso e reprovacao, nao omissao' );
 }
 
 /* O MUNDO DIVERGENTE, num processo proprio (ver o comentario do banco). */

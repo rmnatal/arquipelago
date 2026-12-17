@@ -54,6 +54,30 @@ import nomes  # noqa: E402  (o nome exibido de um registro mora num lugar so)
 
 SAIDA = os.path.join(ILHA, "dados", "f1-respostas.json")
 
+# AS FATIAS DESTE BANCO QUE UMA OUTRA PAGINA SERVE, e por que elas sao declaradas
+# AQUI (17/12/2026, 16h3xZ, fechando o despacho NORMAL das 14h0xZ).
+#
+# `/para-lojas/` nao e feita da F1: ela e feita de `widget.json` e de DUAS fatias
+# deste banco — a tabela da Resolucao Contran 996/2023 (`tabela_regra`, que o
+# selo entrega linha por linha) e as constantes que a datam
+# (`constantes_usadas`, de onde sai a data da leitura na fonte). Das 144
+# respostas da F1, das frases, dos limiares de tela e do bloco de compra ela nao
+# serve um byte.
+#
+# PENDURAR O `gerado_em` DO BANCO INTEIRO NO `dateModified` DAQUELA PAGINA E
+# DIZER QUE ELA MUDOU NO DIA EM QUE UMA RESPOSTA DA F1 MUDOU. A trava de hoje
+# impede o caso em que NADA muda; este campo impede o caso em que muda a parte
+# que aquela pagina nao serve. Sao dois defeitos distintos, e so o primeiro
+# estava fechado as 14h0xZ.
+#
+# A DECLARACAO MORA JUNTO DE QUEM GRAVA O BANCO porque e aqui que se sabe o que
+# cada chave e; o snippet LE a data pronta e nunca recorta o banco de novo (20.7).
+# O nome da fatia e a unica coisa que viaja para o PHP, e o
+# `teste-selo-de-geracao.py` confere que as duas pontas dizem a MESMA palavra.
+FATIAS = {
+    "tabela_e_constantes_da_regra": ("tabela_regra", "constantes_usadas"),
+}
+
 
 def _irma():
     """Importa gerar-f2.py pelo caminho (o nome tem hifen e nao e identificador).
@@ -561,37 +585,42 @@ def main():
             return 1
         atual = open(SAIDA, encoding="utf-8").read()
 
-        # O SELO `gerado_em` SAI DA COMPARACAO, pela MESMA medicao que tirou o da
-        # irma em 30/10/2026: ele e o relogio da execucao e nao entra em nada que
-        # a F1 calcula, entao compara-lo reprovaria a pagina CERTA todo dia
-        # seguinte ao que ela foi gerada. A lição nao foi inferida aqui: ela esta
-        # medida no comentario de `ferramentas/gerar-f2.py`.
-        def sem_selo(bruto, rotulo):
-            try:
-                d = json.loads(bruto)
-            except ValueError as e:
-                print("REPROVADO: %s nao e JSON legivel (%s): %s" % (rotulo, SAIDA, e))
-                return None
-            d["gerado_em"] = "<selo-fora-da-comparacao>"
-            return json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True)
-
-        a, b = sem_selo(atual, "o arquivo gravado"), sem_selo(texto, "a referencia")
+        # OS DOIS RELOGIOS SAEM DA COMPARACAO, pela MESMA medicao que tirou o
+        # selo da irma em 30/10/2026: o selo e o relogio da execucao e nao entra
+        # em nada que a F1 calcula, entao compara-lo reprovaria a pagina CERTA
+        # todo dia seguinte ao que ela foi gerada. A licao nao foi inferida aqui:
+        # ela esta medida no comentario de `ferramentas/gerar-f2.py`.
+        #
+        # E ELA DEIXOU DE TER COPIA AQUI EM 17/12/2026 as 16h3xZ. Ate esta data
+        # este `--conferir` tinha a sua PROPRIA `sem_selo()`, enquanto o
+        # docstring de `regras/selo_de_geracao.py` afirmava, com todas as letras,
+        # que "as duas chamam esta funcao, daqui, em vez de cada uma escrever a
+        # sua (20.7)". As duas comecaram iguais e so uma aprendeu o segundo
+        # relogio: o campo `fatias_mudaram_em`, que nasceu hoje. A copia daqui
+        # teria reprovado este banco amanha, por causa do campo que existe para
+        # dizer que ele NAO mudou.
+        a = selo_de_geracao.sem_o_selo(atual)
+        b = selo_de_geracao.sem_o_selo(texto)
         if a is None:
+            print("REPROVADO: o arquivo gravado nao e JSON legivel (%s)" % SAIDA)
+            return 1
+        if b is None:
+            print("REPROVADO: a referencia nao produziu JSON legivel (%s)" % SAIDA)
             return 1
         if a != b:
             print("REPROVADO: dados/f1-respostas.json esta diferente do que a "
-                  "referencia produz agora, FORA do selo `gerado_em`. Rode "
-                  "`python3 ferramentas/gerar-f1.py`.")
+                  "referencia produz agora, FORA dos relogios (`gerado_em` e "
+                  "`fatias_mudaram_em`). Rode `python3 ferramentas/gerar-f1.py`.")
             return 1
         print("APROVADO: dados/f1-respostas.json bate com a referencia "
-              "(o selo `gerado_em` fica fora da comparacao, de proposito).")
+              "(os dois relogios ficam fora da comparacao, de proposito).")
         return 0
 
     # A ESCRITA PERGUNTA SE MUDOU ALGO ALEM DO SELO (17/12/2026). Arquivo que nao
     # mudou nao e reescrito, e o selo VELHO fica — senao esta ferramenta publica
     # frescor que a resposta nao tem, e o `dateModified` de quem a le vai junto.
-    novo, mudou = selo_de_geracao.selo_a_gravar(
-        novo, selo_de_geracao.ler_se_existe(SAIDA))
+    novo, mudou = selo_de_geracao.selos_a_gravar(
+        novo, selo_de_geracao.ler_se_existe(SAIDA), FATIAS)
     if not mudou:
         print("%s ja estava em dia; o selo `gerado_em` FICA em %s, porque nenhuma "
               "resposta mudou (17/12/2026)." % (SAIDA, novo.get("gerado_em")))
