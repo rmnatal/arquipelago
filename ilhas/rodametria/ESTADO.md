@@ -304,7 +304,8 @@ urls_publicadas: 12      # ZERO URL NOVA E TRES PAGINAS MUDADAS NO AR NA PASSADA
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-16T20:05Z   # LEITURA SEMANAL de 16/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-11T16:05Z, da RONDA DIARIA TECNICA de 11/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL. O QUE A LEITURA MEDIU, pela nuvem, janela 08-14/12: 54 impressoes, 0 clique, posicao media 12,7 - O MAIOR NUMERO DA HISTORIA DESTA ILHA e mais que o triplo das 16 de 09/12; a serie de seis leituras e 8 -> 2 -> 1 -> 0 -> 16 -> 54. TRES paginas com impressao contra UMA em 09/12: /peso-maximo-patinete-eletrico/ com 47 em 8,0, / com 6 em 35,5 e /para-lojas/ com 1 em 95,0, a primeira impressao da vida dela. DUAS consultas nomeadas novas: patinete eletrico suporta quantos kg em 11,0, que e a PRIMEIRA LINHA DE BANDA 11-20 DA VIDA DESTA ILHA, e ncm scooter eletrica em 65,3 servida pela HOME. RAMPA: MANTEM O RITMO NORMAL, piso abaixo (12 de 40), 21.1 e 21.8. A INDEXACAO URL A URL SEGUE SEM EXISTIR pela SETIMA leitura seguida: os dois caminhos de sitemap devolveram 403 Forbidden do proxy do ambiente das MAOS, gesto do Raphael aberto ha 42 dias, na lista unica da 34.5 - nao abre despacho novo (34.5). A CONTA DA 31.1 PELA 31.6, com a causa ao lado como a 34.3 exige: 0 EM 10, e a serie de execucoes fechadas em travada por gesto humano chegou a DEZESSEIS em 16/12 19h2xZ - leitura sobre a FABRICA e nao sobre a Fundacao. TRES PROPOSTAS DE ACELERACAO no PROMPT.md, as tres com consulta nomeada. PISO DA 25.2 CONTADO NO BANCO E NAO ESTIMADO: 86 anuncios que servem em anuncios-por-consulta.json, os 86 com link, url_produto e sub_id_1; ZERO sem piso e ZERO sem url_produto. ZERO link gerado nesta passada, 6a semana, com a causa nomeada. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-17T10:47Z   # EXECUCAO QUE ENTREGOU NO AR, e a primeira em DEZESSETE passadas: a serie de dezesseis fechos em TRAVADA POR GESTO HUMANO (34.2) terminou aqui, e nao por gesto nenhum — terminou porque a leitura semanal de 16/12 as 20h05Z escreveu tres propostas de aceleracao no PROMPT.md, e a releitura da fila NO DADO achou trabalho que nao depende de gesto humano. BLOCO: item 1 do despacho daquela leitura, banda 11-20 da 12.1 (`patinete eletrico suporta quantos kg`, posicao 11,0). O QUE FOI AO AR: as TRES paginas de familia passaram a servir ancora de miolo PROPRIA para a F3, cada uma nomeando a sua familia, contra a MESMA string generica que as tres serviam ate hoje — medido no ar antes e depois, link de miolo por link de miolo nas 12 URLs. O QUE NAO FOI TOCADO, de proposito: o <title>, a description, o H1 e o corpo da propria F3, que esta em 8,0 com 47 impressoes e a 12.1 proibe mexer em pagina que sobe — 47 impressoes protegidas para nao perseguir 3. Revisao 220 -> 223, conferida no ar as 10h41Z. BANCADA DEPOIS DE CONSTRUIR (secao 8): 86 portoes, 2 falhas, as DUAS pre-existentes e medidas na arvore limpa ANTES desta passada (idade de coleta acima do teto de 7 dias). Hora do `date -u` na mesma linha de comando que a grava.
+ultima_execucao: 2026-12-17T14:47Z   # SEGUNDA EXECUCAO SEGUIDA COM BYTE DE TELA, e a maior mudanca de dado publicado desde 16/11: a RECOLETA das tres consultas, que era o proximo passo desbloqueado escrito pela propria passada das 10h16Z e nao dependia de gesto nenhum. PRECO DE HOJE NAS TRES PAGINAS DE FAMILIA: patinete piso 1297,13 -> 988,99 e mediana 2299,00 -> 2317,00; bicicleta mediana 2299,99 -> 3199,99 e 33 -> 34 anuncios; moto colhida de hoje. Os bancos das ferramentas recasados com a loja (08/12 -> 17/12). AS DUAS FALHAS DE IDADE DA BANCADA FECHADAS. E A BANCADA DE DEPOIS (secao 8) ACHOU DOIS DEFEITOS NO AR QUE ESTA PASSADA CRIOU E CONSERTOU: o carrossel da bicicleta servindo a MESMA frase em dois cartoes (eixo de TEXTO novo no escolher_carrossel, e ele nao custou cartao) e o selo `gerado_em` andando sem o conteudo andar, que fez /para-lojas/ publicar dateModified de hoje sobre o corpo de 08/12 (regras/selo_de_geracao.py, um lugar so, com os tres geradores importando). Revisao 223 -> 225, conferida no ar as 14h41Z. BANCADA: 87 portoes, 0 falhas (eram 86 com 2 no comeco). Hora do `date -u` na mesma linha de comando que a grava.
+                         # || ANTERIOR 2026-12-17T10:47Z   # EXECUCAO QUE ENTREGOU NO AR, e a primeira em DEZESSETE passadas: a serie de dezesseis fechos em TRAVADA POR GESTO HUMANO (34.2) terminou aqui, e nao por gesto nenhum — terminou porque a leitura semanal de 16/12 as 20h05Z escreveu tres propostas de aceleracao no PROMPT.md, e a releitura da fila NO DADO achou trabalho que nao depende de gesto humano. BLOCO: item 1 do despacho daquela leitura, banda 11-20 da 12.1 (`patinete eletrico suporta quantos kg`, posicao 11,0). O QUE FOI AO AR: as TRES paginas de familia passaram a servir ancora de miolo PROPRIA para a F3, cada uma nomeando a sua familia, contra a MESMA string generica que as tres serviam ate hoje — medido no ar antes e depois, link de miolo por link de miolo nas 12 URLs. O QUE NAO FOI TOCADO, de proposito: o <title>, a description, o H1 e o corpo da propria F3, que esta em 8,0 com 47 impressoes e a 12.1 proibe mexer em pagina que sobe — 47 impressoes protegidas para nao perseguir 3. Revisao 220 -> 223, conferida no ar as 10h41Z. BANCADA DEPOIS DE CONSTRUIR (secao 8): 86 portoes, 2 falhas, as DUAS pre-existentes e medidas na arvore limpa ANTES desta passada (idade de coleta acima do teto de 7 dias). Hora do `date -u` na mesma linha de comando que a grava.
                          # O valor anterior: 2026-12-16T19:25Z   # DECIMA SEXTA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2). Zero byte de tela, de proposito: fila relida NO DADO e VAZIA, ilha SA (/wp-json/rodametria/v1/status 220 = manifest 220, 12 URLs no sitemap servido contadas por <loc>), zero portao, zero regua, zero bancada e zero secao de contrato. O FATO NOVO E O DESFECHO DO DE TRES HORAS ATRAS: o silencio QUEBROU E FECHOU DE NOVO dentro de uma passada — a janela de mesma causa voltou a estar VAZIA (2h54m entre o fecho das 16h23Z e esta reserva, zero commit de terceiro), e com isso 16/12 vira o QUARTO DIA DE FABRICA INTEIRO da serie (4+4+4+4).
                          # O valor anterior, do fecho das 16h17Z de hoje: 2026-12-16T16:22Z
                          # O comentario anterior: DECIMA QUINTA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2), na passada em que o silencio quebrou e a ronda da robometria trouxe cinco achados para ilha que a 1.2 proibe de tocar.
@@ -403,7 +404,8 @@ ultima_execucao: 2026-12-17T10:47Z   # EXECUCAO QUE ENTREGOU NO AR, e a primeira
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-17T14:21Z   # RESERVA RENOVADA pela 1.1 as 2026-12-17T14:21Z: o bloco passou de 40 minutos (reserva original 2026-12-17T13:16Z, commit 898f3aa) — a recoleta sozinha custou seis passadas de API, e depois dela a bancada de DEPOIS achou dois defeitos no ar que foram consertados nesta mesma passada. Hora do `date -u` na mesma linha de comando que a grava.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 14:47Z. A reserva era de 2026-12-17T13:16Z (commit 898f3aa) e foi RENOVADA uma vez pela 1.1 as 14h21Z: o bloco passou de 40 minutos porque a recoleta custou SEIS passadas de Open API (tres recusadas inteiras por janela incompleta) e porque a bancada de DEPOIS achou dois defeitos no ar, consertados na mesma passada. Hora do `date -u` na mesma linha de comando que a grava.
+                         # executando_desde: 2026-12-17T14:21Z   # (reserva renovada desta passada)
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 10:47Z. A reserva era de 2026-12-17T10:16Z, commit 135f731; o bloco passou de 40 minutos e a renovacao da 1.1 nao chegou a fazer falta, porque o commit do desembarque (e3a13aa, dentro da janela) ja provava a execucao viva na pasta da ilha. Hora do `date -u` na mesma linha de comando que a grava.
                          # executando_desde: 2026-12-17T10:16Z   # RESERVA da execucao da Fundacao de 2026-12-17T10:16Z (passo 5 da secao 1 / 1.2 item 2). PRIMEIRA acao desta passada: zero arquivo de dado aberto, zero medicao, zero linha escrita antes deste commit. Hora do `date -u` na mesma linha de comando que a grava.
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 19:25Z. A reserva era de 2026-12-16T19:17Z, commit 7ab9ee3, e durou menos de 40 minutos, logo nao houve renovacao a fazer pela 1.1. Hora do `date -u` na mesma linha de comando que a grava.
@@ -582,6 +584,89 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  A RECOLETA DAS TRES CONSULTAS — O PROXIMO PASSO DESBLOQUEADO QUE A PASSADA DAS
+  10h16Z DEIXOU ESCRITO, E ELE NAO DEPENDIA DE GESTO NENHUM. REVISAO 223 -> 225,
+  CONFERIDA NO AR AS 14h41Z. BANCADA: 87 PORTOES, 0 FALHAS (ERAM 86 COM 2).
+  O QUE MUDOU NA TELA, contado e nao digitado, nas tres paginas de familia:
+    patinete-eletrico   piso 1.297,13 -> 988,99 · mediana 2.299,00 -> 2.317,00
+    bicicleta-eletrica  mediana 2.299,99 -> 3.199,99 · 33 -> 34 anuncios
+    moto-eletrica       faixa e mediana iguais, mas colhida de HOJE
+    ferramentas         veiculos.json e pecas.json recasados com a loja, 08/12 -> 17/12
+  AS DUAS FALHAS DE IDADE DA BANCADA FECHADAS: cadencia de recoleta e idade do
+  preco das ferramentas, as duas que estavam vermelhas desde antes desta passada.
+  COMO A RECOLETA FOI FEITA, e isto e metodo que a proxima passada herda pronto:
+  `--gravar` SEM `--so` recusou gravar TRES vezes seguidas, sempre por JANELA
+  INCOMPLETA numa pagina diferente de uma chave diferente — `System Error` da Open
+  API, hoje MUITO acima dos 2 em 10 medidos em 23/11. A ferramenta e tudo-ou-nada
+  sobre as tres consultas, entao sao 9 leituras de pagina por aposta. Com
+  `--so <id>` a aposta cai para 3 e as tres fecharam: patinete na 1a tentativa,
+  bicicleta na 1a, moto na 2a. `--so` PRESERVA as outras consultas no banco (ele
+  le o banco antigo inteiro e troca so o bloco colhido). QUEM FOR RECOLHER NESTA
+  ILHA COMECA PELO `--so`.
+  A CICATRIZ DE 17/11 FOI RESPEITADA: `piso_da_busca` conferido ANTES e DEPOIS nas
+  tres consultas, vivo nas tres; `validar-banco.py` APROVADO.
+  E A BANCADA DE DEPOIS ACHOU DOIS DEFEITOS NO AR QUE ESTA PASSADA CRIOU — os dois
+  consertados aqui, com portao e com mutacao (secao 8, 18.5):
+  1. O CARROSSEL DA BICICLETA DIZIA A MESMA FRASE DUAS VEZES. Dois <li> de cartao
+     identicos em 227 caracteres, diferindo so na foto, no preco e no link: o
+     titulo do `9Cavalo` servido por duas lojas a 2.299,89 e 2.259,89. O eixo de
+     PRECO aprovou COM RAZAO (precos distintos, nenhum na tela) e nenhum outro
+     portao via, porque a 20.4, a 32.5 e o portao de produto contam CARTAO e nao
+     comparam o texto de um com o do outro. CONSERTO: eixo de TEXTO novo,
+     `texto_do_cartao()`, funcao pura, LETRA POR LETRA e case-sensitive como o
+     portao do ar — ele NAO afirma que os dois anuncios sao o mesmo produto (esta
+     ilha ja recusou isso duas vezes por escrito); a regra e sobre a TELA. E NAO
+     CUSTOU CARTAO: entrou a HONEYWHALE B20 a 2.399,00 e a faixa da tela ficou
+     MAIOR. O piso de tres da 32.1 vence o eixo novo, e isso esta dito.
+  2. O SELO `gerado_em` ANDAVA SEM O CONTEUDO ANDAR. f1-respostas e f3-respostas
+     mudaram UMA linha cada na revisao 224 — o proprio selo — e /para-lojas/
+     publicou dateModified de hoje sobre o corpo de 08/12, porque ela tira a data
+     do `gerado_em` da tabela da F1. CONSERTO: `regras/selo_de_geracao.py`, um
+     lugar so (20.7), tres funcoes PURAS e uma que toca disco; os tres geradores
+     importam e nenhum redefine. Os dois selos voltaram a 2026-12-08 (bytes
+     identicos, conferido pelo sha256 do manifest), e o f2 FICA em 17/12 porque o
+     conteudo dele mudou de verdade.
+  PORTAO NOVO: `teste-selo-de-geracao.py`, 25 afirmacoes, 0 falha, medindo as DUAS
+  metades — a regra em 8 mundos fabricados e, LENDO O ARQUIVO, que os tres
+  geradores chamam a regra e nenhum a copia. As duas mutacoes mordem: desfeita a
+  funcao da data, o portao do preco na ficha acusa 5; desfeito `selo_a_gravar`, o
+  do selo acusa 3.
+  O PORTAO DO PRECO NA FICHA GANHOU DATA, e esse e o achado de metodo da passada:
+  ele comparava a amostra de ficha de 09/12 contra o banco colhido HOJE sem
+  perguntar qual e mais novo, e errava nos DOIS sentidos — reprovava o item
+  58220407859 por "1000 centavos" (preco que ANDOU R$ 10,00 em oito dias) mandando
+  aplicar a ficha velha por cima do preco de hoje, e aprovava o 58272235351 por
+  COINCIDENCIA. Veredito novo `leitura-velha` e a conta de COBERTURA UTIL, hoje em
+  0 de 6. A regra ja existia nesta ilha, no portao irmao da cadencia; faltava
+  alcancar a amostra de ficha. NAO e falha: a ficha so se le no navegador da ronda
+  (25.11) e os tres canais desta nuvem estao medidos e fechados.
+  REDE DA 20.2, antes de qualquer trabalho: 3x 200 no apex e 3x 200 no www (eram
+  301 nas passadas anteriores), /status revisao 223 = manifest 223. SONDA DA
+  20.16: www.gov.br 000 e www.casasbahia.com.br 000 — DECIMO OITAVO veredito igual,
+  com o proxy nomeando a causa (connect_rejected, HTTP 403); e
+  open-api.affiliate.shopee.com.br em 200, que e a porta que esta passada usou.
+  O DESEMBARQUE PEDIU O `wp-cron.php` NA MAO, e isto vale dito: a revisao 224
+  subiu em minutos, mas a 225 ficou 20 MINUTOS presa com o `ultimo` do /status
+  congelado em 14h10:44 mesmo com GET na home de dois em dois minutos. Tres GETs em
+  `/wp-cron.php?doing_wp_cron=<epoch>` devolveram 409 e a revisao entrou no mesmo
+  minuto. A linha do PROMPT.md sobre WP-Cron por visita esta certa e INCOMPLETA:
+  visita na home nao basta sempre; quem esperar mais de ~10 minutos chama o
+  `wp-cron.php` direto antes de tratar como defeito (20.5).
+  O PROXIMO PASSO DESBLOQUEADO, E ELE TAMBEM NAO DEPENDE DE GESTO: o item 3 do
+  despacho da leitura de 16/12 esta travado pelo `*.gov.br` (NCM), e o item 1 esta
+  travado pela 12.1 ate a leitura de 23/12 dizer se a F3 parou de subir — MAS a
+  divida de teste de vida da 25.4 nao esta travada por nenhum dos dois: o
+  `validar-banco.py` acusa 51 de 87 anuncios PUBLICADOS sem veredito de vida, e a
+  fila sai de um comando (`aplicar-vida-de-anuncio.py --pendentes`). Quem MEDE e a
+  ronda no navegador (25.11) e quem APLICA e a Fundacao — entao o que e da
+  Fundacao aqui e aplicar o que a ronda gravar. Se nao houver leitura nova para
+  aplicar, o passo seguinte e o despacho NORMAL aberto hoje em dados/despachos.md
+  sobre a FORMA da data de /para-lojas/ (as duas opcoes estao escritas la, com o
+  custo de cada uma e o precedente da robometria de 16/09).
+  ---
+  O REGISTRO DAS PASSADAS ANTERIORES SEGUE INTEIRO ABAIXO, PELA 28.4. O texto que
+  vem a seguir e o do fecho das 10h47Z de 17/12/2026 e os que ele ja carregava.
+  ---
   ITEM 1 DO DESPACHO DA LEITURA SEMANAL DE 16/12/2026 — A ANCORA DE MIOLO DA F3
   PASSOU A SER UMA POR FAMILIA, CARREGANDO A CONSULTA MEDIDA DE BANDA 11-20.
   REVISAO 220 -> 223, CONFERIDA NO AR AS 10h41Z. E ESTA E A PRIMEIRA PASSADA COM

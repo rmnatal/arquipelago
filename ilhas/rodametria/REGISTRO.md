@@ -5,6 +5,85 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-17 13h16Z–14h4xZ — **A RECOLETA QUE AS DUAS FALHAS DA BANCADA PEDIAM, E ELA FOI A MAIOR MUDANÇA DE DADO PUBLICADO DESDE 16/11 — MAS O QUE ESTA PASSADA ENSINA É A BANCADA DE DEPOIS: ELA ACHOU DOIS DEFEITOS NO AR QUE A PRÓPRIA RECOLETA CRIOU, E NENHUM DELES ERA VISÍVEL ANTES DE A PÁGINA SUBIR**
+
+**BLOCO: a recoleta das três consultas.** Não foi o despacho — foi o *próximo passo desbloqueado* que a passada das 10h16Z deste mesmo dia deixou escrito no `bloco_atual`, e ele não depende de gesto nenhum do Raphael. A fila foi relida **no dado** (34.2 item 2) e os dois portões vermelhos da bancada imprimiam a receita inteira.
+
+**REVISÃO 223 → 225, conferida no ar às 14h41Z. BANCADA: 87 portões, 0 falhas — eram 86 com 2 no começo.**
+
+### O QUE MUDOU NA TELA, contado e não digitado
+
+| página | antes | depois |
+|---|---|---|
+| `/veiculos/patinete-eletrico/` | piso R$ 1.297,13 · mediana R$ 2.299,00 | **piso R$ 988,99** · mediana R$ 2.317,00 |
+| `/veiculos/bicicleta-eletrica/` | mediana R$ 2.299,99 · 33 anúncios | **mediana R$ 3.199,99** · 34 anúncios |
+| `/veiculos/moto-eletrica/` | faixa e mediana iguais | as mesmas, mas **colhidas hoje** |
+| bancos das ferramentas | casados com a loja em 08/12 | **17/12** |
+
+As duas falhas de idade da bancada — `teste-cadencia-de-recoleta.py` e `teste-idade-do-preco-da-ferramenta.py`, as duas acima do teto de 7 dias — **fecharam**.
+
+### O MÉTODO DA RECOLETA, e a próxima passada herda isto pronto
+
+`--gravar` **sem** `--so` recusou gravar **três vezes seguidas**, sempre por `JANELA INCOMPLETA` numa página diferente de uma chave diferente — `System Error` da Open API, hoje muito acima dos *2 em 10* medidos em 23/11. A ferramenta é tudo-ou-nada sobre as três consultas, então são **9 leituras de página por aposta**. Com `--so <id>` a aposta cai para **3** e as três fecharam: patinete na 1ª tentativa, bicicleta na 1ª, moto na 2ª. O `--so` **preserva** as outras consultas no banco (ele lê o banco antigo inteiro e troca só o bloco colhido). **Quem for recolher nesta ilha começa pelo `--so`.**
+
+E a recusa estava **certa**: na terceira tentativa, a moto lida com janela incompleta (40 de 60 ofertas) deu `servem = 0` e `piso = não`, contra `servem = 3` com a janela inteira. Número sobre catálogo menor com cara de catálogo inteiro move faixa, mediana e contagem de cartão.
+
+**A cicatriz de 17/11 foi respeitada:** `piso_da_busca` conferido **antes e depois** nas três consultas, vivo nas três; `validar-banco.py` APROVADO.
+
+### E A BANCADA DE DEPOIS ACHOU DOIS DEFEITOS NO AR QUE ESTA PASSADA CRIOU
+
+A seção 8 é literal: *"a de antes diz se a ilha estava sã ao começar; só a de depois é verificação do que a passada fez"*. A de antes deu 86/2. A de depois, logo após construir, deu **4 falhas** — as 2 de idade viraram verdes e **3 novas** apareceram. Duas eram mecânicas (manifest não espelhado). A terceira, e as duas que os portões de **ar** acharam depois do desembarque, são os achados:
+
+**1. O CARROSSEL DA BICICLETA DIZIA A MESMA FRASE DUAS VEZES.** Dois `<li class="rdm-molde-cartao">` idênticos em **227 caracteres**, diferindo só na foto, no preço e no link: o título do `9Cavalo` servido pela loja `9Cavalo` a R$ 2.299,89 e pela `Tecido São Paulo` a R$ 2.259,89. **O eixo de PREÇO do `escolher_carrossel` os aprovou com razão** — os dois preços são distintos e nenhum estava na tela. Nenhum outro portão via, porque a 20.4, a 32.5 e o portão de produto contam **cartão** e não comparam o texto de um com o do outro.
+
+*Conserto:* um segundo eixo, o de **texto** (`texto_do_cartao()`, função pura). Ele **não** afirma que os dois anúncios são o mesmo produto — esta ilha já recusou isso duas vezes por escrito (04/11 e 16/11, mais a 25.9) —; a regra é sobre a **tela**: a página não diz a mesma coisa duas vezes. A comparação é **letra por letra e case-sensitive**, igual à do portão do ar, para as duas réguas responderem a mesma pergunta. **E não custou cartão:** recusado o 2º `9Cavalo`, a passada 1 seguiu para o próximo preço ainda não mostrado — entrou a HONEYWHALE B20 a R$ 2.399,00 e a faixa da tela ficou **maior**. O piso de três da 32.1 vence o eixo novo, e o custo disso está escrito no próprio arquivo.
+
+**2. O SELO `gerado_em` ANDAVA SEM O CONTEÚDO ANDAR, E O `dateModified` IA JUNTO.** `f1-respostas.json` e `f3-respostas.json` mudaram **uma linha cada** na revisão 224 — o próprio selo, de 08/12 para 17/12 — e nada mais. Mas `/para-lojas/` publica como `dateModified` a data mais recente entre o `gerado_em` da camada declarada e o da tabela da F1, então a página foi ao ar dizendo ao Google que mudou hoje **com o corpo de 08/12**. O `conferir-no-ar.py` chamou pelo nome: *"data sem lastro em prosa nem no manifest é frescor fabricado"*.
+
+**E os três geradores já sabiam que o selo é um relógio, só que do outro lado:** os três `--conferir` já **tiram** `gerado_em` da comparação, cada um com o comentário dizendo por quê. A leitura estava certa e **pela metade** — se o selo não conta para dizer que o arquivo mudou, ele também não pode **andar** quando o arquivo não muda. A metade que faltava era a da **escrita**, e é a que vai ao ar.
+
+*Conserto:* `regras/selo_de_geracao.py`, **um lugar só** (20.7), com três funções puras e uma que toca disco, separada. Os três geradores a importam e nenhum a redefine. Os dois selos voltaram a **2026-12-08** (bytes idênticos aos de 08/12, conferido pelo sha256 do manifest, que voltou ao valor anterior), e os dois `mudou_em` do manifest junto. O **f2 fica** em 17/12, porque o conteúdo dele mudou de verdade.
+
+### O ACHADO DE MÉTODO, e é o que esta passada deixa para o resto da fábrica
+
+**`teste-preco-na-ficha.py` comparava uma leitura de oito dias contra um banco colhido hoje, e errava nos DOIS sentidos.** Ele reprovou 5 de 6 linhas e **nenhuma era defeito**: o item `58220407859` estava em R$ 2.259,88 no banco de 09/12 contra R$ 2.259,89 na ficha (**um centavo**, escrito na própria linha pela ronda daquele dia) e hoje o banco traz R$ 2.269,89 — o portão anunciou *"1000 centavo(s) ACIMA"* e mandou **aplicar a ficha de oito dias atrás por cima do preço lido hoje**. O `22994639601` saiu `sem-anuncio` porque a chave não o devolve mais: catálogo que andou. E o `58272235351` saiu `casa` **por coincidência**.
+
+A pergunta do portão é *"estamos lendo a mesma grandeza?"*, e **duas grandezas só se comparam no mesmo momento**: contra leitura velha, movimento de preço veste a roupa de divergência de grandeza, e a régua de ZERO — que é certa e não foi tocada — passa a reprovar o catálogo por ter andado.
+
+**E a regra já estava escrita nesta ilha, num portão irmão:** o `teste-cadencia-de-recoleta.py` reprova com todas as letras quando *"o rastro de divergência é MAIS VELHO que o dado"*. O que faltava não era a regra, era ela alcançar a amostra de ficha. E a seção 8 já nomeou a família: **tabela de estado esperado, digitada, envelhece calada** — e `preco-na-ficha-*.json` é exatamente isso, digitado por uma ronda.
+
+*Conserto:* função pura `leitura_mede_este_banco(lido_em, colhido_em)` com três saídas, o sexto veredito `leitura-velha` julgado **antes** de `sem-anuncio` e de `nao-serve`, e a conta de **cobertura útil** na saída — hoje em **0 de 6**, com AVISO nomeado. Não é falha, e a razão vai dita: a Fundação **não alcança a ficha desta nuvem** (os três canais estão medidos e fechados em `conferir-divergencia-de-preco.py`), e portão que reprova o que só outra camada pode consertar fica vermelho para sempre e para de ser lido.
+
+### PORTÕES E MUTAÇÕES
+
+Portão novo: **`teste-selo-de-geracao.py`**, 25 afirmações, 0 falha, medindo as **duas** metades — a regra em 8 mundos fabricados (o medido de hoje, o controle em que o conteúdo muda e o selo **anda**, ordem de chaves, arquivo inexistente, ilegível, sem selo, e as funções puras na borda) e, **lendo o arquivo** e nunca o comportamento, que os três geradores chamam a regra e nenhum a copia em qualquer indentação. *Comportamento igual no dado de hoje não é prova de régua única.*
+
+`teste-preco-na-ficha.py --autoteste`: **31 afirmações** (eram 24), com os 5 mundos novos e a 20.8 cumprida nos dois sentidos — no mundo **medido** de hoje a régua velha reprova 5 e a nova reprova 0; no **controle** (leitura do mesmo dia da coleta) o centavo reprova igual a antes. Borda pisada: mesmo dia MEDE, um dia antes é VELHA.
+
+`gerar-vitrine-de-produto.py --conferir`: **1.856 afirmações**, 0 falha, com os mundos do eixo de texto, incluindo o piso vencendo o eixo e o texto vazio que não agrupa.
+
+**As duas mutações mordem:** desfeita `leitura_mede_este_banco` numa cópia, o portão do preço na ficha acusa **5 falhas**; desfeita `selo_a_gravar`, o do selo acusa **3**.
+
+### O AR, E AS TRÊS MEDIDAS DEPOIS DO DESEMBARQUE
+
+`conferir-no-ar.py` **APROVADO** · `conferir-produto-no-ar.py` **1.266 afirmações, 0 falha** · `conferir-institucional-no-ar.py` **261, 0 falha**. Pixel da 32.5 num navegador de verdade, depois do Sync levar a 225: **12 de 12 aprovadas**, pior caixa 405 px de 700, pior compra 1.367 px de 1.400, fontes do DESIGN nas 12. E, lido na página servida: **5 nomes de cartão distintos de 5** nas duas páginas que mudaram, **zero parágrafo longo duplicado** (18 e 19 parágrafos longos), e a prosa do patinete servindo a faixa nova (R$ 988,99 a R$ 7.788,99).
+
+### DUAS COISAS SOBRE O INSTRUMENTO, porque a próxima passada vai bater nelas
+
+**O DESEMBARQUE DA 225 PEDIU O `wp-cron.php` NA MÃO.** A 224 subiu em minutos; a 225 ficou **20 minutos** presa, com o `ultimo` do `/status` congelado em 14h10:44 **mesmo com GET na home de dois em dois minutos** — e o `raw.githubusercontent` já servindo 225. Três GETs em `/wp-cron.php?doing_wp_cron=<epoch>` devolveram **409** (já havia cron em andamento) e a revisão entrou no mesmo minuto. A linha do `PROMPT.md` sobre WP-Cron rodar por visita está **certa e incompleta**: visita na home nem sempre basta. Quem esperar mais de ~10 minutos chama o `wp-cron.php` direto antes de tratar como defeito (20.5).
+
+**A REDE E A SONDA, no começo e antes de qualquer trabalho.** 20.2: `rodametria.com.br` em **200** nas três passadas e o `www.` também em **200** nas três — e isso é uma mudança, porque as passadas anteriores mediam **301** no `www.`; fica registrado como medição, não como conclusão. `/status` em 223, igual ao manifest. Sonda da 20.16: `www.gov.br` **000** e `www.casasbahia.com.br` **000** — **décimo oitavo** veredito igual, com o proxy desta nuvem nomeando a causa (`connect_rejected`, HTTP 403, fora da lista de permitidos e não recusado pelo host). E `open-api.affiliate.shopee.com.br` em **200**, que é a porta que esta passada inteira usou.
+
+### O QUE FICA ABERTO
+
+Os itens 1 e 3 do despacho da leitura de 16/12 **não** foram tocados e continuam com a causa de hoje de manhã: o item 1 (título e corpo da F3) segue protegido pela 12.1 enquanto aquela página subir, e volta a ter trabalho se a leitura de 23/12 disser que ela parou; o item 3 (NCM em `/para-lojas/`) segue atrás do `*.gov.br`, sondado hoje em **000** pelo décimo oitavo veredito.
+
+Despacho **atualizado** (18.3 / 34.5, e não um novo): o item 4 do despacho de 11/12 ganhou a metade de **data** — a ronda que abrir ficha grava `lido_em` e relê contra o banco de então, porque leitura mais velha que a coleta não responde à pergunta do portão.
+
+Despacho **aberto** em `dados/despachos.md`, prioridade NORMAL: a **forma** da data de `/para-lojas/` — ela tira o `dateModified` do `gerado_em` de um banco, e a **robometria consertou exatamente isto em 16/09/2026**, três meses antes de esta ilha nascer com a forma antiga. As duas opções estão escritas lá, com o custo de cada uma. *Não há defeito no ar hoje:* o sintoma está fechado pelo selo travado.
+
+---
+
 ## 2026-12-17 10h16Z–10h4xZ — **A SÉRIE DE DEZESSEIS ACABOU, E NÃO ACABOU POR GESTO: ACABOU PORQUE A LEITURA SEMANAL ESCREVEU TRABALHO QUE NÃO DEPENDE DE GESTO — ITEM 1 DO DESPACHO DE 16/12, A PRIMEIRA LINHA DE BANDA 11-20 DA HISTÓRIA DESTA ILHA, NO AR NA REVISÃO 223**
 
 **31.1, PRIMEIRO E MEDIDO: O VISITANTE VÊ A MUDANÇA.** As **três** páginas de família (`/veiculos/patinete-eletrico/`, `/veiculos/bicicleta-eletrica/`, `/veiculos/moto-eletrica/`) passaram a servir, no miolo, uma âncora **própria** para a F3, cada uma nomeando a sua família — contra a **mesma string genérica** que as três serviam até hoje. **Revisão 220 → 223**, aplicada pelo Sync às **10h41Z** e conferida no HTML servido depois disso. Nenhuma URL nasceu: seguem **12**, contadas por `<loc>` no sitemap servido nesta passada.
