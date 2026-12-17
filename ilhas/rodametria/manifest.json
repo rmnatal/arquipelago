@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 223,
+  "revisao": 224,
   "atualizado_em": "2026-12-17",
   "estado": "viva",
   "desembarque": {
@@ -132,8 +132,8 @@
       "arquivo": "dados/f2-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "06b431a1d40c60571f823a895c325ab973215c0f6681236464c1c613b92d186b",
-      "mudou_em": "2026-12-08",
+      "sha256": "2f45b15f6b59ca1890af59abe5b9837ac927ac5f9298686838ba8d6ced74b432",
+      "mudou_em": "2026-12-17",
       "descricao": "O que a F2 serve: campos, moldes de frase, fatores de relevo, resposta de exemplo pre-renderizada, tabela e prestacao de contas."
     },
     {
@@ -150,8 +150,8 @@
       "arquivo": "dados/veiculos.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "1c7c577878820db40be6ec29b8c6d5d47c6fac84c39fbecde85e66ae8a6bf011",
-      "mudou_em": "2026-12-10",
+      "sha256": "b174dfdf5a9b06e4775262d220d56eea3c889ead6fbe928e8d3499d826f46bc8",
+      "mudou_em": "2026-12-17",
       "descricao": "Banco de veiculos. A F2 conta a prestacao de contas dele."
     },
     {
@@ -159,8 +159,8 @@
       "arquivo": "dados/pecas.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "3bd90d93124a144bae372dfbbdc0287e7378b154eaafbedac53b175307e3a5f9",
-      "mudou_em": "2026-12-10",
+      "sha256": "8ff2cbf0a95b36c0a3349a208504a2be48498ee074655997aa94d00116bdb989",
+      "mudou_em": "2026-12-17",
       "descricao": "Banco de pecas."
     },
     {
@@ -186,8 +186,8 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "86f3e9f9b954bae744a76d253a62e05033a286d375e8684fda942f795e5c37a5",
-      "mudou_em": "2026-12-10",
+      "sha256": "dc4083d82da502c5073fce71c014f9a63b7b75ac567a1a4e75c9407c829e2bcd",
+      "mudou_em": "2026-12-17",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
     {
@@ -204,8 +204,8 @@
       "arquivo": "dados/anuncios-por-consulta.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "c36a5324f6e79e5a92e935b0c8fb0077994126ee37db64d46a1d3c562ef2e832",
-      "mudou_em": "2026-12-11",
+      "sha256": "9ccb9bcedbbd070404d4b936184ee889a33a2e188eb3bb6a554d9d02df85ca45",
+      "mudou_em": "2026-12-17",
       "descricao": "Os anuncios lidos na Shopee, com o veredito da regua de relevancia por anuncio, a escada medida e as fotos com largura e altura lidas no cabecalho do arquivo na CDN."
     },
     {
@@ -222,8 +222,8 @@
       "arquivo": "dados/f1-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "ce71e1ebdad28f03ea01aff1c470f8f4aeb7a7f7aea46f108418df6a3ea08fde",
-      "mudou_em": "2026-12-08",
+      "sha256": "8c40824e44995b676b7cb772bac9ad1e5134acf5c5d7bb53e7baed896eedf646",
+      "mudou_em": "2026-12-17",
       "descricao": "Tudo o que a F1 serve na tela, escrito por ferramentas/gerar-f1.py a partir de regras/f1.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), os limiares lidos da resolucao, as duas tabelas pre-renderizadas e a prestacao de contas com a soma fechando o banco."
     },
     {
@@ -231,8 +231,8 @@
       "arquivo": "dados/f3-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "c9d58e1f37ace9e7a6d267f6ffb1ca727039a0b9a6ea3afc01142ee18626706f",
-      "mudou_em": "2026-12-08",
+      "sha256": "c82a6e49b835da2bacbf3c0d1c94d9928a53e7214d6be0fd44fd575cde70814d",
+      "mudou_em": "2026-12-17",
       "descricao": "Tudo o que a F3 serve na tela, escrito por ferramentas/gerar-f3.py a partir de regras/f3.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), a tabela pre-renderizada de 9 pesos com a carga minima de cada um recomputada pela referencia, as DUAS contagens por linha (quantos do banco aguentariam aquele peso e quantos poderiam ser oferecidos — fatos diferentes, e hoje a segunda e zero em toda linha), e a prestacao de contas com a soma fechando os 17 registros do banco."
     },
     {
