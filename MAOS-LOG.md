@@ -14136,3 +14136,77 @@ instrução nomeou em cada ESTADO.md, nenhum bloco de fila executado, nada publi
 Sync não acionado, site não verificado, nenhuma conta criada. Nenhum contato pessoal de terceiros foi
 escrito — a instrução não trouxe nenhum. Os únicos arquivos escritos são os 16 que a instrução nomeou,
 mais este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6.
+
+---
+
+## Disparo de 17/12/2026, 14h17 BRT (17:17Z) — Bússola caçadora: 20 linhas acrescentadas em `bussola/cacados.md`
+
+**Assunto conferido ANTES do `git fetch`:** Bússola — órgão do Arquipélago, nomeado explicitamente na lista
+de assuntos próprios. Caça de palavra-chave para as ilhas. Instrução ACEITA.
+
+**O que a instrução pediu:** um arquivo só, `bussola/cacados.md`; operação ACRESCENTAR 20 linhas verbatim no
+FIM da tabela, cada uma terminada por quebra de linha, sem linha em branco antes nem depois; nada mais
+alterado. Mensagem de commit dada pela instrução: `Bússola caçadora — 17/12/2026`.
+
+**Conferência de sha256 pedida pela instrução — AS DUAS BATERAM EXATAMENTE:**
+
+```
+antes  esperado: 202247bbc87875bd49d2a0e45c1e9512b8b2109bf2251457bd9ef47b3bdb2c79
+antes  medido:   202247bbc87875bd49d2a0e45c1e9512b8b2109bf2251457bd9ef47b3bdb2c79  OK
+depois esperado: 8cfa9e34183b016546df9210d686077e8574473f40dc3f8ea8c74efb74feb0bd (357 linhas)
+depois medido:   8cfa9e34183b016546df9210d686077e8574473f40dc3f8ea8c74efb74feb0bd  OK  (357 linhas)
+```
+
+O "antes" bateu, ou seja, nenhuma outra execução tinha mexido no arquivo; a cláusula de contingência da
+instrução não precisou ser usada. O "depois" bater byte a byte prova que as 20 linhas entraram verbatim —
+sem reformatação, sem acento trocado, sem espaço a mais, sem linha em branco.
+
+**`git status --porcelain` antes do commit:**
+
+```
+ M bussola/cacados.md
+```
+
+**`git diff --stat`:**
+
+```
+ bussola/cacados.md | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
+
+**Hash do commit que está em `origin/main`, conferido com `git fetch origin main && git log -1 origin/main`:**
+
+```
+47ca7cc0ba705e825d80685bbb3d6b40fe759ece
+Bússola caçadora — 17/12/2026
+45f40cb..47ca7cc  HEAD -> main
+```
+
+O push foi aceito de primeira, sem recusa, sem rebase e sem force. `origin/main` mostra este hash.
+Partiu de `origin/main` real (45f40cb), via `git checkout -B trabalho origin/main`, não da branch da sessão.
+
+**CONTAGEM DO QUE MUDOU, conferida relendo o arquivo NO DISCO DEPOIS de gravar, nunca pelo que a execução
+achou que escreveu:**
+
+```
+grep -c '^| 17/12/2026 |' bussola/cacados.md  ->  20
+wc -l < bussola/cacados.md                    ->  357   (eram 337; 337 + 20 = 357)
+sha256sum bussola/cacados.md                  ->  8cfa9e34...feb0bd  (igual ao esperado)
+ultima linha do arquivo: | 17/12/2026 | rack de teto | volume | 4,4 mil/mês |
+linha anterior as 20:    | 14/12/2026 | carregador de bateria automotiva | volume | 4,4 mil/mês |
+git status --porcelain depois do commit  ->  (vazio, arvore limpa)
+```
+
+20 linhas pedidas, 20 aplicadas, 1 arquivo tocado. A âncora conferiu: as novas linhas vieram logo depois da
+linha do "carregador de bateria automotiva" de 14/12/2026, que a instrução deu como última da tabela, sem
+linha em branco entre elas. Zero remoções, zero alterações em linha preexistente.
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** O arquivo existia, o "antes" bateu, o commit saiu, o push foi aceito
+de primeira e `origin/main` confirma o hash. Não há mensagem de erro a transcrever.
+
+**NADA ALÉM DISTO.** Nenhum outro arquivo tocado além de `bussola/cacados.md` e deste `MAOS-LOG.md`, que é a
+exceção obrigatória do passo 6. `BUSSOLA.md`, `fila.md`, `despacho-viagem.md`, dossiês, medições, rodadas e
+oportunidades não foram abertos para decidir nada. Nenhum banco de dados tocado, nenhum link de afiliado
+gerado, nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum
+bloco de fila executado, nada publicado, nenhum `publicar: true`, Sync não acionado, site não verificado,
+nenhuma conta criada. Nenhum contato pessoal de terceiros foi escrito — a instrução não trouxe nenhum.
