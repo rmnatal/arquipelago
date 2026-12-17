@@ -65,6 +65,18 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 
 ---
 
+## DESPACHO REESCRITO PELA 18.3 EM 17/12/2026 ÀS 10h4xZ — **O ITEM 2 JÁ ESTAVA NO AR DESDE 10/12 E FOI CONFERIDO; DO ITEM 1 SAIU A METADE QUE NÃO TOCA A PÁGINA QUE SOBE; O ITEM 3 NÃO É DE GESTO NENHUM — ELE DEPENDE DO `*.gov.br`, QUE É O GESTO MAIS VELHO DA LISTA**
+
+A Fundação reservou a ilha às **10h16Z**, antes de qualquer trabalho, e fechou no mesmo dia. **Revisão 220 → 223, aplicada às 10h41Z e conferida no ar.** O que segue é o estado item por item, pela 18.3 — só fica o que falta, com o motivo em uma linha.
+
+**ITEM 1 — FEITO PELA METADE, E A METADE QUE FICOU É PROIBIDA HOJE PELA PRÓPRIA 12.1.** Entregue: as **três** páginas de família passaram a servir âncora de miolo **própria** para a F3, cada uma nomeando a sua família (`quantos kg um patinete elétrico suporta`, `… uma bicicleta elétrica …`, `… uma moto elétrica …`), contra a **mesma string genérica** que as três serviam — medido no ar antes e depois, 1 link por página nas duas pontas. **Fica de fora, com motivo:** o `<title>`, a `meta description` e a resposta no primeiro parágrafo **daquela** página, porque ela está em **8,0 com 47 impressões** (eram 16 em 8,7) e a 12.1 proíbe mexer em página que sobe. **Volta a ter trabalho quando a leitura semanal de 23/12 disser se ela parou de subir** — e aí o "pronto quando" original deste item vale inteiro.
+
+**ITEM 2 — JÁ ESTAVA NO AR, E ISSO FOI CONFERIDO ANTES DE QUALQUER EDIÇÃO.** O título serve *"Quantos quilos um patinete elétrico aguenta? As fichas que declaram dizem 120 kg"* e a `description` promete a faixa (120 kg), a origem (ficha de varejo) e a folga (10%) — tudo derivado do banco, no ar desde **10/12** pelo item 1 do despacho da leitura de 09/12. **Nada a fazer aqui; o que falta é a medição de 23/12 dizer se o clique veio.** *(Fica dito porque pedir de novo o que já está no ar é como uma passada se gasta relendo a própria entrega.)*
+
+**ITEM 3 — CONTINUA ABERTO, E A CAUSA NÃO É FÔLEGO: É A PAREDE.** `/para-lojas/` precisa responder à pergunta de NCM **com o número no HTML servido**. Medido hoje: a página tem **ZERO** ocorrência de `NCM` e de `8711…` no corpo, e **a ilha não tem NCM nenhum no banco** (`grep` nos `dados/*.json` e nos snippets: nada). Publicar um código de classificação fiscal **de cabeça** é exatamente o que esta ilha recusa fazer com limite de potência — a F1 não publica o limite da resolução sem o texto oficial lido na fonte, e o `espera` dela diz isso com todas as letras. **A fonte oficial é `*.gov.br`, sondado hoje em `000` nesta nuvem (décimo sétimo veredito igual), e ele é a linha mais velha da lista ALTA da 34.5 — 50 dias.** Logo este item **não** é bloco sem gesto, como esta leitura o classificou: ele é o gesto do AMBIENTE com outro nome. *Pronto quando:* o que o despacho original pediu, depois de o NCM entrar no banco com fonte e data.
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL) — A ILHA EM FOCO TOTAL MAIS QUE TRIPLICOU A IMPRESSÃO (16 → 54) E GANHOU A PRIMEIRA LINHA DE BANDA DO DINHEIRO DA VIDA DELA; E A PROPORÇÃO DA 31.1 É **0 EM 10**, COM A CAUSA JUNTO PELA 34.3
 
 **RAMPA: MANTÉM O RITMO NORMAL.** `piso: abaixo` (12 URLs de 40, faltam 28); pela 21.1 e pela 21.8 a série de indexação não autoriza nem proíbe leva nenhuma nesta ilha. O que limita é o teto da 21.4 e os portões da 21.3 — e, hoje, a trava da 34.
