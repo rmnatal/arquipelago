@@ -744,5 +744,8 @@
       "bateria por V/Ah",
       "carregador pela tensão"
     ]
+  },
+  "fatias_mudaram_em": {
+    "contagens_de_banco_vitrine_e_tabela": null
   }
 }

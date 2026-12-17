@@ -291,6 +291,9 @@ foreach ( array(
 	array( 'RODAMETRIA_ID_DADOS_F1_SELO', $selo ),
 	/* ACRESCENTADA EM 17/12/2026: o NOME da fatia da F1 que esta pagina serve. */
 	array( 'RODAMETRIA_SELO_FATIA_F1', $selo ),
+	/* ACRESCENTADA EM 17/12/2026 as 19h2xZ: o NOME da fatia da F2 de que a HOME e
+	   feita — os quatro numeros que ela conta, e nao o banco do preco inteiro. */
+	array( 'RODAMETRIA_CASCA_FATIA_F2', $casca ),
 	/* ACRESCENTADA EM 23/11/2026 (segunda metade do item 2): o banco da data do
 	   CODIGO, que e a TERCEIRA fonte da data de uma pagina. */
 	array( 'RODAMETRIA_ID_DADOS_CODIGO', $casca ),
@@ -332,6 +335,9 @@ foreach ( array(
 	   da FATIA da F1 e CHAMA esta funcao. Sem ela aqui o portao morria com `Call
 	   to undefined function` — o veredito certo, que nao diz qual era a funcao. */
 	array( 'rdm_selo_data_da_fatia_f1', $selo ),
+	/* ACRESCENTADA EM 17/12/2026 as 19h2xZ, pelo mesmo motivo: o callback da HOME
+	   passou a ler a data da FATIA da F2 e CHAMA esta funcao. */
+	array( 'rodametria_casca_data_da_fatia_f2', $casca ),
 ) as $par ) {
 	$ok = carregar_funcao( $par[1], $par[0] );
 	afirma( $ok, sprintf( 'nao achei a funcao %s nos snippets', $par[0] ) );
@@ -426,9 +432,33 @@ function com_codigo( $slug, $data ) {
    `$dados_f2['gerado_em']` e o ar servia a data da F1; as duas estavam erradas
    pela mesma razao, que e tratar "de que dado a pagina e feita" como se fosse
    "quando a pagina mudou". */
+$fatia_f2 = '';
+if ( ! preg_match( "/define\(\s*'RODAMETRIA_CASCA_FATIA_F2'\s*,\s*'([^']+)'\s*\)/",
+	$casca, $mf2 ) ) {
+	print( "teste-data-da-pagina: REPROVADO — nao achei RODAMETRIA_CASCA_FATIA_F2 na casca\n" );
+	exit( 1 );
+}
+$fatia_f2 = $mf2[1];
+afirma( isset( $dados_f2['fatias_mudaram_em'] )
+	&& is_array( $dados_f2['fatias_mudaram_em'] )
+	&& array_key_exists( $fatia_f2, $dados_f2['fatias_mudaram_em'] ),
+	sprintf( 'o banco da F2 DECLARA a chave da fatia `%s`, que e a de que a home e feita '
+		. '(com data ou com `null`)', $fatia_f2 ) );
+$data_da_fatia_f2 = (string) ( ! empty( $dados_f2['fatias_mudaram_em'][ $fatia_f2 ] )
+	? $dados_f2['fatias_mudaram_em'][ $fatia_f2 ] : '' );
+
+/* A ESPERADA DA HOME DEIXOU DE LER O BANCO DA F2 INTEIRO EM 17/12/2026 as 19h2xZ.
+   Esta linha dizia `max( $dados_f1['gerado_em'], $dados_f2['gerado_em'] )`, e o
+   segundo termo e a data em que QUALQUER coisa daquele banco mudou — inclusive o
+   PRECO de cada cartao da vitrine, do qual a home nao imprime um byte. Ela le
+   agora a data da FATIA, pelo mesmo campo e com o mesmo nome que a casca le.
+   Regua que lesse o banco inteiro aprovaria exatamente o defeito medido no ar
+   as 19h2xZ: a home servindo 2026-12-17 com as outras tres fontes em 2026-12-08.
+   A primeira metade NAO muda: o banco da F1 entra INTEIRO, porque a home serve a
+   calculadora dele e e feita de todas as 144 respostas. */
 $esperado = array();
 $esperado['inicio']              = max( (string) $dados_f1['gerado_em'],
-                                        (string) $dados_f2['gerado_em'] );
+                                        $data_da_fatia_f2 );
 $esperado[ RODAMETRIA_F2_SLUG ]  = (string) $dados_f2['gerado_em'];
 $esperado[ RODAMETRIA_F3_SLUG ]  = (string) $dados_f3['gerado_em'];
 foreach ( $dados_inst['paginas'] as $pg ) {
@@ -562,36 +592,72 @@ if ( $GLOBALS['DIVERGENTE'] ) {
 /* ------------------------------------------------------------------ 4, 5 e 6 */
 /* Estes tres mundos nao dependem das funcoes `static` da vitrine: a home e a F2
    leem o banco da F2 a cada chamada. */
-/* NADA ESTA GRAMPEADO: trocando `gerado_em` na fonte, a resposta troca. A
-   TROCA E PARA O FUTURO de proposito (23/11/2026): com a composicao pelo MAIS
-   RECENTE, trocar a data de UM banco para 2020 nao muda a resposta da home — e
-   nao muda CERTO, porque o outro banco dela continua em 2026 e a pagina mudou
-   naquele dia. A versao anterior destas duas linhas trocava para `2020-01-02` e
-   exigia 2020 na tela: ela media o primeiro-vence, e passou a reprovar a
-   resposta certa no minuto em que a regra virou o maximo. */
+/* NADA ESTA GRAMPEADO: trocando a data na fonte, a resposta troca. A TROCA E
+   PARA O FUTURO de proposito (23/11/2026): com a composicao pelo MAIS RECENTE,
+   trocar a data de UMA fonte para 2020 nao muda a resposta da home — e nao muda
+   CERTO, porque a outra fonte dela continua em 2026 e a pagina mudou naquele
+   dia. A versao anterior destas duas linhas trocava para `2020-01-02` e exigia
+   2020 na tela: ela media o primeiro-vence, e passou a reprovar a resposta certa
+   no minuto em que a regra virou o maximo.
+
+   E A FONTE DA HOME DEIXOU DE SER O SELO DO BANCO DA F2 EM 17/12/2026 as 19h2xZ.
+   Este bloco trocava `gerado_em` do banco da F2 e EXIGIA que a home o seguisse —
+   ou seja, ele cobrava o defeito. Agora ele mede a DISCORDANCIA que a 20.8 pede,
+   nos dois sentidos: o selo do banco INTEIRO nao move mais a home, e a data da
+   FATIA move. Sem o primeiro dos dois, o conserto passaria com a regua velha. */
 $f2_trocado = $dados_f2;
 $f2_trocado['gerado_em'] = '2030-01-02';
 $GLOBALS['BANCO_TROCAS'][ RODAMETRIA_ID_DADOS_F2 ] = $f2_trocado;
-afirma( '2030-01-02' === rodametria_casca_data_da_pagina( 'inicio' ),
-	'trocando `gerado_em` da F2 para a data mais recente, a home nao a seguiu: ha data '
-	. 'grampeada, ou o filtro da F2 esta sendo calado' );
+afirma( '2030-01-02' !== rodametria_casca_data_da_pagina( 'inicio' ),
+	'trocando o `gerado_em` do banco INTEIRO da F2 para 2030, a HOME o seguiu — e ela nao e '
+	. 'feita daquele banco, so de quatro numeros dele. Esta e a regua VELHA passando' );
+afirma( com_codigo( 'inicio', max( (string) $dados_f1['gerado_em'], $data_da_fatia_f2 ) )
+	=== rodametria_casca_data_da_pagina( 'inicio' ),
+	'com o selo do banco da F2 em 2030, a home deveria seguir servindo '
+	. ( com_codigo( 'inicio', max( (string) $dados_f1['gerado_em'], $data_da_fatia_f2 ) ) ?: '(vazia)' )
+	. ' e serve ' . ( rodametria_casca_data_da_pagina( 'inicio' ) ?: '(vazia)' ) );
+/* E A PAGINA DA F2 CONTINUA SEGUINDO O BANCO INTEIRO, porque ela o SERVE
+   inteiro: este e o controle que impede o conserto de virar "nenhuma pagina
+   segue mais o banco". */
 afirma( '2030-01-02' === rodametria_casca_data_da_pagina( RODAMETRIA_F2_SLUG ),
 	'trocando `gerado_em` na fonte, a F2 continuou servindo a data antiga: ha data grampeada' );
 /* 2030 vence a data do codigo de hoje, e isso e o que esta afirmacao precisa: ela
-   mede que o banco AINDA move a pagina depois de o codigo ter entrado na conta. */
+   mede que o banco AINDA move a pagina da F2 depois de o codigo entrar na conta. */
 afirma( '2030-01-02' > codigo_de( 'inicio' ),
 	'a data fabricada do banco nao e mais recente que a do codigo, entao este mundo '
 	. 'mediria o codigo e nao o banco (20.5)' );
 
-/* E O BANCO VELHO NAO PUXA A PAGINA PARA TRAS: a home e feita dos dois, e a
+/* E A FATIA MOVE A HOME, que e a outra metade da discordancia: sem esta
+   afirmacao, "a home ignora o banco da F2" passaria — e isso e o defeito pelo
+   outro lado, a pagina calando no dia em que um dos quatro numeros mudar. */
+$f2_fatia = $dados_f2;
+$f2_fatia['fatias_mudaram_em'][ $fatia_f2 ] = '2030-01-02';
+$GLOBALS['BANCO_TROCAS'][ RODAMETRIA_ID_DADOS_F2 ] = $f2_fatia;
+afirma( '2030-01-02' === rodametria_casca_data_da_pagina( 'inicio' ),
+	'trocando a data da FATIA da F2 para 2030, a home nao a seguiu: ha data grampeada, ou o '
+	. 'filtro da home esta sendo calado' );
+
+/* E A FATIA VELHA NAO PUXA A PAGINA PARA TRAS: a home e feita dos dois, e a
    mais recente e a que responde "quando esta pagina mudou". */
-$f2_trocado['gerado_em'] = '2020-01-02';
-$GLOBALS['BANCO_TROCAS'][ RODAMETRIA_ID_DADOS_F2 ] = $f2_trocado;
+$f2_fatia['fatias_mudaram_em'][ $fatia_f2 ] = '2020-01-02';
+$GLOBALS['BANCO_TROCAS'][ RODAMETRIA_ID_DADOS_F2 ] = $f2_fatia;
 afirma( com_codigo( 'inicio', (string) $dados_f1['gerado_em'] )
 	=== rodametria_casca_data_da_pagina( 'inicio' ),
-	'com a F2 em 2020 e a F1 em ' . $dados_f1['gerado_em'] . ', a home serve '
+	'com a fatia da F2 em 2020 e a F1 em ' . $dados_f1['gerado_em'] . ', a home serve '
 	. ( rodametria_casca_data_da_pagina( 'inicio' ) ?: '(vazia)' )
 	. ' — a data de uma pagina e a MAIS RECENTE das fontes dela, nunca a mais velha' );
+
+/* E `null` NA FATIA NAO VIRA DATA E NAO CAI NO SELO DO BANCO: e o estado em que
+   a fatia da home NASCEU hoje, e a home tem de publicar so as outras fontes. */
+$f2_nula = $dados_f2;
+$f2_nula['gerado_em'] = '2030-01-02';
+$f2_nula['fatias_mudaram_em'][ $fatia_f2 ] = null;
+$GLOBALS['BANCO_TROCAS'][ RODAMETRIA_ID_DADOS_F2 ] = $f2_nula;
+afirma( com_codigo( 'inicio', (string) $dados_f1['gerado_em'] )
+	=== rodametria_casca_data_da_pagina( 'inicio' ),
+	'com a fatia `null` e o selo do banco em 2030, a home serve '
+	. ( rodametria_casca_data_da_pagina( 'inicio' ) ?: '(vazia)' )
+	. ' — `null` e "nao sabido", nao vira data e NAO cai no selo do banco' );
 
 /* DADO MAL FORMADO NAO VENCE, NAO CONTAMINA E NAO APAGA O BOM. AAAA-MM-DD
    compara como texto, e `04/11/2026` compara MAIOR que qualquer ano — sem a
@@ -706,14 +772,19 @@ print( sprintf( "  . a home, no mundo fabricado de 23/11: composicao VELHA diz %
 unset( $GLOBALS['BANCO_TROCAS'][ RODAMETRIA_ID_DADOS_F1 ] );
 unset( $GLOBALS['BANCO_TROCAS'][ RODAMETRIA_ID_DADOS_F2 ] );
 
-/* E O MUNDO DE HOJE FICA REGISTRADO, nunca cobrado: qual dos dois bancos e o
-   mais novo e fato do calendario, e cobrar um fato do calendario e o jeito de um
-   portao ficar vermelho sem nenhum defeito do lado. */
-print( sprintf( "  . o mundo de HOJE: F1 em %s e F2 em %s, e as duas composicoes %s "
+/* E O MUNDO DE HOJE FICA REGISTRADO, nunca cobrado: qual das duas fontes e a
+   mais nova e fato do calendario, e cobrar um fato do calendario e o jeito de um
+   portao ficar vermelho sem nenhum defeito do lado.
+
+   A SEGUNDA FONTE DEIXOU DE SER O BANCO DA F2 EM 17/12/2026 as 19h2xZ: esta
+   linha imprimia `$dados_f2['gerado_em']` e, com a troca, passaria a nomear como
+   fonte da home um banco que ela nao le mais — numero certo, frase mentindo. Ela
+   nomeia a FATIA, que e o que entra na composicao. */
+print( sprintf( "  . o mundo de HOJE: F1 em %s e a FATIA da F2 em %s, e as duas composicoes %s "
 	. "(fato do calendario, registrado e nao cobrado)\n",
-	$dados_f1['gerado_em'], $dados_f2['gerado_em'],
+	$dados_f1['gerado_em'], $data_da_fatia_f2 ?: 'null',
 	$velha_primeiro_vence( array( (string) $dados_f1['gerado_em'],
-		(string) $dados_f2['gerado_em'] ) )
+		$data_da_fatia_f2 ) )
 		=== rodametria_casca_data_da_pagina( 'inicio' ) ? 'CONCORDAM' : 'DISCORDAM' ) );
 
 /* E ELAS CONCORDAM ONDE TEM DE CONCORDAR: pagina de uma fonte so. Conserto que
@@ -817,6 +888,57 @@ if ( '' !== $slug_do_selo && '' !== $data_da_fatia ) {
 } else {
 	afirma( false, 'sem slug do selo ou sem data de fatia nao da para fabricar o mundo do '
 		. 'despacho — e isso e reprovacao, nao omissao' );
+}
+
+/* E O MESMO PAR PARA A HOME, QUE NAO E MUNDO FABRICADO: E O QUE ESTAVA NO AR AS
+   19h2xZ DE 17/12/2026 (20.8).
+ *
+ * A forma VELHA pendurava o `gerado_em` do banco INTEIRO da F2 — 2026-12-17,
+ * porque a recoleta das 13h16Z mudou PRECO — sobre uma pagina cujas outras tres
+ * fontes estavam todas em 2026-12-08: o banco da F1, o codigo do slug `inicio` e
+ * o proprio corpo. A forma NOVA le a data da FATIA, e a fatia nasceu `null`
+ * porque os quatro numeros da home nao mudaram naquele gesto.
+ *
+ * ESTA AFIRMACAO NAO COBRA UMA DATA ESPECIFICA e nem podia: ela cobra que as
+ * duas formas DISCORDEM enquanto o selo do banco da F2 for mais novo que a fatia
+ * dele. No dia em que os quatro numeros andarem, as duas voltam a concordar — e
+ * ai a concordancia e o veredito certo, nao a regua dormindo. */
+$f1_da_home   = (string) $dados_f1['gerado_em'];
+$codigo_home  = codigo_de( 'inicio' );
+$selo_f2      = (string) $dados_f2['gerado_em'];
+$home_velha   = max( $f1_da_home, $selo_f2, $codigo_home );
+$home_nova    = max( $f1_da_home, $data_da_fatia_f2, $codigo_home );
+afirma( $home_nova === rodametria_casca_data_da_pagina( 'inicio' ),
+	sprintf( 'a home serve a composicao NOVA: esperado %s, servido %s',
+		$home_nova ?: '(vazia)',
+		rodametria_casca_data_da_pagina( 'inicio' ) ?: '(vazia)' ) );
+/* A DISCORDANCIA E MEDIDA SEM A DATA DO CODIGO, E ISSO FOI CORRIGIDO AS 19h5xZ
+   DO MESMO DIA EM QUE ESTA AFIRMACAO NASCEU — pela SEGUNDA vez nesta ilha, e a
+   primeira foi no mundo em PHP da fatia da F1, as 16h4xZ de hoje. A primeira
+   escrita comparava as duas composicoes COMPLETAS, com o codigo dentro: a casca
+   mudou nesta passada, a data do codigo de `inicio` andou para 2026-12-17, e as
+   duas formas passaram a dizer 2026-12-17 — a VELHA pelo selo do banco e a NOVA
+   pelo codigo. Elas concordavam sem a regra ter nada a ver com isso, e a
+   afirmacao ficou VERMELHA com o conserto no lugar.
+
+   A regua compara as duas formas na parte em que elas DIFEREM — as fontes de
+   BANCO — e deixa o codigo fora, porque o codigo entra igual nas duas. E o mesmo
+   remedio da licao de 16h4xZ: o mundo nao pode medir o calendario. */
+$banco_velho = max( $f1_da_home, $selo_f2 );
+$banco_novo  = max( $f1_da_home, $data_da_fatia_f2 );
+if ( $selo_f2 > $banco_novo ) {
+	afirma( $banco_velho !== $banco_novo,
+		sprintf( 'o selo do banco da F2 (%s) e mais novo que a composicao de banco da forma '
+			. 'NOVA (%s) e mesmo assim as duas formas de BANCO dizem %s — a regua velha passaria',
+			$selo_f2, $banco_novo ?: '(vazia)', $banco_novo ?: '(vazia)' ) );
+	print( sprintf( "  . o mundo MEDIDO NO AR (`inicio`), so nas fontes de BANCO: a forma VELHA "
+		. "(selo do banco da F2) diria %s e a NOVA (data da fatia, hoje %s) diz %s; com o codigo "
+		. "de hoje (%s) as duas chegam a %s, e essa concordancia e do CALENDARIO\n",
+		$banco_velho, $data_da_fatia_f2 ?: 'null', $banco_novo, $codigo_home, $home_nova ) );
+} else {
+	print( sprintf( "  . a fatia da home (%s) alcancou o selo do banco da F2 (%s): as duas "
+		. "formas CONCORDAM hoje, e isso e o veredito certo\n",
+		$data_da_fatia_f2 ?: 'null', $selo_f2 ) );
 }
 
 /* O MUNDO DIVERGENTE, num processo proprio (ver o comentario do banco). */

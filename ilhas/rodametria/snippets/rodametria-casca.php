@@ -176,6 +176,22 @@ if ( ! defined( 'RODAMETRIA_ID_DADOS_F2' ) ) {
 	define( 'RODAMETRIA_ID_DADOS_F2', 'f2-respostas' );
 }
 
+/* O NOME DA FATIA DO BANCO DA F2 DE QUE A HOME E FEITA (17/12/2026, 19h2xZ).
+ *
+ * A home nao serve o banco da F2: ela serve QUATRO numeros dele —
+ * `compra.total_registros_veiculos`, a QUANTIDADE de cartoes de `compra.vitrine`
+ * e as duas metades de `tabela.total_*` — contados em
+ * `rodametria_casca_home_html()`. De preco, faixa, mediana e ordem de cartao ela
+ * nao imprime um byte, e preco e o que mais anda naquele banco.
+ *
+ * O NOME E A UNICA COISA QUE VIAJA DO GERADOR PARA CA. As chaves da fatia sao
+ * declaradas em `FATIAS`, no `ferramentas/gerar-f2.py`, que grava a data pronta
+ * em `fatias_mudaram_em`; aqui a casca LE e nunca recorta o banco de novo (20.7).
+ * O `teste-selo-de-geracao.py` confere que as duas pontas dizem a MESMA palavra. */
+if ( ! defined( 'RODAMETRIA_CASCA_FATIA_F2' ) ) {
+	define( 'RODAMETRIA_CASCA_FATIA_F2', 'contagens_de_banco_vitrine_e_tabela' );
+}
+
 /* O BANCO DA DATA DO CODIGO (23/11/2026, segunda metade do item 2 do despacho da
    ronda deste dia). Ele e compilado do `mudou_em` por item do `manifest.json`
    por `ferramentas/gerar-datas-de-codigo.py`, e esta aqui como BANCO e nao como
@@ -811,24 +827,70 @@ function rodametria_casca_data_mais_recente( $data, $minha ) {
 }
 }
 
+if ( ! function_exists( 'rodametria_casca_data_da_fatia_f2' ) ) {
+/**
+ * A data da FATIA do banco da F2 de que a home e feita, ou `''`.
+ *
+ * Ela e LIDA de `fatias_mudaram_em`, gravado por `ferramentas/gerar-f2.py` no
+ * gesto em que o banco e escrito. Aqui nao se recorta banco e nao se calcula
+ * data: so se le a que ja esta pronta.
+ *
+ * E A FALTA DO CAMPO NAO CAI NO `gerado_em` DO BANCO. Banco sem a fatia, ou
+ * fatia declarada como `null` — que e "nao sabido", a resposta que o gerador da
+ * quando a fatia nasce sem ter mudado naquele gesto —, nao contribui data
+ * nenhuma, e a home segue publicando a data do banco da F1 e a do codigo. Cair
+ * no selo do banco seria voltar exatamente ao defeito, e calado, que e pior.
+ * `null` nao vira data: e a mesma disciplina do filtro da data do codigo logo
+ * abaixo e do `codigo_nao_sabido` do banco dele.
+ */
+function rodametria_casca_data_da_fatia_f2() {
+	$banco = rodametria_casca_banco( RODAMETRIA_ID_DADOS_F2 );
+	if ( ! $banco || empty( $banco['fatias_mudaram_em'] )
+		|| ! is_array( $banco['fatias_mudaram_em'] ) ) {
+		return '';
+	}
+	$f = $banco['fatias_mudaram_em'];
+
+	return ! empty( $f[ RODAMETRIA_CASCA_FATIA_F2 ] )
+		? (string) $f[ RODAMETRIA_CASCA_FATIA_F2 ] : '';
+}
+}
+
 /* A HOME SAI DO MESMO BANCO QUE ELA IMPRIME, e isto esta aqui e nao no snippet
    da F2 porque quem renderiza a home e esta casca: os tres numeros dela — 17
-   veiculos colhidos, 5 com oferta aberta, 24 combinacoes de bateria — sao
-   contados de `f2-respostas.json`, entao a data da home E a data daquele banco.
+   registros, 1 deles com oferta aberta, 4 combinacoes de bateria — sao contados
+   de `f2-respostas.json`.
 
    E ELA NAO MAIS SE CALA QUANDO A F1 RESPONDEU PRIMEIRO (23/11/2026): a home e
    feita dos DOIS bancos, entao ela muda quando o mais novo dos dois muda. Era
    este filtro que estava sendo silenciado pela guarda do primeiro-vence, e o
    custo estava no ar — `dateModified: 2026-11-11` (F1) numa pagina servindo
-   numeros contados de um banco de 2026-11-18 (F2). */
+   numeros contados de um banco de 2026-11-18 (F2).
+
+   E O QUE ELE PENDURA DEIXOU DE SER O BANCO INTEIRO EM 17/12/2026 as 19h2xZ, e
+   o numero que pagou a troca esta medido. Esta linha lia
+   `$banco['gerado_em']` — a data em que QUALQUER coisa daquele banco mudou,
+   inclusive o PRECO de cada cartao da vitrine, do qual a home nao imprime um
+   byte. E o banco da F2 e o que MAIS anda nesta ilha justamente por ser o do
+   preco. Medido no ar as 19h2xZ, antes de qualquer edicao: a home servia
+   `dateModified: 2026-12-17` com as TRES outras fontes dela em 2026-12-08 — o
+   banco da F1 (08/12), o codigo do slug `inicio` (08/12) e o proprio corpo da
+   pagina. A unica coisa de 17/12 era o preco, e ele chegou pela recoleta das
+   13h16Z. Nos TRES arquivos comparados (`4245a99`, `658b0d6^` e o de hoje) os
+   quatro numeros da home estao IDENTICOS.
+
+   Ela passa a ler a data da FATIA de que a home e feita, pelo mesmo campo e com
+   o mesmo nome que o gerador grava — a lista de chaves mora em `FATIAS`, no
+   `ferramentas/gerar-f2.py`, e nao e recortada nem aqui nem la. A outra metade
+   da data da home continua sendo o banco da F1 INTEIRO, e essa esta CERTA: a
+   home serve a calculadora da F1, logo e feita de todas as 144 respostas dela. */
 add_filter( 'rodametria_data_da_pagina', function ( $data, $slug ) {
 	if ( 'inicio' !== $slug ) {
 		return $data;
 	}
-	$banco = rodametria_casca_banco( RODAMETRIA_ID_DADOS_F2 );
 
 	return rodametria_casca_data_mais_recente( $data,
-		( $banco && ! empty( $banco['gerado_em'] ) ) ? (string) $banco['gerado_em'] : '' );
+		rodametria_casca_data_da_fatia_f2() );
 }, 10, 2 );
 
 /* A TERCEIRA FONTE DA DATA DE UMA PAGINA: O CODIGO QUE A DESENHA (23/11/2026)

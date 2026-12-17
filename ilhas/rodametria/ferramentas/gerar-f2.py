@@ -153,6 +153,51 @@ _spec_nomes.loader.exec_module(nomes)
 
 SAIDA = os.path.join(ILHA, "dados", "f2-respostas.json")
 
+# AS FATIAS DESTE BANCO QUE UMA OUTRA PAGINA SERVE, e por que elas sao
+# declaradas AQUI (17/12/2026, 19h2xZ, fechando o passo que o `ESTADO.md` desta
+# ilha deixou escrito).
+#
+# A HOME NAO E FEITA DESTE BANCO: ela e feita da calculadora da F1 — e dai a
+# data do banco da F1 INTEIRO, que esta certa, porque a home serve TODAS as
+# respostas dela — e de QUATRO NUMEROS daqui, contados em
+# `rodametria_casca_home_html()`:
+#
+#     compra.total_registros_veiculos   "Hoje o banco tem 17 registros"
+#     compra.vitrine                    SO A QUANTIDADE: "1 deles com oferta
+#                                       aberta e rastreavel" sai de `count()`
+#     tabela.total_do_banco   +         "4 combinacoes de bateria ja calculadas"
+#     tabela.total_externas             (a frase soma os dois)
+#
+# De resto — preco, faixa, mediana, ordem de cartao, frases de molde, relevo —
+# a home nao serve um byte.
+#
+# PENDURAR O `gerado_em` DESTE BANCO NO `dateModified` DA HOME E DIZER QUE ELA
+# MUDOU NO DIA EM QUE UM PRECO ANDOU, e este banco e o que MAIS anda na ilha
+# justamente porque e o do preco. MEDIDO, e nao suposto: a recoleta das 13h16Z
+# de hoje (commit `658b0d6`) mudou 7 linhas aqui — o selo, dois `preco_data`,
+# dois `url_afiliado_da_ficha` e dois `dimensao_medida_em` — e NENHUMA delas e
+# um dos quatro numeros. A home foi ao ar servindo `dateModified: 2026-12-17`
+# com os quatro numeros, o texto e o codigo de 08/12.
+#
+# POR QUE `QUANTOS` NA VITRINE E NAO A VITRINE: a vitrine carrega o preco de
+# cada cartao. Declarar `compra` inteiro, ou mesmo `compra.vitrine`, faria a
+# fatia andar a cada recoleta e nao consertaria nada — a home le `count()` e
+# nunca imprime um byte de dentro dela. O grao da fatia e o grao que a pagina
+# le, e o modo `QUANTOS` de `regras/selo_de_geracao.py` nasceu para dizer isso.
+#
+# A DECLARACAO MORA JUNTO DE QUEM GRAVA O BANCO porque e aqui que se sabe o que
+# cada chave e; a casca LE a data pronta e nunca recorta o banco de novo (20.7).
+# O nome da fatia e a unica coisa que viaja para o PHP, e o
+# `teste-selo-de-geracao.py` confere que as duas pontas dizem a MESMA palavra.
+FATIAS = {
+    "contagens_de_banco_vitrine_e_tabela": (
+        (selo_de_geracao.VALOR, "compra", "total_registros_veiculos"),
+        (selo_de_geracao.QUANTOS, "compra", "vitrine"),
+        (selo_de_geracao.VALOR, "tabela", "total_do_banco"),
+        (selo_de_geracao.VALOR, "tabela", "total_externas"),
+    ),
+}
+
 # O caso de exemplo que a 32.1 manda vir JA PREENCHIDO no formulario e JA
 # PRE-RENDERIZADO na caixa de resultado. Os valores sao os da tabela 2.1 da
 # especificacao, nao escolhidos aqui.
@@ -1106,34 +1151,43 @@ def main():
         # fazia certo (`'gerado_em': anuncios['gerado_em']`, herdada do dado),
         # e os `coletar-*` selam a data da MEDICAO, que e procedencia e tem de
         # entrar. O que o portao continua cobrando e TODO o resto do arquivo.
-        def sem_selo(bruto, rotulo):
-            try:
-                d = json.loads(bruto)
-            except ValueError as e:
-                print("REPROVADO: %s nao e JSON legivel (%s): %s"
-                      % (rotulo, SAIDA, e))
-                return None
-            d["gerado_em"] = "<selo-fora-da-comparacao>"
-            return json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True)
-
-        a, b = sem_selo(atual, "o arquivo gravado"), sem_selo(texto, "a referencia")
+        # A NEUTRALIZACAO DOS RELOGIOS VEM DA REGRA, E A COPIA QUE MORAVA AQUI
+        # FOI REMOVIDA EM 17/12/2026 as 19h4xZ — pelo mesmo motivo, e com o mesmo
+        # numero, que removeu a do `gerar-f1.py` as 16h3xZ do mesmo dia: ela
+        # neutralizava UM relogio e o banco passou a ter DOIS. Esta copia
+        # reprovou de verdade, nesta passada, no minuto em que a fatia da home
+        # nasceu — `REPROVADO: ... FORA do selo gerado_em`, com o arquivo CERTO.
+        #
+        # E O PORTAO QUE PROIBE ESTA COPIA NAO A VIA: a regua dele era
+        # `def sem_o?_selo`, que casa `sem_o_selo` e `sem__selo` e NAO casa
+        # `sem_selo`, que e o nome que as duas copias tinham. Escrita contra o
+        # nome da funcao da REGRA em vez de contra o nome da COPIA, ela ficou
+        # verde com duas copias de pe. Corrigida na mesma passada.
+        a = selo_de_geracao.sem_o_selo(atual)
+        b = selo_de_geracao.sem_o_selo(texto)
         if a is None:
+            print("REPROVADO: o arquivo gravado nao e JSON legivel (%s)" % SAIDA)
+            return 1
+        if b is None:
+            print("REPROVADO: a referencia nao produziu JSON legivel (%s)" % SAIDA)
             return 1
         if a != b:
             print("REPROVADO: dados/f2-respostas.json esta diferente do que a "
-                  "referencia produz agora, FORA do selo `gerado_em`. Rode "
+                  "referencia produz agora, FORA dos relogios (`gerado_em` e `fatias_mudaram_em`). Rode "
                   "`python3 ferramentas/gerar-f2.py`.")
             return 1
         print("APROVADO: dados/f2-respostas.json bate com a referencia "
-              "(o selo `gerado_em` fica fora da comparacao, de proposito: "
-              "ele e o relogio da execucao e nao entra em nada que a F2 calcula).")
+              "(os DOIS relogios ficam fora da comparacao, de "
+              "proposito: `gerado_em` e o da execucao e `fatias_mudaram_em` e "
+              "derivado do proprio conteudo, e nenhum dos dois entra no que a F2 "
+              "calcula).")
         return 0
 
     # A ESCRITA PERGUNTA SE MUDOU ALGO ALEM DO SELO (17/12/2026). Arquivo que nao
     # mudou nao e reescrito, e o selo VELHO fica — senao esta ferramenta publica
     # frescor que a resposta nao tem, e o `dateModified` de quem a le vai junto.
-    novo, mudou = selo_de_geracao.selo_a_gravar(
-        novo, selo_de_geracao.ler_se_existe(SAIDA))
+    novo, mudou = selo_de_geracao.selos_a_gravar(
+        novo, selo_de_geracao.ler_se_existe(SAIDA), FATIAS)
     if not mudou:
         print("%s ja estava em dia; o selo `gerado_em` FICA em %s, porque nenhuma "
               "resposta mudou (17/12/2026)." % (SAIDA, novo.get("gerado_em")))

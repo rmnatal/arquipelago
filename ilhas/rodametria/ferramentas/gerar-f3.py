@@ -344,25 +344,34 @@ def main():
         # para nada que calcula. Comparando-o, este portao reprovaria a pagina
         # CERTA todo dia seguinte ao que ela foi gerada, que e exatamente o
         # perigo que a 20.5 nomeia. Todo o resto do arquivo continua cobrado.
-        def sem_selo(bruto, rotulo):
-            try:
-                d = json.loads(bruto)
-            except ValueError as e:
-                print("REPROVADO: %s nao e JSON legivel (%s): %s" % (rotulo, SAIDA, e))
-                return None
-            d["gerado_em"] = "<selo-fora-da-comparacao>"
-            return json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True)
-
-        a, b = sem_selo(atual, "o arquivo gravado"), sem_selo(texto, "a referencia")
+        # A NEUTRALIZACAO DOS RELOGIOS VEM DA REGRA, E A COPIA QUE MORAVA AQUI
+        # FOI REMOVIDA EM 17/12/2026 as 19h4xZ — pelo mesmo motivo, e com o mesmo
+        # numero, que removeu a do `gerar-f1.py` as 16h3xZ do mesmo dia: ela
+        # neutralizava UM relogio e o banco passou a ter DOIS. Esta copia
+        # reprovou de verdade, nesta passada, no minuto em que a fatia da home
+        # nasceu — `REPROVADO: ... FORA do selo gerado_em`, com o arquivo CERTO.
+        #
+        # E O PORTAO QUE PROIBE ESTA COPIA NAO A VIA: a regua dele era
+        # `def sem_o?_selo`, que casa `sem_o_selo` e `sem__selo` e NAO casa
+        # `sem_selo`, que e o nome que as duas copias tinham. Escrita contra o
+        # nome da funcao da REGRA em vez de contra o nome da COPIA, ela ficou
+        # verde com duas copias de pe. Corrigida na mesma passada.
+        a = selo_de_geracao.sem_o_selo(atual)
+        b = selo_de_geracao.sem_o_selo(texto)
         if a is None:
+            print("REPROVADO: o arquivo gravado nao e JSON legivel (%s)" % SAIDA)
+            return 1
+        if b is None:
+            print("REPROVADO: a referencia nao produziu JSON legivel (%s)" % SAIDA)
             return 1
         if a != b:
             print("REPROVADO: dados/f3-respostas.json esta diferente do que a "
-                  "referencia produz agora, FORA do selo `gerado_em`. Rode "
+                  "referencia produz agora, FORA dos relogios (`gerado_em` e `fatias_mudaram_em`). Rode "
                   "`python3 ferramentas/gerar-f3.py`.")
             return 1
         print("APROVADO: dados/f3-respostas.json bate com a referencia "
-              "(o selo `gerado_em` fica fora da comparacao, de proposito).")
+              "(os DOIS relogios ficam fora da "
+              "comparacao, de proposito).")
         return 0
 
     # A ESCRITA PERGUNTA SE MUDOU ALGO ALEM DO SELO (17/12/2026). Arquivo que nao

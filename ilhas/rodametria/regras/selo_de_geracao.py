@@ -70,11 +70,49 @@ data de hoje — o proprio selo do arquivo — entra so naquela fatia. O campo
 `fatias_mudaram_em` e, como o selo, um RELOGIO: ele sai da comparacao de
 conteudo nos dois lados, senao ele mesmo faria o arquivo "mudar" todo dia.
 
-O QUE ELA NAO SABE, DITO PARA NINGUEM LER COMO MEDICAO: no primeiro gesto em que
-uma fatia e declarada nao ha data velha para preservar, entao ela nasce com o
-selo do arquivo — que e o limite SUPERIOR do que o repositorio sabe (a fatia
-mudou naquele dia ou antes dele, nunca depois). A partir dali ela so anda quando
-a fatia andar, e o erro inicial nao cresce.
+O NASCIMENTO DE UMA FATIA — A REGRA DE 16h3xZ ESTAVA ERRADA E A MEDICAO DE
+19h2xZ A CORRIGIU, NO MESMO DIA
+==========================================================================
+Esta nota dizia: *"no primeiro gesto em que uma fatia e declarada nao ha data
+velha para preservar, entao ela nasce com o selo do arquivo — que e o limite
+SUPERIOR do que o repositorio sabe"*. **Isso so e verdade quando o selo do
+arquivo e daquele gesto.** Medido as 19h2xZ de 17/12/2026, declarando a fatia da
+HOME no banco da F2: o selo daquele arquivo ja valia `2026-12-17` por causa da
+RECOLETA das 13h16Z, que mudou PRECO — e os quatro numeros da fatia estavam
+identicos em tres versoes seguidas do arquivo (`4245a99`, `658b0d6^` e o de
+hoje), lidos do CONTEUDO e nunca da data de commit, que em clone raso mente
+(errata da 1.1). A fatia nasceria dizendo `2026-12-17` sobre um conteudo que nao
+mudou naquele dia, e a home iria ao ar com o defeito que a fatia existe para
+tirar do ar — **com cara de conserto**.
+
+A REGRA, E ELA SAI DA MESMA COMPARACAO QUE JA EXISTIA: no gesto em que a fatia
+nasce, se ela esta IGUAL a do arquivo em disco, entao ela NAO mudou agora e o
+selo do arquivo nao e a data dela — ela nasce `null`, que e **"nao sabido"** e
+nunca "nao mudou nunca". Se ela esta DIFERENTE, mudou neste gesto e nasce com o
+selo, que ai e a data certa. Banco que nao existia em disco nasce com o selo pela
+mesma conta: tudo nele foi escrito agora.
+
+E UMA TERCEIRA REGRA FOI TENTADA E MEDIDA COMO ERRADA, as 19h3xZ do mesmo dia —
+vai dita para ninguem a refazer. A tentativa era separar dois nascimentos: fatia
+igual com o ARQUIVO parado herdaria o selo preservado ("limite apertado"), e so
+fatia igual com o arquivo ANDANDO nasceria `null`. **O corte nao existe.** O selo
+diz quando o arquivo mudou pela ULTIMA vez, e uma fatia dele pode nao ter mudado
+naquele dia nos DOIS casos — em 08/12 exatamente como em 17/12. O que o arquivo
+"estar parado NESTE gesto" mede e o gesto, nunca a idade da fatia. Herdar ali
+seria publicar limite superior como se fosse medicao, que e o que esta nota
+inteira existe para nao fazer.
+
+`null` NAO VIRA DATA, e esta e a terceira vez que esta ilha escreve essa frase —
+as outras duas sao o filtro da data do codigo na casca e o `codigo_nao_sabido`
+de `gerar-datas-de-codigo.json`. Fatia sem data nao contribui data nenhuma, e a
+pagina publica as outras fontes dela. **Errar para o lado da data VELHA custa um
+sinal de frescor que ninguem ve; errar para o lado da data NOVA e a pagina
+mentindo para um buscador** — e e so o segundo que a 24 e a 32.4 proibem.
+
+E `null` E UMA RESPOSTA DECLARADA, NAO UMA LACUNA: por isso `fatias_em_falta`
+pergunta se a chave ESTA no arquivo, e nao se ela tem valor. Perguntar pelo valor
+faria o gerador reescrever o arquivo em toda execucao, para sempre, por causa do
+campo que diz que ele nao mudou.
 """
 
 import json
@@ -110,8 +148,103 @@ def sem_o_selo(bruto, selo=SELO, campo_das_fatias=CAMPO_DAS_FATIAS):
     return json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True)
 
 
-def fatia_de(d, chaves):
-    """O texto canonico da fatia `chaves` de um dicionario. Funcao PURA.
+VALOR = 'valor'      # o valor INTEIRO que esta naquele caminho
+QUANTOS = 'quantos'  # SO a QUANTIDADE de itens daquele caminho
+_AUSENTE = object()  # sentinela: "nao ha nada neste caminho", que nao e `None`
+
+
+def _leitura_normalizada(leitura):
+    """(modo, caminho) de uma leitura declarada. Funcao PURA.
+
+    String crua e caminho de UMA chave no topo, no modo VALOR — e por isso a
+    declaracao da F1 (`("tabela_regra", "constantes_usadas")`) segue valendo
+    letra por letra, sem uma linha reescrita.
+
+    Declaracao malformada MORRE aqui, e isso e de proposito: modo que nao
+    existe, ou modo sem chave nenhuma, e erro de quem declarou, nao mundo do
+    dado. Devolver recorte vazio deixaria a fatia parada para sempre, e fatia
+    parada publica data velha calada — o defeito que este arquivo existe para
+    nao cometer no outro sentido.
+    """
+    if isinstance(leitura, str):
+        return VALOR, (leitura,)
+    passos = tuple(leitura)
+    if not passos:
+        raise ValueError('leitura de fatia VAZIA: nao ha caminho a ler')
+    modo, caminho = passos[0], passos[1:]
+    if modo not in (VALOR, QUANTOS):
+        raise ValueError('modo de leitura de fatia %r nao existe; os dois sao %r e %r'
+                         % (modo, VALOR, QUANTOS))
+    if not caminho:
+        raise ValueError('a leitura %r declara o modo e nenhuma chave' % (leitura,))
+    return modo, caminho
+
+
+def rotulo_da_leitura(leitura):
+    """O nome canonico de uma leitura dentro do recorte. Funcao PURA.
+
+    O rotulo CARREGA O MODO porque "o valor" e "quantos" sao duas perguntas
+    sobre o mesmo caminho: sem o modo no nome, trocar uma pela outra numa
+    declaracao nao mudaria o recorte, e a troca passaria calada no dia em que
+    alguem a fizesse.
+    """
+    modo, caminho = _leitura_normalizada(leitura)
+    nome = '.'.join(caminho)
+    return nome if modo == VALOR else '%s(%s)' % (QUANTOS, nome)
+
+
+def _no_caminho(d, caminho):
+    """O valor no fim do caminho, ou `_AUSENTE`. Funcao PURA.
+
+    Passo que some NO MEIO some a leitura inteira: `compra` sumir e `compra`
+    existir sem `vitrine` sao a mesma resposta para quem le `compra.vitrine`.
+    """
+    atual = d
+    for chave in caminho:
+        if not isinstance(atual, dict) or chave not in atual:
+            return _AUSENTE
+        atual = atual[chave]
+    return atual
+
+
+def quantos_de(valor, caminho=()):
+    """Quantos itens ha em `valor`. Funcao PURA, e ela MORRE no que nao se conta.
+
+    Pedir a quantidade de um numero, de um booleano ou de um nulo e erro de
+    DECLARACAO: quem escreveu `QUANTOS` sobre um escalar quis dizer outra coisa.
+    Morrer alto aqui e a licao que as mutacoes desta ilha ja pagaram — chave que
+    some da fonte tem de MATAR a referencia, nunca virar literal. Caminho
+    AUSENTE e outra coisa e nao passa por aqui: `fatia_de` o omite do recorte,
+    porque "a chave sumiu" e um mundo que a pagina serve diferente.
+    """
+    if isinstance(valor, (list, tuple, dict, str)):
+        return len(valor)
+    raise ValueError('a fatia pede a QUANTIDADE de `%s` e o que esta la e %s, '
+                     'que nao se conta'
+                     % ('.'.join(caminho) or '?', type(valor).__name__))
+
+
+def fatia_de(d, leituras):
+    """O texto canonico da fatia `leituras` de um dicionario. Funcao PURA.
+
+    Cada leitura e uma destas tres:
+
+        'chave'                 -> o valor daquela chave NO TOPO
+        (VALOR, 'a', 'b')       -> o valor que esta em `a.b`
+        (QUANTOS, 'a', 'b')     -> SO a QUANTIDADE de itens de `a.b`
+
+    POR QUE O CAMINHO E O `QUANTOS` NASCERAM (17/12/2026, 19h2xZ, e o numero
+    esta medido): a HOME desta ilha consome QUATRO numeros do banco da F2 —
+    `compra.total_registros_veiculos`, `tabela.total_do_banco`,
+    `tabela.total_externas` e a QUANTIDADE de cartoes de `compra.vitrine` — e
+    mais nada daquele banco. Declarar a fatia por chave de TOPO poria `compra`
+    inteiro dentro dela, e `compra.vitrine` carrega o PRECO de cada cartao: a
+    fatia andaria a cada recoleta e a home seguiria dizendo ao Google que mudou
+    no dia em que um preco andou. Medido no commit `658b0d6`, a recoleta das
+    13h16Z: das 7 linhas que mudaram no banco da F2, NENHUMA e um dos quatro
+    numeros — e a home foi ao ar com `dateModified: 2026-12-17` sobre um corpo
+    de 08/12. `QUANTOS` e o grao que a pagina de fato le, porque ela chama
+    `count()` na vitrine e nunca imprime um byte de dentro dela.
 
     Chave ausente entra como ausente e nao como `None`: assim "a chave sumiu" e
     diferente de "a chave existe valendo nulo", que sao dois mundos diferentes e
@@ -119,7 +252,14 @@ def fatia_de(d, chaves):
     """
     if not isinstance(d, dict):
         return None
-    recorte = {k: d[k] for k in chaves if k in d}
+    recorte = {}
+    for leitura in leituras:
+        modo, caminho = _leitura_normalizada(leitura)
+        valor = _no_caminho(d, caminho)
+        if valor is _AUSENTE:
+            continue
+        recorte[rotulo_da_leitura(leitura)] = (
+            valor if modo == VALOR else quantos_de(valor, caminho))
     return json.dumps(recorte, ensure_ascii=False, indent=2, sort_keys=True)
 
 
@@ -190,11 +330,16 @@ def fatias_a_gravar(novo, atual_texto, fatias, selo=SELO,
 
     saida = {}
     for nome in sorted(fatias):
-        chaves = fatias[nome]
+        leituras = fatias[nome]
         igual = (antigo is not None
-                 and fatia_de(novo, chaves) == fatia_de(antigo, chaves))
+                 and fatia_de(novo, leituras) == fatia_de(antigo, leituras))
         velha = str(velhas.get(nome) or '')
-        saida[nome] = velha if (igual and velha) else hoje
+        if igual and velha:
+            saida[nome] = velha   # nao mudou e ha data velha: ela FICA
+        elif igual:
+            saida[nome] = None    # NASCE SEM DATA: ver a nota do modulo
+        else:
+            saida[nome] = hoje    # mudou NESTE gesto, e a data e a do selo
     return saida
 
 
@@ -220,7 +365,11 @@ def fatias_em_falta(atual_texto, fatias, campo_das_fatias=CAMPO_DAS_FATIAS):
     tem = antigo.get(campo_das_fatias)
     if not isinstance(tem, dict):
         return sorted(fatias)
-    return sorted(n for n in fatias if not str(tem.get(n) or ''))
+    # A PERGUNTA E DE PRESENCA, NAO DE VALOR (17/12/2026, 19h2xZ). Fatia gravada
+    # como `null` e fatia DECLARADA: "nao sabido" e a resposta dela, e perguntar
+    # pelo valor faria o gerador reescrever o arquivo em toda execucao, para
+    # sempre, por causa justamente do campo que diz que ele nao mudou.
+    return sorted(n for n in fatias if n not in tem)
 
 
 def selos_a_gravar(novo, atual_texto, fatias, selo=SELO,

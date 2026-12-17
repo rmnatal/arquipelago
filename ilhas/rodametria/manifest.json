@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 227,
+  "revisao": 229,
   "atualizado_em": "2026-12-17",
   "estado": "viva",
   "desembarque": {
@@ -20,9 +20,9 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "7dbd5394d100b4777281af2438c21e51fcce496bb29d1e14b4b142ced0b8ab3d",
+      "sha256": "7d46482fb3cd3ed0d2323b16abf00ade4a5535f86c95da436fb5256a9ad70fa5",
       "versao": "1.45.2",
-      "mudou_em": "2026-12-08",
+      "mudou_em": "2026-12-17",
       "renderiza": [
         "*"
       ],
@@ -132,7 +132,7 @@
       "arquivo": "dados/f2-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "2f45b15f6b59ca1890af59abe5b9837ac927ac5f9298686838ba8d6ced74b432",
+      "sha256": "ba05a4fc58ce68aa414879159f5f7b8c2bf97ed43cc39ba5031af7f5497f1923",
       "mudou_em": "2026-12-17",
       "descricao": "O que a F2 serve: campos, moldes de frase, fatores de relevo, resposta de exemplo pre-renderizada, tabela e prestacao de contas."
     },
@@ -249,7 +249,7 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "aaecc928a8ed77b77881992e67832bc023a5cfd5d01a89d424fa8c0a98b4c0ae",
+      "sha256": "78854ac4e9e00b5e9ee6a33c37fa43dcba070d2d3e8a7ddcc86aa2a4ab849ba4",
       "mudou_em": "2026-12-17",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },
