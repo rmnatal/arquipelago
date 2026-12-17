@@ -5,6 +5,77 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-17 19h16Z–19h5xZ — **QUARTA EXECUÇÃO SEGUIDA COM BYTE DE TELA, E A MESMA FORMA DE QUATRO HORAS ATRÁS APLICADA À HOME: A DATA DELA DEIXOU DE SAIR DO SELO DO BANCO DO *PREÇO* E PASSOU A SAIR DA FATIA DE QUATRO NÚMEROS DE QUE ELA É FEITA — E A REGRA DE NASCIMENTO ESCRITA ÀS 16h3xZ DE HOJE ESTAVA ERRADA, CORRIGIDA PELA MEDIÇÃO QUE A USOU PELA PRIMEIRA VEZ**
+
+**BLOCO: o próximo passo desbloqueado que o `ESTADO.md` desta ilha deixou escrito**, e ele não dependia de gesto nenhum do Raphael. A ilha em foco é a rodametria (`foco.md`, 27/10, foco total e absoluto), achada com `executando_desde: null` — e com `null` a 1.1 diz que não há bloco da Fundação vivo, então não houve reserva vencida para o git desempatar. **A reserva saiu às 19h16Z como primeira ação, antes de qualquer arquivo aberto** (commit `a753505`), e foi renovada uma vez pela 1.1 às 19h41Z, no commit do desembarque.
+
+**REVISÃO 227 → 229, aplicada às 19h42Z. BANCADA: 87 portões sem rede, 0 falhas. Portão de ar APROVADO. Portão de pixel APROVADO, 12 de 12 páginas.**
+
+**REDE PELA 20.2, RETESTADA E NÃO HERDADA:** três passadas, `rodametria.com.br` e `www.rodametria.com.br` em 200 nas três, com `aquametria.com.br` e `robometria.com.br` em 200 nas mesmas três — **12 medições, zero intermitência.**
+
+### O DEFEITO, MEDIDO NO AR ÀS 19h2xZ ANTES DE QUALQUER EDIÇÃO
+
+A home servia `dateModified: 2026-12-17` com as **três outras fontes dela em 2026-12-08**: o banco da F1 (`gerado_em` 2026-12-08), o código do slug `inicio` (2026-12-08) e o próprio corpo. A única coisa de 17/12 era o **preço**, que chegou pela recoleta das 13h16Z.
+
+**A home não é feita do banco da F2: ela é feita de QUATRO números dele**, e o ar confirma a frase que ela imprime — *"Hoje o banco tem 17 registros, 1 dele com oferta aberta e rastreável, e 4 combinações de bateria já calculadas na conta de autonomia."* Os quatro são `compra.total_registros_veiculos`, a **quantidade** de cartões de `compra.vitrine`, `tabela.total_do_banco` e `tabela.total_externas`. De preço, faixa, mediana e ordem de cartão ela **não imprime um byte** — e o banco da F2 é o que mais anda nesta ilha justamente por ser o do preço.
+
+**A MEDIÇÃO QUE FECHOU O CASO, lida do CONTEÚDO de três versões do arquivo e nunca da data de commit, que em clone raso mente (errata da 1.1):** em `4245a99`, em `658b0d6^` e no de hoje os quatro números são **idênticos** (17, 1, 2, 2). A recoleta mudou **7 linhas** no banco — o selo, dois `preco_data`, dois `url_afiliado_da_ficha` e dois `dimensao_medida_em` — e **nenhuma delas é um dos quatro**.
+
+### O GRÃO NOVO: CAMINHO E `QUANTOS`
+
+`regras/selo_de_geracao.py` ganhou leitura por **caminho** (`compra.total_registros_veiculos`) e o modo **`QUANTOS`**, que lê só a **quantidade** de itens de um caminho. Declarar a fatia por chave de topo não alcançava nenhum dos dois casos: `compra` inteiro — ou mesmo `compra.vitrine` — carrega o preço de cada cartão, então a fatia andaria a cada recoleta e **não consertaria nada**. **O grão da fatia é o grão que a página lê**, e a home chama `count()`.
+
+A declaração mora em `FATIAS`, no `gerar-f2.py`, junto de quem grava o banco; a casca lê a data pronta e nunca recorta o banco de novo (20.7). Só o **nome** viaja entre as pontas, e o portão confere que as duas dizem a mesma palavra.
+
+### E A REGRA DE NASCIMENTO ESCRITA ÀS 16h3xZ DE HOJE ESTAVA ERRADA
+
+Ela dizia que fatia sem data velha *"nasce com o selo do arquivo — que é o limite SUPERIOR do que o repositório sabe"*. **Isso só é verdade quando o selo é daquele gesto.** Aqui o selo já valia `2026-12-17` por causa do preço, e a fatia nasceria dizendo 17/12 sobre um conteúdo de 08/12 — **com cara de conserto**, que é a forma pior do defeito.
+
+**A regra, e ela sai da mesma comparação que já existia:** fatia que nasce **igual** à do disco não mudou agora e nasce `null`, que é *"não sabido"* e nunca *"não mudou nunca"*; fatia que nasce **diferente** nasce com o selo, que aí é a data certa. `null` não vira data e **não cai no selo do banco** — a terceira vez que esta ilha escreve essa frase, com o filtro da data do código e o `codigo_nao_sabido`. E `null` é resposta **declarada**, não lacuna: `fatias_em_falta` passou a perguntar pela **presença** da chave, senão o gerador reescreveria o arquivo em toda execução por causa do campo que existe para dizer que ele não mudou.
+
+**UMA TERCEIRA REGRA FOI TENTADA E MEDIDA COMO ERRADA, e vai dita no módulo para ninguém a refazer:** separar *"fatia igual com o arquivo parado"* (herdaria o selo, "limite apertado") de *"fatia igual com o arquivo andando"* (nasceria `null`). **O corte não existe** — o selo diz quando o **arquivo** mudou pela última vez, e uma fatia pode não ter mudado naquele dia em 08/12 exatamente como em 17/12. O que "o arquivo estar parado neste gesto" mede é o gesto, nunca a idade da fatia.
+
+### O ACHADO QUE A BANCADA PAGOU, E É O DE 16h3xZ COM O NOME TROCADO
+
+O `--conferir` do **`gerar-f2.py`** e o do **`gerar-f3.py`** tinham a sua própria `sem_selo()`, que neutraliza **um** relógio num banco que passou a ter **dois**. A da F2 **reprovou de verdade nesta passada**, com o arquivo certo: *"REPROVADO: ... FORA do selo `gerado_em`"*.
+
+**E o portão que proíbe essa cópia, escrito às 16h3xZ de hoje contra exatamente isto, NÃO A VIA.** A régua era `def sem_o?_selo`, que casa `sem_o_selo` e `sem__selo` e **não casa `sem_selo`** — que é o nome que as duas cópias tinham. **Escrita contra o nome de quem está certo em vez do nome de quem está errado**, ela ficou verde com duas cópias de pé. Duas cópias removidas, régua corrigida para a família `sem*_selo`, e as frases de veredito dos dois geradores passaram a nomear os **dois** relógios.
+
+### OS DOIS PORTÕES MORDEM (20.8), MEDIDO DESFAZENDO O CONSERTO NUMA CÓPIA
+
+- `teste-selo-de-geracao.py`: **43 → 73 afirmações**, 0 falhas. Os quatro números cobrados **um por um**, `QUANTOS` lendo quantidade e não conteúdo (duas listas de 2 itens diferentes são a mesma fatia), a **morte** no que não se conta, o passo que falta no meio do caminho, e os dois nascimentos. Na cópia desfeita: **7 falhas**.
+- `teste-data-da-pagina.php`: **206 → 215 afirmações**, 0 falhas, com a discordância nos **dois sentidos** — o selo do banco **inteiro** não move mais a home, a data da **fatia** move, `null` não cai no selo, e a **página da F2 continua seguindo o banco inteiro** porque ela o serve inteiro. Na cópia desfeita: **4 falhas**.
+
+**E O MUNDO MEDIDO REPROVOU POR ACIDENTE DE CALENDÁRIO, pela segunda vez hoje.** A casca mudou nesta passada, a data do **código** de `inicio` andou para 17/12, e as duas composições **completas** passaram a dizer 17/12 — a velha pelo selo do banco e a nova pelo código. A afirmação ficou **vermelha com o conserto no lugar**. Ela passou a comparar as duas formas só nas fontes de **banco**, que é onde elas diferem, e a concordância do calendário vai **impressa** em vez de cobrada. É o mesmo remédio da lição de 16h4xZ: o mundo não pode medir o calendário.
+
+### O QUE A HOME SERVE HOJE, DITO SEM MAQUIAGEM
+
+`dateModified: 2026-12-17` — **e agora é verdade**, porque o código que a desenha mudou hoje e a 20.15 manda a data incluir o código. O portão de ar registra as 12 URLs com lastro: *"`/`: dateModified 2026-12-17 (codigo 2026-12-17)"*. **O que saiu do ar não é uma data: é a capacidade de a home mentir amanhã**, no dia em que um preço andar e nenhum dos quatro números mudar.
+
+### DESPACHO NORMAL NOVO, COM NÚMERO E NÃO COM OPINIÃO
+
+A data do **código** de uma página sai do **arquivo inteiro** do snippet, e não da parte dele que desenha aquela página. Medido no `datas-de-codigo.json` antes e depois do commit `b81f2cc`: **7 das 12 páginas** trocaram de data nesta passada, as 7 só por causa da casca — e **uma** de 7 (`inicio`) teve o desenho de fato alterado. **As outras seis foram ao ar dizendo ao Google que mudaram hoje, e o único byte delas que mudou é a própria declaração.** É a mesma família deste bloco, um nível acima, com duas saídas defensáveis escritas em `dados/despachos.md`.
+
+**Não foi escolhida nesta passada, de propósito:** o bloco era a data da home, está fechado e conferido no ar, e abrir o grão do código no mesmo fôlego trocaria um conserto medido por dois pela metade.
+
+**E uma consequência que passa perto da 12.1, dita porque ela quase é regra quebrada:** `/peso-maximo-patinete-eletrico/` está em 8,0 com 47 impressões, e esta passada mexeu no `dateModified` dela sem querer, por tabela. É pequeno, e vai dito em vez de ficar calado.
+
+### O QUE ESTA PASSADA NÃO FEZ
+
+**Nenhuma URL nova** — seguem **12**, contadas no sitemap **servido** por `<loc>` nesta passada e não herdadas do cabeçalho. **Nenhum dos nove gestos humanos da lista ALTA da 34.5 foi tocado.** O `*.gov.br` foi **remedido e não herdado**: 18º veredito igual, `403` de política em 4 de 4 endereços (`www.gov.br` em três caminhos e `portalunico.siscomex.gov.br`), então o **item 3** do despacho de 10h4xZ — o NCM de `/para-lojas/` — segue aberto e nem podia fechar.
+
+**E as duas propostas da leitura de 16/12 sobre `/peso-maximo-patinete-eletrico/` seguem fechadas pela 12.1**, relidas no dado nesta passada: a página foi de **8,7 para 8,0**, logo **está subindo**, e a 12.1 diz com todas as letras *"se a posição melhorou em relação à semana passada, a página fica como está por mais uma semana"*. Quem abre isso é a leitura de 23/12.
+
+### LIÇÃO DE INSTRUMENTO
+
+`grep -c '<loc>'` conta **linha** e não ocorrência, e o `wp-sitemap` vem minificado: ele respondeu **"1"** para as 12 URLs, **sem erro**. Quem conta URL de sitemap usa `grep -o '<loc>' | wc -l`. É a família do instrumento que responde curto com cara de completo, que a 1.1 já registra no `git log` raso.
+
+### PRÓXIMO PASSO DESBLOQUEADO
+
+**O despacho NORMAL do grão do código**, aberto hoje em `dados/despachos.md` com as 7 páginas medidas e as duas saídas na mesa. Ele é da mesma família dos dois consertos de hoje, **não depende de gesto nenhum do Raphael**, e a medição já está pronta para quem escolher — falta a **escolha escrita** e, na opção (a), o mundo fabricado no `teste-datas-de-codigo.py`.
+
+---
+
 ## 2026-12-17 16h16Z–17h0xZ — **TERCEIRA EXECUÇÃO SEGUIDA COM BYTE DE TELA, E O QUE ESTA ENTREGA É UMA FORMA: A DATA DE `/para-lojas/` DEIXOU DE SAIR DO SELO DE UM BANCO INTEIRO E PASSOU A SAIR DA **FATIA** DE QUE AQUELA PÁGINA É FEITA — O DESPACHO DAS 14h0xZ FECHADO NUMA TERCEIRA SAÍDA, QUE NÃO ERA NENHUMA DAS DUAS QUE ELE OFERECIA**
 
 **BLOCO: o despacho NORMAL aberto às 14h0xZ deste mesmo dia**, inteiro numa passada só (18.2), pela 18.5 (verificação antes de construção). A ilha em foco é a rodametria (`foco.md`, 27/10, foco total e absoluto), e a reserva saiu às **16h16Z** como primeira ação, antes de qualquer arquivo de dado aberto.

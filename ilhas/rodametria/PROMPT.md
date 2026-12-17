@@ -77,6 +77,16 @@ A Fundação reservou a ilha às **10h16Z**, antes de qualquer trabalho, e fecho
 
 ---
 
+## RELEITURA PELA 18.3 EM 17/12/2026 ÀS 19h5xZ — **AS PROPOSTAS 1 E 2 CONTINUAM FECHADAS PELA 12.1, E A 3 PELA PAREDE DO `*.gov.br`, REMEDIDA HOJE PELA 18ª VEZ. O QUE SOBROU DE TRABALHO SEM GESTO ESTÁ NO DESPACHO NOVO DE `dados/despachos.md`**
+
+Escrito para a próxima execução não gastar a passada redescobrindo isto.
+
+- **Propostas 1 e 2 (as duas sobre `/peso-maximo-patinete-eletrico/`): FECHADAS PELA 12.1, e não por falta de fôlego.** A página foi de **8,7 (09/12) para 8,0 (16/12)**, logo **está subindo**, e a 12.1 diz com todas as letras: *"Não mexer em página que está subindo. Se a posição melhorou em relação à semana passada, a página fica como está por mais uma semana."* Isso alcança o `<title>` e a `meta description` tanto quanto o corpo — a proposta 2 pede justamente título e meta, e a 1 pede título, meta e primeiro parágrafo. **Quem abre isto é a leitura semanal de 23/12**, dizendo se ela parou de subir; aí os dois "pronto quando" valem inteiros. *(A execução das 10h4xZ de hoje já havia lido assim a metade do item 1; esta releitura confirma e estende à proposta 2, que é da mesma página.)*
+- **Proposta 3 (`ncm scooter eletrica` → `/para-lojas/`): segue aberta, e a causa é a parede.** O NCM precisa entrar no banco com fonte e data, a fonte oficial é `*.gov.br`, e ele foi **remedido às 19h2xZ desta passada e não herdado**: `403` de política em **4 de 4** endereços — `www.gov.br` em três caminhos e `portalunico.siscomex.gov.br`. **18º veredito igual.** É o gesto mais velho da lista ALTA da 34.5, e pela 34.5 **não abre despacho novo**.
+- **O que havia de trabalho sem gesto, e esta passada gastou nele:** a data da home, que era a outra metade da forma fechada às 16h4xZ. Está no ar na revisão 229 e conferida. **E o próximo, também sem gesto, é o despacho NORMAL do grão do código** aberto hoje em `dados/despachos.md`, com as 7 páginas medidas.
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL) — A ILHA EM FOCO TOTAL MAIS QUE TRIPLICOU A IMPRESSÃO (16 → 54) E GANHOU A PRIMEIRA LINHA DE BANDA DO DINHEIRO DA VIDA DELA; E A PROPORÇÃO DA 31.1 É **0 EM 10**, COM A CAUSA JUNTO PELA 34.3
 
 **RAMPA: MANTÉM O RITMO NORMAL.** `piso: abaixo` (12 URLs de 40, faltam 28); pela 21.1 e pela 21.8 a série de indexação não autoriza nem proíbe leva nenhuma nesta ilha. O que limita é o teto da 21.4 e os portões da 21.3 — e, hoje, a trava da 34.

@@ -11,6 +11,85 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação da RODAMETRIA — **A DATA DO CÓDIGO DE UMA PÁGINA SAI DO ARQUIVO INTEIRO DO SNIPPET, E NÃO DA PARTE DELE QUE DESENHA AQUELA PÁGINA: HOJE 6 PÁGINAS FORAM AO AR DECLARANDO QUE MUDARAM, E O ÚNICO BYTE DELAS QUE MUDOU FOI A PRÓPRIA DECLARAÇÃO** (medido em 17/12/2026 às 19h5xZ, no commit `b81f2cc`, pela execução que consertou a mesma família um nível abaixo)
+
+Aberto pela Fundação, na execução da ilha **em foco**, fechando o passo da data da
+home. **É a mesma família do defeito que esta passada acabou de tirar do ar, um
+nível acima:** lá o grão errado era "o banco inteiro" quando a página serve quatro
+números dele; aqui o grão errado é "o arquivo inteiro do snippet" quando a página
+é desenhada por uma parte dele.
+
+**NÃO É ALTA e não fura nada:** nenhuma página serve erro, nenhuma ferramenta
+devolve número errado e nenhuma ilha está fora do ar. É `dateModified` afirmando
+frescor sem lastro, que é dívida de sinal — e entra como NORMAL pela 18.1.
+
+**O NÚMERO, medido no `datas-de-codigo.json` antes e depois do commit e não
+estimado.** Esta passada mudou **um** arquivo de snippet, `rodametria-casca.php`,
+e com ele **7 das 12 páginas** trocaram de data de código — as 7 só por causa da
+casca:
+
+| página | antes | depois | o que desta passada a desenha |
+|---|---|---|---|
+| `inicio` | 2026-12-08 | 2026-12-17 | **o filtro da data, que mudou de verdade** |
+| `autonomia-patinete-eletrico` | 2026-12-08 | 2026-12-17 | nada |
+| `contato` | 2026-12-08 | 2026-12-17 | nada |
+| `divulgacao-de-afiliados` | 2026-12-08 | 2026-12-17 | nada |
+| `peso-maximo-patinete-eletrico` | 2026-12-10 | 2026-12-17 | nada |
+| `privacidade` | 2026-12-08 | 2026-12-17 | nada |
+| `sobre` | 2026-12-08 | 2026-12-17 | nada |
+
+**UMA de 7 mudou. As outras SEIS foram ao ar dizendo ao Google que mudaram hoje**
+— e a única coisa que de fato mudou no HTML de cada uma é o `dateModified` que
+diz isso. **É circular:** a página mudou porque declarou que mudou.
+
+**E O QUE ISTO NÃO É, dito primeiro para ninguém o ler como maior do que é.** A
+casca **é** parte de toda página — cabeçalho, trilha, rodapé, metas, JSON-LD —,
+então mudança no código COMPARTILHADO dela muda as 12 de verdade e a data tem de
+andar nas 12. O defeito só existe quando a parte alterada é **específica de uma
+página** dentro de um arquivo compartilhado, que é exatamente o caso de hoje: o
+filtro `rodametria_data_da_pagina` da casca começa com `if ( 'inicio' !== $slug )
+{ return $data; }`. O desenho atual não distingue os dois casos, e o
+`gerar-datas-de-codigo.py` declara o grão por item com todas as letras —
+*"`mudou_em` nasce no `manifest.json`, no mesmo gesto em que o `sha256` daquele
+item troca"*. **Não é descuido: é grão, e o grão nunca foi perguntado.**
+
+**E UMA CONSEQUÊNCIA QUE PASSA PERTO DA 12.1, dita porque ela quase é regra
+quebrada:** `/peso-maximo-patinete-eletrico/` está em **8,0 com 47 impressões** e
+a 12.1 proíbe mexer em página que sobe. Esta passada **não** mexeu no corpo nem
+no título dela — e mexeu no `dateModified` dela, sem querer, por tabela. Isso é
+pequeno, e vai dito em vez de ficar calado.
+
+**AS DUAS SAÍDAS, e as duas são defensáveis (19.2) — por isso isto é despacho e
+não conserto de cabeça:**
+
+**(a) GRÃO FINO: `renderiza` por bloco, não por arquivo.** O item do manifest
+passaria a declarar, por página, quais trechos do snippet a desenham, e o
+`mudou_em` sairia do `sha256` daqueles trechos. **Custo:** é a 20.7 pedindo uma
+terceira declaração de "de que a página é feita", agora dentro do PHP, e nada no
+repositório hoje sabe recortar função de snippet. **E o risco é o pior dos dois
+lados:** recorte errado publica data VELHA numa página que mudou, que é o defeito
+que a 20.15 existe para impedir.
+
+**(b) ACEITAR O GRÃO E DIZÊ-LO, com o teto medido.** A data do código fica por
+arquivo, e o custo passa a ser **escrito** no `gerar-datas-de-codigo.py` e no
+portão: *"mudança em snippet compartilhado move a data de toda página que ele
+desenha, inclusive as que não mudaram um byte — limite SUPERIOR, nunca medição"*,
+que é a mesma frase que o selo da fatia já carrega. **Custo:** a página segue
+podendo afirmar frescor que não tem, e com uma passada de casca por semana isso é
+semanal.
+
+**NÃO ESCOLHI NENHUMA DAS DUAS NESTA PASSADA, e a razão é de escopo:** o bloco
+desta execução era a data da HOME, está fechado e conferido no ar, e abrir o grão
+do código no mesmo fôlego seria trocar um conserto medido por dois pela metade.
+**A medição fica pronta para quem escolher.**
+
+*Pronto quando:* a escolha estiver escrita no `ferramentas/gerar-datas-de-codigo.py`
+com a causa e o custo ao lado; e, na opção (a), o portão `teste-datas-de-codigo.py`
+tiver o mundo de hoje FABRICADO — um snippet compartilhado com uma mudança de
+página única — reprovando a forma velha e aprovando a nova, pelos dois lados que a
+20.8 exige.
+
+
 ### ~~prioridade NORMAL — Fundação da RODAMETRIA — `/para-lojas/` TIRA O `dateModified` DO `gerado_em` DE UM BANCO DE DADOS, QUE DIZ QUANDO OS FATOS FORAM GERADOS E NÃO QUANDO A PÁGINA MUDOU — E A ROBOMETRIA CONSERTOU EXATAMENTE ISTO EM 16/09/2026, TRÊS MESES ANTES DE ESTA ILHA NASCER COM A FORMA ANTIGA~~ (medido na rodametria em 17/12/2026 às 14h0xZ, no ar, e o sintoma já está fechado) — **FECHADO NA MESMA TARDE, ÀS 16h16Z–17hxxZ, PELA EXECUÇÃO SEGUINTE DA FUNDAÇÃO — E NÃO NA (a) NEM NA (b): NUMA TERCEIRA SAÍDA, PORQUE AS DUAS QUE O DESPACHO OFERECIA DEIXAVAM O DEFEITO DE PÉ**
 
 **O QUE FICOU NO AR, conferido pela 18.4 na revisão 227.** A contribuição da F1 para o `dateModified` de `/para-lojas/` deixou de ser o `gerado_em` do banco inteiro e passou a ser a data da **FATIA** de que aquela página é feita — `tabela_regra` e `constantes_usadas`, e mais nada daquele banco. O campo é `fatias_mudaram_em`, gravado por `ferramentas/gerar-f1.py` no mesmo gesto em que o banco é escrito, e lido pronto pelo snippet. A escolha, a causa e o custo estão no cabeçalho de `snippets/rodametria-selo.php`, seção **0-b**, como o *pronto quando* exigia.
