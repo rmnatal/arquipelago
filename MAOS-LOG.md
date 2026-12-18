@@ -14394,3 +14394,81 @@ fila executado, nenhum banco de dados tocado, nenhum link de afiliado gerado, na
 `publicar: true`, Sync não acionado (e o despacho gravado diz justamente para NÃO religar ainda), site não
 verificado, nenhuma conta criada. Nenhum contato pessoal de terceiros foi escrito — a instrução não trouxe
 nenhum. O `camada-do-site/` gravado é o que o visitante já recebe publicamente; não há dado privado nele.
+
+---
+
+# DISPARO DE 18/12/2026, 16h07 BRT (19h07 UTC) — clubedomosaico: a resposta que destravou o religamento do Sync
+
+**Assunto conferido ANTES do `git fetch`:** ilha **clubedomosaico** do Arquipélago, pedido pela Sentinela a
+partir de medição feita dentro do wp-admin daquela ilha. É do Arquipélago — executado.
+
+**Duas edições, as duas em arquivo que a instrução nomeou, byte a byte como vieram:**
+
+1. `ilhas/clubedomosaico/camada-do-site/rotas-fora-do-repositorio.md` — substituído TUDO a partir da linha
+   que começava com `**POR QUE ISTO IMPORTA, e é a pergunta que decide se religar o Sync é seguro.**` até o
+   fim do arquivo (a última linha era a que começava com `**O jeito de responder sem risco`). Da linha 1 até
+   a tabela das quatro rotas, intacto.
+2. `ilhas/clubedomosaico/PROMPT.md` — inserido o bloco `> **ATUALIZADO ÀS 17h3xZ ...**` imediatamente depois
+   da linha de título `## DESPACHO DA SENTINELA — 2026-12-18 (ALTA)`, antes do parágrafo
+   `**O que foi medido em 18/12/2026`.
+
+**`git status --porcelain` (antes do commit do trabalho):**
+
+```
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/clubedomosaico/camada-do-site/rotas-fora-do-repositorio.md
+```
+
+**`git diff --stat` (antes do commit do trabalho):**
+
+```
+ ilhas/clubedomosaico/PROMPT.md                     |  2 ++
+ .../camada-do-site/rotas-fora-do-repositorio.md    | 39 ++++++++++++++++++++--
+ 2 files changed, 38 insertions(+), 3 deletions(-)
+```
+
+**HASH QUE FOI AO `main`:**
+
+```
+b30e8553c5a51dcd718860058270c398adc0b327
+c630c7f..b30e855  HEAD -> main   (push aceito de primeira, sem rebase, sem force)
+confirmado por: git fetch origin main && git log -1 origin/main
+```
+
+**CONTAGEM DO QUE MUDOU — conferida RELENDO os arquivos depois de gravar, não pelo que eu achava ter escrito:**
+
+```
+git show --numstat b30e855:
+  ilhas/clubedomosaico/PROMPT.md                                  ->  +2  -0
+  ilhas/clubedomosaico/camada-do-site/rotas-fora-do-repositorio.md ->  +36 -3
+  total                                                           ->  38 insercoes, 3 delecoes, 2 arquivos
+
+rotas-fora-do-repositorio.md: linhas / bytes depois       ->  58 / 5338   (eram 25 linhas)
+  substituicao comecou na linha                           ->  21 (ancora unica no arquivo: 1 ocorrencia)
+  novo subtitulo "## O QUE AINDA FALTA..."                ->  linha 44
+  tabelas do trecho novo                                  ->  3 (os 2 snippets separados; os 9 identicos; os 3 que faltam)
+  ocorrencia restante de "O jeito de responder sem risco" ->  0 (trecho antigo removido por inteiro)
+  ocorrencia restante de "ISTO NAO FOI RESOLVIDO EM 18/12"->  0
+
+PROMPT.md: linhas / bytes depois                          ->  3764 / 428367   (eram 3762; +2 = linha em
+                                                               branco + o paragrafo do blockquote)
+  bloco inserido, 1a linha                                ->  226: "> **ATUALIZADO AS 17h3xZ DO MESMO D..."
+  titulo do despacho (ancora, 1 ocorrencia so)            ->  224
+  paragrafo "**O que foi medido em 18/12/2026"            ->  228 (logo abaixo, intacto)
+
+git status --porcelain depois do commit do trabalho       ->  (vazio, arvore limpa)
+```
+
+2 edições pedidas, 2 aplicadas; nenhum outro arquivo tocado além deste `MAOS-LOG.md`, que é a exceção
+obrigatória do passo 6. Nada foi reformatado, "melhorado" ou corrigido: o texto gravado é o da instrução,
+caractere por caractere, inclusive os `14h0xZ`/`17h3xZ` como vieram escritos.
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** As duas âncoras existiam e eram únicas, o commit saiu, o push foi
+aceito de primeira e `origin/main` confirma o hash `b30e855`. Não há mensagem de erro a transcrever.
+
+**NADA ALÉM DISTO.** `ARQUIPELAGO.md` não foi aberto para decidir nada — a decisão veio pronta no disparo.
+Nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum bloco de
+fila executado, nenhum banco de dados tocado, nenhum link de afiliado gerado, nada publicado, nenhum
+`publicar: true`, **Sync não acionado** (o despacho gravado diz que PODE religar; acionar não é trabalho das
+mãos), site não verificado, nenhuma conta criada. Nenhum contato pessoal de terceiros, senha ou token foi
+escrito — a instrução não trouxe nenhum, e os hashes gravados são de código, não de segredo.
