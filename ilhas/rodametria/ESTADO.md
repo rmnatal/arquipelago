@@ -450,7 +450,13 @@ ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECH
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-18T19:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes.
+executando_desde: 2026-12-18T19:31Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T19:31Z, porque o bloco passou de 40 minutos:
+                         # o portao de ar desta ilha sozinho leva mais de 20 minutos (1.232 afirmacoes, 15
+                         # caminhos lidos tambem no host alternativo) e a bancada roda depois dele. Renovar e
+                         # uma linha, e e o que faz a proxima execucao nao precisar do git para saber que ha
+                         # bloco vivo. Hora do `date -u` na mesma linha de comando que a grava.
+                         # O comentario da reserva original segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-18T19:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes.
                          # Ilha em FOCO pela 1.2 (`foco.md` nomeia a rodametria), achada com `executando_desde: null`
                          # — e com null a 1.1 diz que nao ha bloco da Fundacao vivo, entao nao houve reserva vencida
                          # para o git desempatar. Hora do `date -u` na mesma linha de comando que a grava.
