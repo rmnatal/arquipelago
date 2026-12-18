@@ -2340,6 +2340,23 @@
      }
     },
     "por_que_ha_um_link_POR_SUPERFICIE": "A secao 7 manda o `sub_id_2` nomear a FERRAMENTA de origem, e ate 18/12/2026 este piso tinha UM link servido por ate TRES telas — a home (F1), a F3 e a propria pagina de produto —, com a casa do `sub_id_2` vazia no `utm_content` do 301. Um rotulo so nao separaria as tres: sao links diferentes. A medicao esta em `regras/superficies.py`."
+   },
+   "vereditos_perdidos_na_recoleta": {
+    "em": "2026-12-17",
+    "quantos": 1,
+    "anuncios": [
+     {
+      "item_id": 58259744161,
+      "shop_id": 1737092100,
+      "titulo": "Bicicleta elétrica dobrável para adultos NUDA, pedal tripulado, compras ao ar livre, viagem",
+      "vida_lida_em": "2026-12-09",
+      "vida_veredito": "vivo",
+      "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+      "saiu_na_recoleta_de": "2026-12-17"
+     }
+    ],
+    "o_que_isto_afirma": "Anuncios que tinham veredito de teste de vida (25.4) no bloco ANTERIOR e que esta recoleta nao devolveu: a chave deixou de os trazer, entao nao havia registro novo para o veredito atravessar. O veredito NAO foi carregado de proposito — anuncio fora do catalogo da chave nao e servido por pagina nenhuma. Isto conta a leitura PAGA que se perdeu, para a fila de `aplicar-vida-de-anuncio.py --pendentes` nao crescer em silencio.",
+    "semeado_por": "ARQUEOLOGIA, nunca digitado: diferenca entre o banco de 255e683 (11/12/2026, 39 vereditos) e o de 658b0d6 (17/12/2026, 36), contada registro a registro por `item_id`. O campo nasceu em 18/12/2026, depois da recoleta que ele mede; da proxima em diante quem o escreve e `coletar-por-consulta.py`."
    }
   },
   {
@@ -4316,7 +4333,14 @@
    "anuncios_que_voltaram": [
     "VOLTOU EM 2026-12-10 — item 23598774355 da loja 1329464417 — Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré — R$ 15000,00, preco de 2026-12-10, encurtado https://s.shopee.com.br/9V3hY6l9Du, loja \"GTRBSHOP\" — APOSENTADO EM 2026-11-16 PELA CAUSA (produto-nao-existe): a ficha abre e a Shopee serve \"O produto nao existe\" no corpo, sem h1, sem botao de compra e com 1.748 bytes de corpo. NAO e `Esgotado`, que e o outro desfecho da 25.4: aqui o anuncio sumiu da loja. O `<title>` voltou o generico \"Shopee Brasil | Ofertas incriveis...\", que pela 25.4 nao serve de teste, e o veredito e do CORPO. Oferta que nao existe sai da vitrine inteira, porque o `ate: R$ 15.000,00` da faixa de preco desta pagina SAIA DESTE ANUNCIO e publicava um preco que ninguem pode pagar || ULTIMA MEDICAO: leitura semanal de 09/12/2026 as 19h4xZ, no Chrome do Raphael pela url_produto crua https://shopee.com.br/product/1329464417/23598774355 e NUNCA pelo link de afiliado (25.4): corpo renderizado de 2.871 caracteres contra os 1.748 de \"O produto nao existe\" de 16/11, 1,8 mil favoritos, API de ficha em HTTP 200 com item_status normal, ZERO ocorrencia de \"O produto nao existe\", h1 e botao de compra presentes, ZERO CAPTCHA. Preco na tela R$ 14.100,00 no Pix com cupom, de R$ 15.000,00, e a API devolve price 1500000000 = R$ 15.000,00, que bate com a prosa da quarentena. RESSALVA QUE A DECISAO PRECISA TER: a ficha declara 0 Vendidos, e vivo nao e o mesmo que vendendo (25.10). E EM 10/12/2026 a Fundacao releu o par (itemId, shopId) na Open API de afiliados: o catalogo devolve o anuncio, com preco de R$ 15.000,00, e a chave `moto eletrica adulto` tambem o devolve na janela de tres paginas. Medicao inteira em dados/consertos.md, linha de 2026-12-09",
     "VOLTOU EM 2026-12-10 — item 58215666648 da loja 1136378529 — Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elétrica Adulto Bateria Litio Painel Led - SEM CNH — R$ 8500,00, preco de 2026-12-10, encurtado https://s.shopee.com.br/9zzy99fwaW, loja \"RWX BIKES LTDA.\" — APOSENTADO EM 2026-11-18 PELA CAUSA (esgotado): a Shopee serve a palavra Esgotado colada ao titulo da ficha: o anuncio existe, abre e responde 200, e nao vende (25.4) || ULTIMA MEDICAO: leitura semanal de 09/12/2026 as 19h4xZ, no Chrome do Raphael pela url_produto crua https://shopee.com.br/product/1136378529/58215666648 e NUNCA pelo link de afiliado (25.4): ficha renderizada inteira com 7.057 caracteres de corpo e 836 favoritos, API de ficha em HTTP 200 com item_status normal, ZERO ocorrencia de \"Esgotado\" no corpo (que era a causa de 18/11), zero \"O produto nao existe\", zero \"Nao Listado\", zero \"ferias\", botao de compra PRESENTE, ZERO CAPTCHA. Preco na tela em faixa de R$ 7.900,00 a R$ 8.500,00 e a API devolve price 850000000 = R$ 8.500,00, exatamente o preco gravado na prosa da quarentena. E EM 10/12/2026 a Fundacao mediu as DUAS metades que a prosa da quarentena nao separava: o par (itemId, shopId) na Open API de afiliados DEVOLVE o anuncio, com preco de R$ 8.500,00 — logo ele esta vivo e no catalogo de afiliado —, e a CHAVE desta pagina NAO o devolve: `moto eletrica adulto` foi lida em quatro paginas ate o fim do catalogo (65 ofertas) e ele nao esta em nenhuma, e `moto eletrica`, `moto eletrica sem cnh`, `moto eletrica adulto 1000w` e `scooter moto eletrica adulto` tambem nao o devolvem. Ficha viva e catalogo de chave sao dois fatos diferentes. Medicao inteira em dados/consertos.md, linha de 2026-12-09"
-   ]
+   ],
+   "vereditos_perdidos_na_recoleta": {
+    "em": "2026-12-17",
+    "quantos": 0,
+    "anuncios": [],
+    "o_que_isto_afirma": "Anuncios que tinham veredito de teste de vida (25.4) no bloco ANTERIOR e que esta recoleta nao devolveu: a chave deixou de os trazer, entao nao havia registro novo para o veredito atravessar. O veredito NAO foi carregado de proposito — anuncio fora do catalogo da chave nao e servido por pagina nenhuma. Isto conta a leitura PAGA que se perdeu, para a fila de `aplicar-vida-de-anuncio.py --pendentes` nao crescer em silencio.",
+    "semeado_por": "ARQUEOLOGIA, nunca digitado: diferenca entre o banco de 255e683 (11/12/2026, 39 vereditos) e o de 658b0d6 (17/12/2026, 36), contada registro a registro por `item_id`. O campo nasceu em 18/12/2026, depois da recoleta que ele mede; da proxima em diante quem o escreve e `coletar-por-consulta.py`."
+   }
   },
   {
    "id": "patinete-eletrico",
@@ -6773,6 +6797,32 @@
      "preco_no_catalogo": null,
      "o_que_isto_afirma": "A chave NAO devolveu este anuncio nesta coleta. Isso e sobre o catalogo DESTA CHAVE, nao sobre a vida do anuncio: a rota por item id pode ache-lo fora da janela da chave."
     }
+   },
+   "vereditos_perdidos_na_recoleta": {
+    "em": "2026-12-17",
+    "quantos": 2,
+    "anuncios": [
+     {
+      "item_id": 22994639601,
+      "shop_id": 1223506816,
+      "titulo": "Patinete Elétrico Adulto Dobrável 550W Até 150Kg 40KM Autonomia 40KM/H Scooter Portátil Reforçado",
+      "vida_lida_em": "2026-12-09",
+      "vida_veredito": "vivo",
+      "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+      "saiu_na_recoleta_de": "2026-12-17"
+     },
+     {
+      "item_id": 40580407306,
+      "shop_id": 1430676030,
+      "titulo": "Patinete Elétrico 800W Pico 1000W 40km/h Bateria 36V 15Ah Pneu 10” Off-Road LCD Scooter Dobrável Adulto",
+      "vida_lida_em": "2026-12-11",
+      "vida_veredito": "vivo",
+      "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+      "saiu_na_recoleta_de": "2026-12-17"
+     }
+    ],
+    "o_que_isto_afirma": "Anuncios que tinham veredito de teste de vida (25.4) no bloco ANTERIOR e que esta recoleta nao devolveu: a chave deixou de os trazer, entao nao havia registro novo para o veredito atravessar. O veredito NAO foi carregado de proposito — anuncio fora do catalogo da chave nao e servido por pagina nenhuma. Isto conta a leitura PAGA que se perdeu, para a fila de `aplicar-vida-de-anuncio.py --pendentes` nao crescer em silencio.",
+    "semeado_por": "ARQUEOLOGIA, nunca digitado: diferenca entre o banco de 255e683 (11/12/2026, 39 vereditos) e o de 658b0d6 (17/12/2026, 36), contada registro a registro por `item_id`. O campo nasceu em 18/12/2026, depois da recoleta que ele mede; da proxima em diante quem o escreve e `coletar-por-consulta.py`."
    }
   }
  ]

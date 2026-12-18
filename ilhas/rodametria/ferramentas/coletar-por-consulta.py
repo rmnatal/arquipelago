@@ -700,8 +700,93 @@ def atravessar_a_coleta(novo_bloco, bloco_antigo):
                       % (item_id, m.group('em'), m.group('causa'),
                          m.group('aposentado_em'), item_id, m.group('loja')))
 
+    # O QUE A RECOLETA APAGOU SEM PODER CARREGAR — e esta e a metade que faltava
+    # ao `vida_atravessa` acima (18/12/2026, item 1 ALTA do despacho da ronda de
+    # 18/12).
+    #
+    # O DEFEITO MEDIDO, nos commits e nao suposto: a recoleta de 17/12 (`658b0d6`)
+    # fechou com **36** vereditos de teste de vida onde a de 11/12 (`255e683`)
+    # tinha **39**. Tres sumiram e nenhum entrou. E a causa NAO e a que o
+    # despacho supos — `vida_atravessa` preserva por `item_id` desde 10/12 e
+    # preservou: os tres `22994639601`, `40580407306` e `58259744161` nao estavam
+    # no bloco novo PARA receber nada. A chave deixou de os devolver (15 saidas e
+    # 15 entradas na `patinete-eletrico`, 6 e 6 na `bicicleta-eletrica`), e com o
+    # anuncio foi embora o veredito que a janela mais cara desta ilha pagou — a
+    # ronda, no navegador do Raphael, pela 25.4.
+    #
+    # POR QUE ISTO NAO SE CONSERTA CARREGANDO O VEREDITO: anuncio que a chave nao
+    # devolve nao e servido por pagina nenhuma, entao guardar o veredito dele na
+    # vitrine seria publicar vida de quem saiu do catalogo. O que se conserta e o
+    # SILENCIO: a perda nao aparecia em numero nenhum. `--pendentes` conta a FILA
+    # (`FALTAM 50 de 86`), e fila que cresce porque o banco cresceu e fila que
+    # cresce porque um veredito foi apagado sao a mesma linha — a 20.8 em uma
+    # frase, por omissao.
+    #
+    # ENTAO O CAMPO DIZ TRES COISAS, e cada uma tem leitor: `em` (de que recoleta
+    # esta conta e), `quantos` (o numero que `--pendentes` imprime) e a LISTA com
+    # `item_id`, veredito, data e titulo — porque numero diz quantos e nunca
+    # quem, e e a mesma licao do `ofertas_aposentadas_nesta_coleta` de 10/12.
+    #
+    # E ELE SO NASCE QUANDO HOUVE BLOCO ANTIGO COM ANUNCIO: sem isso nao houve o
+    # que perder, e `quantos: 0` afirmaria "medido e nada se perdeu" onde nao
+    # houve medicao. Ausencia do campo e NAO SABIDO; `quantos: 0` e medicao.
+    # Mesma regra do `quarentena_no_catalogo` oito linhas acima.
+    perdidos = vereditos_que_sumiram(bloco_antigo, novo_bloco)
+    if (bloco_antigo or {}).get('anuncios'):
+        novo_bloco['vereditos_perdidos_na_recoleta'] = {
+            'em': HOJE,
+            'quantos': len(perdidos),
+            'anuncios': perdidos,
+            'o_que_isto_afirma': (
+                'Anuncios que tinham veredito de teste de vida (25.4) no bloco ANTERIOR e '
+                'que esta recoleta nao devolveu: a chave deixou de os trazer, entao nao '
+                'havia registro novo para o veredito atravessar. O veredito NAO foi '
+                'carregado de proposito — anuncio fora do catalogo da chave nao e servido '
+                'por pagina nenhuma. Isto conta a leitura PAGA que se perdeu, para a fila '
+                'de `aplicar-vida-de-anuncio.py --pendentes` nao crescer em silencio.'),
+        }
+    for a in perdidos:
+        print('  VEREDITO PERDIDO NA RECOLETA: o item %s tinha %r lido em %s e esta chave NAO '
+              'o devolveu nesta coleta — a leitura sai do banco com ele. (%s)'
+              % (a.get('item_id'), a.get('vida_veredito'), a.get('vida_lida_em'),
+                 (a.get('titulo') or '')[:60]))
+    if perdidos:
+        print('  TOTAL DE VEREDITOS PERDIDOS NESTA RECOLETA: %d. Eles voltam para a fila do '
+              'teste de vida se a chave devolver o anuncio de novo, e a leitura tera de ser '
+              'refeita no navegador (25.4).' % len(perdidos))
+
     recontar_resumo(novo_bloco)
     return len(fora)
+
+
+def vereditos_que_sumiram(bloco_antigo, novo_bloco):
+    """Quem tinha veredito de vida no bloco ANTIGO e nao esta no bloco NOVO.
+
+    Roda DEPOIS da quarentena, de proposito: anuncio que a loja devolveu e a
+    quarentena recusou tambem perde o veredito, e pela mesma consequencia — ele
+    sai dos `anuncios` e nenhuma pagina o serve. As duas portas de saida contam
+    na mesma conta, porque o que a conta mede e leitura paga que o banco perdeu,
+    nao o motivo pelo qual ela se perdeu. O motivo de cada uma esta nas outras
+    linhas que esta funcao nao duplica (`QUARENTENA` acima diz quem ela recusou).
+    """
+    agora = {int(a.get('item_id') or 0) for a in novo_bloco.get('anuncios') or []}
+    perdidos = []
+    for a in (bloco_antigo or {}).get('anuncios') or []:
+        if not a.get('vida_lida_em'):
+            continue
+        if int(a.get('item_id') or 0) in agora:
+            continue
+        perdidos.append({
+            'item_id': a.get('item_id'),
+            'shop_id': a.get('shop_id'),
+            'titulo': a.get('titulo'),
+            'vida_lida_em': a.get('vida_lida_em'),
+            'vida_veredito': a.get('vida_veredito'),
+            'vida_lida_por': a.get('vida_lida_por'),
+            'saiu_na_recoleta_de': HOJE,
+        })
+    perdidos.sort(key=lambda x: int(x.get('item_id') or 0))
+    return perdidos
 
 
 # ---------------------------------------------------------------------------

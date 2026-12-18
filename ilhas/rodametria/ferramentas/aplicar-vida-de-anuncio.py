@@ -570,6 +570,81 @@ def contar(banco, vitrine=None):
             'denominador': denominador}
 
 
+# ---------------------------------------------------------------------------
+# AS DUAS CONTAS DE IDADE E A CONTA DA PERDA — itens 1(d) e 2 do despacho da
+# ronda de 18/12/2026
+# ---------------------------------------------------------------------------
+# O QUE ELAS RESPONDEM, e a pergunta e da propria ronda: *"hoje a ronda nao
+# consegue dizer, sem recontar a mao, quantos dos 36 vereditos respondem ao banco
+# de hoje"*. A fila ja ordena por idade e ja diz quem nunca foi lido; o que
+# faltava era a conta do ESTOQUE — a leitura mais velha que ainda conta como
+# veredito, e quantos vereditos sao mais velhos que a coleta do proprio anuncio.
+#
+# POR QUE A SEGUNDA CONTA E CONTRA O `coletado_em` DO ANUNCIO e nao contra o
+# `colhido_em` do bloco: o anuncio carrega a propria data de coleta, e e ela que
+# diz se a leitura da ficha respondeu AO PRECO que o banco publica hoje. Quando o
+# anuncio nao tem `coletado_em`, a conta cai para o `colhido_em` do bloco; quando
+# nenhum dos dois existe, o anuncio entra em `nao_sabido` e NUNCA na conta dos
+# velhos — ausencia de data nao e prova de atraso.
+#
+# E A TERCEIRA CONTA — quantos vereditos a ultima recoleta apagou — NAO e
+# derivada aqui: ela e LIDA do campo que `coletar-por-consulta.py` grava
+# (`vereditos_perdidos_na_recoleta`), porque quem mede a perda e quem recoleta, e
+# derivar aqui seria a segunda verdade sobre o mesmo fato. Bloco sem o campo sai
+# NOMEADO como NAO SABIDO: ausencia e banco de antes de 18/12/2026, nunca zero.
+def idade_dos_vereditos(banco):
+    """A idade do ESTOQUE de vereditos: o mais velho, e quantos ja nao respondem
+    ao banco. So conta anuncio que a pagina publica (`serve`) e veredito que
+    conta como teste (fora do CAPTCHA), que e o mesmo recorte de `com_veredito`.
+    """
+    lidos, velhos, nao_sabido = [], [], []
+    for consulta in banco.get('consultas') or []:
+        for a in consulta.get('anuncios') or []:
+            if not a.get('serve') or not a.get('vida_lida_em'):
+                continue
+            if a.get('vida_veredito') in NAO_E_TESTADO:
+                continue
+            linha = {'item_id': a.get('item_id'), 'consulta': consulta.get('id'),
+                     'vida_lida_em': a.get('vida_lida_em'),
+                     'vida_veredito': a.get('vida_veredito'),
+                     'coletado_em': a.get('coletado_em') or consulta.get('colhido_em')}
+            lidos.append(linha)
+            if not linha['coletado_em']:
+                nao_sabido.append(linha)
+            elif linha['vida_lida_em'] < linha['coletado_em']:
+                velhos.append(linha)
+    lidos.sort(key=lambda i: (i['vida_lida_em'], str(i['item_id'])))
+    velhos.sort(key=lambda i: (i['vida_lida_em'], str(i['item_id'])))
+    return {'quantos': len(lidos), 'mais_velho': lidos[0] if lidos else None,
+            'velhos': velhos, 'nao_sabido': nao_sabido}
+
+
+def perdas_da_ultima_recoleta(banco):
+    """Quantos vereditos a ultima recoleta apagou — LIDO do banco, nunca derivado.
+
+    `quantos` sai `None` quando nenhum bloco traz o campo: isso e NAO SABIDO (o
+    banco e anterior a 18/12/2026), e nunca zero.
+    """
+    total, anuncios, datas, sem_campo = 0, [], set(), []
+    medidos = 0
+    for consulta in banco.get('consultas') or []:
+        campo = consulta.get('vereditos_perdidos_na_recoleta')
+        if not isinstance(campo, dict):
+            sem_campo.append(consulta.get('id'))
+            continue
+        medidos += 1
+        total += int(campo.get('quantos') or 0)
+        if campo.get('em'):
+            datas.add(campo['em'])
+        for a in campo.get('anuncios') or []:
+            linha = dict(a)
+            linha['consulta'] = consulta.get('id')
+            anuncios.append(linha)
+    anuncios.sort(key=lambda i: str(i.get('item_id')))
+    return {'quantos': total if medidos else None, 'blocos_medidos': medidos,
+            'em': sorted(datas), 'anuncios': anuncios, 'sem_campo': sem_campo}
+
+
 def achar(banco, consulta_id, item_id):
     for consulta in banco.get('consultas') or []:
         if consulta.get('id') != consulta_id:
@@ -615,6 +690,40 @@ def imprimir_pendentes(banco, limite):
     faltam = c['denominador'] - c['com_veredito']
     print('  FALTAM %d de %d que a TELA OFERECE sem veredito de vida — e isto e DIVIDA NOMEADA, '
           'nunca `vivo` por omissao.' % (faltam, c['denominador']))
+    # AO LADO DA DIVIDA, AS TRES CONTAS QUE FALTAVAM (itens 1(d) e 2 do despacho
+    # da ronda de 18/12/2026). A divida sozinha nao distingue fila que cresceu
+    # porque o banco cresceu de fila que cresceu porque um veredito foi APAGADO —
+    # e foi exatamente isso que aconteceu na recoleta de 17/12, calado.
+    perdas = perdas_da_ultima_recoleta(banco)
+    if perdas['quantos'] is None:
+        print('  VEREDITOS APAGADOS PELA ULTIMA RECOLETA: NAO SABIDO — nenhum bloco deste banco '
+              'traz `vereditos_perdidos_na_recoleta` (banco anterior a 18/12/2026). Ausencia '
+              'aqui nunca e zero.')
+    else:
+        print('  VEREDITOS APAGADOS PELA ULTIMA RECOLETA (%s): %d — leitura de ficha ja paga que '
+              'saiu do banco com o anuncio que a chave deixou de devolver.%s'
+              % (', '.join(perdas['em']) or 'data nao declarada', perdas['quantos'],
+                 '' if not perdas['sem_campo'] else
+                 '  [%d bloco(s) sem o campo, NAO SABIDO: %s]'
+                 % (len(perdas['sem_campo']), ', '.join(str(b) for b in perdas['sem_campo']))))
+        for a in perdas['anuncios']:
+            print('    . %-13s %-18s %s lido em %s — %s'
+                  % (a.get('item_id'), a.get('consulta'), a.get('vida_veredito'),
+                     a.get('vida_lida_em'), (a.get('titulo') or '')[:48]))
+    idade = idade_dos_vereditos(banco)
+    if not idade['mais_velho']:
+        print('  IDADE DO ESTOQUE DE VEREDITOS: nao ha veredito gravado neste banco.')
+    else:
+        v = idade['mais_velho']
+        print('  A LEITURA MAIS VELHA QUE AINDA CONTA COMO VEREDITO: %s (item %s, %s, %s).'
+              % (v['vida_lida_em'], v['item_id'], v['consulta'], v['vida_veredito']))
+        print('  MAIS VELHOS QUE A COLETA DO PROPRIO ANUNCIO: %d de %d veredito(s) — leitura de '
+              'ficha anterior ao preco que o banco publica hoje nao responde pelo banco de '
+              'hoje.%s'
+              % (len(idade['velhos']), idade['quantos'],
+                 '' if not idade['nao_sabido'] else
+                 '  [%d sem data de coleta, NAO SABIDO: nunca contados como velhos]'
+                 % len(idade['nao_sabido'])))
     print('')
     print('  A ORDEM DA 25.4: quem nunca foi lido (ou saiu sem veredito) primeiro, com os que a')
     print('  vitrine mais recomenda na frente; depois os ja lidos, do mais velho para o mais novo.')
