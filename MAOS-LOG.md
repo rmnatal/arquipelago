@@ -14306,3 +14306,91 @@ aceito de primeira e `origin/main` confirma o hash. Não há mensagem de erro a 
 mandou substituir, nenhum bloco de fila executado, nenhum banco de dados tocado, nenhum link de afiliado
 gerado, nada publicado, nenhum `publicar: true`, Sync não acionado, site não verificado, nenhuma conta criada.
 Nenhum contato pessoal de terceiros foi escrito — a instrução não trouxe nenhum.
+
+---
+
+## DISPARO DE 2026-12-18, 14h07 BRT (17h07 UTC) — clubedomosaico: cópia de segurança da camada `cdml-` do site + despacho ALTA no `PROMPT.md` da ilha
+
+**Assunto conferido ANTES do `git fetch`:** ilha **clubedomosaico** do Arquipélago — é do Arquipélago, instrução executada. Pedido pela Sentinela a partir de medição no ar de 18/12/2026.
+
+**O que a instrução mandou:** cinco arquivos NOVOS em `ilhas/clubedomosaico/camada-do-site/` e UMA inserção em `ilhas/clubedomosaico/PROMPT.md`, imediatamente antes da primeira linha que começa com `## DESPACHO`. Commit único.
+
+`git status --porcelain` (com tudo já no índice, antes do commit):
+
+```
+M  ilhas/clubedomosaico/PROMPT.md
+A  ilhas/clubedomosaico/camada-do-site/LEIA-ME.md
+A  ilhas/clubedomosaico/camada-do-site/camada-cdml.css
+A  ilhas/clubedomosaico/camada-do-site/camada-cdml.js
+A  ilhas/clubedomosaico/camada-do-site/header-no-ar.html
+A  ilhas/clubedomosaico/camada-do-site/rotas-fora-do-repositorio.md
+```
+
+`git diff --stat`:
+
+```
+ ilhas/clubedomosaico/PROMPT.md                     | 17 ++++++++++++++
+ ilhas/clubedomosaico/camada-do-site/LEIA-ME.md     | 24 ++++++++++++++++++++
+ .../clubedomosaico/camada-do-site/camada-cdml.css  |  2 ++
+ ilhas/clubedomosaico/camada-do-site/camada-cdml.js | 26 ++++++++++++++++++++++
+ .../camada-do-site/header-no-ar.html               | 23 +++++++++++++++++++
+ .../camada-do-site/rotas-fora-do-repositorio.md    | 25 +++++++++++++++++++++
+ 6 files changed, 117 insertions(+)
+```
+
+**117 inserções, ZERO remoções.** Nada foi apagado em lugar nenhum.
+
+**Hash do commit que foi ao `main`:**
+
+```
+e9dcf0c90788949d76c4fbec3be4b853e561c40b
+```
+
+`git push origin HEAD:main` aceito de primeira (`c68ae76..e9dcf0c  HEAD -> main`), sem rebase e sem force.
+Confirmado com `git fetch origin main && git log -1 origin/main`:
+
+```
+e9dcf0c90788949d76c4fbec3be4b853e561c40b clubedomosaico: backup da camada cdml- do site (que nao existia no repositorio) + despacho ALTA antes de religar o Sync
+```
+
+**CONTAGEM DO QUE MUDOU — conferida RELENDO cada arquivo DEPOIS de gravar, não pelo que eu achei que escrevi:**
+
+```
+arquivo                                              linhas   bytes   sha256 (16 primeiros)
+ilhas/clubedomosaico/camada-do-site/LEIA-ME.md           24    3702   2f51b6c8ae374d7f
+ilhas/clubedomosaico/camada-do-site/header-no-ar.html    23    3902   245dd1a2bce5ff3d
+ilhas/clubedomosaico/camada-do-site/camada-cdml.css       2    7060   6cb6148719b1fffa
+ilhas/clubedomosaico/camada-do-site/camada-cdml.js       26    2230   2d7b43b290bff92d
+.../camada-do-site/rotas-fora-do-repositorio.md          25    2429   9b59cf8ed546851e
+ilhas/clubedomosaico/PROMPT.md                         3762       -   b84eee234e841bfa
+```
+
+```
+seletores .cdml- unicos no camada-cdml.css        ->  52    (bate com os 52 que a instrucao declara)
+ocorrencias de "cdml-" no header-no-ar.html       ->  10    (so o <header>; as outras ~220 do ar vivem
+                                                             no conteudo das paginas, que esta copia NAO cobre)
+linhas com TAB no header-no-ar.html               ->  14    (indentacao do bloco WordPress, preservada)
+escape \u0300-\u036f gravado literal no .js       ->  linha 7, como a NOTA da instrucao mandou de proposito
+PROMPT.md: linhas antes / depois                  ->  3745 / 3762   (+17, exatamente o bloco inserido)
+PROMPT.md: cabecalhos "^## DESPACHO"              ->  28    (eram 27; o novo e o 1o, na linha 224)
+1o despacho do arquivo agora                      ->  linha 224: "## DESPACHO DA SENTINELA — 2026-12-18 (ALTA)"
+2o despacho (o que era o 1o, intacto)             ->  linha 241: "## DESPACHO DA SENTINELA — 2026-12-16"
+git status --porcelain depois do commit           ->  (vazio, arvore limpa)
+```
+
+5 arquivos novos pedidos, 5 criados; 1 inserção pedida, 1 aplicada; nenhum outro arquivo tocado além deste
+`MAOS-LOG.md`, que é a exceção obrigatória do passo 6. **A única coisa escrita que não veio soletrada na
+instrução é uma linha EM BRANCO** entre o fim do bloco novo do `PROMPT.md` e a linha
+`## DESPACHO DA SENTINELA — 2026-12-16`: é a convenção que o arquivo já segue entre todos os despachos, e sem
+ela o último parágrafo do bloco novo colaria no título seguinte. É separador, não conteúdo — nenhum caractere
+de texto foi acrescentado, removido ou reformatado em nada do que a instrução ditou.
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** A âncora `^## DESPACHO` existia, foi encontrada na linha 224, o commit
+saiu, o push foi aceito de primeira e `origin/main` confirma o hash. Não há mensagem de erro a transcrever.
+
+**NADA ALÉM DISTO.** `ARQUIPELAGO.md` não foi aberto para decidir nada — a decisão veio pronta no disparo.
+Nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum bloco de
+fila executado, nenhum banco de dados tocado, nenhum link de afiliado gerado, nada publicado, nenhum
+`publicar: true`, Sync não acionado (e o despacho gravado diz justamente para NÃO religar ainda), site não
+verificado, nenhuma conta criada. Nenhum contato pessoal de terceiros foi escrito — a instrução não trouxe
+nenhum. O `camada-do-site/` gravado é o que o visitante já recebe publicamente; não há dado privado nele.
