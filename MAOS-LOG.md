@@ -14210,3 +14210,99 @@ oportunidades não foram abertos para decidir nada. Nenhum banco de dados tocado
 gerado, nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum
 bloco de fila executado, nada publicado, nenhum `publicar: true`, Sync não acionado, site não verificado,
 nenhuma conta criada. Nenhum contato pessoal de terceiros foi escrito — a instrução não trouxe nenhum.
+
+---
+
+## 18/12/2026 — disparo das 12h21 de Brasília (15h21 UTC) — RONDA DIÁRIA TÉCNICA da SENTINELA de 18/12 na rodametria: 4 arquivos, 1 commit
+
+Instrução recebida no disparo: quatro arquivos, nenhum conserto de página (zero), só registro.
+Assunto conferido ANTES do `git fetch`: é do Arquipélago (ilha `rodametria`, Sentinela, Fundação,
+`ESTADO.md`, `PROMPT.md`, `consertos.md` e o `PAINEL.md` da raiz). Nenhum contato pessoal de terceiros
+veio na instrução, então não houve nada a deixar de fora.
+
+Partiu de `origin/main` real (`7d4a852`), via `git fetch origin main && git checkout -B trabalho origin/main`,
+não da branch da sessão.
+
+**Passo 2 — o que foi aplicado, âncora por âncora (as quatro conferidas no arquivo ANTES de escrever):**
+
+1. `ilhas/rodametria/PROMPT.md` — bloco do DESPACHO DA SENTINELA de 2026-12-18 inserido imediatamente antes
+   da linha `## DESPACHO REESCRITO PELA 18.3 EM 17/12/2026 ÀS 10h4xZ`, que era a linha 68 e passou a ser a 110.
+   Nada apagado. A âncora era única no arquivo (uma ocorrência).
+2. `ilhas/rodametria/dados/consertos.md` — uma linha de tabela acrescentada logo depois da separadora
+   `|---|---|---|---|` (linha 6) e logo antes de `| 2026-12-11 |`, que era a linha 7 e passou a ser a 8.
+   A separadora era única no arquivo e a linha de 11/12 vinha imediatamente depois dela, como a instrução disse.
+3. `ilhas/rodametria/ESTADO.md` — linha 314 substituída INTEIRA, do começo ao fim, com todo o comentário
+   depois do `#`. A linha antiga começava com `ultima_ronda: 2026-12-16T20:05Z   # LEITURA SEMANAL de
+   16/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-11T16:05Z,` e era a única do arquivo
+   com prefixo `ultima_ronda:`.
+4. `dados/PAINEL.md` (raiz) — arquivo inteiro apagado e regravado com o conteúdo dado.
+
+```
+git status --porcelain   (antes do commit)
+ M dados/PAINEL.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+```
+git diff --stat   (antes do commit)
+ dados/PAINEL.md                     | 100 +++++++++++++++++-------------------
+ ilhas/rodametria/ESTADO.md          |   2 +-
+ ilhas/rodametria/PROMPT.md          |  42 +++++++++++++++
+ ilhas/rodametria/dados/consertos.md |   1 +
+ 4 files changed, 90 insertions(+), 55 deletions(-)
+```
+
+**HASH DO COMMIT QUE FOI AO `main`: `f2b6e59c42e7366e8b8af35d04ca4992e658b220`** (`f2b6e59`), com a mensagem
+que a instrução sugeriu. Push aceito de primeira — `7d4a852..f2b6e59  HEAD -> main` —, sem recusa, sem rebase
+e sem force. Confirmado com `git fetch origin main && git log -1 origin/main`: `origin/main` mostra este hash.
+
+**CONTAGEM DO QUE MUDOU, conferida relendo os arquivos NO DISCO DEPOIS de gravar, nunca pelo que a execução
+achou que escreveu:**
+
+```
+wc -l ilhas/rodametria/PROMPT.md           ->  2863  (eram 2821; 2821 + 41 do bloco + 1 em branco = 2863)
+grep -n '^## DESPACHO DA SENTINELA — 2026-12-18' PROMPT.md  ->  68   (1 ocorrencia)
+grep -n '^## DESPACHO REESCRITO PELA 18.3 EM 17/12/2026'     ->  110  (era 68; desceu 42 linhas)
+
+wc -l ilhas/rodametria/dados/consertos.md  ->  33    (eram 32; +1 linha)
+grep -c '^| 20' consertos.md               ->  27    (eram 26)
+sed -n '7p' consertos.md | wc -c           ->  4144  bytes, 1 linha so, sem quebra
+linha 6 = |---|---|---|---|  / linha 7 = | 2026-12-18 | ... / linha 8 = | 2026-12-11 | ...
+
+wc -l ilhas/rodametria/ESTADO.md           ->  802   (igual a antes: substituicao de 1 linha por 1 linha)
+grep -c '^ultima_ronda:' ESTADO.md         ->  1     (continua unica)
+grep -c '2026-12-18T15:18Z' ESTADO.md      ->  1
+sed -n '314p' ESTADO.md | wc -c            ->  1842  bytes, 1 linha so, sem quebra
+
+wc -l dados/PAINEL.md                      ->  79
+wc -c dados/PAINEL.md                      ->  16143
+grep -c '^## ' dados/PAINEL.md             ->  4     (Ilhas, Despachos abertos, Precisa do Raphael, Consertos)
+grep -c '^|'   dados/PAINEL.md             ->  31    (as duas tabelas, cabecalho e separadora incluidos)
+primeira linha: # PAINEL DO ARQUIPELAGO
+ultima linha:   **Nenhum.** A ronda de hoje nao consertou nada e nao tentou nada: ...
+
+sha256sum (16 primeiros digitos, lido depois de gravar):
+  dados/PAINEL.md                      854d329ff1c7433b...
+  ilhas/rodametria/PROMPT.md           29cda8ff39174d5c...
+  ilhas/rodametria/ESTADO.md           c6a7f61df81310cc...
+  ilhas/rodametria/dados/consertos.md  cfd3b660e760feca...
+
+git status --porcelain depois do commit   ->  (vazio, arvore limpa)
+```
+
+4 arquivos pedidos, 4 aplicados, nenhum outro tocado além deste `MAOS-LOG.md`, que é a exceção obrigatória
+do passo 6. **A única coisa que foi escrita e não veio soletrada na instrução é uma linha EM BRANCO** entre o
+fim do bloco novo do `PROMPT.md` e a linha `## DESPACHO REESCRITO PELA 18.3 EM 17/12/2026`: sem ela o último
+parágrafo do bloco novo colaria no título seguinte e os dois virariam o mesmo parágrafo. É separador, não
+conteúdo — nenhum caractere de texto foi acrescentado, removido ou reformatado.
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** As quatro âncoras existiam e eram únicas, o commit saiu, o push foi
+aceito de primeira e `origin/main` confirma o hash. Não há mensagem de erro a transcrever.
+
+**NADA ALÉM DISTO.** `ARQUIPELAGO.md` não foi aberto para decidir nada. Nenhuma ilha reservada, nenhum
+`executando_desde` escrito, nenhum cabeçalho de estado tocado além da linha `ultima_ronda` que a instrução
+mandou substituir, nenhum bloco de fila executado, nenhum banco de dados tocado, nenhum link de afiliado
+gerado, nada publicado, nenhum `publicar: true`, Sync não acionado, site não verificado, nenhuma conta criada.
+Nenhum contato pessoal de terceiros foi escrito — a instrução não trouxe nenhum.
