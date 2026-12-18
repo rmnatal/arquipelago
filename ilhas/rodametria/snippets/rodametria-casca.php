@@ -70,8 +70,16 @@
    propria pagina publica, pendurada por FILTRO (`rodametria_data_da_pagina`).
    Antes disto a ilha cujo produto e "o preco de hoje" tinha ZERO ocorrencia de
    `dateModified` e de `datePublished` em todo o JSON-LD das 9 URLs. */
+/* 1.45.3 (18/12/2026) — AS TRES MARCAS DE FATIA DA HOME, E NENHUMA LINHA DE
+   CODIGO MUDOU. O que entrou foram COMENTARIOS `rodametria:fatia inicio` em
+   volta dos tres trechos que so a home usa — a constante da fatia do banco da
+   F2, o ajudante que a le e o filtro guardado por `'inicio' !== $slug`. Eles
+   dizem ao `regras/fatias_de_codigo.py` que aquele codigo desenha UMA pagina, e
+   com isso a mudanca de 17/12 deixou de datar as outras seis. O sha do CODIGO
+   desta casca nao mudou nesta passada, e e isso que faz as seis voltarem a
+   publicar a data que elas de fato tem. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.2' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.3' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -188,9 +196,11 @@ if ( ! defined( 'RODAMETRIA_ID_DADOS_F2' ) ) {
  * declaradas em `FATIAS`, no `ferramentas/gerar-f2.py`, que grava a data pronta
  * em `fatias_mudaram_em`; aqui a casca LE e nunca recorta o banco de novo (20.7).
  * O `teste-selo-de-geracao.py` confere que as duas pontas dizem a MESMA palavra. */
+/* rodametria:fatia inicio — o nome da fatia do banco da F2, lido so pelo filtro da home */
 if ( ! defined( 'RODAMETRIA_CASCA_FATIA_F2' ) ) {
 	define( 'RODAMETRIA_CASCA_FATIA_F2', 'contagens_de_banco_vitrine_e_tabela' );
 }
+/* rodametria:fim-da-fatia inicio */
 
 /* O BANCO DA DATA DO CODIGO (23/11/2026, segunda metade do item 2 do despacho da
    ronda deste dia). Ele e compilado do `mudou_em` por item do `manifest.json`
@@ -827,6 +837,7 @@ function rodametria_casca_data_mais_recente( $data, $minha ) {
 }
 }
 
+/* rodametria:fatia inicio — o ajudante que le a fatia do banco da F2, chamado so pelo filtro da home */
 if ( ! function_exists( 'rodametria_casca_data_da_fatia_f2' ) ) {
 /**
  * A data da FATIA do banco da F2 de que a home e feita, ou `''`.
@@ -855,6 +866,7 @@ function rodametria_casca_data_da_fatia_f2() {
 		? (string) $f[ RODAMETRIA_CASCA_FATIA_F2 ] : '';
 }
 }
+/* rodametria:fim-da-fatia inicio */
 
 /* A HOME SAI DO MESMO BANCO QUE ELA IMPRIME, e isto esta aqui e nao no snippet
    da F2 porque quem renderiza a home e esta casca: os tres numeros dela — 17
@@ -884,6 +896,7 @@ function rodametria_casca_data_da_fatia_f2() {
    `ferramentas/gerar-f2.py`, e nao e recortada nem aqui nem la. A outra metade
    da data da home continua sendo o banco da F1 INTEIRO, e essa esta CERTA: a
    home serve a calculadora da F1, logo e feita de todas as 144 respostas dela. */
+/* rodametria:fatia inicio — a data da fatia da F2 so entra na home, e a guarda do slug esta aqui dentro */
 add_filter( 'rodametria_data_da_pagina', function ( $data, $slug ) {
 	if ( 'inicio' !== $slug ) {
 		return $data;
@@ -892,6 +905,8 @@ add_filter( 'rodametria_data_da_pagina', function ( $data, $slug ) {
 	return rodametria_casca_data_mais_recente( $data,
 		rodametria_casca_data_da_fatia_f2() );
 }, 10, 2 );
+/* rodametria:fim-da-fatia inicio */
+
 
 /* A TERCEIRA FONTE DA DATA DE UMA PAGINA: O CODIGO QUE A DESENHA (23/11/2026)
  *

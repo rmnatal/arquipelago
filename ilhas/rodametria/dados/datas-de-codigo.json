@@ -7,17 +7,19 @@
   "gerado_por": "ferramentas/gerar-datas-de-codigo.py",
   "paginas": {
     "autonomia-patinete-eletrico": {
-      "data": "2026-12-17",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-f2",
           "versao": "1.16.2",
-          "mudou_em": "2026-12-08"
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         }
       ]
     },
@@ -26,43 +28,49 @@
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-produto",
           "versao": "1.28.0",
-          "mudou_em": "2026-12-17"
+          "mudou_em": "2026-12-17",
+          "grao": "compartilhado"
         }
       ]
     },
     "contato": {
-      "data": "2026-12-17",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-institucional",
           "versao": "1.4.0",
-          "mudou_em": "2026-11-23"
+          "mudou_em": "2026-11-23",
+          "grao": "compartilhado"
         }
       ]
     },
     "divulgacao-de-afiliados": {
-      "data": "2026-12-17",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-institucional",
           "versao": "1.4.0",
-          "mudou_em": "2026-11-23"
+          "mudou_em": "2026-11-23",
+          "grao": "compartilhado"
         }
       ]
     },
@@ -71,13 +79,15 @@
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-17",
+          "grao": "fatia"
         },
         {
           "id": "rodametria-f1",
           "versao": "1.13.0",
-          "mudou_em": "2026-12-08"
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         }
       ]
     },
@@ -86,13 +96,15 @@
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-produto",
           "versao": "1.28.0",
-          "mudou_em": "2026-12-17"
+          "mudou_em": "2026-12-17",
+          "grao": "compartilhado"
         }
       ]
     },
@@ -101,13 +113,15 @@
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-selo",
           "versao": "1.2.0",
-          "mudou_em": "2026-12-17"
+          "mudou_em": "2026-12-17",
+          "grao": "compartilhado"
         }
       ]
     },
@@ -116,58 +130,66 @@
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-produto",
           "versao": "1.28.0",
-          "mudou_em": "2026-12-17"
+          "mudou_em": "2026-12-17",
+          "grao": "compartilhado"
         }
       ]
     },
     "peso-maximo-patinete-eletrico": {
-      "data": "2026-12-17",
+      "data": "2026-12-10",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-f3",
           "versao": "1.12.0",
-          "mudou_em": "2026-12-10"
+          "mudou_em": "2026-12-10",
+          "grao": "compartilhado"
         }
       ]
     },
     "privacidade": {
-      "data": "2026-12-17",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-institucional",
           "versao": "1.4.0",
-          "mudou_em": "2026-11-23"
+          "mudou_em": "2026-11-23",
+          "grao": "compartilhado"
         }
       ]
     },
     "sobre": {
-      "data": "2026-12-17",
+      "data": "2026-12-08",
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-institucional",
           "versao": "1.4.0",
-          "mudou_em": "2026-11-23"
+          "mudou_em": "2026-11-23",
+          "grao": "compartilhado"
         }
       ]
     },
@@ -176,13 +198,15 @@
       "itens": [
         {
           "id": "rodametria-casca",
-          "versao": "1.45.2",
-          "mudou_em": "2026-12-17"
+          "versao": "1.45.3",
+          "mudou_em": "2026-12-08",
+          "grao": "compartilhado"
         },
         {
           "id": "rodametria-produto",
           "versao": "1.28.0",
-          "mudou_em": "2026-12-17"
+          "mudou_em": "2026-12-17",
+          "grao": "compartilhado"
         }
       ]
     }

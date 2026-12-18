@@ -130,8 +130,10 @@ comparar, que e a alinea (b) do pedido do despacho.
     python3 ferramentas/atualizar-manifest.py --conferir  # nao escreve; falha se divergir
 """
 
+import collections
 import datetime
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -142,6 +144,52 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 ILHA = os.path.dirname(AQUI)
 MANIFEST = os.path.join(ILHA, "manifest.json")
 ESTADO_MD = os.path.join(ILHA, "ESTADO.md")
+
+
+def _modulo(caminho, nome_modulo):
+    """Importa um arquivo desta ilha PELO CAMINHO. A guarda da 20.7: o nome
+    publico so recebe o modulo DEPOIS do `exec_module`, senao import quebrado vira
+    `AttributeError` calado (item 2 do despacho de 11/12/2026)."""
+    spec = importlib.util.spec_from_file_location(nome_modulo, caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+FATIAS = None
+FATIAS_AUSENTE = None
+try:
+    FATIAS = _modulo(os.path.join(ILHA, "regras", "fatias_de_codigo.py"),
+                     "fatias_de_codigo")
+except Exception as e:                                    # noqa: BLE001
+    FATIAS_AUSENTE = "%s: %s" % (type(e).__name__, e)
+
+# ---------------------------------------------------------------------------
+# O QUINTO CAMPO ESPELHADO: `partes` — a data do codigo POR FATIA (18/12/2026)
+# ---------------------------------------------------------------------------
+# A MEDICAO QUE PAGOU ISTO esta no despacho NORMAL de 17/12/2026 e no cabecalho
+# de `regras/fatias_de_codigo.py`: o `mudou_em` acima e por ARQUIVO, e em
+# 17/12 uma mudanca inteiramente da home moveu a data de 7 paginas — SEIS delas
+# sem um byte de codigo alterado. `partes` e o mesmo campo um grao abaixo:
+#
+#   "partes": {
+#     "compartilhado": { "codigo_sha256": "...", "mudou_em": "2026-12-08" },
+#     "inicio":        { "codigo_sha256": "...", "mudou_em": "2026-12-17" }
+#   }
+#
+# TRES SEMANTICAS, e elas nao se misturam:
+#   `sha256`               os BYTES do arquivo — o contrato do Sync, intocado.
+#   `mudou_em`             o dia em que os BYTES mudaram.
+#   `partes[*].mudou_em`   o dia em que o CODIGO daquela parte mudou — comentario
+#                          fora, valor de `*_VERSAO` fora. Sempre <= `mudou_em`,
+#                          e o portao cobra essa desigualdade.
+#
+# A SEMEADURA DO PRIMEIRO DIA: o `compartilhado` sai da ARQUEOLOGIA do git
+# (`datar_partes_no_historico`), que recorta as fatias de hoje das versoes
+# antigas pelas ancoras e acha o commit em que o codigo compartilhado deixou de
+# ser o de hoje. Fatia nova e semeada com o `mudou_em` do ARQUIVO, que e limite
+# superior: a fatia nao pode ter mudado depois do arquivo que a contem.
+# ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
 # O QUARTO CAMPO ESPELHADO: `estado` — item 4 do despacho da ronda de 09/12/2026
@@ -351,6 +399,50 @@ def com_campo_depois_de(item, campo, valor, depois_de):
     return novo
 
 
+def semear_parte(item, nome, fronteiras=frozenset()):
+    """(data|None, como_foi_medida) para uma parte que o manifest ainda nao tem.
+
+    DUAS FONTES, E ELAS RESPONDEM PERGUNTAS DIFERENTES:
+
+    * `compartilhado` sai da ARQUEOLOGIA do git — recorta das versoes antigas, pelas
+      ancoras, as fatias que existem hoje, e acha o commit em que o codigo
+      compartilhado deixou de ser o de hoje. E a unica parte cuja data pode ser
+      MAIS VELHA que a do arquivo, e e justamente a que paga o despacho: sem ela,
+      toda pagina herdaria a data do arquivo e nada mudaria no ar.
+    * **cada fatia** sai da MESMA arqueologia, pela concatenacao dos spans dela que
+      aquela versao tinha. Span que nasceu depois nao esta na versao antiga, o sha
+      sai diferente, e a fatia e datada no dia em que o span nasceu.
+
+    **E A HERANCA DO ARQUIVO E O ULTIMO RECURSO, NAO O PRIMEIRO — a ordem importa e
+    esta medida.** Semear fatia com o `mudou_em` do arquivo parece seguro (limite
+    superior) e nao e, no unico dia em que ela nasce: a marca da fatia e
+    COMENTARIO, entao marcar muda os BYTES do arquivo e nao muda o codigo. O
+    `mudou_em` do arquivo vai para hoje, a fatia herdaria "hoje", e a pagina
+    publicaria frescor que nenhum byte de codigo justifica — o proprio defeito que
+    este arquivo tira do ar, na primeira linha do conserto. Medido em 18/12/2026:
+    a primeira escrita desta funcao semeou a home em 2026-12-18, e a arqueologia
+    diz 2026-12-17, que e o dia em que o filtro dela de fato mudou.
+
+    `null` continua sendo `nao sabido`, nunca `nao mudou nunca` (a disciplina do
+    `mudou_em`): a pagina que so tiver `null` sai com `codigo_nao_sabido`.
+    """
+    rel_do_repo = os.path.join("ilhas", "rodametria", item["arquivo"])
+    try:
+        datas, relato = FATIAS.datar_partes_no_historico(rel_do_repo)
+    except Exception as e:                                # noqa: BLE001
+        return (item.get("mudou_em"),
+                "a arqueologia do git falhou (%s: %s); herdado do `mudou_em` do arquivo"
+                % (type(e).__name__, e))
+    if datas and datas.get(nome):
+        return datas[nome], "medido no git: %s" % "; ".join(
+            l for l in relato if l.startswith(nome + ":"))[:200]
+    return (item.get("mudou_em"),
+            "a arqueologia nao soube datar esta parte (%s); herdado do `mudou_em` do "
+            "arquivo, que e limite superior e nao medicao"
+            % ("; ".join(l for l in (relato or []) if l.startswith(nome + ":"))[:160]
+               or "sem relato"))
+
+
 def main():
     conferir = "--conferir" in sys.argv
     m = json.load(open(MANIFEST, encoding="utf-8"))
@@ -432,6 +524,68 @@ def main():
                        "`nao sabido`, nunca `nao mudou nunca`)"))
                 itens[i] = com_campo_depois_de(item, "mudou_em", semeada,
                                                ("versao", "sha256"))
+
+            # -----------------------------------------------------------
+            # O QUINTO ESPELHO: `partes` — a data do codigo POR FATIA.
+            # So em `snippets`: fatia e marca dentro de PHP, e `conteudo` e
+            # `dados` sao arquivo de dado, que ja tem o grao proprio deles
+            # (o `fatias_mudaram_em` do banco da F2 e desse outro eixo).
+            # -----------------------------------------------------------
+            if grupo == "snippets":
+                item = itens[i]
+                if FATIAS is None:
+                    denuncias.append("FATIAS  snippets:%s -> o modulo das fatias nao "
+                                     "carregou (%s), e sem ele a data do codigo volta "
+                                     "ao grao do ARQUIVO calada"
+                                     % (item["id"], FATIAS_AUSENTE))
+                else:
+                    atual_partes, problemas = FATIAS.shas_do_arquivo(caminho)
+                    if problemas:
+                        for p in problemas:
+                            denuncias.append("FATIAS  snippets:%s -> %s" % (item["id"], p))
+                    elif conferir:
+                        velhas = item.get("partes") or {}
+                        if sorted(velhas) != sorted(atual_partes):
+                            denuncias.append(
+                                "PARTES  snippets:%s -> o manifest declara as partes %s e "
+                                "o arquivo tem %s" % (item["id"], sorted(velhas),
+                                                      sorted(atual_partes)))
+                        else:
+                            for nome, csha in atual_partes.items():
+                                if (velhas.get(nome) or {}).get("codigo_sha256") != csha:
+                                    denuncias.append(
+                                        "PARTES  snippets:%s:%s -> o `codigo_sha256` do "
+                                        "manifest nao bate com o codigo do arquivo"
+                                        % (item["id"], nome))
+                    else:
+                        velhas = item.get("partes") or {}
+                        novas = collections.OrderedDict()
+                        for nome, csha in atual_partes.items():
+                            anterior = velhas.get(nome) or {}
+                            if anterior.get("codigo_sha256") == csha:
+                                data = anterior.get("mudou_em")
+                            elif nome in velhas:
+                                data = hoje()
+                                trocas.append(
+                                    "partes   snippets:%s:%s  %s -> %s  (o CODIGO desta "
+                                    "parte trocou hoje)"
+                                    % (item["id"], nome,
+                                       anterior.get("mudou_em") or "(sem data)", data))
+                            else:
+                                data, como = semear_parte(item, nome, fronteiras)
+                                trocas.append(
+                                    "partes   snippets:%s:%s  (nova) -> %s  (%s)"
+                                    % (item["id"], nome, data or "null", como))
+                            novas[nome] = collections.OrderedDict(
+                                (("codigo_sha256", csha), ("mudou_em", data)))
+                        for nome in velhas:
+                            if nome not in novas:
+                                trocas.append(
+                                    "partes   snippets:%s:%s  SAIU (a marca desta fatia "
+                                    "nao existe mais no arquivo)" % (item["id"], nome))
+                        if novas != velhas:
+                            itens[i] = com_campo_depois_de(
+                                item, "partes", novas, ("mudou_em", "versao", "sha256"))
 
     # O QUARTO ESPELHO: `estado`, do `ESTADO.md` para o manifest (09/12/2026).
     # Ele vem DEPOIS do laco dos itens e ANTES da revisao, de proposito: troca de

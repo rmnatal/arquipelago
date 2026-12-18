@@ -4,8 +4,8 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 229,
-  "atualizado_em": "2026-12-17",
+  "revisao": 233,
+  "atualizado_em": "2026-12-18",
   "estado": "viva",
   "desembarque": {
     "aprovado": true,
@@ -20,9 +20,19 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "7d46482fb3cd3ed0d2323b16abf00ade4a5535f86c95da436fb5256a9ad70fa5",
-      "versao": "1.45.2",
-      "mudou_em": "2026-12-17",
+      "sha256": "a55b9dc95419e82f8067368f29feb986c0573d62354c067f73f4a7384f613e29",
+      "versao": "1.45.3",
+      "mudou_em": "2026-12-18",
+      "partes": {
+        "compartilhado": {
+          "codigo_sha256": "a5141bde4f02e07ca3217767b8c334b9809155b14910849d7542d1a41b678e53",
+          "mudou_em": "2026-12-08"
+        },
+        "inicio": {
+          "codigo_sha256": "d65b01c84027d05319032cc98008d02754cbae6ddd5a46ede6b7b0a2421c5ebf",
+          "mudou_em": "2026-12-17"
+        }
+      },
       "renderiza": [
         "*"
       ],
@@ -38,6 +48,12 @@
       "sha256": "c4f1ed52fb04ef054acfeda2223e2bf7a8dab1029d68a678de71e915dc4c39c5",
       "versao": "1.13.0",
       "mudou_em": "2026-12-08",
+      "partes": {
+        "compartilhado": {
+          "codigo_sha256": "0c2733b3ca6032b04cb6f40a1164195a1320989510ae08f46e5f117d9b81174e",
+          "mudou_em": "2026-12-08"
+        }
+      },
       "renderiza": [
         "inicio"
       ],
@@ -53,6 +69,12 @@
       "sha256": "e4c110547b166ef07acdd6088bcdf670394ae79b085732d5a1baccf670c3e11d",
       "versao": "1.16.2",
       "mudou_em": "2026-12-08",
+      "partes": {
+        "compartilhado": {
+          "codigo_sha256": "e5a5c7634e932dd4cb7e84770c923e24dc2e79a8cc66246e97915eabbde6d992",
+          "mudou_em": "2026-12-08"
+        }
+      },
       "renderiza": [
         "autonomia-patinete-eletrico"
       ],
@@ -68,6 +90,12 @@
       "sha256": "6bb14df960b4683a30f2e3c703f5a01e77d42314aba06ff9f9efe90daa03fdc3",
       "versao": "1.12.0",
       "mudou_em": "2026-12-10",
+      "partes": {
+        "compartilhado": {
+          "codigo_sha256": "3e641e9459120e6c336862029db19fb40107fe4239347f1324d4796c2dc600ec",
+          "mudou_em": "2026-12-10"
+        }
+      },
       "renderiza": [
         "peso-maximo-patinete-eletrico"
       ],
@@ -83,6 +111,12 @@
       "sha256": "6e0190a47ad81eff244ab7505a1fd3223c7c733d9fa87f968b5d34855a35fb56",
       "versao": "1.28.0",
       "mudou_em": "2026-12-17",
+      "partes": {
+        "compartilhado": {
+          "codigo_sha256": "0381577882ae6d8bd8df8955daa5935f53f385debb73ea8178324f9a30aea7cc",
+          "mudou_em": "2026-12-17"
+        }
+      },
       "renderiza": [
         "veiculos",
         "patinete-eletrico",
@@ -101,6 +135,12 @@
       "sha256": "63bd6e6977e5b83c02edf449f62261167ae714c8c69c2cacfd9f9990a35aeb93",
       "versao": "1.4.0",
       "mudou_em": "2026-11-23",
+      "partes": {
+        "compartilhado": {
+          "codigo_sha256": "82f55f881dae91fe64ada8d00fdcc43a4d5c47330751520851f101bc90842c81",
+          "mudou_em": "2026-11-23"
+        }
+      },
       "renderiza": [
         "sobre",
         "contato",
@@ -119,6 +159,12 @@
       "sha256": "4cb256c7b509ac6c6a565a583084927e481c71771fea63b6917fcf113a1d1bef",
       "versao": "1.2.0",
       "mudou_em": "2026-12-17",
+      "partes": {
+        "compartilhado": {
+          "codigo_sha256": "a6fad0e0fd459625908c5bd722e039f37336b0d4879196a8b583ac9e05b7fd20",
+          "mudou_em": "2026-12-17"
+        }
+      },
       "renderiza": [
         "para-lojas"
       ],
@@ -249,8 +295,8 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "78854ac4e9e00b5e9ee6a33c37fa43dcba070d2d3e8a7ddcc86aa2a4ab849ba4",
-      "mudou_em": "2026-12-17",
+      "sha256": "29d1bb6ceb0cb8d958258f00f4e30da8ae69e65fd4c367524b9c763f395bec02",
+      "mudou_em": "2026-12-18",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },
     {

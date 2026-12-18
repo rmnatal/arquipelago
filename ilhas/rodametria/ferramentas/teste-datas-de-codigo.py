@@ -49,6 +49,12 @@ O QUE ESTE PORTAO MEDE, e nenhuma data e digitada aqui:
      hoje entra num manifest que nao tem data de hoje. Se ele estampasse a data
      da geracao, o `sha256` do arquivo trocaria todo dia e a revisao subiria por
      nada.
+  5-b. O GRAO FINO DE 18/12/2026, E O MUNDO DE 17/12 VAI FABRICADO: um snippet
+     COMPARTILHADO cuja unica mudanca foi de UMA pagina. Com `partes`, so ela
+     anda; sem `partes` — a forma velha — andam todas, que e o numero que o
+     despacho mediu (7 paginas trocando de data para 1 que mudou). A
+     contribuicao de cada item carrega o `grao` que a produziu, e parte que diz
+     ter mudado DEPOIS do arquivo que a contem REPROVA.
   6. O ESPELHO `sha256` DO MANIFEST ESTA EM DIA com os arquivos do repositorio,
      e TODO item tem o campo `mudou_em`. *(A primeira versao desta linha dizia
      que `atualizar-manifest.py` "nao e descoberto pela bancada" e isso e FALSO:
@@ -234,6 +240,76 @@ def main():
         "o manifest nao espelha o repositorio em %s — rode "
         "ferramentas/atualizar-manifest.py" % ", ".join(fora))
 
+    # ------------------------------------- 7: O GRAO FINO, o mundo de 17/12/2026
+    # O MUNDO QUE O DESPACHO DE 17/12 PEDIU FABRICADO, e ele e o acontecimento
+    # daquele dia: um snippet COMPARTILHADO (`renderiza: ["*"]`) cuja unica
+    # mudanca foi de UMA pagina. Os dois lados que a 20.8 exige estao aqui — com
+    # `partes`, so a pagina que mudou anda; sem `partes` (a forma velha), as tres
+    # andam, e e esse o numero que o despacho mediu: 7 paginas trocando de data
+    # para UMA que mudou.
+    def com_partes(ident, mudou_em, renderiza, compartilhado, fatias):
+        it = snip(ident, mudou_em, renderiza)
+        it["partes"] = {"compartilhado": {"codigo_sha256": "c" * 64,
+                                          "mudou_em": compartilhado}}
+        for nome, data in fatias.items():
+            it["partes"][nome] = {"codigo_sha256": "f" * 64, "mudou_em": data}
+        return it
+
+    m3 = {"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-17", ["*"], "2026-12-08", {"inicio": "2026-12-17"}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}
+    d3, p3 = G.compilar(m3, reais)
+    diz(d3 is not None, "o mundo do grao fino nao compilou: %s" % "; ".join(p3))
+    if d3:
+        diz(d3["paginas"]["inicio"]["data"] == "2026-12-17",
+            "a pagina cuja FATIA mudou devia servir 2026-12-17 e serviu %r"
+            % d3["paginas"]["inicio"]["data"])
+        diz(d3["paginas"]["autonomia-patinete-eletrico"]["data"] == "2026-12-08"
+            and d3["paginas"]["veiculos"]["data"] == "2026-12-08",
+            "as paginas que a mudanca NAO tocou andaram junto: %r e %r — e este e o "
+            "defeito inteiro que o grao fino tira do ar"
+            % (d3["paginas"]["autonomia-patinete-eletrico"]["data"],
+               d3["paginas"]["veiculos"]["data"]))
+        da_casca = [i for i in d3["paginas"]["inicio"]["itens"] if i["id"] == "casca"]
+        diz(da_casca and da_casca[0].get("grao") == "fatia",
+            "a contribuicao da casca para a home devia vir com `grao: fatia` e veio %r"
+            % (da_casca[0] if da_casca else None))
+        outra = [i for i in d3["paginas"]["veiculos"]["itens"] if i["id"] == "casca"]
+        diz(outra and outra[0].get("grao") == "compartilhado",
+            "a contribuicao da casca para uma pagina SEM fatia devia vir com "
+            "`grao: compartilhado` e veio %r" % (outra[0] if outra else None))
+
+    # O OUTRO LADO: o MESMO manifest sem `partes` — a forma velha — move as tres.
+    m3_velho = {"ilha": "rodametria", "snippets": [
+        snip("casca", "2026-12-17", ["*"]),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}
+    d3v, _ = G.compilar(m3_velho, reais)
+    diz(d3v and all(d3v["paginas"][s]["data"] == "2026-12-17" for s in reais),
+        "o mundo da forma VELHA devia mover as tres paginas para 2026-12-17 (e e por "
+        "isso que ela foi trocada); ele deu %r"
+        % ({s: d3v["paginas"][s]["data"] for s in reais} if d3v else None))
+    if d3 and d3v:
+        nota("mundo de 17/12 fabricado: a forma velha move %d de 3 paginas, a nova "
+             "move %d de 3"
+             % (sum(1 for s in reais if d3v["paginas"][s]["data"] == "2026-12-17"),
+                sum(1 for s in reais if d3["paginas"][s]["data"] == "2026-12-17")))
+
+    # `mudou_em: null` DENTRO das partes continua nao virando data.
+    m4 = {"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-17", ["*"], None, {"inicio": None}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}
+    d4, _ = G.compilar(m4, reais)
+    diz(d4 and d4["paginas"]["inicio"]["data"] is None
+        and d4["paginas"]["inicio"].get("codigo_nao_sabido") is True,
+        "parte com `mudou_em: null` devia deixar a pagina em `codigo_nao_sabido` e "
+        "deu %r" % (d4["paginas"]["inicio"] if d4 else None))
+
     # --------------------------------------------------- as MUTACOES, 6 delas
     def reprova(manifest_torto, slugs_do_mundo, porque):
         d, p = G.compilar(manifest_torto, slugs_do_mundo)
@@ -275,6 +351,29 @@ def main():
             reais,
             "MUTACAO 6 PASSOU: `*` misturado com slug nomeado foi aceito, e a "
             "declaracao fica ambigua sobre o que ela quer dizer")
+
+    # AS TRES MUTACOES DO GRAO FINO (18/12/2026) — marca que some calada e a
+    # forma nova virando a velha sem ninguem ver.
+    reprova({"ilha": "x", "snippets": [
+                com_partes("casca", "2026-12-17", ["*"], "2026-12-08",
+                           {"pagina-que-nao-existe": "2026-12-17"})]},
+            reais,
+            "MUTACAO 7 PASSOU: fatia com nome de pagina que a ilha NAO serve foi "
+            "aceita, e marca com nome errado nao data nada e some calada")
+    reprova({"ilha": "x", "snippets": [
+                snip("casca", "2026-12-17", ["*"]),
+                com_partes("produto", "2026-12-17", ["veiculos"], "2026-12-08",
+                           {"inicio": "2026-12-17"})]},
+            reais,
+            "MUTACAO 8 PASSOU: item marcou fatia de uma pagina que ele NAO declara "
+            "renderizar, e as duas pontas da declaracao deixaram de se cobrar")
+    reprova({"ilha": "x", "snippets": [
+                com_partes("casca", "2026-12-08", ["*"], "2026-12-08",
+                           {"inicio": "2026-12-18"})]},
+            reais,
+            "MUTACAO 9 PASSOU: parte que diz ter mudado DEPOIS do arquivo que a "
+            "contem foi aceita — e essa e a unica forma de o grao fino publicar "
+            "frescor MAIOR que o do grao antigo")
 
     encerrar()
     return 1 if falhas else 0

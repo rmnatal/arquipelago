@@ -52,6 +52,45 @@ TRES DECISOES QUE O ARQUIVO CARREGA, E O MOTIVO DE CADA UMA
    pagina dele sai com `codigo_nao_sabido: true` para quem ler no ar saber que
    ali nao ha medicao em vez de ler ausencia como aprovacao.
 
+O GRAO DA DATA DO CODIGO — A ESCOLHA, A CAUSA E O CUSTO (18/12/2026)
+====================================================================
+
+O despacho NORMAL de 17/12/2026 mediu o custo do grao que este arquivo tinha ate
+aqui e pediu a escolha por escrito. **O numero, lido no proprio
+`datas-de-codigo.json` antes e depois do commit `b81f2cc`:** aquela passada mudou
+UM snippet — a casca — e com ele **7 das 12 paginas trocaram de data de codigo**.
+**Uma** mudou de verdade (a home, cujo filtro de data foi reescrito); as outras
+**seis** foram ao ar declarando ao Google que mudaram naquele dia, e o unico byte
+delas que mudou foi o `dateModified` que diz isso. E circular: a pagina mudou
+porque declarou que mudou.
+
+**A ESCOLHA E A (a) — GRAO FINO, POR FATIA DE CODIGO.** O despacho oferecia
+**(a)** recortar o snippet por pagina e **(b)** aceitar o grao do arquivo e dizer
+o custo. A causa da escolha, em duas linhas:
+
+  1. **A (b) faz o sinal degenerar para uma constante.** A casca desta ilha muda
+     quase toda execucao. Com a data por arquivo, toda pagina diz "mudei hoje"
+     toda semana — e sinal que e sempre "hoje" nao carrega informacao nenhuma,
+     numa ilha cujo produto E o frescor do preco.
+  2. **A (a) e a forma que esta ilha ja usa um grao abaixo, no dado.** Em 17/12 a
+     data da HOME deixou de sair do selo do banco inteiro e passou a sair da FATIA
+     de quatro numeros de que ela e feita (`fatias_mudaram_em`, em `gerar-f2.py`).
+     Aqui e a mesma frase no codigo.
+
+**O CUSTO, dito inteiro, porque o despacho o nomeou e ele e real:** recorte errado
+publica data VELHA numa pagina que mudou, que e o defeito que a 20.15 existe para
+impedir. O que o segura esta em `regras/fatias_de_codigo.py` e e medido, nao
+prometido: codigo NAO marcado continua sendo compartilhado (o padrao devolve o
+comportamento antigo), identificador definido dentro de uma fatia nao pode ser
+citado fora dela (a regra do vazamento, que REPROVA), e fatia que pendura gancho
+tem de conter a guarda do proprio slug. E o grao antigo nao foi apagado: item sem
+`partes` cai em `grao: arquivo`, que e LIMITE SUPERIOR e vai dito na saida.
+
+**O QUE A (a) CUSTA E QUE A (b) NAO CUSTARIA:** uma disciplina a mais para quem
+editar snippet — marcar o que e de uma pagina so. Marca esquecida nao quebra nada
+(vira compartilhado); marca ERRADA e o que o portao `teste-fatias-de-codigo.py`
+cobra, nos dois lados.
+
 E A `*` DA CASCA NAO E ATALHO: E O FATO
 ======================================
 
@@ -151,6 +190,47 @@ def slugs_que_a_ilha_serve():
     return sorted(set(slugs)), problemas
 
 
+def contribuicao_do_item(item, slug):
+    """O que ESTE item contribui para a data DESTA pagina. (OrderedDict)
+
+    O GRAO MUDOU EM 18/12/2026, E A CAUSA ESTA MEDIDA no despacho de 17/12 e no
+    cabecalho de `regras/fatias_de_codigo.py`: a data saia do ARQUIVO inteiro
+    do snippet, e com isso uma mudanca inteiramente da home moveu a data de SETE
+    paginas — seis sem um byte de codigo alterado. Agora ela sai das PARTES:
+
+      `compartilhado`  o codigo do item que desenha TODA pagina que ele renderiza.
+      fatia `<slug>`   o codigo marcado no PHP como exclusivo daquela pagina.
+
+    A contribuicao e o MAXIMO entre o compartilhado e a fatia desta pagina, e o
+    campo `grao` diz de onde ela veio — `fatia` quando a fatia venceu,
+    `compartilhado` quando o compartilhado venceu, e `arquivo` quando o item nao
+    tem `partes` (ilha nova, snippet novo, ou o `php` ausente do ambiente). O
+    `arquivo` nao e erro: e o grao antigo, que continua correto como LIMITE
+    SUPERIOR e vai dito em vez de parecer medicao.
+    """
+    partes = item.get("partes") or None
+    linha = collections.OrderedDict((("id", item["id"]), ("versao", item.get("versao"))))
+    if not partes:
+        linha["mudou_em"] = item.get("mudou_em")
+        linha["grao"] = "arquivo"
+        return linha
+    candidatas = []
+    compartilhado = (partes.get("compartilhado") or {}).get("mudou_em")
+    if compartilhado:
+        candidatas.append(("compartilhado", compartilhado))
+    da_fatia = (partes.get(slug) or {}).get("mudou_em")
+    if da_fatia:
+        candidatas.append(("fatia", da_fatia))
+    if not candidatas:
+        linha["mudou_em"] = None
+        linha["grao"] = "fatia" if slug in partes else "compartilhado"
+        return linha
+    grao, data = max(candidatas, key=lambda c: c[1])
+    linha["mudou_em"] = data
+    linha["grao"] = grao
+    return linha
+
+
 def compilar(manifest, slugs_reais):
     """(dado, problemas). `dado` e None quando ha problema que o invalida."""
     problemas = []
@@ -173,6 +253,34 @@ def compilar(manifest, slugs_reais):
             problemas.append("snippets:%s mistura `*` com slug nomeado, e `*` ja quer "
                              "dizer todas — a declaracao fica ambigua" % item["id"])
             continue
+
+        # AS FATIAS SAO COBRADAS CONTRA AS DUAS PONTAS (18/12/2026): o nome de uma
+        # fatia e um slug que a ilha SERVE e que ESTE item renderiza. Marca com nome
+        # de pagina que nao existe, ou que aquele snippet nao desenha, nao data nada
+        # e some calada — e marca que some calada e a (a) virando a (b) sem aviso.
+        for nome in (item.get("partes") or {}):
+            if nome == "compartilhado":
+                continue
+            if nome not in slugs_reais:
+                problemas.append("snippets:%s marca a fatia %r e esse slug nao esta "
+                                 "entre os %d que a ilha serve"
+                                 % (item["id"], nome, len(slugs_reais)))
+            elif nome not in alvos:
+                problemas.append("snippets:%s marca a fatia %r e nao declara renderizar "
+                                 "essa pagina (`renderiza`: %s)"
+                                 % (item["id"], nome, decl))
+
+        # E A DESIGUALDADE QUE AMARRA OS DOIS GRAOS: nenhuma parte pode ter mudado
+        # DEPOIS do arquivo que a contem. Parte mais nova que o arquivo e sinal de
+        # data escrita a mao ou de espelho fora de ordem, e seria a unica forma de
+        # o grao fino publicar frescor MAIOR que o do grao antigo.
+        do_arquivo = item.get("mudou_em")
+        for nome, parte in (item.get("partes") or {}).items():
+            data = (parte or {}).get("mudou_em")
+            if data and do_arquivo and data > do_arquivo:
+                problemas.append("snippets:%s: a parte %r diz ter mudado em %s e o "
+                                 "ARQUIVO diz %s — parte nao muda depois do arquivo"
+                                 % (item["id"], nome, data, do_arquivo))
         for slug in alvos:
             if slug not in por_slug:
                 problemas.append("snippets:%s declara renderizar %r, e esse slug nao "
@@ -192,17 +300,13 @@ def compilar(manifest, slugs_reais):
 
     paginas = collections.OrderedDict()
     for slug, quem in por_slug.items():
-        datas = [i["mudou_em"] for i in quem if i.get("mudou_em")]
         linha = collections.OrderedDict()
+        contribuicoes = [contribuicao_do_item(i, slug) for i in quem]
+        datas = [c["mudou_em"] for c in contribuicoes if c.get("mudou_em")]
         linha["data"] = max(datas) if datas else None
         if not datas:
             linha["codigo_nao_sabido"] = True
-        linha["itens"] = [
-            collections.OrderedDict((("id", i["id"]),
-                                     ("versao", i.get("versao")),
-                                     ("mudou_em", i.get("mudou_em"))))
-            for i in quem
-        ]
+        linha["itens"] = contribuicoes
         paginas[slug] = linha
 
     dado = collections.OrderedDict()
