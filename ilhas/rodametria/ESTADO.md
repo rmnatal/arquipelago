@@ -3,7 +3,18 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO URL NOVA E SEIS PAGINAS MUDADAS NO AR NA PASSADA DAS 13h16Z DE
+urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 16h16Z DE 18/12, e este
+                         # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta
+                         # passada, por <loc>, e nunca herdadas deste campo. A revisao andou de 236
+                         # para 237 e os 9 itens dela deram `ok`, mas o que mudou foi ESCRITURACAO
+                         # do banco: o campo `vereditos_perdidos_na_recoleta`, que NENHUMA pagina
+                         # imprime — e por isso `gerar-datas-de-codigo.py` respondeu "ja estava em
+                         # dia", que e o certo: datar pagina por causa dele seria frescor falso.
+                         # A PASSADA NAO FOI VAZIA E NAO FOI TRAVA HUMANA: ela fechou o despacho
+                         # ALTA da ronda de hoje inteiro (18.2), e pela 18.5 isso vem antes de
+                         # construcao. A causa vai ao lado da conta pela 34.3.
+                         # O texto anterior, do fecho das 13h52Z de 18/12, segue abaixo pela 28.4:
+                         # ZERO URL NOVA E SEIS PAGINAS MUDADAS NO AR NA PASSADA DAS 13h16Z DE
                          # 18/12. As 12 foram CONTADAS no sitemap SERVIDO desta passada, por <loc>
                          # (`wp-sitemap.xml` -> `wp-sitemap-posts-page-1.xml`, 12 linhas), e nunca
                          # herdadas deste campo. Nenhuma URL nasceu; o que mudou foi O LINK DE
@@ -313,7 +324,17 @@ urls_publicadas: 12      # ZERO URL NOVA E SEIS PAGINAS MUDADAS NO AR NA PASSADA
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-18T15:18Z   # RONDA DIARIA TECNICA de 18/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-16T20:05Z, da LEITURA SEMANAL de 16/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL, e ela foi a ilha desta ronda pela REGRA DE DIVIDA da secao 12: as quatro ilhas no ar empatavam em ultima_ronda 2026-12-16T20:05Z, e o desempate e o que foi PUBLICADO desde a ronda anterior — a rodametria recebeu DUAS execucoes da Fundacao hoje (10h55Z e 13h52Z, revisoes 233 e 236) e as outras tres nao receberam byte nenhum. A ILHA ESTA SA: 12 de 12 URLs em 200, tres portoes de ar com 2.743 afirmacoes e 0 falha, bancada com 90 portoes e 0 falha, pixel da 32.5 APROVADO 12 de 12, console em condicao de visitante com ZERO mensagem no Chrome do Raphael, as tres ferramentas apertadas de verdade com 12 numeros certos na mao, VOZ sem frase Proibida nas 12, zero pagina orfa, piso da 25.2 em 3 de 3 consultas e 87 de 87 anuncios, 119 encurtadores servidos e os 119 conhecidos do banco, e nenhuma queda de porta nova em 25 dias. ZERO CONSERTOS, decima sexta ronda seguida: nenhum dos tres achados e da lista 19.1. OS TRES ACHADOS, todos no despacho: 1 ALTA, TRES VEREDITOS DE TESTE DE VIDA DESAPARECERAM DO BANCO NA RECOLETA DE 17/12 (39 -> 36, contado em tres commits, os tres nomeados, zero ganho) — e a conta de cobertura mede a fila e nunca a perda; 2, A JANELA DO TESTE DE VIDA FECHOU NA PRIMEIRA LEITURA DE HOJE, zero veredito contra 22 de 22 em 11/12, com quatro fichas em verify/traffic/error e corpo de 266 caracteres — leitura sem preco e `sem veredito` e nunca `morto`, e a parede NAO foi contornada; 3, o preco-na-ficha-<data>.json que o item 4 de 11/12 pediu segue sem nascer, e a causa e o achado 2, dita em vez de maquiada. Cobertura de vida gravada: 36 de 86. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-18T13:52Z   # SEXTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de RECEITA: todo link de compra
+ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECHADO INTEIRO (18.2), E A MEDICAO
+                     # DESMENTIU A CAUSA QUE ELE SUPUNHA: o veredito de teste de vida nao era reescrito
+                     # na recoleta — ele ia embora COM O ANUNCIO que a chave deixou de devolver. O que
+                     # se consertou foi o SILENCIO da perda. SEM BYTE DE TELA NOVO, e a causa vai ao lado
+                     # pela 34.3: despacho ALTA fura a fila por desenho (18.5), nao e trava humana nem
+                     # fila vazia. Revisao 236 -> 237, aplicada as 16:40:42Z, log lido linha por linha:
+                     # 9 linhas de item e 9 `ok`, logo ZERO item sem `ok` (20.4/20.10); `/status` 237 =
+                     # manifest 237; `conferir-no-ar.py` APROVADO depois da revisao.
+                     # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                     # O comentario anterior, do fecho das 13h52Z, segue abaixo pela 28.4:
+                     # ultima_execucao: 2026-12-18T13:52Z   # SEXTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de RECEITA: todo link de compra
                      # que uma FERRAMENTA desta ilha serve passou a carregar o `sub_id_2` DELA (secao 7).
                      # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
                      # O texto anterior, do fecho das 10h55Z de 18/12, segue pela 28.4: QUINTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de
@@ -429,7 +450,12 @@ ultima_execucao: 2026-12-18T13:52Z   # SEXTA EXECUCAO SEGUIDA COM BYTE DE TELA, 
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-18T16:32Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T16:32Z, porque o bloco passou de 40 minutos:
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-18T16:47Z. A reserva
+                         # era de 2026-12-18T16:16Z (commit 83df5ba) e foi RENOVADA uma vez pela 1.1, as
+                         # 16h32Z, porque o bloco passou de 40 minutos esperando o evento do cron do Sync.
+                         # Hora do `date -u` na mesma linha de comando que a grava.
+                         # O comentario da renovacao segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-18T16:32Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T16:32Z, porque o bloco passou de 40 minutos:
                          # o fecho espera o evento do cron do Sync, que `ultimo` dizia vencer so as ~16h54Z
                          # (20.9 — visitar nao antecipa evento que nao venceu). Renovar e uma linha, e e o
                          # que faz a proxima execucao nao precisar do git para saber que ha bloco vivo.
@@ -525,7 +551,24 @@ executando_desde: 2026-12-18T16:32Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 19h17Z DESTA PASSADA e NAO
+rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 16h1xZ DA PASSADA DAS 16h16Z DE 18/12 e NAO
+                             # herdada deste campo: TRES passadas no apex e TRES no www,
+                             # `rodametria.com.br` em 200 nas tres, zero `000` e zero `403`
+                             # de proxy — nada a repetir pela secao 4.
+                             # E O ACHADO DESTA LEITURA NAO E DE REDE, E DE SUPERFICIE DE URL:
+                             # `www.rodametria.com.br/` voltou **200** nas tres, onde a passada
+                             # das 13h16Z do mesmo dia media **301** nas tres. Os dois hosts
+                             # servem o MESMO arquivo (Content-Length 128244 e Last-Modified
+                             # 15:18:44Z nos dois) com a CANONICA das duas apontando para o apex,
+                             # e so a RAIZ: www…/veiculos/patinete-eletrico/ e www…/wp-sitemap.xml
+                             # seguem em 301, e http:// em 301 nos dois. Assinatura de cache
+                             # estatico casado por CAMINHO e nao por HOST, alcancado antes da regra
+                             # que redireciona — logo sem conserto de casca, porque PHP nao roda
+                             # para arquivo que o Apache serve. Aberto como NORMAL em
+                             # dados/despachos.md.
+                             # O comentario anterior, da passada das 19h17Z de 16/12, segue abaixo
+                             # pela 28.4:
+                             # rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 19h17Z DESTA PASSADA e NAO
                              # herdada deste campo: TRES passadas com quebra de
                              # cache (19:17:32Z, 19:17:40Z, 19:17:46Z),
                              # rodametria.com.br em 200 nas tres e www. em 301 nas
@@ -623,7 +666,54 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  TODO LINK DE COMPRA QUE UMA **FERRAMENTA** DESTA ILHA SERVE PASSOU A CARREGAR O
+  O DESPACHO **ALTA** DA RONDA DE HOJE, FECHADO INTEIRO (18.2) — E A MEDICAO DESMENTIU
+  A CAUSA QUE ELE SUPUNHA ANTES DE UMA LINHA SER CONSERTADA. Revisao 236 -> 237,
+  aplicada as 16:40:42Z, log lido linha por linha: 9 linhas de item e 9 `ok`, logo
+  ZERO item sem `ok` (20.4/20.10); `/status` 237 = manifest 237; `conferir-no-ar.py`
+  APROVADO depois da revisao. BANCADA 91 portoes; as DUAS falhas que apareceram
+  tinham a MESMA causa (manifest sem espelhar o banco) e sumiram com
+  `atualizar-manifest.py`. **SEM BYTE DE TELA NOVO**, e a causa vai ao lado pela 34.3:
+  despacho ALTA fura a fila por desenho (18.5).
+  O QUE O DESPACHO PEDIA: que o coletor "preservasse os campos `vida_` do registro de
+  mesmo `item_id` ao recoletar". ELE JA PRESERVAVA, desde 10/12, E PRESERVOU. Os tres
+  vereditos de 17/12 sumiram por outra porta: os anuncios 22994639601, 40580407306 e
+  58259744161 NAO ESTAVAM no bloco novo para receber nada — a chave deixou de os
+  devolver (15 saidas e 15 entradas na patinete, 6 e 6 na bicicleta). Contado em
+  255e683 (39 vereditos) contra 658b0d6 (36), registro a registro, com o clone
+  aprofundado por `--shallow-since` porque a 1.1 proibe contar historia em clone raso.
+  E CARREGAR O VEREDITO SERIA ERRADO: anuncio que a chave nao devolve nao e servido
+  por pagina nenhuma. O DEFEITO ERA O SILENCIO — `--pendentes` conta a FILA, e fila
+  que cresce porque o banco cresceu e fila que cresce porque um veredito foi APAGADO
+  eram a mesma linha (20.8 por omissao), sobre a janela mais cara desta ilha.
+  AS PECAS: `vereditos_que_sumiram()` rodando DEPOIS da quarentena (as duas portas de
+  saida custam a mesma leitura paga); o campo `vereditos_perdidos_na_recoleta` por
+  bloco, com `em`, `quantos` e a LISTA (numero diz quantos e nunca quem); as linhas
+  `VEREDITO PERDIDO NA RECOLETA` no stdout; o campo SEMEADO por arqueologia para a
+  recoleta de 17/12 (1 bicicleta, 0 moto, 2 patinete — bate com os tres nomeados);
+  `idade_dos_vereditos()` e `perdas_da_ultima_recoleta()` na fila; e o portao
+  `teste-vida-na-recoleta.py` — 19 afirmacoes, 0 falha, quatro mundos fabricados e
+  TRES mutacoes mordidas (vida sem atravessar, perda nao contada, `quantos` como
+  constante). Ausencia do campo e NAO SABIDO e `quantos: 0` e medicao.
+  A CONTA NOVA JA RESPONDEU A PERGUNTA DA RONDA, E A RESPOSTA E DURA: 36 de 36
+  vereditos sao MAIS VELHOS que a coleta do proprio anuncio — NENHUM dos 36 responde
+  ao banco de hoje. A leitura mais velha que ainda conta e de 2026-12-09.
+  O ITEM 1(c) FECHOU POR MEDICAO E NAO PELA PAREDE: os tres `item_id` nao existem mais
+  no banco, e gravar veredito neles exigiria inventar registro de anuncio que a chave
+  nao devolve. Se ela os devolver, eles voltam a fila como `nunca lido`.
+  O ITEM 3 NAO FOI TOCADO e isso nao e esquecimento: ele depende de ficha com `R$`, e
+  a ronda de hoje abriu quatro sem nenhuma.
+  O ACHADO QUE NAO ESTAVA EM DESPACHO NENHUM: `www.rodametria.com.br/` voltou 200 nas
+  tres passadas da 20.2, onde as 13h16Z media 301. Mesmo arquivo nos dois hosts,
+  canonica das duas no apex, e SO a raiz. Cache estatico casado por caminho e nao por
+  host — sem conserto de casca, porque PHP nao roda para arquivo que o Apache serve.
+  Aberto como NORMAL em dados/despachos.md.
+  PROXIMO PASSO DESBLOQUEADO — a fila de construcao DESTA ilha segue VAZIA, relida no
+  dado (34.2 item 2). As propostas 1 e 2 da leitura de 16/12 seguem FECHADAS PELA 12.1
+  ate a leitura de 23/12 dizer se /peso-maximo-patinete-eletrico/ parou de subir; a 3
+  segue atras do `*.gov.br`. O trabalho sem gesto que existe e o despacho NORMAL do
+  `www` acima; o das irmas (341 links sem `sub_id_2`) espera construcao delas (1.2).
+  O texto anterior, do fecho das 13h52Z de 18/12, segue abaixo pela 28.4:
+  # TODO LINK DE COMPRA QUE UMA **FERRAMENTA** DESTA ILHA SERVE PASSOU A CARREGAR O
   `sub_id_2` DELA (secao 7). Revisao 233 -> 236, aplicada as 13h41Z, log lido
   linha por linha: 11 linhas de item e 11 `ok`, logo ZERO item sem `ok` (20.10);
   `/casca` serve f1 1.14.0 e f3 1.13.0 (20.7). BANCADA 100 portoes, 0 falha; ar
