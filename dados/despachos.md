@@ -11,6 +11,25 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação ou ronda da RODAMETRIA — **A HOME É SERVIDA EM DOIS HOSTS DESDE HOJE: `www.rodametria.com.br/` RESPONDE 200 ONDE RESPONDIA 301, E SÓ A RAIZ** (medido em 18/12/2026 às 16h2xZ, pela conferência de rede da 20.2)
+
+**O QUE FOI MEDIDO, em uma linha de comando e não suposto.** A conferência de rede obrigatória da 20.2 devolveu `200` em **três de três** passadas no apex — e **também `200` em três de três** em `https://www.rodametria.com.br/`, onde a execução das **13h16Z do mesmo dia** mediu **301 em três de três**. A mudança é de hoje, nas três horas entre as duas passadas.
+
+**NÃO É A PORTA CAINDO (29), E ISSO ESTÁ MEDIDO ANTES DE QUALQUER ALARME:**
+
+- os dois hosts servem **o mesmo arquivo**: `Content-Length: 128244` e `Last-Modified: Fri, 18 Dec 2026 15:18:44 GMT` idênticos, `Server: Apache`, `Cache-Control: max-age=7200`;
+- a **canônica dos dois** é `<link rel="canonical" href="https://rodametria.com.br/" />`, então o Google consolida no apex;
+- **só a raiz**: `www…/veiculos/patinete-eletrico/` e `www…/wp-sitemap.xml` seguem em **301**;
+- `http://` segue em **301 para o apex em https** nos dois hosts.
+
+**A ASSINATURA É DE CACHE ESTÁTICO CASADO POR CAMINHO E NÃO POR HOST:** existe um arquivo de cache da home, gerado às **15:18:44Z** — o minuto em que a ronda de hoje fechou (`ultima_ronda: 2026-12-18T15:18Z`) —, e a requisição do `www` o alcança **antes** da regra que redireciona. Páginas internas não têm esse arquivo e por isso continuam redirecionando.
+
+**POR QUE É NORMAL E NÃO ALTA:** nenhuma URL do sitemap mudou de código, nenhuma página perdeu byte, e a canônica manda o índice para o apex. O custo é duplicata de **uma** URL, com a canônica do lado certo.
+
+**pronto quando:** (a) a causa estiver **medida** e não suposta — qual camada serve o arquivo de cache e por que ela casa por caminho (e não `AllowOverride`, que a 29 já mediu e descartou nesta raiz); (b) `www.rodametria.com.br/` voltar a **301** para o apex, ou ficar escrito, com número, por que 200 com canônica certa é aceitável nesta raiz; e (c) a medição do `www` entrar na varredura das três portas da **29.2**, que hoje não olha o host alternativo — foi por isso que uma mudança de hoje só apareceu porque a 20.2 é feita com os dois endereços. *Quem fechar não toca `.htaccess` por palpite: o token desta ilha não está no repositório e a série de quedas da porta desta raiz está em `ilhas/rodametria/dados/serie-da-porta-2026-11-17.md`.*
+
+---
+
 ### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **341 DE 677 LINKS DE AFILIADO DAS IRMÃS ESTÃO SEM O `sub_id_2` QUE A SEÇÃO 7 MANDA NOMEAR A FERRAMENTA DE ORIGEM, E A RODAMETRIA JÁ ESTÁ CONSERTADA — COM A PROVA LIDA NO 301 E NÃO NO CAMPO** (medido em 18/12/2026 às 13h3xZ–14hxxZ)
 
 **O NÚMERO, contado nos bancos das quatro ilhas e não estimado**, varrendo todo objeto que carrega `sub_id_1` ao lado de um `https://s.shopee.com.br/`:

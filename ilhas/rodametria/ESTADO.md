@@ -429,7 +429,12 @@ ultima_execucao: 2026-12-18T13:52Z   # SEXTA EXECUCAO SEGUIDA COM BYTE DE TELA, 
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-18T16:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes.
+executando_desde: 2026-12-18T16:32Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T16:32Z, porque o bloco passou de 40 minutos:
+                         # o fecho espera o evento do cron do Sync, que `ultimo` dizia vencer so as ~16h54Z
+                         # (20.9 — visitar nao antecipa evento que nao venceu). Renovar e uma linha, e e o
+                         # que faz a proxima execucao nao precisar do git para saber que ha bloco vivo.
+                         # O comentario da reserva original segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-18T16:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes.
                          # Ilha em FOCO pela 1.2 (`foco.md` nomeia a rodametria), achada com `executando_desde: null`
                          # — e com null a 1.1 diz que nao ha bloco da Fundacao vivo, entao nao houve reserva vencida
                          # para o git desempatar. Hora do `date -u` na mesma linha de comando que a grava.
