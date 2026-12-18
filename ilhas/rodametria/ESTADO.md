@@ -450,7 +450,12 @@ ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECH
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-18T16:47Z. A reserva
+executando_desde: 2026-12-18T19:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes.
+                         # Ilha em FOCO pela 1.2 (`foco.md` nomeia a rodametria), achada com `executando_desde: null`
+                         # — e com null a 1.1 diz que nao ha bloco da Fundacao vivo, entao nao houve reserva vencida
+                         # para o git desempatar. Hora do `date -u` na mesma linha de comando que a grava.
+                         # O comentario do fecho das 16h47Z de 18/12 segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho daquela execucao (passo 7 da secao 1), as 2026-12-18T16:47Z. A reserva
                          # era de 2026-12-18T16:16Z (commit 83df5ba) e foi RENOVADA uma vez pela 1.1, as
                          # 16h32Z, porque o bloco passou de 40 minutos esperando o evento do cron do Sync.
                          # Hora do `date -u` na mesma linha de comando que a grava.
