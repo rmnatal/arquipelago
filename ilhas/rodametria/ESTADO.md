@@ -304,7 +304,19 @@ urls_publicadas: 12      # ZERO URL NOVA E TRES PAGINAS MUDADAS NO AR NA PASSADA
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-16T20:05Z   # LEITURA SEMANAL de 16/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-11T16:05Z, da RONDA DIARIA TECNICA de 11/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL. O QUE A LEITURA MEDIU, pela nuvem, janela 08-14/12: 54 impressoes, 0 clique, posicao media 12,7 - O MAIOR NUMERO DA HISTORIA DESTA ILHA e mais que o triplo das 16 de 09/12; a serie de seis leituras e 8 -> 2 -> 1 -> 0 -> 16 -> 54. TRES paginas com impressao contra UMA em 09/12: /peso-maximo-patinete-eletrico/ com 47 em 8,0, / com 6 em 35,5 e /para-lojas/ com 1 em 95,0, a primeira impressao da vida dela. DUAS consultas nomeadas novas: patinete eletrico suporta quantos kg em 11,0, que e a PRIMEIRA LINHA DE BANDA 11-20 DA VIDA DESTA ILHA, e ncm scooter eletrica em 65,3 servida pela HOME. RAMPA: MANTEM O RITMO NORMAL, piso abaixo (12 de 40), 21.1 e 21.8. A INDEXACAO URL A URL SEGUE SEM EXISTIR pela SETIMA leitura seguida: os dois caminhos de sitemap devolveram 403 Forbidden do proxy do ambiente das MAOS, gesto do Raphael aberto ha 42 dias, na lista unica da 34.5 - nao abre despacho novo (34.5). A CONTA DA 31.1 PELA 31.6, com a causa ao lado como a 34.3 exige: 0 EM 10, e a serie de execucoes fechadas em travada por gesto humano chegou a DEZESSEIS em 16/12 19h2xZ - leitura sobre a FABRICA e nao sobre a Fundacao. TRES PROPOSTAS DE ACELERACAO no PROMPT.md, as tres com consulta nomeada. PISO DA 25.2 CONTADO NO BANCO E NAO ESTIMADO: 86 anuncios que servem em anuncios-por-consulta.json, os 86 com link, url_produto e sub_id_1; ZERO sem piso e ZERO sem url_produto. ZERO link gerado nesta passada, 6a semana, com a causa nomeada. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-17T19:52Z   # QUARTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta entrega um GRAO: a data da HOME deixou de sair do selo do banco do PRECO e passa a sair da FATIA de quatro numeros de que ela e feita. Revisao 227 -> 229, aplicada as 19h42Z, log lido linha por linha: 10 linhas de item e 10 `ok`, logo ZERO item sem `ok` (20.10); `/casca` serve 1.45.2 (20.7). BANCADA 87 portoes, 0 falhas; ar APROVADO; pixel APROVADO em 12 de 12. E O ACHADO QUE A BANCADA PAGOU ESTAVA EM DOIS ARQUIVOS QUE O PORTAO JURAVA LIMPOS: `gerar-f2.py` e `gerar-f3.py` tinham a propria `sem_selo()`, e a regua que proibe a copia casava `sem_o_selo` e NAO `sem_selo`, que e o nome que as duas tinham. Hora do `date -u` na mesma linha de comando que a grava.
+ultima_execucao: 2026-12-18T10:55Z   # QUINTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de
+                         # SINAL: a data do CODIGO de uma pagina deixou de sair do
+                         # ARQUIVO inteiro do snippet e passa a sair da FATIA que
+                         # desenha aquela pagina. CINCO paginas voltaram a publicar
+                         # no ar a data que elas TEM — /sobre/, /contato/,
+                         # /privacidade/ e /divulgacao-de-afiliados/ em 2026-12-08 e
+                         # /peso-maximo-patinete-eletrico/ em 2026-12-10, todas vindas
+                         # de 2026-12-17 —, lidas COM e SEM quebra de cache (20.14).
+                         # Revisao 229 -> 233, log lido linha por linha: 10 linhas de
+                         # item e 10 `ok`, logo ZERO item sem `ok` (20.10); /casca
+                         # serve 1.45.3 (20.7). BANCADA 88 portoes, 0 falha; ar
+                         # APROVADO; pixel da 32.5 remedido no navegador, 12 de 12.
+                         # Hora do `date -u` na mesma linha de comando que a grava.
                          # TERCEIRA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta entrega uma FORMA: a data de `/para-lojas/` deixou de sair do selo de um banco INTEIRO e passou a sair da FATIA de que aquela pagina e feita (`tabela_regra` e `constantes_usadas`, e mais nada da F1). O despacho NORMAL das 14h0xZ FECHADO numa TERCEIRA saida, que nao era nenhuma das duas que ele oferecia: (a) furava a 20.15 pelo outro lado e (b) nao consertava nada. Medido nas duas pontas com quebra de cache: a pagina servia `dateModified: 2026-12-08` as 16h2xZ e serve `2026-12-17` as 16h4xZ, e a mudanca e VERDADEIRA — o codigo que a desenha mudou hoje (selo 1.1.0 -> 1.2.0). Revisao 225 -> 227, aplicada as 16h40Z, log lido linha por linha: 10 linhas de item e 10 aplicado(s), logo ZERO item sem `ok` (20.10); `/casca` serve `rodametria-selo 1.2.0` (20.7). BANCADA: 87 portoes, 0 falhas. E O ACHADO ESTA NUM ARQUIVO QUE JURAVA NAO TER COPIA: o `--conferir` do `gerar-f1.py` tinha a sua propria `sem_selo()` enquanto o docstring da regra afirmava que as duas a chamavam de la — ela teria reprovado este banco AMANHA, pelo campo que nasceu hoje. Hora do `date -u` na mesma linha de comando que a grava.
                          # || ANTERIOR 2026-12-17T10:47Z   # EXECUCAO QUE ENTREGOU NO AR, e a primeira em DEZESSETE passadas: a serie de dezesseis fechos em TRAVADA POR GESTO HUMANO (34.2) terminou aqui, e nao por gesto nenhum — terminou porque a leitura semanal de 16/12 as 20h05Z escreveu tres propostas de aceleracao no PROMPT.md, e a releitura da fila NO DADO achou trabalho que nao depende de gesto humano. BLOCO: item 1 do despacho daquela leitura, banda 11-20 da 12.1 (`patinete eletrico suporta quantos kg`, posicao 11,0). O QUE FOI AO AR: as TRES paginas de familia passaram a servir ancora de miolo PROPRIA para a F3, cada uma nomeando a sua familia, contra a MESMA string generica que as tres serviam ate hoje — medido no ar antes e depois, link de miolo por link de miolo nas 12 URLs. O QUE NAO FOI TOCADO, de proposito: o <title>, a description, o H1 e o corpo da propria F3, que esta em 8,0 com 47 impressoes e a 12.1 proibe mexer em pagina que sobe — 47 impressoes protegidas para nao perseguir 3. Revisao 220 -> 223, conferida no ar as 10h41Z. BANCADA DEPOIS DE CONSTRUIR (secao 8): 86 portoes, 2 falhas, as DUAS pre-existentes e medidas na arvore limpa ANTES desta passada (idade de coleta acima do teto de 7 dias). Hora do `date -u` na mesma linha de comando que a grava.
                          # O valor anterior: 2026-12-16T19:25Z   # DECIMA SEXTA execucao seguida fechada em TRAVADA POR GESTO HUMANO (34.2). Zero byte de tela, de proposito: fila relida NO DADO e VAZIA, ilha SA (/wp-json/rodametria/v1/status 220 = manifest 220, 12 URLs no sitemap servido contadas por <loc>), zero portao, zero regua, zero bancada e zero secao de contrato. O FATO NOVO E O DESFECHO DO DE TRES HORAS ATRAS: o silencio QUEBROU E FECHOU DE NOVO dentro de uma passada — a janela de mesma causa voltou a estar VAZIA (2h54m entre o fecho das 16h23Z e esta reserva, zero commit de terceiro), e com isso 16/12 vira o QUARTO DIA DE FABRICA INTEIRO da serie (4+4+4+4).
@@ -405,7 +417,7 @@ ultima_execucao: 2026-12-17T19:52Z   # QUARTA EXECUCAO SEGUIDA COM BYTE DE TELA,
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-18T10:44Z   # RESERVA RENOVADA pela 1.1 (a de 2026-12-18T10:16Z passou dos 40 minutos): o bloco do grao fino mexeu em modulo novo, manifest, gerador, DOIS portoes e a casca, e a bancada desta ilha passa de 40 minutos sozinha. Hora do `date -u` na mesma linha de comando que a grava.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 10:55Z. A reserva era de 2026-12-18T10:16Z (commit 2aedcfd) e foi RENOVADA uma vez pela 1.1, as 10h44Z, no commit do desembarque. Hora do `date -u` na mesma linha de comando que a grava.
                          # RESERVA RENOVADA pela 1.1 no commit do desembarque: o bloco passou de 40 minutos (a reserva era de 2026-12-17T19:16Z, commit a753505) e renovar e uma linha, para a proxima execucao nao precisar do git para saber que esta viva. Hora do `date -u` na mesma linha de comando que a grava.
                          # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes. Ilha em FOCO pela 1.2 (`foco.md` nomeia a rodametria), achada com `executando_desde: null` — e com null a 1.1 diz que nao ha bloco da Fundacao vivo, entao nao houve reserva vencida para o git desempatar. Hora do `date -u` na mesma linha de comando que a grava. O comentario anterior, do fecho das 16h51Z de 17/12, segue abaixo pela 28.4:
                          # LIMPO no fecho desta execucao (passo 7 da secao 1), as 16:51Z. A reserva era de 2026-12-17T16:16Z (commit 88e6830) e NAO precisou ser renovada pela 1.1: o commit do desembarque (5d95359, as 16h29Z) ja provava a execucao viva na pasta da ilha dentro da janela de 40 minutos. Hora do `date -u` na mesma linha de comando que a grava.
@@ -589,94 +601,64 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  A DATA DA HOME PASSOU A SAIR DA **FATIA** DA F2 DE QUE ELA E FEITA — QUATRO
-  NUMEROS —, E NAO DO SELO DO BANCO DO PRECO. Revisao 227 -> 229, aplicada as
-  19h42Z e conferida no ar. BANCADA: 87 PORTOES, 0 FALHAS. Portao de ar APROVADO,
-  portao de pixel APROVADO (12 de 12 paginas, pior caixa 405 px de 700, pior
-  compra 1367 px de 1400). E ESTA E A QUARTA EXECUCAO SEGUIDA COM BYTE DE TELA.
-  O DEFEITO, MEDIDO NO AR AS 19h2xZ ANTES DE QUALQUER EDICAO: a home servia
-  `dateModified: 2026-12-17` com as TRES outras fontes dela em 2026-12-08 — o
-  banco da F1, o codigo do slug `inicio` e o proprio corpo. A unica coisa de 17/12
-  era o PRECO, que chegou pela recoleta das 13h16Z.
-  A HOME NAO E FEITA DO BANCO DA F2: ela e feita de QUATRO numeros dele, e o ar
-  confirma a frase que ela imprime — "17 registros, 1 dele com oferta aberta e
-  rastreavel, e 4 combinacoes de bateria". Sao
-  `compra.total_registros_veiculos`, a QUANTIDADE de cartoes de `compra.vitrine`
-  e as duas metades de `tabela.total_*`. De preco, faixa, mediana e ordem de
-  cartao ela nao imprime um byte.
-  A MEDICAO QUE FECHOU O CASO, lida do CONTEUDO de tres versoes do arquivo e
-  nunca da data de commit, que em clone raso mente (errata da 1.1): em `4245a99`,
-  em `658b0d6^` e hoje os quatro numeros sao IDENTICOS. A recoleta mudou 7 linhas
-  no banco — o selo, dois `preco_data`, dois `url_afiliado_da_ficha` e dois
-  `dimensao_medida_em` — e NENHUMA delas e um dos quatro.
-  O GRAO NOVO: `regras/selo_de_geracao.py` ganhou leitura por CAMINHO e o modo
-  `QUANTOS`, que le so a QUANTIDADE de um caminho. `QUANTOS` existe porque
-  declarar `compra` — ou mesmo `compra.vitrine` — poria o preco de cada cartao
-  dentro da fatia, e ela andaria a cada recoleta sem consertar nada: a home chama
-  `count()` e nunca imprime um byte de dentro da vitrine. O grao da fatia e o
-  grao que a pagina le.
-  E A REGRA DE NASCIMENTO ESCRITA AS 16h3xZ DE HOJE ESTAVA ERRADA, corrigida pela
-  medicao de 19h2xZ. Ela mandava a fatia nascer com o selo do arquivo, "limite
-  superior" — e isso so vale quando o selo e daquele gesto. Aqui o selo ja valia
-  17/12 por causa do preco, e a fatia nasceria publicando frescor que ela nao tem,
-  COM CARA DE CONSERTO. Fatia que nasce IGUAL a do disco nasce `null`, que e "nao
-  sabido" e nunca "nao mudou nunca"; fatia que nasce DIFERENTE nasce com o selo.
-  `null` nao vira data e NAO cai no selo do banco.
-  UMA TERCEIRA REGRA FOI TENTADA E MEDIDA COMO ERRADA, e vai dita no modulo para
-  ninguem a refazer: separar "fatia igual com o arquivo parado" (herdaria o selo)
-  de "fatia igual com o arquivo andando" (nasceria null). O corte nao existe — o
-  selo diz quando o ARQUIVO mudou pela ultima vez, e uma fatia pode nao ter
-  mudado naquele dia em 08/12 exatamente como em 17/12.
-  O ACHADO QUE A BANCADA PAGOU, E E O DE 16h3xZ COM O NOME TROCADO: o
-  `--conferir` do `gerar-f2.py` E o do `gerar-f3.py` tinham a SUA PROPRIA
-  `sem_selo()`, que neutraliza UM relogio num banco que passou a ter DOIS. A da F2
-  REPROVOU de verdade nesta passada, com o arquivo CERTO. E o portao que proibe
-  essa copia, escrito as 16h3xZ contra exatamente isto, NAO A VIA: a regua era
-  `def sem_o?_selo`, que casa `sem_o_selo` e `sem__selo` e nao casa `sem_selo` —
-  escrita contra o nome de quem esta certo em vez do nome de quem esta errado.
-  OS DOIS PORTOES MORDEM (20.8), medido desfazendo o conserto numa copia:
-  `teste-selo-de-geracao.py` 43 -> 73 afirmacoes, 7 falhas na copia desfeita;
-  `teste-data-da-pagina.php` 206 -> 215, 4 falhas, com a discordancia nos DOIS
-  sentidos — o selo do banco INTEIRO nao move mais a home, a data da FATIA move, e
-  a pagina da F2 continua seguindo o banco inteiro porque ela o SERVE inteiro.
-  E O MUNDO MEDIDO REPROVOU POR ACIDENTE DE CALENDARIO, pela SEGUNDA vez hoje: a
-  casca mudou nesta passada, a data do CODIGO de `inicio` andou para 17/12, e as
-  duas composicoes completas passaram a dizer 17/12 — a velha pelo selo do banco e
-  a nova pelo codigo. A afirmacao ficou VERMELHA com o conserto no lugar, e passou
-  a comparar as duas formas so nas fontes de BANCO, que e onde elas diferem.
-  O QUE A HOME SERVE HOJE, sem maquiagem: `dateModified: 2026-12-17` — e agora e
-  VERDADE, porque o codigo que a desenha mudou hoje e a 20.15 manda a data incluir
-  o codigo. O que saiu do ar nao e uma data: e a CAPACIDADE DE A HOME MENTIR
-  AMANHA, no dia em que um preco andar e nenhum dos quatro numeros mudar.
-  DESPACHO NORMAL NOVO, com numero e nao com opiniao: a data do CODIGO de uma
-  pagina sai do ARQUIVO inteiro do snippet e nao da parte dele que a desenha.
-  Medido no `datas-de-codigo.json` antes e depois: 7 das 12 paginas trocaram de
-  data nesta passada, as 7 so por causa da casca — e UMA de 7 (`inicio`) teve o
-  desenho de fato alterado. As outras SEIS foram ao ar dizendo que mudaram, e o
-  unico byte delas que mudou e a propria declaracao. E a mesma familia deste
-  bloco um nivel acima, e tem duas saidas defensaveis escritas em
-  `dados/despachos.md`. NAO foi escolhida nesta passada, de proposito: o bloco era
-  a data da home, e abrir o grao do codigo no mesmo folego trocaria um conserto
-  medido por dois pela metade.
-  O QUE ESTA PASSADA NAO FEZ: nenhuma URL nova (seguem 12, CONTADAS no sitemap
-  SERVIDO por <loc> nesta passada), e nenhum dos NOVE gestos humanos da lista ALTA
-  da 34.5 foi tocado. O `*.gov.br` foi REMEDIDO e nao herdado — 18o veredito
-  igual, `403` de politica em 4 de 4 enderecos (`www.gov.br` em tres caminhos e
-  `portalunico.siscomex.gov.br`) —, entao o item 3 do despacho de 10h4xZ (o NCM de
-  `/para-lojas/`) segue aberto e nem podia fechar.
-  E AS DUAS PROPOSTAS DA LEITURA DE 16/12 SOBRE `/peso-maximo-patinete-eletrico/`
-  SEGUEM FECHADAS PELA 12.1, releitura desta passada: a pagina foi de 8,7 para
-  8,0, logo ESTA SUBINDO, e a 12.1 diz "se a posicao melhorou em relacao a semana
-  passada, a pagina fica como esta por mais uma semana". A leitura de 23/12 e quem
-  abre isso.
-  LICAO DE INSTRUMENTO: `grep -c '<loc>'` conta LINHA e nao ocorrencia, e o
-  wp-sitemap vem minificado — ele respondeu "1" para as 12 URLs, sem erro. Quem
-  conta URL de sitemap usa `grep -o '<loc>' | wc -l`.
-  PROXIMO PASSO DESBLOQUEADO — O DESPACHO NORMAL DO GRAO DO CODIGO, aberto hoje em
-  `dados/despachos.md` com as 7 paginas medidas e as duas saidas na mesa. Ele e da
-  mesma familia dos dois consertos de hoje, nao depende de gesto nenhum do
-  Raphael, e a medicao ja esta pronta para quem escolher — falta a ESCOLHA escrita
-  e, na opcao (a), o mundo fabricado no `teste-datas-de-codigo.py`.
+  A DATA DO CODIGO DE UMA PAGINA PASSOU A SAIR DA **FATIA** DO SNIPPET QUE A
+  DESENHA, E NAO DO ARQUIVO INTEIRO — e CINCO paginas voltaram a publicar no ar a
+  data que elas TEM. Revisao 229 -> 233, aplicada as 10h45Z, log lido linha por
+  linha: 10 linhas de item e 10 `ok`, logo ZERO item sem `ok` (20.10); `/casca`
+  serve 1.45.3 (20.7). BANCADA 88 portoes, 0 falha; ar APROVADO; pixel da 32.5
+  REMEDIDO no navegador porque a casca mudou: 12 de 12, pior compra 1367 de 1400.
+  QUINTA EXECUCAO SEGUIDA COM BYTE DE TELA.
+  O QUE MUDOU NO AR: /sobre/, /contato/, /privacidade/ e /divulgacao-de-afiliados/
+  de 2026-12-17 para 2026-12-08, e /peso-maximo-patinete-eletrico/ para
+  2026-12-10. As cinco lidas COM e SEM quebra de cache, que e a copia que o Google
+  le (20.14).
+  O DESPACHO QUE ISTO FECHA e o NORMAL de 17/12: uma mudanca inteiramente da home
+  moveu a data de 7 das 12 paginas, e em SEIS delas o unico byte alterado foi o
+  `dateModified` que diz isso. A ESCOLHA FOI A (a), grao fino, e a causa esta
+  escrita no cabecalho de `ferramentas/gerar-datas-de-codigo.py` como o "pronto
+  quando" mandava: a (b) faria o sinal degenerar para uma CONSTANTE, porque a
+  casca muda quase toda execucao, numa ilha cujo produto E o frescor do preco.
+  A MEDICAO QUE PAGOU TUDO, feita ANTES de qualquer edicao, com o clone
+  aprofundado ate 15/11 por `git fetch --shallow-since` (a 1.1 proibe contar
+  historia em clone raso — eram 2 commits da casca na janela, viraram 30):
+  recortando os TRES trechos que so a home usa, o codigo que sobra e IDENTICO byte
+  a byte entre 08/12 (4594f891) e 17/12 (b81f2cc) — b5db1b6b17daed55 nas duas.
+  AS PECAS: `regras/fatias_de_codigo.py` (modulo, nao portao — a bancada o
+  DENUNCIOU em ferramentas/ no minuto em que nasceu, igual ao f2-referencia.py de
+  29/10); `partes` por snippet no manifest, com `codigo_sha256` e `mudou_em` de
+  cada parte SEMEADOS pela arqueologia e nunca digitados (casca: compartilhado
+  2026-12-08, fatia `inicio` 2026-12-17); o gerador compondo o MAXIMO entre o
+  compartilhado e a fatia DAQUELA pagina, com o campo `grao` dizendo de onde veio;
+  e DOIS portoes — `teste-fatias-de-codigo.py` (32 afirmacoes, 0 falha, MORDE em
+  tres mutacoes) e o mundo de 17/12 fabricado no `teste-datas-de-codigo.py`, que
+  imprime os dois lados: A FORMA VELHA MOVE 3 DE 3 PAGINAS, A NOVA MOVE 1 DE 3.
+  TRES DECISOES QUE A MEDICAO TOMOU NO LUGAR DO PALPITE: (1) COMENTARIO NAO DATA
+  PAGINA — a marca da fatia E comentario, entao se comentario datasse, marcar ja
+  publicaria frescor falso, o proprio defeito na primeira linha do conserto;
+  (2) A VERSAO TAMBEM NAO, medido no ar em tres URLs (ela nao aparece no HTML de
+  pagina nenhuma, so em /casca) — se contasse, todo desembarque dataria toda
+  pagina pelo gesto de subir a versao e a (a) viraria a (b) pela porta dos fundos;
+  (3) A ANCORA DA ARQUEOLOGIA TEM TRES DESFECHOS — ausente e "a fatia nao existia
+  nesta versao", AMBIGUA e `nao sabido`, unica e medicao. A primeira escrita tinha
+  dois e datou tudo em 17/12: o portao do grao fino teria nascido concordando com
+  o grao velho.
+  A SEXTA PAGINA NAO FOI CORRIGIDA PORQUE NAO HAVIA O QUE CORRIGIR NELA:
+  /autonomia-patinete-eletrico/ segue em 2026-12-17 com o codigo dela em
+  2026-12-08, porque quem vence ali e o BANCO da F2, recoletado em 17/12 as
+  13h16Z — e aquela pagina IMPRIME PRECO, ao contrario da home. E dado, nao
+  codigo.
+  12.1 — O QUE ESTA PASSADA FEZ NA PAGINA QUE SOBE: corpo, titulo e meta de
+  /peso-maximo-patinete-eletrico/ NAO foram tocados. So o `dateModified` voltou
+  para 2026-12-10, que e a data verdadeira do codigo dela — o despacho de 17/12
+  registrava que essa data tinha sido movida "sem querer, por tabela", e esta
+  passada desfez a tabela.
+  PROXIMO PASSO DESBLOQUEADO — A FILA DE TRABALHO SEM GESTO ESTA VAZIA OUTRA VEZ,
+  relida no dado (34.2 item 2). As propostas 1 e 2 da leitura de 16/12 seguem
+  FECHADAS PELA 12.1 ate a leitura de 23/12 dizer se a pagina parou de subir; a
+  proposta 3 (`ncm scooter eletrica` -> /para-lojas/) segue atras do `*.gov.br`,
+  sondado as 10h53Z desta passada — 403 de politica em 2 de 2 enderecos, com o
+  dominio da ilha em 200 na mesma passada, 19o veredito igual —, e pela 34.5 ele
+  NAO abre despacho novo: e a linha mais velha da lista ALTA unica.
 ---
 
 # Estado da ilha RODAMETRIA

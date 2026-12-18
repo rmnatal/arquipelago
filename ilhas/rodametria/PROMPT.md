@@ -87,6 +87,15 @@ Escrito para a próxima execução não gastar a passada redescobrindo isto.
 
 ---
 
+## RELEITURA PELA 18.3 EM 18/12/2026 ÀS 10h5xZ — **O DESPACHO NORMAL DO GRÃO DO CÓDIGO ESTÁ FECHADO E CONFERIDO NO AR (revisão 233). AS PROPOSTAS 1 E 2 SEGUEM FECHADAS PELA 12.1 E A 3 PELA PAREDE DO `*.gov.br`, REMEDIDA HOJE PELA 19ª VEZ. A FILA DE TRABALHO SEM GESTO ESTÁ VAZIA OUTRA VEZ, E FOI RELIDA NO DADO**
+
+- **FECHADO HOJE:** o despacho NORMAL de 17/12 (a data do código saindo do arquivo inteiro do snippet). A escolha foi a **(a)**, grão fino por FATIA de código, com a causa e o custo no cabeçalho de `ferramentas/gerar-datas-de-codigo.py` e o mecanismo em `regras/fatias_de_codigo.py`. **Cinco páginas voltaram a publicar no ar a data que têm** — `/sobre/`, `/contato/`, `/privacidade/` e `/divulgacao-de-afiliados/` em 2026-12-08 e `/peso-maximo-patinete-eletrico/` em 2026-12-10 —, lidas com e sem quebra de cache. A sexta (`/autonomia-patinete-eletrico/`) segue em 17/12 porque o **banco** dela é de 17/12, e aquela página imprime preço: é dado, não código. O texto inteiro, com os números, está em `dados/despachos.md`.
+- **Propostas 1 e 2 (`/peso-maximo-patinete-eletrico/`): FECHADAS PELA 12.1**, não por falta de fôlego — a página foi de 8,7 (09/12) para 8,0 (16/12), logo está subindo, e a 12.1 proíbe mexer em página que sobe, o que alcança `<title>` e `meta description` tanto quanto o corpo. **Quem abre isto é a leitura semanal de 23/12.** *(E vai dito o que ESTA passada fez nela: o `dateModified` dela voltou de 2026-12-17 para 2026-12-10, que é a data verdadeira do código que a desenha. Corpo, título e meta não foram tocados.)*
+- **Proposta 3 (`ncm scooter eletrica` → `/para-lojas/`): segue aberta, e a causa é a parede.** O NCM precisa entrar no banco com fonte e data, e a fonte oficial é `*.gov.br`, **sondado às 10h53Z desta passada e não herdado: `403` de política do ambiente em 2 de 2 endereços — `www.gov.br` e `portalunico.siscomex.gov.br` —, com `rodametria.com.br` em 200 na mesma passada. 19º veredito igual, e a sonda é de duas linhas e um controle, como a 20.16 manda.** É o gesto mais velho da lista ALTA da 34.5, e pela 34.5 **não abre despacho novo**.
+- **O QUE SOBROU DE TRABALHO SEM GESTO: nada medido hoje.** A fila de construção foi relida no dado (34.2 item 2) e está vazia; o único resto do assunto de hoje está escrito no fim do despacho fechado e **não alcança página nenhuma**: o `mudou_em` do ARQUIVO continua datado pelos bytes, então ele anda por mudança só de comentário. Quem data página agora são as `partes`.
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL) — A ILHA EM FOCO TOTAL MAIS QUE TRIPLICOU A IMPRESSÃO (16 → 54) E GANHOU A PRIMEIRA LINHA DE BANDA DO DINHEIRO DA VIDA DELA; E A PROPORÇÃO DA 31.1 É **0 EM 10**, COM A CAUSA JUNTO PELA 34.3
 
 **RAMPA: MANTÉM O RITMO NORMAL.** `piso: abaixo` (12 URLs de 40, faltam 28); pela 21.1 e pela 21.8 a série de indexação não autoriza nem proíbe leva nenhuma nesta ilha. O que limita é o teto da 21.4 e os portões da 21.3 — e, hoje, a trava da 34.
