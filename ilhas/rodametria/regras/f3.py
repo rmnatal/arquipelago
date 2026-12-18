@@ -98,6 +98,46 @@ CONSTANTE_DO_TETO_DE_MERCADO = "teto-de-carga-do-mercado-brasileiro"
 # `chave`, que e ASCII.
 PRATELEIRA = "veiculos/patinete-eletrico"
 
+# A SUPERFICIE DESTA FERRAMENTA, que e o `sub_id_2` dos links que ela serve
+# (secao 7). Ate 18/12/2026 esta pagina servia o MESMO encurtamento que a home e
+# que a pagina de produto, com a casa do segundo sub-id VAZIA no `utm_content` do
+# 301 — medido, nao suposto. A causa inteira esta em `regras/superficies.py`.
+SUPERFICIE = "f3"
+
+
+def _link_da_minha_superficie(piso):
+    """O link que a F3 serve, lido do `piso_da_busca` da prateleira dela.
+
+    TERCEIRA ESCRITA DA MESMA DECISAO, de proposito (secao 8) — as outras duas
+    sao `link_da_superficie()` de `regras/superficies.py` e
+    `_link_da_minha_superficie()` de `regras/f1.py`. O portao
+    `ferramentas/teste-sub-id-da-superficie.py` alimenta as tres com o MESMO piso
+    fabricado e REPROVA na divergencia.
+
+    NAO CAI PARA O LINK BASE EM SILENCIO, pelo mesmo motivo da irma: o base e da
+    pagina de produto, e servi-lo aqui atribui a venda da F3 aquela pagina.
+    """
+    linha = ((piso or {}).get("por_superficie") or {}).get(SUPERFICIE) or {}
+    url = str(linha.get("url_busca") or "").strip()
+    sub2 = str(linha.get("sub_id_2") or "").strip()
+    if not linha:
+        causa = ("o piso nao traz a superficie %r em `por_superficie` — rode "
+                 "`ferramentas/coletar-piso-da-vitrine.py --gravar`" % SUPERFICIE)
+    elif not url:
+        causa = str(linha.get("motivo_sem_url_busca") or
+                    "a superficie %r esta no piso e sem `url_busca`" % SUPERFICIE)
+    elif not url.startswith("https://s.shopee.com.br/"):
+        causa = "o link da superficie %r nao e encurtado da Shopee: %r" % (SUPERFICIE, url)
+    elif sub2 != SUPERFICIE:
+        causa = ("o link da superficie %r declara `sub_id_2` %r — a venda chegaria "
+                 "atribuida a outra tela" % (SUPERFICIE, sub2 or None))
+    else:
+        causa = ""
+    return {"url_busca": url if "" == causa else None,
+            "sub_id_2": sub2 if "" == causa else None,
+            "por_que_nao": causa or None}
+
+
 MOLDES = {
     # A RESPOSTA PRINCIPAL, e ela nao depende do banco.
     "precisa": (
@@ -298,13 +338,18 @@ def piso_da_busca(consultas):
             break
 
     piso = (c or {}).get("piso_da_busca") or {}
-    url = str(piso.get("url_busca") or "").strip()
+    # O LINK DESTA FERRAMENTA, E NAO O LINK BASE (18/12/2026, secao 7).
+    meu = _link_da_minha_superficie(piso)
+    url = str(meu.get("url_busca") or "").strip()
     prateleira = str((c or {}).get("consulta") or "").strip()
 
     if c is None:
         causa = "a consulta %r nao existe no banco de ofertas" % PRATELEIRA
-    elif not url:
+    elif not str(piso.get("url_busca") or "").strip():
         causa = "a consulta %r esta no banco e nao tem `piso_da_busca.url_busca`" % PRATELEIRA
+    elif not url:
+        causa = ("a consulta %r tem piso e nao tem o link da F3: %s"
+                 % (PRATELEIRA, meu["por_que_nao"]))
     elif not prateleira:
         causa = "a consulta %r nao declara o nome visivel em `consulta`" % PRATELEIRA
     else:
@@ -318,6 +363,9 @@ def piso_da_busca(consultas):
         "url_busca": url or None,
         "url_busca_produto": str(piso.get("url_busca_produto") or "") or None,
         "sub_id_1": str(piso.get("sub_id_1") or "") or None,
+        # A SUPERFICIE DO LINK QUE ESTA TELA SERVE, ao lado do link.
+        "sub_id_2": str(meu.get("sub_id_2") or "") or None,
+        "superficie": SUPERFICIE,
         "medido_em": str(piso.get("medido_em") or "") or None,
         "encurtamento_tentado_em": str(piso.get("encurtamento_tentado_em") or "") or None,
         "por_que_nao": causa or None,

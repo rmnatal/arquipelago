@@ -281,13 +281,32 @@ foreach (array('bicicleta_eletrica', 'autopropelido', 'ciclomotor', 'acima_do_ci
 		"o bloco da categoria `$cat` serve o destino na tela");
 }
 /* A PROCEDENCIA NAO VAZA: a prateleira do ciclomotor e a da moto, e a do
-   autopropelido e a do patinete. Piso de uma nao pode sair na outra. */
+   autopropelido e a do patinete. Piso de uma nao pode sair na outra.
+
+   ATE 18/12/2026 ESTAS DUAS LINHAS COMPARAVAM COM O LINK BASE — e exigir isso
+   era exigir o defeito: o link base e o da PAGINA DE PRODUTO, e servi-lo na home
+   faz a venda da F1 chegar atribuida aquela pagina (secao 7, e a medicao do
+   `utm_content` esta em `regras/superficies.py`). A prateleira continua sendo
+   cobrada; o que mudou e QUAL link dela a F1 serve. */
 $pa = rodametria_f1_piso_da_categoria($F1, 'autopropelido');
 $pc = rodametria_f1_piso_da_categoria($F1, 'ciclomotor');
-vale($pa['url_busca'] === $PISO_PATINETE['url_busca'],
-	'o autopropelido serve o piso do PATINETE, e nao o de outra prateleira');
-vale($pc['url_busca'] === $PISO_MOTO['url_busca'],
-	'o ciclomotor serve o piso da MOTO, e nao o de outra prateleira');
+vale($pa['url_busca'] === $PISO_PATINETE['por_superficie']['f1']['url_busca'],
+	'o autopropelido serve o piso do PATINETE na superficie f1, e nao o de outra prateleira',
+	(string) $pa['url_busca']);
+vale($pc['url_busca'] === $PISO_MOTO['por_superficie']['f1']['url_busca'],
+	'o ciclomotor serve o piso da MOTO na superficie f1, e nao o de outra prateleira',
+	(string) $pc['url_busca']);
+/* E O LADO QUE FALTAVA: ele nao e o link BASE. Sem esta linha o portao voltaria
+   a aprovar a colisao de 18/12, em que a home, a F3 e a pagina de produto
+   serviam o MESMO encurtamento. */
+vale($pa['url_busca'] !== $PISO_PATINETE['url_busca'],
+	'e o link da F1 NAO e o link base da pagina de produto — dois sub-ids nunca '
+	. 'devolvem o mesmo encurtamento, entao igualdade aqui e colisao de atribuicao',
+	$pa['url_busca'] . ' / base ' . $PISO_PATINETE['url_busca']);
+vale('f1' === $pa['sub_id_2'] && 'f1' === $pc['sub_id_2'],
+	'e o piso da F1 declara `sub_id_2` f1 ao lado do link, para a conferencia no ar '
+	. 'nao precisar resolver o encurtamento',
+	$pa['sub_id_2'] . ' / ' . $pc['sub_id_2']);
 
 echo "\n6-b. OS DOIS MUNDOS SEM PISO TEM CAUSAS DIFERENTES\n";
 $sem_cat = rodametria_f1_piso_da_categoria($F1, '');
@@ -351,9 +370,21 @@ vale($atalho_sem_cat !== $com_piso,
  * ------------------------------------------------------------------------- */
 echo "\n6-d. A F3 SERVE O PISO DA PRATELEIRA DELA\n";
 $p3 = rodametria_f3_piso_da_busca($F3);
-vale($p3['url_busca'] === $PISO_PATINETE['url_busca'],
-	'a F3 serve o piso de `patinete eletrico adulto`, que e a prateleira dela',
+vale($p3['url_busca'] === $PISO_PATINETE['por_superficie']['f3']['url_busca'],
+	'a F3 serve o piso de `patinete eletrico adulto`, que e a prateleira dela, na '
+	. 'superficie f3',
 	(string) $p3['url_busca']);
+/* A MESMA PRATELEIRA, TRES TELAS, TRES LINKS. Esta linha e a que prova que a
+   colisao medida em 18/12 nao pode voltar: ela compara os tres destinos do
+   patinete entre si. */
+vale($p3['url_busca'] !== $PISO_PATINETE['url_busca']
+	&& $p3['url_busca'] !== $PISO_PATINETE['por_superficie']['f1']['url_busca'],
+	'e o link da F3 e DIFERENTE do da pagina de produto e do da F1 — a mesma '
+	. 'prateleira servida por tres telas sao tres links, nao um',
+	$p3['url_busca'] . ' / f1 ' . $PISO_PATINETE['por_superficie']['f1']['url_busca']
+	. ' / base ' . $PISO_PATINETE['url_busca']);
+vale('f3' === $p3['sub_id_2'],
+	'e o piso da F3 declara `sub_id_2` f3 ao lado do link', (string) $p3['sub_id_2']);
 vale('' !== trim((string) $p3['frase']) && false === strpos($p3['frase'], '{prateleira}'),
 	'a frase da F3 esta preenchida, sem molde cru na tela', (string) $p3['frase']);
 vale(false === strpos((string) $p3['frase'], (string) $F3['compra']['piso_da_busca']['chave']),

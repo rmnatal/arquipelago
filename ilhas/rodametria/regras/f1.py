@@ -168,6 +168,45 @@ PRATELEIRA_DA_CATEGORIA = {
     "acima_do_ciclomotor": "veiculos/moto-eletrica",
 }
 
+# A SUPERFICIE DESTA FERRAMENTA, que e o `sub_id_2` dos links que ela serve
+# (secao 7, e a medicao no ar esta em `regras/superficies.py`). A home E a F1.
+SUPERFICIE = "f1"
+
+
+def _link_da_minha_superficie(piso):
+    """O link que a F1 serve, lido do `piso_da_busca` de uma consulta.
+
+    ESTA E A SEGUNDA ESCRITA DA MESMA DECISAO, de proposito (secao 8). A
+    primeira e `link_da_superficie()` de `regras/superficies.py`, e o portao
+    `ferramentas/teste-sub-id-da-superficie.py` alimenta as duas com o MESMO piso
+    fabricado e REPROVA quando os vereditos divergirem. Chamar a de la daqui
+    pouparia dez linhas e nao conferiria nada.
+
+    NAO CAI PARA O LINK BASE EM SILENCIO: sem o link desta superficie ela devolve
+    `url_busca: None` com a causa, e quem chama decide. Cair para o base calado e
+    publicar a atribuicao da pagina de produto na home, que e metade do defeito
+    que esta funcao veio fechar.
+    """
+    linha = ((piso or {}).get("por_superficie") or {}).get(SUPERFICIE) or {}
+    url = str(linha.get("url_busca") or "").strip()
+    sub2 = str(linha.get("sub_id_2") or "").strip()
+    if not linha:
+        causa = ("o piso nao traz a superficie %r em `por_superficie` — rode "
+                 "`ferramentas/coletar-piso-da-vitrine.py --gravar`" % SUPERFICIE)
+    elif not url:
+        causa = str(linha.get("motivo_sem_url_busca") or
+                    "a superficie %r esta no piso e sem `url_busca`" % SUPERFICIE)
+    elif not url.startswith("https://s.shopee.com.br/"):
+        causa = "o link da superficie %r nao e encurtado da Shopee: %r" % (SUPERFICIE, url)
+    elif sub2 != SUPERFICIE:
+        causa = ("o link da superficie %r declara `sub_id_2` %r — a venda chegaria "
+                 "atribuida a outra tela" % (SUPERFICIE, sub2 or None))
+    else:
+        causa = ""
+    return {"url_busca": url if "" == causa else None,
+            "sub_id_2": sub2 if "" == causa else None,
+            "por_que_nao": causa or None}
+
 
 # --------------------------------------------------------------------------
 # OS MOLDES DE FRASE, NUM LUGAR SO.
@@ -1059,7 +1098,12 @@ def piso_por_categoria(consultas):
         slug = PRATELEIRA_DA_CATEGORIA.get(cat)
         c = por_slug.get(slug)
         piso = (c or {}).get("piso_da_busca") or {}
-        url = str(piso.get("url_busca") or "").strip()
+        # O LINK DESTA FERRAMENTA, E NAO O LINK BASE (18/12/2026, secao 7). O base
+        # e da pagina de produto; servido aqui, ele faz a venda da HOME chegar com
+        # a atribuicao daquela pagina — ou, como estava ate hoje, com a casa do
+        # `sub_id_2` vazia. Ver `regras/superficies.py`, com a medicao no ar.
+        meu = _link_da_minha_superficie(piso)
+        url = str(meu.get("url_busca") or "").strip()
         # O NOME VISIVEL SAI DA `consulta`, acentuada, e nunca da `chave` ASCII.
         prateleira = str((c or {}).get("consulta") or "").strip()
 
@@ -1067,8 +1111,10 @@ def piso_por_categoria(consultas):
             causa = "esta categoria nao tem prateleira declarada em PRATELEIRA_DA_CATEGORIA"
         elif c is None:
             causa = "a consulta %r nao existe no banco de ofertas" % slug
-        elif not url:
+        elif not str(piso.get("url_busca") or "").strip():
             causa = "a consulta %r esta no banco e nao tem `piso_da_busca.url_busca`" % slug
+        elif not url:
+            causa = "a consulta %r tem piso e nao tem o link da F1: %s" % (slug, meu["por_que_nao"])
         elif not prateleira:
             causa = "a consulta %r nao declara o nome visivel em `consulta`" % slug
         else:
@@ -1085,6 +1131,11 @@ def piso_por_categoria(consultas):
             "url_busca": url or None,
             "url_busca_produto": str(piso.get("url_busca_produto") or "") or None,
             "sub_id_1": str(piso.get("sub_id_1") or "") or None,
+            # A SUPERFICIE DO LINK QUE ESTA TELA SERVE, ao lado do link. Ela nao
+            # vai para a tela; ela existe para a conferencia no ar poder dizer de
+            # QUEM e a atribuicao sem resolver o encurtamento.
+            "sub_id_2": str(meu.get("sub_id_2") or "") or None,
+            "superficie": SUPERFICIE,
             "medido_em": str(piso.get("medido_em") or "") or None,
             "encurtamento_tentado_em": str(piso.get("encurtamento_tentado_em") or "") or None,
             "por_que_nao": causa or None,

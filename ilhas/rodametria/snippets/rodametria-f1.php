@@ -102,7 +102,14 @@ if ( ! defined( 'RODAMETRIA_F1_VERSAO' ) ) {
 	   municipio com o ato NAO LIDO. Medido no ar na home, nesta data, com
 	   quebra de cache: `{"id":"campinas","nome":"Campinas","ato_lido":false,
 	   "limite_kmh":20}` e o mesmo par com `"rio-de-janeiro"` e `25`. */
-	define( 'RODAMETRIA_F1_VERSAO', '1.13.0' );
+	/* 1.13.0 -> 1.14.0 EM 18/12/2026: o piso da 25.2 que esta ferramenta serve
+	   passa a viajar com o `sub_id_2` DELA ao lado do link, e a funcao do piso o
+	   devolve. Ate hoje a home servia o link BASE da pagina de produto — o MESMO
+	   encurtamento em tres telas, com a casa da ferramenta vazia no
+	   `utm_content` do 301 (`rodametria----`, medido no ar nesta data). A secao
+	   7 manda o segundo sub-id nomear a ferramenta de origem; a causa inteira,
+	   com os numeros, esta em `regras/superficies.py`. */
+	define( 'RODAMETRIA_F1_VERSAO', '1.14.0' );
 }
 
 if ( ! defined( 'RODAMETRIA_ID_DADOS_F1' ) ) {
@@ -824,6 +831,10 @@ function rodametria_f1_piso_da_categoria( $d, $categoria ) {
 	if ( '' === $cat || ! isset( $mapa[ $cat ] ) ) {
 		return array(
 			'url_busca' => '',
+			/* SEM LINK NAO HA ATRIBUICAO A DECLARAR, e a chave existe assim mesmo:
+			   chave que falta e lida pelo JS como `undefined`, e `undefined` nao
+			   tem causa. Ver a nota do `sub_id_2` no retorno de sucesso. */
+			'sub_id_2'  => '',
 			'frase'     => isset( $moldes['piso_sem_categoria'] )
 				? (string) $moldes['piso_sem_categoria'] : '',
 		);
@@ -838,6 +849,7 @@ function rodametria_f1_piso_da_categoria( $d, $categoria ) {
 		   mundo sem categoria — e o portao cobra o conserto de quem a le. */
 		return array(
 			'url_busca' => '',
+			'sub_id_2'  => '',
 			'frase'     => isset( $moldes['piso_sem_prateleira'] )
 				? (string) $moldes['piso_sem_prateleira'] : '',
 		);
@@ -845,6 +857,12 @@ function rodametria_f1_piso_da_categoria( $d, $categoria ) {
 
 	return array(
 		'url_busca' => $u,
+		/* A SUPERFICIE DO LINK QUE ESTA TELA SERVE (18/12/2026, secao 7). Ela nao
+		   vai para o HTML: ela viaja para que o portao e a conferencia no ar digam
+		   de QUEM e a atribuicao sem resolver o encurtamento. Ate hoje a home
+		   servia o link BASE da pagina de produto, com a casa da ferramenta vazia
+		   no `utm_content` do 301 — ver `regras/superficies.py`. */
+		'sub_id_2'  => isset( $p['sub_id_2'] ) ? trim( (string) $p['sub_id_2'] ) : '',
 		'frase'     => str_replace( '{prateleira}', $prateleira,
 			(string) $moldes['piso_de_compra'] ),
 	);

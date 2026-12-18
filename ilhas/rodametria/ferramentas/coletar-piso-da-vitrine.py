@@ -26,6 +26,13 @@ REDE: a busca da loja encurtada com o sub-id da ilha. Ele mora fora do gerador
 de proposito — `gerar-vitrine-de-produto.py` roda na bancada com `--conferir`,
 sem rede, e gerador que depende de rede nao se reconfere.
 
+UM LINK POR SUPERFICIE DENTRO DESSE PISO (18/12/2026). O piso e um por consulta,
+e as TELAS que o servem sao ate tres: a pagina de produto, a home (que e a F1) e
+a F3. Ate hoje as tres serviam o MESMO encurtamento, com a casa do `sub_id_2`
+vazia no `utm_content` do 301 — medido, nao suposto. Agora cada superficie tem o
+seu, gerado com o `sub_id_2` dela, e `piso_da_busca.por_superficie` guarda os das
+ferramentas. A causa inteira, com os numeros, esta em `regras/superficies.py`.
+
 UM PISO POR CONSULTA, E NAO UM POR ANUNCIO, e isto e decisao com motivo: a
 chave que achou TODOS os anuncios de uma pagina e uma so (`chave_escolhida`), e
 e ela que a 25.2 pode oferecer como saida honesta — "a busca da chave que achou
@@ -38,6 +45,7 @@ mais modelo, e uma busca por titulo inteiro devolve menos que a chave medida.
 """
 
 import argparse
+import importlib.util
 import json
 import subprocess
 import sys
@@ -50,6 +58,19 @@ RAIZ = AQUI.parent
 FABRICA = RAIZ.parent.parent
 API = FABRICA / "ferramentas" / "shopee-api.py"
 ANUNCIOS = RAIZ / "dados" / "anuncios-por-consulta.json"
+
+
+def _regra(nome):
+    """A regra mora em `regras/`, fora de `ferramentas/`, porque a bancada desta
+    ilha denuncia arquivo em `ferramentas/` que nao e portao — ver regras/LEIA.md."""
+    caminho = RAIZ / "regras" / ("%s.py" % nome)
+    spec = importlib.util.spec_from_file_location(nome, str(caminho))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+sup = _regra("superficies")
 
 # O MOLDE DA BUSCA E O MESMO DO PISO DO BANCO, e ele e um literal so nesta ilha
 # por nascimento: duas grafias de busca seriam dois pisos diferentes para a
@@ -78,8 +99,14 @@ def _api(args):
         return None, "resposta da API nao e JSON"
 
 
-def encurtar(url):
-    dados, erro = _api(["link", url, "--sub-id", SUB_ID_1])
+def encurtar(url, sub_id_2):
+    """O link COM os DOIS sub-ids. O segundo nomeia a SUPERFICIE que serve a tela
+    (secao 7), e ele e obrigatorio aqui desde 18/12/2026: link sem ele volta com
+    a casa vazia no `utm_content` e a venda chega sem saber de qual ferramenta
+    veio. Ver o cabecalho de `regras/superficies.py`, com a medicao no ar."""
+    if not sub_id_2:
+        return None, "encurtar sem `sub_id_2` e o que a secao 7 existe para impedir"
+    dados, erro = _api(["link", url, "--sub-id", SUB_ID_1, "--sub-id-2", sub_id_2])
     if erro:
         return None, erro
     curto = (dados or {}).get("url_afiliado")
@@ -122,13 +149,45 @@ def consultas_que_servem(a):
             yield c
 
 
+def superficies_desta_consulta(c):
+    """A superficie PROPRIA da pagina de produto, mais as FERRAMENTAS que servem
+    o mesmo piso. A primeira sai do `id` da consulta — a mesma grafia que
+    `coletar-por-consulta.py` ja da aos cartoes dela —, e as outras saem de
+    `regras/superficies.py`. Devolve [(nome_da_superficie, sub_id_2), ...] com a
+    propria SEMPRE primeiro, porque e ela que grava o link BASE."""
+    propria = sup.sub_id_2_de(c["id"])
+    saida = [(c["id"], propria)]
+    for f in sup.ferramentas_da_prateleira(str(c.get("slug") or "")):
+        saida.append((f, sup.sub_id_2_de(f)))
+    return saida
+
+
 def trabalhar(a, gravar):
     hoje = date.today().isoformat()
     relatorio = []
     for c in consultas_que_servem(a):
         chave = c["chave_escolhida"]
         crua = url_crua(chave)
-        curto, erro = encurtar(crua)
+        superficies = superficies_desta_consulta(c)
+        # O LINK BASE E O DA SUPERFICIE PROPRIA — a pagina de produto. Ele vem
+        # primeiro porque e ele que decide se ha piso; sem ele a consulta cai no
+        # ramo da causa escrita, como sempre caiu.
+        curto, erro = encurtar(crua, superficies[0][1])
+        # OS LINKS DAS FERRAMENTAS, um por superficie (18/12/2026). NAO e o mesmo
+        # link com rotulo: `5VWwu572a8` era o MESMO destino em tres telas, e mesmo
+        # com a casa do `sub_id_2` preenchida as tres seriam indistinguiveis.
+        por_superficie = {}
+        for nome, sub2 in superficies[1:]:
+            l, e = encurtar(crua, sub2)
+            por_superficie[nome] = {
+                "url_busca": l,
+                "sub_id_1": SUB_ID_1,
+                "sub_id_2": sub2,
+                "encurtamento_tentado_em": hoje,
+                "motivo_sem_url_busca": None if l else ("ULTIMA TENTATIVA em %s: %s" % (hoje, e)),
+            }
+            relatorio.append({"id": "%s / %s" % (c["id"], nome), "chave": chave,
+                              "curto": l, "erro": e})
         relatorio.append({"id": c["id"], "chave": chave, "curto": curto, "erro": erro})
         if gravar and curto:
             c["piso_da_busca"] = {
@@ -136,12 +195,20 @@ def trabalhar(a, gravar):
                 "url_busca_produto": crua,
                 "url_busca": curto,
                 "sub_id_1": SUB_ID_1,
+                "sub_id_2": superficies[0][1],
                 "encurtamento_tentado_em": hoje,
                 "medido_em": hoje,
                 "por_que_existe": (
                     "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a "
                     "ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e "
                     "a saida que a pessoa ja tinha na tela."),
+                sup.CAMPO: por_superficie,
+                "por_que_ha_um_link_POR_SUPERFICIE": (
+                    "A secao 7 manda o `sub_id_2` nomear a FERRAMENTA de origem, e ate "
+                    "18/12/2026 este piso tinha UM link servido por ate TRES telas — a home "
+                    "(F1), a F3 e a propria pagina de produto —, com a casa do `sub_id_2` "
+                    "vazia no `utm_content` do 301. Um rotulo so nao separaria as tres: "
+                    "sao links diferentes. A medicao esta em `regras/superficies.py`."),
             }
         elif gravar and erro:
             # A CAUSA FICA GRAVADA, porque motivo velho manda a execucao seguinte
@@ -192,6 +259,31 @@ def conferir(a):
             if p.get("motivo_sem_url_busca"):
                 falhas.append("%s: tem `url_busca` E `motivo_sem_url_busca`. Sobra de passada "
                               "velha lida como causa e pior que lacuna." % onde)
+            # O `sub_id_2` DA SUPERFICIE PROPRIA (18/12/2026, secao 7). Link com a
+            # casa vazia foi MEDIDO no ar neste piso: `utm_content=rodametria----`.
+            propria = sup.sub_id_2_de(c["id"])
+            if p.get("sub_id_2") != propria:
+                falhas.append("%s: o piso declara `sub_id_2` %r, e a superficie propria desta "
+                              "consulta e %r. A secao 7 manda o segundo sub-id nomear a origem, "
+                              "e sem ele a venda chega sem saber de que tela veio."
+                              % (onde, p.get("sub_id_2"), propria))
+            # E O LINK DE CADA FERRAMENTA QUE SERVE A MESMA PRATELEIRA.
+            esperadas = sup.ferramentas_da_prateleira(str(c.get("slug") or ""))
+            mapa = p.get(sup.CAMPO) or {}
+            sobrando = sorted(set(mapa) - set(esperadas))
+            if sobrando:
+                falhas.append("%s: `%s` traz superficie(s) que nenhuma ferramenta serve nesta "
+                              "prateleira: %s. Link gerado por nada envelhece como se fosse "
+                              "servido." % (onde, sup.CAMPO, ", ".join(sobrando)))
+            for f in esperadas:
+                lido = sup.link_da_superficie(p, f)
+                if lido["por_que_nao"]:
+                    falhas.append("%s: a ferramenta %s serve este piso e nao tem link proprio — "
+                                  "%s." % (onde, f, lido["por_que_nao"]))
+                elif lido["url_busca"] == p.get("url_busca"):
+                    falhas.append("%s: o link da ferramenta %s e BYTE A BYTE o link base. Dois "
+                                  "sub-ids diferentes nunca devolvem o mesmo encurtamento, entao "
+                                  "isto e copia e nao geracao (25.8)." % (onde, f))
         elif not p.get("motivo_sem_url_busca"):
             falhas.append("%s: sem `url_busca` e sem o motivo. Lacuna sem causa manda a "
                           "execucao seguinte tentar as cegas (25.4-b.3)." % onde)

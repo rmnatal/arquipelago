@@ -2324,11 +2324,22 @@
    "piso_da_busca": {
     "chave": "bicicleta eletrica adulto",
     "url_busca_produto": "https://shopee.com.br/search?keyword=bicicleta%20eletrica%20adulto",
-    "url_busca": "https://s.shopee.com.br/2qWBjBH7i9",
+    "url_busca": "https://s.shopee.com.br/7Afzit5j3a",
     "sub_id_1": "rodametria",
-    "encurtamento_tentado_em": "2026-11-16",
-    "medido_em": "2026-11-16",
-    "por_que_existe": "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e a saida que a pessoa ja tinha na tela."
+    "sub_id_2": "bicicletaeletrica",
+    "encurtamento_tentado_em": "2026-12-18",
+    "medido_em": "2026-12-18",
+    "por_que_existe": "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e a saida que a pessoa ja tinha na tela.",
+    "por_superficie": {
+     "f1": {
+      "url_busca": "https://s.shopee.com.br/4LLoLgGVoJ",
+      "sub_id_1": "rodametria",
+      "sub_id_2": "f1",
+      "encurtamento_tentado_em": "2026-12-18",
+      "motivo_sem_url_busca": null
+     }
+    },
+    "por_que_ha_um_link_POR_SUPERFICIE": "A secao 7 manda o `sub_id_2` nomear a FERRAMENTA de origem, e ate 18/12/2026 este piso tinha UM link servido por ate TRES telas — a home (F1), a F3 e a propria pagina de produto —, com a casa do `sub_id_2` vazia no `utm_content` do 301. Um rotulo so nao separaria as tres: sao links diferentes. A medicao esta em `regras/superficies.py`."
    }
   },
   {
@@ -4285,11 +4296,22 @@
    "piso_da_busca": {
     "chave": "moto eletrica adulto",
     "url_busca_produto": "https://shopee.com.br/search?keyword=moto%20eletrica%20adulto",
-    "url_busca": "https://s.shopee.com.br/2gClWsHpKL",
+    "url_busca": "https://s.shopee.com.br/1gL3AmQfE3",
     "sub_id_1": "rodametria",
-    "encurtamento_tentado_em": "2026-11-16",
-    "medido_em": "2026-11-16",
-    "por_que_existe": "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e a saida que a pessoa ja tinha na tela."
+    "sub_id_2": "motoeletrica",
+    "encurtamento_tentado_em": "2026-12-18",
+    "medido_em": "2026-12-18",
+    "por_que_existe": "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e a saida que a pessoa ja tinha na tela.",
+    "por_superficie": {
+     "f1": {
+      "url_busca": "https://s.shopee.com.br/1qeTN5Q6CL",
+      "sub_id_1": "rodametria",
+      "sub_id_2": "f1",
+      "encurtamento_tentado_em": "2026-12-18",
+      "motivo_sem_url_busca": null
+     }
+    },
+    "por_que_ha_um_link_POR_SUPERFICIE": "A secao 7 manda o `sub_id_2` nomear a FERRAMENTA de origem, e ate 18/12/2026 este piso tinha UM link servido por ate TRES telas — a home (F1), a F3 e a propria pagina de produto —, com a casa do `sub_id_2` vazia no `utm_content` do 301. Um rotulo so nao separaria as tres: sao links diferentes. A medicao esta em `regras/superficies.py`."
    },
    "anuncios_que_voltaram": [
     "VOLTOU EM 2026-12-10 — item 23598774355 da loja 1329464417 — Scooter Moto Elétrica 1000w Adulto Sem Cnh Bluetooth Ré — R$ 15000,00, preco de 2026-12-10, encurtado https://s.shopee.com.br/9V3hY6l9Du, loja \"GTRBSHOP\" — APOSENTADO EM 2026-11-16 PELA CAUSA (produto-nao-existe): a ficha abre e a Shopee serve \"O produto nao existe\" no corpo, sem h1, sem botao de compra e com 1.748 bytes de corpo. NAO e `Esgotado`, que e o outro desfecho da 25.4: aqui o anuncio sumiu da loja. O `<title>` voltou o generico \"Shopee Brasil | Ofertas incriveis...\", que pela 25.4 nao serve de teste, e o veredito e do CORPO. Oferta que nao existe sai da vitrine inteira, porque o `ate: R$ 15.000,00` da faixa de preco desta pagina SAIA DESTE ANUNCIO e publicava um preco que ninguem pode pagar || ULTIMA MEDICAO: leitura semanal de 09/12/2026 as 19h4xZ, no Chrome do Raphael pela url_produto crua https://shopee.com.br/product/1329464417/23598774355 e NUNCA pelo link de afiliado (25.4): corpo renderizado de 2.871 caracteres contra os 1.748 de \"O produto nao existe\" de 16/11, 1,8 mil favoritos, API de ficha em HTTP 200 com item_status normal, ZERO ocorrencia de \"O produto nao existe\", h1 e botao de compra presentes, ZERO CAPTCHA. Preco na tela R$ 14.100,00 no Pix com cupom, de R$ 15.000,00, e a API devolve price 1500000000 = R$ 15.000,00, que bate com a prosa da quarentena. RESSALVA QUE A DECISAO PRECISA TER: a ficha declara 0 Vendidos, e vivo nao e o mesmo que vendendo (25.10). E EM 10/12/2026 a Fundacao releu o par (itemId, shopId) na Open API de afiliados: o catalogo devolve o anuncio, com preco de R$ 15.000,00, e a chave `moto eletrica adulto` tambem o devolve na janela de tres paginas. Medicao inteira em dados/consertos.md, linha de 2026-12-09",
@@ -6699,11 +6721,29 @@
    "piso_da_busca": {
     "chave": "patinete eletrico adulto",
     "url_busca_produto": "https://shopee.com.br/search?keyword=patinete%20eletrico%20adulto",
-    "url_busca": "https://s.shopee.com.br/5VWwu572a8",
+    "url_busca": "https://s.shopee.com.br/AAJbIOyqGu",
     "sub_id_1": "rodametria",
-    "encurtamento_tentado_em": "2026-11-16",
-    "medido_em": "2026-11-16",
-    "por_que_existe": "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e a saida que a pessoa ja tinha na tela."
+    "sub_id_2": "patineteeletrico",
+    "encurtamento_tentado_em": "2026-12-18",
+    "medido_em": "2026-12-18",
+    "por_que_existe": "PISO DA 25.2 para os cartoes desta pagina: o link de cada cartao e a ficha de um anuncio, e ficha apodrece. Quando ela morrer, esta busca e a saida que a pessoa ja tinha na tela.",
+    "por_superficie": {
+     "f1": {
+      "url_busca": "https://s.shopee.com.br/qlwBFYNDk",
+      "sub_id_1": "rodametria",
+      "sub_id_2": "f1",
+      "encurtamento_tentado_em": "2026-12-18",
+      "motivo_sem_url_busca": null
+     },
+     "f3": {
+      "url_busca": "https://s.shopee.com.br/8Krx725LBa",
+      "sub_id_1": "rodametria",
+      "sub_id_2": "f3",
+      "encurtamento_tentado_em": "2026-12-18",
+      "motivo_sem_url_busca": null
+     }
+    },
+    "por_que_ha_um_link_POR_SUPERFICIE": "A secao 7 manda o `sub_id_2` nomear a FERRAMENTA de origem, e ate 18/12/2026 este piso tinha UM link servido por ate TRES telas — a home (F1), a F3 e a propria pagina de produto —, com a casa do `sub_id_2` vazia no `utm_content` do 301. Um rotulo so nao separaria as tres: sao links diferentes. A medicao esta em `regras/superficies.py`."
    },
    "quarentena_no_catalogo": {
     "23399661765": {

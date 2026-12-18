@@ -595,7 +595,14 @@ def buscar(chave):
 
 
 def encurtar(url):
-    return PISO.encurtar(url)
+    """O link da FICHA, encurtado com os dois sub-ids (18/12/2026).
+
+    A superficie vai EXPLICITA e nao pelo valor padrao de `PISO.encurtar`: a
+    ficha desta ilha e servida pela F2 — medido no ar, abrindo as 12 paginas —, e
+    quem ler esta linha tem de ver de quem e a atribuicao sem abrir o outro
+    arquivo. Ate 18/12 ela saia sem o segundo sub-id, e o `utm_content` do 301
+    deste mesmo link voltava `rodametria----`."""
+    return PISO.encurtar(url, PISO.SUPERFICIE)
 
 
 # --------------------------------------------------------------- o trabalho

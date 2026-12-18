@@ -42,11 +42,11 @@
     "url": "",
     "url_produto": null,
     "par_colhido_em": null,
-    "url_busca": "https://s.shopee.com.br/4fxLnJDzOk",
+    "url_busca": "https://s.shopee.com.br/2qX0Z1bOhu",
     "url_busca_produto": "https://shopee.com.br/search?keyword=Kenda%20camara%20de%20ar%2016%20x%203.0",
-    "encurtamento_tentado_em": "2026-10-28",
+    "encurtamento_tentado_em": "2026-12-18",
     "sub_id_1": "rodametria",
-    "sub_id_2": null,
+    "sub_id_2": "f2",
     "motivo_sem_url_produto": "CAUSA: o registro nao tem identidade minima para pedir ficha — falta `bico`. Pela `identidade_minima` do esquema, marca sozinha e a armadilha da 25.3 e modelo curto sozinho e a armadilha 3 da 25.7, medida nesta ilha: a chave `MAXSHOT` devolveu pelicula de celular e suplemento. O piso da 25.2 continua no registro e a pagina continua com porta de compra. || ULTIMA TENTATIVA: nenhuma chamada em 2026-12-17 — colher bico e trabalho de coleta, nao de casamento.",
     "motivo_sem_url_busca": null,
     "palavra_chave": "Kenda camara de ar 16 x 3.0",
@@ -89,7 +89,9 @@
      }
     ],
     "regua_de_relevancia_aplicada": false,
-    "motivo_sem_regua_de_relevancia": "as familias desta ilha sao de VEICULO, e aplicar uma delas a uma peca RECUSARIA o produto certo: `camara`, `pneu` e `carregador` estao na lista `acessorio` das recusas da regua. Familia de PECA e bloco proprio, e a porta dela ja existe (`recusas_desligadas`, declarada na consulta)."
+    "motivo_sem_regua_de_relevancia": "as familias desta ilha sao de VEICULO, e aplicar uma delas a uma peca RECUSARIA o produto certo: `camara`, `pneu` e `carregador` estao na lista `acessorio` das recusas da regua. Familia de PECA e bloco proprio, e a porta dela ja existe (`recusas_desligadas`, declarada na consulta).",
+    "sub_id_2_corrigido_em": "2026-12-18",
+    "por_que_o_sub_id_2_mudou": "ATE 2026-12-18 ESTES LINKS SAIAM SEM O SEGUNDO SUB-ID, e isso foi medido no ar e nao deduzido: o `utm_content` do 301 deles voltava `rodametria----`, com a casa da ferramenta vazia, enquanto os cartoes da pagina de produto voltavam `rodametria-patineteeletrico---`. A secao 7 manda o `Sub_id 2` nomear a ferramenta de origem, e a destes dois campos e a 'f2' — medida abrindo as 12 paginas desta ilha, nao suposta. O destino nao mudou: so o encurtamento foi pedido de novo, com os dois sub-ids."
    },
    "imagem": null,
    "fontes": {

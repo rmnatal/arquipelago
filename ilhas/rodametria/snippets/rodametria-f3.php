@@ -45,7 +45,12 @@
  */
 
 if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
-	define( 'RODAMETRIA_F3_VERSAO', '1.12.0' );
+	/* 1.12.0 -> 1.13.0 EM 18/12/2026: o piso da 25.2 desta ferramenta passa a
+	   viajar com o `sub_id_2` dela ao lado do link. Ate hoje esta pagina servia
+	   o MESMO encurtamento que a home e que /veiculos/patinete-eletrico/, com a
+	   casa da ferramenta vazia no `utm_content` do 301 — medido, nao suposto.
+	   Ver `regras/superficies.py`. */
+	define( 'RODAMETRIA_F3_VERSAO', '1.13.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR (20.7). A CHAVE E O `id` DO manifest.json, e
@@ -628,11 +633,18 @@ function rodametria_f3_piso_da_busca( $d ) {
 		? (string) $d['frases_molde']['piso_de_compra'] : '';
 
 	if ( '' === $u || '' === $prateleira || '' === $molde ) {
-		return array( 'url_busca' => '', 'frase' => '' );
+		/* SEM LINK NAO HA ATRIBUICAO A DECLARAR, e a chave existe assim mesmo:
+		   chave que falta e lida como `undefined`, e `undefined` nao tem causa. */
+		return array( 'url_busca' => '', 'sub_id_2' => '', 'frase' => '' );
 	}
 
 	return array(
 		'url_busca' => $u,
+		/* A SUPERFICIE DO LINK QUE ESTA TELA SERVE (18/12/2026, secao 7). Ate hoje
+		   esta pagina servia o MESMO encurtamento que a home e que a pagina de
+		   produto, com a casa da ferramenta vazia no `utm_content` do 301 — medido,
+		   nao suposto. Ver `regras/superficies.py`. */
+		'sub_id_2'  => isset( $p['sub_id_2'] ) ? trim( (string) $p['sub_id_2'] ) : '',
 		'frase'     => str_replace( '{prateleira}', $prateleira, $molde ),
 	);
 }

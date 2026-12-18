@@ -356,8 +356,22 @@ def medir_chave(chave, familia, regua):
     return len(ofertas), servem, titulos, None
 
 
-def encurtar(url):
-    dados, erro = _api(["link", url, "--sub-id", SUB_ID_1])
+# A SUPERFICIE QUE SERVE ESTES LINKS, e ela e UMA so: a F2. Medido no ar em
+# 18/12/2026 — `afiliado.url` e `afiliado.url_busca` dos registros publicaveis
+# aparecem em `/autonomia-patinete-eletrico/` e em pagina nenhuma alem dela. O
+# `sub_id_2` deles e `f2` pela secao 7, e ate hoje era `None` de proposito, com a
+# linha que o escrevia logo abaixo. A causa inteira, com a medicao do
+# `utm_content` no 301, esta em `regras/superficies.py`.
+SUPERFICIE = "f2"
+
+
+def encurtar(url, sub_id_2=SUPERFICIE):
+    """O link COM os DOIS sub-ids (18/12/2026). O segundo nomeia a superficie que
+    serve a tela, e sem ele a venda chega com a casa vazia no `utm_content` —
+    `rodametria----`, medido no ar neste mesmo `url_busca`."""
+    if not sub_id_2:
+        return None, "encurtar sem `sub_id_2` e o que a secao 7 existe para impedir"
+    dados, erro = _api(["link", url, "--sub-id", SUB_ID_1, "--sub-id-2", sub_id_2])
     if erro:
         return None, erro[0] if isinstance(erro, list) else str(erro)
     curto = (dados or {}).get("url_afiliado")
@@ -414,8 +428,14 @@ def trabalhar(dados, gravar, so=None):
                 # fica com a data em que ele FOI tentado, que e a verdade — a
                 # distincao da 25.2-b e entre AUSENTE e tentado-e-falhou, e
                 # nenhuma das duas muda aqui.
+                # E O SUB-ID DA SUPERFICIE ENTRA NA CONDICAO (18/12/2026): link
+                # guardado com a casa do `sub_id_2` vazia NAO e link reaproveitavel,
+                # porque e justamente ele o defeito. Sem esta terceira metade, a
+                # linha acima protegeria para sempre os links errados que ela
+                # existia para nao regerar.
                 ja_tem = (af.get("url_busca") and af.get("palavra_chave") == chave
-                          and af.get("degrau_da_palavra_chave") == nome)
+                          and af.get("degrau_da_palavra_chave") == nome
+                          and af.get("sub_id_2") == SUPERFICIE)
                 if ja_tem:
                     curto, erro = af["url_busca"], None
                     linha["link_reaproveitado"] = True
@@ -456,7 +476,12 @@ def trabalhar(dados, gravar, so=None):
                     if not ja_tem:
                         af["encurtamento_tentado_em"] = hoje
                     af["sub_id_1"] = SUB_ID_1
-                    af["sub_id_2"] = None
+                    # ATE 18/12/2026 ESTA LINHA ESCREVIA `None`, e o `None` ia
+                    # para o ar: o `utm_content` do 301 deste `url_busca` saia
+                    # `rodametria----`, com a casa da ferramenta VAZIA. A secao 7
+                    # manda ela nomear a origem, e a origem deste link e a F2 —
+                    # medido, e nao deduzido, abrindo as 12 paginas da ilha.
+                    af["sub_id_2"] = SUPERFICIE
                     if not af.get("url_produto"):
                         af["motivo_sem_url_produto"] = (
                             "CAUSA: a escada da 25.1 parou no degrau 4 de proposito — escolher ficha de "
@@ -608,6 +633,14 @@ def conferir(dados):
             if af.get("sub_id_1") and af["sub_id_1"] != SUB_ID_1:
                 falhas.append("%s: `sub_id_1` = %r, e nesta ilha ele e sempre %r (25.8)."
                               % (onde, af["sub_id_1"], SUB_ID_1))
+            # O SEGUNDO SUB-ID, QUE A SECAO 7 MANDA NOMEAR A FERRAMENTA DE ORIGEM
+            # (18/12/2026). Esta regua o escrevia `None` e nada o cobrava, entao
+            # a casa vazia viajou ate o ar sem um portao vermelho.
+            if (af.get("url_busca") or af.get("url")) and af.get("sub_id_2") != SUPERFICIE:
+                falhas.append("%s: serve link de compra e declara `sub_id_2` %r, e a superficie "
+                              "destes links e %r (secao 7). Venda que chega com a casa vazia nao "
+                              "sabe dizer de qual ferramenta veio."
+                              % (onde, af.get("sub_id_2"), SUPERFICIE))
     return falhas
 
 
