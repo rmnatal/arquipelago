@@ -3,7 +3,17 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 16h16Z DE 18/12, e este
+urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 19h16Z DE 18/12, e este
+                         # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta
+                         # passada, por <loc>, e nunca herdadas deste campo — e nesta passada elas
+                         # foram contadas DUAS vezes, porque o portao novo le as mesmas 12 no host
+                         # alternativo. O que mudou foi um PORTAO DE BANCADA, nao uma pagina: a
+                         # revisao segue 237 e `ferramentas/` nao e item do manifest, entao nao
+                         # houve desembarque. A PASSADA NAO FOI VAZIA E NAO FOI TRAVA HUMANA: ela
+                         # fechou o despacho NORMAL aberto as 16h2xZ de hoje, e pela 18.5 isso vem
+                         # antes de construcao. A causa vai ao lado da conta pela 34.3.
+                         # O texto anterior, do fecho das 16h47Z de 18/12, segue abaixo pela 28.4:
+                         # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 16h16Z DE 18/12, e este
                          # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta
                          # passada, por <loc>, e nunca herdadas deste campo. A revisao andou de 236
                          # para 237 e os 9 itens dela deram `ok`, mas o que mudou foi ESCRITURACAO
@@ -324,7 +334,21 @@ urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 16h1
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-18T15:18Z   # RONDA DIARIA TECNICA de 18/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-16T20:05Z, da LEITURA SEMANAL de 16/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL, e ela foi a ilha desta ronda pela REGRA DE DIVIDA da secao 12: as quatro ilhas no ar empatavam em ultima_ronda 2026-12-16T20:05Z, e o desempate e o que foi PUBLICADO desde a ronda anterior — a rodametria recebeu DUAS execucoes da Fundacao hoje (10h55Z e 13h52Z, revisoes 233 e 236) e as outras tres nao receberam byte nenhum. A ILHA ESTA SA: 12 de 12 URLs em 200, tres portoes de ar com 2.743 afirmacoes e 0 falha, bancada com 90 portoes e 0 falha, pixel da 32.5 APROVADO 12 de 12, console em condicao de visitante com ZERO mensagem no Chrome do Raphael, as tres ferramentas apertadas de verdade com 12 numeros certos na mao, VOZ sem frase Proibida nas 12, zero pagina orfa, piso da 25.2 em 3 de 3 consultas e 87 de 87 anuncios, 119 encurtadores servidos e os 119 conhecidos do banco, e nenhuma queda de porta nova em 25 dias. ZERO CONSERTOS, decima sexta ronda seguida: nenhum dos tres achados e da lista 19.1. OS TRES ACHADOS, todos no despacho: 1 ALTA, TRES VEREDITOS DE TESTE DE VIDA DESAPARECERAM DO BANCO NA RECOLETA DE 17/12 (39 -> 36, contado em tres commits, os tres nomeados, zero ganho) — e a conta de cobertura mede a fila e nunca a perda; 2, A JANELA DO TESTE DE VIDA FECHOU NA PRIMEIRA LEITURA DE HOJE, zero veredito contra 22 de 22 em 11/12, com quatro fichas em verify/traffic/error e corpo de 266 caracteres — leitura sem preco e `sem veredito` e nunca `morto`, e a parede NAO foi contornada; 3, o preco-na-ficha-<data>.json que o item 4 de 11/12 pediu segue sem nascer, e a causa e o achado 2, dita em vez de maquiada. Cobertura de vida gravada: 36 de 86. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECHADO INTEIRO (18.2), E A MEDICAO
+ultima_execucao: 2026-12-18T19:34Z   # O DESPACHO NORMAL DOS DOIS HOSTS FECHADO NOS TRES "PRONTO QUANDO", E A
+                     # MEDICAO ACHOU A CLASSE MAIOR DO QUE ELA SE DESCREVIA: nao e "so a raiz", sao as
+                     # 12 de 12 URLs do sitemap servindo 200 no `www`, e o cache AQUECE POR VISITA —
+                     # `/sobre/` respondeu 301 no `www` as 19h18:30Z e 200 as 19h21:5xZ, com o
+                     # `Last-Modified` do arquivo no segundo exato do GET que este portao fez no apex.
+                     # A camada tem nome lido no HTML servido (Endurance Page Cache) e quem manda o
+                     # `www` para o apex e o PHP: o arquivo de cache casa por CAMINHO e e servido
+                     # antes dele. ZERO BYTE DE TELA, e a causa vai ao lado pela 34.3: era despacho
+                     # aberto desta ilha, e pela 18.5 verificacao vem antes de construcao — nao e
+                     # trava humana. Revisao segue 237 (`ferramentas/` nao e item do manifest).
+                     # `conferir-no-ar.py` 1.232 afirmacoes e 0 falha, com o bloco `1-bis` novo;
+                     # `--autoteste` 185 e 0; bancada 91 portoes e 0 falha.
+                     # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                     # O comentario anterior, do fecho das 16h47Z, segue abaixo pela 28.4:
+                     # ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECHADO INTEIRO (18.2), E A MEDICAO
                      # DESMENTIU A CAUSA QUE ELE SUPUNHA: o veredito de teste de vida nao era reescrito
                      # na recoleta — ele ia embora COM O ANUNCIO que a chave deixou de devolver. O que
                      # se consertou foi o SILENCIO da perda. SEM BYTE DE TELA NOVO, e a causa vai ao lado
@@ -450,7 +474,11 @@ ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECH
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-18T19:31Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T19:31Z, porque o bloco passou de 40 minutos:
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-18T19:34Z. A reserva
+                         # era de 2026-12-18T19:16Z (commit 38735eb) e foi RENOVADA uma vez pela 1.1, as
+                         # 19h31Z, no commit do portao. Hora do `date -u` na mesma linha de comando que a grava.
+                         # O comentario da renovacao segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-18T19:31Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T19:31Z, porque o bloco passou de 40 minutos:
                          # o portao de ar desta ilha sozinho leva mais de 20 minutos (1.232 afirmacoes, 15
                          # caminhos lidos tambem no host alternativo) e a bancada roda depois dele. Renovar e
                          # uma linha, e e o que faz a proxima execucao nao precisar do git para saber que ha
@@ -562,7 +590,16 @@ executando_desde: 2026-12-18T19:31Z   # RESERVA RENOVADA PELA 1.1 as 2026-12-18T
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 16h1xZ DA PASSADA DAS 16h16Z DE 18/12 e NAO
+rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 19h1xZ DA PASSADA DAS 19h16Z DE 18/12 e NAO
+                             # herdada deste campo: TRES passadas, `rodametria.com.br` em 200 nas
+                             # tres, com `aquametria.com.br` e `robometria.com.br` em 200 nas MESMAS
+                             # tres — seis controles verdes, zero `000` e zero `403` de proxy.
+                             # O `www` seguiu em 200 nas tres, e nesta passada isso DEIXOU DE SER
+                             # ACHADO SOLTO: virou afirmacao do portao de ar (bloco `1-bis`, 29.2/www),
+                             # com a causa medida e o despacho fechado. A varredura de rede nao e mais
+                             # o unico instrumento que olha o host alternativo.
+                             # O comentario anterior, da passada das 16h16Z, segue abaixo pela 28.4:
+                             # 20.2, RECONFERIDA AS 16h1xZ DA PASSADA DAS 16h16Z DE 18/12 e NAO
                              # herdada deste campo: TRES passadas no apex e TRES no www,
                              # `rodametria.com.br` em 200 nas tres, zero `000` e zero `403`
                              # de proxy — nada a repetir pela secao 4.
@@ -677,6 +714,78 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  O DESPACHO NORMAL DOS DOIS HOSTS, FECHADO NOS TRES "PRONTO QUANDO" (18.4) — E A
+  MEDICAO ACHOU A CLASSE MAIOR DO QUE ELA SE DESCREVIA. Revisao segue 237, porque
+  `ferramentas/` nao e item do manifest e nao houve desembarque. ZERO BYTE DE TELA,
+  e a causa vai ao lado pela 34.3: era despacho aberto desta ilha e pela 18.5
+  verificacao vem antes de construcao — nao e trava humana nem fila vazia.
+  (a) A CAUSA SE NOMEIA NO PROPRIO HTML QUE A ILHA SERVE: `<!--Generated by
+  Endurance Page Cache-->` nos dois hosts, com `wp-content/endurance-page-cache/`
+  em 403 (existe) contra 404 de `wp-content/cache/` (controle). E QUEM MANDA O
+  `www` PARA O APEX E O PHP, nao o `.htaccess`: pagina interna vinha com o
+  cabecalho `Link:` e `no-store` e respondia 301 no `www`; a home vinha com
+  `max-age=7200`, `Accept-Ranges`, `Last-Modified` e SEM `Link:` — arquivo
+  estatico servido pelo Apache ANTES do PHP. A regra casa por CAMINHO e nao por
+  host (nao ha `%{HTTP_HOST}` nela), provado tres vezes: md5 identico nos dois
+  hosts (fffea73f..., Content-Length 128244), `www/?v=<agora>` em 301 contra
+  `www/` em 200 (query com `=` nao casa a regra), e `www/robots.txt` e
+  `www/wp-sitemap.xml` em 301 por nao terem arquivo de cache.
+  O ACHADO QUE MUDA O TAMANHO DO ITEM, e ele chegou pelo rastro do proprio
+  portao: `/sobre/` respondeu 301 no `www` as 19h18:30Z e 200 as 19h21:5xZ, e o
+  `Last-Modified` do arquivo e 19:21:51Z — O SEGUNDO EXATO DO GET QUE ESTA
+  EXECUCAO FEZ NO APEX. O CACHE AQUECE POR VISITA, e a visita de qualquer um
+  serve, o rastreador inclusive. Logo nao e "so a raiz": sao 12 de 12 URLs do
+  sitemap em 200 no `www`. A frase do despacho era a fotografia de um minuto.
+  (b) A DECISAO, COM NUMERO, e e a segunda saida que o proprio despacho oferecia:
+  200 com a canonica certa FICA. Das 12, 12 declaram canonica para o apex, 12 tem
+  `og:url` e todos os `@id` do JSON-LD no apex, e ZERO nomeiam o `www` no corpo
+  (grep -c, 0 em 12); o `www` nao esta em sitemap nenhum e nenhuma pagina liga
+  para ele. E O 301 NAO E REPONIVEL DO REPOSITORIO: o PHP nao roda na requisicao
+  que serve o cache, entao nenhuma linha de snippet alcanca essa resposta —
+  restam `.htaccess` acima do bloco do cache e o nivel do cache no painel, os
+  dois gesto fora desta nuvem. PELA 34.5 ISTO NAO FOI PARA A LISTA ALTA: pedir
+  gesto por duplicata que a canonica consolida em 12 de 12 e o ruido que aquela
+  secao existe para impedir. REABRE se a leitura semanal achar URL de `www`
+  indexada no Search Console, ou se o portao da (c) reprovar. Ninguem tocou
+  `.htaccess`, como o despacho mandava.
+  (c) O `www` VIROU AFIRMACAO, no bloco `1-bis` de `conferir-no-ar.py`, com
+  `veredito_do_host_alternativo()` — funcao PURA, como `veredito_do_botao`. Ele le
+  as tres portas da 29.2 mais TODAS as URLs do sitemap servido (lista tirada do
+  sitemap, nunca escrita a mao) e cobra: ou 301 para o MESMO caminho no apex, ou
+  200 com a canonica no apex e sem um byte que nomeie o `www`.
+  E O MIOLO DO PORTAO E UMA LINHA QUE PARECE DETALHE: a leitura e SEM quebra de
+  cache. `buscar()` poe `?v=<agora>` por padrao, e com a query o `www` responde
+  301 SEMPRE — portao que medisse o host alternativo com quebra de cache veria o
+  desfecho certo todo dia e aprovaria um site duplicado sem nunca o ver. E a 29.1
+  com outra roupa: o instrumento entrando pela porta que nao mostra o defeito.
+  OS NUMEROS DESTA PASSADA: `conferir-no-ar.py` no ar 1.232 afirmacoes e 0 falha
+  (eram 1.216 na ronda das 14h3xZ; as 16 novas sao a do sitemap mais os 15
+  caminhos), com o registro novo imprimindo 13 de 15 caminhos em 200 no host
+  alternativo — `/wp-json/` e as 12 paginas —, os outros dois em 301 para o apex.
+  `--autoteste` 185 e 0 (eram 175), com NOVE mundos fabricados, tres deles
+  desfechos que o ar NAO entrega hoje: 200 com a canonica apontando para o
+  proprio `www`, 200 com HTML e sem canonica, e 200 com canonica certa e o `www`
+  nomeado no corpo. Bancada 91 portoes e 0 falha. `DOMINIO_WWW` e DERIVADO de
+  `DOMINIO` e nunca escrito de novo (20.7).
+  O QUE NAO FOI MEDIDO, pela 20.8: o conteudo do `.htaccess` — o token nao esta no
+  repositorio, a rota `/rotas` o exige, e o despacho proibia palpite ali; tudo o
+  que esta escrito sobre a regra de reescrita e inferido DA RESPOSTA HTTP. E
+  `/wp-json/` responde 200 no `www` por OUTRA causa, medida: REST nao faz
+  canonicalizacao de host, e ele declara `X-Robots-Tag: noindex` com `url` e
+  `home` no apex — nao e pagina e nao disputa indice.
+  A PAREDE DO `*.gov.br`, REMEDIDA E NAO HERDADA: 403 de politica em 2 de 2
+  enderecos as 19h2xZ, com `rodametria.com.br` em 200 na mesma linha de comando.
+  21o veredito igual. A `scooter eletrica` NAO foi remedida: a 30.9 pre-registrou
+  `nao_antes_de: 2026-12-29`.
+  PROXIMO PASSO DESBLOQUEADO: nao ha bloco de construcao sem gesto, e a fila foi
+  relida NO DADO (34.2 item 2) varrendo os 40 arquivos de `dados/` por campo
+  `publicar` — os `false` sao BANCO e nunca pagina, e os sete publicaveis ja estao
+  no ar. O que existe de trabalho aberto e a LEITURA SEMANAL DE 23/12, que diz se
+  `/peso-maximo-patinete-eletrico/` parou de subir e libera as propostas 1 e 2 da
+  12.1; e o despacho NORMAL do `sub_id_2` das TRES IRMAS, que e construcao fora do
+  foco e espera pela 1.2. ESTA PASSADA NAO ENTRA NA SERIE DA 34.1: a causa de nao
+  haver tela hoje foi despacho aberto e fechado, nao trava humana.
+  O texto do bloco anterior, do fecho das 16h47Z de 18/12, segue abaixo pela 28.4:
   O DESPACHO **ALTA** DA RONDA DE HOJE, FECHADO INTEIRO (18.2) — E A MEDICAO DESMENTIU
   A CAUSA QUE ELE SUPUNHA ANTES DE UMA LINHA SER CONSERTADA. Revisao 236 -> 237,
   aplicada as 16:40:42Z, log lido linha por linha: 9 linhas de item e 9 `ok`, logo
