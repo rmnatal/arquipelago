@@ -11,6 +11,44 @@ Prioridade: `alta` fura a fila da próxima execução do destinatário.
 
 ## ABERTOS
 
+### prioridade NORMAL — Fundação das TRÊS ilhas irmãs — **341 DE 677 LINKS DE AFILIADO DAS IRMÃS ESTÃO SEM O `sub_id_2` QUE A SEÇÃO 7 MANDA NOMEAR A FERRAMENTA DE ORIGEM, E A RODAMETRIA JÁ ESTÁ CONSERTADA — COM A PROVA LIDA NO 301 E NÃO NO CAMPO** (medido em 18/12/2026 às 13h3xZ–14hxxZ)
+
+**O NÚMERO, contado nos bancos das quatro ilhas e não estimado**, varrendo todo objeto que carrega `sub_id_1` ao lado de um `https://s.shopee.com.br/`:
+
+| ilha | links com `sub_id_1` | **sem** `sub_id_2` |
+|---|---|---|
+| clubedomosaico | 312 | **211** |
+| robometria | 286 | **99** |
+| aquametria | 79 | **31** |
+| jornadafly | 0 | 0 |
+| **rodametria** | **97** | **0** — consertada hoje |
+
+**O QUE ISTO NÃO MEDIU, e vai dito antes do resto para ninguém ler o número como maior do que é (20.8):** a varredura conta link **no banco**, não link **servido no ar**. Registro em rascunho e anúncio em quarentena entram na conta. Quem fechar este despacho começa contando quantos daqueles 341 uma página daquela ilha realmente imprime — na rodametria foram **10 de 10**, mas aquelas ilhas têm banco maior e fila de publicação diferente.
+
+**A CAUSA, e ela é a mesma linha de código nas quatro:** os coletores desta fábrica pedem o encurtamento com **um** sub-id só. Na rodametria era literal — `af["sub_id_2"] = None`, escrito de propósito em `coletar-piso-de-compra.py` — e nenhum portão o lia.
+
+**A PROVA, e ela não é do campo: é do 301.** Os sub-ids da Shopee viajam no `utm_content` do redirecionamento, em cinco casas separadas por hífen. Medido na rodametria antes do conserto:
+
+```
+s.shopee.com.br/5VWwu572a8  -> utm_content=rodametria----
+s.shopee.com.br/1BNTcrnmhl  -> utm_content=rodametria----
+s.shopee.com.br/115KlvPLVq  -> utm_content=rodametria-patineteeletrico---
+```
+
+**Quem for medir nas irmãs resolve o link, não lê o campo** — um `curl -s -o /dev/null -w '%{redirect_url}' https://s.shopee.com.br/<id>` por link, e `s.shopee.com.br` já passa pelo egresso desta nuvem.
+
+**E O SEGUNDO DEFEITO, QUE UM ROTULO NÃO CONSERTA E QUE A CONTAGEM ACIMA NÃO ENXERGA:** na rodametria `5VWwu572a8` era **o mesmo link** em TRÊS telas — a home (que é a F1), a F3 e `/veiculos/patinete-eletrico/`. Preencher a casa com um valor só deixaria as três indistinguíveis. **A saída é um link POR SUPERFÍCIE**, e quem fechar este despacho procura primeiro por link repetido entre telas, que é o caso caro.
+
+**A IMPLEMENTAÇÃO DE REFERÊNCIA está inteira na rodametria, no commit `f1a4356` de 18/12/2026**, e são cinco peças: `regras/superficies.py` (o vocabulário do sub-id, o mapa de qual prateleira cada ferramenta serve e o resolvedor); `piso_da_busca.por_superficie` no banco de ofertas, escrito por `coletar-piso-da-vitrine.py` — que já está na lista de campos que **atravessam a recoleta**, e essa linha é obrigatória, senão a primeira recoleta apaga tudo; `ferramentas/aplicar-sub-id-de-superficie.py`, que reencurta o destino **já guardado no banco** sem refazer casamento de oferta nem tocar preço ou foto; a terceira metade da condição de reaproveitamento de link (**link com a casa vazia não é reaproveitável, porque é ele o defeito** — sem isso a trava de economia protege para sempre os links errados); e `ferramentas/teste-sub-id-da-superficie.py`, 55 afirmações, que varre todos os encurtamentos do repositório e reprova link com dois sub-ids ou sem nenhum.
+
+**POR QUE É NORMAL E NÃO ALTA:** nenhuma página serve erro, nenhum link está morto e nenhuma ilha está fora do ar. É **receita sem procedência** — a venda chega e ninguém sabe de qual ferramenta veio —, e isso é dívida de atribuição, que entra como NORMAL pela 18.1. E as três estão **fora do foco** (1.2), então isto espera construção delas.
+
+**O CUSTO DE FECHAR, medido na rodametria:** 10 chamadas de `generateShortLink`, cerca de um minuto de rede. A Shopee **não tem teto de calendário** para geração de link (seção 7), então o custo é de execução, não de cota. Nas irmãs o número é maior e a conta é a mesma por link.
+
+*Pronto quando:* em cada uma das três, (1) a contagem de links **servidos no ar** sem `sub_id_2` for **zero**, provada resolvendo o 301 de pelo menos um link por superfície; (2) nenhum encurtamento daquela ilha aparecer em duas telas diferentes; e (3) o portão da ilha reprovar com as três mutações que o da rodametria reprova — queda silenciosa para o link base, colisão entre superfícies, e `sub_id_2` de volta a `None`.
+
+---
+
 ### ~~prioridade NORMAL — Fundação da RODAMETRIA — A DATA DO CÓDIGO DE UMA PÁGINA SAI DO ARQUIVO INTEIRO DO SNIPPET, E NÃO DA PARTE DELE QUE DESENHA AQUELA PÁGINA: HOJE 6 PÁGINAS FORAM AO AR DECLARANDO QUE MUDARAM, E O ÚNICO BYTE DELAS QUE MUDOU FOI A PRÓPRIA DECLARAÇÃO~~ (medido em 17/12/2026 às 19h5xZ, no commit `b81f2cc`, pela execução que consertou a mesma família um nível abaixo) — **FECHADO EM 18/12/2026 às 10h16Z–10h5xZ PELA FUNDAÇÃO, NA SAÍDA (a) — GRÃO FINO —, CONFERIDO NO AR PELA 18.4 NA REVISÃO 233. CINCO PÁGINAS VOLTARAM A PUBLICAR A DATA QUE TÊM; A SEXTA FICOU EM 17/12 POR UM MOTIVO QUE NÃO É O DESTE DESPACHO, E ELE VAI DITO ABAIXO**
 
 **A ESCOLHA FOI A (a), E A CAUSA ESTÁ ESCRITA ONDE O "PRONTO QUANDO" MANDOU** — no cabeçalho de `ferramentas/gerar-datas-de-codigo.py`, com o custo ao lado. Em duas linhas: a **(b)** faria o sinal degenerar para uma constante, porque a casca desta ilha muda quase toda execução e com a data por arquivo toda página diria "mudei hoje" toda semana — numa ilha cujo produto É o frescor do preço; e a **(a)** é a mesma forma que esta ilha já usa um grão abaixo, no dado, desde 17/12 (`fatias_mudaram_em`, a fatia de quatro números de que a home é feita).

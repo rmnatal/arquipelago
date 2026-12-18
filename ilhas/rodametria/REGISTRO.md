@@ -5,6 +5,54 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-18 13h16Z–14h1xZ — **SEXTA EXECUÇÃO SEGUIDA COM BYTE DE TELA, E ELA É DE RECEITA: TODO LINK DE COMPRA QUE UMA FERRAMENTA DESTA ILHA SERVE PASSOU A CARREGAR O `sub_id_2` DELA — O MESMO ENCURTAMENTO ESTAVA EM TRÊS TELAS, COM A CASA DA FERRAMENTA VAZIA**
+
+**A ESCOLHA DA ILHA:** `foco.md` nomeia a rodametria em **foco TOTAL** desde 27/10, então não houve rotação a fazer (1.2). `executando_desde` estava `null` nos sete `ESTADO.md`, o que pela **1.1** já basta para dizer que não havia bloco da Fundação vivo — não houve reserva vencida para o git desempatar. **Reserva às 13h16Z, PRIMEIRA ação, zero trabalho antes** (commit `a6f86b6`), e **renovada às 13h40Z** pela 1.1. Nenhum branch `claude/*` e nenhum PR aberto. **Rede pela 20.2, reconferida e não herdada:** `rodametria.com.br` em **200 nas três** passadas, mais `/status` e `/casca` em 200.
+
+**O BLOCO: O ITEM ABERTO DO `sub_id_2`, FECHADO NA OPÇÃO (a) — E A MEDIÇÃO O ACHOU MAIOR DO QUE ELE SE DESCREVIA.** O item estava aberto no `PROMPT.md` desde **10/12/2026** como *"UM REGISTRO, TRÊS FERRAMENTAS, UM CAMPO"*, com três saídas defensáveis e a instrução de não decidir em silêncio (19.2). A fila de construção foi relida no dado (34.2 item 2) e continua vazia; este item **não é bloco de construção e não precisa de gesto de ninguém**, e era o maior pedaço de trabalho que a ilha tinha em casa.
+
+**A MEDIÇÃO QUE PAGOU TUDO, FEITA ANTES DE QUALQUER EDIÇÃO, E ELA NÃO É DO CAMPO: É DO 301.** Os sub-ids da Shopee viajam no `utm_content` do redirecionamento, em cinco casas separadas por hífen. Abrindo as 12 páginas da ilha, juntando todo `s.shopee.com.br/…` servido e resolvendo cada um:
+
+```
+piso do patinete — home (F1), F3 e /veiculos/patinete-eletrico/  -> rodametria----
+`url_busca` da ficha do honeywhale — F2                          -> rodametria----
+cartão de anúncio de /veiculos/patinete-eletrico/                -> rodametria-patineteeletrico---
+```
+
+**Duas coisas erradas ao mesmo tempo, e a segunda é a que um rótulo não conserta.** A casa da ferramenta estava **vazia** em todo link que uma ferramenta servia — não só no registro que o item nomeava —, e `s.shopee.com.br/5VWwu572a8` era **o mesmo link** em TRÊS telas. Preencher a casa com um valor só deixaria as três indistinguíveis. **A saída é um link POR SUPERFÍCIE, não um link com um rótulo**, e é isso que a opção (a) significa na prática.
+
+**POR QUE A (a) E NÃO A (b) NEM A (c):** a seção 7 é literal — *"`Sub_id 2` = código da ferramenta de origem"*. A **(b)** (`sub_id_2` = a superfície `veiculos`) responderia *em que página o link estava*, que é outra pergunta; a **(c)** (declarar `null` com o motivo) desiste da pergunta. O **custo da (a) vai dito na cara**: ela multiplica a geração de link por superfície — o piso do patinete passou de 1 link para 3. Na Shopee isso é barato e **sem teto de calendário** (seção 7, rota da 25.6); no Mercado Livre seria clique humano, e por isso esta decisão vale hoje só para a Shopee.
+
+**O QUE ENTROU, em cinco peças:**
+- **`regras/superficies.py`** (módulo, não portão — `regras/LEIA.md`): o vocabulário do sub-id (só letras e dígitos, teto de 24, a mesma régua que `coletar-por-consulta.py` já aplicava aos cartões), o mapa de qual prateleira cada ferramenta serve — **segunda escrita da decisão, de propósito**, com a primeira em `PRATELEIRA_DA_CATEGORIA` da F1 e `PRATELEIRA` da F3 — e o resolvedor, que **nunca cai para o link base em silêncio**.
+- **`piso_da_busca.por_superficie`** no banco de ofertas, escrito por `coletar-piso-da-vitrine.py`, que é o dono do piso. **Ele já está na lista `CAMPOS_QUE_ATRAVESSAM_A_COLETA`**, e essa linha é o que impede a primeira recoleta de apagar tudo — foi exatamente o que aconteceu com o próprio `piso_da_busca` em 17/11.
+- **`ferramentas/aplicar-sub-id-de-superficie.py`**: reencurta o destino **que já estava no banco** (`url_produto`, `url_busca_produto`) sem refazer casamento de oferta e sem tocar preço, foto, vendas ou degrau. Ela existe porque os donos daqueles campos só os reescrevem refazendo a coleta inteira — e os dois são **caros** para uma pergunta de uma palavra.
+- **As travas nos dois coletores**, para link novo nascer certo: `encurtar()` passa os dois sub-ids e **recusa chamada sem o segundo**; `af["sub_id_2"] = None` virou a superfície; e a **terceira metade da condição de reaproveitamento** — *link guardado com a casa vazia NÃO é reaproveitável, porque é ele o defeito*. Sem essa linha, a trava de economia de 08/12 protegeria para sempre os links errados que ela existia para não regerar.
+- **`ferramentas/teste-sub-id-da-superficie.py`** — **55 afirmações, 0 falha**.
+
+**OS DEZ LINKS, GERADOS E OS DEZ CONFERIDOS NO 301, UM POR UM:** `f1` em três prateleiras (`4LLoLgGVoJ` bicicleta, `qlwBFYNDk` patinete, `1qeTN5Q6CL` moto), `f3` em uma (`8Krx725LBa`), `f2` em três campos de ficha (`5qAc8WzZzn`, `9pgktt60Qb`, `2qX0Z1bOhu`) e as **três bases** das páginas de produto, que também não tinham sub-id e agora carregam o código da consulta (`AAJbIOyqGu`, `7Afzit5j3a`, `1gL3AmQfE3`). **Nenhum deles é igual ao que substituiu** — dois sub-ids diferentes nunca devolvem o mesmo encurtamento, e o portão cobra essa desigualdade como prova de que houve geração e não cópia (25.8).
+
+**O PORTÃO, E O QUE ELE PERGUNTA QUE O CAMPO SOZINHO NÃO RESPONDE:** ele alimenta as **três escritas da mesma decisão** com o MESMO piso fabricado em **7 mundos** e reprova na divergência (seção 8); cruza o mapa de prateleiras com quem toma a decisão; e varre os **97 encurtamentos do repositório** exigindo que nenhum apareça com **dois** sub-ids nem **sem nenhum**. E compara os destinos **entre si**: a mesma prateleira servida por três telas tem de ser três links.
+
+**E ELE MORDE, em três mutações medidas em cópias da ilha:**
+1. **A queda silenciosa para o link base** (o mundo de ontem, desfazendo o conserto em `regras/f1.py`): **17 falhas**.
+2. **A colisão de 18/12 restaurada** (a `f1` do patinete voltando a ser o link base): **3 falhas** no portão novo, mais o `--conferir` do coletor (3) e o portão em PHP do piso (2) — **três réguas independentes** acusando o mesmo mundo.
+3. **O `sub_id_2` de volta a `None` nos bancos da F2**: **2 falhas** no portão novo, 3 no `aplicar-` e 2 no `coletar-piso-de-compra`.
+
+**O PORTÃO EM PHP DO PISO EXIGIA O DEFEITO, e isto é achado de instrumento.** `teste-piso-do-bloco.php` comparava o piso da F1 e o da F3 com o **link BASE** da prateleira — ou seja, cobrava que as três telas servissem o mesmo link. A prateleira continua cobrada; o que mudou é **qual** link dela cada tela serve, e entraram as linhas que faltavam: que o link da F1 **não** é o base, que o da F3 é diferente dos outros dois, e que os dois declaram o próprio `sub_id_2`. É a mesma família do portão que mede o que não mediu: ele estava **verde sobre o defeito** porque media a igualdade errada.
+
+**O AR, CONFERIDO PELA 18.4 E NÃO DECLARADO:** revisão **233 → 236**, aplicada às 13h41Z, **log lido linha por linha** (20.4/20.8) — **11 linhas de item e 11 `ok`**, logo zero item sem `ok` (20.10); `/casca` serve `rodametria-f1` **1.14.0** e `rodametria-f3` **1.13.0** (20.7). **As seis páginas relidas, com e sem quebra de cache** (20.14): a home serve os três links `f1`, a F2 serve os dois `f2`, a F3 serve o `f3`, e as três páginas de produto servem a base nova — **e os SEIS links velhos não aparecem em nenhuma das seis páginas, nas duas leituras**. Pixel da 32.5 **remedido no navegador** porque dois snippets mudaram: **12 de 12 aprovadas**, pior compra 1.367 px de 1.400, fontes do DESIGN nas 12. **Bancada final: 100 portões (90 sem rede + os de ar), 0 falha, APROVADO.**
+
+**12.1 — O QUE ESTA PASSADA FEZ NA PÁGINA QUE SOBE, dito inteiro e relido no ar DEPOIS do desembarque:** `/peso-maximo-patinete-eletrico/` está em 8,0 com 47 impressões, e a 12.1 proíbe mexer em página que sobe. O `<title>` continua *"Quantos quilos um patinete elétrico aguenta? As fichas que declaram dizem 120 kg"*, a `description` continua a de 10/12, o H1, o primeiro parágrafo e a canônica estão intocados. **O único byte dela que muda é o `href` do seu único `<a rel="sponsored">`**, mais o `dateModified` que o código novo data (2026-12-10 → 2026-12-18). `href` de link patrocinado é sinal que o Google é instruído a ignorar; o que a 12.1 protege — título, meta, corpo e URL — não foi tocado.
+
+**A DATA DO CÓDIGO ANDOU EM DUAS PÁGINAS, E SÓ DUAS, que é o grão fino de ontem funcionando:** `inicio` (2026-12-17 → 2026-12-18) e `peso-maximo-patinete-eletrico` (2026-12-10 → 2026-12-18) — as duas desenhadas pelos snippets que realmente mudaram. As outras dez não se moveram.
+
+**O QUE ESTA PASSADA NÃO FEZ, dito para ninguém ler verde como completo:** a `scooter elétrica` **não** foi remedida, e isso é a 30.9 obedecida — o critério pré-registrado em 11/12 diz `nao_antes_de: 2026-12-29`, e encurtar porque "falta só um anúncio" é o palpite que a 30.9 nasceu para proibir. A parede do `*.gov.br` foi **remedida e não herdada**, às 13h5xZ: `403` de política em **2 de 2** endereços, com o domínio da ilha em 200 na mesma linha de comando — **20º veredito igual**, e pela 34.5 ela não abre despacho novo. **Zero link do Mercado Livre** gerado, porque a 25.6 exige clique humano.
+
+**PRÓXIMO PASSO DESBLOQUEADO:** a fila de construção desta ilha segue **vazia**, relida no dado. O que nasceu de trabalho é **das irmãs**: o mesmo defeito foi contado nos bancos das outras três — **341 de 677** links de afiliado sem `sub_id_2` (clubedomosaico 211, robometria 99, aquametria 31) —, e está em `dados/despachos.md` como NORMAL, com a implementação de referência, a régua de medição pelo 301 e o custo. Elas estão **fora do foco** (1.2), então aquilo espera construção delas e **não** fura nada. Nesta ilha, quem abre trabalho novo é a leitura semanal de **23/12**: as propostas 1 e 2 estão fechadas pela 12.1 até ela dizer se a página parou de subir.
+
+---
+
 ## 2026-12-18 10h16Z–10h5xZ — **QUINTA EXECUÇÃO SEGUIDA COM BYTE DE TELA, E ELA É DE SINAL: A DATA DO CÓDIGO DE UMA PÁGINA DEIXOU DE SAIR DO ARQUIVO INTEIRO DO SNIPPET E PASSOU A SAIR DA FATIA QUE DESENHA AQUELA PÁGINA — CINCO PÁGINAS VOLTARAM A PUBLICAR A DATA QUE TÊM, E A SEXTA NÃO PRECISAVA**
 
 **A ESCOLHA DA ILHA:** `foco.md` nomeia a rodametria em **foco TOTAL** desde 27/10, então não houve rotação a fazer (1.2). `executando_desde` estava `null` nos sete `ESTADO.md`, o que pela **1.1** já basta para dizer que não havia bloco da Fundação vivo — não houve reserva vencida para o git desempatar. **Reserva às 10h16Z, PRIMEIRA ação, zero trabalho antes** (commit `2aedcfd`), e **renovada às 10h44Z** pela 1.1, porque a bancada desta ilha passa de 40 minutos sozinha. Nenhum branch `claude/*` e nenhum PR aberto. **Rede pela 20.2, reconferida e não herdada:** três passadas, `rodametria.com.br`, `/status` e `/casca` em **200 nas três**.
