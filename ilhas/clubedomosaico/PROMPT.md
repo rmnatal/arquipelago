@@ -221,6 +221,23 @@ Medido em 10/09/2026 (Planejador de palavras-chave, conta do Raphael, faixas; SE
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-18 (ALTA) — **ANTES DE RELIGAR O SYNC DESTA ILHA: EXISTE UMA CAMADA INTEIRA DE INTERFACE NO AR QUE ESTE REPOSITÓRIO NÃO TEM, E QUATRO ROTAS REST CUJO DONO NINGUÉM SABE QUAL É**
+
+**O que foi medido em 18/12/2026, no ar e não suposto.** A ilha serve, nas **105 de 105** URLs do sitemap, **duas** camadas de interface: a da fábrica (`cdm-`, dos snippets deste repositório) e uma com prefixo **`cdml-`** — 230 ocorrências, 52 seletores de CSS, 80 elementos visíveis — que **não existe em lugar nenhum deste repositório**. Ela mora num `header.wp-block-template-part` do WordPress e no conteúdo das páginas (`entry-content`, blocos do editor). O H1 da home, os dois botões, a barra de 11 categorias e o campo de busca: nenhum deles está aqui. **Cópia de segurança do que o visitante recebe: `ilhas/clubedomosaico/camada-do-site/`, criada hoje.**
+
+**O QUE ESTÁ A FAVOR DE RELIGAR, e é medição:** (1) das **227 regras de CSS `cdm-` servidas, 227 são byte a byte idênticas** aos snippets deste repositório, em 5 páginas — ninguém editou os snippets da fábrica pelo wp-admin; (2) o manifesto declara `conteudo: 0 itens`, então o Sync **não escreve conteúdo de página**; (3) `clubedomosaico-sync` **não está** na lista de snippets do próprio manifesto, então ele não se sobrescreve; (4) com a revisão igual — ar **94** = manifesto **94** — o código deste repositório sai sem escrever nada (linha 473 de `clubedomosaico-sync.php`).
+
+**O QUE ESTÁ CONTRA, e é o motivo de isto ser ALTA:** (a) o Sync que roda no ar é **1.2.0** e este repositório tem **1.1.5** — o interruptor que desligou a ilha em 19/11 **não está aqui**, logo o item (4) acima foi lido numa versão **que não é a que roda**; (b) quatro rotas REST servidas — `loja-indice`, `loja-frente`, `loja-redirecionamentos`, `atualizador` — **não existem neste repositório**, e **ninguém sabe se o PHP que as registra está dentro de um dos 9 snippets que o Sync sobrescreve**. Se estiver, a primeira revisão nova apaga a busca do topo do site.
+
+**pronto quando**, nesta ordem e sem pular:
+1. **Alguém com sessão no wp-admin** anotar, em `camada-do-site/rotas-fora-do-repositorio.md`, **qual snippet registra `loja-indice`** — e, se for um dos 9 do manifesto, trazer aquele snippet INTEIRO para este repositório antes de qualquer revisão nova. *Medir é abrir o Code Snippets e procurar `loja-indice`.*
+2. O **Sync 1.2.0** que roda no ar entrar em `snippets/clubedomosaico-sync.php` (hoje o repositório tem a 1.1.5 e **não** tem o interruptor).
+3. A fonte do `template-part` do cabeçalho entrar em `camada-do-site/`, substituindo a cópia renderizada.
+4. **Só então** o Sync ser religado, e a primeira leitura depois disso medir: `/status` com `revisao` ainda **94** e **nenhuma linha nova no log**. Se aparecer linha, desligar na hora e despachar a causa.
+5. Com isso fechado, os **9 links de compra mortos** desta ilha (despacho de 14/12) podem finalmente sair do ar pela 19.1.
+
+**O QUE ESTE DESPACHO NÃO MEDIU, dito para ninguém ler como completo:** a camada `cdml-` foi colhida em **11 das 105** páginas; `loja-frente` e `loja-redirecionamentos` não foram abertas; e tudo aqui é o que o **visitante recebe**, nunca o código guardado no wp-admin.
+
 ## DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL) — ILHA FORA DO FOCO E COM O SYNC DESLIGADO HÁ 27 DIAS: TERCEIRO RECORDE SEGUIDO (575 IMPRESSÕES, 9 CLIQUES) E A BANDA DO DINHEIRO TRIPLICOU, DE 5 PARA 16 LINHAS NOMEADAS
 
 **ESTE DESPACHO NÃO ABRE TRABALHO.** A 1.2 põe o foco total na rodametria e o Sync desta ilha está desligado desde 19/11 — nada que se escreva aqui chega ao ar. É registro pela 1.2-b.1 (modo de medição), e as linhas abaixo existem para a execução que reservar esta ilha no dia em que o foco sair não gastar passada redescobrindo.
