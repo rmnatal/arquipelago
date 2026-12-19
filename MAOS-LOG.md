@@ -15019,3 +15019,76 @@ nenhum cabeçalho de estado tocado, nenhum bloco de fila executado, Sync não ac
 `publicar: true` não marcado, site não verificado, nenhuma conta criada, `ARQUIPELAGO.md` não lido para
 decidir coisa alguma. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo
 foi tocado.
+
+---
+
+## DISPARO DE 19/12/2026, 09h27 (horário de Brasília) — (12:27 UTC) — clubedomosaico: a dívida de cópia está PAGA
+
+**Assunto conferido ANTES do `git fetch`:** ilha **clubedomosaico** do Arquipélago. É do Arquipélago — executado.
+
+**Instrução:** duas substituições de texto, nenhum arquivo novo, commit único.
+1. `ilhas/clubedomosaico/camada-do-site/rotas-fora-do-repositorio.md` — substituir tudo da linha
+   `## O QUE AINDA FALTA, E É SÓ CÓPIA DE SEGURANÇA` até o fim do arquivo pelo bloco novo
+   `## A DÍVIDA DE CÓPIA ESTÁ PAGA — 19/12/2026`.
+2. `ilhas/clubedomosaico/PROMPT.md` — no despacho de 2026-12-18, acrescentar um parágrafo de citação
+   imediatamente depois do bloco que começa em `> **ATUALIZADO ÀS 17h3xZ DO MESMO DIA, DENTRO DO wp-admin`.
+
+Partiu de `origin/main` em `cee7d62`, pelo passo 1 (`git fetch origin main && git checkout -B trabalho origin/main`).
+Texto aplicado byte a byte como veio; nada reformatado, nada acrescentado, nada "melhorado".
+
+### `git status --porcelain` (antes do commit)
+
+```
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/clubedomosaico/camada-do-site/rotas-fora-do-repositorio.md
+```
+
+### `git diff --stat` (antes do commit)
+
+```
+ ilhas/clubedomosaico/PROMPT.md                     |  2 ++
+ .../camada-do-site/rotas-fora-do-repositorio.md    | 22 ++++++++++++----------
+ 2 files changed, 14 insertions(+), 10 deletions(-)
+```
+
+### Commit que foi ao `main`
+
+```
+65bfef4884efcd0cf2c9e96de7d238d8eb4508c4
+clubedomosaico: a divida de copia esta PAGA — os tres codigos do site estao no repositorio e conferidos por sha256
+```
+
+`git push origin HEAD:main` aceito de primeira, sem rebase e sem force:
+
+```
+To https://github.com/rmnatal/arquipelago
+   cee7d62..65bfef4  HEAD -> main
+```
+
+Conferido pelo passo 5 — `git fetch origin main && git log -1 origin/main` devolve
+`65bfef4884efcd0cf2c9e96de7d238d8eb4508c4`, que é este commit. **O push apareceu em `origin/main`.**
+
+### Contagem, conferida relendo os arquivos DEPOIS de gravar
+
+```
+rotas-fora-do-repositorio.md ... 60 linhas, 6.170 bytes
+PROMPT.md .................... 3.766 linhas, 429.245 bytes
+
+"A DÍVIDA DE CÓPIA ESTÁ PAGA — 19/12/2026" em rotas-fora ......... 1 ocorrência
+"O QUE AINDA FALTA, E É SÓ CÓPIA DE SEGURANÇA" em rotas-fora ...... 0 (substituído, como pedido)
+"E EM 19/12/2026 OS ITENS 2 E 3 FECHARAM" em PROMPT.md ........... 1 ocorrência
+```
+
+A edição 1 trocou as 15 linhas finais do arquivo (da 44 ao fim) por 17 linhas novas; a edição 2
+acrescentou 2 linhas ao `PROMPT.md` (a linha `>` e o parágrafo), logo depois da linha 226 e antes da
+linha em branco que fechava o bloco de citação. Nenhum arquivo novo foi criado, nenhum apagado.
+
+### Nada além do pedido
+
+Nenhum erro em passo nenhum deste disparo. Dois arquivos nomeados pela instrução, e mais nada: nenhuma
+ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum bloco de
+fila executado, Sync não acionado, nada publicado, `publicar: true` não marcado, site não verificado,
+nenhuma conta criada, `ARQUIPELAGO.md` não lido para decidir coisa alguma. Nenhum contato pessoal de
+terceiro entrou — o texto da instrução não trazia nenhum. Fora este `MAOS-LOG.md`, que é a exceção
+obrigatória do passo 6, nenhum outro arquivo foi tocado. O log vai em commit seguinte ao do trabalho,
+porque o trabalho já estava no `main` quando esta seção foi escrita.
