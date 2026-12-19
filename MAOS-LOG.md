@@ -14746,3 +14746,87 @@ Nenhum contato pessoal de terceiros entrou neste repositório público. Nenhuma 
 cabeçalho de estado tocado, nenhum bloco de fila executado, Sync não acionado, site não verificado, nenhuma
 conta criada, nenhum `publicar: true`. Fora este `MAOS-LOG.md`, nenhum arquivo foi tocado — nem o arquivo
 alvo, que não foi criado.
+---
+
+## Disparo de 19/12/2026, 09h18 BRT (12h18 UTC) — clubedomosaico: snippet Loja de Materiais (#16), PARTE 1 DE 3
+
+Assunto conferido antes de tudo: ilha **clubedomosaico** do Arquipélago. É do Arquipélago, executado.
+
+Instrução: CRIAR `ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php` com o
+conteúdo literal entre as marcações, parte 1 de 3 de um arquivo só. Sem conferência de hash nesta parte
+(o arquivo só fica completo na parte 3). Arquivo deixado INCOMPLETO de propósito: o PHP não fecha, e nada
+foi acrescentado para fechá-lo.
+
+`git status --porcelain` (depois de `git add`, antes do commit):
+
+```
+A  ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+```
+
+`git diff --cached --stat`:
+
+```
+ .../clubedomosaico-loja-de-materiais-no-ar.php     | 384 +++++++++++++++++++++
+ 1 file changed, 384 insertions(+)
+```
+
+Commit que foi ao `main`: **e012bf805cddd858abc7d834f1437dcd96bf76f0**
+
+O primeiro `git push origin HEAD:main` foi recusado (o `main` tinha andado para `d42343d` enquanto o arquivo
+era gravado). Mensagem completa da recusa:
+
+```
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+Resolvido no primeiro retry, como manda o passo 4: `git fetch origin main && git rebase origin/main`
+(rebase limpo, 1/1) e `git push origin HEAD:main` → `d42343d..e012bf8  HEAD -> main`. Nenhum force push.
+
+Confirmação pedida no passo 5: `git fetch origin main && git log -1 origin/main` mostra
+`e012bf805cddd858abc7d834f1437dcd96bf76f0` — o commit desta parte está no `main`.
+
+Contagem, relida do arquivo DEPOIS de gravar (não do que eu achei que escrevi):
+
+```
+$ wc -l ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+384 ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+$ wc -c ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+14943 ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+```
+
+**A CONFERÊNCIA NÃO BATEU: a instrução dizia que `wc -l` tinha de dar 383, e deu 384.** Fica registrado
+como divergência, não como erro corrigido. O que foi conferido, linha a linha, contra a instrução: o texto
+bate — são 384 linhas de texto, da primeira (`<?php`) à última (`\t$html .= '</div>';`), sem linha a mais
+nem a menos. A diferença de 1 é de nova-linha final, não de conteúdo: o arquivo foi gravado na forma
+convencional, terminando com `\n`, e `wc -l` conta nova-linhas — as mesmas 384 linhas de texto SEM a
+nova-linha final dariam exatamente 383. Isso é compatível com um corte da parte 1 feito em bytes logo
+antes do `\n` da última linha, deixando esse `\n` para o começo da parte 2.
+
+Não retirei a nova-linha final para fazer o número fechar: tirar byte que a instrução não mandou tirar é
+"corrigir o que achei estranho", e isso é proibido. Se a parte 2 começar com uma nova-linha, o arquivo
+montado fica certo e a divergência se fecha sozinha; se a parte 2 começar direto em texto, aparecerá uma
+linha em branco entre a 384 e a continuação, e aí é a parte 2 que ajusta. Quem decide é a Sentinela, com
+este registro na mão.
+
+`php -l` não foi rodado: o arquivo está incompleto de propósito até a parte 3, então o erro de sintaxe é
+esperado e não diz nada.
+
+Como a instrução exigiu: é cópia de segurança e NÃO entrou no `manifest.json` desta ilha nem na pasta
+`snippets/` — ficou só em `camada-do-site/`. Nenhuma senha no arquivo (a credencial da Shopee é lida de
+`option` do WordPress, conferido antes do disparo). Nenhum contato pessoal de terceiros entrou neste
+repositório público. Nenhuma ilha reservada, nenhum cabeçalho de estado tocado, nenhum bloco de fila
+executado, Sync não acionado, site não verificado, nenhuma conta criada, `ARQUIPELAGO.md` não lido para
+decidir nada. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo foi
+tocado.
+
+Nota de corrida entre disparos, registrada aqui porque apareceu durante este: ao empurrar este log, o push
+foi recusado e o `git rebase origin/main` deu conflito no `MAOS-LOG.md` com a seção de 09h17 BRT, do disparo
+da PARTE 2, que respondeu **NÃO EXECUTADO porque o arquivo da parte 1 não existia**. A parte 2 disparou e
+rodou antes de a parte 1 chegar ao `main` (a parte 1 foi ao `main` em `e012bf8`, um minuto depois). O
+conflito foi resolvido mantendo as DUAS seções, na ordem em que aconteceram (09h17 e depois 09h18), porque
+este arquivo é append-only: nada da seção anterior foi apagado, reescrito nem resumido. O arquivo da parte 1
+agora existe no `main`, então a parte 2 precisa ser disparada de novo.
