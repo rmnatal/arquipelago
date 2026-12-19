@@ -382,3 +382,363 @@ add_shortcode( 'cdm_item', function () {
 		$html .= '</section>';
 	}
 	$html .= '</div>';
+
+	/* do mesmo grupo */
+	$irmaos = '';
+	$conta  = 0;
+	foreach ( cdml_da_categoria( $post->post_parent ) as $p ) {
+		if ( (int) $p->ID === (int) $id ) {
+			continue;
+		}
+		$irmaos .= cdml_cartao_html( $p );
+		$conta++;
+		if ( $conta >= 6 ) {
+			break;
+		}
+	}
+	if ( '' !== $irmaos ) {
+		$mae   = get_post( $post->post_parent );
+		$html .= '<section class="cdml-secao"><h2>Do mesmo grupo</h2><div class="cdml-grade">' . $irmaos . '</div>';
+		if ( $mae ) {
+			$html .= '<p class="cdml-ver-todos"><a href="' . esc_url( get_permalink( $mae ) ) . '">Ver tudo em ' . esc_html( get_the_title( $mae ) ) . '</a></p>';
+		}
+		$html .= '</section>';
+	}
+
+	/* aprenda a usar */
+	$aprenda = '';
+	foreach ( array(
+		array( 'materiais/qual-cola-usar-no-mosaico', 'Qual cola usar no mosaico, e qual rejunte' ),
+		array( 'materiais/quantas-pastilhas-para-mosaico', 'Quantas pastilhas e quanto rejunte comprar' ),
+		array( 'loja', 'Prefere a peça pronta? Veja o que sai do ateliê' ),
+	) as $a ) {
+		$l = cdml_link_de_caminho( $a[0], $a[1] );
+		if ( '' !== $l ) {
+			$aprenda .= '<li>' . $l . '</li>';
+		}
+	}
+	if ( '' !== $aprenda ) {
+		$html .= '<section class="cdml-secao cdml-aprenda"><h2>Aprenda a usar</h2><ul>' . $aprenda . '</ul></section>';
+	}
+
+	$html .= '</div>';
+	return $html;
+} );
+
+/* ---------- a grade na página da categoria ---------- */
+
+add_filter( 'the_content', function ( $html ) {
+	static $feito = false;
+	if ( $feito || is_admin() || ! function_exists( 'is_page' ) || ! is_page() ) {
+		return $html;
+	}
+	$id = (int) get_queried_object_id();
+	if ( ! $id || (int) get_the_ID() !== $id || cdml_item( $id ) ) {
+		return $html;
+	}
+	$filhos = cdml_da_categoria( $id );
+	if ( ! $filhos ) {
+		return $html;
+	}
+	$feito = true;
+	$grade = '';
+	$n     = 0;
+	foreach ( $filhos as $p ) {
+		$cartao = cdml_cartao_html( $p );
+		if ( '' !== $cartao ) {
+			$grade .= $cartao;
+			$n++;
+		}
+	}
+	if ( '' === $grade ) {
+		return $html;
+	}
+	$bloco = '<section class="cdml-secao cdml-vitrine alignwide"><h2>' . esc_html( get_the_title( $id ) ) . ': ' . esc_html( 1 === $n ? '1 produto' : $n . ' produtos' ) . ' com página própria</h2>'
+		. '<p>Cada produto abre a sua página, com as ofertas comparadas, a ficha e as perguntas mais comuns.</p>'
+		. '<div class="cdml-grade">' . $grade . '</div></section>';
+	$guias = cdml_guias_com_produto();
+	$uri   = (string) get_page_uri( $id );
+	$ponte = array(
+		'materiais/pastilhas-para-mosaico'         => array( 'materiais/pastilha-de-vidro-para-mosaico', 'Aqui estão os kits de pastilha vendidos por contagem. Para pastilha de vidro por cor (azul, verde, vermelha, preta), plaquinha e gema, veja ', 'Pastilha de vidro para mosaico' ),
+		'materiais/pastilha-de-vidro-para-mosaico' => array( 'materiais/pastilhas-para-mosaico', 'Aqui está a pastilha de vidro: por cor, em plaquinha e em gema. Para os kits grandes vendidos por contagem, de 675 a 3.388 peças, veja ', 'Pastilhas para mosaico' ),
+	);
+	if ( isset( $ponte[ $uri ] ) ) {
+		$elo = cdml_link_de_caminho( $ponte[ $uri ][0], $ponte[ $uri ][2] );
+		if ( '' !== $elo ) {
+			$bloco = str_replace( '</div></section>', '</div><p class="cdml-ponte">' . esc_html( $ponte[ $uri ][1] ) . $elo . '.</p></section>', $bloco );
+		}
+	}
+	if ( isset( $guias[ $uri ] ) ) {
+		$bloco = '<section class="cdml-secao cdml-vitrine alignwide" id="produtos"><h2>' . esc_html( $guias[ $uri ] ) . ': ' . esc_html( 1 === $n ? '1 produto' : $n . ' produtos' ) . ' com página própria</h2>'
+			. '<p>Os produtos citados nesta página, cada um com as ofertas comparadas, a ficha e as perguntas mais comuns.</p>'
+			. '<div class="cdml-grade">' . $grade . '</div></section>';
+		return $html . $bloco;
+	}
+	return $bloco . $html;
+}, 12 );
+
+/* ---------- cabeça: folha de estilo e perguntas em dado estruturado ---------- */
+
+if ( ! function_exists( 'cdml_pagina_usa' ) ) {
+	/* 'item' na página de produto, 'categoria' na categoria com produtos, '' no resto. */
+	function cdml_pagina_usa() {
+		if ( ! function_exists( 'is_page' ) || ! is_page() ) {
+			return '';
+		}
+		$id = (int) get_queried_object_id();
+		if ( cdml_item( $id ) ) {
+			return 'item';
+		}
+		return cdml_da_categoria( $id ) ? 'categoria' : '';
+	}
+}
+
+add_action( 'wp_head', function () {
+	$uso = cdml_pagina_usa();
+	$css = 'body{--cdml-rubi:#8A0F18;--cdml-vinho:#69030C;--cdml-linha:#EADFDA;--cdml-fundo:#FBF4F1;--cdml-cinza:#5A4A45}'
+		. '.cdml-topo{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin:8px 0 32px}'
+		. '.cdml-galeria{flex:1 1 280px;max-width:440px}'
+		. '.cdml-foto{width:100%;height:auto;border-radius:12px;border:1px solid var(--cdml-linha);background:#fff}'
+		. '.cdml-compra{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}'
+		. '.cdml-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}'
+		. '.cdml-chips li{border:1px solid var(--cdml-linha);border-radius:999px;padding:4px 12px;font-size:.9rem;color:#4A3C38}'
+		. '.cdml-resumo{margin:0;font-size:1.05rem;color:#4A3C38}'
+		. '.cdml-ofertas{border:1px solid var(--cdml-linha);border-radius:12px;overflow:hidden}'
+		. '.cdml-ofertas-cab{background:var(--cdml-fundo);padding:12px 16px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}'
+		. '.cdml-visto{font-weight:400;font-size:.875rem;color:var(--cdml-cinza)}'
+		. '.cdml-oferta{padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--cdml-linha)}'
+		. '.cdml-oferta-info{display:flex;flex-direction:column}'
+		. '.cdml-preco-1{font-size:1.6rem;line-height:1.2}.cdml-preco-n{font-size:1.2rem}'
+		. '.cdml-oferta-loja{font-size:.875rem;color:var(--cdml-cinza)}'
+		. '.cdml-oferta-nota{font-size:.875rem;color:#4A3C38}'
+		. '.cdml-botao{display:inline-block;background:var(--cdml-rubi);color:#fff!important;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px;border:1px solid var(--cdml-rubi)}'
+		. '.cdml-botao:hover{background:var(--cdml-vinho)}'
+		. '.cdml-botao-2{background:#fff;color:var(--cdml-rubi)!important}.cdml-botao-2:hover{background:var(--cdml-fundo)}'
+		. '.cdml-aviso{margin:0;padding:10px 16px;font-size:.875rem;color:var(--cdml-cinza)}'
+		. '.cdml-ofertas .cdml-aviso{border-top:1px solid var(--cdml-linha)}'
+		. '.cdml-secao{margin:36px 0}.cdml-secao h2{margin:0 0 14px}'
+		. '.cdml-pilulas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}'
+		. '.cdml-pilulas a{display:inline-block;border:1px solid #C9B8B0;border-radius:10px;padding:10px 16px;text-decoration:none}'
+		. '.cdml-duas{display:flex;flex-wrap:wrap;gap:40px}.cdml-sobre{flex:2 1 380px;margin:0}.cdml-ficha{flex:1 1 260px;margin:0}'
+		. '.cdml-ficha table{width:100%;border-collapse:collapse;font-size:.95rem}'
+		. '.cdml-ficha th{text-align:left;font-weight:400;color:var(--cdml-cinza);padding:10px 12px 10px 0;border-bottom:1px solid var(--cdml-linha);vertical-align:top}'
+		. '.cdml-ficha td{padding:10px 0;border-bottom:1px solid var(--cdml-linha)}'
+		. '.cdml-ficha .cdml-aviso{padding:10px 0}'
+		. '.cdml-faq-titulo{margin:24px 0 4px}'
+		. '.cdml-faq{border-top:1px solid var(--cdml-linha);padding:12px 0}.cdml-faq summary{font-weight:600;cursor:pointer;min-height:28px}.cdml-faq p{margin:8px 0 0}'
+		. '.cdml-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}'
+		. '.cdml-cartao{border:1px solid var(--cdml-linha);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;background:#fff}'
+		. '.cdml-cartao-link{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}'
+		. '.cdml-cartao-foto{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#fff}'
+		. '.cdml-cartao-nome{font-weight:600;line-height:1.3}'
+		. '.cdml-cartao-apartir,.cdml-cartao-lojas{font-size:.85rem;color:var(--cdml-cinza)}'
+		. '.cdml-cartao-preco{font-size:1.25rem}'
+		. '.cdml-ver-todos{margin:14px 0 0;font-weight:600}'
+		. '.cdml-aprenda{background:var(--cdml-fundo);border-radius:14px;padding:22px 24px}.cdml-aprenda ul{margin:0;padding-left:18px}.cdml-aprenda li{margin:6px 0}'
+		. '.cdml-vitrine{margin:8px 0 40px}'
+		. '.cdml-barra{border-top:1px solid var(--cdml-linha);border-bottom:1px solid var(--cdml-linha);background:#fff}'
+		. '.cdml-barra-dentro{max-width:1340px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}'
+		. '.cdml-barra-links{list-style:none;margin:0;padding:0;display:flex;gap:4px 18px;flex:1 1 420px;flex-wrap:wrap}'
+		. '.cdml-barra-links a{display:inline-block;padding:8px 0;text-decoration:none;color:#1A1414;font-weight:600;font-size:.95rem;white-space:nowrap}'
+		. '.cdml-barra-links a:hover,.cdml-barra-links a[aria-current]{color:var(--cdml-rubi)}'
+		. '.cdml-busca{position:relative;flex:1 1 240px;max-width:380px}'
+		. '.cdml-busca input{width:100%;box-sizing:border-box;height:44px;border:1px solid #C9B8B0;border-radius:10px;padding:0 14px;font:inherit;background:#fff}'
+		. '.cdml-busca-lista{position:absolute;z-index:50;left:0;right:0;top:48px;background:#fff;border:1px solid var(--cdml-linha);border-radius:12px;box-shadow:0 8px 24px rgba(26,20,20,.12);list-style:none;margin:0;padding:6px;max-height:70vh;overflow:auto}'
+		. '.cdml-busca-lista[hidden]{display:none}'
+		. '.cdml-busca-lista a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;text-decoration:none;color:#1A1414}'
+		. '.cdml-busca-lista a:hover,.cdml-busca-lista a:focus{background:var(--cdml-fundo)}'
+		. '.cdml-busca-lista img{width:40px;height:40px;object-fit:contain;border-radius:6px;flex:none}'
+		. '.cdml-busca-lista small{display:block;color:var(--cdml-cinza)}'
+		. '.cdml-busca-vazio{padding:10px;color:var(--cdml-cinza)}'
+		. '.cdml-heroi{display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:var(--cdml-fundo);border-radius:16px;padding:32px;margin:0 0 8px}'
+		. '.cdml-heroi-texto{flex:1 1 320px;display:flex;flex-direction:column;gap:14px}.cdml-heroi-texto p{margin:0;font-size:1.1rem;color:#4A3C38}'
+		. '.cdml-heroi-botoes{display:flex;flex-wrap:wrap;gap:12px}'
+		. '.cdml-tiles{flex:1 1 260px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px}'
+		. '.cdml-tile{aspect-ratio:1;border-radius:10px;background-image:linear-gradient(#fff 3px,transparent 3px),linear-gradient(90deg,#fff 3px,transparent 3px);background-size:25% 25%}'
+		. '.cdml-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}'
+		. '.cdml-cat{border:1px solid var(--cdml-linha);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1414;background:#fff}'
+		. '.cdml-cat:hover{border-color:var(--cdml-rubi)}'
+		. '.cdml-cat img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:8px}'
+		. '.cdml-cat strong{line-height:1.25}.cdml-cat span{font-size:.875rem;color:var(--cdml-cinza)}'
+		. '.cdml-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px}.cdml-cab h2{margin:0}.cdml-cab a{font-weight:600}'
+		. '.cdml-home .cdml-secao,.cdml-mat .cdml-secao{margin:44px 0}'
+		. '.cdml-barra-dentro nav{flex:1 1 420px;min-width:0}'
+		. '@media (max-width:700px){.cdml-barra-dentro nav{flex-basis:100%;max-width:100%}.cdml-barra-links{flex-wrap:nowrap;overflow-x:auto}.cdml-busca{max-width:none;flex-basis:100%}.cdml-heroi{padding:22px}'
+		. '.cdml-grade,.cdml-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cdml-cartao,.cdml-cat{padding:10px}.cdml-cartao-nome,.cdml-cat strong{font-size:.9rem}.cdml-cartao-preco{font-size:1.1rem}.cdml-cartao-apartir,.cdml-cartao-lojas,.cdml-cat span{font-size:.78rem}}';
+	echo '<style id="cdml-folha">' . $css . '</style>' . "\n";
+
+	if ( 'item' !== $uso ) {
+		return;
+	}
+	$item = cdml_item( get_queried_object_id() );
+
+	/* Product + AggregateOffer: só com preço visto há 30 dias ou menos. */
+	$ofs   = cdml_ofertas( $item );
+	$visto = '';
+	foreach ( $ofs as $o ) {
+		if ( ! empty( $o['visto'] ) && (string) $o['visto'] > $visto ) {
+			$visto = (string) $o['visto'];
+		}
+	}
+	$ts = ( '' !== $visto ) ? strtotime( $visto . ' 00:00:00' ) : 0;
+	if ( $ofs && $ts && ( time() - $ts ) <= 30 * DAY_IN_SECONDS ) {
+		$precos = array();
+		foreach ( $ofs as $o ) {
+			$precos[] = (float) $o['preco'];
+		}
+		$produto = array(
+			'@context' => 'https://schema.org',
+			'@type'    => 'Product',
+			'name'     => wp_strip_all_tags( get_the_title( get_queried_object_id() ) ),
+			'url'      => get_permalink( get_queried_object_id() ),
+			'offers'   => array(
+				'@type'         => 'AggregateOffer',
+				'priceCurrency' => 'BRL',
+				'lowPrice'      => number_format( min( $precos ), 2, '.', '' ),
+				'highPrice'     => number_format( max( $precos ), 2, '.', '' ),
+				'offerCount'    => count( $precos ),
+			),
+		);
+		if ( ! empty( $item['resumo'] ) ) {
+			$produto['description'] = (string) $item['resumo'];
+		}
+		if ( ! empty( $item['img'] ) ) {
+			$produto['image'] = (string) $item['img'];
+		}
+		if ( ! empty( $item['ficha'] ) && is_array( $item['ficha'] ) ) {
+			foreach ( $item['ficha'] as $linha ) {
+				if ( is_array( $linha ) && count( $linha ) > 1 && 'Marca' === (string) $linha[0] ) {
+					$produto['brand'] = array( '@type' => 'Brand', 'name' => (string) $linha[1] );
+					break;
+				}
+			}
+		}
+		echo '<script type="application/ld+json" id="cdml-produto-jsonld">' . wp_json_encode( $produto ) . '</script>' . "\n";
+	}
+
+	if ( empty( $item['faq'] ) || ! is_array( $item['faq'] ) ) {
+		return;
+	}
+	$perguntas = array();
+	foreach ( $item['faq'] as $qa ) {
+		if ( ! is_array( $qa ) || count( $qa ) < 2 ) {
+			continue;
+		}
+		$perguntas[] = array(
+			'@type'          => 'Question',
+			'name'           => (string) $qa[0],
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => (string) $qa[1] ),
+		);
+	}
+	if ( ! $perguntas ) {
+		return;
+	}
+	echo '<script type="application/ld+json" id="cdml-faq-jsonld">' . wp_json_encode( array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'mainEntity' => $perguntas,
+	) ) . '</script>' . "\n";
+}, 9 );
+
+/* ---------- título do documento: sem o nome do site quando passaria de 60 caracteres ---------- */
+
+add_filter( 'document_title_parts', function ( $partes ) {
+	if ( ! is_array( $partes ) || ! isset( $partes['title'] ) || ! function_exists( 'is_page' ) || ! is_page() ) {
+		return $partes;
+	}
+	if ( ! cdml_item( get_queried_object_id() ) ) {
+		return $partes;
+	}
+	$site = isset( $partes['site'] ) ? (string) $partes['site'] : '';
+	if ( mb_strlen( (string) $partes['title'] . ' – ' . $site, 'UTF-8' ) > 60 ) {
+		unset( $partes['site'], $partes['tagline'] );
+	}
+	return $partes;
+}, 30 );
+
+/* ---------- endereço aposentado: 301 para o endereço novo ---------- */
+
+add_action( 'template_redirect', function () {
+	if ( ! function_exists( 'is_404' ) || ! is_404() ) {
+		return;
+	}
+	$mapa = get_option( 'cdml_redirecionamentos' );
+	if ( ! is_array( $mapa ) || ! $mapa ) {
+		return;
+	}
+	global $wp;
+	$pedido = isset( $wp->request ) ? trim( (string) $wp->request, '/' ) : '';
+	if ( '' === $pedido || ! isset( $mapa[ $pedido ] ) ) {
+		return;
+	}
+	$destino = trim( (string) $mapa[ $pedido ], '/' );
+	if ( '@inicio' === $destino ) {
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+	if ( '' === $destino || $destino === $pedido ) {
+		return;
+	}
+	wp_safe_redirect( home_url( '/' . $destino . '/' ), 301 );
+	exit;
+}, 1 );
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'clubedomosaico/v1', '/loja-redirecionamentos', array(
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => function () {
+				return current_user_can( 'manage_options' );
+			},
+			'callback'            => function () {
+				$m = get_option( 'cdml_redirecionamentos' );
+				return is_array( $m ) ? $m : array();
+			},
+		),
+		array(
+			'methods'             => 'POST',
+			'permission_callback' => function () {
+				return current_user_can( 'manage_options' );
+			},
+			'callback'            => function ( $req ) {
+				$novos = $req->get_param( 'mapa' );
+				$m     = get_option( 'cdml_redirecionamentos' );
+				$m     = is_array( $m ) ? $m : array();
+				if ( is_array( $novos ) ) {
+					foreach ( $novos as $de => $para ) {
+						$de   = trim( (string) $de, '/' );
+						$para = trim( (string) $para, '/' );
+						if ( '' === $de ) {
+							continue;
+						}
+						if ( '' === $para ) {
+							unset( $m[ $de ] );
+						} else {
+							$m[ $de ] = $para;
+						}
+					}
+				}
+				update_option( 'cdml_redirecionamentos', $m, 'no' );
+				return $m;
+			},
+		),
+	) );
+} );
+
+/* ---------- cache de página: limpa quando um produto é salvo ---------- */
+
+if ( ! function_exists( 'cdml_limpar_cache' ) ) {
+	function cdml_limpar_cache( $post ) {
+		$id = is_object( $post ) ? (int) $post->ID : (int) $post;
+		if ( $id <= 0 || 'page' !== get_post_type( $id ) ) {
+			return;
+		}
+		if ( '' === (string) get_post_meta( $id, CDML_META, true ) ) {
+			return;
+		}
+		if ( function_exists( 'cdm_casca_purgar_cache' ) ) {
+			cdm_casca_purgar_cache();
+		}
+	}
+}
+add_action( 'rest_after_insert_page', 'cdml_limpar_cache', 20 );
