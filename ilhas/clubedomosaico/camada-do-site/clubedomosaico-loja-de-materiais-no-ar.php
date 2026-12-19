@@ -742,3 +742,366 @@ if ( ! function_exists( 'cdml_limpar_cache' ) ) {
 	}
 }
 add_action( 'rest_after_insert_page', 'cdml_limpar_cache', 20 );
+
+/* ---------- portão da frente nova: só administrador vê até a option cdml_frente virar 1 ---------- */
+
+if ( ! function_exists( 'cdml_frente' ) ) {
+	function cdml_frente() {
+		if ( '1' === (string) get_option( 'cdml_frente' ) ) {
+			return true;
+		}
+		return function_exists( 'current_user_can' ) && current_user_can( 'manage_options' );
+	}
+}
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'clubedomosaico/v1', '/loja-frente', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () {
+			return current_user_can( 'manage_options' );
+		},
+		'callback'            => function ( $req ) {
+			update_option( 'cdml_frente', $req->get_param( 'ligada' ) ? '1' : '0', 'yes' );
+			if ( function_exists( 'cdm_casca_purgar_cache' ) ) {
+				cdm_casca_purgar_cache();
+			}
+			return array( 'ligada' => (string) get_option( 'cdml_frente' ) );
+		},
+	) );
+} );
+
+/* ---------- as categorias da loja ---------- */
+
+if ( ! function_exists( 'cdml_categorias' ) ) {
+	/* Lista fixa, na ordem da vitrine: caminho da página => rótulo curto da barra. */
+	function cdml_categorias() {
+		return array(
+			'materiais/pastilhas-para-mosaico'         => 'Pastilhas',
+			'materiais/pastilha-de-vidro-para-mosaico' => 'Pastilha de vidro',
+			'materiais/torques-para-mosaico'           => 'Torquês',
+			'materiais/alicate-para-mosaico'           => 'Alicate',
+			'materiais/cortador-de-vidro-para-mosaico' => 'Cortador de vidro',
+			'materiais/espelho-para-mosaico'           => 'Espelho',
+			'materiais/base-de-mdf-para-mosaico'       => 'Base de MDF',
+			'materiais/rejunte-para-mosaico'           => 'Rejunte',
+			'materiais/qual-cola-usar-no-mosaico'      => 'Cola',
+			'materiais/acabamento'                     => 'Acabamento',
+		);
+	}
+}
+
+if ( ! function_exists( 'cdml_guias_com_produto' ) ) {
+	/* Páginas que já têm ferramenta ou guia no topo: nelas a grade de produtos vai no fim,
+	   e o cartão da vitrine leva nome de categoria, não o título do guia. */
+	function cdml_guias_com_produto() {
+		return array(
+			'materiais/qual-cola-usar-no-mosaico' => 'Cola para mosaico',
+			'materiais/acabamento'                => 'Verniz e seladora',
+		);
+	}
+}
+
+if ( ! function_exists( 'cdml_cats_html' ) ) {
+	/* Cartões das categorias: foto do primeiro produto, nome da página e quantos produtos. */
+	function cdml_cats_html() {
+		$html = '';
+		foreach ( cdml_categorias() as $caminho => $rotulo ) {
+			$pag = get_page_by_path( $caminho );
+			if ( ! $pag || 'publish' !== $pag->post_status ) {
+				continue;
+			}
+			$filhos = cdml_da_categoria( $pag->ID );
+			$n      = count( $filhos );
+			$html  .= '<a class="cdml-cat" href="' . esc_url( get_permalink( $pag ) ) . '">';
+			if ( $filhos ) {
+				$item = cdml_item( $filhos[0]->ID );
+				if ( $item && ! empty( $item['img'] ) ) {
+					$html .= '<img src="' . esc_url( $item['img'] ) . '" alt="" width="240" height="180" loading="lazy" decoding="async">';
+				}
+			}
+			$guias = cdml_guias_com_produto();
+			$html .= '<strong>' . esc_html( isset( $guias[ $caminho ] ) ? $guias[ $caminho ] : get_the_title( $pag ) ) . '</strong>';
+			$html .= '<span>' . esc_html( 0 === $n ? 'guia e ofertas' : ( 1 === $n ? '1 produto' : $n . ' produtos' ) ) . '</span>';
+			$html .= '</a>';
+		}
+		return ( '' === $html ) ? '' : '<div class="cdml-cats">' . $html . '</div>';
+	}
+}
+
+/* ---------- a barra de categorias e a busca, abaixo do cabeçalho ---------- */
+
+if ( ! function_exists( 'cdml_barra_html' ) ) {
+	function cdml_barra_html() {
+		$atual = function_exists( 'get_queried_object_id' ) ? (int) get_queried_object_id() : 0;
+		$links = '';
+		$extra = array(
+			'materiais/quantas-pastilhas-para-mosaico' => 'Calculadora',
+		);
+		foreach ( array_merge( cdml_categorias(), $extra ) as $caminho => $rotulo ) {
+			$pag = get_page_by_path( $caminho );
+			if ( ! $pag || 'publish' !== $pag->post_status ) {
+				continue;
+			}
+			$aqui   = ( $atual && ( $atual === (int) $pag->ID || (int) wp_get_post_parent_id( $atual ) === (int) $pag->ID ) );
+			$links .= '<li><a href="' . esc_url( get_permalink( $pag ) ) . '"' . ( $aqui ? ' aria-current="true"' : '' ) . '>' . esc_html( $rotulo ) . '</a></li>';
+		}
+		if ( '' === $links ) {
+			return '';
+		}
+		$html  = '<div class="cdml-barra"><div class="cdml-barra-dentro">';
+		$html .= '<nav aria-label="Categorias de material"><ul class="cdml-barra-links">' . $links . '</ul></nav>';
+		$html .= '<div class="cdml-busca" data-indice="' . esc_url( rest_url( 'clubedomosaico/v1/loja-indice' ) ) . '">';
+		$html .= '<label class="screen-reader-text" for="cdml-busca-campo">Buscar produto</label>';
+		$html .= '<input type="search" id="cdml-busca-campo" placeholder="Buscar pastilha, torquês, rejunte…" autocomplete="off" aria-controls="cdml-busca-lista">';
+		$html .= '<ul class="cdml-busca-lista" id="cdml-busca-lista" hidden></ul>';
+		$html .= '</div></div></div>';
+		return $html;
+	}
+}
+
+add_filter( 'render_block', function ( $conteudo, $bloco ) {
+	static $feito = false;
+	if ( $feito || ! cdml_frente() || is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return $conteudo;
+	}
+	if ( ! isset( $bloco['blockName'] ) || 'core/template-part' !== $bloco['blockName'] ) {
+		return $conteudo;
+	}
+	$parte = isset( $bloco['attrs']['slug'] ) ? (string) $bloco['attrs']['slug'] : '';
+	if ( 'header' !== $parte ) {
+		return $conteudo;
+	}
+	$barra = cdml_barra_html();
+	if ( '' === $barra ) {
+		return $conteudo;
+	}
+	$feito = true;
+	$pos   = strrpos( $conteudo, '</header>' );
+	if ( false === $pos ) {
+		return $conteudo . $barra;
+	}
+	return substr( $conteudo, 0, $pos ) . $barra . substr( $conteudo, $pos );
+}, 20, 2 );
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'clubedomosaico/v1', '/loja-indice', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function () {
+			$itens = array();
+			foreach ( cdml_categorias() as $caminho => $rotulo ) {
+				$pag = get_page_by_path( $caminho );
+				if ( $pag && 'publish' === $pag->post_status ) {
+					$itens[] = array( 't' => get_the_title( $pag ), 'u' => get_permalink( $pag ), 'c' => 'Categoria' );
+				}
+			}
+			foreach ( cdml_todos() as $p ) {
+				$item = cdml_item( $p->ID );
+				if ( ! $item ) {
+					continue;
+				}
+				$of = cdml_ofertas( $item );
+				if ( ! $of ) {
+					continue;
+				}
+				$itens[] = array(
+					't' => get_the_title( $p ),
+					'u' => get_permalink( $p ),
+					'c' => 'a partir de ' . cdml_preco( $of[0]['preco'] ),
+					'i' => ! empty( $item['img'] ) ? (string) $item['img'] : '',
+				);
+			}
+			return $itens;
+		},
+	) );
+} );
+
+add_action( 'wp_footer', function () {
+	if ( ! cdml_frente() ) {
+		return;
+	}
+	echo <<<'CDMLJS'
+<script id="cdml-busca-js">
+(function(){
+  var caixa=document.querySelector('.cdml-busca'); if(!caixa){return;}
+  var campo=caixa.querySelector('input'), lista=caixa.querySelector('.cdml-busca-lista'), dados=null, pedindo=false;
+  function limpo(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function carregar(){ if(dados||pedindo){return;} pedindo=true;
+    fetch(caixa.getAttribute('data-indice')).then(function(r){return r.json();}).then(function(j){dados=(j||[]).map(function(x){x.n=limpo(x.t);return x;});mostrar();}).catch(function(){pedindo=false;}); }
+  function mostrar(){
+    var q=limpo(campo.value).trim(); lista.textContent='';
+    if(q.length<2||!dados){lista.hidden=true;return;}
+    var partes=q.split(/\s+/), achados=dados.filter(function(x){return partes.every(function(p){return x.n.indexOf(p)>-1;});}).slice(0,8);
+    if(!achados.length){var li=document.createElement('li');li.className='cdml-busca-vazio';li.textContent='Nada encontrado para essa busca.';lista.appendChild(li);lista.hidden=false;return;}
+    achados.forEach(function(x){
+      var li=document.createElement('li'), a=document.createElement('a'); a.href=x.u;
+      if(x.i){var im=document.createElement('img');im.src=x.i;im.alt='';im.loading='lazy';a.appendChild(im);}
+      var sp=document.createElement('span'); sp.textContent=x.t; var sm=document.createElement('small'); sm.textContent=x.c||''; sp.appendChild(sm); a.appendChild(sp);
+      li.appendChild(a); lista.appendChild(li); });
+    lista.hidden=false;
+  }
+  campo.addEventListener('focus',carregar);
+  campo.addEventListener('input',function(){carregar();mostrar();});
+  campo.addEventListener('keydown',function(e){ if(e.key==='Enter'){var a=lista.querySelector('a'); if(a){e.preventDefault();window.location.href=a.href;}} if(e.key==='Escape'){lista.hidden=true;} });
+  document.addEventListener('click',function(e){ if(!caixa.contains(e.target)){lista.hidden=true;} });
+})();
+</script>
+CDMLJS;
+	echo "\n";
+}, 30 );
+
+/* ---------- a home e a página de materiais ---------- */
+
+if ( ! function_exists( 'cdml_home_html' ) ) {
+	function cdml_home_html() {
+		$html  = '<div class="cdml-home alignwide">';
+
+		$html .= '<div class="cdml-heroi"><div class="cdml-heroi-texto">';
+		$html .= '<p>Pastilhas, ferramentas de corte, espelho, base e rejunte, cada produto com página própria e preço comparado entre lojas. E, para quem prefere pronto, as peças feitas à mão no ateliê.</p>';
+		$html .= '<div class="cdml-heroi-botoes">';
+		$l1    = get_page_by_path( 'materiais/pastilhas-para-mosaico' );
+		$l2    = get_page_by_path( 'materiais' );
+		if ( $l1 ) {
+			$html .= '<a class="cdml-botao" href="' . esc_url( get_permalink( $l1 ) ) . '">Ver pastilhas</a>';
+		}
+		if ( $l2 ) {
+			$html .= '<a class="cdml-botao cdml-botao-2" href="' . esc_url( get_permalink( $l2 ) ) . '">Todos os materiais</a>';
+		}
+		$html .= '</div></div>';
+		$html .= '<div class="cdml-tiles" aria-hidden="true">';
+		foreach ( array( '#1F6FB5', '#2E9E8F', '#F2B632', '#FC483B', '#7A4FA3', '#E8E2D6', '#1A1414', '#5BAA4A' ) as $cor ) {
+			$html .= '<div class="cdml-tile" style="background-color:' . esc_attr( $cor ) . '"></div>';
+		}
+		$html .= '</div></div>';
+
+		$cats = cdml_cats_html();
+		if ( '' !== $cats ) {
+			$html .= '<section class="cdml-secao"><h2>Compre por categoria</h2>' . $cats . '</section>';
+		}
+
+		$dest = '';
+		$ja   = array();
+		foreach ( array(
+			'materiais/torques-para-mosaico/torques-vonder-8-polegadas-com-roldanas',
+			'materiais/pastilhas-para-mosaico/kit-pastilhas-para-mosaico-2x2-cm-1250-ou-2000-pecas',
+			'materiais/pastilha-de-vidro-para-mosaico/kit-5-plaquinhas-pastilhas-de-vidro-2x2-cm-245-pecas',
+			'materiais/espelho-para-mosaico/rolo-de-espelho-autoadesivo-prata-para-mosaico-1600-pecas',
+			'materiais/base-de-mdf-para-mosaico/kit-100-plaquinhas-de-mdf-cru-5x5-cm',
+			'materiais/torques-para-mosaico/torques-berg-corneta-8-polegadas-com-mola',
+		) as $caminho ) {
+			$p = get_page_by_path( $caminho );
+			if ( $p && 'publish' === $p->post_status ) {
+				$dest .= cdml_cartao_html( $p );
+				$ja[]  = (int) $p->ID;
+			}
+		}
+		if ( '' !== $dest ) {
+			$html .= '<section class="cdml-secao"><h2>Para começar a sua peça</h2><div class="cdml-grade">' . $dest . '</div></section>';
+		}
+
+		if ( function_exists( 'cdm_casca_cards_ferramentas_html' ) ) {
+			$html .= '<section class="cdml-secao"><h2>Duas contas prontas</h2>';
+			$html .= '<p>Uma diz qual cola e qual rejunte servem na sua base; a outra, quantas pastilhas e quanto rejunte a sua peça consome.</p>';
+			$html .= cdm_casca_cards_ferramentas_html() . '</section>';
+		}
+
+		if ( function_exists( 'cdm_casca_vitrine_de_pecas_html' ) ) {
+			$vit = cdm_casca_vitrine_de_pecas_html( 8 );
+			if ( '' !== $vit ) {
+				$loja  = get_page_by_path( 'loja' );
+				$html .= '<section class="cdml-secao"><div class="cdml-cab"><h2>Peças prontas do ateliê</h2>';
+				if ( $loja ) {
+					$html .= '<a href="' . esc_url( get_permalink( $loja ) ) . '">Ver todas as peças</a>';
+				}
+				$html .= '</div><p>Cada peça é feita uma a uma. Se gostou, avisa a gente: a disponibilidade muda rápido.</p>' . $vit . '</section>';
+			}
+		}
+
+		if ( function_exists( 'cdm_casca_tecnicas_html' ) ) {
+			$tec = cdm_casca_tecnicas_html();
+			if ( '' !== $tec ) {
+				$html .= '<section class="cdml-secao"><h2>O nome daquilo que você viu</h2>';
+				$html .= '<p>Viu uma peça de caquinho e ficou com o nome na ponta da língua? Aqui a gente explica a técnica e com o que se cola aquele caquinho em cada superfície.</p>' . $tec . '</section>';
+			}
+		}
+
+		$html .= '<section class="cdml-secao"><h2>Quem faz</h2>';
+		$html .= '<p>Uma artesã, à mão, uma peça de cada vez. É ela quem corta, assenta, rejunta, fotografa e cadastra cada peça do ateliê. O guia de materiais nasceu das perguntas que ela mais ouve de quem quer fazer o próprio mosaico.</p>';
+		$html .= '</section>';
+
+		$html .= '</div>';
+		return $html;
+	}
+}
+
+if ( ! function_exists( 'cdml_materiais_html' ) ) {
+	function cdml_materiais_html() {
+		$html  = '<div class="cdml-mat alignwide">';
+		$html .= '<p>Antes do primeiro caco, duas perguntas: sobre o que você vai colar, e onde a peça vai ficar. As duas juntas decidem a cola e o rejunte. A mesma peça feita para a sala e para o jardim leva material diferente, e a que foi feita para dentro não sobrevive lá fora.</p>';
+
+		$cats = cdml_cats_html();
+		if ( '' !== $cats ) {
+			$html .= '<section class="cdml-secao"><h2>Materiais por categoria</h2><p>Cada categoria abre os produtos dela, e cada produto tem página própria com as ofertas comparadas.</p>' . $cats . '</section>';
+		}
+
+		if ( function_exists( 'cdm_casca_cards_ferramentas_html' ) ) {
+			$html .= '<section class="cdml-secao"><h2>Duas perguntas que a gente responde por você</h2>';
+			$html .= '<p>Não precisa ler tudo: escolha a sua peça e a resposta sai pronta, com o motivo e com o que não usar.</p>';
+			$html .= cdm_casca_cards_ferramentas_html() . '</section>';
+		}
+
+		$html .= '<section class="cdml-secao"><h2>O que quase todo mundo erra</h2>';
+		$html .= '<p>Se a sua peça é de espelho, de cimento ou de vidro laminado, o <strong>silicone acético</strong> não serve, e é justamente o que a maioria dos tutoriais manda usar. O <strong>silicone neutro</strong> serve, e é do mesmo fabricante: não precisa trocar de marca, precisa pegar o tubo certo na prateleira.</p>';
+		$html .= '<p>O acético continua ótimo para o que ele foi feito. O problema é o caquinho de espelho e o vaso de cimento, que são metade do mosaico brasileiro.</p>';
+		$html .= '</section>';
+
+		$html .= '<section class="cdml-secao"><h2>Como sabemos</h2>';
+		$html .= '<p>As recomendações de cola, rejunte e acabamento saem do que o fabricante publica sobre o próprio produto. Nas páginas de produto, a ficha traz só o que o anúncio declara, e o preço leva a data em que foi visto.</p><p>';
+		$cs    = cdml_link_de_caminho( 'materiais/como-sabemos', 'Como sabemos' );
+		$af    = cdml_link_de_caminho( 'divulgacao-de-afiliados', 'Divulgação de afiliados' );
+		if ( '' !== $cs ) {
+			$html .= 'O método inteiro está em ' . $cs . '. ';
+		}
+		if ( '' !== $af ) {
+			$html .= 'Os links de loja são de afiliado: como isso funciona está em ' . $af . '.';
+		}
+		$html .= '</p></section>';
+
+		$html .= '</div>';
+		return $html;
+	}
+}
+
+/* Os dois shortcodes são da Casca; aqui eles só mudam de desenho. Prioridade 99 no init,
+   depois de todo snippet ter registrado o seu. */
+add_action( 'init', function () {
+	global $shortcode_tags;
+	foreach ( array( 'cdm_home' => 'cdml_home_html', 'cdm_materiais' => 'cdml_materiais_html' ) as $tag => $novo ) {
+		$antigo = isset( $shortcode_tags[ $tag ] ) ? $shortcode_tags[ $tag ] : null;
+		remove_shortcode( $tag );
+		add_shortcode( $tag, function () use ( $antigo, $novo ) {
+			if ( cdml_frente() ) {
+				return call_user_func( $novo );
+			}
+			return is_callable( $antigo ) ? call_user_func( $antigo ) : '';
+		} );
+	}
+}, 99 );
+
+/* Título (H1) e descrição da home, pela definição de páginas da própria Casca. */
+add_filter( 'cdm_paginas', function ( $paginas ) {
+	if ( '1' === (string) get_option( 'cdml_frente' ) && is_array( $paginas ) && isset( $paginas['inicio'] ) && is_array( $paginas['inicio'] ) ) {
+		$paginas['inicio']['titulo']    = 'Material para mosaico e peças feitas à mão';
+		$paginas['inicio']['descricao'] = 'Tudo para fazer mosaico: pastilhas, torquês, espelho, base e rejunte com preço comparado entre lojas, e peças prontas feitas à mão no ateliê.';
+	}
+	return $paginas;
+}, 20 );
+
+add_filter( 'document_title_parts', function ( $partes ) {
+	if ( is_array( $partes ) && cdml_frente() && function_exists( 'is_front_page' ) && is_front_page() ) {
+		$partes['title'] = 'Material para mosaico e peças feitas à mão';
+		$partes['site']  = 'Clube do Mosaico';
+		unset( $partes['tagline'] );
+	}
+	return $partes;
+}, 31 );

@@ -14913,3 +14913,109 @@ acrescentado. Nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum 
 nenhum bloco de fila executado, Sync não acionado, nada publicado, `publicar: true` não marcado, site não
 verificado, nenhuma conta criada. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, o único
 arquivo tocado foi o que a instrução nomeou.
+
+## Disparo de 19/12/2026 09h19 BRT (12h19 UTC) — clubedomosaico, PARTE 3 de 3 do snippet Loja de Materiais (#16): **ARQUIVO FECHADO, sha256 CONFERE**
+
+Assunto conferido antes de tudo: ilha **clubedomosaico** do Arquipélago. Assunto aprovado, é daqui.
+
+Os três passos da instrução rodaram, nesta ordem, e o passo 3 bateu. O arquivo
+`ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php` está completo.
+
+### Corrida entre disparos, resolvida esperando
+
+Vale registrar porque quase custou um disparo à toa. Às 09h20 BRT, no primeiro `git fetch` deste disparo, o
+`origin/main` estava em `c09b526` e o arquivo tinha **384 linhas** — a parte 1 e só ela, terminando DENTRO de
+uma função nunca fechada (`	$html .= '</div>';`), sem `cdml_limpar_cache` em lugar nenhum. As duas
+pré-condições que a instrução declarou (743 linhas, terminar em
+`add_action( 'rest_after_insert_page', 'cdml_limpar_cache', 20 );`) eram FALSAS, porque a parte 2 ainda não
+tinha chegado.
+
+Foi escrito um log de NÃO EXECUTADO e, ao empurrá-lo, o push foi recusado: entre o `fetch` das 09h20 e o
+push, a **parte 2 chegou ao `main`** em `69522ff` (e o log dela em `62b7c3c`, 09h24 BRT). O rebase deu
+conflito no `MAOS-LOG.md` contra aquela seção. O log de NÃO EXECUTADO foi então **descartado antes de
+existir no `main`** — nunca foi empurrado, e ainda bem: tinha virado mentira em quatro minutos. Em lugar
+dele, voltou-se ao `origin/main` novo (`git checkout -B trabalho origin/main`), onde o arquivo já estava com
+744 linhas e terminava exatamente no `add_action` do cache, e aí sim a parte 3 entrou.
+
+Lição para o próximo disparo em partes: quando a pré-condição de estado não bate, **reler o `origin/main`
+antes de declarar fracasso** — a parte anterior pode estar a caminho. O que NÃO se faz, e não se fez, é
+acrescentar fora de ordem: naquele momento a parte 3 cairia dentro de uma função aberta e teria produzido
+PHP inválido, além de deixar o arquivo na ordem 1-3, sem como a parte 2 entrar por `append` depois.
+
+### Passo 1 — acréscimo
+
+O texto entrou ao fim do arquivo, byte a byte como veio, começando pela linha em branco que faz parte dele.
+Nada reformatado, nada "melhorado", nenhuma linha a mais. As duas emendas, conferidas depois de gravar:
+
+```
+$ sed -n '744,746p' ARQUIVO
+add_action( 'rest_after_insert_page', 'cdml_limpar_cache', 20 );
+                                   <- a linha em branco do começo do texto
+/* ---------- portão da frente nova: só administrador vê até a option cdml_frente virar 1 ---------- */
+
+$ grep -n -A2 '^}, 30 );' ARQUIVO
+951:}, 30 );
+952-
+953-/* ---------- a home e a página de materiais ---------- */
+```
+
+### Passo 2 — reconstrução por código
+
+Rodou exatamente o script da instrução, sem tocar no caractere invisível à mão:
+
+```
+$ python3 - <<'PYEOF'  (script da instrução, íntegro)
+trecho reconstruido
+```
+
+O `assert n == 1` PASSOU: uma única ocorrência de `/[\u0300-\u036f]/g`, trocada pelos bytes U+0300 e U+036F
+de verdade. Nenhuma divergência a registrar neste passo.
+
+### Passo 3 — conferência final
+
+```
+$ python3 -c "import re,hashlib,io;c=io.open(ARQUIVO,encoding='utf-8').read();\
+n=re.sub(r'^\s*<\?php\s*','',c).replace('\r\n','\n').strip();\
+print(len(n), hashlib.sha256(n.encode()).hexdigest()[:16])"
+48372 cdd537f30a614343
+```
+
+Esperado: **`cdd537f30a614343`**. Deu: **`cdd537f30a614343`**. **BATE.** 48372 caracteres.
+
+A cópia é byte a byte idêntica ao código medido dentro do wp-admin em 19/12/2026, e o trabalho do snippet
+#16 está **fechado nas três partes**. Note que o sha256 bateu mesmo com o arquivo em **1107 linhas** em vez
+das 1106 que as contas das partes previam: a linha a mais vem da base da parte 1 (384 em vez de 383, já
+registrado na seção das 09h18) e é uma linha em branco, que o `strip()` e a normalização do passo 3 não
+contam. Ou seja, a divergência de contagem arrastada desde a parte 1 **não era defeito de transcrição** — o
+hash agora prova isso de vez, e aquela pendência pode ser considerada encerrada.
+
+Conferência extra, não pedida pela instrução mas barata agora que o arquivo está inteiro:
+
+```
+$ php -l ARQUIVO
+No syntax errors detected
+```
+
+### O que mudou no repositório neste disparo
+
+```
+$ git status --porcelain
+ M ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+```
+
+```
+$ git diff --stat
+ .../clubedomosaico-loja-de-materiais-no-ar.php     | 363 +++++++++++++++++++++
+ 1 file changed, 363 insertions(+)
+```
+
+363 linhas acrescentadas, de 744 para **1107**, contagem conferida relendo o arquivo DEPOIS de gravar
+(`wc -l`), não pelo que se achava ter escrito. Só o arquivo do snippet mudou, mais este `MAOS-LOG.md`.
+
+Como a instrução exigiu, e repetiu: é **cópia de segurança**. NÃO entrou no `manifest.json` desta ilha e NÃO
+foi para `snippets/` — ficou só em `camada-do-site/`. Nenhum contato pessoal de terceiros entrou neste
+repositório público. Nenhuma senha no arquivo. Nenhuma ilha reservada, nenhum `executando_desde` escrito,
+nenhum cabeçalho de estado tocado, nenhum bloco de fila executado, Sync não acionado, nada publicado,
+`publicar: true` não marcado, site não verificado, nenhuma conta criada, `ARQUIPELAGO.md` não lido para
+decidir coisa alguma. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo
+foi tocado.
