@@ -14830,3 +14830,86 @@ rodou antes de a parte 1 chegar ao `main` (a parte 1 foi ao `main` em `e012bf8`,
 conflito foi resolvido mantendo as DUAS seções, na ordem em que aconteceram (09h17 e depois 09h18), porque
 este arquivo é append-only: nada da seção anterior foi apagado, reescrito nem resumido. O arquivo da parte 1
 agora existe no `main`, então a parte 2 precisa ser disparada de novo.
+
+---
+
+## 19/12/2026, 09h24 BRT (12h24 UTC) — clubedomosaico, snippet Loja de Materiais (#16) parte 2 de 3 — **EXECUTADO**, e a seção anterior deste mesmo disparo fica CORRIGIDA aqui
+
+**Assunto:** ilha `clubedomosaico` do Arquipélago. Passou na checagem de assunto.
+
+**Correção da seção anterior (09h17 BRT, commit `c441733`):** aquela seção registrou "NÃO EXECUTADO: O
+ARQUIVO DA PARTE 1 NÃO EXISTE", e era verdade no instante em que foi medida — às 12h17 UTC o arquivo não
+estava no `main`, não estava em branch nenhuma e `git log --all` do caminho devolvia zero commits. O que
+aconteceu é que a **parte 1 chegou ao `main` DURANTE este disparo**: o commit `e012bf8` entrou por volta de
+12h18 UTC, um minuto depois do meu `git fetch`, por outro disparo rodando em paralelo. O `MAOS-LOG.md` é
+append-only, então aquela seção fica onde está, com o erro de leitura preservado; esta seção é a correção.
+A lição: quando o alvo não existe, vale reconferir antes de desistir, porque pode haver disparo irmão em voo.
+
+**O que foi feito:** acrescentadas ao FIM de
+`ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php` as 360 linhas do texto da
+parte 2, byte a byte como vieram, começando pela **linha em branco** que a instrução mandou preservar. Nada
+foi reformatado, nada foi "melhorado", nenhuma linha a mais entrou. Hash não foi conferido, como a instrução
+determinou para esta parte.
+
+A junção, relida no arquivo depois de gravar (linhas 382 a 388, `cat -A`, `^I` é tabulação):
+
+```
+$ sed -n '382,388p' ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php | cat -A
+^I^I$html .= '</section>';$
+^I}$
+^I$html .= '</div>';$
+$
+^I/* do mesmo grupo */$
+^I$irmaos = '';$
+^I$conta  = 0;$
+```
+
+A linha em branco está lá, entre `	$html .= '</div>';` e `	/* do mesmo grupo */`.
+
+```
+$ git status --porcelain
+ M ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+$ git diff --stat
+ .../clubedomosaico-loja-de-materiais-no-ar.php     | 360 +++++++++++++++++++++
+ 1 file changed, 360 insertions(+)
+```
+
+**Commit que foi ao `main`: `69522ff96f9f6f10422cfeaebf777424b8f94206`** — `clubedomosaico: snippet Loja de
+Materiais (#16) — parte 2 de 3`. Confirmado em `origin/main`:
+
+```
+$ git fetch origin main && git log -1 origin/main --format='%H%n%s'
+69522ff96f9f6f10422cfeaebf777424b8f94206
+clubedomosaico: snippet Loja de Materiais (#16) — parte 2 de 3
+$ git show origin/main:ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php | wc -l
+744
+```
+
+O push foi recusado duas vezes neste disparo (`! [rejected] HEAD -> main (fetch first)`), as duas por causa
+dos commits irmãos que entravam em paralelo. Resolvido com `git fetch origin main && git rebase origin/main`
+e novo push, dentro das três tentativas. **Nenhum force push.**
+
+**Contagem conferida relendo o arquivo DEPOIS de gravar, não pelo que eu achava ter escrito:**
+
+```
+$ wc -l -c ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+  744 32028
+```
+
+**744 linhas, 32.028 bytes — e não as 743 que a instrução esperava.** A diferença é de UMA linha, e ela não
+está no texto da parte 2: está na base. A instrução dizia "que a parte 1 criou com 383 linhas", mas a parte 1
+entrou com **384** linhas — divergência que o próprio log da parte 1 (`c09b526`) já tinha registrado, 384
+contra 383. O texto da parte 2 tem exatamente 360 linhas (`git diff --stat` acima: 360 insertions), e
+383 + 360 = 743 fecha a conta da instrução: o texto acrescentado está completo e correto, a sobra de uma
+linha é herdada da base. Nada foi tirado para fazer o número bater.
+
+O arquivo segue **INCOMPLETO de propósito** — a parte 3 fecha. Por isso não foi rodado `php -l`: o arquivo
+ainda não analisa, e isso é o esperado nesta altura. As funções `cdml_item()`, `cdml_ofertas()`,
+`cdml_cartao_html()`, `cdml_da_categoria()`, `cdml_link_de_caminho()`, `cdml_guias_com_produto()` e a
+constante `CDML_META`, que o texto da parte 2 usa, vêm da parte 1, já no `main`.
+
+Nenhum contato pessoal de terceiros entrou neste repositório público. Nenhuma senha ou credencial no texto
+acrescentado. Nenhuma ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado,
+nenhum bloco de fila executado, Sync não acionado, nada publicado, `publicar: true` não marcado, site não
+verificado, nenhuma conta criada. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, o único
+arquivo tocado foi o que a instrução nomeou.
