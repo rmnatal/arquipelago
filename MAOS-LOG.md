@@ -14593,3 +14593,67 @@ justamente a versão que desliga o Sync. Site não verificado, nenhuma conta cri
 terceiros entrou neste repositório público; o token do Sync não aparece no arquivo (ele é gerado no
 WordPress, em `clubedomosaico_sync_token()`), e os hashes registrados acima são de código, não de segredo.
 Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo foi tocado.
+
+## 19/12/2026 09:16 (12:16 UTC) — clubedomosaico: snippet "Atualizador de Ofertas" (#18) entra no repositório
+
+Disparo da Sentinela. Assunto: ilha **clubedomosaico** — é do Arquipélago, logo executado. Um arquivo NOVO,
+gravado byte a byte como veio na instrução, em commit único. Parti de `origin/main` (`4a403d7`) na branch
+`trabalho`, como manda o passo 1.
+
+Arquivo criado:
+
+```
+ilhas/clubedomosaico/camada-do-site/clubedomosaico-atualizador-de-ofertas-no-ar.php
+```
+
+`git status --porcelain` depois do commit (saída vazia, árvore limpa):
+
+```
+```
+
+`git diff --stat HEAD~1 HEAD`:
+
+```
+ ...clubedomosaico-atualizador-de-ofertas-no-ar.php | 870 +++++++++++++++++++++
+ 1 file changed, 870 insertions(+)
+```
+
+Commit que foi ao `main`:
+
+```
+ec4b3c800ccd85128274e36a193d50f0941a6fd1
+```
+
+Push confirmado com `git fetch origin main && git log -1 origin/main`:
+
+```
+4a403d7..ec4b3c8  HEAD -> main
+ec4b3c800ccd85128274e36a193d50f0941a6fd1 clubedomosaico: o snippet Atualizador de Ofertas (#18, so existia no site) entra no repositorio
+```
+
+Conferência obrigatória pedida na instrução, rodada DEPOIS de gravar:
+
+```
+$ python3 -c "import re,hashlib,io;c=io.open('ilhas/clubedomosaico/camada-do-site/clubedomosaico-atualizador-de-ofertas-no-ar.php',encoding='utf-8').read();n=re.sub(r'^\s*<\?php\s*','',c).replace('\r\n','\n').strip();print(hashlib.sha256(n.encode()).hexdigest()[:16])"
+c2e8e0055ac7a7aa
+```
+
+**BATEU** com o valor esperado `c2e8e0055ac7a7aa`.
+
+Contagem conferida relendo o arquivo depois de gravar, não pelo que eu achava ter escrito:
+
+```
+$ wc -l -c ilhas/clubedomosaico/camada-do-site/clubedomosaico-atualizador-de-ofertas-no-ar.php
+  870 33073
+$ grep -c 'function ' ilhas/clubedomosaico/camada-do-site/clubedomosaico-atualizador-de-ofertas-no-ar.php
+30
+```
+
+870 linhas, 33.073 bytes, 30 ocorrências de `function `. Nenhum passo falhou.
+
+Como a instrução exigiu: o arquivo é cópia de segurança e NÃO entrou no `manifest.json` desta ilha nem na
+pasta `snippets/` — ficou só em `camada-do-site/`. Nenhuma senha no arquivo: o código lê a credencial da
+Shopee das options `cdma_app_id` e `cdma_secret` do WordPress, sem valor embutido. Nenhum contato pessoal de
+terceiros entrou neste repositório público. Nenhuma ilha reservada, nenhum cabeçalho de estado tocado,
+nenhum bloco de fila executado, Sync não acionado, site não verificado, nenhuma conta criada. Fora este
+`MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo foi tocado.
