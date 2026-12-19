@@ -14657,3 +14657,92 @@ Shopee das options `cdma_app_id` e `cdma_secret` do WordPress, sem valor embutid
 terceiros entrou neste repositório público. Nenhuma ilha reservada, nenhum cabeçalho de estado tocado,
 nenhum bloco de fila executado, Sync não acionado, site não verificado, nenhuma conta criada. Fora este
 `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo foi tocado.
+
+---
+
+## 19/12/2026, 09h17 BRT (12h17 UTC) — clubedomosaico, snippet Loja de Materiais (#16) parte 2 de 3 — **NÃO EXECUTADO: O ARQUIVO DA PARTE 1 NÃO EXISTE**
+
+**Assunto:** ilha `clubedomosaico` do Arquipélago. Passou na checagem de assunto — é do Arquipélago, e a
+execução foi tentada.
+
+**O que a instrução mandou:** acrescentar ao FIM de
+`ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php` — "que a parte 1 criou com
+383 linhas" — o texto da parte 2, preservando a linha em branco inicial, para o arquivo ficar com 743 linhas.
+
+**Por que não foi executado:** esse arquivo NÃO EXISTE. Não existe no `main`, não existe em nenhuma branch e
+nunca existiu em nenhum commit do repositório. A parte 1 nunca chegou aqui. Acrescentar a parte 2 a um
+arquivo inexistente criaria um arquivo começando no meio de um `foreach`, sem o `<?php`, sem as funções
+`cdml_item()`, `cdml_ofertas()`, `cdml_cartao_html()`, `cdml_da_categoria()`, `cdml_link_de_caminho()`,
+`cdml_guias_com_produto()` nem a constante `CDML_META` que o texto da parte 2 usa, e sem a abertura do
+`add_filter` que a parte 2 fecha com `} );`. Seria um PHP que não analisa. A instrução é clara: aplicar byte
+a byte, sem acrescentar uma linha sequer que não estava nela — e ela não traz as 383 linhas da parte 1. Sem
+inventar trabalho, a parte 2 fica parada.
+
+Partiu do `main` real:
+
+```
+$ git fetch origin main && git checkout -B trabalho origin/main
+From https://github.com/rmnatal/arquipelago
+ * branch            main       -> FETCH_HEAD
+   7d4a852..d42343d  main       -> origin/main
+Switched to a new branch 'trabalho'
+```
+
+O arquivo não está na pasta da camada do site:
+
+```
+$ ls ilhas/clubedomosaico/camada-do-site/
+LEIA-ME.md
+camada-cdml.css
+camada-cdml.js
+clubedomosaico-atualizador-de-ofertas-no-ar.php
+clubedomosaico-sync-1.2.0-no-ar.php
+header-no-ar.html
+rotas-fora-do-repositorio.md
+```
+
+```
+$ wc -l ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php
+wc: ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php: No such file or directory
+```
+
+E nunca existiu em commit nenhum, em branch nenhuma:
+
+```
+$ git log --all --oneline -- 'ilhas/clubedomosaico/camada-do-site/clubedomosaico-loja-de-materiais-no-ar.php'
+(nenhuma linha — 0 commits)
+```
+
+```
+$ find . -path ./.git -prune -o -name '*loja-de-materiais*' -print
+(nenhuma linha)
+```
+
+O disparo anterior de hoje (`ec4b3c8` + `d42343d`) foi o snippet **Atualizador de Ofertas (#18)**, outro
+arquivo. Não houve parte 1 da Loja de Materiais (#16).
+
+Estado da árvore no fim, antes do commit deste log (nenhuma mudança de trabalho, porque não houve):
+
+```
+$ git status --porcelain
+(vazio)
+$ git diff --stat
+(vazio)
+```
+
+**Commit de trabalho que foi ao `main`: NENHUM.** O único commit deste disparo é o deste `MAOS-LOG.md`,
+que é a exceção obrigatória do passo 6.
+
+**Contagem conferida relendo o arquivo depois de gravar:** o PHP alvo continua com **0 linhas porque não
+existe** — o `wc -l` de 743 que a instrução pediu não pôde ser medido. A pasta `camada-do-site/` segue com
+os mesmos 7 arquivos listados acima.
+
+**O que o Raphael precisa fazer para destravar:** reenviar a **parte 1** (as 383 linhas que abrem o arquivo,
+com o `<?php` e as funções base), e só depois a parte 2. Enquanto a parte 1 não chegar ao `main`, a parte 2 e
+a parte 3 não têm onde ser acrescentadas. O texto da parte 2 deste disparo não ficou guardado em lugar
+nenhum do repositório — ele terá de vir de novo junto com, ou depois, da parte 1.
+
+Nenhum contato pessoal de terceiros entrou neste repositório público. Nenhuma ilha reservada, nenhum
+cabeçalho de estado tocado, nenhum bloco de fila executado, Sync não acionado, site não verificado, nenhuma
+conta criada, nenhum `publicar: true`. Fora este `MAOS-LOG.md`, nenhum arquivo foi tocado — nem o arquivo
+alvo, que não foi criado.
