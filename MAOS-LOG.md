@@ -14472,3 +14472,124 @@ fila executado, nenhum banco de dados tocado, nenhum link de afiliado gerado, na
 `publicar: true`, **Sync não acionado** (o despacho gravado diz que PODE religar; acionar não é trabalho das
 mãos), site não verificado, nenhuma conta criada. Nenhum contato pessoal de terceiros, senha ou token foi
 escrito — a instrução não trouxe nenhum, e os hashes gravados são de código, não de segredo.
+
+---
+
+## 19/12/2026 — 09h09 de Brasília (12h09Z) — clubedomosaico: a 1.2.0 que roda no ar entra no repositório (arquivo NOVO em `camada-do-site/`)
+
+Disparo manual, pedido pela SENTINELA. **Assunto: ilha `clubedomosaico` do Arquipélago — é do Arquipélago,
+instrução executada.** UM arquivo novo, commit único, nada mais tocado.
+
+Arquivo criado, caminho e nome exatamente como a instrução nomeou:
+
+```
+ilhas/clubedomosaico/camada-do-site/clubedomosaico-sync-1.2.0-no-ar.php
+```
+
+### git status --porcelain (depois do commit do trabalho, antes deste log)
+
+```
+(vazio, árvore limpa)
+```
+
+### git diff --stat (aaaf4a3 -> 3d31fb3)
+
+```
+ .../clubedomosaico-sync-1.2.0-no-ar.php            | 598 +++++++++++++++++++++
+ 1 file changed, 598 insertions(+)
+```
+
+### Hash do commit que foi ao `main`
+
+```
+3d31fb3355b1052865e25502050c7ec0d4c8ecbc
+```
+
+Push aceito de primeira (`aaaf4a3..3d31fb3  HEAD -> main`), sem rebase e sem force. `git fetch origin main`
+seguido de `git log -1 origin/main` devolve o MESMO hash `3d31fb3` — o push está em `origin/main`, conferido,
+não só respondido.
+
+### A CONFERÊNCIA OBRIGATÓRIA — **NÃO BATEU POR INTEIRO: o sha256 bateu, a contagem saiu 1 a MENOS**
+
+A linha pedida, rodada exatamente como veio na instrução, relendo o arquivo DEPOIS de gravado (rodada duas
+vezes, antes e depois do commit, saída idêntica nas duas):
+
+```
+$ python3 -c "import re,hashlib,io;c=io.open('ilhas/clubedomosaico/camada-do-site/clubedomosaico-sync-1.2.0-no-ar.php',encoding='utf-8').read();n=re.sub(r'^\s*<\?php\s*','',c).replace('\r\n','\n').strip();print(len(n), hashlib.sha256(n.encode()).hexdigest()[:16])"
+24827 b1e96cde3c749d28
+```
+
+Os dois números, lado a lado:
+
+```
+esperado pela instrução ->  24828 b1e96cde3c749d28
+medido no arquivo       ->  24827 b1e96cde3c749d28
+                            ^^^^^ difere em 1    ^^^^^^^^^^^^^^^^ idêntico
+```
+
+**O sha256 (16 primeiros dígitos) bateu exatamente. Só a contagem divergiu, em 1 caractere a menos.**
+Isso está sendo registrado como NÃO-BATEU, como a instrução mandou, e o arquivo **NÃO foi consertado por
+conta própria** — nenhum caractere foi acrescentado, removido ou ajustado para fazer o número fechar. Fica
+para a Sentinela conferir e, se for o caso, remandar o trecho.
+
+Fica anotado o que as mãos observaram sem mexer em nada, para a Sentinela usar na conferência: os dois
+números medidos saem da MESMA string `n`, e o `len()` do Python 3 conta CARACTERES enquanto o sha256 é
+calculado sobre `n.encode()`, ou seja sobre os BYTES UTF-8 daquela mesma string. Bytes iguais implicam
+caracteres iguais, então um hash que casa com uma contagem que difere em 1 é indício de que o par de
+referência da instrução foi anotado com um caractere a mais, e não de que o conteúdo gravado esteja errado.
+**Mas essa é leitura das mãos, não veredito** — quem decide é a Sentinela.
+
+### Contagem do que mudou (conferida RELENDO o arquivo depois de gravado, não pelo que se achou ter escrito)
+
+```
+arquivos alterados no commit                 ->  1 (criado; 0 modificados, 0 apagados)
+linhas inseridas (git diff --stat)           ->  598
+linhas do arquivo (terminadas por \n)        ->  598
+arquivo termina em quebra de linha           ->  sim
+bytes do arquivo                             ->  25.045
+caracteres do arquivo (UTF-8 decodificado)   ->  24.834
+sha256 do arquivo inteiro                    ->  73f0b767fe3902b49875615287a1d3a3de45efd1d17715a8cc6ce01771a51f86
+CR (\r) no arquivo                           ->  nenhum
+BOM no começo                                ->  nenhum
+primeira linha                               ->  "<?php"
+```
+
+### A trava deste disparo — a única coisa que podia dar errado, e não deu
+
+A instrução avisou que este arquivo é CÓPIA DE SEGURANÇA e não pode entrar no manifest nem virar o snippet
+servido. Conferido depois de gravar:
+
+```
+ocorrências de "1.2.0-no-ar" em ilhas/clubedomosaico/manifest.json   ->  0 (manifest NÃO foi tocado)
+ilhas/clubedomosaico/snippets/clubedomosaico-sync.php               ->  intacto, NÃO tocado neste commit
+  versão declarada nele (linha 47)                                  ->  '1.1.5'  (como está e como fica)
+  último commit que o alterou                                       ->  e35997d, de 15/12/2026 (anterior a este disparo)
+git diff --stat do commit                                           ->  mostra UM caminho só, o arquivo novo
+```
+
+Nenhum arquivo foi renomeado. O `snippets/clubedomosaico-sync.php` 1.1.5 continua sendo o que o site guarda
+no snippet "BACKUP 19-11-2026", exatamente como a instrução determinou.
+
+### NENHUM PASSO FALHOU
+
+`fetch`/`checkout -B trabalho origin/main` a partir do `main` real, gravação, commit, push e confirmação em
+`origin/main`: tudo na primeira tentativa, sem erro a transcrever. A única anomalia do disparo é a contagem
+24827 contra 24828 registrada acima, e ela está registrada como divergência, não como sucesso.
+
+### NADA ALÉM DISTO
+
+Conteúdo gravado byte a byte como veio na instrução: nada reformatado, nada "melhorado", nenhuma linha
+acrescentada. Preservadas inclusive as particularidades que uma revisão por conta própria teria "corrigido" —
+a indentação mais funda do bloco do interruptor dentro de `clubedomosaico_sync_executar()`, o
+`cron_schedules` que segue registrando o intervalo de 30 min que a 1.2.0 não agenda mais, e o cabeçalho que
+diz "sem `<?php` no topo" logo acima de um arquivo que abre com `<?php`. A mensagem de commit foi a sugerida,
+literal, com o "ROda" como veio escrito.
+
+`ARQUIPELAGO.md` não foi aberto para decidir nada — a decisão veio pronta no disparo. Nenhuma ilha reservada,
+nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum bloco de fila executado, nenhum
+banco de dados de ilha alterado, nenhum link de afiliado gerado, nada publicado, nenhum `publicar: true`,
+**Sync não acionado** — e vale dizer que acionar seria inócuo além de proibido, já que o arquivo gravado é
+justamente a versão que desliga o Sync. Site não verificado, nenhuma conta criada. Nenhum contato pessoal de
+terceiros entrou neste repositório público; o token do Sync não aparece no arquivo (ele é gerado no
+WordPress, em `clubedomosaico_sync_token()`), e os hashes registrados acima são de código, não de segredo.
+Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo foi tocado.
