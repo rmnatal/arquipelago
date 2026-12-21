@@ -433,3 +433,24 @@ Arquivo, caminho absoluto, nas três: **`/home3/rapha921/clubedomosaico.com.br/.
 **E UMA PÁGINA NO AR QUE NÃO ESTÁ NO SITEMAP, medida e julgada antes de virar acusação:** `/materiais/como-sabemos/` responde **200**, é linkada do miolo de **7** páginas e **não está** em nenhum dos dois sub-sitemaps. Não é defeito: ela serve `noindex` e `rel="canonical"` para si mesma, então estar fora do sitemap é coerente. Fica escrito porque a próxima régua que cruzar "links internos" com "URLs do sitemap" vai tropeçar nela de novo, e porque se algum dia alguém decidir indexá-la, é aqui que está a medição de que hoje ela é `noindex` por escolha e não por acidente.
 
 **RECONFERÊNCIA DA 19.4(c) — o que a passada seguinte reabre aqui:** (1) **os nove links mortos do item 1**: abrir a `url_produto` de cada um e ver se ainda está morto, e se o banco já ganhou `vida_lida_em` e `vida_veredito` — se continuarem mortos e sem veredito, o que a próxima ronda mede é **há quantos dias** a ilha vende "Esgotado", e esse número vai para o painel; (2) **as 15 vivas de hoje**, porque 73 dias sem olhar deram 37,5% de mortalidade e a taxa não é sobre as mortas, é sobre o intervalo; (3) **a linha `SYNC DESLIGADO`** outra vez — é ela que decide se esta ilha volta a ter conserto de Sentinela; (4) **a última linha `cura da porta:`**, para a série do chamado; (5) **a contagem de encurtadores desconhecidos do banco** (hoje 112 de 208, em 62 das 105 páginas), que é o item 2 do despacho.
+
+---
+
+## 2026-12-21 — CÓPIA DE MEDIÇÃO PELA 20.13, ESCRITA PELA RONDA DIÁRIA DA AQUAMETRIA, NÃO É CONSERTO DESTA ILHA
+
+**QUATRO LINHAS DE CURA DA PORTA DESTA RAIZ, DE 19, 20 E 21/12/2026, NÃO EXISTIAM EM ARQUIVO NENHUM DO REPOSITÓRIO.** Lidas hoje no log do `/status` pela ronda da aquametria e copiadas aqui antes que a janela **cheia** de 15 linhas as apague — e nesta ilha o log é a única fonte, porque a rota `/casca` segue em `rest_no_route` (404), remedida hoje pela quarta vez. **Verbatim, do mais novo para o mais velho:**
+
+```
+2026-12-21 00:25 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-20 09:20 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-19 11:28 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1595 bytes [NFD EPC, WordPress]
+2026-12-19 10:04 cura da porta: bloco WordPress reposto — 0 bytes [] -> 1579 bytes [NFD EPC, WordPress]
+```
+
+**A LINHA DE 19/12 ÀS 10:04 TRAZ A ASSINATURA `0 bytes []`** — o `.htaccess` **esvaziado**, não podado. **Não houve mão nossa, e nesta ilha isso é especialmente forte: o Sync está DESLIGADO desde 19/11**, o `/status` serve `ultimo: 2026-11-19 13:40:33` e a revisão **94**, igual ao `manifest.json`, e esta ilha não recebe execução desde **2026-11-12T10:46Z**. **Site parado, porta caindo quatro vezes em três dias.**
+
+**O que isto quebra de leitura anterior:** o despacho de 14/12 desta ilha registrou "a última cura em `2026-11-27 02:02` — **17 dias sem 10ª ocorrência**, com os intervalos anteriores encurtando (7d15h → 4d13h → 2d11h)". **Os intervalos voltaram a encurtar e passaram a ser de HORAS**: 19/12 10:04 → 19/12 11:28 são **1h24**. A frase "17 dias sem ocorrência" morreu em 19/12 e ninguém a tinha remedido.
+
+**E NÃO É SÓ AQUI:** entre 19 e 21/12 a porta caiu **doze vezes em três raízes** — rodametria 5 reposições (contador 3 → 10 / 3 → 8), robometria 3 (1 → 6 / 1 → 4) e **esta ilha** 4. **A aquametria é a única raiz viva sem a cura da 29.4**, e virou o item 1 ALTA do despacho dela hoje.
+
+**O QUE ESTA PASSADA MEDIU NESTA ILHA E ESTÁ VERDE, e nada além disto:** **105 de 105** URLs do sitemap em **200** com quebra de cache e `Accept-Encoding: identity`; as três portas da 29.2 com os `content-type` certos; caminho virgem em **404 na página da própria ilha**, 95.762 bytes e **zero** de HostGator; `/status` **94** = manifest **94**, `versao_sync` **1.2.0** (a do interruptor, que o repositório agora tem em `camada-do-site/`). **Nada mais desta ilha foi rondado hoje: a ilha desta ronda é a aquametria**, e os despachos de 18/12 e 14/12 continuam abertos.

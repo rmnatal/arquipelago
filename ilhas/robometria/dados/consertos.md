@@ -144,3 +144,23 @@ cura da porta da 29.4**, e é por isso que esta queda não se curou sozinha. A c
 ar. Da próxima vez a porta volta na primeira requisição, e não quando alguém rodar um comando. **O que
 isso NÃO é, e a 29.5 proíbe o contrário: não é o conserto da causa.** A causa segue sem nome e o
 chamado segue aberto — a cura mantém a ilha no ar entre a queda e a resposta do fornecedor.
+
+---
+
+## 2026-12-21 — CÓPIA DE MEDIÇÃO PELA 20.13, ESCRITA PELA RONDA DIÁRIA DA AQUAMETRIA, NÃO É CONSERTO DESTA ILHA
+
+**TRÊS LINHAS DE CURA DA PORTA DESTA RAIZ, DE 19 E 20/12/2026, NÃO EXISTIAM EM ARQUIVO NENHUM DO REPOSITÓRIO.** Lidas hoje no log do `/status` desta ilha pela ronda da aquametria, e copiadas aqui antes que a janela **cheia** de 15 linhas as apague no próximo desembarque — que é exatamente o que a 20.13 existe para impedir. **Verbatim, do mais novo para o mais velho:**
+
+```
+2026-12-20 19:42 cura da porta: bloco WordPress reposto — 0 bytes [] -> 1579 bytes [NFD EPC, WordPress]
+2026-12-20 10:08 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-19 11:04 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+```
+
+**O CONTADOR DA 29.4-c, LIDO NO AR NA MESMA PASSADA:** `episodios_vistos` **1 → 6**, `reposicoes_da_cura` **1 → 4**, `leituras_nao_sei: 0`, `primeira_no_chao: 2026-12-01 04:51Z`, `tem_bloco_wordpress: true`. O `PAINEL.md` de 18/12 registrava `1` e `1`, com o único episódio em 01/12 — **cinco episódios e três reposições entraram desde então, e nenhuma leitura os tinha visto.**
+
+**A LINHA DE 20/12 ÀS 19:42 TEM A ASSINATURA QUE O CHAMADO PEDIA: `0 bytes []`.** O `.htaccess` não foi **podado**, foi **esvaziado** — o mesmo retrato da primeira cura de verdade da rodametria, em 12/11. Nas quedas de 05/10 e 05/11 o arquivo tinha 1.057 bytes com o bloco `NFD EPC`; aqui não sobrou bloco nenhum. **Não houve mão nossa:** esta ilha não recebe execução desde **2026-11-20T11:09Z** e o `/status` serve a revisão **98**, igual ao `manifest.json`, antes e depois da janela.
+
+**E NÃO É SÓ AQUI:** entre 19 e 21/12 a porta caiu **doze vezes em três raízes** — rodametria 5 reposições (contador 3 → 10 / 3 → 8), **esta ilha** 3, e clubedomosaico 4 (a mais nova em 2026-12-21 00:25), duas delas com `0 bytes []`. **A aquametria é a única raiz viva sem a cura**, e é por isso que ela virou o item 1 ALTA do despacho daquela ilha hoje.
+
+**O QUE ESTA PASSADA MEDIU NESTA ILHA E ESTÁ VERDE, e nada além disto:** **14 de 14** URLs do sitemap em **200** com quebra de cache e `Accept-Encoding: identity`; as três portas da 29.2 com os `content-type` certos (`application/xml`, `text/plain`, `application/json`); caminho virgem em **404 na página da própria ilha**, 87.492 bytes e **zero** de HostGator; `/status` **98** = manifest **98**. **Nada mais desta ilha foi rondado hoje: a ilha desta ronda é a aquametria**, e os cinco itens do despacho de 16/12 continuam abertos, sem remedição.
