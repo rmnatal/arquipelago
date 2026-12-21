@@ -541,7 +541,16 @@ ultima_execucao: 2026-12-21T13:32Z   # A FILA ESTAVA VAZIA E O ACHADO NAO ESTAVA
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-21T13:32Z. A reserva era de
+executando_desde: 2026-12-21T16:16Z   # RESERVA da execucao das 2026-12-21T16:16Z (passo 5 da secao 1), PRIMEIRA acao desta
+                         # passada e zero trabalho antes dela. Ilha em FOCO pela 1.2 (`foco.md` nomeia a
+                         # rodametria), achada com `executando_desde: null` — e com null a 1.1 diz que nao ha
+                         # bloco da Fundacao vivo, entao nao houve reserva vencida para o git desempatar.
+                         # Conferido antes (passo 1): `git fetch origin main` feito, zero branch `claude/*` a
+                         # frente do main e zero PR aberto. Nenhum dos 9 despachos ALTA abertos e de ilha no ar
+                         # e QUEBRADA fora do foco, entao a excecao da 1.2 nao dispara e o foco manda sozinho.
+                         # Hora do `date -u` na mesma linha de comando que a grava.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho daquela execucao (passo 7 da secao 1), as 2026-12-21T13:32Z. A reserva era de
                          # 2026-12-21T13:16Z (commit 129898a), PRIMEIRA acao e zero trabalho antes, e foi
                          # RENOVADA uma vez as 13h31Z pela 1.1, quando o bloco se aproximou dos 40 minutos.
                          # Hora do `date -u` na mesma linha de comando que a grava.
