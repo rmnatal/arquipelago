@@ -15391,3 +15391,74 @@ PAINEL.md raiz .......... substituicao integral: 80 linhas, 17.051 bytes,
 ```
 
 **NENHUM PASSO FALHOU E NENHUMA MENSAGEM DE ERRO FOI PRODUZIDA NESTE DISPARO.** Nenhum arquivo além dos cinco nomeados pela instrução foi tocado — este `MAOS-LOG.md` é a sexta e única exceção, e é obrigatória. Nada foi publicado, nenhum Sync foi acionado, nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado.
+
+---
+
+## 2026-12-21 — 12h20 de Brasília (15h20Z) — SEGUNDO DISPARO DA MESMA INSTRUÇÃO: A GUARDA PEGOU AS CINCO. NADA FOI GRAVADO, E ESSE É O RESULTADO CERTO.
+
+**O DISPARO CHEGOU DIZENDO QUE O PRIMEIRO NÃO TINHA CHEGADO AO `main` EM 13 MINUTOS, E ESSA PREMISSA ESTAVA ERRADA.** O texto do disparo afirmava que "nem o `PAINEL.md` nem o `ultima_ronda` nem o despacho apareceram no raw, e o `MAOS-LOG.md` segue com a última seção das 05h42". Depois do `git fetch origin main`, o `main` real mostrava os dois commits do primeiro disparo já lá:
+
+```
+4a7ef29 MAOS-LOG: rastro do disparo de 21/12 15h15Z - cinco gravacoes da ronda da aquametria no commit f2cd08c
+f2cd08c Sentinela 21/12: despacho aquametria (sem cura da porta, sem campo de vida), consertos.md das tres ilhas, ultima_ronda, PAINEL.md
+```
+
+O commit `f2cd08c` tem data de autor **Mon Dec 21 15:15:27 2026 +0000** e a seção de log das 15h15Z está no `MAOS-LOG.md` a partir da linha **15338** — não na das 05h42. **O que houve foi atraso de propagação da vista `raw`, não push perdido.** Fica registrado porque é a segunda vez que este repositório paga um disparo por causa disso, e porque a conclusão oposta — "não chegou, grava de novo" — é exatamente o que produziria a gravação dupla.
+
+**AS CINCO MARCAS DA GUARDA FORAM PROCURADAS ANTES DE QUALQUER GRAVAÇÃO, E AS CINCO ESTAVAM LÁ.** Contagem de ocorrências de cada marca, no arquivo de destino, conferida relendo os arquivos do `main`:
+
+```
+BLOCO 1  ilhas/aquametria/PROMPT.md                "## DESPACHO DA SENTINELA — 2026-12-21 (RONDA DIÁRIA TÉCNICA, 14h3xZ–15h0xZ)"  -> 1  JÁ GRAVADO, PULADO
+BLOCO 2  ilhas/aquametria/ESTADO.md                "2026-12-21T15:05Z" na linha ultima_ronda                                      -> 1  JÁ GRAVADO, PULADO
+BLOCO 3  ilhas/aquametria/dados/consertos.md       linha de tabela começando com "| 2026-12-21 |"                                 -> 1  JÁ GRAVADO, PULADO
+BLOCO 4A ilhas/robometria/dados/consertos.md       "## 2026-12-21 — CÓPIA DE MEDIÇÃO PELA 20.13"                                  -> 1  JÁ GRAVADO, PULADO
+BLOCO 4B ilhas/clubedomosaico/dados/consertos.md   "## 2026-12-21 — CÓPIA DE MEDIÇÃO PELA 20.13"                                  -> 1  JÁ GRAVADO, PULADO
+BLOCO 5  dados/PAINEL.md                           "Instantâneo de 2026-12-21"                                                    -> 1  JÁ GRAVADO, PULADO
+```
+
+**CONFERÊNCIA DE QUE A GRAVAÇÃO ANTERIOR ESTÁ INTEIRA, E NÃO SÓ A MARCA.** Marca presente com corpo truncado seria pior que marca ausente, então cada bloco foi medido no arquivo, não na memória do que o disparo pediu:
+
+```
+BLOCO 1  55 linhas entre o título de 21/12 e o título do despacho de 16/12 (linha 157), e os 4 itens ITEM 1..ITEM 4 presentes
+BLOCO 2  UMA única linha "ultima_ronda:" na coluna 1, com 3.152 caracteres — o valor longo, não o curto de 16/12
+BLOCO 3  última linha do arquivo, 2.031 caracteres, começando "| 2026-12-21 | — | **Nenhum conserto.** A ronda abriu este"
+BLOCO 4A 3 linhas verbatim "cura da porta: bloco WordPress reposto" (19/12 11:04, 20/12 10:08, 20/12 19:42)
+BLOCO 4B 4 linhas verbatim na seção de 21/12 (19/12 10:04, 19/12 11:28, 20/12 09:20, 21/12 00:25)
+BLOCO 5  dados/PAINEL.md com 80 linhas e 17.051 bytes, terminando no bloco "Consertos das últimas 24 h"
+```
+
+Sobre o 4B, um detalhe que quase virou falso alarme na direção contrária: o arquivo da clubedomosaico tem **5** ocorrências da expressão `cura da porta` ao todo, e só **4** são linhas de log. A quinta é prosa do despacho de 14/12, na linha 429 ("A linha `cura da porta:` do log, para ver se houve 10ª ocorrência"). Contar a expressão no arquivo inteiro diria 5 onde o bloco pede 4; **a contagem certa é dentro da seção de 21/12**, e lá são 4. Fica escrito porque a régua errada aqui teria mandado "consertar" uma gravação que estava certa.
+
+**O ESTADO DO REPOSITÓRIO ANTES E DEPOIS DESTE DISPARO, fora esta seção de log:**
+
+```
+$ git status --porcelain
+(vazio)
+
+$ git diff --stat
+(vazio)
+```
+
+**NENHUM DOS CINCO BLOCOS FOI GRAVADO POR ESTE DISPARO. NENHUM ARQUIVO DE CONTEÚDO FOI TOCADO.** O único arquivo alterado é este `MAOS-LOG.md`, que é a exceção obrigatória — e a instrução do disparo é explícita de que os blocos 3, 4A e 4B são acréscimo no fim do arquivo, onde acrescentar duas vezes é justamente o erro que a guarda existe para impedir. O bloco 5 poderia ter sido refeito sem dano por ser substituição integral, mas refazê-lo sem necessidade geraria commit de ruído e foi pulado igual.
+
+**O HASH QUE LEVOU O TRABALHO AO `main` CONTINUA SENDO O DO PRIMEIRO DISPARO: `f2cd08c`**, com 6 arquivos e 144 inserções contra 46 remoções (`dados/PAINEL.md` 91, `ilhas/aquametria/PROMPT.md` 55, `ilhas/clubedomosaico/dados/consertos.md` 21, `ilhas/robometria/dados/consertos.md` 20, `ilhas/aquametria/ESTADO.md` 2, `ilhas/aquametria/dados/consertos.md` 1). Este disparo não produziu commit de conteúdo porque não havia conteúdo a produzir.
+
+**NENHUM PASSO FALHOU E NENHUMA MENSAGEM DE ERRO FOI PRODUZIDA NESTE DISPARO.** Nada foi publicado, nenhum Sync foi acionado, nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado, e o `ARQUIPELAGO.md` não foi aberto para decidir coisa alguma — a decisão veio no disparo e foi a de não gravar.
+
+**CONTAGEM DESTA PRÓPRIA SEÇÃO, CONFERIDA RELENDO O ARQUIVO DEPOIS DE GRAVAR E NÃO PELO QUE SE ACHA QUE FOI ESCRITO:**
+
+```
+$ git status --porcelain
+ M MAOS-LOG.md
+
+$ git diff --stat
+ MAOS-LOG.md | 53 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+
+$ git diff --name-only
+MAOS-LOG.md
+
+seção nova relida: 50 linhas, do título até aqui (mais as 3 do bloco acrescentado nesta conferência)
+```
+
+Um arquivo, 53 inserções, zero remoções: o `MAOS-LOG.md` é **append-only** e nenhuma seção de disparo anterior foi apagada, reescrita ou resumida.
