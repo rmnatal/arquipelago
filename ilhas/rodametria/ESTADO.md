@@ -474,7 +474,12 @@ ultima_execucao: 2026-12-18T19:34Z   # O DESPACHO NORMAL DOS DOIS HOSTS FECHADO 
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-18T19:34Z. A reserva
+executando_desde: 2026-12-21T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes.
+                         # Ilha em FOCO pela 1.2 (`foco.md` nomeia a rodametria), achada com `executando_desde: null`
+                         # — e com null a 1.1 diz que nao ha bloco da Fundacao vivo, entao nao houve reserva vencida
+                         # para o git desempatar. Hora do `date -u` na mesma linha de comando que a grava.
+                         # O comentario do fecho anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-18T19:34Z. A reserva
                          # era de 2026-12-18T19:16Z (commit 38735eb) e foi RENOVADA uma vez pela 1.1, as
                          # 19h31Z, no commit do portao. Hora do `date -u` na mesma linha de comando que a grava.
                          # O comentario da renovacao segue abaixo pela 28.4:
