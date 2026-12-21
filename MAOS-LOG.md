@@ -15462,3 +15462,12 @@ seção nova relida: 50 linhas, do título até aqui (mais as 3 do bloco acresce
 ```
 
 Um arquivo, 53 inserções, zero remoções: o `MAOS-LOG.md` é **append-only** e nenhuma seção de disparo anterior foi apagada, reescrita ou resumida.
+
+**CORREÇÃO DA CONTAGEM ACIMA, FEITA NO COMMIT SEGUINTE PORQUE ESTE ARQUIVO É APPEND-ONLY E NÃO SE REESCREVE.** O bloco de conferência diz "53 inserções" e "mais as 3 do bloco acrescentado nesta conferência". **Os dois números estão errados contra o que foi ao `main`.** O `git diff --stat` de 53 foi lido ANTES de o próprio bloco de conferência ser acrescentado, e o bloco tinha **18** linhas, não 3. O commit `7ce5ae2`, conferido em `origin/main` com `git show --stat`, traz:
+
+```
+ MAOS-LOG.md | 71 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+```
+
+**71 inserções, um arquivo, zero remoções.** O erro é de método e vale anotado: medir o arquivo e depois escrever mais no arquivo faz a medição envelhecer dentro do mesmo disparo. A conferência de verdade é a do `git show --stat` sobre o commit já empurrado, que é esta.
