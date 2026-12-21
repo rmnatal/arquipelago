@@ -355,3 +355,21 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 17/12/2026 | guincho elétrico | volume | 8,1 mil/mês |
 | 17/12/2026 | jaqueta de moto | volume | 4,4 mil/mês |
 | 17/12/2026 | rack de teto | volume | 4,4 mil/mês |
+| 21/12/2026 | prateleira | volume | 135 mil/mês → exigiria ≈ R$ 57 por venda em top-3 |
+| 21/12/2026 | kimono de jiu-jitsu | volume | 110 mil/mês → exigiria ≈ R$ 69 por venda em top-3 |
+| 21/12/2026 | forro PVC | volume | 90,5 mil/mês → exigiria ≈ R$ 84 por venda em top-3 |
+| 21/12/2026 | piso laminado | volume | 90,5 mil/mês → exigiria ≈ R$ 84 por venda em top-3 |
+| 21/12/2026 | serra circular | volume | 60,5 mil/mês → exigiria ≈ R$ 126 por venda em top-3 |
+| 21/12/2026 | manta asfáltica | volume | 60,5 mil/mês → exigiria ≈ R$ 126 por venda em top-3 |
+| 21/12/2026 | amortecedor | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 21/12/2026 | andaime | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 21/12/2026 | mochila escolar | volume | 40,5 mil/mês → exigiria ≈ R$ 189 por venda em top-3 |
+| 21/12/2026 | grama sintética | volume | 40,5 mil/mês → exigiria ≈ R$ 189 por venda em top-3 |
+| 21/12/2026 | pastilha de freio e kit embreagem | volume | 40,5 mil + 12,1 mil/mês |
+| 21/12/2026 | lona | volume | 27,1 mil/mês |
+| 21/12/2026 | transformador de voltagem (220 para 110) | volume | 27,1 mil + 1,6 mil/mês |
+| 21/12/2026 | quadro decorativo | volume | 22,2 mil/mês |
+| 21/12/2026 | volante para PC (simulador) | volume | 14,8 mil/mês |
+| 21/12/2026 | tatame EVA | volume | 9,9 mil/mês |
+| 21/12/2026 | carregador e tela de notebook | volume | 8,1 mil + 2,4 mil/mês |
+| 21/12/2026 | inversor veicular | volume | 590/mês |
