@@ -574,7 +574,14 @@ ultima_execucao: 2026-12-21T16:22Z   # TRAVADA POR GESTO HUMANO (34.2): A SERIE 
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-21T16:22Z. A reserva era de
+executando_desde: 2026-12-21T19:17Z   # RESERVA da execucao das 19h17Z de 21/12 (passo 5 da secao 1),
+                         # PRIMEIRA acao desta passada e zero trabalho antes dela. Hora do `date -u` na
+                         # mesma linha de comando que a grava, nunca digitada. A passada anterior fechou
+                         # as 16h22Z em TRAVADA POR GESTO HUMANO com a serie da 34.1 em TRES; se esta
+                         # fechar sem tela pela mesma causa, ela e a QUARTA e faz os cinco itens da 34.2
+                         # e nada alem.
+                         # O texto do fecho anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho daquela execucao (passo 7 da secao 1), as 2026-12-21T16:22Z. A reserva era de
                          # 2026-12-21T16:16Z (commit 7211231), PRIMEIRA acao da passada e zero trabalho
                          # antes; NAO foi renovada, porque o bloco NAO passou de 40 minutos — a 34.2
                          # faz cinco itens e nada alem, e isso cabe em minutos. Hora do `date -u` na
