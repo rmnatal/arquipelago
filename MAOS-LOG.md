@@ -15182,3 +15182,153 @@ da instrução cita a existência do e-mail da artesã e do token do Sync como m
 valor nenhum, e nada foi acrescentado. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6,
 nenhum outro arquivo foi tocado. O log vai em commit seguinte ao do trabalho, porque o trabalho já
 estava no `main` quando esta seção foi escrita.
+
+---
+
+## DISPARO DE 21/12/2026, 05h41 (horário de Brasília) — (08h41 UTC) — PENTE FINO, DISPARO 1 DE 2: as 16 correções em 9 arquivos
+
+**Instrução recebida:** "PENTE FINO — 21/12/2026. DISPARO 1 DE 2 — AS 16 CORRECOES." Dezesseis erratas de
+coerência em 9 arquivos, todas ACRESCENTANDO texto, nenhuma apagando. Commit pedido, ao pé da letra:
+`pente fino: auditoria de coerencia do contrato`.
+
+**Checagem de assunto (passo zero, antes do `git fetch`):** assunto do Arquipélago. Ilhas aquametria,
+clubedomosaico, jornadafly, ohmetria e robometria; Bússola (`fila.md`, `rodadas/005.md`, dossiê de som
+automotivo). Nada de outro projeto entrou. Nenhum contato pessoal de terceiro havia na instrução, logo
+nada foi omitido por essa trava.
+
+**Nota do canal:** a instrução registra que o `git push origin HEAD:main` da sessão de conversa foi
+recusado pelo proxy de git (HTTP 403, "not in this session's authorized repository set") pela quarta
+semana seguida. Deste disparo o push foi **aceito de primeira**, sem rebase e sem force.
+
+### Conferência das 16 âncoras ANTES de editar
+
+Cada âncora foi contada no `main` com `grep -cF` antes de qualquer escrita. **As 16 devolveram
+exatamente 1 ocorrência**, como a instrução prometia. Nenhuma âncora ambígua, nenhuma ausente.
+
+### `git status --porcelain`
+
+```
+ M bussola/dossies/som-automotivo/DOSSIE.md
+ M bussola/fila.md
+ M bussola/rodadas/005.md
+ M ilhas/aquametria/PROMPT.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/clubedomosaico/camada-do-site/LEIA-ME.md
+ M ilhas/jornadafly/PROMPT.md
+ M ilhas/ohmetria/PROMPT.md
+ M ilhas/robometria/PROMPT.md
+```
+
+### `git diff --stat`
+
+```
+ bussola/dossies/som-automotivo/DOSSIE.md       | 3 ++-
+ bussola/fila.md                                | 5 ++++-
+ bussola/rodadas/005.md                         | 1 +
+ ilhas/aquametria/PROMPT.md                     | 4 ++++
+ ilhas/clubedomosaico/PROMPT.md                 | 2 ++
+ ilhas/clubedomosaico/camada-do-site/LEIA-ME.md | 8 ++++++++
+ ilhas/jornadafly/PROMPT.md                     | 6 +++++-
+ ilhas/ohmetria/PROMPT.md                       | 3 ++-
+ ilhas/robometria/PROMPT.md                     | 1 +
+ 9 files changed, 29 insertions(+), 4 deletions(-)
+```
+
+### As 4 "deleções" não apagaram nada, e isso foi medido
+
+As 4 linhas contadas como removidas são as 4 trocas que a instrução mandou fazer dentro da linha —
+itens (7), (8), (12) e (15) —, em que texto novo entra no MEIO da linha e o git conta a linha inteira
+como trocada. Conferido com `git diff --word-diff=porcelain --word-diff-regex='\S+'`: a **única**
+palavra removida em todo o diff é `*(Dizia`, do item (7)/(8), e ela reaparece na mesma linha nova como
+`... mede-se assim. Dizia`, porque o parêntese passou a abrir antes do texto novo. Nos itens (12) e
+(15) o word-diff não acusa **nenhuma** palavra removida. Nada foi reformatado, nada foi "melhorado",
+nenhuma linha fora da instrução foi acrescentada.
+
+### Commit que foi ao `main`
+
+```
+50307abbfdaf7fe45c847426e5b6f2806f1c3330
+pente fino: auditoria de coerencia do contrato
+```
+
+`git push origin HEAD:main` aceito de primeira, sem rebase e sem force:
+
+```
+To https://github.com/rmnatal/arquipelago
+   5d66c3e..50307ab  HEAD -> main
+```
+
+Conferido pelo passo 5 — `git fetch origin main && git log -1 origin/main` devolve
+`50307abbfdaf7fe45c847426e5b6f2806f1c3330`, que é este commit. **O push apareceu em `origin/main`.**
+
+### Contagem, conferida relendo os arquivos DEPOIS de gravar
+
+```
+ilhas/aquametria/PROMPT.md ........................  894 linhas, 212.065 bytes
+ilhas/clubedomosaico/camada-do-site/LEIA-ME.md ....   32 linhas,   6.074 bytes
+ilhas/clubedomosaico/PROMPT.md .................... 3768 linhas, 429.981 bytes
+ilhas/jornadafly/PROMPT.md ........................  328 linhas,  40.305 bytes
+ilhas/ohmetria/PROMPT.md ..........................  140 linhas,  22.430 bytes
+ilhas/robometria/PROMPT.md ........................ 2129 linhas, 349.365 bytes
+bussola/rodadas/005.md ............................  231 linhas,  21.766 bytes
+bussola/fila.md ...................................  643 linhas,  80.932 bytes
+bussola/dossies/som-automotivo/DOSSIE.md ..........  326 linhas,  29.543 bytes
+```
+
+Marca `21/12/2026` relida no disco, por arquivo — **uma por correção, 16 no total, nenhuma
+pré-existente**:
+
+```
+ilhas/aquametria/PROMPT.md ........................ 2   (itens 1 e 2)
+ilhas/clubedomosaico/camada-do-site/LEIA-ME.md .... 1   (item 3)
+ilhas/clubedomosaico/PROMPT.md .................... 1   (item 4)
+ilhas/jornadafly/PROMPT.md ........................ 3   (itens 5, 6 e 7)
+ilhas/ohmetria/PROMPT.md .......................... 2   (itens 8 e 9)
+ilhas/robometria/PROMPT.md ........................ 1   (item 10)
+bussola/rodadas/005.md ............................ 1   (item 11)
+bussola/fila.md ................................... 3   (itens 12, 13 e 14)
+bussola/dossies/som-automotivo/DOSSIE.md .......... 2   (itens 15 e 16)
+                                                   ---
+                                                    16
+```
+
+O bloco de uma linha do item (9), que os itens (11) e (16) mandam repetir **idêntico**, foi conferido
+nos três arquivos — `ilhas/ohmetria/PROMPT.md`, `bussola/rodadas/005.md` e
+`bussola/dossies/som-automotivo/DOSSIE.md`, **1 ocorrência em cada**, byte a byte igual nos três,
+inclusive o trecho "saiu de `bussola/rodadas/005.md` para este arquivo", que a instrução mandou repetir
+sem adaptar.
+
+### Como cada posição foi respeitada
+
+Nos 6 itens "ANTES" (1, 2, 4, 5, 6, 13) o bloco entrou imediatamente acima da âncora. Nos cinco
+primeiros há uma linha em branco entre bloco e âncora, como a instrução manda, e a linha anterior já
+era em branco nos cinco. No item 13 a "linha em branco" é a linha `>` que vem no próprio bloco — ela
+existe porque o bloco entra DENTRO de uma citação (daí os dois sinais de maior), e uma linha em branco
+de verdade ali partiria o bloco de citação em dois e mudaria a renderização do texto que já estava lá.
+Nos 5 itens "DEPOIS" (3, 9, 10, 11, 16) o bloco entrou imediatamente abaixo da âncora, sem linha
+acrescentada. No item 14 a linha nova entrou logo depois da âncora com o recuo de 3 espaços pedido,
+dentro do mesmo item de lista. Nos itens 7, 8, 12 e 15 a troca foi feita por substituição exata de
+texto, com a contagem travada em 1 ocorrência antes de gravar.
+
+### Nada além do pedido
+
+Nenhum erro em passo nenhum deste disparo. Nove arquivos nomeados pela instrução, e mais nada: nenhuma
+ilha reservada, nenhum `executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum bloco de
+fila executado, Sync não acionado, nada publicado, `publicar: true` não marcado, site não verificado,
+nenhuma conta criada, nenhum `dados/*.json` tocado (os itens 1, 6 e 10 dizem por escrito que não
+tocam), `ARQUIPELAGO.md` não lido para decidir coisa alguma. Nenhum item de despacho foi riscado e
+nenhuma decisão foi tomada no lugar do Raphael — os itens 2 e 10 deixam "PRECISA DO RAPHAEL" escrito,
+como vieram. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6, nenhum outro arquivo foi
+tocado. O log vai em commit seguinte ao do trabalho, porque o hash do passo 5 só existe depois do push.
+
+**O DISPARO 2 rodou em sessão paralela, e esta seção está fora de ordem por causa disso — fica
+registrado.** Quando o commit do log deste disparo 1 foi empurrado, o push voltou recusado: o `main` já
+havia andado dois commits, `6b7ecb6` (o relatório `AUDITORIA-PENTE-FINO-2026-12-21.md` na raiz) e
+`2da6c9d` (a seção de log do disparo 2), de uma sessão que rodou em paralelo com esta. Seguiu-se o
+passo 4 ao pé da letra: `git fetch origin main && git rebase origin/main`, sem force em momento nenhum.
+O rebase deu conflito no fim deste arquivo, porque as duas seções foram escritas no mesmo lugar. **A
+resolução preservou as duas, inteiras: nenhuma linha da seção do disparo 2 foi apagada, reescrita ou
+resumida**, e esta seção do disparo 1 foi para DEPOIS dela, porque o arquivo é append-only e o fim do
+arquivo é o único lugar onde se escreve. Por isso a seção das 05h42 vem antes da das 05h41 aqui: a
+ordem do arquivo é a ordem de chegada ao `main`, não a do relógio. O relatório do disparo 2 **não está
+pendente** — está no `main`, entregue por aquela sessão.
