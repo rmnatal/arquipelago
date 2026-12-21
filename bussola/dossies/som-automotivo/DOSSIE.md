@@ -17,13 +17,14 @@ agora, uma por uma:
 | ferramenta | o número que ela precisa | quem publica | V |
 |---|---|---|---|
 | **F1** — casa o módulo com o falante | RMS por impedância estável | **Taramps**, manual PDF por modelo no domínio oficial (`MN_012477_R03_HD-3000_V2_SITE.pdf`: "3000W RMS — 1 OHM 2 OHMS 4 OHMS"); Soundigital e JBL Selenium publicam impedância de bobina e RMS na ficha | **5** |
-| **F2** — litragem da caixa | Vas, Qts, Fs por alto-falante | **6 de 7 fabricantes publicam** — detalhe abaixo | **4** |
+| **F2** — litragem da caixa | Vas, Qts, Fs por alto-falante | **6 de 7 fabricantes publicam** — detalhe abaixo *(Pente Fino 21/12/2026: são **7 de 8**, ver o ponteiro no item 3)* | **4** |
 | **F3** — bitola do cabo | mm² por corrente e distância | **Taramps**, tabela oficial no SAC ("Technical Table: Power Cable Gauge for 12V Taramps Amplifiers") | **5** |
 
 **Nenhuma das três entra no plano sem fonte — e as três têm.** A F2 leva 4 e não 5 porque a Oversound ficou em aberto e
 porque o dado mora em PDF, não em ficha web.
 
 **3. A F2 É CONSTRUÍVEL — 6 dos 7 fabricantes publicam Thiele-Small**, com valor lido em documento oficial:
+*(**PENTE FINO, 21/12/2026: a conta é 7 de 8, não 6 de 7 — a lista logo abaixo traz OITO fabricantes (Bomber, JBL/Selenium, Eros, Ultravox, Hinor, Triton, Pioneer BR e Oversound), SETE com valor lido em documento oficial e só a Oversound em "não verificado". O número de 14/09/2026 contradiz a própria lista que o sustenta, e saiu de `bussola/rodadas/005.md` para este arquivo. A data da medição e o veredito "a F2 é construível" não mudam — o que muda é que ela está subdeclarada em um fabricante.**)*
 - **Bomber** (o melhor material): Bicho Papão 12" 800W 4Ω → `Vas 31,50 L · Qts 0,50 · Fs 37 Hz · Xmax 13 mm · Sd 453 cm²`, **e ainda projetos de caixa de 37 a 66 L** em selada, duto circular, retangular e triangular
 - **JBL/Selenium**: seção "PARÂMETROS DE THIELE-SMALL" por modelo — Bass 10SW17A → `Fs 35,8 · Qts 0,80 · Vas 41 L`; Matador 15SW21A com "CAIXAS ACÚSTICAS SUGERIDAS" (selada 55 L, dutada 65 mm × 19,5 cm)
 - **Eros**: E-12 MB 2.2K → `Fs 57,36 · Qts 0,323 · Vas 29,61 L`. **Cuidado: os PDFs "Projeto-" NÃO trazem T-S — use os de especificação**

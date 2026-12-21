@@ -2,6 +2,8 @@
 
 Leia o `ARQUIPELAGO.md` da raiz antes deste arquivo. Ele carrega todas as regras comuns; aqui fica só o que é desta ilha. **Nunca copie regra do `ARQUIPELAGO.md` para cá.**
 
+> **CORRIGIDO PELO PENTE FINO EM 21/12/2026 — O AVISO ABAIXO ESTÁ VENCIDO: A ILHA EM FOCO É A `rodametria` DESDE 27/10/2026.** Medido no `foco.md` da raiz: `ilha: rodametria`, `desde: 2026-10-27`, por decisão escrita do Raphael, e o `historico:` registra *"clubedomosaico de 2026-09-24 a 2026-10-14"*. Pela **1.2** esta ilha está **fora do foco** e **não recebe bloco de construção**; o `ESTADO.md` dela já diz *"Ilha FORA DO FOCO"*. **Isto fecha o ITEM 5 (BAIXA) do despacho de 14/12/2026**, cujo *"pronto quando"* pede exatamente esta forma — *"o aviso disser qual ilha está em foco hoje, com a data, mantendo o texto original como registro se for o caso"*. O texto original fica abaixo pela **28.4**; nada foi apagado.
+
 > **ESTA ILHA ESTÁ EM FOCO desde 24/09/2026.** `foco.md` na raiz nomeia a **clubedomosaico**, e pela seção **1.2**
 > do `ARQUIPELAGO.md` a Fundação trabalha **só nela**. Este arquivo vale inteiro. *(O aviso anterior era de 16/09,
 > dizia que a ilha estava fora do foco por causa da robometria, e continuou aqui depois de a aquametria entrar e
