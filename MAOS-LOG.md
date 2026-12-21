@@ -15332,3 +15332,62 @@ resumida**, e esta seção do disparo 1 foi para DEPOIS dela, porque o arquivo �
 arquivo é o único lugar onde se escreve. Por isso a seção das 05h42 vem antes da das 05h41 aqui: a
 ordem do arquivo é a ordem de chegada ao `main`, não a do relógio. O relatório do disparo 2 **não está
 pendente** — está no `main`, entregue por aquela sessão.
+
+---
+
+## 2026-12-21 — 12h15 de Brasília (15h15Z) — RONDA DIÁRIA TÉCNICA DA AQUAMETRIA: CINCO GRAVAÇÕES, UM COMMIT, TUDO NO `main`
+
+**Disparo manual da Sentinela, ronda de 2026-12-21, ilha da ronda AQUAMETRIA.** Assunto conferido ANTES do `git fetch`: ilhas (aquametria, robometria, clubedomosaico), despacho de Sentinela, `ESTADO.md`, `consertos.md` e `PAINEL.md` da raiz — **tudo do Arquipélago, nada de outro projeto, nada de contato pessoal de terceiro.** Partiu de `origin/main` em `edac986`, não da branch da sessão.
+
+**As cinco gravações, todas aplicadas, nenhuma deixada de fora, nada reformatado nem acrescentado:**
+
+1. `ilhas/aquametria/PROMPT.md` — bloco inserido IMEDIATAMENTE ANTES da linha única do `DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL)`, seguido de uma linha em branco. Nada apagado.
+2. `ilhas/aquametria/ESTADO.md` — a linha `ultima_ronda:` inteira substituída. Nenhum outro campo tocado.
+3. `ilhas/aquametria/dados/consertos.md` — uma linha de tabela acrescentada como última linha do arquivo.
+4. `ilhas/robometria/dados/consertos.md` e `ilhas/clubedomosaico/dados/consertos.md` — bloco da cópia de medição da 20.13 acrescentado ao fim de cada um. O da clubedomosaico **já existia** com o cabeçalho, então não foi criado.
+5. `dados/PAINEL.md` da raiz — substituído por inteiro, do primeiro ao último byte.
+
+```
+$ git status --porcelain
+ M dados/PAINEL.md
+ M ilhas/aquametria/ESTADO.md
+ M ilhas/aquametria/PROMPT.md
+ M ilhas/aquametria/dados/consertos.md
+ M ilhas/clubedomosaico/dados/consertos.md
+ M ilhas/robometria/dados/consertos.md
+```
+
+```
+$ git diff --stat
+ dados/PAINEL.md                         | 91 +++++++++++++++++----------------
+ ilhas/aquametria/ESTADO.md              |  2 +-
+ ilhas/aquametria/PROMPT.md              | 55 ++++++++++++++++++++
+ ilhas/aquametria/dados/consertos.md     |  1 +
+ ilhas/clubedomosaico/dados/consertos.md | 21 ++++++++
+ ilhas/robometria/dados/consertos.md     | 20 ++++++++
+ 6 files changed, 144 insertions(+), 46 deletions(-)
+```
+
+**COMMIT QUE FOI AO `main`: `f2cd08ca4d3aa58fbc46ad2fdb246ab8a3e1be6d`** (`edac986..f2cd08c  HEAD -> main`, push direto, sem rebase e sem PR). **Conferido depois do push, não antes:** `git fetch origin main && git log -1 origin/main` devolve `f2cd08ca4d3aa58fbc46ad2fdb246ab8a3e1be6d` com a mensagem `Sentinela 21/12: despacho aquametria (sem cura da porta, sem campo de vida), consertos.md das tres ilhas, ultima_ronda, PAINEL.md`.
+
+**CONTAGEM DO QUE MUDOU, CONFERIDA RELENDO OS ARQUIVOS DEPOIS DE GRAVAR — nunca pelo que estas mãos achavam ter escrito:**
+
+```
+PROMPT.md aquametria ... 949 linhas; DESPACHO de 2026-12-21 na linha 102,
+                         DESPACHO de 2026-12-16 PRESERVADO e empurrado para a linha 157
+ESTADO.md aquametria .... 1 ocorrencia de "ultima_ronda: 2026-12-21T15:05Z";
+                         ZERO ocorrencia do valor antigo 2026-12-16T20:05Z no cabecalho
+                         YAML: parseia e tem os 8 campos da secao 2 ("YAML ok"),
+                         com d['ultima_ronda'] == '2026-12-21T15:05Z'
+consertos.md aquametria . 14 linhas (era 13); 1 linha nova de 2026-12-21
+consertos.md robometria . 166 linhas; 1 cabecalho de COPIA DE MEDICAO PELA 20.13
+                         e as 3 linhas de cura verbatim (20/12 19:42 com "0 bytes []",
+                         20/12 10:08 e 19/12 11:04)
+consertos.md clubedomos. 456 linhas; 1 cabecalho de COPIA DE MEDICAO PELA 20.13
+                         e as 4 linhas de cura verbatim (21/12 00:25, 20/12 09:20,
+                         19/12 11:28 e 19/12 10:04 com "0 bytes []")
+PAINEL.md raiz .......... substituicao integral: 80 linhas, 17.051 bytes,
+                         instantaneo "2026-12-21, 15h0xZ" presente
+```
+
+**NENHUM PASSO FALHOU E NENHUMA MENSAGEM DE ERRO FOI PRODUZIDA NESTE DISPARO.** Nenhum arquivo além dos cinco nomeados pela instrução foi tocado — este `MAOS-LOG.md` é a sexta e única exceção, e é obrigatória. Nada foi publicado, nenhum Sync foi acionado, nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado.
