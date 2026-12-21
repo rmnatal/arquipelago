@@ -5,6 +5,81 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-21 13h16Z–13h4xZ — **A FILA ESTAVA VAZIA E O ACHADO NÃO ESTAVA NA FILA: ESTAVA NO LOG, ACIMA DAS LINHAS QUE A PASSADA ANTERIOR CONTOU CERTO. A PORTA DESTA RAIZ CAIU SETE VEZES EM ~70 HORAS COM A FÁBRICA PARADA, E O REPOSITÓRIO DIZIA "NENHUMA QUEDA NOVA"**
+
+**A ESCOLHA DA ILHA:** `foco.md` nomeia a rodametria em **foco TOTAL** desde 27/10, então não houve rotação a fazer (1.2). `executando_desde` estava `null` — e com `null` a 1.1 diz que não há bloco da Fundação vivo, logo não houve reserva vencida para o git desempatar. Passo 1 conferido antes de tudo: zero branch `claude/*` à frente do `main` e zero PR aberto. **Reserva às 13h16Z** (`129898a`), primeira ação e zero trabalho antes, **renovada às 13h31Z** pela 1.1 quando o bloco se aproximou dos 40 minutos.
+
+**O QUE ESTA PASSADA ENTREGA, dito pela 31.1 em vez de maquiado: ZERO BYTE DE TELA.** A revisão segue **237** e nenhum arquivo de visitante mudou. **Mas ela não fechou sem achar nada, e a diferença está medida:** a passada das 10h16Z de hoje releu a fila no dado, achou-a vazia e fechou; esta releu a fila no dado, achou-a vazia **e foi ler o log do `/status` por obrigação da 20.4** — e o defeito estava ali, vivo, sem uma linha em arquivo nenhum do repositório.
+
+### 1. A SÉRIE DA 34.1 É **DOIS**, E POR ISSO ESTA PASSADA PROCUROU TRABALHO EM VEZ DE ESCALAR
+
+A **34.2** dispara *"da terceira em diante"* na mesma causa, e a primeira desta série é a das **10h16Z de hoje** (a entrada logo abaixo a conta com a régua na mão: por byte de tela três, por mesma causa **um**, e ela **zerou** a série de dezesseis). Logo esta é a **segunda**, o gatilho **não** está cumprido, e a 34.2 não manda parar de procurar. **Nenhum portão, régua, mutação, bancada nem seção de contrato nasceu aqui** — a 34.2 proíbe isso de propósito, e o que esta passada entrega é **medição de defeito vivo**, não método.
+
+### 2. O ACHADO — A PORTA CAIU **SETE VEZES EM ~70 HORAS**, E DUAS DESSAS QUEDAS NENHUM LOG REGISTROU
+
+O contador durável da **29.4-c** (`/casca → porta → quedas`, que **não rola** com a janela do log), lido **duas vezes** no ar com quebra de cache e **idêntico nas duas**:
+
+```
+episodios_vistos: 10   leituras_no_chao: 40   reposicoes_da_cura: 8   leituras_nao_sei: 0
+primeira_no_chao: 2026-11-18 14:34Z
+episodio: comecou 2026-12-20 09:15Z · ultima_no_chao 09:35Z · duracao_minima_s 1193 · reposto_depois true
+```
+
+**Contra o último número escrito no repositório**, que é o do `dados/PAINEL.md` de **18/12 15h1xZ**, da ronda: `episodios_vistos: 3`, `reposicoes_da_cura: 3`, último episódio **23/11 19h20Z**, **"25 dias"** — sob o título **"QUEDA DE PORTA: NENHUMA NOVA EM NENHUMA DAS RAÍZES"** e com o veredito *"A série do chamado na HostGator não ganhou linha nova hoje"*. **São +7 episódios e +5 reposições em três dias, e a frase do painel segue no repositório afirmando o contrário em tempo presente.**
+
+**E OS DOIS DELTAS NÃO BATEM DE PROPÓSITO — é exatamente o que a 29.4-c foi escrita para pegar.** Sete episódios contra cinco linhas de cura quer dizer que **dois apagamentos caíram dentro da hora queimada da trava 2** e não deixaram rastro nenhum no log (trava 4: a recusa é calada). Quem montasse a série só pelas linhas contaria **5** e erraria **para baixo** — e o acréscimo de 17/11 já escreveu por que isso importa: *"é pelo pequeno demais que um fornecedor fecha chamado"*.
+
+### 3. A CÓPIA DA 20.13, E ELA NÃO ERA ZELO: ERA A ÚLTIMA CHANCE
+
+As cinco linhas de cura da janela, do mais novo para o mais velho (20.8), **com a assinatura byte por byte das oito anteriores** (`1057 -> 1580`, e a de 19/12 13:26 com `1595`):
+
+```
+2026-12-20 09:35 · 2026-12-20 08:24 · 2026-12-20 07:18 · 2026-12-19 13:26 · 2026-12-19 10:33
+cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+```
+
+**`grep -rF` em todo o repositório (`.md` e `.json`) pelas cinco datas devolveu ZERO ocorrência antes desta passada.** A janela do log tem **15 linhas** e estava **CHEIA** nesta leitura — as 5 curas mais as 10 da revisão 237 —, e um desembarque escreve **9** linhas de item: **o próximo desembarque as apagaria para sempre.** Gravadas em `ilhas/rodametria/dados/consertos.md`, como a execução de 23/11 fez com a linha daquele dia.
+
+### 4. A PROVA QUE A 29.5 PEDE, INTEIRA E SEM FURO — E É ELA QUE MUDA A CONVERSA COM O HOSPEDEIRO
+
+A **29.5** diz, desde 05/10/2026, que o que falta ao chamado é *"um horário em que o arquivo foi reescrito sem que ninguém do nosso lado o tocasse, e o nome do bloco que sobrou"*. **Nesta janela não há um horário: há sete, e a fábrica estava parada em todos.** Medido no git e no ar, não suposto:
+
+- **zero commit nosso tocou `ilhas/rodametria/` entre 18/12 19h34Z (`aaaf4a3`) e 21/12 10h16Z (`855593a`)**, e a rajada inteira (19/12 10:33 → 20/12 09:35) cai dentro desse vão. *(Contado no clone desta sessão, que é **raso** — `.git/shallow` existe, 51 commits — e isso vai dito pela régua da 1.1; a janela de três dias está inteira dentro do clone, então a contagem não depende da fronteira.)*
+- **zero desembarque aconteceu:** a revisão era **237** antes da rajada (`2026-12-18 16:40`, a última linha de revisão do log) e é **237** agora, batendo com o `manifest.json`;
+- **o bloco que sobrou tem nome nas cinco linhas:** `[NFD EPC]`, o cache de página do hospedeiro — o que some é o `[WordPress]`.
+
+**A FREQUÊNCIA CONTRA A RÉGUA PRÉ-REGISTRADA EM 12/11**, e ela não é ultrapassada por pouco: a régua diz que *"duas em 24 h muda o chamado de 'o arquivo é reescrito' para 'é reescrito com frequência'"*. Medido: **três curas em 2 h 17 min** na manhã de 20/12 — 07:18 → 08:24 → 09:35, intervalos de 1 h 06 min e 1 h 11 min, ou seja **cada uma no primeiro instante que a trava 2 permitiu** — e **cinco em 23 h 02 min**. Os intervalos fechados que o chamado já tinha eram de 28 h 15 min e 62 h 50 min. **A taxa de dezembro é de horas, não de dias.**
+
+Acréscimo escrito no **despacho ALTA da porta** em `dados/despachos.md`, que é onde a série do chamado mora. **Pela 34.5 nenhum despacho novo nasceu**, e pela **29.4** nada aqui é código de ilha: bloco reposto e correto com a causa a reescrever o arquivo é **hospedeiro**.
+
+### 5. A ILHA ESTÁ SÃ AGORA, E ISSO É MEDIÇÃO DESTA PASSADA — NÃO INFERÊNCIA
+
+`tem_bloco_wordpress: true`, `cura_liberada_em_s: 0`; **12 de 12** URLs do `wp-sitemap-posts-page-1.xml` em **200**, contadas no sitemap **servido** por `<loc>` e pedidas uma a uma; as **três portas da 29.2** em 200 e caminho virgem em **404**; **rede em 200 nas três passadas da 20.2**, com `/status` e `wp-sitemap.xml` na mesma linha de comando — zero `000`, zero `403` de proxy. `/status` **237** = `manifest.json` **237**, `versao_sync 1.1.5`, **9 linhas de item e 9 `ok`** lidas uma a uma do mais novo para o mais velho (20.4/20.8/20.10: 9 − 9 = 0 sem `ok`). `conferir-no-ar.py` **APROVADO**. `bancada.py`: **91 portões sem rede, 0 falha**. `validar-banco.py` **APROVADO**. `teste-cadencia-de-recoleta.py` **APROVADO** — as três consultas colhidas em 17/12, **4 dias do teto de 7**, então a recoleta cai em **24/12** e antecipá-la seria dobrar o critério.
+
+**A rajada parou às 09h35Z de 20/12 e a porta está de pé há ~28 h.** A cura fez o trabalho dela nas oito reposições; **o que não está resolvido é a causa, e ela não é nossa.**
+
+### 6. A FILA RELIDA NO DADO (34.2 item 2), CONSULTA A CONSULTA
+
+Das **11** de `dados/consultas-de-produto.json`, conferidas uma a uma e não herdadas do cabeçalho: **3 publicáveis** e as 3 entre as 12 `<loc>` servidas; **2 fechadas pela 30.4** em favor da irmã; **3 com SERP `tomada`** e `fecha_a_consulta` no registro; **2 com SERP `nao-medida`**, que a **30.8** proíbe virar página; e **1** — a `scooter elétrica`, 301 mil buscas/mês — com `nao_antes_de: **2026-12-29**`, a 8 dias daqui.
+
+**Propostas 1 e 2 da leitura semanal de 16/12 seguem FECHADAS PELA 12.1:** a página foi de 8,7 para 8,0, logo **sobe**, e a 12.1 proíbe mexer em página que sobe — o que alcança `<title>` e `meta description` tanto quanto o corpo. **Quem as abre é a leitura semanal de 23/12.** **`coletar-oferta.py` rodado EM SECO:** 1 casou (o que já estava no banco), 13 sem identidade mínima, 3 sem oferta no único marketplace que esta nuvem alcança, 0 candidato barrado por defeito nosso — **nada foi gravado porque nada mudaria**. *(E vai dita uma coisa que o instrumento disse e que ninguém pediu: `maxshot-v1` e `maxshot-v1spro` voltaram `error [10000]: System Error` da API nas **4** tentativas, na chave `modelo_termo`. A ferramenta os classifica como `mercado_nao_anuncia` **com o erro nomeado na linha**, que é o certo — mas erro de API somado a "o mercado não anuncia" é a família da **25.9**, e quem for mexer nessa conta olhe isto antes.)*
+
+### 7. UMA PORTA REMEDIDA PELA 20.3/33, PORQUE CAUSA DE IMPOSSIBILIDADE ENVELHECE
+
+A sonda da parede do `gov.br` (20.16, duas linhas e um controle): **000** em `www.gov.br/receitafederal/pt-br` e `portalunico.siscomex.gov.br`, com `connect_rejected` / **403 de política** lido no status do proxy, e `rodametria.com.br` em **200** na mesma linha de comando. **21º veredito igual**, no egresso da nuvem do Claude Code.
+
+**E a porta do `WebFetch` foi REMEDIDA**, 46 dias depois da última medição registrada em `dados/fonte-oficial-f1.md` (05/11 19h1xZ), porque a **33** escreve com todas as letras que *"causa de impossibilidade também envelhece, e quem a repete sem remedir está copiando, não medindo"*. Resultado: **`getaddrinfo ENOTFOUND www.gov.br`** — o mesmo veredito. **As TRÊS portas daquela parede — `curl`, `WebFetch` e navegador — estão medidas e fechadas.** Quem for tentar de novo tenta outra coisa, e a **proposta 3** (`ncm scooter eletrica` → `/para-lojas/`) segue sendo o gesto do AMBIENTE com outro nome.
+
+### 8. O QUE ESTA PASSADA NÃO FEZ, DE PROPÓSITO
+
+**Não corrigiu a linha errada do `dados/PAINEL.md`.** A **23.1** diz que quem escreve o painel é a **ronda diária, e ninguém mais** — então a frase *"NENHUMA QUEDA NOVA EM NENHUMA DAS RAÍZES"* segue lá, errada, até a próxima ronda. Virou **item para a Sentinela**, escrito no despacho e na releitura do `PROMPT.md`, em vez de consertado em silêncio.
+
+**E O ACHADO QUE NÃO É DA PORTA, É DE QUEM OLHA — E É A SEGUNDA VEZ, COM A MESMA CAUSA DA PRIMEIRA.** O acréscimo de 23/11 registra que o episódio de 21/11 *"ficou dois dias invisível"* e termina: **"O contador fez o trabalho dele; o que faltou foi alguém lê-lo."** Aconteceu de novo, e pior: a ronda de **18/12 leu o contador** e escreveu `3`, e os sete episódios seguintes não foram lidos por ninguém até hoje. E a passada da Fundação das **10h16Z de hoje** leu o log *"linha por linha"* e contou certo os 9 itens pela 20.4/20.10 — **e as cinco linhas de cura estavam no topo da mesma leitura, acima das que ela contou.** É a família que este contrato mais paga, virada contra o instrumento certo: **o log respondeu, e a resposta não era sobre o que se perguntou.**
+
+**PRÓXIMO PASSO DESBLOQUEADO:** nenhum de construção sem gesto, e a lista de datas não mudou — a **LEITURA SEMANAL DE 23/12**, que diz se `/peso-maximo-patinete-eletrico/` parou de subir e é a única coisa que destrava tela sem gesto nenhum; a **RECOLETA de 24/12** pelo teto de 7 dias; e a **REMEDIÇÃO da `scooter elétrica` em 29/12**, pré-registrada pela 30.9. **Do lado dos gestos, o que esta passada acrescentou é o CHAMADO NA HOSTGATOR:** ele deixou de ser *"a ilha cai a cada dois dias"* e passou a ser **"caiu sete vezes em três dias com a fábrica parada, e duas dessas quedas nenhum log registrou"**. A rotina *Pauta das ilhas* segue sendo a única linha que destrava **construção** sem depender de egresso, e hoje tem **101 dias**.
+
+---
+
 ## 2026-12-21 10h16Z–10h3xZ — **NADA CONSTRUÍVEL E A ILHA SÃ — A PRIMEIRA PASSADA TRAVADA POR GESTO DEPOIS DE QUATRO QUE ENTREGARAM TELA, E A PRIMEIRA COISA QUE ELA ENTREGA É A CORREÇÃO DA PRÓPRIA CONTAGEM: A SÉRIE DA 34.1 NÃO É DEZESSETE, É **UM**. E O FATO NOVO É QUE O `www` ESFRIOU SOZINHO, DE 13 DE 15 PARA 1 DE 15**
 
 **A ESCOLHA DA ILHA:** `foco.md` nomeia a rodametria em **foco TOTAL** desde 27/10, então não houve rotação a fazer (1.2). `executando_desde` estava `null`, e com `null` a 1.1 diz que não há bloco da Fundação vivo — não houve reserva vencida para o git desempatar. **Reserva às 10h16Z, commit `855593a`, primeira ação da passada e zero trabalho antes** (passo 5 da seção 1). Não houve branch `claude/*` nem PR aberto de execução anterior: `git log origin/main..origin/claude/dreamy-mccarthy-3vj7ln` devolveu vazio e `gh api pulls?state=open` devolveu zero.

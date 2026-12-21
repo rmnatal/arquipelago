@@ -3,7 +3,24 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 10h16Z DE 21/12, e este
+urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 13h16Z DE 21/12, e este
+                         # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta
+                         # passada, por <loc>, uma a uma em 200, e nunca herdadas deste campo. A
+                         # revisao segue 237 e nenhum arquivo de visitante mudou.
+                         # E A CAUSA VAI AO LADO DA CONTA PELA 34.3 — mas ela nao e a mesma da
+                         # passada das 10h16Z, e a diferenca importa: la a passada fechou SEM ACHAR
+                         # NADA; aqui ela achou um DEFEITO VIVO que nenhum arquivo do repositorio
+                         # registrava. A PORTA DESTA RAIZ CAIU SETE VEZES EM ~70 HORAS, COM A
+                         # FABRICA PARADA: contador da 29.4-c lido DUAS vezes no ar,
+                         # `episodios_vistos` 3 -> 10 e `reposicoes_da_cura` 3 -> 8 desde o
+                         # PAINEL.md de 18/12, que segue dizendo em tempo presente NENHUMA QUEDA
+                         # NOVA EM NENHUMA DAS RAIZES. As cinco linhas de cura de 19-20/12 estavam
+                         # em ZERO arquivo e foram copiadas pela 20.13 antes que a janela CHEIA de
+                         # 15 linhas as apagasse no proximo desembarque. Pela 29.4 a causa e do
+                         # hospedeiro e o proximo passo e o CHAMADO, que e gesto do Raphael — entao
+                         # a passada nao tinha como virar tela, e isso vai dito em vez de maquiado.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 10h16Z DE 21/12, e este
                          # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta
                          # passada, por <loc>, e nunca herdadas deste campo. A revisao segue 237 e
                          # nenhum arquivo de visitante mudou: o que esta passada escreveu e o despacho
@@ -348,7 +365,27 @@ urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 10h1
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-18T15:18Z   # RONDA DIARIA TECNICA de 18/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-16T20:05Z, da LEITURA SEMANAL de 16/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL, e ela foi a ilha desta ronda pela REGRA DE DIVIDA da secao 12: as quatro ilhas no ar empatavam em ultima_ronda 2026-12-16T20:05Z, e o desempate e o que foi PUBLICADO desde a ronda anterior — a rodametria recebeu DUAS execucoes da Fundacao hoje (10h55Z e 13h52Z, revisoes 233 e 236) e as outras tres nao receberam byte nenhum. A ILHA ESTA SA: 12 de 12 URLs em 200, tres portoes de ar com 2.743 afirmacoes e 0 falha, bancada com 90 portoes e 0 falha, pixel da 32.5 APROVADO 12 de 12, console em condicao de visitante com ZERO mensagem no Chrome do Raphael, as tres ferramentas apertadas de verdade com 12 numeros certos na mao, VOZ sem frase Proibida nas 12, zero pagina orfa, piso da 25.2 em 3 de 3 consultas e 87 de 87 anuncios, 119 encurtadores servidos e os 119 conhecidos do banco, e nenhuma queda de porta nova em 25 dias. ZERO CONSERTOS, decima sexta ronda seguida: nenhum dos tres achados e da lista 19.1. OS TRES ACHADOS, todos no despacho: 1 ALTA, TRES VEREDITOS DE TESTE DE VIDA DESAPARECERAM DO BANCO NA RECOLETA DE 17/12 (39 -> 36, contado em tres commits, os tres nomeados, zero ganho) — e a conta de cobertura mede a fila e nunca a perda; 2, A JANELA DO TESTE DE VIDA FECHOU NA PRIMEIRA LEITURA DE HOJE, zero veredito contra 22 de 22 em 11/12, com quatro fichas em verify/traffic/error e corpo de 266 caracteres — leitura sem preco e `sem veredito` e nunca `morto`, e a parede NAO foi contornada; 3, o preco-na-ficha-<data>.json que o item 4 de 11/12 pediu segue sem nascer, e a causa e o achado 2, dita em vez de maquiada. Cobertura de vida gravada: 36 de 86. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-21T10:28Z   # NADA CONSTRUIVEL E A ILHA SA — A PRIMEIRA PASSADA TRAVADA POR GESTO
+ultima_execucao: 2026-12-21T13:32Z   # A FILA ESTAVA VAZIA E O ACHADO NAO ESTAVA NA FILA: ESTAVA NO LOG.
+                     # Segunda passada seguida sem byte de tela pela mesma causa (a primeira foi a de
+                     # hoje as 10h16Z), entao a serie da 34.1 e DOIS e a 34.2 NAO dispara — ela pede da
+                     # terceira em diante. Por isso esta passada PROCUROU trabalho em vez de escalar, e
+                     # achou: a porta caiu 7 vezes em ~70 h com zero commit nosso e zero desembarque na
+                     # janela (revisao 237 antes e depois), e o repositorio nao tinha uma linha disso.
+                     # O QUE FOI MEDIDO: rede em 200 nas tres passadas da 20.2; /status 237 = manifest
+                     # 237 com 9 itens e 9 `ok` (20.4/20.10); 12 de 12 URLs do sitemap servido em 200;
+                     # as tres portas da 29.2 em 200 e caminho virgem em 404; `conferir-no-ar.py`
+                     # APROVADO; `bancada.py` 91 portoes e 0 falha; `validar-banco.py` APROVADO;
+                     # cadencia de recoleta APROVADA (colheita de 17/12, 4 dias de 7, cai em 24/12);
+                     # sonda do gov.br em 000 nos 2 enderecos com controle verde (21o veredito igual) e
+                     # a porta do WebFetch REMEDIDA 46 dias depois pela 20.3/33: `getaddrinfo
+                     # ENOTFOUND`, mesmo veredito de 05/11 — as tres portas daquela parede estao
+                     # fechadas. `coletar-oferta.py` em seco: nada a gravar.
+                     # O QUE FOI ESCRITO: a copia das cinco curas em dados/consertos.md (20.13), o
+                     # acrescimo no despacho ALTA da porta (34.5: nenhum despacho novo) e a releitura
+                     # no topo do PROMPT.md. O PAINEL.md NAO foi corrigido de proposito: a 23.1 diz que
+                     # quem escreve o painel e a ronda, e ninguem mais — virou item para a Sentinela.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-21T10:28Z   # NADA CONSTRUIVEL E A ILHA SA — A PRIMEIRA PASSADA TRAVADA POR GESTO
                      # desde que 17/12 e 18/12 entregaram tela em QUATRO execucoes. A serie da 34.1 se le
                      # em dois numeros e os dois vao ditos: por BYTE DE TELA e TRES (18/12 19h16Z, 18/12
                      # 16h16Z e esta); por MESMA CAUSA, que e a metade que arma o gatilho, e UM — as duas
@@ -504,7 +541,12 @@ ultima_execucao: 2026-12-21T10:28Z   # NADA CONSTRUIVEL E A ILHA SA — A PRIMEI
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-21T13:31Z   # RENOVADA pela 1.1 (o bloco passou de 40 minutos): a reserva desta execucao
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-21T13:32Z. A reserva era de
+                         # 2026-12-21T13:16Z (commit 129898a), PRIMEIRA acao e zero trabalho antes, e foi
+                         # RENOVADA uma vez as 13h31Z pela 1.1, quando o bloco se aproximou dos 40 minutos.
+                         # Hora do `date -u` na mesma linha de comando que a grava.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-21T13:31Z   # RENOVADA pela 1.1 (o bloco passou de 40 minutos): a reserva desta execucao
                          # e de 2026-12-21T13:16Z (commit 129898a), PRIMEIRA acao e zero trabalho antes.
                          # Renovar e uma linha, e e o que faz a proxima execucao nao precisar do git para saber.
                          # Ilha em FOCO pela 1.2 (`foco.md` nomeia a rodametria), achada com `executando_desde: null`
@@ -770,6 +812,83 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  A FILA ESTAVA VAZIA E O ACHADO NAO ESTAVA NA FILA — ESTAVA NO LOG, ACIMA DAS
+  LINHAS QUE A PASSADA ANTERIOR CONTOU CERTO. Revisao segue 237, zero byte de
+  tela, e a causa vai ao lado pela 34.3; mas esta passada NAO fechou sem achar
+  nada, e a diferenca esta medida.
+  (a) A SERIE DA 34.1 E DOIS, E POR ISSO ESTA PASSADA PROCUROU TRABALHO EM VEZ
+  DE ESCALAR. A 34.2 pede da TERCEIRA em diante na mesma causa; a primeira foi a
+  das 10h16Z de hoje. Nenhum portao, regua, mutacao, bancada nem secao de
+  contrato nasceu aqui — o que esta passada entrega e MEDICAO de defeito vivo.
+  (b) O ACHADO, E ELE E O UNICO TRABALHO DESTA PASSADA: A PORTA DESTA RAIZ CAIU
+  SETE VEZES EM ~70 HORAS COM A FABRICA PARADA. Contador duravel da 29.4-c
+  (`/casca -> porta -> quedas`) lido DUAS vezes no ar com quebra de cache,
+  identico nas duas: `episodios_vistos: 10`, `reposicoes_da_cura: 8`,
+  `leituras_no_chao: 40`, `leituras_nao_sei: 0`, episodio corrente `comecou:
+  2026-12-20 09:15Z`, `ultima_no_chao: 09:35Z`, `duracao_minima_s: 1193`
+  (19min53s no chao), `reposto_depois: true`. CONTRA o ultimo numero escrito no
+  repositorio, que e o do `dados/PAINEL.md` de 18/12 15h1xZ — `episodios_vistos:
+  3`, ultimo episodio 23/11, "25 dias" — sob o titulo "QUEDA DE PORTA: NENHUMA
+  NOVA EM NENHUMA DAS RAIZES". SAO +7 EPISODIOS E +5 REPOSICOES EM TRES DIAS.
+  (c) OS DOIS DELTAS NAO BATEM DE PROPOSITO, E E O QUE A 29.4-c FOI ESCRITA PARA
+  PEGAR. 7 episodios contra 5 linhas de cura quer dizer que DOIS apagamentos
+  cairam dentro da hora queimada da trava 2 e nao deixaram rastro no log (trava
+  4, recusa calada). Quem montasse a serie so pelas linhas contaria 5 e erraria
+  PARA BAIXO — o pequeno demais pelo qual um fornecedor fecha chamado.
+  (d) A COPIA QUE A 20.13 MANDA FAZER, e ela nao era zelo: a janela de 15 linhas
+  estava CHEIA nesta leitura (5 curas + as 10 da revisao 237) e um desembarque
+  escreve 9 linhas de item — o proximo apagaria as cinco para sempre. `grep -rF`
+  pelas cinco datas em todo o repositorio devolveu ZERO ocorrencia antes desta
+  passada. Gravadas em `dados/consertos.md`.
+  (e) A PROVA DA 29.5 ESTA INTEIRA E SEM FURO, E E ELA QUE MUDA O CHAMADO. A
+  29.5 pede "um horario em que o arquivo foi reescrito sem que ninguem do nosso
+  lado o tocasse": nesta janela nao ha um, ha SETE, e a fabrica estava parada em
+  todos — zero commit nosso em `ilhas/rodametria/` entre 18/12 19h34Z (`aaaf4a3`)
+  e 21/12 10h16Z (`855593a`), e zero desembarque (revisao 237 antes e depois).
+  TRES curas em 2h17m na manha de 20/12 (07:18 -> 08:24 -> 09:35, cada uma no
+  primeiro instante que a trava 2 permitiu), contra a regua pre-registrada em
+  12/11 de "duas em 24 h". Acrescimo no despacho ALTA da porta; pela 34.5 nenhum
+  despacho novo nasceu.
+  (f) A ILHA ESTA SA AGORA, e isto e medicao desta passada: `tem_bloco_wordpress:
+  true`, `cura_liberada_em_s: 0`, 12 de 12 URLs do sitemap SERVIDO em 200
+  (contadas por <loc>), as tres portas da 29.2 em 200, caminho virgem em 404,
+  `conferir-no-ar.py` APROVADO, bancada 91 portoes e 0 falha, `validar-banco.py`
+  APROVADO, `/status` 237 = manifest 237 com 9 itens e 9 `ok`. A rajada parou as
+  09h35Z de 20/12 e a porta esta de pe ha ~28 h. A cura fez o trabalho dela nas
+  oito reposicoes; o que nao esta resolvido e a causa, e ela nao e nossa.
+  (g) A FILA RELIDA NO DADO (34.2 item 2), uma consulta a uma: das 11 de
+  `dados/consultas-de-produto.json`, 3 publicaveis e as 3 entre as 12 <loc>
+  servidas; 2 fechadas pela 30.4 em favor da irma; 3 com SERP `tomada` e
+  `fecha_a_consulta`; 2 com SERP `nao-medida`, que a 30.8 proibe virar pagina; e
+  1 — a `scooter eletrica`, 301 mil buscas/mes — com `nao_antes_de: 2026-12-29`.
+  Propostas 1 e 2 seguem FECHADAS PELA 12.1 (a pagina sobe e a 12.1 proibe mexer
+  em pagina que sobe, o que alcanca `<title>` e `meta description`); quem as abre
+  e a leitura semanal de 23/12. `coletar-oferta.py` rodado EM SECO: 1 casou (o
+  que ja estava no banco), 13 sem identidade minima, 3 sem oferta na unica loja
+  que esta nuvem alcanca — nada a gravar porque nada mudaria.
+  (h) UMA PORTA REMEDIDA PELA 20.3/33, PORQUE CAUSA DE IMPOSSIBILIDADE ENVELHECE.
+  A sonda do `gov.br` (20.16) deu 000 em 2 de 2 enderecos com `rodametria.com.br`
+  em 200 na mesma linha de comando — 21o veredito igual. E a porta do `WebFetch`,
+  cuja ultima medicao era de 05/11 (46 dias), foi REMEDIDA: `getaddrinfo
+  ENOTFOUND www.gov.br`, o mesmo veredito. As TRES portas daquela parede — curl,
+  WebFetch e navegador — estao medidas e fechadas. Quem for tentar de novo tenta
+  outra coisa.
+  (i) O QUE ESTA PASSADA NAO FEZ DE PROPOSITO: nao corrigiu a linha errada do
+  `dados/PAINEL.md`. A 23.1 diz que quem escreve o painel e a ronda diaria, e
+  ninguem mais — entao a frase "NENHUMA QUEDA NOVA EM NENHUMA DAS RAIZES" segue
+  la, errada, ate a proxima ronda. Virou item para a Sentinela, escrito no
+  despacho e na releitura do PROMPT.md, em vez de consertado em silencio.
+  PROXIMO PASSO DESBLOQUEADO: nenhum de construcao sem gesto, e a lista de datas
+  nao mudou — a LEITURA SEMANAL DE 23/12, que diz se
+  `/peso-maximo-patinete-eletrico/` parou de subir e e a unica coisa que destrava
+  tela sem gesto nenhum; a RECOLETA de 24/12 pelo teto de 7 dias; e a REMEDICAO
+  da `scooter eletrica` em 29/12, pre-registrada pela 30.9. DO LADO DOS GESTOS, o
+  que esta passada ACRESCENTOU a lista e o CHAMADO NA HOSTGATOR: ele deixou de
+  ser "a ilha cai a cada dois dias" e passou a ser "caiu sete vezes em tres dias
+  com a fabrica parada, e duas dessas quedas nenhum log registrou". A rotina
+  *Pauta das ilhas* segue sendo a unica linha que destrava CONSTRUCAO sem
+  depender de egresso, e hoje tem 101 dias.
+  O texto do bloco anterior, do fecho das 10h28Z de 21/12, segue abaixo pela 28.4:
   NADA CONSTRUIVEL E A ILHA SA — A PRIMEIRA PASSADA TRAVADA POR GESTO DEPOIS DE
   QUATRO QUE ENTREGARAM TELA, E A PRIMEIRA COISA QUE ELA FEZ FOI CORRIGIR A
   PROPRIA CONTAGEM. Revisao segue 237, zero byte de tela, e a causa vai ao lado
