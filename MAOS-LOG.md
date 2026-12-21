@@ -15471,3 +15471,58 @@ Um arquivo, 53 inserções, zero remoções: o `MAOS-LOG.md` é **append-only** 
 ```
 
 **71 inserções, um arquivo, zero remoções.** O erro é de método e vale anotado: medir o arquivo e depois escrever mais no arquivo faz a medição envelhecer dentro do mesmo disparo. A conferência de verdade é a do `git show --stat` sobre o commit já empurrado, que é esta.
+
+---
+
+## Disparo de 21/12/2026, 14h15 BRT (17h15 UTC) — Bússola caçadora, 18 linhas em `bussola/cacados.md`
+
+**Checagem de assunto, antes do `git fetch`:** a instrução mandou acrescentar linhas de tabela ao fim de `bussola/cacados.md` — arquivo da Bússola, dentro do Arquipélago, com conteúdo de caça a nicho (volume de busca por termo e o que cada volume exigiria por venda em top-3). Assunto do Arquipélago. Executado.
+
+**Instrução recebida:** ACRESCENTAR ao FIM de `bussola/cacados.md`, exatamente e sem mudar nada do que já existe, 18 linhas datadas de 21/12/2026. A instrução deu o sha256 esperado do arquivo inteiro depois da operação (`f9a95f950ad7ecb09b1bd2247ec955ba8a37e05f581ab3dd86087b5e26be3c72`, calculado sobre o HEAD de 21/12/2026 14h10 BRT) e a mensagem de commit `Bússola caçadora — 21/12/2026`.
+
+**Ponto de partida:** `git fetch origin main && git checkout -B trabalho origin/main`, a partir de `94fef8b` ("rodametria 21/12 16h16Z: TRAVADA POR GESTO HUMANO"). Antes de escrever, conferido que o arquivo terminava em `\n` e que `grep -c "21/12/2026"` dava **0** — nenhuma das 18 linhas estava lá, então não houve risco de duplicata.
+
+**Nada foi reformatado, melhorado ou acrescentado além das 18 linhas.** Nenhum outro arquivo do repositório foi tocado além deste `MAOS-LOG.md`, que é a exceção obrigatória.
+
+```
+$ git status --porcelain
+(vazio — árvore limpa depois do commit do trabalho)
+```
+
+```
+$ git diff --stat   # antes do commit do trabalho
+ bussola/cacados.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+```
+
+**Commit que foi ao `main`:**
+
+```
+$ git log -1 origin/main --stat
+commit 83d53bfa711ade4f10aac133c0f32585ddf671e2
+Date:   Mon Dec 21 17:15:30 2026 +0000
+
+    Bússola caçadora — 21/12/2026
+
+ bussola/cacados.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+```
+
+Push direto: `git push origin HEAD:main` → `94fef8b..83d53bf  HEAD -> main`. Aceito de primeira, sem rebase, sem force, sem PR. Conferido depois com `git fetch origin main && git log -1 origin/main`: o commit no topo de `origin/main` é o `83d53bf`. **Push que aparece em `origin/main` é push.**
+
+**Contagem do que mudou em `bussola/cacados.md`, conferida RELENDO o arquivo depois de gravar (não pelo que eu achava ter escrito):**
+
+```
+$ sha256sum bussola/cacados.md
+f9a95f950ad7ecb09b1bd2247ec955ba8a37e05f581ab3dd86087b5e26be3c72
+
+$ wc -l bussola/cacados.md
+375 bussola/cacados.md        (eram 357 antes — 18 linhas a mais)
+
+$ grep -c "^| 21/12/2026 " bussola/cacados.md
+18
+```
+
+O sha256 do arquivo inteiro **bate exatamente** com o que a instrução mandou conferir, byte a byte. Como o arquivo não havia mudado desde o HEAD de 14h10 BRT (último commit a tocá-lo foi anterior ao disparo de 17/12), o sha esperado valeu sem ressalva. As 18 linhas estão no fim, uma vez cada.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **55 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. Aprendendo com a correção registrada no disparo de 17/12: o número acima foi medido com a seção JÁ COMPLETA, incluindo este parágrafo, antes do commit; a confirmação final é o `git show --stat` sobre o commit já empurrado, registrado na resposta do disparo.
