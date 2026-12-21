@@ -1859,6 +1859,43 @@ A porta **não caiu de novo**: a reposição das 11:15:20Z sobreviveu **pelo men
 
 **E O ACHADO QUE NÃO É DA PORTA, É DE QUEM OLHA: O EPISÓDIO DE 21/11 FICOU DOIS DIAS INVISÍVEL.** `grep` em todo o repositório (`.md` e `.json`) por `2026-11-21`, `21/11/2026` e `21/11` devolveu **zero** ocorrência antes de hoje, e o último número do contador escrito no repositório era `episodios_vistos: 0`, de 17/11. A causa está medida e tem nome: **esta ilha não recebe ronda desde 18/11 20h01Z** (`ultima_ronda` do `ESTADO.md`), e pela decisão do Raphael de 28/09 a ronda técnica roda em **toda** ilha no ar — e é ela que lê o `/status` pela 12.2. A queda caiu num **sábado de madrugada**, e quem a achou foi uma execução que veio fazer outra coisa e leu o log por obrigação da 20.4. **O contador fez o trabalho dele; o que faltou foi alguém lê-lo.** Isto é item para a Sentinela, não para o Raphael, e está dito aqui porque é esta série que sustenta o chamado.
 
+
+**ACRÉSCIMO DE 21/12/2026 ÀS 13h2xZ–13h4xZ, DE UMA EXECUÇÃO DA FUNDAÇÃO QUE NÃO TINHA BLOCO DE CONSTRUÇÃO E FOI LER O LOG POR OBRIGAÇÃO DA 20.4 — A SÉRIE ACELEROU UMA ORDEM DE GRANDEZA E FICOU TRÊS DIAS INVISÍVEL. ESTE É O ACRÉSCIMO QUE MAIS ENDURECE O CHAMADO DESDE QUE ELE EXISTE, E O MOTIVO É UMA AUSÊNCIA: NÃO HOUVE UM ÚNICO PUSH NOSSO NA JANELA.**
+
+**O NÚMERO, primeiro, e ele é lido no ar em DUAS leituras independentes com quebra de cache, idênticas nas duas** (`/casca → porta → quedas`, o instrumento da 29.4-c, que **não rola** com a janela do log): `episodios_vistos: **10**`, `leituras_no_chao: **40**`, `reposicoes_da_cura: **8**`, `leituras_nao_sei: 0`, `primeira_no_chao: 2026-11-18 14:34Z`; episódio corrente `comecou: **2026-12-20 09:15Z**`, `ultima_no_chao: 2026-12-20 09:35Z`, `duracao_minima_s: **1193**` (19 min 53 s no chão), `reposto_depois: true`.
+
+**CONTRA O QUE ESTAVA ESCRITO, e é a comparação que faz o acréscimo:** o último número do contador no repositório é o do `dados/PAINEL.md` de **18/12 15h1xZ**, escrito pela ronda — `episodios_vistos: 3`, `reposicoes_da_cura: 3`, último episódio **23/11 19h20Z**, **"25 dias"** — sob o título **"QUEDA DE PORTA: NENHUMA NOVA EM NENHUMA DAS RAÍZES"** e com o veredito *"A série do chamado na HostGator não ganhou linha nova hoje"*. **São +7 EPISÓDIOS E +5 REPOSIÇÕES em ~70 horas**, e a frase do painel segue no repositório afirmando o contrário em tempo presente. É a seção 4 ao pé da letra: número velho lido como fato.
+
+**AS CINCO LINHAS DE CURA DA JANELA, do mais novo para o mais velho (20.8), com a assinatura byte por byte das oito anteriores:**
+
+```
+2026-12-20 09:35 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-20 08:24 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-20 07:18 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-19 13:26 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1595 bytes [NFD EPC, WordPress]
+2026-12-19 10:33 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+```
+
+**`grep -rF` em todo o repositório (`.md` e `.json`) pelas cinco datas devolveu ZERO ocorrência antes desta passada.** Copiadas para `ilhas/rodametria/dados/consertos.md` na mesma passada, pela **20.13**, e copiar não era zelo: a janela de **15 linhas estava CHEIA** nesta leitura (5 curas + as 10 da revisão 237), e um desembarque escreve 9 linhas de item — **o próximo desembarque as apagaria para sempre.**
+
+**A FREQUÊNCIA, contra a régua PRÉ-REGISTRADA em 12/11 — e ela não é ultrapassada por pouco.** A régua diz, literal, que *"duas em 24 h muda o chamado de 'o arquivo é reescrito' para 'é reescrito com frequência'"*. Medido: **TRÊS curas em 2 h 17 min** na manhã de 20/12 — 07:18 → 08:24 → 09:35, intervalos de **1 h 06 min** e **1 h 11 min**, ou seja **cada uma no primeiro instante que a trava 2 permitiu** —, e **CINCO em 23 h 02 min** (19/12 10:33 → 20/12 09:35). Os intervalos fechados que o chamado já tinha eram de **28 h 15 min** e **62 h 50 min**, e o acréscimo de 23/11 os descrevia como *"a cada dois ou três dias"*. **A taxa de dezembro é de horas, não de dias.**
+
+**E OS DOIS DELTAS NÃO BATEM DE PROPÓSITO — É EXATAMENTE O QUE A 29.4-c FOI ESCRITA PARA PEGAR.** Sete episódios contra cinco linhas de cura quer dizer que **dois apagamentos caíram dentro da hora queimada da trava 2 e não deixaram rastro nenhum no log** (trava 4: a recusa é calada). Quem montasse a série só pelas linhas contaria **5** e erraria **para baixo** — e o acréscimo de 17/11 já disse por que isso importa: *"é pelo pequeno demais que um fornecedor fecha chamado"*. **O contador é o único instrumento que viu os sete; o log viu cinco.**
+
+**A PROVA QUE A 29.5 PEDE ESTÁ INTEIRA E SEM FURO, E É ELA QUE MUDA A CONVERSA COM A HOSTGATOR.** A 29.5 diz, desde 05/10/2026, que o que falta ao chamado é *"um horário em que o arquivo foi reescrito sem que ninguém do nosso lado o tocasse, e o nome do bloco que sobrou"*. Nesta janela não há **um** horário: há **sete**, e a fábrica estava **parada** em todos. Medido no git e no ar, não suposto:
+
+- **nenhum commit nosso tocou `ilhas/rodametria/` entre 18/12 19h34Z (`aaaf4a3`) e 21/12 10h16Z (`855593a`)** — a rajada inteira (19/12 10:33 → 20/12 09:35) cai dentro desse vão. *(Contado no clone desta sessão, que é **raso** — `.git/shallow` existe e o clone tem 51 commits; a janela de três dias está inteira dentro dele, então a contagem não depende da fronteira, e isso vai dito pela régua da 1.1.)*
+- **nenhum desembarque aconteceu:** a revisão era **237** antes da rajada (`2026-12-18 16:40`, a última linha de revisão do log) e é **237** agora, batendo com o `manifest.json`. Nenhuma requisição de escrita nossa, nenhum Sync aplicando item.
+- **o bloco que sobrou tem nome, nas cinco linhas:** `[NFD EPC]` — o cache de página do hospedeiro —, e o que some é o `[WordPress]`, sempre os mesmos `1057 -> 1580` bytes.
+
+**A ILHA ESTÁ SÃ AGORA, dito para ninguém ler isto como "a ilha está no chão":** `tem_bloco_wordpress: true`, `cura_liberada_em_s: 0`, **12 de 12** URLs do sitemap servido em **200** (contadas por `<loc>`, nunca herdadas), as **três portas da 29.2** em 200, caminho virgem em **404**, `conferir-no-ar.py` **APROVADO**, bancada **91 portões / 0 falha**, `validar-banco.py` **APROVADO**, `/status` **237** = manifest **237** com 9 itens declarados e 9 `ok` (20.4/20.10). **A rajada parou às 09h35Z de 20/12 e a porta está de pé há ~28 h.** A cura fez o trabalho dela nas oito reposições; **o que não está resolvido é a causa, e ela não é nossa.**
+
+**O QUE ISTO PEDE, E NÃO É PEDIDO NOVO (34.5): são os MESMOS gestos 2 e 3 deste despacho, com um argumento novo.** O argumento de 23/11 era *"a ilha cai a cada dois dias e só não fica caída porque a fábrica escreveu uma cura"*. O de hoje é mais forte e mais curto: **a ilha caiu sete vezes em três dias com a fábrica parada, e duas dessas quedas nenhum log registrou.** Nada aqui abre despacho novo, e nada aqui é código de ilha: pela **29.4**, bloco reposto e correto com a causa a reescrever o arquivo é **hospedeiro**, e o próximo passo é o **chamado**.
+
+**E O ACHADO QUE NÃO É DA PORTA, É DE QUEM OLHA — E É A SEGUNDA VEZ, COM A MESMA CAUSA DA PRIMEIRA.** O acréscimo de 23/11 registra que o episódio de 21/11 *"ficou dois dias invisível"* porque a ilha não recebia ronda, e termina: **"O contador fez o trabalho dele; o que faltou foi alguém lê-lo."** Aconteceu de novo, e pior: a ronda de **18/12** rodou, **leu o contador** e escreveu `episodios_vistos: 3` — e os sete episódios seguintes, de 19 e 20/12, não foram lidos por ninguém até hoje, **três dias depois**. A passada da Fundação das **10h16Z de hoje** leu o log *"linha por linha"* e contou certo os 9 itens pela 20.4/20.10 — **e as cinco linhas de cura estavam no topo da mesma leitura, acima das que ela contou.** Isto é a família que este contrato mais paga, agora virada contra o instrumento certo: **o log respondeu, e a resposta não era sobre o que se perguntou.** Item para a **Sentinela**, não para o Raphael: ler `porta.quedas` é obrigação da ronda pela 12.2 e o número tem de ir ao `PAINEL.md` **com a data da leitura ao lado**, nunca como "nenhuma queda nova".
+
+---
+
 ---
 
 ### prioridade NORMAL — A RÉGUA DA 20.4 DE TODA ILHA COM A CURA DA PORTA CONTA A LINHA DA CURA COMO ITEM DE DESEMBARQUE, E REPROVA A ILHA SÃ — medido no ar na rodametria em 12/11/2026, quando a cura disparou de verdade pela primeira vez — **REESCRITO PELA 18.3 EM 20/11/2026: A ROBOMETRIA SAIU ANTES DE PAGAR O DEFEITO, SOBRA A CLUBEDOMOSAICO**

@@ -504,7 +504,9 @@ ultima_execucao: 2026-12-21T10:28Z   # NADA CONSTRUIVEL E A ILHA SA — A PRIMEI
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-21T13:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao e zero trabalho antes.
+executando_desde: 2026-12-21T13:31Z   # RENOVADA pela 1.1 (o bloco passou de 40 minutos): a reserva desta execucao
+                         # e de 2026-12-21T13:16Z (commit 129898a), PRIMEIRA acao e zero trabalho antes.
+                         # Renovar e uma linha, e e o que faz a proxima execucao nao precisar do git para saber.
                          # Ilha em FOCO pela 1.2 (`foco.md` nomeia a rodametria), achada com `executando_desde: null`
                          # — e com null a 1.1 diz que nao ha bloco da Fundacao vivo, entao nao houve reserva vencida
                          # para o git desempatar. Conferido antes: zero branch `claude/*` a frente do main e zero PR
