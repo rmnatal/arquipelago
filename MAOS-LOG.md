@@ -15092,3 +15092,93 @@ nenhuma conta criada, `ARQUIPELAGO.md` não lido para decidir coisa alguma. Nenh
 terceiro entrou — o texto da instrução não trazia nenhum. Fora este `MAOS-LOG.md`, que é a exceção
 obrigatória do passo 6, nenhum outro arquivo foi tocado. O log vai em commit seguinte ao do trabalho,
 porque o trabalho já estava no `main` quando esta seção foi escrita.
+
+---
+
+## Disparo de 21/12/2026 05h42 (08h42 UTC) — PENTE FINO, DISPARO 2 DE 2: o relatório
+
+**Instrução:** criar na raiz `AUDITORIA-PENTE-FINO-2026-12-21.md` com o conteúdo exato entre as marcas,
+sem alterar mais nenhum arquivo neste disparo (as 16 correções foram no disparo 1). Commit:
+`pente fino: auditoria de coerencia do contrato`.
+
+**Assunto:** do Arquipélago — auditoria de coerência do contrato, da Bússola e dos documentos de ilha.
+Passou na trava da primeira pergunta.
+
+### git status --porcelain
+
+Antes do commit:
+
+```
+?? AUDITORIA-PENTE-FINO-2026-12-21.md
+```
+
+Depois do push, árvore limpa (saída vazia):
+
+```
+```
+
+### git diff --stat
+
+```
+ AUDITORIA-PENTE-FINO-2026-12-21.md | 338 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 338 insertions(+)
+```
+
+### O commit que foi ao main
+
+```
+6b7ecb6c81b10c6ab3cad82ae465f6f5adfb6048 pente fino: auditoria de coerencia do contrato
+```
+
+Conferido com `git fetch origin main && git log -1 origin/main`: `origin/main` aponta para `6b7ecb6`.
+Arquivo alterado: um só, `AUDITORIA-PENTE-FINO-2026-12-21.md`, criado.
+
+### Contagem, conferida relendo o arquivo DEPOIS de gravar
+
+```
+AUDITORIA-PENTE-FINO-2026-12-21.md .......... 338 linhas, 30.733 bytes
+sha256 ...................................... 7b6a19f9e6e4e14327b5e75551fa6bab0dfa6b2360a12fd22c36176d1ec35834
+títulos de nível 2 (^## ) ................... 8
+títulos de nível 3 (^### ) .................. 10  (1 GRAVE + 6 MÉDIO + 3 BAIXO)
+linhas de tabela (^| ) ...................... 21  (cabeçalho, separador e 19 herdados)
+primeira linha .............................. # AUDITORIA PENTE FINO — 2026-12-21
+última linha ................................ (27.2 e §3).
+```
+
+### O push foi recusado uma vez, e não pelo motivo que o relatório descreve
+
+O primeiro `git push origin HEAD:main` foi recusado com `! [rejected] HEAD -> main (fetch first)` —
+não foi 403 de repositório não autorizado. A causa é conhecida e benigna: o **disparo 1 deste mesmo
+pente fino** entrou no `main` como `50307ab` às 08h41 UTC, um minuto antes, por outra sessão
+(`session_012cPdny7RH92rSDU5TMjPCc`), com as 16 erratas em 9 arquivos. Mensagem completa da recusa:
+
+```
+To https://github.com/rmnatal/arquipelago
+ ! [rejected]        HEAD -> main (fetch first)
+error: failed to push some refs to 'https://github.com/rmnatal/arquipelago'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+`git fetch origin main && git rebase origin/main` (1/1, sem conflito) e o segundo push passou:
+`50307ab..6b7ecb6  HEAD -> main`. Nenhum force push. Nenhum PR aberto — não foi preciso.
+
+**Registro factual, sem conserto:** o corpo do relatório afirma que *"este relatório foi entregue pelas
+mãos (…) o `git push origin HEAD:main` foi recusado pelo proxy de git com 403"*. Nesta sessão **não houve
+403**: a escrita funcionou e o commit está no `main`. O texto foi gravado byte a byte como veio na
+instrução, sem correção, porque corrigir o que achei estranho não é trabalho das mãos. Fica aqui a
+medição, para quem for reler.
+
+### Nada além do pedido
+
+Um arquivo criado, o nomeado pela instrução, e mais nada: nenhuma ilha reservada, nenhum
+`executando_desde` escrito, nenhum cabeçalho de estado tocado, nenhum bloco de fila executado, Sync não
+acionado, nada publicado, `publicar: true` não marcado, site não verificado, nenhuma conta criada,
+`ARQUIPELAGO.md` não lido para decidir coisa alguma. Nenhum contato pessoal de terceiro entrou — o texto
+da instrução cita a existência do e-mail da artesã e do token do Sync como medição, sem transcrever
+valor nenhum, e nada foi acrescentado. Fora este `MAOS-LOG.md`, que é a exceção obrigatória do passo 6,
+nenhum outro arquivo foi tocado. O log vai em commit seguinte ao do trabalho, porque o trabalho já
+estava no `main` quando esta seção foi escrita.
