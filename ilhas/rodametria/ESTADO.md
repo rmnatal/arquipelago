@@ -615,7 +615,14 @@ ultima_execucao: 2026-12-22T13:25Z   # TRAVADA POR GESTO HUMANO (34.2) PELA QUAR
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-22T13:25Z. A
+executando_desde: 2026-12-22T16:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
+                         # acao da passada e zero trabalho antes. Hora do `date -u` na mesma
+                         # linha de comando que a grava, nunca digitada. A cauda do fecho
+                         # anterior NAO fica pendurada sob esta linha: ela vai inteira para a
+                         # cadeia da 28.4 abaixo, que e o defeito que a nota de 13h25Z deste
+                         # mesmo campo registra ter cometido na reserva de b1f48a2.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho da execucao de 13h16Z (passo 7 da secao 1), as 2026-12-22T13:25Z. A
                          # reserva era de 2026-12-22T13:16Z (commit b1f48a2), PRIMEIRA acao da
                          # passada e zero trabalho antes; NAO foi renovada, porque o bloco NAO
                          # passou de 40 minutos — a 34.2 faz cinco itens e nada alem. Hora do
