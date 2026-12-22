@@ -605,7 +605,7 @@ ultima_execucao: 2026-12-22T10:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA TERC
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-22T10:24Z. A
+executando_desde: 2026-12-22T13:16Z   # reserva da execucao das 2026-12-22T13:16Z (passo 5 da secao 1 / 1.2 item 2). A hora saiu do `date -u` na mesma linha de comando que a grava, nunca digitada.
                          # reserva era de 2026-12-22T10:16Z (commit 40bcaa1), PRIMEIRA acao da
                          # passada e zero trabalho antes; NAO foi renovada, porque o bloco NAO
                          # passou de 40 minutos — a 34.2 faz cinco itens e nada alem, e isso cabe
