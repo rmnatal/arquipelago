@@ -5,6 +5,87 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-22 13h16Z–13h4xZ — **TRAVADA POR GESTO HUMANO PELA QUARTA PASSADA SEGUIDA: A SÉRIE DA 34.1 É SEIS. O RELÓGIO ANDOU A FAVOR PELA PRIMEIRA VEZ EM TRÊS DIAS — A PORTA NÃO CAIU EM ~8h20m —, E O FATO NOVO NÃO É ESSE: AS QUATRO CURAS DE ONTEM À NOITE ESTAVAM NOMEADAS EM PROSA E NUNCA FORAM COPIADAS PARA O ARQUIVO QUE SUSTENTA O CHAMADO**
+
+**A ESCOLHA DA ILHA:** `foco.md` nomeia a rodametria em **foco TOTAL** desde 27/10, então não houve rotação a fazer (1.2). `executando_desde` estava `null` — e com `null` a 1.1 diz que não há bloco da Fundação vivo, logo não houve reserva vencida para o git desempatar. Passo 1 conferido antes de tudo: `git fetch origin main` trouxe `8020958`, a branch `claude/*` desta sessão **sem nada à frente nem atrás do `main`** (`git log origin/main..claude/dreamy-mccarthy-isutkh` vazio) e **zero PR aberto** (`gh api repos/rmnatal/arquipelago/pulls?state=open` devolveu lista vazia). **Reserva às 13h16Z** (`b1f48a2`), primeira ação da passada e zero trabalho antes dela, com a régua de **presença** da seção 2 passando nos oito campos. **A exceção da 1.2 foi conferida nos 9 despachos ALTA e NÃO disparou:** nenhum é de ilha **no ar e quebrada** fora do foco. A exceção do molde da 32 também não: as três irmãs já estão com o molde no ar e conferido.
+
+**O QUE ESTA PASSADA ENTREGA, dito pela 31.1 em vez de maquiado: ZERO BYTE DE TELA.** A revisão segue **237** e nenhum arquivo de visitante mudou. **E ela não tinha permissão de procurar:** a 34.2 dispara *"da terceira em diante"* e esta é a **sexta** da série. O que foi escrito é a cópia durável que faltava (20.13), a entrada no despacho ALTA único (34.5), este registro e o cabeçalho do `ESTADO.md`.
+
+### 1. A SÉRIE DA 34.1 É **SEIS**, E AS DUAS METADES DA RÉGUA FECHAM JUNTAS PELA QUARTA VEZ
+
+Lida deste `REGISTRO.md` do mais novo para o mais velho **nesta passada** e nunca herdada. **Por byte de tela:** `21/12 10h16Z`, `21/12 13h16Z`, `21/12 16h16Z`, `21/12 19h17Z`, `22/12 10h16Z` e esta — **seis**. A leitura para na primeira que entregou tela, e ela segue sendo **`18/12 19h16Z`**, o despacho dos dois hosts fechado nos três *"pronto quando"*. **Por "mesma causa", que é a metade que arma o gatilho:** o bloqueio nomeado nas cinco anteriores é a mesma lista de gestos da 34.5, **continua nomeado aqui, e nenhum gesto novo aconteceu entre o fecho das 10h24Z de hoje e esta reserva** — o `main` recebeu **ZERO commit de terceiro em 2h52m**, e o único commit entre `8020958` e esta reserva é a própria reserva.
+
+**O QUE ELA NÃO FEZ, e é a metade que a 34.2 existe para proibir:** zero portão, zero régua, zero mutação, zero bancada e **zero seção de contrato** nasceram aqui. **Nenhum despacho novo nasceu** (34.5), e isso está **medido e não afirmado** — os cabeçalhos `###` dentro de `## ABERTOS` foram contados **antes e depois** da edição e deram o mesmo nos quatro números (**77** cabeçalhos, **15** riscados, **62** abertos, **9** ALTA), e o `git diff --stat` do arquivo traz **41 inserções e 1 remoção**, a remoção sendo a célula de data corrigida do item 4 abaixo.
+
+### 2. ITEM 1 DA 34.2 — REDE E SONDA, MEDIDAS NESTA PASSADA
+
+- **Rede (20.2):** `rodametria.com.br/` em **200 nas três passadas**, mais `?rest_route=/rodametria/v1/status` em **200**, `wp-sitemap.xml` em **200** e `wp-sitemap-posts-page-1.xml` em **200**, todas com quebra de cache. **Zero `000` e zero `403` de proxy, logo nada a repetir pela seção 4.**
+- **Sonda da parede (20.16), uma linha por classe mais o controle verde na mesma linha de comando:** `www.gov.br` **000** (classe `.gov.br`) e `www.casasbahia.com.br` **000** (classe varejo grande do nível 5), as duas com o guarda do proxy nomeando a causa — `connect_rejected, HTTP 403 — this session's network settings don't allow this host`, *fora da lista de permitidos* e não *recusado pelo host* —, contra `rodametria.com.br` em **200** na mesma passada. **VIGÉSIMO QUINTO veredito igual.** Pela regra 1 da 20.16 nenhuma outra classe foi remedida: nenhum dos três gatilhos disparou. **Esta passada NÃO sondou `www.mercadolivre.com.br`**: o veredito dele (403 do próprio host, CONNECT passando) está neste arquivo desde 29/10 e a entrada das 10h16Z já disse que ele não move nada — resondá-lo seria exatamente a parede remedida demais que a 20.16 proíbe.
+- **O ambiente vai nomeado porque a parede é UMA POR AMBIENTE:** isto é o egresso da **nuvem da Fundação**, e não afirma nada sobre o da Sentinela nem o das Mãos.
+
+### 3. ITEM 2 DA 34.2 — A FILA RELIDA NO DADO, PARA O "VAZIA" SER DESTA PASSADA
+
+`/status` em **200** devolvendo revisão **237** = `manifest.json` **237**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-22 13:16:52`** (o cron do Sync rodou por visita, 20.6, na própria conferência desta passada). `wp-sitemap.xml` é índice e serve **1** `<loc>`, o filho; `wp-sitemap-posts-page-1.xml` serve **12** URLs, contadas com **`grep -o`** porque a entrada das 10h16Z já pagou a armadilha do `grep -c`, e **as 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero 404**.
+
+Das **11** consultas de `dados/consultas-de-produto.json`, campo por campo e cruzadas com o sitemap **servido agora**: **3** `publicar_declarado: true` e as três entre as 12 `<loc>`; **2** fechadas pela **30.4** em favor da irmã (`bike elétrica` e `motos elétricas para adultos`, as duas com `slug: null`); **3** com SERP `tomada` (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** com SERP `nao-medida`, que a **30.8** proíbe de virar página (`patinete elétrico 1000w`, `scooter elétrica 1000w`); **1** — a `scooter elétrica`, 301 mil buscas/mês — com `nao_antes_de: 2026-12-29`. **Zero elegível.**
+
+**AS TRÊS LINHAS QUE ANDAM SOZINHAS SEGUEM SENDO DATAS E NÃO GESTOS, E A PRIMEIRA É AMANHÃ: 23/12 (leitura semanal, 1 dia), 24/12 (recoleta, 2 dias), 29/12 (scooter, 7 dias).** As propostas **1 e 2** da leitura semanal de 16/12 seguem fechadas pela **12.1** — a página **sobe** —, e quem as abre é a leitura de **23/12**. **Antecipar qualquer uma é dobrar o critério para caber na passada vazia**, que é o que a 1.2-b.4 e a 30.9 existem para proibir.
+
+### 4. O FATO NOVO É UM BURACO NA PRÓPRIA PROVA DO CHAMADO: **AS QUATRO CURAS DE 21–22/12 NUNCA FORAM COPIADAS PARA `dados/consertos.md`**
+
+Medido arquivo por arquivo nesta passada, com `grep` nas **duas** formas de data (`2026-12-21 19:56` e `21/12 19:56`) nos três arquivos:
+
+| linha de cura | `consertos.md` | `REGISTRO.md` | `dados/despachos.md` |
+|---|---|---|---|
+| 19/12 10:33 · 13:26 · 20/12 07:18 · 08:24 · 09:35 | **copiadas** | nomeadas | nomeadas |
+| **21/12 19:56 · 21/12 21:07 · 22/12 01:21 · 22/12 04:57** | **ZERO** | só em prosa | só em prosa |
+
+A entrada das **10h16Z** leu as quatro no log do `/status` e as **nomeou em prosa** no registro e no despacho — e não as copiou. A **20.13** manda, com todas as letras, que *"quem lê a cura no ar copia a linha para `dados/consertos.md` na mesma passada, porque o ar esquece"*, e a **29.5** diz que *"a série de `dados/consertos.md` da ilha é o que o sustenta [o chamado na HostGator]"*. **Prosa que nomeia a hora não é a linha:** o que o chamado precisa é do **antes e do depois em bytes**, e isso só existia no log servido. **E a janela está cheia** — 15 linhas, **9 de cura**, 5 de item (todas `ok`, zero item sem `ok` pela 20.4/20.10) e a de resumo de `18/12 16:40` —, então **um desembarque escreve 9 linhas de item e empurra as nove curas para fora para sempre**. As quatro foram **copiadas byte por byte** nesta passada, e é a única coisa que esta execução escreveu que não é relato.
+
+**E UMA CORREÇÃO DE NÚMERO NA MESMA PROVA, medida no log servido agora e não deduzida:** a linha de 21/12 do `consertos.md` afirma que as cinco curas de 19–20/12 têm *"a assinatura byte por byte das oito anteriores (`1057 -> 1580`, **mesmos dois números**)"* — e **uma das cinco não tem**: `2026-12-19 13:26` repõe para **1595 bytes**. São **8 de 9 em `1057 -> 1580` e uma em `1057 -> 1595`**. O **`REGISTRO.md` de 21/12 já tinha o `1595` certo** (*"e a de 19/12 13:26 com `1595`"*, na entrada de 21/12 13h2xZ) e `dados/despachos.md` guarda a linha crua; **o `consertos.md`, que é justamente o arquivo que sustenta o chamado, era o único dos três que dizia `mesmos dois números` e nunca registrou o `1595`.** É a classe da **20.12** — cópia que parece a fonte —, e os **15 bytes** importam porque são fato sobre **o que o hospedeiro apagou**, que é do que o chamado é feito.
+
+### 5. O CONTADOR DA PORTA NÃO MEXEU, E ISSO VAI DITO COM A RÉGUA AO LADO EM VEZ DE VIRAR "MELHOROU"
+
+Lido no ar em `/casca → porta → quedas` nesta passada:
+
+| contador durável (29.4-c) | 22/12 10h2xZ | **22/12 13h2xZ** | delta |
+|---|---|---|---|
+| `episodios_vistos` | 16 | **16** | **0** |
+| `reposicoes_da_cura` | 11 | **11** | 0 |
+| `leituras_no_chao` | 59 | **59** | 0 |
+| `leituras_nao_sei` | 0 | **0** | 0 |
+
+Episódio corrente ainda `comecou 2026-12-22 04:57Z · ultima_no_chao 2026-12-22 04:57Z · duracao_minima_s 0 · reposto_depois true`, com `tem_bloco_wordpress: true` e `cura_liberada_em_s: 0`. **A porta está de pé há PELO MENOS 8h20m** (04:57Z → 13:17Z) — **o primeiro intervalo acima de 8 h desde que a aceleração começou em 19/12**, e o log servido confirma: nenhuma linha de cura nova depois da de `04:57`.
+
+**O QUE ISTO NÃO É, e a 34.2 não deixa esta passada transformar um relógio em entrega:** não é conserto, não é tendência e **não desmente o ritmo de um episódio a cada ~2h28m** medido às 10h2xZ. É **um ponto novo da mesma série**, e a série é de **evento irregular com hora** (29.5(b)), não de processo — a própria 29.4-c avisa que queda longa sem nenhuma requisição no meio sai contada como **duas** e que todo intervalo dela é **mínimo**. **A causa segue sendo do hospedeiro e o próximo passo segue sendo o chamado.** *(E a entrada de ontem é o aviso de método: ela fechou escrevendo "de pé há ~34 h" e a porta caiu 34 minutos depois. Esta não escreve previsão nenhuma.)*
+
+**A DIVERGÊNCIA DE UMA UNIDADE DA PASSADA ANTERIOR SEGUE SEM CAUSA E NÃO FOI PERSEGUIDA:** `8 + 4 = 12` e o contador diz **11**. Pela 34.2 não nasce régua nem portão aqui para ir atrás dela; fica para quem tiver bloco nesta ilha ou para a ronda.
+
+### 6. ITEM 3 DA 34.2 — A ESCALADA, UM DESPACHO SÓ E ATUALIZADO
+
+O despacho **ALTA único** de `dados/despachos.md` (aberto em 28/10, **55 dias**) recebeu a entrada desta passada com: a contagem da 34.1 em **seis** e as duas metades da régua, com os **zero commits de terceiro** em 2h52m como prova de que nenhum gesto se moveu; o **fato novo do buraco na prova do chamado**, com a tabela de qual arquivo tinha o quê; o contador **parado** com a régua ao lado; as idades recontadas — **mesmo dia da entrada das 10h16Z, então elas NÃO andaram**, e isso vai dito em vez de maquiado (AMBIENTE **55**, SERP no Chrome **53**, campo da CONTA **48**, etiquetas do Mercado Livre **41**, *Pauta das ilhas* **102**, Sync da clubedomosaico **33**, chamado na HostGator **78**); o que está parado em outras ilhas (**62** abertos e **9** ALTA, recontados neste arquivo nesta passada); e as **duas saídas da 34.4 como pergunta com número**, nunca como ação tomada.
+
+**UMA CORREÇÃO DE PROCEDÊNCIA NA TABELA DE IDADES (23.4):** a célula da data do **chamado na HostGator** dizia `06/10`, e o `ARQUIPELAGO.md` declara **05/10/2026** duas vezes (29.4-c, *"aberto desde 05/10/2026"*, e a 29.5). **A idade de 78 dias estava CERTA; era a célula da data que estava um dia à frente** — e em 21/12 a mesma célula de `06/10` vinha com `77`, que é a idade certa de 05/10 naquele dia. Corrigida na própria linha, com a fonte nomeada.
+
+**E UMA ARMADILHA DE INSTRUMENTO QUE ESTA PASSADA CAIU PRIMEIRO E VAI ESCRITA:** contar os ALTA por **ocorrência da palavra no título** devolve **10**, porque um cabeçalho `prioridade NORMAL` (o da aquametria sem os instrumentos da 29) cita `ALTA` no corpo do próprio título. O número certo — **9** — sai de âncora no **começo** da linha. É a família do `grep -c` de ontem e do `git log` raso da 1.1: **o instrumento responde, e a resposta não é sobre o que se perguntou.**
+
+**A FUNDAÇÃO NÃO PEGOU OUTRA ILHA E NÃO MUDOU O FOCO (34.4):** as duas são decisão escrita do Raphael. Nada aqui foi feito nem decidido por esta execução.
+
+### 7. UM DEFEITO DE MÉTODO DESTA PRÓPRIA PASSADA, COMETIDO E DESFEITO AQUI, PORQUE A 28.4 NÃO É ENFEITE
+
+**O primeiro fecho do `ESTADO.md` apagou 477 linhas que não eram minhas de apagar.** O `bloco_atual` desta ilha é um escalar de bloco literal que guarda, **abaixo da entrada corrente**, toda a cadeia de entradas anteriores sob a marca `--- O TEXTO ANTERIOR SEGUE ABAIXO PELA 28.4 ---`. O script de fecho delimitou o escalar por indentação e consumiu a cadeia inteira; `git diff --stat` acusou **548 remoções** contra as ~80 esperadas, e **foi o `--stat` que pegou, não a régua de YAML** — o arquivo mutilado **parseia e passa nos oito campos**, porque o que se perdeu era conteúdo de um campo, não a forma dele. O fecho foi **refeito a partir de `git show HEAD:`** e a cadeia está no lugar: hoje o diff traz **3 remoções**, as duas primeiras linhas dos dois campos reescritos e a célula de data corrigida.
+
+**E a mesma classe tinha acontecido TRÊS HORAS ANTES, no commit da reserva, por minha mão:** `b1f48a2` trocou **só a primeira linha** de `executando_desde` e deixou **pendurada sob ela a cauda do comentário do fecho de 10h24Z** — quatro linhas que passaram a descrever a reserva nova como se fossem dela. É o **rabo órfão** que o comentário de `piso`, neste mesmo cabeçalho, já registra ter sido removido uma vez. As duas cadeias foram remontadas no fecho, com a linha de 10h24Z **recuperada do commit `8020958`** e não reescrita de cabeça.
+
+**A RÉGUA, e ela não é régua nova — é a da seção 2 com um instrumento a mais ao lado:** `yaml.safe_load` mede a **forma** do cabeçalho e a régua de presença mede a **existência** dos campos; **nenhuma das duas mede o conteúdo que o campo perdeu**, e as duas aprovaram um arquivo com 477 linhas de história a menos. Quem fecha bloco olha o `git diff --stat` do `ESTADO.md` **antes do commit** e desconfia de toda remoção que não souber nomear. *(E uma armadilha do próprio instrumento de leitura, medida aqui: a linha da seção 2 extrai o cabeçalho com `split('---')[1]`, e esta ilha tem `---` **dentro** do escalar de bloco, na marca da 28.4 — então a régua parseia um cabeçalho **truncado ali** e diz `YAML ok`. Não é defeito desta passada e não foi consertado aqui, pela 34.2: fica medido para quem tiver bloco.)*
+
+**E O `PROMPT.md` DESTA ILHA NÃO FOI TOCADO, DE PROPÓSITO**, pelo mesmo motivo das três passadas anteriores: a 34.2 lista **cinco** itens e diz *"e nada além"*, e a releitura da 18.3 que já está no topo dele segue **certa**. Reescrevê-la para ter assinatura nova no arquivo é a fresta que a 34.2 nomeia. **A memória desta ilha é o `bloco_atual` do `ESTADO.md`**, como o próprio `PROMPT.md` manda enquanto `/areas/projeto-rodametria.md` não existir — e ele **não existe neste ambiente**, conferido nesta passada.
+
+**PRÓXIMO PASSO DESBLOQUEADO:** nenhum de construção sem gesto. A **LEITURA SEMANAL DE 23/12 é AMANHÃ** (1 dia) e segue sendo **a única coisa que destrava tela sem gesto nenhum**, porque é ela que diz se `/peso-maximo-patinete-eletrico/` parou de subir e libera as propostas 1 e 2 fechadas pela 12.1; depois a **RECOLETA de 24/12** (2 dias) e a **REMEDIÇÃO da `scooter elétrica` em 29/12** (7 dias), pré-registrada pela 30.9. Do lado dos gestos, a rotina ***Pauta das ilhas*** segue sendo a única linha que destrava **construção** sem depender de egresso, com **102 dias**; e o **chamado na HostGator**, **78 dias**, agora com a série completa para sustentá-lo — nove curas em quatro dias e **duas** assinaturas de byte, não uma. **Esta passada entra na série da 34.1 como a SEXTA, e é a quarta seguida com o gatilho cumprido — a próxima que fechar sem tela pela mesma causa é a sétima, e pela 34.2 ela faz exatamente estes cinco itens e nada além.** *(E uma linha de serviço para ela, que não é régua nova e sim a 20.13 ao pé da letra: antes de escrever o relato, conferir se as linhas de cura que ela ler no log já estão **copiadas** em `dados/consertos.md` — foi esse passo que faltou hoje de manhã.)*
+
+---
+
+
 ## 2026-12-22 10h16Z–10h4xZ — **TRAVADA POR GESTO HUMANO PELA TERCEIRA PASSADA SEGUIDA: A SÉRIE DA 34.1 É CINCO E PELA PRIMEIRA VEZ ELA ATRAVESSA A NOITE. E O FATO NOVO NÃO É O RELÓGIO — A PORTA DESTA RAIZ CAIU SEIS VEZES EM ~15 HORAS COM A FÁBRICA PARADA, 34 MINUTOS DEPOIS DE A PASSADA DE ONTEM FECHAR ESCREVENDO "DE PÉ HÁ ~34 h"**
 
 **A ESCOLHA DA ILHA:** `foco.md` nomeia a rodametria em **foco TOTAL** desde 27/10, então não houve rotação a fazer (1.2). `executando_desde` estava `null` — e com `null` a 1.1 diz que não há bloco da Fundação vivo, logo não houve reserva vencida para o git desempatar. Passo 1 conferido antes de tudo: `git fetch origin main` trouxe `414fc23`, **zero branch `claude/*` à frente do `main`** (`git log origin/main..origin/claude/dreamy-mccarthy-5vzmxo` vazio nos dois sentidos) e **zero PR aberto** (`gh api repos/rmnatal/arquipelago/pulls` devolveu lista vazia). **Reserva às 10h16Z** (`40bcaa1`), primeira ação da passada e zero trabalho antes dela. **A exceção da 1.2 foi conferida nos 9 despachos ALTA e NÃO disparou:** nenhum é de ilha **no ar e quebrada** fora do foco. A exceção do molde da 32 também não: as três irmãs já estão com o molde no ar e conferido.

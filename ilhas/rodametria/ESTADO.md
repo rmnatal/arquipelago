@@ -403,7 +403,17 @@ urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 19h2
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-18T15:18Z   # RONDA DIARIA TECNICA de 18/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-16T20:05Z, da LEITURA SEMANAL de 16/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL, e ela foi a ilha desta ronda pela REGRA DE DIVIDA da secao 12: as quatro ilhas no ar empatavam em ultima_ronda 2026-12-16T20:05Z, e o desempate e o que foi PUBLICADO desde a ronda anterior — a rodametria recebeu DUAS execucoes da Fundacao hoje (10h55Z e 13h52Z, revisoes 233 e 236) e as outras tres nao receberam byte nenhum. A ILHA ESTA SA: 12 de 12 URLs em 200, tres portoes de ar com 2.743 afirmacoes e 0 falha, bancada com 90 portoes e 0 falha, pixel da 32.5 APROVADO 12 de 12, console em condicao de visitante com ZERO mensagem no Chrome do Raphael, as tres ferramentas apertadas de verdade com 12 numeros certos na mao, VOZ sem frase Proibida nas 12, zero pagina orfa, piso da 25.2 em 3 de 3 consultas e 87 de 87 anuncios, 119 encurtadores servidos e os 119 conhecidos do banco, e nenhuma queda de porta nova em 25 dias. ZERO CONSERTOS, decima sexta ronda seguida: nenhum dos tres achados e da lista 19.1. OS TRES ACHADOS, todos no despacho: 1 ALTA, TRES VEREDITOS DE TESTE DE VIDA DESAPARECERAM DO BANCO NA RECOLETA DE 17/12 (39 -> 36, contado em tres commits, os tres nomeados, zero ganho) — e a conta de cobertura mede a fila e nunca a perda; 2, A JANELA DO TESTE DE VIDA FECHOU NA PRIMEIRA LEITURA DE HOJE, zero veredito contra 22 de 22 em 11/12, com quatro fichas em verify/traffic/error e corpo de 266 caracteres — leitura sem preco e `sem veredito` e nunca `morto`, e a parede NAO foi contornada; 3, o preco-na-ficha-<data>.json que o item 4 de 11/12 pediu segue sem nascer, e a causa e o achado 2, dita em vez de maquiada. Cobertura de vida gravada: 36 de 86. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-22T10:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA TERCEIRA PASSADA SEGUIDA:
+ultima_execucao: 2026-12-22T13:25Z   # TRAVADA POR GESTO HUMANO (34.2) PELA QUARTA PASSADA SEGUIDA:
+                         # A SERIE DA 34.1 E SEIS. O relogio andou a favor pela primeira vez em
+                         # tres dias (a porta nao caiu em ~8h20m) e o FATO NOVO nao e esse: as
+                         # quatro curas de 21-22/12 estavam nomeadas em prosa e NUNCA foram
+                         # copiadas para dados/consertos.md, que e o arquivo que sustenta o
+                         # chamado (20.13 + 29.5). Copiadas byte por byte nesta passada.
+                         # Os cinco itens da 34.2 feitos e nada alem. Gravada mesmo com o bloco
+                         # travado, pela secao 2. Hora do `date -u` na mesma linha de comando
+                         # que a grava, nunca digitada.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-22T10:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA TERCEIRA PASSADA SEGUIDA:
                          # A SERIE DA 34.1 E CINCO, E PELA PRIMEIRA VEZ ELA ATRAVESSA A NOITE.
                          # Os cinco itens da 34.2 feitos e nada alem. Hora do `date -u` na mesma
                          # linha de comando que a grava, nunca digitada.
@@ -605,7 +615,21 @@ ultima_execucao: 2026-12-22T10:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA TERC
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-22T13:16Z   # reserva da execucao das 2026-12-22T13:16Z (passo 5 da secao 1 / 1.2 item 2). A hora saiu do `date -u` na mesma linha de comando que a grava, nunca digitada.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-22T13:25Z. A
+                         # reserva era de 2026-12-22T13:16Z (commit b1f48a2), PRIMEIRA acao da
+                         # passada e zero trabalho antes; NAO foi renovada, porque o bloco NAO
+                         # passou de 40 minutos — a 34.2 faz cinco itens e nada alem. Hora do
+                         # `date -u` na mesma linha de comando que a grava, nunca digitada.
+                         # NOTA DE METODO DESTA PASSADA, porque o defeito foi meu e vai dito: o
+                         # commit da reserva (b1f48a2) trocou SO A PRIMEIRA LINHA deste campo e
+                         # deixou a cauda do fecho anterior pendurada sob ela — o mesmo rabo
+                         # orfao que o comentario de `piso` ja registra ter sido removido uma
+                         # vez. A cadeia da 28.4 foi remontada aqui no fecho, com a linha de
+                         # 10h24Z recuperada do commit 8020958 e nao reescrita de cabeca.
+                         # O texto da reserva segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-22T13:16Z   # reserva desta execucao (passo 5 da secao 1 / 1.2 item 2), hora do `date -u` na mesma linha de comando que a grava
+                         # O texto anterior a ela segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho da execucao de 10h16Z (passo 7 da secao 1), as 2026-12-22T10:24Z. A
                          # reserva era de 2026-12-22T10:16Z (commit 40bcaa1), PRIMEIRA acao da
                          # passada e zero trabalho antes; NAO foi renovada, porque o bloco NAO
                          # passou de 40 minutos — a 34.2 faz cinco itens e nada alem, e isso cabe
@@ -925,6 +949,88 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  TRAVADA POR GESTO HUMANO PELA QUARTA PASSADA SEGUIDA — A SERIE DA 34.1 E SEIS.
+  Revisao segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
+  (a) AS DUAS METADES DA REGUA DA 34.1 FECHAM JUNTAS PELA QUARTA VEZ. Por byte de
+  tela: 21/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 22/12 10h16Z e esta — seis; a leitura
+  para em 18/12 19h16Z, a primeira que entregou tela. Por `mesma causa`: os gestos
+  nomeados nas cinco anteriores seguem nomeados aqui e NENHUM gesto novo aconteceu
+  entre o fecho das 10h24Z de hoje e a reserva — o main recebeu ZERO commit de
+  terceiro em 2h52m, e o unico commit entre 8020958 e a reserva e a propria reserva.
+  (b) O QUE ELA FEZ, os cinco itens da 34.2 e nada alem. Item 1: rede do dominio da
+  propria ilha em 200 nas tres passadas, mais /status, wp-sitemap.xml e o sitemap
+  filho em 200, com quebra de cache, zero 000 e zero 403 de proxy; sonda da parede
+  com uma linha por classe — www.gov.br 000 e www.casasbahia.com.br 000, a causa
+  nomeada pelo guarda do proxy (`fora da lista de permitidos`, nao `recusado pelo
+  host`) — e o controle verde na mesma linha de comando: 25o veredito igual, medido
+  no egresso da NUVEM DA FUNDACAO, que e o ambiente que a 20.16 manda nomear. O
+  Mercado Livre NAO foi resondado: o veredito dele esta no repositorio desde 29/10 e
+  resonda-lo e a parede remedida demais que a 20.16 proibe. Item 2: fila relida no
+  dado — wp-sitemap.xml e indice com 1 loc, o filho serve 12, contadas com grep -o,
+  as 12 de 12 medidas uma a uma em 200; 11 consultas conferidas campo por campo
+  (3 publicadas e servidas, 2 fechadas pela 30.4, 3 com SERP tomada, 2 com SERP
+  nao-medida que a 30.8 proibe, 1 com nao_antes_de 29/12) = ZERO ELEGIVEL. Itens 3,
+  4 e 5: a entrada no despacho ALTA unico, este fecho e o sinal ao Raphael.
+  (c) O FATO NOVO E UM BURACO NA PROPRIA PROVA DO CHAMADO, E NAO O RELOGIO: AS
+  QUATRO CURAS DE 21-22/12 NUNCA FORAM COPIADAS PARA dados/consertos.md. Medido
+  arquivo por arquivo com grep nas DUAS formas de data: as linhas de 21/12 19:56,
+  21/12 21:07, 22/12 01:21 e 22/12 04:57 aparecem EM PROSA no REGISTRO.md e no
+  dados/despachos.md, pela entrada das 10h16Z, e ZERO vezes no consertos.md. A 20.13
+  manda copiar a linha na mesma passada porque o ar esquece, e a 29.5 diz que a
+  serie do consertos.md e o que sustenta o chamado: prosa que nomeia a hora NAO e a
+  linha, porque o que o chamado precisa e do antes e do depois em BYTES. A janela
+  esta cheia (15 linhas: 9 de cura, 5 de item todas ok, 1 de resumo) e um desembarque
+  escreve 9 linhas de item e empurra as nove curas para fora para sempre. AS QUATRO
+  FORAM COPIADAS BYTE POR BYTE NESTA PASSADA, e e a unica coisa que esta execucao
+  escreveu que nao e relato. E UMA CORRECAO DE NUMERO NA MESMA PROVA: a linha de
+  21/12 do consertos.md diz que as cinco curas de 19-20/12 tem `mesmos dois numeros`
+  (1057 -> 1580) e UMA DAS CINCO NAO TEM — a de 19/12 13:26 repoe para 1595 bytes.
+  Sao 8 de 9 em 1580 e uma em 1595; o REGISTRO.md de 21/12 ja tinha o 1595 certo e o
+  despachos.md guarda a linha crua, e o consertos.md era o unico dos tres que dizia
+  `mesmos dois numeros`. Classe da 20.12: copia que parece a fonte.
+  (d) O CONTADOR DA PORTA NAO MEXEU, E ISSO VAI DITO COM A REGUA AO LADO EM VEZ DE
+  VIRAR `MELHOROU`: episodios_vistos 16, reposicoes_da_cura 11, leituras_no_chao 59,
+  leituras_nao_sei 0 — byte por byte o das 10h2xZ. Episodio corrente ainda comecou
+  2026-12-22 04:57Z, reposto_depois true, e o log nao tem cura nova depois dela. A
+  PORTA ESTA DE PE HA PELO MENOS 8h20m (04:57Z -> 13:17Z), o primeiro intervalo
+  acima de 8 h desde que a aceleracao comecou em 19/12. NAO e conserto, NAO e
+  tendencia e NAO desmente o ritmo de um episodio a cada ~2h28m medido de manha: e
+  um ponto novo da mesma serie, que e de evento irregular com hora (29.5-b) e nao de
+  processo. Esta passada NAO escreve previsao nenhuma — a de ontem fechou dizendo
+  `de pe ha ~34 h` e a porta caiu 34 minutos depois.
+  (e) A DIVERGENCIA DE UMA UNIDADE SEGUE SEM CAUSA E NAO FOI PERSEGUIDA: 8+4=12 e o
+  contador diz 11. Pela 34.2 nao nasce regua nem portao aqui para ir atras dela.
+  (f) DUAS CORRECOES DE PROCEDENCIA, as duas medidas e nao supostas. A celula da data
+  do chamado na HostGator dizia 06/10 e o ARQUIPELAGO.md declara 05/10/2026 duas
+  vezes (29.4-c e 29.5): a IDADE de 78 dias estava CERTA e era a data que estava um
+  dia a frente. E uma armadilha de instrumento em que esta passada caiu primeiro:
+  contar os ALTA por ocorrencia da palavra no titulo devolve 10, porque um cabecalho
+  `prioridade NORMAL` cita ALTA no corpo do proprio titulo — o numero certo, 9, sai
+  de ancora no comeco da linha. Familia do grep -c de ontem.
+  (g) O QUE ELA NAO FEZ, e e a metade que a 34.2 proibe: zero portao, zero regua,
+  zero mutacao, zero bancada e ZERO SECAO DE CONTRATO nasceram aqui; nenhum despacho
+  novo nasceu (34.5) — medido e nao afirmado: 77 cabecalhos, 15 riscados, 62 abertos
+  e 9 ALTA antes e depois da edicao, e git diff --stat com 41 insercoes e 1 remocao,
+  a remocao sendo a celula de data corrigida. O PROMPT.md nao foi tocado de
+  proposito: a releitura da 18.3 que ja esta no topo dele segue certa, e reescreve-la
+  para ter assinatura nova e a fresta que a 34.2 nomeia. /areas/projeto-rodametria.md
+  NAO existe neste ambiente, conferido nesta passada. A Fundacao NAO pegou outra ilha
+  e NAO mudou o foco (34.4).
+  PROXIMO PASSO DESBLOQUEADO: nenhum de construcao sem gesto. A LEITURA SEMANAL DE
+  23/12 e AMANHA (1 dia) e segue sendo a UNICA coisa que destrava tela sem gesto
+  nenhum, porque diz se /peso-maximo-patinete-eletrico/ parou de subir e libera as
+  propostas 1 e 2 fechadas pela 12.1; depois a RECOLETA de 24/12 (2 dias) e a
+  REMEDICAO da `scooter eletrica` em 29/12 (7 dias), pre-registrada pela 30.9. Do
+  lado dos gestos, a rotina PAUTA DAS ILHAS segue sendo a unica que destrava
+  CONSTRUCAO sem egresso, com 102 dias; e o CHAMADO NA HOSTGATOR, 78 dias, agora com
+  a serie COMPLETA para sustenta-lo — nove curas em quatro dias e DUAS assinaturas de
+  byte, nao uma. Esta passada e a SEXTA da serie da 34.1 e a quarta seguida com o
+  gatilho cumprido — a proxima que fechar sem tela pela mesma causa e a setima, e faz
+  estes cinco itens e nada alem. E uma linha de servico para ela, que nao e regua
+  nova e sim a 20.13 ao pe da letra: antes de escrever o relato, conferir se as
+  linhas de cura que ela ler no log ja estao COPIADAS em dados/consertos.md — foi
+  esse passo que faltou hoje de manha.
+  --- O TEXTO ANTERIOR SEGUE ABAIXO PELA 28.4 ---
   TRAVADA POR GESTO HUMANO PELA TERCEIRA PASSADA SEGUIDA — A SERIE DA 34.1 E CINCO,
   E PELA PRIMEIRA VEZ ELA ATRAVESSA A NOITE: as quatro de 21/12 mais esta. Revisao
   segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
