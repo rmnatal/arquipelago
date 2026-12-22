@@ -3,7 +3,34 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 16h16Z DE 22/12, e este
+urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 19h16Z DE 22/12, e este
+                         # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta passada,
+                         # por ocorrencia de <loc> com `grep -o` e nunca por linha, e as 12 de 12 medidas
+                         # uma a uma com quebra de cache: 12 em 200, zero 404. A revisao segue 237 =
+                         # manifest 237, versao_sync 1.1.5, `ultimo` de 2026-12-22 19:17:13 (o cron rodou na
+                         # propria visita, 20.6).
+                         # E A CAUSA VAI AO LADO DA CONTA PELA 34.3: e TRAVA POR GESTO HUMANO pela SEXTA
+                         # passada seguida, com a serie da 34.1 em OITO. A fila foi RELIDA NO DADO e esta
+                         # VAZIA pela oitava vez: das 11 consultas, 3 publicaveis e no ar, 2 fechadas pela
+                         # 30.4, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8 proibe virar pagina, e 1
+                         # (scooter eletrica, 301 mil buscas/mes) com nao_antes_de 2026-12-29.
+                         # EM OUTRAS TRES HORAS NAO SE MOVEU NADA, medido em quatro fontes: zero commit de
+                         # terceiro no main em 2h52m; MAOS-LOG.md parado em 21/12; as sete idades identicas
+                         # as de 13h16Z e 16h16Z; e o contador da porta em 16/11/59 pela QUARTA leitura
+                         # seguida, episodio ainda de 04:57Z — a porta de pe ha >=14h20m, o intervalo mais
+                         # longo desde 19/12 e o terceiro ponto seguido a alonga-lo. Isso NAO e conserto nem
+                         # tendencia: e um ponto da mesma serie de evento irregular (29.5(b)). Nenhuma
+                         # previsao e escrita aqui.
+                         # O FATO NOVO DESTA PASSADA NAO ESTA NA ILHA: esta na CONTA que a escalada publica.
+                         # O "9 de prioridade ALTA" NAO inclui os 2 itens ALTA da aquametria citados no
+                         # mesmo paragrafo — sao DOIS registros de despacho e nao um (dados/despachos.md e
+                         # o PROMPT.md de cada irma, pela 19.2). Consertado no proprio despacho (34.2 item
+                         # 3). Nenhuma regua, portao ou secao nasceu nesta passada.
+                         # A JANELA DO LOG SEGUE CORTANDO O GRUPO DA REVISAO 237: o fecho declara 9
+                         # aplicado(s) e so 5 linhas de item cabem na vista, as 5 dizendo `ok`. Pela 20.10 a
+                         # conta fica ABERTA e vai DITA, em vez de virar veredito.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 16h16Z DE 22/12, e este
                          # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta
                          # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha, e as
                          # 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero 404.
@@ -427,7 +454,22 @@ urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 16h1
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-18T15:18Z   # RONDA DIARIA TECNICA de 18/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-16T20:05Z, da LEITURA SEMANAL de 16/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL, e ela foi a ilha desta ronda pela REGRA DE DIVIDA da secao 12: as quatro ilhas no ar empatavam em ultima_ronda 2026-12-16T20:05Z, e o desempate e o que foi PUBLICADO desde a ronda anterior — a rodametria recebeu DUAS execucoes da Fundacao hoje (10h55Z e 13h52Z, revisoes 233 e 236) e as outras tres nao receberam byte nenhum. A ILHA ESTA SA: 12 de 12 URLs em 200, tres portoes de ar com 2.743 afirmacoes e 0 falha, bancada com 90 portoes e 0 falha, pixel da 32.5 APROVADO 12 de 12, console em condicao de visitante com ZERO mensagem no Chrome do Raphael, as tres ferramentas apertadas de verdade com 12 numeros certos na mao, VOZ sem frase Proibida nas 12, zero pagina orfa, piso da 25.2 em 3 de 3 consultas e 87 de 87 anuncios, 119 encurtadores servidos e os 119 conhecidos do banco, e nenhuma queda de porta nova em 25 dias. ZERO CONSERTOS, decima sexta ronda seguida: nenhum dos tres achados e da lista 19.1. OS TRES ACHADOS, todos no despacho: 1 ALTA, TRES VEREDITOS DE TESTE DE VIDA DESAPARECERAM DO BANCO NA RECOLETA DE 17/12 (39 -> 36, contado em tres commits, os tres nomeados, zero ganho) — e a conta de cobertura mede a fila e nunca a perda; 2, A JANELA DO TESTE DE VIDA FECHOU NA PRIMEIRA LEITURA DE HOJE, zero veredito contra 22 de 22 em 11/12, com quatro fichas em verify/traffic/error e corpo de 266 caracteres — leitura sem preco e `sem veredito` e nunca `morto`, e a parede NAO foi contornada; 3, o preco-na-ficha-<data>.json que o item 4 de 11/12 pediu segue sem nascer, e a causa e o achado 2, dita em vez de maquiada. Cobertura de vida gravada: 36 de 86. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-22T16:23Z   # TRAVADA POR GESTO HUMANO (34.2) PELA QUINTA PASSADA SEGUIDA:
+ultima_execucao: 2026-12-22T19:28Z   # TRAVADA POR GESTO HUMANO (34.2) PELA SEXTA PASSADA SEGUIDA:
+                         # A SERIE DA 34.1 E OITO. Outras tres horas sem um gesto, um commit de terceiro,
+                         # uma linha de MAOS-LOG.md nem um numero do contador da porta. Os cinco itens da
+                         # 34.2 feitos e nada alem; zero portao, regua, mutacao, bancada, secao de contrato
+                         # e despacho novo. O FATO NOVO E UM DEFEITO NA CONTA DA PROPRIA ESCALADA, e ele
+                         # nao e detalhe: o "9 de prioridade ALTA" que as duas atualizacoes anteriores
+                         # publicaram NAO inclui os 2 itens ALTA da aquametria que elas citam no mesmo
+                         # paragrafo — sao DOIS registros de despacho e nao um. Os 9 estao em
+                         # dados/despachos.md (ancora ^### dentro de ## ABERTOS, zero sobre a aquametria);
+                         # os 2 da aquametria moram em ilhas/aquametria/PROMPT.md, no DESPACHO DA SENTINELA
+                         # de 21/12, que e onde a 19.2 manda a ronda escrever o que e da Fundacao. Logo o
+                         # backlog que o foco segura e MAIOR que 9 ALTA, e e esse numero que poe preco na
+                         # saida (b) da 34.4 — numero sem procedencia que a 23.4 ja proibe. Consertado no
+                         # proprio despacho (item 3 da 34.2); nenhuma regua nasceu daqui.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-22T16:23Z   # TRAVADA POR GESTO HUMANO (34.2) PELA QUINTA PASSADA SEGUIDA:
                          # A SERIE DA 34.1 E SETE. Em tres horas nao se moveu um gesto, um commit
                          # de terceiro, uma linha de MAOS-LOG.md nem um numero do contador da
                          # porta — e o que esta passada tem de novo para dizer e que NAO HA NADA
@@ -461,85 +503,85 @@ ultima_execucao: 2026-12-22T16:23Z   # TRAVADA POR GESTO HUMANO (34.2) PELA QUIN
                          # grava, nunca digitada.
                          # O texto anterior segue abaixo pela 28.4:
                          # ultima_execucao: 2026-12-21T16:22Z   # TRAVADA POR GESTO HUMANO (34.2): A SERIE DA 34.1 FECHOU EM TRES
-                     # E O GATILHO DISPAROU. As tres sao todas de hoje — 10h16Z, 13h16Z e esta — e a
-                     # segunda metade da regua fecha junto: os gestos nomeados nas duas anteriores
-                     # seguem nomeados aqui e NENHUM gesto novo aconteceu entre 13h32Z e a reserva.
-                     # Pela 34.2 esta passada NAO procurou trabalho dentro da ilha: rede e sonda (item
-                     # 1), fila relida no dado (item 2), o despacho ALTA unico atualizado (item 3),
-                     # este fecho (item 4) e o sinal ao Raphael (item 5). ZERO portao, regua, mutacao,
-                     # bancada ou secao de contrato nasceu aqui, e nenhum despacho novo (34.5).
-                     # O FATO NOVO NAO E DAQUI: a RONDA VOLTOU as 15h0xZ, depois de 67 h, e o numero
-                     # da porta TRIPLICOU DE ESCOPO — 12 quedas em TRES raizes entre 19 e 21/12 (duas
-                     # com o .htaccess esvaziado para 0 bytes, a mais nova em 21/12 00:25), contra as
-                     # 7 de uma raiz so que esta ilha media as 13h16Z. O chamado na HostGator tem 77
-                     # dias e deixou de ser sobre uma raiz. E a aquametria e a UNICA raiz viva sem a
-                     # cura da porta da 29.4 e sem o contador da 29.4-c: a primeira irma que nao se
-                     # levanta sozinha, e por isso o primeiro dos tres custos do foco no despacho.
-                     # O texto anterior segue abaixo pela 28.4:
-                     # ultima_execucao: 2026-12-21T13:32Z   # A FILA ESTAVA VAZIA E O ACHADO NAO ESTAVA NA FILA: ESTAVA NO LOG.
-                     # Segunda passada seguida sem byte de tela pela mesma causa (a primeira foi a de
-                     # hoje as 10h16Z), entao a serie da 34.1 e DOIS e a 34.2 NAO dispara — ela pede da
-                     # terceira em diante. Por isso esta passada PROCUROU trabalho em vez de escalar, e
-                     # achou: a porta caiu 7 vezes em ~70 h com zero commit nosso e zero desembarque na
-                     # janela (revisao 237 antes e depois), e o repositorio nao tinha uma linha disso.
-                     # O QUE FOI MEDIDO: rede em 200 nas tres passadas da 20.2; /status 237 = manifest
-                     # 237 com 9 itens e 9 `ok` (20.4/20.10); 12 de 12 URLs do sitemap servido em 200;
-                     # as tres portas da 29.2 em 200 e caminho virgem em 404; `conferir-no-ar.py`
-                     # APROVADO; `bancada.py` 91 portoes e 0 falha; `validar-banco.py` APROVADO;
-                     # cadencia de recoleta APROVADA (colheita de 17/12, 4 dias de 7, cai em 24/12);
-                     # sonda do gov.br em 000 nos 2 enderecos com controle verde (21o veredito igual) e
-                     # a porta do WebFetch REMEDIDA 46 dias depois pela 20.3/33: `getaddrinfo
-                     # ENOTFOUND`, mesmo veredito de 05/11 — as tres portas daquela parede estao
-                     # fechadas. `coletar-oferta.py` em seco: nada a gravar.
-                     # O QUE FOI ESCRITO: a copia das cinco curas em dados/consertos.md (20.13), o
-                     # acrescimo no despacho ALTA da porta (34.5: nenhum despacho novo) e a releitura
-                     # no topo do PROMPT.md. O PAINEL.md NAO foi corrigido de proposito: a 23.1 diz que
-                     # quem escreve o painel e a ronda, e ninguem mais — virou item para a Sentinela.
+                         # E O GATILHO DISPAROU. As tres sao todas de hoje — 10h16Z, 13h16Z e esta — e a
+                         # segunda metade da regua fecha junto: os gestos nomeados nas duas anteriores
+                         # seguem nomeados aqui e NENHUM gesto novo aconteceu entre 13h32Z e a reserva.
+                         # Pela 34.2 esta passada NAO procurou trabalho dentro da ilha: rede e sonda (item
+                         # 1), fila relida no dado (item 2), o despacho ALTA unico atualizado (item 3),
+                         # este fecho (item 4) e o sinal ao Raphael (item 5). ZERO portao, regua, mutacao,
+                         # bancada ou secao de contrato nasceu aqui, e nenhum despacho novo (34.5).
+                         # O FATO NOVO NAO E DAQUI: a RONDA VOLTOU as 15h0xZ, depois de 67 h, e o numero
+                         # da porta TRIPLICOU DE ESCOPO — 12 quedas em TRES raizes entre 19 e 21/12 (duas
+                         # com o .htaccess esvaziado para 0 bytes, a mais nova em 21/12 00:25), contra as
+                         # 7 de uma raiz so que esta ilha media as 13h16Z. O chamado na HostGator tem 77
+                         # dias e deixou de ser sobre uma raiz. E a aquametria e a UNICA raiz viva sem a
+                         # cura da porta da 29.4 e sem o contador da 29.4-c: a primeira irma que nao se
+                         # levanta sozinha, e por isso o primeiro dos tres custos do foco no despacho.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-21T13:32Z   # A FILA ESTAVA VAZIA E O ACHADO NAO ESTAVA NA FILA: ESTAVA NO LOG.
+                         # Segunda passada seguida sem byte de tela pela mesma causa (a primeira foi a de
+                         # hoje as 10h16Z), entao a serie da 34.1 e DOIS e a 34.2 NAO dispara — ela pede da
+                         # terceira em diante. Por isso esta passada PROCUROU trabalho em vez de escalar, e
+                         # achou: a porta caiu 7 vezes em ~70 h com zero commit nosso e zero desembarque na
+                         # janela (revisao 237 antes e depois), e o repositorio nao tinha uma linha disso.
+                         # O QUE FOI MEDIDO: rede em 200 nas tres passadas da 20.2; /status 237 = manifest
+                         # 237 com 9 itens e 9 `ok` (20.4/20.10); 12 de 12 URLs do sitemap servido em 200;
+                         # as tres portas da 29.2 em 200 e caminho virgem em 404; `conferir-no-ar.py`
+                         # APROVADO; `bancada.py` 91 portoes e 0 falha; `validar-banco.py` APROVADO;
+                         # cadencia de recoleta APROVADA (colheita de 17/12, 4 dias de 7, cai em 24/12);
+                         # sonda do gov.br em 000 nos 2 enderecos com controle verde (21o veredito igual) e
+                         # a porta do WebFetch REMEDIDA 46 dias depois pela 20.3/33: `getaddrinfo
+                         # ENOTFOUND`, mesmo veredito de 05/11 — as tres portas daquela parede estao
+                         # fechadas. `coletar-oferta.py` em seco: nada a gravar.
+                         # O QUE FOI ESCRITO: a copia das cinco curas em dados/consertos.md (20.13), o
+                         # acrescimo no despacho ALTA da porta (34.5: nenhum despacho novo) e a releitura
+                         # no topo do PROMPT.md. O PAINEL.md NAO foi corrigido de proposito: a 23.1 diz que
+                         # quem escreve o painel e a ronda, e ninguem mais — virou item para a Sentinela.
                          # O texto anterior segue abaixo pela 28.4:
                          # ultima_execucao: 2026-12-21T10:28Z   # NADA CONSTRUIVEL E A ILHA SA — A PRIMEIRA PASSADA TRAVADA POR GESTO
-                     # desde que 17/12 e 18/12 entregaram tela em QUATRO execucoes. A serie da 34.1 se le
-                     # em dois numeros e os dois vao ditos: por BYTE DE TELA e TRES (18/12 19h16Z, 18/12
-                     # 16h16Z e esta); por MESMA CAUSA, que e a metade que arma o gatilho, e UM — as duas
-                     # de 18/12 nomeiam despacho aberto no proprio cabecalho, e causa diferente nao entra
-                     # na mesma serie. LOGO A 34.2 NAO DISPARA (ela pede da terceira em diante na mesma
-                     # causa): o despacho ALTA unico foi atualizado pela 34.5, nao pela escalada.
-                     # O QUE FOI MEDIDO: rede em 200 nas tres passadas da 20.2; /status 237 = manifest 237;
-                     # `conferir-no-ar.py` APROVADO 1.232 afirmacoes e 0 falha; `bancada.py` 91 portoes e 0
-                     # falha; cadencia de recoleta APROVADA (colheita de 17/12, 4 dias de 7); sonda do
-                     # `*.gov.br` no 21o veredito igual, 403 de politica em 2 de 2 com controle verde.
-                     # O FATO NOVO: o `www` ESFRIOU SOZINHO, de 13 de 15 caminhos em 200 (18/12) para 1 de
-                     # 15 hoje, sem gesto no meio — a duplicata e sombra de visita (`max-age=7200`) e nao
-                     # estrutura, o que FORTALECE a saida (b) daquela noite e mantem fechado o pedido de
-                     # gesto que a 34.5 proibiu abrir.
-                     # O texto do fecho anterior segue abaixo pela 28.4:
-                     # ultima_execucao: 2026-12-18T19:34Z   # O DESPACHO NORMAL DOS DOIS HOSTS FECHADO NOS TRES "PRONTO QUANDO", E A
-                     # MEDICAO ACHOU A CLASSE MAIOR DO QUE ELA SE DESCREVIA: nao e "so a raiz", sao as
-                     # 12 de 12 URLs do sitemap servindo 200 no `www`, e o cache AQUECE POR VISITA —
-                     # `/sobre/` respondeu 301 no `www` as 19h18:30Z e 200 as 19h21:5xZ, com o
-                     # `Last-Modified` do arquivo no segundo exato do GET que este portao fez no apex.
-                     # A camada tem nome lido no HTML servido (Endurance Page Cache) e quem manda o
-                     # `www` para o apex e o PHP: o arquivo de cache casa por CAMINHO e e servido
-                     # antes dele. ZERO BYTE DE TELA, e a causa vai ao lado pela 34.3: era despacho
-                     # aberto desta ilha, e pela 18.5 verificacao vem antes de construcao — nao e
-                     # trava humana. Revisao segue 237 (`ferramentas/` nao e item do manifest).
-                     # `conferir-no-ar.py` 1.232 afirmacoes e 0 falha, com o bloco `1-bis` novo;
-                     # `--autoteste` 185 e 0; bancada 91 portoes e 0 falha.
-                     # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
-                     # O comentario anterior, do fecho das 16h47Z, segue abaixo pela 28.4:
-                     # ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECHADO INTEIRO (18.2), E A MEDICAO
-                     # DESMENTIU A CAUSA QUE ELE SUPUNHA: o veredito de teste de vida nao era reescrito
-                     # na recoleta — ele ia embora COM O ANUNCIO que a chave deixou de devolver. O que
-                     # se consertou foi o SILENCIO da perda. SEM BYTE DE TELA NOVO, e a causa vai ao lado
-                     # pela 34.3: despacho ALTA fura a fila por desenho (18.5), nao e trava humana nem
-                     # fila vazia. Revisao 236 -> 237, aplicada as 16:40:42Z, log lido linha por linha:
-                     # 9 linhas de item e 9 `ok`, logo ZERO item sem `ok` (20.4/20.10); `/status` 237 =
-                     # manifest 237; `conferir-no-ar.py` APROVADO depois da revisao.
-                     # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
-                     # O comentario anterior, do fecho das 13h52Z, segue abaixo pela 28.4:
-                     # ultima_execucao: 2026-12-18T13:52Z   # SEXTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de RECEITA: todo link de compra
-                     # que uma FERRAMENTA desta ilha serve passou a carregar o `sub_id_2` DELA (secao 7).
-                     # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
-                     # O texto anterior, do fecho das 10h55Z de 18/12, segue pela 28.4: QUINTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de
+                         # desde que 17/12 e 18/12 entregaram tela em QUATRO execucoes. A serie da 34.1 se le
+                         # em dois numeros e os dois vao ditos: por BYTE DE TELA e TRES (18/12 19h16Z, 18/12
+                         # 16h16Z e esta); por MESMA CAUSA, que e a metade que arma o gatilho, e UM — as duas
+                         # de 18/12 nomeiam despacho aberto no proprio cabecalho, e causa diferente nao entra
+                         # na mesma serie. LOGO A 34.2 NAO DISPARA (ela pede da terceira em diante na mesma
+                         # causa): o despacho ALTA unico foi atualizado pela 34.5, nao pela escalada.
+                         # O QUE FOI MEDIDO: rede em 200 nas tres passadas da 20.2; /status 237 = manifest 237;
+                         # `conferir-no-ar.py` APROVADO 1.232 afirmacoes e 0 falha; `bancada.py` 91 portoes e 0
+                         # falha; cadencia de recoleta APROVADA (colheita de 17/12, 4 dias de 7); sonda do
+                         # `*.gov.br` no 21o veredito igual, 403 de politica em 2 de 2 com controle verde.
+                         # O FATO NOVO: o `www` ESFRIOU SOZINHO, de 13 de 15 caminhos em 200 (18/12) para 1 de
+                         # 15 hoje, sem gesto no meio — a duplicata e sombra de visita (`max-age=7200`) e nao
+                         # estrutura, o que FORTALECE a saida (b) daquela noite e mantem fechado o pedido de
+                         # gesto que a 34.5 proibiu abrir.
+                         # O texto do fecho anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-18T19:34Z   # O DESPACHO NORMAL DOS DOIS HOSTS FECHADO NOS TRES "PRONTO QUANDO", E A
+                         # MEDICAO ACHOU A CLASSE MAIOR DO QUE ELA SE DESCREVIA: nao e "so a raiz", sao as
+                         # 12 de 12 URLs do sitemap servindo 200 no `www`, e o cache AQUECE POR VISITA —
+                         # `/sobre/` respondeu 301 no `www` as 19h18:30Z e 200 as 19h21:5xZ, com o
+                         # `Last-Modified` do arquivo no segundo exato do GET que este portao fez no apex.
+                         # A camada tem nome lido no HTML servido (Endurance Page Cache) e quem manda o
+                         # `www` para o apex e o PHP: o arquivo de cache casa por CAMINHO e e servido
+                         # antes dele. ZERO BYTE DE TELA, e a causa vai ao lado pela 34.3: era despacho
+                         # aberto desta ilha, e pela 18.5 verificacao vem antes de construcao — nao e
+                         # trava humana. Revisao segue 237 (`ferramentas/` nao e item do manifest).
+                         # `conferir-no-ar.py` 1.232 afirmacoes e 0 falha, com o bloco `1-bis` novo;
+                         # `--autoteste` 185 e 0; bancada 91 portoes e 0 falha.
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                         # O comentario anterior, do fecho das 16h47Z, segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-18T16:47Z   # O DESPACHO **ALTA** DA RONDA DE HOJE FECHADO INTEIRO (18.2), E A MEDICAO
+                         # DESMENTIU A CAUSA QUE ELE SUPUNHA: o veredito de teste de vida nao era reescrito
+                         # na recoleta — ele ia embora COM O ANUNCIO que a chave deixou de devolver. O que
+                         # se consertou foi o SILENCIO da perda. SEM BYTE DE TELA NOVO, e a causa vai ao lado
+                         # pela 34.3: despacho ALTA fura a fila por desenho (18.5), nao e trava humana nem
+                         # fila vazia. Revisao 236 -> 237, aplicada as 16:40:42Z, log lido linha por linha:
+                         # 9 linhas de item e 9 `ok`, logo ZERO item sem `ok` (20.4/20.10); `/status` 237 =
+                         # manifest 237; `conferir-no-ar.py` APROVADO depois da revisao.
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                         # O comentario anterior, do fecho das 13h52Z, segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-18T13:52Z   # SEXTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de RECEITA: todo link de compra
+                         # que uma FERRAMENTA desta ilha serve passou a carregar o `sub_id_2` DELA (secao 7).
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                         # O texto anterior, do fecho das 10h55Z de 18/12, segue pela 28.4: QUINTA EXECUCAO SEGUIDA COM BYTE DE TELA, e esta e de
                          # SINAL: a data do CODIGO de uma pagina deixou de sair do
                          # ARQUIVO inteiro do snippet e passa a sair da FATIA que
                          # desenha aquela pagina. CINCO paginas voltaram a publicar
@@ -652,7 +694,14 @@ ultima_execucao: 2026-12-22T16:23Z   # TRAVADA POR GESTO HUMANO (34.2) PELA QUIN
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-22T19:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-22T19:28Z.
+                         # A reserva era de 2026-12-22T19:16Z (commit 66d382e), PRIMEIRA acao da passada e
+                         # zero trabalho antes; NAO foi renovada, porque o bloco NAO passou de 40 minutos
+                         # — a 34.2 faz cinco itens e nada alem. A cadeia da 28.4 foi mantida inteira no
+                         # proprio commit da reserva, e nenhuma cauda ficou pendurada sob a linha.
+                         # Hora do `date -u` na mesma linha de comando que a grava, nunca digitada.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-22T19:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
                          # acao da passada e zero trabalho antes. Hora do `date -u` na mesma linha
                          # de comando que a grava, nunca digitada. A cauda do fecho anterior NAO
                          # fica pendurada sob esta linha: vai inteira para a cadeia da 28.4 abaixo,
@@ -863,7 +912,19 @@ executando_desde: 2026-12-22T19:16Z   # RESERVA desta execucao (passo 5 da secao
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-22   # 20.2, RECONFERIDA AS 10h1xZ DESTA PASSADA e NAO herdada deste
+rede: aberta em 2026-12-22   # 20.2, RECONFERIDA AS 19h1xZ DESTA PASSADA e NAO herdada deste
+                         # campo: rodametria.com.br/ em 200 nas DUAS tentativas, mais /status, os dois
+                         # sitemaps e /casca em 200 — cinco enderecos, todos com quebra de cache e na mesma
+                         # linha de comando. ZERO 000 e ZERO 403 de proxy no dominio da ilha, logo nada a
+                         # repetir pela secao 4. SONDA DA PAREDE (20.16), uma linha por classe mais o
+                         # controle verde: www.gov.br 000 e www.casasbahia.com.br 000, as duas com o proxy
+                         # nomeando `connect_rejected, HTTP 403` — fora da lista de permitidos e NAO
+                         # recusado pelo host — contra rodametria.com.br 200. VIGESIMO SETIMO veredito
+                         # igual; nenhuma outra classe foi remedida, porque nenhum dos tres gatilhos
+                         # da 20.16 disparou. Ambiente nomeado: nuvem da FUNDACAO (a parede e uma por
+                         # ambiente), egresso pelo proxy do agente.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # rede: aberta em 2026-12-22   # 20.2, RECONFERIDA AS 10h1xZ DESTA PASSADA e NAO herdada deste
                          # campo: rodametria.com.br/ em 200 nas TRES passadas, mais /status e o
                          # sitemap em 200, as tres com quebra de cache e na mesma linha de comando.
                          # ZERO 000 e ZERO 403 de proxy, logo nada a repetir pela secao 4.
@@ -879,190 +940,247 @@ rede: aberta em 2026-12-22   # 20.2, RECONFERIDA AS 10h1xZ DESTA PASSADA e NAO h
                          # outra classe foi remedida, porque nao houve gatilho.
                          # O comentario anterior segue abaixo pela 28.4:
                          # rede: aberta em 2026-12-21   # 20.2, RECONFERIDA AS 10h1xZ DAQUELA PASSADA e NAO herdada deste campo:
-                             # TRES passadas com quebra de cache, `rodametria.com.br` em 200 nas tres, mais
-                             # `/status` em 200 e `wp-sitemap.xml` em 200 na mesma linha de comando. Zero `000`
-                             # e zero `403` de proxy, logo NADA a repetir pela secao 4. A sonda da 20.16 rodou
-                             # junto e deu o controle verde contra os dois enderecos `*.gov.br` em 403.
-                             # O comentario anterior segue abaixo pela 28.4:
-                             # rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 19h1xZ DA PASSADA DAS 19h16Z DE 18/12 e NAO
-                             # herdada deste campo: TRES passadas, `rodametria.com.br` em 200 nas
-                             # tres, com `aquametria.com.br` e `robometria.com.br` em 200 nas MESMAS
-                             # tres — seis controles verdes, zero `000` e zero `403` de proxy.
-                             # O `www` seguiu em 200 nas tres, e nesta passada isso DEIXOU DE SER
-                             # ACHADO SOLTO: virou afirmacao do portao de ar (bloco `1-bis`, 29.2/www),
-                             # com a causa medida e o despacho fechado. A varredura de rede nao e mais
-                             # o unico instrumento que olha o host alternativo.
-                             # O comentario anterior, da passada das 16h16Z, segue abaixo pela 28.4:
-                             # 20.2, RECONFERIDA AS 16h1xZ DA PASSADA DAS 16h16Z DE 18/12 e NAO
-                             # herdada deste campo: TRES passadas no apex e TRES no www,
-                             # `rodametria.com.br` em 200 nas tres, zero `000` e zero `403`
-                             # de proxy — nada a repetir pela secao 4.
-                             # E O ACHADO DESTA LEITURA NAO E DE REDE, E DE SUPERFICIE DE URL:
-                             # `www.rodametria.com.br/` voltou **200** nas tres, onde a passada
-                             # das 13h16Z do mesmo dia media **301** nas tres. Os dois hosts
-                             # servem o MESMO arquivo (Content-Length 128244 e Last-Modified
-                             # 15:18:44Z nos dois) com a CANONICA das duas apontando para o apex,
-                             # e so a RAIZ: www…/veiculos/patinete-eletrico/ e www…/wp-sitemap.xml
-                             # seguem em 301, e http:// em 301 nos dois. Assinatura de cache
-                             # estatico casado por CAMINHO e nao por HOST, alcancado antes da regra
-                             # que redireciona — logo sem conserto de casca, porque PHP nao roda
-                             # para arquivo que o Apache serve. Aberto como NORMAL em
-                             # dados/despachos.md.
-                             # O comentario anterior, da passada das 19h17Z de 16/12, segue abaixo
-                             # pela 28.4:
-                             # rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 19h17Z DESTA PASSADA e NAO
-                             # herdada deste campo: TRES passadas com quebra de
-                             # cache (19:17:32Z, 19:17:40Z, 19:17:46Z),
-                             # rodametria.com.br em 200 nas tres e www. em 301 nas
-                             # tres, zero `000` e zero `403` de proxy — nada a
-                             # repetir pela secao 4. SONDA DA 20.16 na mesma linha
-                             # de comando, uma linha por classe mais o controle
-                             # verde: www.gov.br 000 e www.casasbahia.com.br 000,
-                             # as duas com `connect_rejected, HTTP 403` do guarda
-                             # do proxy, que e FORA DA LISTA DE PERMITIDOS e nao
-                             # recusa do host — DECIMO SEXTO veredito igual.
-                             # A CLASSE REABERTA EM 07/12 foi sondada pela segunda
-                             # vez hoje, nono dia aberta, agora com TRES ancoras:
-                             # a origem declarada em fontes/fontes.json devolveu
-                             # 19.052 bytes e sha256 48a110c7..., batendo com o
-                             # manifesto E com o arquivo guardado em fontes/.
-                             # ===== o que estava escrito aqui as 16h17Z =====
-                             # rede: aberta em 2026-12-16   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
-                             # deste campo: TRES passadas, rodametria.com.br em 200
-                             # nas tres e www.rodametria.com.br em 301 -> 200 -> 200,
-                             # zero `000` e zero `403` de proxy — nada a repetir pela
-                             # secao 4. SONDA DA 20.16 na mesma linha de comando, uma
-                             # linha por classe mais o controle verde: www.gov.br 000,
-                             # www.casasbahia.com.br 000 (as duas com
-                             # `connect_rejected, HTTP 403` do guarda do proxy, que e
-                             # FORA DA LISTA DE PERMITIDOS e nao recusa do host) —
-                             # DECIMO TERCEIRO veredito igual; a classe reaberta em
-                             # 07/12 com 200 nas DUAS linhas (fonts.gstatic.com com
-                             # 21.564 bytes de woff2 e cf.shopee.com.br respondendo),
-                             # QUARTA remedicao seguida e SEGUNDO dia seguido com byte
-                             # — SEGUE ABERTA; e o controle rodametria.com.br em 200
-                             # com 128.246 bytes. Ambiente nomeado porque a parede e
-                             # UMA POR AMBIENTE (20.16): egresso da nuvem da FUNDACAO.
-                             # O comentario anterior: 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
-                             # deste campo: TRES passadas com `?v=<agora>`,
-                             # rodametria.com.br em 200 nas tres e
-                             # www.rodametria.com.br em 301 nas tres, zero `000`
-                             # e zero `403` de proxy — nada a repetir pela secao 4.
-                             # SONDA DA 20.16 na mesma linha de comando, uma linha
-                             # por classe mais o controle verde: www.gov.br 000,
-                             # www.casasbahia.com.br 000, rodametria.com.br 200 —
-                             # NONO veredito igual, com o guarda do proxy nomeando
-                             # a causa (`connect_rejected, HTTP 403`). Ambiente:
-                             # egresso da nuvem da FUNDACAO (a parede e UMA POR
-                             # AMBIENTE). As outras linhas da classe NAO foram
-                             # abertas, pela regra 2 da 20.16.
-                             # O comentario anterior, de 14/12:
-                             # deste campo: TRES passadas com `?v=<agora>` as
-                             # 13:16:53Z, 13:16:58Z e 13:17:02Z, rodametria.com.br
-                             # em 200 nas tres. Zero 000 e zero 403 de proxy, logo
-                             # nao houve o que repetir pela secao 4. E a ilha esta
-                             # SA: `/status` 220 = manifest 220, versao_sync 1.1.5,
-                             # `ultimo` de 2026-12-14 13:16:56, e o
-                             # wp-sitemap-posts-page-1.xml servindo 12 URLs. Os 6
-                             # "aguardando desembarque" do fecho da revisao 220 sao
-                             # os seis `dados` com publicar: false — desenho.
-                             # A SONDA DA 20.16 RODOU NA MESMA LINHA DE COMANDO,
-                             # uma por classe mais o controle, no egresso da NUVEM
-                             # DA FUNDACAO (a parede e uma por ambiente):
-                             # www.gov.br 000 e www.casasbahia.com.br 000, os dois
-                             # com o guarda de egresso escrevendo a causa host por
-                             # host (`connect_rejected, HTTP 403 (this session's
-                             # network settings don't allow this host)`);
-                             # fonts.gstatic.com 404, que e o HOST atendendo e nao
-                             # a parede. MESMO VEREDITO de 09/12, 10/12, das QUATRO
-                             # passadas de 11/12 e da passada das 10h16Z de hoje,
-                             # logo pela 20.16 regra 2 as outras linhas dessas
-                             # classes NAO se reabrem. ESTA PASSADA NAO CHAMOU A
-                             # OPEN API DA SHOPEE e nao mediu catalogo: pela 34.2
-                             # ela nao procura trabalho dentro da ilha.
-                             # O comentario anterior, da passada das 10h16Z de 14/12:
-                             # rede: aberta em 2026-12-14   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
-                             # deste campo: TRES passadas com `?v=<agora>`,
-                             # rodametria.com.br em 200 nas tres. Zero 000 e zero
-                             # 403 de proxy, logo nao houve o que repetir pela
-                             # secao 4. E a ilha esta SA: `/status` 220 =
-                             # manifest 220, versao_sync 1.1.5, e o
-                             # wp-sitemap-posts-page-1.xml servindo 12 URLs.
-                             # A SONDA DA 20.16 RODOU NA MESMA LINHA DE COMANDO,
-                             # uma por classe mais o controle, no egresso da
-                             # NUVEM DA FUNDACAO (a parede e uma por ambiente):
-                             # www.gov.br 000 e www.casasbahia.com.br 000, os
-                             # dois com o guarda de egresso escrevendo a causa
-                             # host por host (`connect_rejected, HTTP 403 (this
-                             # session's network settings don't allow this
-                             # host)`); fonts.gstatic.com 404, que e o HOST
-                             # atendendo e nao a parede. MESMO VEREDITO de 09/12,
-                             # 10/12 e das QUATRO passadas de 11/12, logo pela
-                             # 20.16 regra 2 as outras linhas dessas classes NAO
-                             # se reabrem. ESTA PASSADA NAO CHAMOU A OPEN API DA
-                             # SHOPEE e nao mediu catalogo: pela 34.2 ela nao
-                             # procura trabalho dentro da ilha.
+                         # TRES passadas com quebra de cache, `rodametria.com.br` em 200 nas tres, mais
+                         # `/status` em 200 e `wp-sitemap.xml` em 200 na mesma linha de comando. Zero `000`
+                         # e zero `403` de proxy, logo NADA a repetir pela secao 4. A sonda da 20.16 rodou
+                         # junto e deu o controle verde contra os dois enderecos `*.gov.br` em 403.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 19h1xZ DA PASSADA DAS 19h16Z DE 18/12 e NAO
+                         # herdada deste campo: TRES passadas, `rodametria.com.br` em 200 nas
+                         # tres, com `aquametria.com.br` e `robometria.com.br` em 200 nas MESMAS
+                         # tres — seis controles verdes, zero `000` e zero `403` de proxy.
+                         # O `www` seguiu em 200 nas tres, e nesta passada isso DEIXOU DE SER
+                         # ACHADO SOLTO: virou afirmacao do portao de ar (bloco `1-bis`, 29.2/www),
+                         # com a causa medida e o despacho fechado. A varredura de rede nao e mais
+                         # o unico instrumento que olha o host alternativo.
+                         # O comentario anterior, da passada das 16h16Z, segue abaixo pela 28.4:
+                         # 20.2, RECONFERIDA AS 16h1xZ DA PASSADA DAS 16h16Z DE 18/12 e NAO
+                         # herdada deste campo: TRES passadas no apex e TRES no www,
+                         # `rodametria.com.br` em 200 nas tres, zero `000` e zero `403`
+                         # de proxy — nada a repetir pela secao 4.
+                         # E O ACHADO DESTA LEITURA NAO E DE REDE, E DE SUPERFICIE DE URL:
+                         # `www.rodametria.com.br/` voltou **200** nas tres, onde a passada
+                         # das 13h16Z do mesmo dia media **301** nas tres. Os dois hosts
+                         # servem o MESMO arquivo (Content-Length 128244 e Last-Modified
+                         # 15:18:44Z nos dois) com a CANONICA das duas apontando para o apex,
+                         # e so a RAIZ: www…/veiculos/patinete-eletrico/ e www…/wp-sitemap.xml
+                         # seguem em 301, e http:// em 301 nos dois. Assinatura de cache
+                         # estatico casado por CAMINHO e nao por HOST, alcancado antes da regra
+                         # que redireciona — logo sem conserto de casca, porque PHP nao roda
+                         # para arquivo que o Apache serve. Aberto como NORMAL em
+                         # dados/despachos.md.
+                         # O comentario anterior, da passada das 19h17Z de 16/12, segue abaixo
+                         # pela 28.4:
+                         # rede: aberta em 2026-12-16   # 20.2, RECONFERIDA AS 19h17Z DESTA PASSADA e NAO
+                         # herdada deste campo: TRES passadas com quebra de
+                         # cache (19:17:32Z, 19:17:40Z, 19:17:46Z),
+                         # rodametria.com.br em 200 nas tres e www. em 301 nas
+                         # tres, zero `000` e zero `403` de proxy — nada a
+                         # repetir pela secao 4. SONDA DA 20.16 na mesma linha
+                         # de comando, uma linha por classe mais o controle
+                         # verde: www.gov.br 000 e www.casasbahia.com.br 000,
+                         # as duas com `connect_rejected, HTTP 403` do guarda
+                         # do proxy, que e FORA DA LISTA DE PERMITIDOS e nao
+                         # recusa do host — DECIMO SEXTO veredito igual.
+                         # A CLASSE REABERTA EM 07/12 foi sondada pela segunda
+                         # vez hoje, nono dia aberta, agora com TRES ancoras:
+                         # a origem declarada em fontes/fontes.json devolveu
+                         # 19.052 bytes e sha256 48a110c7..., batendo com o
+                         # manifesto E com o arquivo guardado em fontes/.
+                         # ===== o que estava escrito aqui as 16h17Z =====
+                         # rede: aberta em 2026-12-16   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
+                         # deste campo: TRES passadas, rodametria.com.br em 200
+                         # nas tres e www.rodametria.com.br em 301 -> 200 -> 200,
+                         # zero `000` e zero `403` de proxy — nada a repetir pela
+                         # secao 4. SONDA DA 20.16 na mesma linha de comando, uma
+                         # linha por classe mais o controle verde: www.gov.br 000,
+                         # www.casasbahia.com.br 000 (as duas com
+                         # `connect_rejected, HTTP 403` do guarda do proxy, que e
+                         # FORA DA LISTA DE PERMITIDOS e nao recusa do host) —
+                         # DECIMO TERCEIRO veredito igual; a classe reaberta em
+                         # 07/12 com 200 nas DUAS linhas (fonts.gstatic.com com
+                         # 21.564 bytes de woff2 e cf.shopee.com.br respondendo),
+                         # QUARTA remedicao seguida e SEGUNDO dia seguido com byte
+                         # — SEGUE ABERTA; e o controle rodametria.com.br em 200
+                         # com 128.246 bytes. Ambiente nomeado porque a parede e
+                         # UMA POR AMBIENTE (20.16): egresso da nuvem da FUNDACAO.
+                         # O comentario anterior: 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
+                         # deste campo: TRES passadas com `?v=<agora>`,
+                         # rodametria.com.br em 200 nas tres e
+                         # www.rodametria.com.br em 301 nas tres, zero `000`
+                         # e zero `403` de proxy — nada a repetir pela secao 4.
+                         # SONDA DA 20.16 na mesma linha de comando, uma linha
+                         # por classe mais o controle verde: www.gov.br 000,
+                         # www.casasbahia.com.br 000, rodametria.com.br 200 —
+                         # NONO veredito igual, com o guarda do proxy nomeando
+                         # a causa (`connect_rejected, HTTP 403`). Ambiente:
+                         # egresso da nuvem da FUNDACAO (a parede e UMA POR
+                         # AMBIENTE). As outras linhas da classe NAO foram
+                         # abertas, pela regra 2 da 20.16.
+                         # O comentario anterior, de 14/12:
+                         # deste campo: TRES passadas com `?v=<agora>` as
+                         # 13:16:53Z, 13:16:58Z e 13:17:02Z, rodametria.com.br
+                         # em 200 nas tres. Zero 000 e zero 403 de proxy, logo
+                         # nao houve o que repetir pela secao 4. E a ilha esta
+                         # SA: `/status` 220 = manifest 220, versao_sync 1.1.5,
+                         # `ultimo` de 2026-12-14 13:16:56, e o
+                         # wp-sitemap-posts-page-1.xml servindo 12 URLs. Os 6
+                         # "aguardando desembarque" do fecho da revisao 220 sao
+                         # os seis `dados` com publicar: false — desenho.
+                         # A SONDA DA 20.16 RODOU NA MESMA LINHA DE COMANDO,
+                         # uma por classe mais o controle, no egresso da NUVEM
+                         # DA FUNDACAO (a parede e uma por ambiente):
+                         # www.gov.br 000 e www.casasbahia.com.br 000, os dois
+                         # com o guarda de egresso escrevendo a causa host por
+                         # host (`connect_rejected, HTTP 403 (this session's
+                         # network settings don't allow this host)`);
+                         # fonts.gstatic.com 404, que e o HOST atendendo e nao
+                         # a parede. MESMO VEREDITO de 09/12, 10/12, das QUATRO
+                         # passadas de 11/12 e da passada das 10h16Z de hoje,
+                         # logo pela 20.16 regra 2 as outras linhas dessas
+                         # classes NAO se reabrem. ESTA PASSADA NAO CHAMOU A
+                         # OPEN API DA SHOPEE e nao mediu catalogo: pela 34.2
+                         # ela nao procura trabalho dentro da ilha.
+                         # O comentario anterior, da passada das 10h16Z de 14/12:
+                         # rede: aberta em 2026-12-14   # 20.2, RECONFERIDA NESTA PASSADA e NAO herdada
+                         # deste campo: TRES passadas com `?v=<agora>`,
+                         # rodametria.com.br em 200 nas tres. Zero 000 e zero
+                         # 403 de proxy, logo nao houve o que repetir pela
+                         # secao 4. E a ilha esta SA: `/status` 220 =
+                         # manifest 220, versao_sync 1.1.5, e o
+                         # wp-sitemap-posts-page-1.xml servindo 12 URLs.
+                         # A SONDA DA 20.16 RODOU NA MESMA LINHA DE COMANDO,
+                         # uma por classe mais o controle, no egresso da
+                         # NUVEM DA FUNDACAO (a parede e uma por ambiente):
+                         # www.gov.br 000 e www.casasbahia.com.br 000, os
+                         # dois com o guarda de egresso escrevendo a causa
+                         # host por host (`connect_rejected, HTTP 403 (this
+                         # session's network settings don't allow this
+                         # host)`); fonts.gstatic.com 404, que e o HOST
+                         # atendendo e nao a parede. MESMO VEREDITO de 09/12,
+                         # 10/12 e das QUATRO passadas de 11/12, logo pela
+                         # 20.16 regra 2 as outras linhas dessas classes NAO
+                         # se reabrem. ESTA PASSADA NAO CHAMOU A OPEN API DA
+                         # SHOPEE e nao mediu catalogo: pela 34.2 ela nao
+                         # procura trabalho dentro da ilha.
 bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que falta (gov.br
                          # para a F1, as prefeituras para a camada municipal, as tres etiquetas do
                          # Mercado Livre, e agora o 4xx fora do cache de pagina) trava a FABRICA e
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  TRAVADA POR GESTO HUMANO PELA QUINTA PASSADA SEGUIDA — A SERIE DA 34.1 E SETE.
+  TRAVADA POR GESTO HUMANO PELA SEXTA PASSADA SEGUIDA — A SERIE DA 34.1 E OITO.
   Revisao segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
-  (a) AS DUAS METADES DA REGUA DA 34.1 FECHAM JUNTAS PELA QUINTA VEZ. Por byte de
-  tela: 21/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 22/12 10h16Z, 13h16Z e esta — sete; a
-  leitura para em 18/12 19h16Z, a primeira que entregou tela. Por `mesma causa`: os
-  gestos nomeados nas seis anteriores seguem nomeados aqui e NENHUM gesto novo
-  aconteceu entre o fecho das 13h25Z e a reserva — zero commit de terceiro no main
-  em 2h48m (o unico entre f30338b e a reserva e a propria reserva, 7ca528f) e o
-  MAOS-LOG.md parado na secao de 21/12, que e sobre bussola/cacados.md e sobre
-  nenhum destes gestos. Duas fontes independentes para a mesma afirmacao.
-  (b) O QUE ELA FEZ, os cinco itens da 34.2 e nada alem. Item 1: rede do dominio da
-  propria ilha em 200 nas duas tentativas, mais /status, wp-sitemap.xml, o sitemap
-  filho e /casca em 200, com quebra de cache, zero 000 e zero 403 de proxy; sonda da
-  parede com uma linha por classe — www.gov.br 000 e www.casasbahia.com.br 000, a
-  causa nomeada pelo guarda do proxy (`fora da lista de permitidos`, nao `recusado
-  pelo host`) — e o controle verde na mesma linha de comando: 26o veredito igual,
-  medido no egresso da NUVEM DA FUNDACAO, que e o ambiente que a 20.16 manda nomear.
-  Nenhuma outra classe foi remedida: nenhum dos tres gatilhos da regra 2 disparou.
-  Item 2: fila relida no dado — 12 <loc> contadas com grep -o, as 12 de 12 em 200, e
-  as 11 consultas campo por campo = ZERO elegivel pela setima vez. A cadencia de
-  recoleta foi medida (APROVADO, 15 afirmacoes, 0 falha, 3 avisos): 5 dias de 7,
-  vence em 24/12, e antecipa-la hoje seria gastar coleta. Item 3: o despacho ALTA
-  UNICO atualizado (nenhum novo, 34.5) — 77 cabecalhos, 15 riscados, 62 abertos e 9
-  ALTA, contados antes e depois com o mesmo resultado nos quatro. Item 4: este
-  cabecalho e o REGISTRO.md. Item 5: o sinal ao Raphael.
-  (c) O CONTADOR DA PORTA NAO MEXEU PELA TERCEIRA LEITURA SEGUIDA — 16 episodios, 11
-  reposicoes, 59 leituras no chao, episodio ainda de 04:57Z, tem_bloco_wordpress
-  true. A porta esta de pe ha PELO MENOS 11h19m, o intervalo mais longo desde que a
-  aceleracao comecou em 19/12, e o log confirma: nenhuma linha de cura depois de
-  04:57. Isso NAO e conserto, NAO e tendencia e NAO desmente as nove quedas em
-  quatro dias que o proprio log serve — e um ponto da mesma serie de evento
-  irregular com hora (29.5(b)). A entrada de 21/12 19h17Z e o aviso de metodo que
-  esta obedece: ela escreveu `de pe ha ~34 h` e a porta caiu 34 minutos depois.
-  Nenhuma previsao foi escrita. A causa segue do hospedeiro; o proximo passo segue
-  sendo o CHAMADO, de 78 dias e de TRES raizes.
-  (d) A RECONFERENCIA DA 19.4(c), e ela NAO e entrega: as 9 de 9 linhas de cura que a
-  janela do /status ainda serve estao em ilhas/rodametria/dados/consertos.md, com o
-  1595 da de 19/12 13:26 — a copia duravel de 13h16Z esta completa. A janela segue
-  CHEIA e CORTOU o grupo da revisao 237: o fecho declara 9 aplicado(s) e so 5 linhas
-  de item cabem na vista, as 5 dizendo `ok`. Pela 20.10 a conta fica ABERTA e vai
-  DITA. NOTA DE METODO, porque o defeito foi do meu instrumento: a primeira
-  conferencia foi contra dados/consertos.md NA RAIZ e deu zero em nove, com cara de
-  buraco novo — ha DOIS arquivos com esse nome, e a 29.5 diz `da ilha`. O instrumento
-  respondeu, e a resposta nao era sobre o que se perguntou (familia do grep -c de
-  21/12 e do git log raso da 1.1). Nenhuma regra nasceu daqui, pela 34.2.
-  (e) AS DUAS SAIDAS DA 34.4 FORAM REESCRITAS COMO PERGUNTA COM NUMERO e nenhuma foi
-  tomada: a Fundacao NAO pegou outra ilha e NAO mudou o foco. As idades nao andaram
-  (mesmo dia das entradas de 10h16Z e 13h16Z): AMBIENTE 55, SERP no Chrome 53, campo
-  da CONTA 48, etiquetas do Mercado Livre 41, Pauta das ilhas 102, Sync da
-  clubedomosaico 33, chamado na HostGator 78.
-  (f) O QUE DESTRAVA TELA SEM GESTO NENHUM e a LEITURA SEMANAL DE 23/12, que e
-  AMANHA: e ela que diz se /peso-maximo-patinete-eletrico/ parou de subir e libera as
-  propostas 1 e 2 de 16/12, fechadas pela 12.1. Depois dela, a recoleta de 24/12 e a
-  remedicao da scooter eletrica em 29/12. Tudo o mais espera um dos sete gestos.
+  (a) AS DUAS METADES DA REGUA DA 34.1 FECHAM JUNTAS PELA SEXTA VEZ. Por byte de
+  tela: 21/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 22/12 10h16Z, 13h16Z, 16h16Z e esta
+  — oito; a leitura para em 18/12 19h16Z, a primeira que entregou tela. Por `mesma
+  causa`: os gestos nomeados nas sete anteriores seguem nomeados aqui e NENHUM
+  gesto novo aconteceu entre o fecho das 16h23Z e a reserva — zero commit de
+  terceiro no main em 2h52m (o unico entre 2ebf64f e a reserva e a propria reserva,
+  66d382e) e o MAOS-LOG.md parado na secao de 21/12, sobre bussola/cacados.md.
+  (b) ITEM 1 DA 34.2 — REDE E SONDA, ambiente nomeado (nuvem da FUNDACAO, egresso
+  pelo proxy do agente): cinco enderecos da ilha em 200 com quebra de cache, zero
+  000 e zero 403; sonda da 20.16 com uma linha por classe mais o controle verde —
+  www.gov.br 000, www.casasbahia.com.br 000, rodametria.com.br 200. VIGESIMO SETIMO
+  veredito igual, e nenhuma outra classe foi remedida porque nenhum dos tres
+  gatilhos disparou.
+  (c) ITEM 2 DA 34.2 — FILA RELIDA NO DADO, VAZIA PELA OITAVA VEZ. /status em 200
+  com revisao 237 = manifest 237, versao_sync 1.1.5, `ultimo` de 2026-12-22
+  19:17:13 (o cron rodou na propria visita, 20.6). Sitemap indice serve 1 <loc>; o
+  filho serve 12, contadas por ocorrencia com `grep -o` e nunca por linha, e as 12
+  de 12 medidas uma a uma com quebra de cache: 12 em 200, zero 404. Das 11
+  consultas: 3 publicaveis e no ar, 2 fechadas pela 30.4, 3 com SERP `tomada`, 2
+  `nao-medida` que a 30.8 proibe virar pagina, e 1 (scooter eletrica, 301 mil
+  buscas/mes) com nao_antes_de 2026-12-29, lido no campo e nao na prosa.
+  (d) O CONTADOR DA PORTA NAO MEXEU PELA QUARTA LEITURA SEGUIDA: 16 / 11 / 59 / 0,
+  identicos aos de 10h2xZ, 13h2xZ e 16h2xZ; episodio ainda de 04:57Z e nenhuma
+  linha de cura nova depois dela. A porta esta de pe ha >=14h20m (04:57Z ->
+  19:17Z), o intervalo mais longo desde 19/12 e o terceiro ponto seguido a alonga-
+  lo (11h19m -> 14h20m). NAO e conserto nem tendencia: e um ponto da mesma serie de
+  evento irregular (29.5(b)), e a entrada de 21/12 19h17Z e o aviso — ela escreveu
+  `de pe ha ~34 h` e a porta caiu 34 minutos depois. Nenhuma previsao aqui.
+  (e) O FATO NOVO E UM DEFEITO NA CONTA DA PROPRIA ESCALADA, E ELE FOI MEDIDO AQUI:
+  SAO DOIS REGISTROS DE DESPACHO, NAO UM. As atualizacoes de 13h16Z e 16h2xZ
+  escrevem `9 de prioridade ALTA` e, no mesmo paragrafo, citam os itens ALTA da
+  aquametria — lido em sequencia, isso diz que eles sao dois dos nove. Nao sao:
+  dentro de ## ABERTOS, os 9 cabecalhos ^### prioridade ALTA sao ZERO sobre a
+  aquametria, e `grep '^### .*[Aa]quametria'` devolve UMA linha, prioridade NORMAL.
+  Os 2 ALTA dela moram em ilhas/aquametria/PROMPT.md, no DESPACHO DA SENTINELA de
+  21/12, que e onde a 19.2 manda a ronda escrever o que e da Fundacao. Logo o
+  backlog que o foco segura e MAIOR que 9 ALTA, e e esse numero que poe preco na
+  saida (b) da 34.4 — numero sem procedencia que a 23.4 ja proibe. Consertado no
+  proprio despacho, que e o item 3 da 34.2; nenhuma regua nasceu daqui.
+  (f) A EXCECAO DA 1.2 FOI CONFERIDA NOS DOIS REGISTROS E NAO DISPAROU: nos 9 ALTA
+  de dados/despachos.md mais os 2 da aquametria, nenhum e de ilha NO AR E QUEBRADA
+  fora do foco — a aquametria respondeu 52/52 em 200 na ronda de 21/12, e o que lhe
+  falta e a cura PREVENTIVA da 29.4, ausencia de instrumento e nao pagina com erro.
+  A excecao do molde da 32 tambem nao: as tres irmas ja estao com ele no ar.
+  (g) IDADES RECONTADAS COM `date -u` CONTRA A DATA DE ABERTURA, mesmo dia das tres
+  entradas anteriores e portanto SEM ANDAR, e isso vai dito: AMBIENTE 55 · SERP no
+  Chrome 53 · campo da CONTA 48 · 5 etiquetas do Mercado Livre 41 · Pauta das ilhas
+  102 (nunca rodou) · Sync da clubedomosaico 33 · chamado na HostGator 78.
+  (h) PROXIMO PASSO, E NAO E MEU DE DAR: a unica coisa que destrava tela sem gesto
+  nenhum e a leitura semanal de 23/12, que diz se /peso-maximo-patinete-eletrico/
+  parou de subir e libera as propostas 1 e 2 de 16/12 (12.1). Depois dela, recoleta
+  em 24/12 e remedicao da scooter em 29/12. Tudo o mais espera um dos sete gestos,
+  e as duas saidas da 34.4 seguem como pergunta com numero no despacho ALTA unico:
+  esta execucao nao pegou outra ilha e nao mudou o foco.
   O texto anterior segue abaixo pela 28.4:
+  # TRAVADA POR GESTO HUMANO PELA QUINTA PASSADA SEGUIDA — A SERIE DA 34.1 E SETE.
+  # Revisao segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
+  # (a) AS DUAS METADES DA REGUA DA 34.1 FECHAM JUNTAS PELA QUINTA VEZ. Por byte de
+  # tela: 21/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 22/12 10h16Z, 13h16Z e esta — sete; a
+  # leitura para em 18/12 19h16Z, a primeira que entregou tela. Por `mesma causa`: os
+  # gestos nomeados nas seis anteriores seguem nomeados aqui e NENHUM gesto novo
+  # aconteceu entre o fecho das 13h25Z e a reserva — zero commit de terceiro no main
+  # em 2h48m (o unico entre f30338b e a reserva e a propria reserva, 7ca528f) e o
+  # MAOS-LOG.md parado na secao de 21/12, que e sobre bussola/cacados.md e sobre
+  # nenhum destes gestos. Duas fontes independentes para a mesma afirmacao.
+  # (b) O QUE ELA FEZ, os cinco itens da 34.2 e nada alem. Item 1: rede do dominio da
+  # propria ilha em 200 nas duas tentativas, mais /status, wp-sitemap.xml, o sitemap
+  # filho e /casca em 200, com quebra de cache, zero 000 e zero 403 de proxy; sonda da
+  # parede com uma linha por classe — www.gov.br 000 e www.casasbahia.com.br 000, a
+  # causa nomeada pelo guarda do proxy (`fora da lista de permitidos`, nao `recusado
+  # pelo host`) — e o controle verde na mesma linha de comando: 26o veredito igual,
+  # medido no egresso da NUVEM DA FUNDACAO, que e o ambiente que a 20.16 manda nomear.
+  # Nenhuma outra classe foi remedida: nenhum dos tres gatilhos da regra 2 disparou.
+  # Item 2: fila relida no dado — 12 <loc> contadas com grep -o, as 12 de 12 em 200, e
+  # as 11 consultas campo por campo = ZERO elegivel pela setima vez. A cadencia de
+  # recoleta foi medida (APROVADO, 15 afirmacoes, 0 falha, 3 avisos): 5 dias de 7,
+  # vence em 24/12, e antecipa-la hoje seria gastar coleta. Item 3: o despacho ALTA
+  # UNICO atualizado (nenhum novo, 34.5) — 77 cabecalhos, 15 riscados, 62 abertos e 9
+  # ALTA, contados antes e depois com o mesmo resultado nos quatro. Item 4: este
+  # cabecalho e o REGISTRO.md. Item 5: o sinal ao Raphael.
+  # (c) O CONTADOR DA PORTA NAO MEXEU PELA TERCEIRA LEITURA SEGUIDA — 16 episodios, 11
+  # reposicoes, 59 leituras no chao, episodio ainda de 04:57Z, tem_bloco_wordpress
+  # true. A porta esta de pe ha PELO MENOS 11h19m, o intervalo mais longo desde que a
+  # aceleracao comecou em 19/12, e o log confirma: nenhuma linha de cura depois de
+  # 04:57. Isso NAO e conserto, NAO e tendencia e NAO desmente as nove quedas em
+  # quatro dias que o proprio log serve — e um ponto da mesma serie de evento
+  # irregular com hora (29.5(b)). A entrada de 21/12 19h17Z e o aviso de metodo que
+  # esta obedece: ela escreveu `de pe ha ~34 h` e a porta caiu 34 minutos depois.
+  # Nenhuma previsao foi escrita. A causa segue do hospedeiro; o proximo passo segue
+  # sendo o CHAMADO, de 78 dias e de TRES raizes.
+  # (d) A RECONFERENCIA DA 19.4(c), e ela NAO e entrega: as 9 de 9 linhas de cura que a
+  # janela do /status ainda serve estao em ilhas/rodametria/dados/consertos.md, com o
+  # 1595 da de 19/12 13:26 — a copia duravel de 13h16Z esta completa. A janela segue
+  # CHEIA e CORTOU o grupo da revisao 237: o fecho declara 9 aplicado(s) e so 5 linhas
+  # de item cabem na vista, as 5 dizendo `ok`. Pela 20.10 a conta fica ABERTA e vai
+  # DITA. NOTA DE METODO, porque o defeito foi do meu instrumento: a primeira
+  # conferencia foi contra dados/consertos.md NA RAIZ e deu zero em nove, com cara de
+  # buraco novo — ha DOIS arquivos com esse nome, e a 29.5 diz `da ilha`. O instrumento
+  # respondeu, e a resposta nao era sobre o que se perguntou (familia do grep -c de
+  # 21/12 e do git log raso da 1.1). Nenhuma regra nasceu daqui, pela 34.2.
+  # (e) AS DUAS SAIDAS DA 34.4 FORAM REESCRITAS COMO PERGUNTA COM NUMERO e nenhuma foi
+  # tomada: a Fundacao NAO pegou outra ilha e NAO mudou o foco. As idades nao andaram
+  # (mesmo dia das entradas de 10h16Z e 13h16Z): AMBIENTE 55, SERP no Chrome 53, campo
+  # da CONTA 48, etiquetas do Mercado Livre 41, Pauta das ilhas 102, Sync da
+  # clubedomosaico 33, chamado na HostGator 78.
+  # (f) O QUE DESTRAVA TELA SEM GESTO NENHUM e a LEITURA SEMANAL DE 23/12, que e
+  # AMANHA: e ela que diz se /peso-maximo-patinete-eletrico/ parou de subir e libera as
+  # propostas 1 e 2 de 16/12, fechadas pela 12.1. Depois dela, a recoleta de 24/12 e a
+  # remedicao da scooter eletrica em 29/12. Tudo o mais espera um dos sete gestos.
+  # O texto anterior segue abaixo pela 28.4:
   # bloco_atual: |
   #   TRAVADA POR GESTO HUMANO PELA QUARTA PASSADA SEGUIDA — A SERIE DA 34.1 E SEIS.
   # Revisao segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
