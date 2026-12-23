@@ -15575,3 +15575,78 @@ YAML ok
 **Nenhum passo falhou.** Nenhum arquivo além dos quatro nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum bloco de fila, nenhuma publicação, nenhum Sync.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **49 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido com a seção JÁ COMPLETA, e o 45 que eu havia estimado de cabeça estava errado: 49 é o que o `git diff --numstat` devolveu relendo o arquivo gravado, e é esse que vale, incluindo este parágrafo, antes do commit; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
+
+---
+
+## Disparo de 2026-12-23, 17:01 horário de Brasília (20:01 UTC) — leitura Search Console pela nuvem, 4 ilhas
+
+**A instrução recebida:** para cada ilha em `[aquametria robometria clubedomosaico rodametria]`, rodar `python3 ferramentas/search-console.py <ilha> 2>&1 | grep -v '^\[notice\]\|WARNING: Running pip'` e gravar a saída inteira em `ilhas/<ilha>/dados/search-console-2026-12-23.md`; conferir `grep -c PRIVATE` = 0 em cada arquivo; commit `Leitura Search Console pela nuvem — 2026-12-23`, `git push origin HEAD:main`, confirmar com `git log -1 origin/main`. Nunca imprimir, gravar ou commitar o valor de `GOOGLE_SA_B64`.
+
+**Checagem de assunto, feita antes do `git fetch`:** assunto é do Arquipélago — leitura de Search Console das ilhas, gravada nos `dados/` das próprias ilhas. `rodametria` existe como ilha neste repositório (`ilhas/rodametria/`). Executado.
+
+**Partida:** `git fetch origin main && git checkout -B trabalho origin/main`, partindo de `5d1acf6`. As quatro pastas `ilhas/<ilha>/dados/` já existiam; nenhuma precisou ser criada.
+
+**O que foi gravado — quatro arquivos NOVOS, nenhum arquivo anterior tocado:**
+1. `ilhas/aquametria/dados/search-console-2026-12-23.md`
+2. `ilhas/robometria/dados/search-console-2026-12-23.md`
+3. `ilhas/clubedomosaico/dados/search-console-2026-12-23.md`
+4. `ilhas/rodametria/dados/search-console-2026-12-23.md`
+
+**`grep -c PRIVATE` em cada arquivo, rodado DEPOIS de gravar:**
+
+```
+aquametria 0
+robometria 0
+clubedomosaico 0
+rodametria 0
+```
+
+Nada a apagar, nada vazou. Conferido também, por leitura programática dos quatro arquivos, que nenhum contém os 40 primeiros nem os 40 últimos caracteres de `GOOGLE_SA_B64`, nem a string `private_key`, nem `BEGIN` (`leak_hits=0` nos quatro). O valor da credencial não foi impresso em lugar nenhum desta sessão.
+
+**`git status --porcelain` depois de gravar os quatro arquivos e antes do commit:**
+
+```
+A  ilhas/aquametria/dados/search-console-2026-12-23.md
+A  ilhas/clubedomosaico/dados/search-console-2026-12-23.md
+A  ilhas/robometria/dados/search-console-2026-12-23.md
+A  ilhas/rodametria/dados/search-console-2026-12-23.md
+```
+
+**`git diff --stat` (contra `origin/main` em `5d1acf6`):**
+
+```
+ .../aquametria/dados/search-console-2026-12-23.md  |  72 +++++++++++
+ .../dados/search-console-2026-12-23.md             | 132 +++++++++++++++++++++
+ .../robometria/dados/search-console-2026-12-23.md  |  29 +++++
+ .../rodametria/dados/search-console-2026-12-23.md  |  24 ++++
+ 4 files changed, 257 insertions(+)
+```
+
+**Hash do commit que foi ao `main`:** `b0d37d3b42b0bc2b988e1453a8228a6a44fb3dfb`, mensagem `Leitura Search Console pela nuvem — 2026-12-23`, empurrado por `git push origin HEAD:main` em `5d1acf6..b0d37d3`, na primeira tentativa, sem recusa, sem rebase e sem force. **Conferido no ar:** `git fetch origin main && git log -1 origin/main` devolve esse mesmo hash e essa mesma mensagem, e `git show --stat origin/main` devolve os mesmos quatro arquivos e as mesmas 257 inserções.
+
+**A CONTAGEM DO QUE MUDOU, conferida RELENDO os arquivos depois de gravar e nunca pelo que eu achava ter escrito:**
+- `ilhas/aquametria/dados/search-console-2026-12-23.md`: **72** linhas, **4.366** bytes, **6** seções `### `, **0** ocorrências de `PRIVATE`.
+- `ilhas/robometria/dados/search-console-2026-12-23.md`: **29** linhas, **1.614** bytes, **6** seções `### `, **0** ocorrências de `PRIVATE`.
+- `ilhas/clubedomosaico/dados/search-console-2026-12-23.md`: **132** linhas, **10.868** bytes, **6** seções `### `, **0** ocorrências de `PRIVATE`.
+- `ilhas/rodametria/dados/search-console-2026-12-23.md`: **24** linhas, **2.042** bytes, **4** seções `### `, **0** ocorrências de `PRIVATE`.
+
+**O QUE A LEITURA DEU, copiado dos arquivos gravados (totais de propriedade, janela 2026-12-15→2026-12-21), porque é isto que a Fundação vai ler:**
+- aquametria: 2 cliques, 249 impressões, CTR 0,8%, posição média 10,2 — 52 indexadas de 52 no sitemap (100%), 0 não indexadas, 0 sem veredito.
+- robometria: 0 clique, 8 impressões, CTR 0,0%, posição média 6,0 — 10 indexadas de 14 no sitemap (71%), **4 não indexadas**, 0 sem veredito.
+- clubedomosaico: 10 cliques, 643 impressões, CTR 1,6%, posição média 8,5 — 98 indexadas de 105 no sitemap (93%), **7 não indexadas**, 0 sem veredito.
+- rodametria: 0 clique, 30 impressões, CTR 0,0%, posição média 8,4 — **indexação `n/d`**: o sitemap não foi lido.
+
+**O ÚNICO PASSO QUE NÃO SAIU LIMPO, e ele está dentro da saída gravada, não fora dela:** na rodametria, os dois caminhos de sitemap tentados pelo script — `https://rodametria.com.br/wp-sitemap.xml` (declarado pela própria propriedade) e `https://rodametria.com.br/sitemap.xml` (palpite fixo do script) — voltaram com erro de egresso, e a mensagem completa dos dois está no arquivo:
+
+```
+ProxyError: HTTPSConnectionPool(host='rodametria.com.br', port=443): Max retries
+exceeded with url: /wp-sitemap.xml (Caused by ProxyError('Unable to connect to
+proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or
+network setting allows this host)')))
+```
+
+O mesmo erro, com `/sitemap.xml` no lugar de `/wp-sitemap.xml`, para o segundo candidato. A causa é o egresso do ambiente de nuvem, que não libera o host `rodametria.com.br` — não é o caminho do sitemap e não é defeito do script, que agora nomeia TODOS os candidatos com a causa de cada um, exatamente como a lição de 19/11/2026 pedia. **A linha de `dados/indexacao.md` da rodametria saiu com `n/d` nas três primeiras colunas e os números de busca (30 impressões, 0 clique) nas duas últimas, que vieram da API e são bons.** As outras três ilhas leram o sitemap normalmente, pelo caminho declarado pela propriedade. O comando não falhou (saída 0) e nada foi apagado por causa disso; fica o registro porque disparo com passo torto é o que mais precisa de rastro.
+
+**Nenhum arquivo além dos quatro nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila, nenhuma publicação, nenhum `publicar: true`, nenhum Sync, nenhuma conta criada. Nenhum contato pessoal de terceiro entrou no repositório.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **75 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido com a seção JÁ COMPLETA, por `git diff --numstat` sobre o arquivo gravado, incluindo este parágrafo; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
