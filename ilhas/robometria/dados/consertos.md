@@ -164,3 +164,26 @@ chamado segue aberto — a cura mantém a ilha no ar entre a queda e a resposta 
 **E NÃO É SÓ AQUI:** entre 19 e 21/12 a porta caiu **doze vezes em três raízes** — rodametria 5 reposições (contador 3 → 10 / 3 → 8), **esta ilha** 3, e clubedomosaico 4 (a mais nova em 2026-12-21 00:25), duas delas com `0 bytes []`. **A aquametria é a única raiz viva sem a cura**, e é por isso que ela virou o item 1 ALTA do despacho daquela ilha hoje.
 
 **O QUE ESTA PASSADA MEDIU NESTA ILHA E ESTÁ VERDE, e nada além disto:** **14 de 14** URLs do sitemap em **200** com quebra de cache e `Accept-Encoding: identity`; as três portas da 29.2 com os `content-type` certos (`application/xml`, `text/plain`, `application/json`); caminho virgem em **404 na página da própria ilha**, 87.492 bytes e **zero** de HostGator; `/status` **98** = manifest **98**. **Nada mais desta ilha foi rondado hoje: a ilha desta ronda é a aquametria**, e os cinco itens do despacho de 16/12 continuam abertos, sem remedição.
+
+---
+
+## 2026-12-23 — RONDA DIÁRIA TÉCNICA DESTA ILHA: ZERO CONSERTOS, E A CÓPIA DE MEDIÇÃO DA PORTA PELA 20.13
+
+**ZERO CONSERTOS NESTA PASSADA, e isso é medição e não omissão.** A ronda achou nove defeitos e **nenhum** cabe na lista fechada da 19.1: sete são link de compra morto (dado do banco), dois são código de snippet, um é esquema de banco e validador, e um é escolha entre duas opções defensáveis. Todos foram para o `DESPACHO DA SENTINELA — 2026-12-23` no topo do `PROMPT.md`. **A ronda anterior desta ilha também não deixou conserto para reconferir:** a última linha deste arquivo antes desta é a cópia de medição de 21/12, escrita pela ronda da aquametria, e o último conserto de verdade desta ilha é o da porta de 20/11, já reconferido.
+
+**QUATRO LINHAS DE CURA DA PORTA DESTA RAIZ, DE 21 E 22/12/2026, QUE NÃO EXISTIAM EM ARQUIVO NENHUM DO REPOSITÓRIO.** Lidas hoje no log do `/status` desta ilha e copiadas aqui antes que a janela as apague no próximo desembarque — que é o que a 20.13 existe para impedir. **Verbatim, do mais novo para o mais velho:**
+
+```
+2026-12-22 04:44 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-22 01:05 cura da porta: bloco WordPress reposto — 0 bytes [] -> 1579 bytes [NFD EPC, WordPress]
+2026-12-21 22:44 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+2026-12-21 19:56 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]
+```
+
+As três mais velhas da janela (19/12 11:04, 20/12 10:08 e 20/12 19:42) já estavam copiadas aqui pela passada de 21/12 e não são duplicadas.
+
+**O CONTADOR DA 29.4-c, LIDO NO AR NA MESMA PASSADA:** `episodios_vistos` **6 → 13**, `reposicoes_da_cura` **4 → 8**, `leituras_no_chao: 19`, `leituras_nao_sei: 0`, `primeira_no_chao: 2026-12-01 04:51Z`, `tem_bloco_wordpress: true`. **E o episódio corrente está ABERTO:** `comecou: 2026-12-23 06:48Z`, `ultima_no_chao: 2026-12-23 06:48Z`, `reposto_depois: false` — a ilha está de pé neste minuto (14 de 14 em 200, três portas verdes), e o que o campo diz é que a cura ainda não confirmou a reposição deste episódio. **Sete episódios novos em dois dias nesta raiz, contra os cinco que a nota de 21/12 registrou desde 01/12.**
+
+**NÃO HOUVE MÃO NOSSA:** esta ilha não recebe execução desde `2026-11-20T11:09Z` e o `/status` serve a revisão **98**, igual ao `manifest.json`, antes e depois da janela.
+
+**O QUE ESTA PASSADA MEDIU NESTA ILHA E ESTÁ VERDE:** 14 de 14 URLs do sitemap em **200** com quebra de cache e `Accept-Encoding: identity`; as três portas da 29.2 com os `content-type` certos; caminho virgem em **404 na página da própria ilha**, 87.549 bytes, 43 ocorrências de `robometria` e **zero** de HostGator; `/status` **98** = manifest **98**; zero `&#038;` dentro de `<script>`; 36 JSON-LD e os 36 parseiam; zero `noindex`; zero imagem sem `alt` e zero sem dimensão; breadcrumb nas 13 internas e ausente na home; zero frase proibida do `VOZ.md`; console sem uma mensagem e rolagem horizontal zero no Chrome; e os 32 encurtadores do miolo todos conhecidos do banco. **E a R1 foi conferida na mão:** `electrolux-erb61` + `filtro` serve "2 peças" e o banco dá 2 das 4 declaradas.
