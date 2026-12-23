@@ -15526,3 +15526,52 @@ $ grep -c "^| 21/12/2026 " bussola/cacados.md
 O sha256 do arquivo inteiro **bate exatamente** com o que a instrução mandou conferir, byte a byte. Como o arquivo não havia mudado desde o HEAD de 14h10 BRT (último commit a tocá-lo foi anterior ao disparo de 17/12), o sha esperado valeu sem ressalva. As 18 linhas estão no fim, uma vez cada.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **55 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. Aprendendo com a correção registrada no disparo de 17/12: o número acima foi medido com a seção JÁ COMPLETA, incluindo este parágrafo, antes do commit; a confirmação final é o `git show --stat` sobre o commit já empurrado, registrado na resposta do disparo.
+
+---
+
+## 2026-12-23, 12h12 BRT (15h12 UTC) — RONDA DIÁRIA DA SENTINELA da robometria: QUATRO alterações em um commit, todas aplicadas, nenhuma âncora falhou
+
+**Checagem de assunto, feita antes do `git fetch`:** instrução do Arquipélago — ilha robometria, Sentinela, `PROMPT.md`/`ESTADO.md` da ilha, `dados/consertos.md` da ilha e `dados/PAINEL.md` da raiz. Executada. Nenhum dado pessoal de terceiros na instrução: só `shop_id`, `item_id` e encurtadores de anúncio, que são dado de catálogo e não contato de pessoa — nada foi omitido.
+
+**O que a instrução pediu e o que foi feito, âncora por âncora:**
+1. `ilhas/robometria/PROMPT.md` — bloco novo INSERIDO imediatamente antes da linha 48, que era e continua sendo o `## DESPACHO DA SENTINELA — 2026-12-16 (LEITURA SEMANAL)`, seguido de uma linha em branco. Âncora conferida por igualdade exata do começo da linha antes de escrever. **Nada apagado:** o despacho de 16/12 agora começa na linha 112 e segue inteiro, como a instrução mandou.
+2. `ilhas/robometria/ESTADO.md` — linha 9 (`ultima_ronda:`) SUBSTITUÍDA inteira, com todo o comentário antigo, pela linha única de 2026-12-23T15:02Z. Conferido antes de gravar que a linha antiga começava com `ultima_ronda: 2026-12-16T20:05Z`, e conferido que a linha nova não tem aspas duplas nem barra invertida em lugar nenhum. Nenhuma outra linha do cabeçalho tocada (`git diff --numstat` dá `1 1`).
+3. `ilhas/robometria/dados/consertos.md` — seção ACRESCENTADA ao fim, precedida de linha em branco, nada apagado (`git diff --numstat` dá `23 0`).
+4. `dados/PAINEL.md` — arquivo REESCRITO do começo ao fim (23.1), não remendado.
+
+**Linha de presença do YAML da seção 2, rodada depois de gravar o `ESTADO.md`:**
+
+```
+YAML ok
+```
+
+**`git status --porcelain` depois de gravar os quatro arquivos e antes do commit:**
+
+```
+ M dados/PAINEL.md
+ M ilhas/robometria/ESTADO.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/robometria/dados/consertos.md
+```
+
+**`git diff --stat`:**
+
+```
+ dados/PAINEL.md                     | 87 ++++++++++++++++---------------------
+ ilhas/robometria/ESTADO.md          |  2 +-
+ ilhas/robometria/PROMPT.md          | 64 +++++++++++++++++++++++++++
+ ilhas/robometria/dados/consertos.md | 23 ++++++++++
+ 4 files changed, 126 insertions(+), 50 deletions(-)
+```
+
+**Hash do commit que foi ao `main`:** `26acb93ea49feb9aa6cffab15c43fb134b634d82`, empurrado por `git push origin HEAD:main` em `2587d53..26acb93`, na primeira tentativa, sem recusa, sem rebase e sem force. **Conferido no ar:** `git fetch origin main && git log -1 origin/main` devolve esse mesmo hash e essa mesma mensagem.
+
+**A CONTAGEM DO QUE MUDOU, conferida RELENDO os arquivos depois de gravar e nunca pelo que eu achava ter escrito:**
+- `ilhas/robometria/PROMPT.md`: **2193** linhas no total; **1** ocorrência de `## DESPACHO DA SENTINELA — 2026-12-23`; **9** itens (`**ITEM `) dentro do bloco novo, que é o que a instrução descreve; **1** ocorrência de `2026-12-16 (LEITURA SEMANAL)`, ou seja o despacho anterior continua lá, uma vez.
+- `ilhas/robometria/ESTADO.md`: **1** linha começando com `ultima_ronda: 2026-12-23T15:02Z`; 1 inserção e 1 remoção, nada mais.
+- `ilhas/robometria/dados/consertos.md`: **189** linhas no total, **7** seções `## `; dentro da seção nova, **4** linhas `cura da porta: bloco WordPress reposto`, que são as quatro que a instrução mandou copiar verbatim.
+- `dados/PAINEL.md`: **69** linhas, **14.334** bytes; **7** linhas na tabela de ilhas (cabeçalho, separador e as 6 ilhas), **13** linhas na tabela de despachos abertos (cabeçalho, separador e as 11 entradas) e **3** itens numerados em "Precisa do Raphael".
+
+**Nenhum passo falhou.** Nenhum arquivo além dos quatro nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum bloco de fila, nenhuma publicação, nenhum Sync.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **49 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido com a seção JÁ COMPLETA, e o 45 que eu havia estimado de cabeça estava errado: 49 é o que o `git diff --numstat` devolveu relendo o arquivo gravado, e é esse que vale, incluindo este parágrafo, antes do commit; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
