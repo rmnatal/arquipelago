@@ -3,7 +3,28 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 10h16Z DE 23/12, e este
+urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 13h16Z DE 23/12, e este
+                         # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta passada,
+                         # por ocorrencia de <loc> com `grep -o` e nunca por linha, e as 12 de 12 medidas
+                         # uma a uma com quebra de cache: 12 em 200, zero 404. A revisao segue 237 =
+                         # manifest 237, versao_sync 1.1.5, `ultimo` de 2026-12-23 13:17:13 (o cron rodou
+                         # na propria visita, 20.6).
+                         # E A CAUSA VAI AO LADO DA CONTA PELA 34.3: e TRAVA POR GESTO HUMANO pela OITAVA
+                         # passada seguida, com a serie da 34.1 em DEZ. A fila foi RELIDA NO DADO e esta
+                         # VAZIA pela decima vez: das 11 consultas, 3 publicaveis e no ar, 2 fechadas pela
+                         # 30.4, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8 proibe virar pagina, e 1
+                         # (scooter eletrica, 301 mil buscas/mes) com nao_antes_de 2026-12-29.
+                         # EM 2h52m NAO SE MOVEU UM GESTO: zero commit de terceiro no main, MAOS-LOG.md
+                         # parado em 21/12, e as sete idades identicas as das 10h16Z (mesmo dia).
+                         # A PORTA NAO CAIU DE NOVO: contador em 17 / 65 / 12 / 0, os quatro identicos aos
+                         # de 10h2xZ, e a linha de 07:46 ainda na janela do log. De pe ha ~5h34m.
+                         # O FATO NOVO E DA ESCALADA E SAIU DA EXCECAO DA 1.2 MEDIDA EM CINCO IRMAS: tres
+                         # das oito linhas sao a MESMA tela e o MESMO campo ("Dominios permitidos") — o
+                         # *.gov.br de 56 dias e a ohmetria e a jornadafly de 100, as duas em 000 desta
+                         # nuvem e as duas `nascendo`, logo sem excecao da 1.2 a disparar.
+                         # Nenhuma regua, portao ou secao nasceu nesta passada.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 10h16Z DE 23/12, e este
                          # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta passada,
                          # por ocorrencia de <loc> com `grep -o` e nunca por linha, e as 12 de 12 medidas
                          # uma a uma com quebra de cache: 12 em 200, zero 404. A revisao segue 237 =
@@ -474,7 +495,22 @@ urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 10h1
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-18T15:18Z   # RONDA DIARIA TECNICA de 18/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-16T20:05Z, da LEITURA SEMANAL de 16/12, que segue inteira no PROMPT.md. ILHA EM FOCO TOTAL, e ela foi a ilha desta ronda pela REGRA DE DIVIDA da secao 12: as quatro ilhas no ar empatavam em ultima_ronda 2026-12-16T20:05Z, e o desempate e o que foi PUBLICADO desde a ronda anterior — a rodametria recebeu DUAS execucoes da Fundacao hoje (10h55Z e 13h52Z, revisoes 233 e 236) e as outras tres nao receberam byte nenhum. A ILHA ESTA SA: 12 de 12 URLs em 200, tres portoes de ar com 2.743 afirmacoes e 0 falha, bancada com 90 portoes e 0 falha, pixel da 32.5 APROVADO 12 de 12, console em condicao de visitante com ZERO mensagem no Chrome do Raphael, as tres ferramentas apertadas de verdade com 12 numeros certos na mao, VOZ sem frase Proibida nas 12, zero pagina orfa, piso da 25.2 em 3 de 3 consultas e 87 de 87 anuncios, 119 encurtadores servidos e os 119 conhecidos do banco, e nenhuma queda de porta nova em 25 dias. ZERO CONSERTOS, decima sexta ronda seguida: nenhum dos tres achados e da lista 19.1. OS TRES ACHADOS, todos no despacho: 1 ALTA, TRES VEREDITOS DE TESTE DE VIDA DESAPARECERAM DO BANCO NA RECOLETA DE 17/12 (39 -> 36, contado em tres commits, os tres nomeados, zero ganho) — e a conta de cobertura mede a fila e nunca a perda; 2, A JANELA DO TESTE DE VIDA FECHOU NA PRIMEIRA LEITURA DE HOJE, zero veredito contra 22 de 22 em 11/12, com quatro fichas em verify/traffic/error e corpo de 266 caracteres — leitura sem preco e `sem veredito` e nunca `morto`, e a parede NAO foi contornada; 3, o preco-na-ficha-<data>.json que o item 4 de 11/12 pediu segue sem nascer, e a causa e o achado 2, dita em vez de maquiada. Cobertura de vida gravada: 36 de 86. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-23T10:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA SETIMA PASSADA SEGUIDA:
+ultima_execucao: 2026-12-23T13:25Z   # TRAVADA POR GESTO HUMANO (34.2) PELA OITAVA PASSADA SEGUIDA:
+                         # A SERIE DA 34.1 E DEZ. Os cinco itens da 34.2 feitos e nada alem; zero
+                         # portao, regua, mutacao, bancada, secao de contrato e despacho novo.
+                         # AS DUAS RECONFERENCIAS PRE-REGISTRADAS PELA PASSADA DAS 10h16Z (19.4(c))
+                         # VOLTARAM AS DUAS NEGATIVAS: o contador da porta NAO andou nos quatro campos
+                         # (17 / 65 / 12 / 0, identicos) e a linha de 2026-12-23 07:46 AINDA esta na
+                         # janela do /status, a mais nova das 15, composicao intacta. Porta de pe ha
+                         # ~5h34m. O FATO NOVO saiu da conferencia da excecao da 1.2 feita em CINCO
+                         # irmas em vez de tres: ohmetria.com.br e jornadafly.com.br em 000 pelo proxy
+                         # (as duas `nascendo`, logo a excecao NAO dispara) — e o gesto que falta a elas
+                         # e o MESMO campo da MESMA tela do *.gov.br, pedido desde 14/09, hoje com 100
+                         # dias. TRES das oito linhas da escalada fecham numa visita so. Nenhuma regua,
+                         # portao ou secao nasceu disso.
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-23T10:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA SETIMA PASSADA SEGUIDA:
                          # A SERIE DA 34.1 E NOVE. Os cinco itens da 34.2 feitos e nada alem; zero
                          # portao, regua, mutacao, bancada, secao de contrato e despacho novo.
                          # E PELA PRIMEIRA VEZ EM CINCO LEITURAS O FATO NOVO NAO E "NADA SE MOVEU":
@@ -736,7 +772,12 @@ ultima_execucao: 2026-12-23T10:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA SETI
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-23T13:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-23T13:25Z. A
+                         # reserva era de 2026-12-23T13:16Z (commit 7ece410), PRIMEIRA acao da
+                         # passada e zero trabalho antes; NAO foi renovada, porque o bloco NAO
+                         # passou de 40 minutos — a 34.2 faz cinco itens e nada alem.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-23T13:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
                          # acao da passada e zero trabalho antes. Hora do `date -u` na mesma linha
                          # de comando que a grava, nunca digitada. A cauda do fecho anterior NAO
                          # fica pendurada sob esta linha: vai inteira para a cadeia da 28.4 abaixo.
@@ -1140,7 +1181,90 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
-  TRAVADA POR GESTO HUMANO PELA SETIMA PASSADA SEGUIDA — A SERIE DA 34.1 E NOVE.
+  TRAVADA POR GESTO HUMANO PELA OITAVA PASSADA SEGUIDA — A SERIE DA 34.1 E DEZ.
+  Revisao segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
+  (a) AS DUAS METADES DA REGUA DA 34.1 FECHAM JUNTAS PELA OITAVA VEZ. Por byte de
+  tela: 21/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 22/12 10h16Z, 13h16Z, 16h16Z, 19h16Z,
+  23/12 10h16Z e esta — dez; a leitura para em 18/12 19h16Z, a primeira que entregou
+  tela. Por `mesma causa`: os gestos nomeados nas nove anteriores seguem nomeados
+  aqui e NENHUM gesto novo aconteceu em 2h52m — zero commit de terceiro no main
+  entre 19577f7 (o fecho das 10h24Z) e a reserva 7ece410, e o MAOS-LOG.md parado na
+  secao de 21/12, sobre bussola/cacados.md, que nao e nenhum destes gestos.
+  (b) ITEM 1 DA 34.2 — REDE E SONDA, ambiente nomeado (nuvem da FUNDACAO, egresso
+  pelo proxy do agente): rodametria.com.br em 200 nas TRES leituras com quebra de
+  cache, mais /status, /casca, wp-sitemap.xml e o filho em 200; zero 000 e zero 403
+  no dominio da ilha, logo nada a repetir pela secao 4. Sonda da 20.16, uma linha
+  por classe mais o controle verde na mesma linha de comando — www.gov.br 000,
+  www.casasbahia.com.br 000, rodametria.com.br 200, com o guarda do proxy nomeando
+  `connect_rejected, HTTP 403` (fora da lista de permitidos, NAO recusa do host).
+  VIGESIMO NONO veredito igual, e nenhuma outra classe foi remedida porque nenhum
+  dos tres gatilhos disparou.
+  (c) ITEM 2 DA 34.2 — FILA RELIDA NO DADO, VAZIA PELA DECIMA VEZ. /status em 200
+  com revisao 237 = manifest 237, versao_sync 1.1.5, `ultimo` de 2026-12-23
+  13:17:13 (o cron rodou na propria visita, 20.6). Sitemap indice serve 1 <loc>; o
+  filho serve 12, contadas por ocorrencia com `grep -o` e nunca por linha, e as 12
+  de 12 medidas uma a uma com quebra de cache: 12 em 200, zero 404. As tres portas
+  da 29.2 em 200 com text/plain, application/xml e application/json, e caminho
+  virgem em 404. Das 11 consultas: 3 publicaveis e no ar, 2 fechadas pela 30.4, 3
+  com SERP `tomada`, 2 `nao-medida` que a 30.8 proibe virar pagina, e 1 (scooter
+  eletrica, 301 mil buscas/mes) com nao_antes_de 2026-12-29. 3+2+3+2+1 = 11, zero
+  elegivel.
+  (d) AS DUAS RECONFERENCIAS QUE A PASSADA DAS 10h16Z PRE-REGISTROU PELA 19.4(c)
+  VOLTARAM AS DUAS NEGATIVAS. O contador durável da 29.4-c nao andou em nenhum dos
+  quatro campos: episodios_vistos 17, leituras_no_chao 65, reposicoes_da_cura 12,
+  leituras_nao_sei 0 — identicos aos de 10h2xZ, e o gatilho escrito por ela
+  (episodios_vistos acima de 17 ou leituras_no_chao acima de 65) NAO disparou.
+  Episodio corrente o mesmo: comecou 2026-12-23 06:23Z, ultima_no_chao 07:46Z,
+  duracao_minima_s 4967, reposto_depois true. E a linha de 2026-12-23 07:46 AINDA
+  esta na janela do /status, segue sendo a mais nova das 15, com a composicao
+  intacta em 10 de cura + 4 de item + 1 de resumo: nada entrou e nada mais saiu em
+  tres horas. PORTA DE PE HA ~5h34m (07:46Z -> 13:20Z). Nao e tendencia, nao e
+  conserto e nao e previsao: e um ponto de serie de evento irregular com hora
+  (29.5(b)), 17 episodios desde 2026-11-18 14:34Z.
+  (e) O FATO NOVO SAIU DA CONFERENCIA DA EXCECAO DA 1.2, FEITA EM CINCO IRMAS EM
+  VEZ DE TRES: TRES DAS OITO LINHAS DA ESCALADA SAO A MESMA TELA E O MESMO CAMPO.
+  aquametria, clubedomosaico e robometria em 200; ohmetria.com.br e jornadafly.com.br
+  em 000, as duas com `connect_rejected, HTTP 403` do proxy. A EXCECAO NAO DISPARA:
+  as duas estao `nascendo`, logo nao ha pagina servida para estar quebrada, e o 000
+  e a parede do egresso desta nuvem. O que ele e, com data de hoje, e a
+  reconfirmacao do despacho ALTA de 14/09 (as duas ilhas fora da lista de rede),
+  hoje com 100 dias — e o gesto dele e o MESMO campo da MESMA tela do `*.gov.br`
+  ("Dominios permitidos"). Uma visita fecha tres linhas: o *.gov.br de 56 dias e as
+  duas irmas de 100. Isso nao afrouxa nada e nao decide nada: poe o preco certo na
+  saida (a) da 34.4. Nenhuma regua, portao ou secao nasceu disso — o que mudou foi
+  uma conta dentro do despacho que ja existia.
+  (f) RESSALVA DE PROCEDENCIA QUE NAO FOI CONSERTADA, pelo motivo da secao 1:
+  ilhas/ohmetria/ESTADO.md traz na linha 10 `rede: aberta em 2026-09-18 ... MEDIDO
+  em 18/09 as 12h35Z: HTTP 200`, e a linha 14 do mesmo arquivo ja registra tres
+  passadas em 000 depois disso. A medicao de hoje concorda com a linha 14 e
+  desmente a linha 10. Nao toquei: consertar cabecalho de ilha que nao se reservou
+  e a colisao que a secao 1 existe para impedir, e a secao 2 manda consertar so o
+  da ilha reservada. Quem reservar a ohmetria acerta esse campo junto com
+  ultima_ronda e bloqueada_por, que seguem ausentes la.
+  (g) A LINHA QUE ANDA SOZINHA VENCE HOJE E AINDA NAO RODOU, E NAO ESTA ATRASADA.
+  As series da leitura semanal — dados/indexacao.md e dados/posicoes.md desta ilha —
+  terminam as duas em 2026-12-16, e ultima_ronda segue 2026-12-18T15:18Z, que e
+  ronda diaria tecnica e nao leitura semanal. A de 16/12 rodou as 20h05Z, entao o
+  dia nao fechou. Ela e a UNICA coisa que destrava tela sem gesto nenhum (libera as
+  propostas 1 e 2 de 16/12, fechadas pela 12.1) e NAO e trabalho da Fundacao: e da
+  Sentinela, e a Fundacao nao a dispara. Depois dela, recoleta em 24/12 e remedicao
+  da scooter em 29/12.
+  (h) IDADES RECONTADAS COM `date -u` E NAO RECOPIADAS, mesmo dia das 10h16Z e
+  portanto SEM ANDAR: *.gov.br 56, SERP no Chrome 54, dominio adicional 49, 5
+  etiquetas 42, Pauta das ilhas 103, Sync da clubedomosaico 34, chamado HostGator
+  79, e a oitava linha que esta passada acrescentou por medicao: ohmetria e
+  jornadafly fora da lista de rede, 100.
+  (i) BACKLOG RECONTADO E PROVA DE QUE NENHUM DESPACHO NOVO NASCEU (34.5): 77
+  cabecalhos ### em `## ABERTOS`, 15 riscados, 62 abertos, 9 ALTA por ancora
+  `^### prioridade ALTA` — os quatro contados ANTES e DEPOIS da edicao e identicos
+  nas duas, com git diff --stat de 40 insercoes e 0 remocoes. Mais os 2 ALTA da
+  aquametria no PROMPT.md dela. Nenhum deles e de ilha no ar e quebrada.
+  (j) Zero portao, regua, mutacao, bancada, secao de contrato e despacho novo. Nao
+  pegou outra ilha e nao mudou o foco (34.4). A memoria externa (/areas) nao existe
+  nesta sessao de nuvem, entao o proximo passo fica aqui, no REGISTRO.md e no
+  despacho unico, que e onde a proxima execucao o le.
+  O texto anterior segue abaixo pela 28.4:
+  # TRAVADA POR GESTO HUMANO PELA SETIMA PASSADA SEGUIDA — A SERIE DA 34.1 E NOVE.
   Revisao segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
   (a) AS DUAS METADES DA REGUA DA 34.1 FECHAM JUNTAS PELA SETIMA VEZ. Por byte de
   tela: 21/12 10h16Z, 13h16Z, 16h16Z, 19h17Z, 22/12 10h16Z, 13h16Z, 16h16Z, 19h16Z
