@@ -15650,3 +15650,90 @@ O mesmo erro, com `/sitemap.xml` no lugar de `/wp-sitemap.xml`, para o segundo c
 **Nenhum arquivo além dos quatro nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila, nenhuma publicação, nenhum `publicar: true`, nenhum Sync, nenhuma conta criada. Nenhum contato pessoal de terceiro entrou no repositório.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **75 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido com a seção JÁ COMPLETA, por `git diff --numstat` sobre o arquivo gravado, incluindo este parágrafo; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
+
+---
+
+## Disparo de 2026-12-23, 17h20 de Brasília (20h20 UTC) — LEITURA SEMANAL DA SENTINELA: 16 edições em 4 ilhas, um commit, tudo no `main`
+
+**Assunto conferido antes do `git fetch`, como manda a trava:** ilhas aquametria, robometria, clubedomosaico e rodametria; séries de indexação e de posição, despachos da Sentinela e `ultima_ronda` do `ESTADO.md`. É Arquipélago, e por isso foi executado. Nenhum assunto de outro projeto apareceu nesta instrução.
+
+**Uma divergência na própria instrução, dita e não corrigida:** o cabeçalho anuncia *"São 12 edições em 4 ilhas"*, mas o corpo enumera EDIÇÃO 1 a EDIÇÃO 16 e fecha com *"FIM DAS 16 EDIÇÕES"*. Foram aplicadas as **16 edições enumeradas** — 4 arquivos por ilha (`dados/indexacao.md`, `dados/posicoes.md`, `PROMPT.md`, `ESTADO.md`) × 4 ilhas —, porque é o que a instrução escreve bloco a bloco. Nada foi inventado para fechar nenhum dos dois números.
+
+**Partida:** `git fetch origin main && git checkout -B trabalho origin/main`, a partir de `80dd26d` (MAOS-LOG do disparo anterior de hoje).
+
+**As 16 âncoras foram conferidas ANTES de gravar, e as 16 eram únicas** (`grep -c` em cada arquivo devolveu exatamente `1` para cada uma): as quatro linhas `| 2026-12-16 |` dos `indexacao.md`, as quatro linhas `ultima_ronda:` dos `ESTADO.md`, e as quatro âncoras de `PROMPT.md` (`## DESPACHO DA SENTINELA — 2026-12-21 (RONDA DIÁRIA TÉCNICA` na aquametria, `## DESPACHO DA SENTINELA — 2026-12-23 (RONDA DIÁRIA TÉCNICA` na robometria, `## DESPACHO DA SENTINELA — 2026-12-18 (ALTA)` na clubedomosaico, `## RELEITURA PELA 18.3 EM 21/12/2026 ÀS 13h2xZ` na rodametria). **Nenhuma âncora falhou e nenhuma precisou de segunda tentativa.** Os quatro `dados/posicoes.md` foram append puro, sem âncora.
+
+```
+git status --porcelain
+ M ilhas/aquametria/ESTADO.md
+ M ilhas/aquametria/PROMPT.md
+ M ilhas/aquametria/dados/indexacao.md
+ M ilhas/aquametria/dados/posicoes.md
+ M ilhas/clubedomosaico/ESTADO.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/clubedomosaico/dados/indexacao.md
+ M ilhas/clubedomosaico/dados/posicoes.md
+ M ilhas/robometria/ESTADO.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/robometria/dados/indexacao.md
+ M ilhas/robometria/dados/posicoes.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/indexacao.md
+ M ilhas/rodametria/dados/posicoes.md
+```
+
+```
+git diff --stat
+ ilhas/aquametria/ESTADO.md              |  2 +-
+ ilhas/aquametria/PROMPT.md              | 15 ++++++++
+ ilhas/aquametria/dados/indexacao.md     |  1 +
+ ilhas/aquametria/dados/posicoes.md      | 47 ++++++++++++++++++++++++
+ ilhas/clubedomosaico/ESTADO.md          |  2 +-
+ ilhas/clubedomosaico/PROMPT.md          | 18 +++++++++
+ ilhas/clubedomosaico/dados/indexacao.md |  1 +
+ ilhas/clubedomosaico/dados/posicoes.md  | 65 +++++++++++++++++++++++++++++++++
+ ilhas/robometria/ESTADO.md              |  2 +-
+ ilhas/robometria/PROMPT.md              | 13 +++++++
+ ilhas/robometria/dados/indexacao.md     |  1 +
+ ilhas/robometria/dados/posicoes.md      | 25 +++++++++++++
+ ilhas/rodametria/ESTADO.md              |  2 +-
+ ilhas/rodametria/PROMPT.md              | 22 +++++++++++
+ ilhas/rodametria/dados/indexacao.md     |  1 +
+ ilhas/rodametria/dados/posicoes.md      | 30 +++++++++++++++
+ 16 files changed, 243 insertions(+), 4 deletions(-)
+```
+
+```
+hash do commit que foi ao main
+d314e0f6458e3b332b8e8525cb5cd05c7dfa617d
+Leitura semanal da Sentinela — 2026-12-23: séries de indexação e posição das 4 ilhas, despachos e ultima_ronda
+push: git push origin HEAD:main  ->  80dd26d..d314e0f  HEAD -> main   (primeira tentativa, sem recusa, sem rebase, sem force)
+confirmado: git fetch origin main && git log -1 origin/main  ->  d314e0f, 2026-12-23 20:20:06 +0000
+```
+
+**CONTAGEM DO QUE MUDOU, conferida RELENDO OS ARQUIVOS DO DISCO DEPOIS DE GRAVAR, nunca pelo que eu achava ter escrito:**
+
+```
+16 arquivos, 243 linhas acrescentadas, 4 linhas removidas (as 4 linhas ultima_ronda substituidas)
+
+linha "| 2026-12-23 |" em dados/indexacao.md ............ aquametria 1 | robometria 1 | clubedomosaico 1 | rodametria 1
+bloco "## Leitura semanal de 2026-12-23" em posicoes.md .. aquametria 1 | robometria 1 | clubedomosaico 1 | rodametria 1
+"## DESPACHO DA SENTINELA - 2026-12-23 (LEITURA SEMANAL)" aquametria 1 | robometria 1 | clubedomosaico 1 | rodametria 1
+linhas "ultima_ronda:" por ESTADO.md (tem que ser 1) ..... aquametria 1 | robometria 1 | clubedomosaico 1 | rodametria 1
+valor gravado nas quatro ................................ ultima_ronda: 2026-12-23T20:09Z
+
+por arquivo, linhas acrescentadas:
+  aquametria     indexacao +1   posicoes +47   PROMPT +15   ESTADO 1 linha trocada
+  robometria     indexacao +1   posicoes +25   PROMPT +13   ESTADO 1 linha trocada
+  clubedomosaico indexacao +1   posicoes +65   PROMPT +18   ESTADO 1 linha trocada
+  rodametria     indexacao +1   posicoes +30   PROMPT +22   ESTADO 1 linha trocada
+```
+
+**Posicionamento conferido linha a linha depois de gravar:** as quatro linhas novas de `indexacao.md` ficaram imediatamente DEPOIS da linha `| 2026-12-16 |` de cada arquivo; os quatro blocos de `PROMPT.md` ficaram imediatamente ANTES da âncora pedida, com a linha em branco de separação no fim do bloco; os quatro `posicoes.md` receberam o bloco no fim do arquivo, com `---` de separação.
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** O push foi aceito na primeira tentativa, não houve recusa, não houve rebase, não houve force push, não houve PR. Nenhuma mensagem de erro a registrar.
+
+**Nenhum arquivo além dos 16 nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nada foi reformatado, nada foi "melhorado", nenhuma linha foi acrescentada que não estivesse na instrução. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado fora o `ultima_ronda` que a instrução mandou trocar, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. **Nenhum contato pessoal de terceiro entrou no repositório** — a instrução não trazia nenhum.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **87 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido com a seção JÁ COMPLETA, por `git diff --numstat` sobre o arquivo gravado, incluindo este parágrafo; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
