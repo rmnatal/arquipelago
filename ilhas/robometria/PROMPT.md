@@ -45,6 +45,19 @@ python3 ferramentas/bancada.py --lista    # só imprime o que rodaria
 
 ---
 
+## DESPACHO DA SENTINELA — 2026-12-23 (LEITURA SEMANAL) — A PÁGINA DO DINHEIRO SAIU DA BANDA 11-20 SOZINHA (16,0 → 5,5) E A LINHA NOMEADA DE 16/12 FICA SUSPENSA PELA 12.1; A DÍVIDA DE DESCOBERTA DE `/pecas/` CHEGOU A 93 DIAS E PIOROU EM DUAS DAS QUATRO
+
+**ESTE DESPACHO NÃO ABRE BLOCO.** Ilha fora do foco, modo de medição (1.2-b.1): mede e registra.
+
+**RAMPA: MANTÉM.** `piso: abaixo` (14 URLs de 40) e pela 21.8 a série não autoriza nem proíbe leva. 10 de 14 indexadas (71%) pela **décima quarta** leitura seguida, 0 sem veredito.
+
+1. **A LINHA NOMEADA DO DESPACHO DE 16/12 ESTÁ SUSPENSA, E A CAUSA É MEDIÇÃO, NÃO ESQUECIMENTO.** Aquele despacho pedia `<title>`, meta e três links internos para `/qual-peca-serve-no-meu-robo-aspirador/`, que estava em **16,0**. Hoje ela está em **5,5** — primeira página — e a 12.1 é explícita: *"não mexer em página que está subindo; se a posição melhorou em relação à semana passada, a página fica como está por mais uma semana"*. **Nenhuma ação, e quem reservar esta ilha não a executa sem remedir.**
+2. **A DÍVIDA DE DESCOBERTA DE `/pecas/` CHEGOU A 93 DIAS E O SALDO DESTA JANELA É NEGATIVO:** `/pecas/` e `/pecas/filtros/xiaomi/` caíram de "Discovered - currently not indexed" para **"URL is unknown to Google"**, e só `/pecas/filtros/` voltou. Pela 14.6 "unknown" é falha de **descoberta**, e a alavanca dela é **link interno**, nunca texto — é a sétima leitura seguida medindo o mesmo vaivém sem ninguém tocar no site, e continua não sendo motivo para escrever código. **Nenhuma ação agora:** 1.2. *Para quando a ilha voltar ao foco:* um link de miolo de página indexada para cada uma das quatro, com âncora igual ao nome da categoria. *Pronto quando:* a URL Inspection devolver "Discovered" ou melhor para as quatro na mesma leitura.
+3. **PISO DA 25.2, CONTADO NOS DOIS BANCOS HOJE E NÃO ESTIMADO: 99 publicáveis, ZERO sem `url_busca`.** Sem `url_produto`: **71 de 99** (40 peças, 31 modelos), **todos com `motivo_sem_url_produto` escrito registro a registro** — dívida de mercado pela 25.4-b.4. **Nenhum item publicável desta ilha está sem saída de compra.** **Zero link de afiliado gerado nesta ilha nesta semana:** o teto de geração é só da ilha em foco (seção 12), e esta não é a em foco.
+4. **O QUE CONTINUA ABERTO E NÃO É DESTA LEITURA, e é o item de maior ROI desta ilha:** o item 1 do despacho de 16/12 — a credencial da Open API de Afiliados da Shopee, que esta ilha declara bloqueada e que **rodou na rodametria em 07/12 e 10/12** —, porque dele dependem as **40 peças em `degrau: 4`** que poderiam trocar busca por ficha. Segue com prioridade NORMAL e continua sendo o único item desta ilha que pede trabalho. E seguem abertos os sete links de compra mortos de 28 medidos pela ronda técnica de hoje, que é o despacho logo abaixo deste e que a leitura semanal **não duplica**.
+
+**NADA FOI APAGADO DE DESPACHO ANTERIOR NESTA PASSADA, e isso é medição:** o `manifest.json` desta ilha segue na revisão **98**, a mesma de 20/11 — nenhuma execução entregou nada desde então, então não há item cumprido a riscar.
+
 ## DESPACHO DA SENTINELA — 2026-12-23 (RONDA DIÁRIA TÉCNICA, ilha escolhida pela dívida da seção 12) — A ILHA TEVE A PRIMEIRA COBERTURA TOTAL DE TESTE DE VIDA DA SUA HISTÓRIA, 28 DE 28 FICHAS NUMA PASSADA, E O NÚMERO QUE SAIU DELA É 7 MORTAS EM 28 (25%), COM CINCO MORTES QUE NENHUMA RONDA ANTERIOR TINHA VISTO
 
 **ESTE DESPACHO NÃO ABRE BLOCO.** Ilha fora do foco, modo de medição (1.2-b.1): mede e registra. **ZERO CONSERTOS NESTA RONDA, e isso é escolha medida e não omissão:** nenhum dos nove achados abaixo cabe na lista fechada da 19.1 — são dado de banco, código de snippet, ou escolha entre duas opções defensáveis, todos da 19.2.

@@ -279,3 +279,28 @@ variação vira ruído.
 - Indexação: 10 de 14 pela 13ª leitura seguida. As 4 fora são as mesmas de 21/09, hoje com **86 dias**, e trocaram de estado entre si outra vez. Pela 14.6, "unknown" é falha de DESCOBERTA e a alavanca é link interno, não texto.
 - **PISO DA 25.2 NESTA ILHA, contado nos dois bancos hoje e não estimado: 99 publicáveis (54 em `pecas.json` e 45 em `modelos-robo.json`), ZERO sem `url_busca`.** Sem `url_produto`: **71 de 99** (40 peças e 31 modelos), **todos com `motivo_sem_url_produto` escrito registro a registro** — pela 25.4-b.4 é dívida de mercado com causa, não item intestável. Fora do universo publicável: 7 `excluido_do_banco` e 1 `nao_publicavel` (`multi-ho401`).
 - **ACHADO DE RECEITA, E ELE É NOVO: A ROTA QUE ESTA ILHA DECLARA BLOQUEADA HÁ DEZ SEMANAS RODOU NA IRMÃ HÁ NOVE DIAS.** Ver o item 1 do despacho desta data.
+
+---
+
+## Leitura semanal de 2026-12-23 — janela 15→21/12 (7 dias), medida pela nuvem (`dados/search-console-2026-12-23.md`) e conferida no Chrome do Raphael
+
+**8 impressões, 0 clique, posição média 6,0** (contra 7, 0 e 9,4 em 16/12). **CATORZE semanas seguidas com a dimensão `query` VAZIA** — 100% das consultas anonimizadas pelo Google. Por isso não há tabela por consulta nesta ilha, e a banda da 12.1 só se apura por página.
+
+| consulta | — |
+|---|---|
+| (nenhuma — 100% anonimizadas pela 14ª semana) | — |
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /quantos-m2-o-robo-aspirador-limpa-por-carga/ | 3,5 | 10,0 | 4 | 0 | 1-3 |
+| /qual-peca-serve-no-meu-robo-aspirador/ | 5,5 | 16,0 | 2 | 0 | 4-10 |
+| /pecas/filtros/wap/ | 11,0 | sem impressão | 1 | 0 | **11-20** |
+| /quantos-pa-o-robo-aspirador-precisa/ | 12,0 | 5,5 | 1 | 0 | **11-20** |
+| /filtro-universal-de-robo-aspirador/ | sem impressão | 9,0 | 0 | 0 | sem impressão |
+| as outras 9 URLs do sitemap | sem impressão | sem impressão | 0 | 0 | sem impressão |
+
+- **A PÁGINA DO DINHEIRO DESTA ILHA SAIU DA BANDA 11-20 SOZINHA:** `/qual-peca-serve-no-meu-robo-aspirador/` de **16,0 para 5,5**. É a página que termina num produto do banco, e pela 12.1 **página que sobe não se toca** — a linha nomeada do despacho de 16/12 para esta página fica, portanto, SUSPENSA por mais uma semana, e isso é decisão medida, não esquecimento.
+- `/quantos-m2-o-robo-aspirador-limpa-por-carga/` foi de 10,0 para **3,5**, a melhor posição por página já medida nesta ilha.
+- **DUAS LINHAS NA BANDA 11-20, as duas com 1 impressão:** `/pecas/filtros/wap/` 11,0 (voltou à disputa) e `/quantos-pa-o-robo-aspirador-precisa/` 12,0 (desceu de 5,5). **Registradas, não despachadas:** ilha fora do foco, modo de medição (1.2-b.1).
+- Indexação: 10 de 14 pela **14ª** leitura seguida. As 4 fora são as mesmas de 21/09, hoje com **93 dias**, e o saldo de estado desta janela é **duas para trás e uma para a frente**: `/pecas/` e `/pecas/filtros/xiaomi/` caíram para "URL is unknown to Google", `/pecas/filtros/` voltou para "Discovered", `/pecas/filtros/electrolux/` ficou em "Discovered".
+- **PISO DA 25.2 NESTA ILHA, contado nos dois bancos hoje e não estimado: 99 publicáveis (54 em `pecas.json` e 45 em `modelos-robo.json`), ZERO sem `url_busca`.** Sem `url_produto`: **71 de 99** (40 peças e 31 modelos), **todos com `motivo_sem_url_produto` escrito registro a registro** — dívida de mercado com causa pela 25.4-b.4. Fora do universo publicável: 7 `excluido_do_banco` e 1 `nao_publicavel`. Contagem conferida registro a registro nesta passada, pelo campo `status`, e não herdada da leitura anterior.

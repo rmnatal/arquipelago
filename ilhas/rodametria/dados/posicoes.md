@@ -167,3 +167,33 @@ Uma linha por leitura semanal, por consulta ou por página. **Nunca sobrescrever
 - **INTERLINKAGEM ENTRE ILHAS: ZERO, REMEDIDO HOJE nas QUATRO homes** (`curl` com quebra de cache, procurando o domínio das outras cinco ilhas no HTML servido: clubedomosaico 124.335 bytes, rodametria 128.204, robometria 103.587, aquametria 97.432 — nenhuma aponta para nenhuma). **E isto fica como está, de propósito:** os quatro nichos não se tocam, então link cruzado seria link sem razão editorial — o padrão de troca de link que a 12.1 proíbe. A linha existe para a próxima leitura não remedir por hábito.
 - **BACKLINK e MARCA: ainda sem dado.** Nenhuma consulta de marca própria apareceu em nenhuma das quatro ilhas nesta janela.
 - Rampa: **MANTÉM O RITMO NORMAL** — `piso: abaixo` (12 de 40), 21.1 e 21.8.
+
+---
+
+## Leitura semanal de 2026-12-23 — janela 15→21/12 (7 dias), medida pela nuvem (`dados/search-console-2026-12-23.md`) e conferida no Chrome do Raphael
+
+**30 impressões, 0 clique, posição média 8,4** (contra 54, 0 e 12,7 em 16/12). Duas consultas nomeadas em 30 impressões — 28 anonimizadas.
+
+| consulta | página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|---|
+| patinete eletrico peso maximo | /peso-maximo-patinete-eletrico/ | 1,0 | não estava na tabela | 1 | 0 | 1 a 3 — NÃO TOQUE |
+| moto eletrica aguenta quantos quilos | /peso-maximo-patinete-eletrico/ | 53,0 | não estava na tabela | 1 | 0 | 21+ — e a página servida é de PATINETE |
+| patinete eletrico suporta quantos kg | /peso-maximo-patinete-eletrico/ | fora da janela | 11,0 | 0 | 0 | saiu da tabela |
+| ncm scooter eletrica | / | fora da janela | 65,3 | 0 | 0 | saiu da tabela |
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /peso-maximo-patinete-eletrico/ | 8,5 | 8,0 | 24 | 0 | 4-10 |
+| /veiculos/bicicleta-eletrica/ | 8,0 | sem impressão | 4 | 0 | 4-10 |
+| / | 4,0 | 35,5 | 1 | 0 | 4-10 |
+| /veiculos/patinete-eletrico/ | 12,0 | sem impressão | 1 | 0 | **11-20** |
+| /para-lojas/ | sem impressão | 95,0 | 0 | 0 | saiu da janela |
+| as outras 8 URLs do sitemap | sem impressão | sem impressão | 0 | 0 | sem impressão |
+
+- **A SERP DESTA CONSULTA FOI ABERTA HOJE NO CHROME DO RAPHAEL, e é a medição que explica o CTR 0%.** `patinete eletrico peso maximo`, `gl=br`, `hl=pt-BR, 23/12/2026 às 20h0xZ, vista pela Sentinela. O que ocupa a tela, de cima para baixo: (1) uma **Visão Geral de IA** que responde a pergunta inteira — *"entre 100 kg e 120 kg, enquanto modelos mais reforçados ou off-road costumam chegar a 150 kg"* —, citando Honeywhale, Mercado Livre, eFácil, Amazon e YouTube, e **a rodametria não está entre as fontes citadas**; (2) um bloco de produtos patrocinados e de Shopping com dezenas de cartões; (3) "As pessoas também perguntam"; (4) só então os resultados da web, começando por Amazon, Honeywhale (`/patinete-eletrico-150-kg`, 9/nov/2026), lista do Mercado Livre, G1, vmotosoco.com.br, andaeletrico.com.br, Shopee, Reddit e YouTube. **`rodametria.com.br` não apareceu na primeira página desta SERP**, enquanto a Search Console dá posição **1,0** com 1 impressão à mesma consulta — a SERP lida é de desktop e logada, e a divergência fica REGISTRADA e não resolvida, porque resolver exigiria medir a superfície de onde veio a impressão.
+- **O QUE ESSA SERP MUDA DE DIAGNÓSTICO, e é o achado da leitura:** as três alavancas de CTR que a 12.1 nomeia para a banda 4-10 **já estão todas no ar** nesta página, medidas hoje no HTML servido — o `<title>` promete o número (*"As fichas que declaram dizem 120 kg"*), a `meta description` promete a contagem e a fonte (*"Dos 17 veículos que a gente leu, 3 declaram carga máxima"*), e há `FAQPage` em JSON-LD. Mesmo assim são **87 impressões em três semanas com ZERO clique**. Logo o CTR 0% desta página **não é defeito de título**, e uma quarta tentativa na mesma alavanca seria gastar execução no lugar errado. O que a SERP mostra é que entre o leitor e qualquer resultado orgânico há uma resposta de IA e um muro de anúncios — e a alavanca que sobra é a da **seção 5** (visibilidade em IA), não a da 12.1.
+- **E A LACUNA DE DADO QUE SUSTENTA ESSA ALAVANCA ESTÁ MEDIDA NO BANCO:** `dados/veiculos.json` tem **17 registros e apenas 3 declaram `carga_max_kg`** (maxshot-v1, maxshot-v1spro e playbik, os três com 120 kg); os outros 14 trazem `"nao colhido: nenhuma das fontes deste registro declara este campo"`, que é causa escrita e honesta. **As fontes que a Visão Geral cita são exatamente as que têm tabela por modelo** — e duas delas são da Honeywhale, marca de dois registros deste banco (`honeywhale-m2-max` e `honeywhale-h3`), cujo próprio site declara 150 kg para quatro modelos, segundo o resultado lido na SERP de hoje.
+- **BACKLINK e MARCA: ainda sem dado.** Nenhuma consulta de marca própria apareceu em nenhuma das quatro ilhas nesta janela.
+- **INTERLINKAGEM ENTRE ILHAS: medida hoje e é ZERO.** As quatro home no ar não trazem uma ocorrência do domínio de nenhuma irmã (medido por `grep` nos quatro HTML servidos). Não vira item: os quatro nichos — aquarismo, robô aspirador, mosaico e mobilidade elétrica — não se tocam por assunto, e link entre eles seria sinal sem relevância tópica, que é o oposto do que a 14.7 chama de alavanca. Fica registrado para a leitura seguinte não remedir.
+- **PISO DA 25.2 NESTA ILHA, contado na vitrine publicada hoje e não estimado: 13 cartões nas três páginas de produto, ZERO sem `url_busca` e ZERO sem `url_produto`** — a única das quatro ilhas com o par completo em 100% dos itens servidos. `dados/veiculos.json` e `dados/pecas.json` estão com `publicar: false` e por isso ficam fora do universo publicável. As três páginas foram abertas no ar hoje e **as três servem link de compra com `rel="sponsored"` e a linha "Veja todos"** — 50, 35 e 4 encurtadores distintos —, então o defeito de lugar da 25.2-c não está de pé em nenhuma delas hoje.
+- Rampa: **MANTÉM O RITMO NORMAL** — `piso: abaixo` (12 de 40), 21.1 e 21.8.

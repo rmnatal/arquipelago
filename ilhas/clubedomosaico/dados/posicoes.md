@@ -572,3 +572,68 @@ A tabela por PÁGINA completa, com as 26 páginas que tomaram impressão, está 
 - **O ÚNICO CLIQUE NOMEADO DA SEMANA:** `picassiete` → `/como-fazer/o-que-e-mosaico-picassiete/`, posição 1,0, CTR 100%. Os outros 8 estão anonimizados.
 - Indexação: as MESMAS 8 URLs fora do índice de 25/11, hoje com 26 dias, e **duas andaram para trás para "URL is unknown to Google"**. Pela 14.6, **não dobra** — e nada chegaria ao ar de qualquer forma.
 - Piso da 25.2 nesta ilha, contado no banco hoje e não estimado: **43 publicáveis nos cinco arquivos `materiais-*.json`, ZERO sem `url_busca`**. Sem `url_produto`: **19 de 43**, todos com `motivo_sem_ficha` escrito registro a registro — 13 deles as pastilhas GlassMosaic. Pela 25.4-b.4 é dívida de mercado com causa escrita, não item intestável.
+
+---
+
+## Leitura semanal de 2026-12-23 — janela 15→21/12 (7 dias), medida pela nuvem (`dados/search-console-2026-12-23.md`) e conferida no Chrome do Raphael
+
+**643 impressões, 10 cliques, posição média 8,5** (contra 575, 9 e 8,9 em 16/12). Quarto recorde seguido nas três grandezas. **48 consultas nomeadas** em 643 impressões — 553 anonimizadas. 47 páginas com impressão, contra 42 em 16/12.
+
+**A BANDA 11-20 POR CONSULTA NOMEADA — 17 LINHAS, contra 16 em 16/12. É a maior concentração de banda do dinheiro do arquipélago inteiro, e é na ilha que está fora da fábrica.**
+
+| consulta | página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|---|
+| pastilhas para mosaico artesanato | /materiais/pastilhas-para-mosaico/ | 14,0 | não estava na tabela | 3 | 0 | **11-20** |
+| selador para mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 13,3 | 11,9 | 3 | 0 | **11-20** |
+| alicates para mosaico | /materiais/alicate-para-mosaico/alicate-para-mosaico-8-polegadas-boca-redonda-e-plana/ | 14,5 | 14,5 | 2 | 0 | **11-20** |
+| borracha de passar rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 11,0 | não estava na tabela | 2 | 0 | **11-20** |
+| esponja para limpar rejunte | /materiais/rejunte-para-mosaico/esponja-para-limpar-rejunte-kit-3-ou-5-unidades/ | 12,0 | 12,0 | 2 | 0 | **11-20** |
+| material para mosaico | / | 13,0 | não estava na tabela | 2 | 0 | **11-20** |
+| pastilha para mosaico artesanato | /materiais/pastilhas-para-mosaico/ | 13,0 | 13,0 | 2 | 0 | **11-20** |
+| selador mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 11,0 | 12,0 | 2 | 0 | **11-20** |
+| torques para mosaico | /materiais/torques-para-mosaico/kit-torques-para-mosaico-com-pinca-e-riscador-6-pecas/ | 19,5 | 19,5 | 2 | 0 | **11-20** |
+| alicate para mosaico | /materiais/alicate-para-mosaico/alicate-para-mosaico-8-polegadas-boca-redonda-e-plana/ | 16,0 | 16,0 | 1 | 0 | **11-20** |
+| cola para rejunte | /materiais/qual-cola-usar-no-mosaico/ | 12,0 | 12,0 | 1 | 0 | **11-20** |
+| material para fazer mosaico | /materiais/ | 12,0 | 12,0 | 1 | 0 | **11-20** |
+| onde comprar pastilhas para mosaico | /materiais/pastilhas-para-mosaico/ | 20,0 | 20,0 | 1 | 0 | **11-20** |
+| pastilha de vidro preto | /materiais/pastilha-de-vidro-para-mosaico/pastilha-de-vidro-preta-para-mosaico/ | 11,0 | 11,0 | 1 | 0 | **11-20** |
+| pastilhas mosaico artesanato | /materiais/pastilhas-para-mosaico/ | 16,0 | 16,0 | 1 | 0 | **11-20** |
+| seladora para mdf cru | /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 11,0 | 13,2 | 1 | 0 | **11-20** |
+| rejunte dourado para banheiro | /materiais/rejunte-para-mosaico/rejunte-para-mosaico-ouro-metalico-altezza-1-kg/ | 12,0 | não estava na tabela | 1 | 0 | **11-20** |
+| rejunte para mosaico | /materiais/rejunte-para-mosaico/ | 5,6 | não estava na tabela | 7 | 0 | 4 a 10 |
+| como fazer mosaico | /como-fazer/ | 10,5 | não estava na tabela | 6 | 0 | 4 a 10 |
+| borracha de rejunte | /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 8,8 | não estava na tabela | 4 | 0 | 4 a 10 |
+| cola para mosaico | /materiais/qual-cola-usar-no-mosaico/ | 10,0 | não estava na tabela | 3 | 0 | 4 a 10 |
+| cola de rejunte | /materiais/qual-cola-usar-no-mosaico/ | 1,0 | 1,0 | 1 | 0 | 1 a 3 — NÃO TOQUE |
+| picassiete | /como-fazer/o-que-e-mosaico-picassiete/ | 3,5 | 1,0 | 2 | 0 | 1 a 3 — NÃO TOQUE |
+| cascorez extra | /materiais/qual-cola-usar-no-mosaico/ | 2,0 | 2,0 | 1 | 0 | 1 a 3 — NÃO TOQUE |
+| material para mosaico de azulejo | /materiais/ | 2,0 | 2,0 | 1 | 0 | 1 a 3 — NÃO TOQUE |
+| as outras 23 consultas nomeadas (48 no total) | várias | 8,0 a 49,0 | — | 1 a 3 cada | 0 | várias |
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /materiais/qual-cola-usar-no-mosaico/ | 6,8 | 6,3 | 178 | **4** | 4-10 |
+| /materiais/alicate-para-mosaico/ | 12,2 | 10,3 | 42 | 0 | **11-20** |
+| / | 9,9 | 11,4 | 41 | **3** | 4-10 |
+| /materiais/rejunte-para-mosaico/espatula-de-borracha-eva-para-rejunte/ | 9,0 | 8,6 | 33 | 0 | 4-10 |
+| /materiais/pastilhas-para-mosaico/ | 13,4 | 15,7 | 32 | 0 | **11-20** |
+| /como-fazer/o-que-e-trencadis/ | 5,0 | 6,5 | 30 | 0 | 4-10 |
+| /como-fazer/ | 9,5 | 14,0 | 27 | 0 | 4-10 |
+| /como-fazer/o-que-e-mosaico-picassiete/ | 4,0 | 5,1 | 26 | 0 | 4-10 |
+| /materiais/rejunte-para-mosaico/rejunte-para-mosaico-ouro-metalico-altezza-1-kg/ | 10,8 | não estava na tabela | 26 | 0 | **11-20** |
+| /materiais/acabamento/ | 5,5 | 7,4 | 23 | 0 | 4-10 |
+| /materiais/acabamento/diluir-o-verniz-do-mosaico/ | 10,6 | não estava na tabela | 22 | **1** | **11-20** |
+| /materiais/rejunte-para-mosaico/esponja-para-limpar-rejunte-kit-3-ou-5-unidades/ | 9,4 | 9,9 | 22 | 0 | 4-10 |
+| /materiais/rejunte-para-mosaico/ | 7,4 | 6,1 | 21 | 0 | 4-10 |
+| /materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/ | 9,5 | 10,1 | 21 | 0 | 4-10 |
+| /materiais/pastilha-de-vidro-para-mosaico/ | 23,4 | não estava na tabela | 18 | 0 | 21+ |
+| /materiais/ | 10,3 | 17,1 | 11 | **1** | **11-20** |
+| /loja/ | 7,0 | não estava na tabela | 5 | **1** | 4-10 |
+| as outras 30 páginas com impressão | 1,0 a 23,4 | — | 1 a 13 cada | 0 | várias |
+
+- **OS DEZ CLIQUES CAÍRAM EM CINCO PÁGINAS, e nenhum deles aparece em consulta nomeada** (todas as 48 consultas nomeadas somam ZERO clique): `/materiais/qual-cola-usar-no-mosaico/` 4, a home 3, `/materiais/acabamento/diluir-o-verniz-do-mosaico/` 1, `/materiais/` 1 e `/loja/` 1. **É a primeira vez que `/loja/` recebe clique**, e com CTR de 20% em 5 impressões.
+- **A LINHA DE MAIOR ROI DO ARQUIPÉLAGO HOJE É `/materiais/alicate-para-mosaico/`: 42 impressões em 12,2, ZERO clique — e a MESMA consulta é servida por DUAS páginas desta ilha, em posições muito diferentes.** `alicate para mosaico` aparece em **16,0** pela ficha filha e em **31,0** pela mãe; `alicates para mosaico` aparece em **14,5** pela filha e em **32,0** pela mãe. A mãe dobrou de impressão em uma semana (21 → 42) e piorou de posição (10,3 → 12,2). Isso é canibalização medida entre mãe e filha, com a mãe levando a impressão e a filha levando a posição.
+- **A FAMÍLIA `mdf cru` CONTINUA INTEIRA NA BANDA 11-20, com a melhor linha subindo:** `seladora para mdf cru` 13,2 → **11,0**, `selador mdf cru` 12,0 → **11,0**, `selador para mdf cru` 11,9 → 13,3 — as três servidas por `/materiais/acabamento/seladora-para-madeira-artfix-base-agua-3-6-litros/`, que soma 21 impressões em 9,5 com ZERO clique.
+- **A PÁGINA DO DINHEIRO SEGUE EM 1,0 NA CONSULTA DE REJUNTE+COLA:** `cola de rejunte` 1,0, servida por `/materiais/qual-cola-usar-no-mosaico/`, que soma **178 impressões, 4 cliques, posição 6,8**. Pela 12.1, 1-3 **não se toca**.
+- Indexação: **98 de 105 (93%)**, uma a mais que em 16/12. As 7 fora têm o saldo de estado desta janela em **três para trás** (`/loja/bandejas/`, `/loja/bandejas-2/` e o `rolo-de-espelho` caíram para "URL is unknown to Google") contra **duas para a frente** (o `kit-5-plaquinhas` entrou no índice e o `torques-vonder` voltou de "unknown" para "Discovered").
+- Piso da 25.2 nesta ilha, contado no banco hoje e não estimado: **43 publicáveis nos cinco arquivos `materiais-*.json`, ZERO sem `url_busca`**. Sem `url_produto`: **19 de 43**, todos com `motivo_sem_ficha` escrito registro a registro. Contagem conferida registro a registro nesta passada, pelo campo `status`, e não herdada.

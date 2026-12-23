@@ -99,6 +99,21 @@ e os dois são passo do Raphael. **A receita do Arquipélago em 22/10/2026 é de
 — e nenhum desfecho desta seção pode ser lido como medição dela.
 
 
+## DESPACHO DA SENTINELA — 2026-12-23 (LEITURA SEMANAL) — ILHA EM MODO DE MEDIÇÃO (1.2-b.1): 100% DE INDEXAÇÃO PELA SEGUNDA VEZ, A PÁGINA QUE ESTAVA FORA HÁ CINCO LEITURAS ENTROU EM 3,8, E A CANIBALIZAÇÃO `__trashed` DESABOU DE 16 PARA 2 SOZINHA
+
+**ESTE DESPACHO NÃO ABRE BLOCO E NÃO PROPÕE ACELERAÇÃO.** Ilha fora do foco, modo de medição (1.2-b.1): mede e registra. As linhas abaixo existem para a execução que reservar esta ilha quando o foco sair não gastar passada redescobrindo.
+
+**RAMPA: MANTÉM.** `piso: atingido`; **52 de 52 indexadas (100%)**, 0 não indexada e 0 sem veredito, e a série continuaria autorizando dobrar — o que impede leva nova é o foco total e absoluto na rodametria (1.2), nunca a 14.6.
+
+1. **REGISTRO — A DÍVIDA DE INDEXAÇÃO MAIS VELHA DESTA ILHA FECHOU SOZINHA.** `/peixes/tetras/quantos-litros-para-tetra-neon/` estava em "Crawled - currently not indexed" desde 18/11, por cinco leituras seguidas, com zero impressão em quatro janelas. Hoje está no índice e mediu **10 impressões na posição 3,8**. Nenhum bloco foi escrito em cima daquele sintoma em nenhuma das cinco leituras, e a decisão de não escrever está medida como certa. **Nenhuma ação.**
+2. **REGISTRO — A CANIBALIZAÇÃO `__trashed` DESABOU DE 16 PARA 2 IMPRESSÕES EM UMA SEMANA, SOZINHA.** A série é 11 (09/12) → 16 (16/12) → **2** (hoje). O despacho de 16/12 dizia que, quando esta ilha voltasse ao foco, isto deixaria de ser registro e viraria item; **o número de hoje tira a urgência disso** e quem reservar a ilha remede antes de abrir qualquer bloco. **Nenhuma ação agora.**
+3. **REGISTRO — DUAS PÁGINAS SE MOVERAM MUITO, EM SENTIDOS OPOSTOS, SEM NINGUÉM TOCAR NELAS:** `/calculadora-de-potencia-do-aquecedor/` de **4,7 para 52,9** (12 impressões) e `/calculadora-de-iluminacao/` de **18,5 para 7,8** (12 impressões). A primeira é a mesma que havia subido vinte e três casas em 16/12. Pela 12.1 nada disso autoriza mexer: a de iluminação está SUBINDO e não se toca, e a do aquecedor caiu para a banda 21+, que é lacuna de cobertura de intenção e não conserto de detalhe. **Nenhuma ação:** 1.2.
+4. **REGISTRO — AS LINHAS DE BANDA 11-20 DE HOJE, para quando o foco sair:** por consulta, `tetra peixe` 12,0, `acarás` 19,0 e `tetras peixe` 20,0, as três servidas por páginas-mãe de categoria; por página, `/calculadora-de-litragem/` 18,3, `/peixes/tetras/` 19,3 e a home 17,8. **Nenhuma ação agora.**
+5. **PISO DA 25.2, CONTADO NOS QUATRO BANCOS DE PRODUTO HOJE E NÃO ESTIMADO: 78 itens, ZERO sem `url_busca`.** Sem `url_produto`: **42 de 78**, **todos com causa escrita registro a registro** — dívida de mercado pela 25.4-b.4. **Nenhum item publicável desta ilha está sem saída de compra.** **Zero link de afiliado gerado nesta ilha nesta semana**, e a causa é de regra e não de esforço: o teto de geração de link é só da ilha em foco (seção 12), e esta ilha não é a em foco.
+6. **O QUE CONTINUA ABERTO E NÃO É DESTA LEITURA:** os dois itens do despacho de 07/12 (links de entrada de miolo nas duas páginas institucionais e a rota `/casca` em `rest_no_route`).
+
+**NADA FOI APAGADO DE DESPACHO ANTERIOR NESTA PASSADA, e isso é medição:** o `manifest.json` desta ilha segue na revisão **138**, a mesma de 06/11 — nenhuma execução entregou nada desde então, então não há item cumprido a riscar.
+
 ## DESPACHO DA SENTINELA — 2026-12-21 (RONDA DIÁRIA TÉCNICA, 14h3xZ–15h0xZ) — **ESTA É A ÚNICA RAIZ VIVA SEM A CURA DA PORTA DA 29.4, NA SEMANA EM QUE A PORTA CAIU DOZE VEZES NAS OUTRAS TRÊS**
 
 Ronda de 2026-12-21. **Ilha escolhida pela regra de dívida da seção 12, e a conta vai dita porque o campo que a regra lê empata:** nenhuma ilha recebeu byte de tela desde a ronda anterior (a rodametria teve duas execuções hoje e as duas fecharam na revisão 237, sem arquivo de visitante), então vale a segunda metade da regra — e **três ilhas empatam em `ultima_ronda: 2026-12-16T20:05Z` porque a leitura semanal de 16/12 escreveu o mesmo valor nas quatro**. Pela ronda **TÉCNICA** de verdade: clubedomosaico 18–19/12, robometria 16/12, **aquametria 07/12 — 14 dias**. Esta ilha é `prioridade: 2` e por isso perde todo desempate da seção 1; foi assim que ficou duas semanas sem ronda enquanto as irmãs foram medidas três vezes.

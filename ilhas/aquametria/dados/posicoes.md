@@ -467,3 +467,50 @@ As 5 consultas nomeadas somam 6 das 477 impressões — **98,7% anonimizado**. A
 - **A CANIBALIZAÇÃO POR CAMINHO `__trashed` CRESCEU: de 11 para 16 impressões em uma semana.** `/peixes-2__trashed/ciclideos-anoes/quantos-litros-para-ramirezi/` com 14 em 5,2 e `/peixes-2__trashed/acaras/` com 2 em 8,0. Nenhuma das duas está nas 52 URLs do sitemap. **Registrado e não despachado**, pela segunda leitura seguida.
 - A única fora do índice segue `/peixes/tetras/quantos-litros-para-tetra-neon/`, **quinta leitura em "Crawled - currently not indexed"**, com zero impressão pela quarta janela.
 - **PISO DA 25.2 NESTA ILHA, contado nos quatro bancos de produto hoje e não estimado: 78 itens, ZERO sem `url_busca`.** Sem `url_produto`: **42 de 78** (18 de aquecedor, 15 de iluminação, 5 de filtro, 4 de mídia), **todos com `afiliado.motivo` ou `motivo_sem_url_produto` escrito registro a registro** — dívida de mercado com causa pela 25.4-b.4. **Nenhum item publicável desta ilha está sem saída de compra.**
+
+---
+
+## Leitura semanal de 2026-12-23 — janela 15→21/12 (7 dias), medida pela nuvem (`dados/search-console-2026-12-23.md`) e conferida no Chrome do Raphael
+
+**249 impressões, 2 cliques, posição média 10,2** (contra 304, 3 e 8,1 em 16/12). 13 consultas nomeadas em 249 impressões — 236 anonimizadas pelo Google. 36 páginas com impressão.
+
+| consulta | página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|---|
+| mikrogeophagus ramirezi | /peixes/ciclideos-anoes/quantos-litros-para-ramirezi/ | 2,0 | não estava na tabela | 1 | 0 | 1 a 3 — NÃO TOQUE |
+| aqua metria | / | 3,0 | não estava na tabela | 1 | 0 | 1 a 3 — NÃO TOQUE |
+| midia biologica ocean tech | /calculadora-de-midia-filtrante/ | 4,0 | não estava na tabela | 1 | 0 | 4 a 10 — CTR |
+| tetra peixe | /peixes/tetras/ | 12,0 | não estava na tabela | 1 | 0 | **11 a 20 — é aqui que mora o dinheiro** |
+| acarás | /peixes/acaras/ | 19,0 | não estava na tabela | 1 | 0 | **11 a 20 — é aqui que mora o dinheiro** |
+| tetras peixe | /peixes/tetras/ | 20,0 | não estava na tabela | 1 | 0 | **11 a 20 — é aqui que mora o dinheiro** |
+| litragem aquario | / | 33,5 | não estava na tabela | 2 | 0 | 21+ — lacuna de cobertura de intenção |
+| o que é acará | /peixes/acaras/ | 37,5 | não estava na tabela | 2 | 0 | 21+ |
+| acara açu | /peixes/acaras/ | 43,0 | não estava na tabela | 1 | 0 | 21+ |
+| peixe acará açu | /peixes/acaras/ | 51,0 | não estava na tabela | 1 | 0 | 21+ |
+| medidor de litros | /calculadora-de-litragem/ | 55,0 | não estava na tabela | 1 | 0 | 21+ |
+| litragem aquario | /calculadora-de-litragem/ | 73,0 | não estava na tabela | 1 | 0 | 21+ |
+| quanto é tetra | /peixes/tetras/ | 83,0 | não estava na tabela | 1 | 0 | 21+ |
+
+| página | posição hoje | posição semana passada | impressões | cliques | banda |
+|---|---|---|---|---|---|
+| /calculadora-de-midia-filtrante/ | 4,5 | 4,8 | 80 | **1** | 4-10 |
+| /peixes/acaras/quantos-litros-para-acara-bandeira/ | 5,6 | 6,1 | 19 | **1** | 4-10 |
+| /calculadora-de-vazao-do-filtro/ | 7,4 | 6,9 | 17 | 0 | 4-10 |
+| /calculadora-de-litragem/ | 18,3 | 17,0 | 13 | 0 | **11-20** |
+| /calculadora-de-iluminacao/ | 7,8 | 18,5 | 12 | 0 | 4-10 |
+| /calculadora-de-potencia-do-aquecedor/ | 52,9 | 4,7 | 12 | 0 | 21+ |
+| /peixes/tetras/ | 19,3 | 15,1 | 11 | 0 | **11-20** |
+| /peixes/acaras/quantos-litros-para-oscar/ | 6,0 | 6,7 | 10 | 0 | 4-10 |
+| /peixes/bettas/quantos-litros-para-betta/ | 7,8 | 7,7 | 10 | 0 | 4-10 |
+| /peixes/tetras/quantos-litros-para-tetra-neon/ | 3,8 | sem impressão (fora do índice) | 10 | 0 | 1-3 |
+| /peixes/acaras/ | 30,9 | 30,9 | 9 | 0 | 21+ |
+| /peixes/ciclideos-anoes/quantos-litros-para-ramirezi/ | 5,4 | 1,2 | 8 | 0 | 4-10 |
+| / | 17,8 | 40,7 | 4 | 0 | **11-20** |
+| /peixes-2__trashed/ciclideos-anoes/quantos-litros-para-ramirezi/ | 6,0 | 5,2 | 1 | 0 | 4-10 (CANIBALIZAÇÃO) |
+| /peixes-2__trashed/acaras/ | 8,0 | 8,0 | 1 | 0 | 4-10 (CANIBALIZAÇÃO) |
+| as outras 21 páginas com impressão | 1,0 a 17,8 | — | 1 a 4 cada | 0 | várias |
+
+- **A ILHA ESTÁ EM 100% DE INDEXAÇÃO PELA SEGUNDA VEZ, e quem entrou foi a página que estava fora há cinco leituras:** `/peixes/tetras/quantos-litros-para-tetra-neon/` saiu de "Crawled - currently not indexed" e mediu **10 impressões em 3,8** na mesma janela. Zero não indexada, zero sem veredito, em 52 URLs do sitemap.
+- **OS DOIS CLIQUES SAÍRAM DE DUAS PÁGINAS DIFERENTES:** `/calculadora-de-midia-filtrante/` (80 impressões em 4,5) e `/peixes/acaras/quantos-litros-para-acara-bandeira/` (19 em 5,6). Em 16/12 os três cliques tinham saído todos da primeira.
+- **TRÊS LINHAS NA BANDA 11-20 POR CONSULTA NOMEADA** — `tetra peixe` 12,0, `acarás` 19,0 e `tetras peixe` 20,0 — e **três páginas**: `/calculadora-de-litragem/` 18,3, `/peixes/tetras/` 19,3 e a home 17,8. **Registradas, não despachadas:** ilha fora do foco, modo de medição (1.2-b.1).
+- **A CANIBALIZAÇÃO `__trashed` CAIU DE 16 PARA 2 IMPRESSÕES, sozinha.** Duas leituras seguidas disseram que ela crescia; esta diz que encolheu sem ninguém tocar em nada. O achado fica registrado com o número dos três momentos — 11 (09/12), 16 (16/12), 2 (hoje) — para a execução que reservar esta ilha não escrever bloco em cima de uma tendência de dois pontos.
+- **PISO DA 25.2 NESTA ILHA, contado nos quatro bancos de produto hoje e não estimado: 78 itens, ZERO sem `url_busca`.** Sem `url_produto`: **42 de 78** (18 de aquecedor, 15 de iluminação, 5 de filtro, 4 de mídia), **todos com `afiliado.motivo` ou `motivo_sem_url_produto` escrito registro a registro** — dívida de mercado com causa pela 25.4-b.4, não item intestável. **Nenhum item publicável desta ilha está sem saída de compra.**
