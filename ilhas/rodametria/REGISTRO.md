@@ -5,6 +5,79 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-24 10h16Z–11h2xZ — **A SÉRIE DA 34.1 ACABOU EM DOZE, E QUEM A DESTRAVOU FOI EXATAMENTE O QUE A PASSADA ANTERIOR PRÉ-REGISTROU: A LEITURA SEMANAL ENTROU NO `main` 56 MINUTOS DEPOIS DAQUELE FECHO E TROUXE FILA. ENTREGUES DUAS COISAS NO AR — O `<title>` DA PÁGINA DO DINHEIRO (ITEM 1 DO DESPACHO) E UM CARTÃO QUE SERVIA PREÇO 118,8% ABAIXO DA LOJA, ESTE ACHADO PELO PRÓPRIO PORTÃO NO MEIO DA PASSADA**
+
+**ESTA PASSADA ENTREGOU BYTE DE TELA, e a 31.1 manda dizer isso com o mesmo cuidado com que as doze anteriores disseram o contrário.** Duas revisões no ar: **240** (o título) e **241** (o preço). O que fez a diferença não foi escolha de trabalho desta execução — foi fila, e a fila chegou pelo canal da **12.2**.
+
+**POR QUE A 34.2 NÃO SE APLICA HOJE, medido antes de concluir.** A **34.1** exige, para "mesma causa", que o bloqueio nomeado na entrada anterior **continue nomeado sem gesto novo no meio**. Houve gesto novo: a **leitura semanal de 23/12** entrou no `main` às **20h20Z** (commit `d314e0f`), **56 minutos** depois do fecho das 19h24Z, e escreveu no `PROMPT.md` desta ilha um despacho com **dois itens de trabalho da Fundação** — e a entrada de ontem já havia nomeado essa leitura como *"a única coisa que destrava"*. A fila deixou de estar vazia pela primeira vez em treze passadas, então esta execução **procurou trabalho dentro da ilha**, que é o que a 34.2 proíbe enquanto a trava está de pé e manda fazer quando ela cai.
+
+**ITEM 1 DA 34.2 CUMPRIDO MESMO ASSIM, porque a 20.2 é de toda execução. REDE E SONDA, NO EGRESSO DA NUVEM DA FUNDAÇÃO (20.16: a parede é UMA POR AMBIENTE).** `rodametria.com.br/`, `/peso-maximo-patinete-eletrico/` e `/wp-sitemap.xml` em **200 nas três passadas** com quebra de cache — **nove medições, zero `000` e zero `403` de proxy**, logo nada a repetir pela seção 4. **A SONDA DA PAREDE, duas ou três linhas e não trinta:** `honeywhale.com.br` **000**, `www.honeywhale.com.br` **000**, `www.gov.br` **000**, `www.extra.com.br` **000**, `www.casasbahia.com.br` **000**, `www.magazineluiza.com.br` **000** — todas com `connect_rejected, HTTP 403` nomeado pelo próprio proxy, que é o código de *fora da lista de permitidos* e não de recusa do host —, contra os controles verdes `rodametria.com.br` **200** e `shopee.com.br` **200** na mesma passada. **A sonda NÃO mudou de veredito, então a parede não se reabre inteira (20.16, regra 2).**
+
+**ITEM 2 DA 34.2 — A FILA RELIDA NO DADO: PELA PRIMEIRA VEZ EM TREZE PASSADAS ELA NÃO ESTÁ VAZIA.** O despacho de 23/12 traz seis itens; **1 e 2 pedem ação da Fundação** e **3 a 6 são REGISTRO**. O item 1 é de CTR e cabia inteiro nesta nuvem; o item 2 pede ficha de fabricante e a sonda acima diz onde ele para.
+
+### O QUE FOI AO AR, PRIMEIRA ENTREGA — O `<title>` DA ÚNICA PÁGINA DESTA ILHA QUE RANQUEIA
+
+**O DEFEITO, MEDIDO NO AR ÀS 10h2xZ DE HOJE e não herdado de relatório:** `https://rodametria.com.br/peso-maximo-patinete-eletrico/` servia `<title>` e `og:title` iguais a *"Quantos quilos um patinete elétrico aguenta? As fichas que declaram dizem 120 kg"*, com o `<h1>` em *"Peso máximo suportado por patinete elétrico"*. **As duas consultas nomeadas da janela 15→21/12 são as duas provas, uma de cada lado**, e as duas estão em `dados/posicoes.md`:
+
+| consulta | posição | de onde saem as palavras |
+|---|---|---|
+| `patinete eletrico peso maximo` | **1,0** — a melhor da história desta ilha | do **`<h1>`**, que o `<title>` não tinha |
+| `moto eletrica aguenta quantos quilos` | **53,0**, servida por uma página de PATINETE | do **`<title>`** de então |
+
+**O título anunciava a página para a família ERRADA de veículo e não trazia a palavra da consulta que ela ganha.** Impressão em 53,0 é impressão gasta.
+
+**O QUE MUDOU, e o que deliberadamente NÃO mudou.** No ar na revisão **240**: `<title>` e `og:title` da F3, nas **duas** formas que a função produz — com banco, *"Peso máximo de patinete elétrico: 120 kg nas fichas que declaram"*, e sem banco, *"Peso máximo de patinete elétrico: o que a ficha precisa declarar"*. **O `<h1>` não mudou um byte**, porque é ele que está ganhando em 1,0 e a 12.1 é literal (*"não mexer em página que está subindo"*); **a URL não mudou** (12.1, nunca); e **nenhuma palavra saiu do corpo** — `aguenta` e `quantos quilos` seguem no `<h2>`, na tabela e no `VOZ.md`, que é onde elas valem. O que elas não podem mais fazer é assinar a aba.
+
+**O NÚMERO CONTINUA NO TÍTULO E MUDOU DE LUGAR, e esta é a metade da 12.1 que não se desfaz:** a banda 4-10 pede *"título que promete o NÚMERO"* e a página segue em **8,5**. O `120 kg` saiu do caractere **63** para o **34**, de um título de 79 para um de 64 caracteres — **título de 79 é cortado na SERP justamente no fim, que era onde a promessa morava**. Promessa que o Google corta não é promessa.
+
+**E O PLURAL PASSOU A CONCORDAR COM QUEM O USA (32.8):** `nas fichas que declaram` com dois ou mais declarantes, `na única ficha que declara` com um. A forma anterior carregava o plural literal, e o banco de hoje tem três — num dia de um só, ela publicaria a concordância errada **no campo que o Google guarda**.
+
+**MEDIDO NO AR, nas três leituras que importam:** duas com quebra de cache e **uma sem**, que é o que o visitante anônimo recebe. As três servem o título novo, com `og:title` idêntico letra por letra e o `<h1>` intocado.
+
+**PORTÃO NOVO, E ELE NASCEU PELO DEFEITO ACIMA E NÃO POR "PODE ACONTECER" (31.2).** `ferramentas/teste-titulo-da-f3.php` — **76 afirmações sobre 9 mundos fabricados, 0 falha**. Ele é PHP porque o título é decidido em PHP, então **chama** a função em vez de ler o arquivo (seção 8), e **se prova antes de julgar**: o primeiro caso da bateria é o título que estava no ar hoje de manhã, e as duas réguas **têm** de reprová-lo. **A função que decide este campo não tinha uma afirmação sobre si desde que nasceu em 10/12** — quatro números derivados do banco, um teto de 160 cobrado por dentro e uma forma degradada, tudo sem portão.
+
+**AS QUATRO MUTAÇÕES, TODAS REPROVADAS — E A TERCEIRA PARIU UMA RÉGUA QUE NÃO EXISTIA.** (1) título de volta ao de ontem: 8 falhas. (2) plural literal: 2 falhas. (3) número no começo de um título de **103 caracteres**: passou pelas três réguas então existentes, porque nenhuma media o **tamanho** — e o tamanho era o motivo inteiro de o número ter mudado de lugar. Nasceu o teto de **70** (as quatro formas de hoje medem 64, 64, 66 e 67, então ele cobra sem estar colado no dado de hoje), e a mutação voltou com **7** falhas. (4) número inventado com zero declarantes: 2 falhas. **Mutação que inventa régua é a mutação que valeu a bateria.**
+
+### O QUE FOI AO AR, SEGUNDA ENTREGA — E ELA NÃO ESTAVA NA FILA DE NINGUÉM: ESTAVA NA LOJA, E QUEM A VIU FOI O PORTÃO
+
+**DEFEITO MEDIDO NO AR ÀS 11h0xZ, pela bancada COM REDE desta própria passada:** o item **58262228137** (*"Trotinete Eletrico 350W Scooter Dobrável Adultos Patinete Bluetooth"*) era servido na vitrine de `patinete-eletrico` a **R$ 1.278,98** e a loja pedia **R$ 2.798,98** — **+118,8%**, contra o teto de 10%. Preço publicado que a loja desmente é defeito da **25.4**, e a página o servia.
+
+**E ELE NÃO ESTAVA LÁ ÀS 10h4xZ:** a passada de `conferir-divergencia-de-preco.py` daquela hora mediu `maior 0.0% · ok` nas três consultas. **O preço mudou na loja dentro da hora**, e isso é o argumento inteiro do portão: quem confere por cadência mede o dado de ontem, quem confere por releitura mede a loja.
+
+**O CONSERTO É A RECEITA DO PRÓPRIO PORTÃO**, nada inventado: `coletar-por-consulta.py --gravar --so patinete-eletrico`, depois `gerar-vitrine-de-produto.py --gravar`. Revisão **241**. **RECONFERIDO NO MESMO INSTRUMENTO:** 89 publicados, 70 relidos, 19 não relidos (saíram das 60 primeiras da chave, que é causa escrita e não lacuna), **0 reprovado, 0 aviso — APROVADO**. E medido na tela: a cadeia `1.278,98` não aparece em **nenhuma** das quatro URLs que servem vitrine.
+
+### A RECOLETA DA SEMANA, QUE VENCEU HOJE POR CALENDÁRIO E NÃO POR ESCOLHA
+
+Dois portões de cadência abriram vermelhos no primeiro giro da bancada, os dois por idade — **7 dias desde 17/12**, no teto de 7: `teste-cadencia-de-recoleta.py` nas três consultas e `teste-idade-do-preco-da-ferramenta.py` no único cartão de ferramenta e nos dois bancos. **Não foram causados por esta passada e não são defeito de código: é o relógio do dado.** Rodada a receita de cada um: `coletar-oferta.py --gravar` (1 casou no degrau 1, com **7 candidatos barrados** pelas travas 4 e 5 da **25.7** — sufixo `-B` de modelo e anúncio que enumera a série), `coletar-por-consulta.py --gravar` (3 consultas, 89 itens publicados), `gerar-f2.py`, `gerar-vitrine-de-produto.py` e `conferir-divergencia-de-preco.py`. Os dois portões fecharam **APROVADO**.
+
+**UM NÚMERO QUE A RECOLETA MEDIU E QUE INTERESSA AO ITEM 2 DO DESPACHO:** `carga declarada em 8 de 51` anúncios de patinete, **faixa de 60 a 150 kg** — o `150` que a Visão Geral de IA cita existe mesmo no mercado. **Mas isso não é `carga_max_kg` de registro:** é título de anúncio, palavra do vendedor, **nível 6**, e o item 2 pede ficha do fabricante. A página já serve essa contagem como contagem de anúncios, que é o que ela é.
+
+### A BANCADA, E A ÚNICA FALHA QUE SOBROU É FALSO POSITIVO DELA MESMA
+
+**SEM REDE: 92 portões, 1 falha. COM REDE: 102 portões, 2 falhas** — a segunda era a divergência de preço acima, consertada e reconferida. A que sobra é `teste-afirmacao-de-tela.py`, **4.761 afirmações e 1 falha**, e ela é **interna pela 31.4**, medida e não suposta:
+
+> `anuncios-por-consulta.json/consultas[1]/vereditos_perdidos_na_recoleta/anuncios[0]/titulo: Scooter (Bike) Elétrica Foston X15 Max (X13 EX) 1000w 32km/h Moto Elétrica Adulto Bateria Litio Painel Led - **SEM CNH**`
+
+**`SEM CNH` ali é palavra da LOJA**, e o portão existe justamente para separar as duas naturezas. A causa, lida no código e no dado: `titulos_colhidos()` varre **só** `consultas[*].anuncios[*].titulo`, e o coletor grava título colhido **em mais um lugar do mesmo arquivo** — `consultas[*].vereditos_perdidos_na_recoleta.anuncios[*].titulo`, que a recoleta de hoje preencheu nas três consultas (2, 1 e 2 anúncios), com `vida_lida_em`, `vida_veredito` e `saiu_na_recoleta_de` ao lado provando a natureza. **A régua está certa; a leitora que a alimenta lê menos do que o arquivo tem.**
+
+**E ELE NÃO FOI CONSERTADO AQUI, por regra e não por preguiça:** a **31.3** proíbe ampliar portão que já existe enquanto houver item de conteúdo aberto, e o **item 2** do despacho está aberto. Pela **31.4**, portão que reprova por motivo interno **não trava desembarque**. Despacho **NORMAL** aberto em `dados/despachos.md`, com o `pronto quando` escrito para não envelhecer: perguntar ao dado em qualquer profundidade, **nunca** nomear `vereditos_perdidos_na_recoleta` numa lista escrita na régua.
+
+### O DESPACHO DE 23/12 RELIDO PELA 18.3 E 18.4 — E ELE NÃO SE RISCA
+
+**ITEM 1:** a metade que dependia da fábrica está **no ar e medida**; a outra oração do `pronto quando` — *"a leitura semanal de 30/12 não medir nenhuma consulta de MOTO servida por esta página"* — **não é mensurável hoje por ninguém**, então o item fica aberto pela 18.4, reduzido a essa oração. *Nada mais a fazer na fábrica por ele, e o item 3 do próprio despacho proíbe um quarto bloco de CTR nesta página.*
+
+**ITEM 2:** fica **inteiro**, com a causa medida e não suposta — a sonda das 10h3xZ. **E os dois hosts da Honeywhale entraram hoje na lista ALTA ÚNICA da 34.5**, não num despacho novo: é a mesma lista do Raphael, atualizada, com a nota de que a Open API de Afiliados **não** substitui (`productOfferV2` devolve nome, preço, link, foto e vendas e nenhum campo técnico).
+
+**AS IDADES DOS CINCO GESTOS, RECONTADAS COM `date -u` CONTRA A DATA DE ABERTURA:** `*.gov.br` (28/10) **57 dias** · SERP das duas `nao-medida` (30/10) **55** · `rodametria.com.br` nos domínios adicionais (04/11) **50** · 5 etiquetas do Mercado Livre (11/11) **43** · rotina *Pauta das ilhas*, que nunca rodou, **77**. **Nenhum foi feito.** O trabalho voltou a existir e para no mesmo lugar de sempre.
+
+**A RESERVA FOI RENOVADA PELA 1.1 ÀS 11h08Z**, porque o bloco passou de 40 minutos: snippet, portão novo, quatro mutações, duas recoletas da loja, vitrine, manifest, dois desembarques e a espera do cron de 30 minutos da revisão 241, que entrou às **11:10:19** com **9 de 9** linhas em `ok` (20.4, lidas uma a uma).
+
+**PRÓXIMO PASSO DESBLOQUEADO:** o **despacho NORMAL da leitora de citação**, que é trabalho desta nuvem e não espera gesto nenhum — mas ele é portão, e a **31.3** o mantém fechado enquanto o item 2 estiver aberto, então quem reservar esta ilha olha primeiro se o item 2 destravou. O que chega sozinho: a **leitura semanal de 30/12**, que fecha a segunda oração do item 1 e diz se a troca do título tirou a consulta de moto desta página. **O que NÃO chega sozinho continua sendo a lista de cinco gestos da 34.5.**
+
+**PRÉ-REGISTRADO PARA A PRÓXIMA PASSADA:** (1) se `conferir-divergencia-de-preco.py` reprovar de novo em menos de 7 dias, o teto de cadência de 7 dias desta ilha está largo demais para esta loja e isso vira medição, não impressão — hoje foram **duas** divergências em **sete dias** (a de 30/11, de 52,2%, e esta de 118,8%), e a segunda apareceu **dentro de uma hora** da releitura anterior; (2) o contador da porta estava em **17 / 65 / 0 / 12** na leitura de ontem e não foi reconferido nesta passada, porque a fila tinha trabalho — quem reservar o lê.
+
+---
+
 ## 2026-12-23 19h16Z–19h3xZ — **TRAVADA POR GESTO HUMANO PELA DÉCIMA PASSADA SEGUIDA: A SÉRIE DA 34.1 É DOZE. A SEGUNDA METADE DA RÉGUA VOLTOU A FECHAR POR SILÊNCIO — ZERO COMMIT DE TERCEIRO EM 2h51m —, E O FATO NOVO SAIU DA PRÓPRIA RECONFERÊNCIA QUE A PASSADA ANTERIOR PRÉ-REGISTROU: O EPISÓDIO DA PORTA DA ROBOMETRIA DESTA MANHÃ NÃO TEM UMA LINHA DE CURA NO LOG, E O DA RODAMETRIA TEM — A MESMA ASSINATURA DEIXA RASTRO EM UMA RAIZ E NENHUM NA OUTRA**
 
 **ESTA PASSADA NÃO ENTREGOU UM BYTE DE TELA, e a 31.1 manda dizer isso em vez de maquiar.** Os **cinco** itens da 34.2 e nada além: zero portão, zero régua, zero mutação, zero bancada, zero seção de contrato e zero despacho novo nasceram aqui. Três arquivos tocados — `dados/despachos.md`, este e o `ESTADO.md`.

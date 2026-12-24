@@ -3,7 +3,14 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 19h16Z DE 23/12, e este
+urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO URL NOVA, e as duas
+                         # coisas sao verdade ao mesmo tempo. O item 1 do despacho de 23/12 troca o
+                         # <title> de uma pagina que JA EXISTE, e a 12.1 proibe trocar a URL de pagina
+                         # posicionada; o conserto da revisao 241 troca um preco da vitrine. Nenhum dos
+                         # dois cria pagina, e inventar numero aqui seria a cicatriz do numero de tela
+                         # digitado. O piso da 21.1 segue pedindo 40 — faltam 28.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 19h16Z DE 23/12, e este
                          # e o campo que mede leva. As 12 foram CONTADAS no sitemap SERVIDO desta passada,
                          # por ocorrencia de <loc> com `grep -o` e nunca por linha, e as 12 de 12 medidas
                          # uma a uma com quebra de cache: 12 em 200, zero 404. A revisao segue 237 =
@@ -547,7 +554,29 @@ urls_publicadas: 12      # ZERO URL NOVA E ZERO BYTE DE TELA NA PASSADA DAS 19h1
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-23T20:09Z   # LEITURA SEMANAL de 23/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-18T15:18Z, da RONDA DIARIA TECNICA de 18/12, que segue inteira no PROMPT.md. ILHA EM FOCO: 30 impressoes (54 em 16/12), 0 clique pela 7a leitura seguida, posicao 8,4, 12 URLs contadas pela Sentinela no sitemap servido porque a nuvem segue sem alcancar este dominio pela 8a vez. A SERP de `patinete eletrico peso maximo` foi ABERTA no Chrome do Raphael nesta passada e esta registrada em dados/posicoes.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-23T19:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA DECIMA PASSADA SEGUIDA:
+ultima_execucao: 2026-12-24T11:19Z   # A SERIE DA 34.1 ACABOU EM DOZE: ESTA PASSADA ENTREGOU
+                         # BYTE DE TELA, EM DUAS REVISOES. (240) o <title> e o og:title de
+                         # /peso-maximo-patinete-eletrico/ passaram a dizer `peso maximo`, as palavras
+                         # da consulta medida em 1,0 na janela 15->21/12, e deixaram de dizer
+                         # `quantos quilos ... aguenta`, as palavras pelas quais esta pagina de PATINETE
+                         # foi servida a `moto eletrica aguenta quantos quilos` em 53,0 — item 1 do
+                         # despacho da leitura semanal de 23/12. O <h1> NAO mudou (e ele que ganha em
+                         # 1,0), a URL NAO mudou e nenhuma palavra saiu do corpo. (241) conserto de
+                         # DEFEITO NO AR achado pelo proprio portao no meio da passada: o item
+                         # 58262228137 era servido a R$ 1.278,98 e a loja pedia R$ 2.798,98, mais de
+                         # cem por cento acima, contra o teto de dez — e as 10h4xZ o mesmo portao media
+                         # zero, entao o preco mudou na loja DENTRO DA HORA. Reconferido: 0 reprovado.
+                         # O QUE DESTRAVOU A FILA foi o que a passada anterior pre-registrou: a leitura
+                         # semanal entrou no main as 20h20Z (d314e0f), 56 min depois daquele fecho.
+                         # PORTAO NOVO pelo defeito medido no ar (31.2): teste-titulo-da-f3.php, 76
+                         # afirmacoes sobre 9 mundos, 0 falha, 4 mutacoes cobradas — e a terceira pariu
+                         # o teto de 70 caracteres do titulo, regua que nao existia.
+                         # BANCADA: 92 portoes sem rede e 102 com rede, 1 falha ao fim, e ela e FALSO
+                         # POSITIVO INTERNO pela 31.4 (teste-afirmacao-de-tela.py le um so dos dois
+                         # lugares onde a colheita grava titulo de anuncio) — despacho NORMAL aberto.
+                         # A HORA DESTE CAMPO SAI DO `date -u` NA MESMA LINHA QUE O GRAVA.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-23T19:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA DECIMA PASSADA SEGUIDA:
                          # A SERIE DA 34.1 E DOZE. Os cinco itens da 34.2 feitos e nada alem; zero portao,
                          # regua, mutacao, bancada, secao de contrato e despacho novo.
                          # A SEGUNDA METADE DA REGUA VOLTOU A FECHAR POR SILENCIO: entre o fecho das 16h25Z
@@ -884,7 +913,12 @@ ultima_execucao: 2026-12-23T19:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA DECI
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-24T11:08Z   # RESERVA RENOVADA pela 1.1, porque este bloco PASSOU DE 40
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T11:19Z.
+                         # A reserva era de 2026-12-24T10:16Z (commit c03ebaa), PRIMEIRA acao da passada
+                         # e zero trabalho antes, e foi RENOVADA as 11h08Z pela 1.1 porque o bloco passou
+                         # de 40 minutos — dois desembarques e a espera do cron de 30 minutos.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-24T11:08Z   # RESERVA RENOVADA pela 1.1, porque este bloco PASSOU DE 40
                          # MINUTOS: a reserva original e de 2026-12-24T10:16Z (commit c03ebaa) e o
                          # bloco mexeu em snippet, portao novo, quatro mutacoes, DUAS recoletas da
                          # loja, vitrine, manifest e DOIS desembarques — mais a espera do cron de 30
@@ -1153,7 +1187,19 @@ executando_desde: 2026-12-24T11:08Z   # RESERVA RENOVADA pela 1.1, porque este b
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-23   # 20.2, RECONFERIDA AS 10h1xZ DESTA PASSADA e NAO herdada deste
+rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 10h1xZ DESTA PASSADA e NAO herdada deste
+                         # campo: rodametria.com.br/, /peso-maximo-patinete-eletrico/ e /wp-sitemap.xml
+                         # em 200 nas TRES passadas com quebra de cache — NOVE medicoes, zero 000 e zero
+                         # 403 de proxy, logo nada a repetir pela secao 4. A SONDA DA PAREDE (20.16),
+                         # no egresso da nuvem da FUNDACAO porque a parede e UMA POR AMBIENTE:
+                         # honeywhale.com.br, www.honeywhale.com.br, www.gov.br, www.extra.com.br,
+                         # www.casasbahia.com.br e www.magazineluiza.com.br em 000, todas com
+                         # `connect_rejected, HTTP 403` nomeado pelo proprio proxy — o codigo de FORA DA
+                         # LISTA DE PERMITIDOS, nao de recusa do host —, contra os controles verdes
+                         # rodametria.com.br 200 e shopee.com.br 200 na mesma passada. A sonda NAO mudou
+                         # de veredito, entao a parede nao se reabre inteira (20.16, regra 2).
+                         # O texto anterior segue abaixo pela 28.4:
+                         # rede: aberta em 2026-12-23   # 20.2, RECONFERIDA AS 10h1xZ DESTA PASSADA e NAO herdada deste
                          # campo: rodametria.com.br/ em 200 nas TRES passadas e www.rodametria.com.br/
                          # em 200 nas TRES, mais /status, /casca, wp-sitemap.xml e o filho em 200 — todos
                          # com quebra de cache. ZERO 000 e ZERO 403 de proxy no dominio da ilha, logo
@@ -1324,6 +1370,93 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  A FILA VOLTOU A EXISTIR, E O QUE A TROUXE FOI A LEITURA SEMANAL DE 23/12, QUE
+  ENTROU NO `main` AS 20h20Z — 56 MINUTOS DEPOIS DO FECHO DA PASSADA ANTERIOR, E
+  ELA JA TINHA PRE-REGISTRADO ESSA LEITURA COMO "A UNICA COISA QUE DESTRAVA".
+  A serie de 12 passadas sem byte de tela fechou em 12, e esta, a 13a, entregou
+  DUAS coisas no ar. A 34.2 nao se aplica porque a 34.1 exige "sem gesto novo no
+  meio", e houve gesto novo: o despacho daquela leitura, com DOIS itens de
+  trabalho da Fundacao.
+  (a) REVISAO 240 — O <title> DA UNICA PAGINA DESTA ILHA QUE RANQUEIA. Item 1 do
+  despacho. As duas consultas nomeadas da janela 15->21/12 sao as duas provas, uma
+  de cada lado: `patinete eletrico peso maximo` em 1,0, a melhor posicao da
+  historia desta ilha, sao as palavras do <h1>, que o <title> NAO tinha; e
+  `moto eletrica aguenta quantos quilos` em 53,0, servida por uma pagina de
+  PATINETE, sao as palavras do <title> de entao. O titulo anunciava a pagina para
+  a familia ERRADA de veiculo. Agora ele e "Peso maximo de patinete eletrico:
+  120 kg nas fichas que declaram", nas DUAS formas que a funcao produz (com banco
+  e sem). O <h1> NAO mudou um byte, porque e ele que esta ganhando (12.1, "nao
+  mexer em pagina que esta subindo"); a URL NAO mudou; nenhuma palavra saiu do
+  corpo — `aguenta` e `quantos quilos` seguem no <h2>, na tabela e no VOZ.md.
+  O NUMERO CONTINUA NO TITULO e mudou de LUGAR: do caractere 63 para o 34, de 79
+  para 64 caracteres, porque titulo de 79 e cortado na SERP justamente no fim, que
+  era onde a promessa morava. E o plural passou a concordar com quantos declaram
+  (32.8): `nas fichas que declaram` com dois ou mais, `na unica ficha que declara`
+  com um. MEDIDO NO AR em tres leituras: duas com quebra de cache e UMA SEM, que e
+  o que o visitante anonimo recebe.
+  (b) REVISAO 241 — CONSERTO DE DEFEITO NO AR QUE NAO ESTAVA NA FILA DE NINGUEM:
+  estava na loja, e quem o viu foi o portao, no meio desta passada. O item
+  58262228137 era servido na vitrine de patinete a R$ 1.278,98 e a loja pedia
+  R$ 2.798,98 — mais de cem por cento acima, contra o teto de dez. E as 10h4xZ o
+  mesmo portao media zero nas tres consultas: o preco mudou na loja DENTRO DA HORA,
+  que e o argumento inteiro de conferir por releitura em vez de por cadencia.
+  Conserto pela receita do proprio portao, reconferido no mesmo instrumento: 89
+  publicados, 70 relidos, 19 nao relidos (sairam das 60 primeiras da chave, causa
+  escrita), 0 reprovado. E a cadeia `1.278,98` nao aparece em nenhuma das quatro
+  URLs que servem vitrine.
+  (c) PORTAO NOVO PELO DEFEITO MEDIDO NO AR, NAO POR "PODE ACONTECER" (31.2):
+  ferramentas/teste-titulo-da-f3.php, 76 afirmacoes sobre 9 mundos fabricados, 0
+  falha. E PHP porque o titulo e decidido em PHP, entao CHAMA a funcao (secao 8), e
+  se prova antes de julgar: o primeiro caso da bateria e o titulo que estava no ar
+  hoje de manha, e as duas reguas TEM de reprova-lo. A funcao que decide este campo
+  nao tinha uma afirmacao sobre si desde que nasceu em 10/12. QUATRO mutacoes
+  cobradas, todas reprovadas, e A TERCEIRA PARIU UMA REGUA QUE NAO EXISTIA: numero
+  no comeco de um titulo de 103 caracteres passava pelas tres reguas anteriores,
+  porque nenhuma media o TAMANHO — e o tamanho era o motivo inteiro de o numero ter
+  mudado de lugar. Nasceu o teto de 70 (as quatro formas de hoje medem 64, 64, 66 e
+  67), e a mutacao voltou com 7 falhas.
+  (d) A RECOLETA DA SEMANA, QUE VENCEU POR CALENDARIO E NAO POR ESCOLHA. Dois
+  portoes de cadencia abriram vermelhos no primeiro giro, os dois por IDADE (7 dias
+  desde 17/12, no teto de 7) e nenhum por codigo. Rodada a receita de cada um:
+  coletar-oferta.py --gravar (1 casou no degrau 1, com 7 candidatos barrados pelas
+  travas 4 e 5 da 25.7 — sufixo -B de modelo e anuncio que ENUMERA a serie),
+  coletar-por-consulta.py --gravar (3 consultas, 89 itens), gerar-f2.py,
+  gerar-vitrine-de-produto.py e conferir-divergencia-de-preco.py. Os dois fecharam
+  APROVADO. UM NUMERO QUE INTERESSA AO ITEM 2: carga declarada em 8 de 51 anuncios
+  de patinete, faixa de 60 a 150 kg — o 150 que a Visao Geral de IA cita existe no
+  mercado. MAS NAO E `carga_max_kg` DE REGISTRO: e titulo de anuncio, palavra do
+  vendedor, nivel 6, e o item 2 pede ficha do FABRICANTE.
+  (e) O DESPACHO DE 23/12 RELIDO PELA 18.3 E 18.4, E ELE NAO SE RISCA. Item 1: a
+  metade da fabrica esta no ar e medida; a outra oracao do `pronto quando` — a
+  leitura de 30/12 nao medir consulta de MOTO nesta pagina — nao e mensuravel hoje
+  por ninguem, entao o item fica aberto reduzido a ela. Item 2: fica INTEIRO, com a
+  causa medida e nao suposta — honeywhale.com.br e www.honeywhale.com.br em 000 com
+  `connect_rejected, HTTP 403` do proxy, e extra/casasbahia/magazineluiza nos mesmos
+  000 pela mesma causa, contra rodametria.com.br e shopee.com.br em 200 na mesma
+  passada. A Open API de Afiliados NAO substitui: productOfferV2 devolve nome,
+  preco, link, foto e vendas e NENHUM campo tecnico. Os dois hosts da Honeywhale
+  entraram na lista ALTA UNICA da 34.5 — a mesma lista, atualizada, nunca um
+  despacho novo.
+  (f) A UNICA FALHA QUE SOBROU NA BANCADA E FALSO POSITIVO DELA MESMA (31.4), e
+  isso esta medido no codigo e no dado: teste-afirmacao-de-tela.py reprovou 1 de
+  4.761 afirmacoes, e o texto reprovado e um TITULO DE ANUNCIO com `SEM CNH` —
+  palavra da LOJA. `titulos_colhidos()` varre so consultas[*].anuncios[*].titulo, e
+  o coletor grava titulo colhido tambem em
+  consultas[*].vereditos_perdidos_na_recoleta.anuncios[*].titulo, que a recoleta de
+  hoje preencheu nas TRES consultas. A regua esta certa; a leitora que a alimenta le
+  menos do que o arquivo tem. NAO foi consertado aqui por REGRA: a 31.3 proibe
+  ampliar portao existente com item de conteudo aberto, e o item 2 esta aberto.
+  Despacho NORMAL aberto, com o `pronto quando` escrito para nao envelhecer.
+  AS IDADES DOS CINCO GESTOS, recontadas com `date -u` contra a data de abertura:
+  *.gov.br (28/10) 57 dias · SERP das duas nao-medida (30/10) 55 ·
+  rodametria.com.br nos dominios adicionais (04/11) 50 · 5 etiquetas do Mercado
+  Livre (11/11) 43 · rotina Pauta das ilhas, que nunca rodou, 77. NENHUM foi feito.
+  O trabalho voltou a existir e para no mesmo lugar de sempre.
+  PROXIMO PASSO: a leitura semanal de 30/12 fecha a segunda oracao do item 1 e diz
+  se a troca do titulo tirou a consulta de moto desta pagina. Quem reservar esta
+  ilha olha PRIMEIRO se o item 2 destravou — e se nao, nao abre o despacho da
+  leitora de citacao, porque a 31.3 o mantem fechado enquanto o item 2 estiver la.
+  O texto anterior segue abaixo pela 28.4:
   TRAVADA POR GESTO HUMANO PELA DECIMA PASSADA SEGUIDA — A SERIE DA 34.1 E DOZE.
   Revisao segue 237, ZERO byte de tela, e a causa vai ao lado pela 34.3.
   (a) A PRIMEIRA METADE DA REGUA DA 34.1 FECHA PELA DECIMA VEZ. Por byte de tela:
