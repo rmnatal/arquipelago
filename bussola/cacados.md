@@ -373,3 +373,23 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 21/12/2026 | tatame EVA | volume | 9,9 mil/mês |
 | 21/12/2026 | carregador e tela de notebook | volume | 8,1 mil + 2,4 mil/mês |
 | 21/12/2026 | inversor veicular | volume | 590/mês |
+| 24/12/2026 | mesa dobrável | volume | 74 mil/mês → exigiria ≈ R$ 103 por venda em top-3 |
+| 24/12/2026 | tanque de lavar roupa | volume | 74 mil/mês → exigiria ≈ R$ 103 por venda em top-3 |
+| 24/12/2026 | caixa de ferramentas | volume | 60,5 mil/mês → exigiria ≈ R$ 126 por venda em top-3 |
+| 24/12/2026 | guarda-sol e ombrelone | volume | 60,5 mil + 49,5 mil/mês → exigiria ≈ R$ 126 por venda em top-3 |
+| 24/12/2026 | cadeira de rodas | volume | 60,5 mil/mês → exigiria ≈ R$ 126 por venda em top-3 |
+| 24/12/2026 | politriz | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 24/12/2026 | gaveteiro | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 24/12/2026 | echo dot e lâmpada inteligente | volume | 40,5 mil + 6,6 mil/mês → exigiria ≈ R$ 189 por venda em top-3 |
+| 24/12/2026 | espreguiçadeira e mesa de jardim | volume | 33,1 mil + 4,4 mil/mês → exigiria ≈ R$ 231 por venda em top-3 |
+| 24/12/2026 | furadeira de bancada e bancada de trabalho | volume | 27,1 mil + 6,6 mil/mês |
+| 24/12/2026 | caixa de areia para gato e tapete higiênico | volume | 27,1 mil + 5,4 mil/mês |
+| 24/12/2026 | fogareiro e cadeira de camping | volume | 22,2 mil + 8,1 mil/mês |
+| 24/12/2026 | carrinho de feira | volume | 22,2 mil/mês |
+| 24/12/2026 | fatiador de frios e cilindro de massa | volume | 22,2 mil + 18,1 mil/mês |
+| 24/12/2026 | máquina de algodão doce | volume | 22,2 mil/mês |
+| 24/12/2026 | capota marítima e tapete automotivo | volume | 12,1 mil + 3,6 mil/mês |
+| 24/12/2026 | caixa de transporte e comedouro automático (pet) | volume | 12,1 mil + 9,9 mil/mês |
+| 24/12/2026 | enceradeira e extratora de estofado | volume | 12,1 mil + 110/mês |
+| 24/12/2026 | cadeira de manicure e maca de massagem | volume | 5,4 mil + 3,6 mil/mês |
+| 24/12/2026 | bagageiro de moto, amplificador de guitarra, toalheiro aquecido, aspirador automotivo, bomba de bicicleta, rolo de treino, cobertor elétrico | volume | 4,4 mil / 2,9 mil / 3,6 mil / 2,9 mil / 2,4 mil / 1,9 mil / 720/mês |
