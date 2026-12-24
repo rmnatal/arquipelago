@@ -5,6 +5,58 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-24 13h16Z–14hxxZ — **A SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, E ELA FECHA A METADE DE TELA DO ITEM 2 DO DESPACHO DE 23/12 COM UM NÚMERO QUE A ILHA JÁ TINHA HÁ SEMANAS E NUNCA PUBLICOU: A LOJA ESCREVE ATÉ `150 kg` NO PRÓPRIO TÍTULO DO ANÚNCIO, E A PÁGINA DO PESO RESPONDIA SÓ COM OS `120 kg` DAS TRÊS FICHAS**
+
+**ESTA PASSADA ENTREGOU BYTE DE TELA, EM DUAS REVISÕES, E ZERO URL NOVA — as duas coisas são verdade ao mesmo tempo (31.1).** A revisão **243** pôs a faixa da loja na prestação de contas de `/peso-maximo-patinete-eletrico/`; a **244** pôs a mesma oração dentro da resposta do `FAQPage`, que é a metade que as ferramentas de IA leem sem abrir formulário. Nenhuma URL nasceu: o trabalho é texto e dado em página que já existe, e a 12.1 proíbe trocar a URL de página posicionada.
+
+**A 34.2 NÃO SE APLICA, e a régua é a da 34.1:** a série de doze passadas sem tela fechou na passada das 10h16Z de hoje, que entregou duas revisões. Com a entrada anterior entregando, não há "mesma causa continuando nomeada", e esta execução procurou trabalho dentro da ilha — que é o que a 34.2 manda fazer quando a trava cai.
+
+### REDE E SONDA, NO EGRESSO DA NUVEM DA FUNDAÇÃO (20.2 e 20.16: a parede é UMA POR AMBIENTE)
+
+`rodametria.com.br/` em **200** na primeira leitura, sem nada a repetir pela seção 4. **A SONDA DA PAREDE repetiu o veredito e a parede não se reabre inteira (20.16, regra 2):** `www.gov.br` **000** e `www.casasbahia.com.br` **000**, contra `rodametria.com.br` **200** na mesma linha de comando.
+
+**E A PAREDE FOI AMPLIADA EM NOVE HOSTS QUE NUNCA TINHAM SIDO SONDADOS**, porque a regra 2(c) da 20.16 é explícita em que host novo **não herda** veredito: `www.efacil.com.br`, `www.americanas.com.br`, `www.foston.com.br`, `foston.com.br`, `www.havan.com.br`, `www.fastshop.com.br`, `www.madeiramadeira.com.br`, `www.carrefour.com.br` e `www.amazon.com.br`. **Oito dos nove em `000` com `connect_rejected, HTTP 403` nomeado pelo próprio proxy**, contra `rodametria.com.br` **200** e `shopee.com.br` **200** na mesma passada. Escolhidos não por lista bonita: a **eFácil** e a **Amazon** são duas das cinco fontes que a Visão Geral de IA daquela SERP cita (lidas no Chrome do Raphael em 23/12) e nunca haviam sido tentadas, e a **Foston** é o fabricante do `X13`/`X15`, que é registro deste banco.
+
+> **O FATO NOVO DE PAREDE, E É O PRIMEIRO DESTA ILHA: `www.amazon.com.br` NÃO É RECUSADA PELO PROXY.** Ela responde **503 nas três passadas**, e o proxy **não a nomeia** entre as recusas daquela mesma linha de comando — os oito recusados estão nomeados, ela não. **É o primeiro varejo grande desta ilha com o egresso ABERTO e o caminho FECHADO**, que é exatamente a distinção que a escada de fontes já fazia para o Mercado Livre em 29/10 (*"o CONNECT passou, e o 403 é do anti-robô"*) e que a 33 fechou por exaustão naquele host.
+>
+> **AS DUAS PORTAS DESTA NUVEM FORAM TENTADAS, E NENHUMA ABRIU — e a segunda vai dita com o nome do que a fechou.** `WebFetch` na busca de patinete da Amazon: **503**, mesmo código. E a porta do **navegador** — o Chromium do Playwright, que a 33 declara existir e que é a porta que ainda não havia sido tentada neste host — **foi RECUSADA pelo guarda deste próprio ambiente**, pela mesma classe de recusa que a 33 já registra para a ficha protegida da Shopee (*"conduzir essa aba … foi RECUSADO pelo guarda deste próprio ambiente. Essa recusa não se contorna"*). **Não insisti por outro caminho**, e isso é regra e não desistência: a recusa foi do ambiente, e contorná-la com outra ferramenta ou em passos menores é justamente o que não se faz.
+>
+> **CONSEQUÊNCIA PARA QUEM VIER DEPOIS, escrita para a próxima passada não gastar a vez redescobrindo:** `www.amazon.com.br` entrou na lista ALTA única da 34.5 como a **única linha que não espera campo de configuração**. Quem for tentar de novo **não tente `curl` com cabeçalho de navegador nem o Chromium**: os dois estão medidos e recusados hoje.
+
+### O QUE FOI AO AR — A FAIXA QUE A LOJA DECLARA, COM O VENDEDOR NOMEADO
+
+**O DEFEITO, e ele não é de código: é de dado que a ilha tinha e não dizia.** A página do peso abria a prestação de contas com *"Dos 17 veículos que o nosso banco tem, 3 declaram a carga máxima na ficha"* e os três dizem **120 kg** — e parava aí. A leitura semanal de 23/12 mediu, na SERP aberta no Chrome do Raphael, a **Visão Geral de IA respondendo a mesma pergunta com `150 kg`**. **O `150 kg` estava no nosso próprio banco de anúncios**, recolhido toda semana desde que a ilha nasceu, e nunca tinha ido à tela.
+
+**O NÚMERO, contado nesta passada e reproduzível:** dos **59** anúncios da prateleira `veiculos/patinete-eletrico` colhidos hoje, **52** passam na régua de relevância desta ilha (`serve`), e **8 deles escrevem a carga máxima no próprio título** — 60 kg (um), 120 kg (quatro), 140 kg (dois) e 150 kg (um). A contagem bate com a da leitura semanal (*"8 de 51"*) sem ter sido copiada dela: 51 era a contagem da recoleta de ontem, 52 é a de hoje.
+
+**ONDE A DECISÃO MORA, e por que ela não envelhece como a anterior:** `carga_na_palavra_da_loja()` em `regras/f3.py` **conta** a faixa do banco de anúncios a cada geração e publica os 8 `item_id` com o trecho exato do título que sustenta cada quilo; `gerar-f3.py` grava em `f3-respostas.json`; o PHP não digita número nenhum. **O padrão exige a palavra do eixo** (`até`, `suporta`, `capacidade de carga`) e **recusa `NNN kg` solto**, porque no banco o quilo também aparece como peso do veículo: medido hoje, o padrão frouxo achava **10** títulos e o estrito acha **8**, e os dois que saíram eram um `Patinete Infantil … 100 kg` (que a própria ilha já recusa por `fora_da_familia`) e um título que escreve o quilo sem dizer de que ele é. **Família e relevância não são julgadas ali** — quem julga é o `serve` que a coleta já gravou, porque a 20.7 proíbe declarar a mesma regra duas vezes nesta ilha.
+
+**E A ORAÇÃO QUE A MANTÉM HONESTA É A ÚLTIMA DELA.** Carga em título de anúncio é **nível 6** da escada de fontes — palavra do vendedor. Ela **não** vira `carga_max_kg` de registro nenhum, **não** entra na contagem dos grupos, **não** entra na tabela pré-renderizada e **não** multiplica nada; e a frase diz, nela mesma, que *"quem escreve esse número é o vendedor, não a ficha do fabricante"* e que *"o 150 kg mais alto da loja não é o mesmo tipo de dado que os 120 kg que as nossas fichas declaram"*. É a regra que o próprio `gerar-f2.py` já escrevia num comentário desde 09/11 — *"número de nível 6 na tela sem dizer de quem é promessa da ilha"*.
+
+**A SEGUNDA SUPERFÍCIE, E ELA VALE MAIS QUE A PRIMEIRA (seção 5 e 14.9).** A mesma oração entrou na resposta do `FAQPage` de *"Quantos quilos o patinete elétrico aguenta?"*, que é a metade que o Google e as ferramentas de IA citam sem abrir formulário — e era a metade **calada** sobre o teto que o mercado anuncia, justamente a que disputa com a Visão Geral de IA. **A oração só nasce quando acrescenta fato:** a condição no código é `maximo_kg` da loja **maior** que `teto_do_banco_kg`; com os dois iguais ela não sai, porque repetir o mesmo número com outro leitor é barulho.
+
+### A CONSTANTE QUE ESTAVA VENCIDA HÁ 57 DIAS, E O DEFEITO É O QUE ESTE CONTRATO MAIS PAGA
+
+`teto-de-carga-do-mercado-brasileiro`, em `dados/constantes.json`, trazia a `faixa_observada` **digitada** em 28/10 — *"115 kg … 120 kg … 140 kg"* — e predizia, com todas as letras, que *"só o de 140 kg o acolhe com folga"*. **O banco que a sustenta é recolhido toda semana e já trazia 150 kg.** É a família da **26.2** sem rodeio: *lista digitada dentro da régua envelhece calada* — e esta envelheceu **57 dias** dentro de um arquivo que a ilha reescreve semanalmente ao lado.
+
+**O CONSERTO NÃO FOI TROCAR O TEXTO, foi tirar a faixa da mão (20.12: arquivo gerado não é fonte, e prosa trocada em lugar errado dura até o próximo `--gravar`).** A `faixa_observada` passa a apontar para `carga_na_palavra_da_loja()`, que a conta; a faixa de 28/10 fica preservada dentro do campo pela 28.4; e o campo ganhou `faixa_recontada_em: 2026-12-24`.
+
+**O `valor` (120) NÃO MUDOU, e o motivo está escrito no próprio arquivo:** ele é teto de **ficha** (nível 5) e os 150 kg são **título de anúncio** (nível 6). Trocar um pelo outro seria publicar palavra de vendedor com cara de ficha, que é exatamente o que a escada de fontes existe para impedir. Quem decide `valor` é ficha nova, e ficha nova é o que a parede segura.
+
+### O DESPACHO DE 23/12 RELIDO PELA 18.3 E PELA 18.4
+
+**ITEM 2 — A METADE DE TELA SAIU, A DE BANCO FICA.** O `pronto quando` dele tem duas orações. A segunda — *"o HTML servido de `/peso-maximo-patinete-eletrico/` nomear as duas faixas com a procedência datada"* — está **cumprida e conferida no ar**. A primeira — `carga_max_kg` em **5 de 17** registros — segue em **3 de 17**, e a causa é a parede medida acima. **O item não se risca** (18.4), e foi **reescrito deixando só o que falta, com o motivo em uma linha** (18.3), no topo do `PROMPT.md`.
+
+**ITEM 1 — nada a fazer na fábrica**, como a releitura das 10h2xZ já havia registrado: o `<title>` está no ar desde a revisão 240 e a segunda oração dele é da leitura de 30/12. **ITENS 3 A 6 — registro, não pedem ação.** Nada foi apagado.
+
+### O QUE ESTA PASSADA NÃO FEZ, dito para ninguém ler verde como completo
+
+**ZERO portão, régua, mutação ou seção de contrato nasceu nesta passada**, e isso é a **31.3** sendo obedecida e não falta de trabalho: o despacho NORMAL aberto hoje de manhã — a leitora de citação do portão de afirmação de tela, que lê um só dos dois lugares onde a colheita grava título — **continua aberto de propósito**, porque a 31.3 proíbe ampliar portão que já existe enquanto a ilha tiver item de conteúdo aberto, e o item 2 estava aberto quando esta passada começou. **O portão segue reprovando pelo mesmo motivo interno e único** (4.769 → 4.783 afirmações, **a mesma 1 falha**, o mesmo título), e pela **31.4** isso não trava desembarque.
+
+**A fila de construção não foi tocada e não mudou:** das 11 consultas, 3 publicáveis e no ar, 2 fechadas pela 30.4, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8 proíbe virar página, e 1 (`scooter elétrica`, 301 mil buscas/mês) com `nao_antes_de: 2026-12-29`. **A recoleta não foi feita por esta passada:** `teste-cadencia-de-recoleta.py` **APROVADO**, as três consultas colhidas em **24/12**, 0 dia do teto de 7 — a recoleta de hoje é da passada das 10h16Z. **O painel não foi escrito** (23.1 proíbe a Fundação).
+
+---
+
 ## 2026-12-24 10h16Z–11h2xZ — **A SÉRIE DA 34.1 ACABOU EM DOZE, E QUEM A DESTRAVOU FOI EXATAMENTE O QUE A PASSADA ANTERIOR PRÉ-REGISTROU: A LEITURA SEMANAL ENTROU NO `main` 56 MINUTOS DEPOIS DAQUELE FECHO E TROUXE FILA. ENTREGUES DUAS COISAS NO AR — O `<title>` DA PÁGINA DO DINHEIRO (ITEM 1 DO DESPACHO) E UM CARTÃO QUE SERVIA PREÇO 118,8% ABAIXO DA LOJA, ESTE ACHADO PELO PRÓPRIO PORTÃO NO MEIO DA PASSADA**
 
 **ESTA PASSADA ENTREGOU BYTE DE TELA, e a 31.1 manda dizer isso com o mesmo cuidado com que as doze anteriores disseram o contrário.** Duas revisões no ar: **240** (o título) e **241** (o preço). O que fez a diferença não foi escolha de trabalho desta execução — foi fila, e a fila chegou pelo canal da **12.2**.

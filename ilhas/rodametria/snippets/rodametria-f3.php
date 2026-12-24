@@ -45,6 +45,13 @@
  */
 
 if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
+	/* 1.15.0 -> 1.15.1 EM 24/12/2026: conserto de DEFEITO MEDIDO NO AR na propria
+	   revisao 244, pelo portao `conferir-no-ar.py` — a oracao nova do `FAQPage`
+	   escrevia `chegam a 150 kg, colhidos em 24/12/2026`, e a regua de contagem de
+	   colheita leu `150 ... colhidos` como uma SEGUNDA colheita: a pagina passou a
+	   responder DUAS coisas a "quantos voces colheram" (52 na tela, 150 no
+	   JSON-LD). A oracao foi reescrita com o 52 antes do participio, que e o mesmo
+	   numero que a tela declara. Nenhum numero mudou; mudou a ordem deles. */
 	/* 1.14.0 -> 1.15.0 EM 24/12/2026: a prestacao de contas passa a FECHAR com a
 	   carga que a LOJA declara no titulo do anuncio — 8 de 52 anuncios da
 	   prateleira, de 60 kg a 150 kg, colhidos em 24/12 —, com o vendedor
@@ -70,7 +77,7 @@ if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
 	   o MESMO encurtamento que a home e que /veiculos/patinete-eletrico/, com a
 	   casa da ferramenta vazia no `utm_content` do 301 — medido, nao suposto.
 	   Ver `regras/superficies.py`. */
-	define( 'RODAMETRIA_F3_VERSAO', '1.15.0' );
+	define( 'RODAMETRIA_F3_VERSAO', '1.15.1' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR (20.7). A CHAVE E O `id` DO manifest.json, e
@@ -979,15 +986,31 @@ add_action( 'wp_head', function () {
 			? (array) $d['compra']['carga_na_palavra_da_loja'] : array();
 		if ( ! empty( $lj['tem'] )
 			&& (float) $lj['maximo_kg'] > (float) $d['compra']['teto_do_banco_kg'] ) {
-			$resposta .= ' Na loja onde a gente colhe os preços, '
-				. rodametria_f3_numero( (int) $lj['quantos'] ) . ' dos '
+			/* A ORDEM DOS DOIS NUMEROS DESTA ORACAO E REGRA, NAO ESTILO — e ela
+			   custou duas reprovacoes do proprio portao desta ilha, medidas no ar
+			   na revisao 244 e simuladas na segunda.
+			   A regua `contagens_de_colheita` ancora no PARTICIPIO e leva o
+			   PRIMEIRO numero que o antecede, e exige que a pagina inteira
+			   declare UMA colheita so (tela + JSON-LD juntos).
+			   1a redacao: `chegam a 150 kg, colhidos em 24/12` — leu `150 ...
+			   colhidos` e a pagina passou a dizer 52 e 150. REPROVADA no ar.
+			   2a: `8 dos 52 anuncios ... colhidos` — leu `8`, porque o 8 vem
+			   antes do 52. Teria reprovado igual, com outro par.
+			   3a, a que esta aqui: `dos 52 anuncios ... colhidos em <data>, 8
+			   escrevem` — o numero antes do participio e o MESMO 52 que a tela
+			   declara, e a pagina volta a responder uma coisa so.
+			   Quem reescrever esta frase confere isto ANTES de empurrar, com
+			   `contagens_de_colheita` da propria bancada: a frase, sozinha, esta
+			   certa nas tres redacoes, e e a PAGINA que reprova. */
+			$resposta .= ' Na loja onde a gente colhe os preços, dos '
 				. rodametria_f3_numero( (int) $lj['de_quantos'] )
-				. ' anúncios desta prateleira escrevem a carga máxima no próprio '
-				. 'título e chegam a ' . rodametria_f3_numero( (int) $lj['maximo_kg'] )
-				. ' kg, colhidos em '
+				. ' anúncios desta prateleira colhidos em '
 				. rodametria_f3_data( isset( $lj['colhido_em'] ) ? $lj['colhido_em'] : '' )
-				. '. Quem escreve esse número é o vendedor, não a ficha do fabricante: '
-				. 'confira na ficha do anúncio antes de comprar.';
+				. ', ' . rodametria_f3_numero( (int) $lj['quantos'] )
+				. ' escrevem a carga máxima no próprio título e chegam a '
+				. rodametria_f3_numero( (int) $lj['maximo_kg'] )
+				. ' kg. Quem escreve esse número é o vendedor, não a ficha do '
+				. 'fabricante: confira na ficha do anúncio antes de comprar.';
 		}
 
 		$perguntas[] = array(

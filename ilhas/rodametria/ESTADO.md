@@ -3,7 +3,15 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO URL NOVA, e as duas
+urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO URL NOVA pela
+                         # SEGUNDA vez seguida, e as duas coisas sao verdade ao mesmo tempo. O
+                         # trabalho e texto e dado em pagina que JA EXISTE — a prestacao de
+                         # contas e a resposta do FAQPage de /peso-maximo-patinete-eletrico/ —,
+                         # e a 12.1 proibe trocar a URL de pagina posicionada. Inventar numero
+                         # aqui seria a cicatriz do numero de tela digitado. O piso da 21.1
+                         # segue pedindo 40 — faltam 28.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO URL NOVA, e as duas
                          # coisas sao verdade ao mesmo tempo. O item 1 do despacho de 23/12 troca o
                          # <title> de uma pagina que JA EXISTE, e a 12.1 proibe trocar a URL de pagina
                          # posicionada; o conserto da revisao 241 troca um preco da vitrine. Nenhum dos
@@ -554,7 +562,47 @@ urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO U
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-23T20:09Z   # LEITURA SEMANAL de 23/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-18T15:18Z, da RONDA DIARIA TECNICA de 18/12, que segue inteira no PROMPT.md. ILHA EM FOCO: 30 impressoes (54 em 16/12), 0 clique pela 7a leitura seguida, posicao 8,4, 12 URLs contadas pela Sentinela no sitemap servido porque a nuvem segue sem alcancar este dominio pela 8a vez. A SERP de `patinete eletrico peso maximo` foi ABERTA no Chrome do Raphael nesta passada e esta registrada em dados/posicoes.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-24T11:19Z   # A SERIE DA 34.1 ACABOU EM DOZE: ESTA PASSADA ENTREGOU
+ultima_execucao: 2026-12-24T14hxxZ   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, EM DUAS
+                         # REVISOES, E ELA FECHA A METADE DE TELA DO ITEM 2 DO DESPACHO DE 23/12
+                         # COM UM NUMERO QUE A ILHA JA TINHA E NUNCA PUBLICOU. (243) a prestacao
+                         # de contas de /peso-maximo-patinete-eletrico/ passa a FECHAR com a
+                         # faixa que a LOJA declara no proprio titulo do anuncio: 8 dos 52
+                         # anuncios da prateleira que a regua de relevancia desta ilha aceita,
+                         # de 60 kg a 150 kg, colhidos em 24/12 — com o VENDEDOR nomeado como
+                         # quem declara e com a frase dizendo, nela mesma, que isso nao e ficha,
+                         # nao entra na conta dos 17 nem na tabela, e que o 150 kg da loja nao e
+                         # o mesmo tipo de dado que os 120 kg das nossas fichas. (244) a mesma
+                         # oracao entra na resposta do FAQPage — a metade que as ferramentas de
+                         # IA leem sem abrir formulario (secao 5 e 14.9) —, que era justamente a
+                         # metade calada sobre o teto que o mercado anuncia e a que disputa com
+                         # a Visao Geral de IA medida naquela SERP em 23/12.
+                         # A CAUSA DO TRABALHO: a leitura semanal mediu a Visao Geral de IA
+                         # respondendo com 150 kg, e o 150 kg estava no NOSSO banco de anuncios,
+                         # recolhido toda semana desde que a ilha nasceu, sem nunca ir a tela.
+                         # ONDE A DECISAO MORA: `carga_na_palavra_da_loja()` em regras/f3.py
+                         # CONTA a faixa a cada geracao e publica os 8 item_id com o trecho exato
+                         # do titulo; o PHP nao digita numero nenhum. O padrao exige a palavra do
+                         # eixo e recusa `NNN kg` solto — frouxo achava 10 titulos, estrito acha
+                         # 8. Familia e relevancia nao sao julgadas ali: quem julga e o `serve`
+                         # que a coleta ja gravou (20.7).
+                         # E A CONSTANTE QUE ESTAVA VENCIDA HA 57 DIAS:
+                         # `teto-de-carga-do-mercado-brasileiro` trazia a faixa DIGITADA de
+                         # 28/10 (115/120/140 kg) e predizia que "so o de 140 kg o acolhe com
+                         # folga", enquanto o banco que a sustenta e recolhido toda semana e ja
+                         # trazia 150. Familia da 26.2 — lista digitada dentro da regua
+                         # envelhece calada. A faixa deixou de ser digitada e passou a ser
+                         # CONTADA; o `valor` (120) NAO mudou, porque ele e teto de FICHA
+                         # (nivel 5) e os 150 kg sao titulo de anuncio (nivel 6).
+                         # ZERO PORTAO, REGUA, MUTACAO OU SECAO DE CONTRATO NASCEU: a 31.3
+                         # proibe ampliar portao que ja existe enquanto a ilha tiver item de
+                         # conteudo aberto, e por isso o despacho NORMAL da leitora de citacao,
+                         # aberto hoje de manha, CONTINUA ABERTO de proposito. O portao segue
+                         # reprovando pelo mesmo motivo interno e unico (4.769 -> 4.783
+                         # afirmacoes, a MESMA 1 falha), e pela 31.4 isso nao trava desembarque.
+                         # A 34.2 NAO SE APLICA: a serie fechou na passada das 10h16Z, que
+                         # entregou, logo nao ha "mesma causa continuando nomeada".
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-24T11:19Z   # A SERIE DA 34.1 ACABOU EM DOZE: ESTA PASSADA ENTREGOU
                          # BYTE DE TELA, EM DUAS REVISOES. (240) o <title> e o og:title de
                          # /peso-maximo-patinete-eletrico/ passaram a dizer `peso maximo`, as palavras
                          # da consulta medida em 1,0 na janela 15->21/12, e deixaram de dizer
@@ -1198,7 +1246,33 @@ executando_desde: 2026-12-24T13:37Z   # RESERVA RENOVADA pela 1.1, porque este b
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 10h1xZ DESTA PASSADA e NAO herdada deste
+rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 13h1xZ DESTA PASSADA e NAO herdada deste
+                         # campo: rodametria.com.br/ em 200 na PRIMEIRA leitura, logo nada a
+                         # repetir pela secao 4. A SONDA DA PAREDE (20.16), no egresso da nuvem
+                         # da FUNDACAO porque a parede e UMA POR AMBIENTE: www.gov.br 000 e
+                         # www.casasbahia.com.br 000 contra rodametria.com.br 200 na mesma linha
+                         # de comando. A sonda NAO mudou de veredito, entao a parede nao se
+                         # reabre inteira (regra 2).
+                         # E A PAREDE FOI AMPLIADA EM NOVE HOSTS QUE NUNCA TINHAM SIDO SONDADOS
+                         # (regra 2(c): host novo NAO herda veredito): www.efacil.com.br,
+                         # www.americanas.com.br, www.foston.com.br, foston.com.br,
+                         # www.havan.com.br, www.fastshop.com.br, www.madeiramadeira.com.br,
+                         # www.carrefour.com.br e www.amazon.com.br. OITO dos nove em 000 com
+                         # `connect_rejected, HTTP 403` nomeado pelo proxy, contra
+                         # rodametria.com.br 200 e shopee.com.br 200. eFacil e Amazon sao duas
+                         # das fontes que a Visao Geral de IA daquela SERP cita, e Foston e o
+                         # fabricante do X13/X15, que e registro deste banco.
+                         # O FATO NOVO, E E O PRIMEIRO DESTA ILHA: www.amazon.com.br NAO e
+                         # recusada pelo proxy. Ela responde 503 nas TRES passadas, do proprio
+                         # site, e o proxy nomeia os oito recusados e nao a nomeia. Primeiro
+                         # varejo grande desta ilha com EGRESSO ABERTO e CAMINHO FECHADO. As
+                         # duas portas foram tentadas: WebFetch 503 tambem, e o NAVEGADOR foi
+                         # RECUSADO pelo guarda deste proprio ambiente — a recusa que a 33 ja
+                         # registra para a ficha protegida da Shopee e diz que nao se contorna.
+                         # Nao insisti por outro caminho. Ela entrou na lista ALTA da 34.5 como
+                         # a UNICA linha que nao espera campo de configuracao.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 10h1xZ DESTA PASSADA e NAO herdada deste
                          # campo: rodametria.com.br/, /peso-maximo-patinete-eletrico/ e /wp-sitemap.xml
                          # em 200 nas TRES passadas com quebra de cache — NOVE medicoes, zero 000 e zero
                          # 403 de proxy, logo nada a repetir pela secao 4. A SONDA DA PAREDE (20.16),
@@ -1381,6 +1455,64 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  O ITEM 2 DO DESPACHO DE 23/12 PERDEU A METADE DE TELA: ELA ESTA NO AR NAS
+  REVISOES 243 E 244, E O ITEM FICA ABERTO SO PELA METADE DE BANCO.
+
+  O QUE ESTA PASSADA (24/12 13h16Z) ENTREGOU, em duas revisoes:
+  (243) a prestacao de contas de /peso-maximo-patinete-eletrico/ passa a FECHAR
+  com a faixa que a LOJA declara no proprio titulo do anuncio — 8 dos 52 anuncios
+  da prateleira `patinete eletrico` que a regua de relevancia desta ilha aceita,
+  de 60 kg a 150 kg, colhidos em 24/12 —, sob o titulo "O que a loja declara, e
+  quem declara". (244) a MESMA oracao entra na resposta do FAQPage de "Quantos
+  quilos o patinete eletrico aguenta?", que e a metade que o Google e as
+  ferramentas de IA leem sem abrir formulario (secao 5 e 14.9).
+
+  POR QUE ISSO FOI O TRABALHO: a leitura semanal de 23/12 mediu, na SERP aberta
+  no Chrome do Raphael, a Visao Geral de IA respondendo a mesma pergunta com
+  150 kg — e o 150 kg estava no NOSSO banco de anuncios desde sempre, recolhido
+  toda semana, sem nunca ir a tela. A pagina respondia so com os 120 kg das tres
+  fichas.
+
+  ONDE A DECISAO MORA, e e para la que vai quem for mexer nisto:
+  `carga_na_palavra_da_loja()` em regras/f3.py CONTA a faixa do banco de anuncios
+  a cada geracao e publica os 8 item_id com o trecho exato do titulo que sustenta
+  cada quilo. gerar-f3.py grava em f3-respostas.json, em
+  `compra.carga_na_palavra_da_loja`; o molde da frase e
+  `frases_molde.carga_na_palavra_da_loja`; o PHP nao digita numero nenhum. O
+  padrao exige a palavra do eixo (`ate`, `suporta`, `capacidade de carga`) e
+  recusa `NNN kg` solto, porque no banco o quilo tambem aparece como peso do
+  veiculo. Familia e relevancia NAO sao julgadas ali: quem julga e o `serve` que
+  a coleta ja gravou (20.7 — a mesma regra nao se declara duas vezes).
+  A oracao do FAQPage so nasce quando `maximo_kg` da loja e MAIOR que
+  `teto_do_banco_kg`: iguais, repetir o numero com outro leitor seria barulho.
+
+  O PROXIMO PASSO DESBLOQUEADO, e ele NAO e dentro desta ilha:
+  a metade que falta do item 2 e `carga_max_kg` em 5 de 17 registros, e ela exige
+  ficha de nivel 5 ou 4. Hoje foram sondados NOVE hosts que nunca tinham sido
+  sondados (20.16 regra 2(c)) e oito deram 000 de proxy. O UNICO achado que muda
+  o plano: `www.amazon.com.br` NAO e recusada pelo proxy — responde 503 do
+  proprio site. Egresso ABERTO, caminho FECHADO. As duas portas desta nuvem estao
+  medidas e fechadas nela: WebFetch 503, e o NAVEGADOR recusado pelo guarda deste
+  proprio ambiente (a recusa que a 33 ja registra para a ficha da Shopee e diz que
+  nao se contorna). QUEM VIER DEPOIS NAO TENTE `curl` com cabecalho de navegador
+  NEM O CHROMIUM nesse host: tente outra coisa, ou peca o gesto. Ela esta na
+  lista ALTA da 34.5 como a unica linha que nao espera campo de configuracao.
+
+  O QUE CONTINUA ABERTO DE PROPOSITO: o despacho NORMAL da leitora de citacao do
+  portao de afirmacao de tela (aberto hoje as 10h4xZ). A 31.3 proibe ampliar
+  portao que ja existe enquanto a ilha tiver item de conteudo aberto — e o item 2
+  estava aberto quando esta passada comecou. ELE SO SE DESTRAVA QUANDO O ITEM 2
+  FECHAR INTEIRO, ou quando a leitura semanal o substituir por outro conteudo.
+  Enquanto isso o portao fecha vermelho por motivo interno unico, e a 31.4 diz
+  que isso nao trava desembarque.
+
+  A FILA DE CONSTRUCAO SEGUE VAZIA ate 29/12: das 11 consultas, 3 publicaveis e
+  no ar, 2 fechadas pela 30.4, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8
+  proibe virar pagina, e 1 (scooter eletrica, 301 mil buscas/mes) com
+  nao_antes_de 2026-12-29 — essa e a primeira pagina nova possivel desta ilha.
+
+  O TEXTO ANTERIOR SEGUE ABAIXO PELA 28.4.
+
   A FILA VOLTOU A EXISTIR, E O QUE A TROUXE FOI A LEITURA SEMANAL DE 23/12, QUE
   ENTROU NO `main` AS 20h20Z — 56 MINUTOS DEPOIS DO FECHO DA PASSADA ANTERIOR, E
   ELA JA TINHA PRE-REGISTRADO ESSA LEITURA COMO "A UNICA COISA QUE DESTRAVA".
