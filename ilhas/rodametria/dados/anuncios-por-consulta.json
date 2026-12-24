@@ -6246,7 +6246,7 @@
      "item_id": 58262228137,
      "shop_id": 1764009039,
      "titulo": "Trotinete Eletrico 350W Scooter Dobrável Adultos Patinete Bluetooth Alta Velocidade Longo Alcance Capacidade De Carga",
-     "preco": 1278.98,
+     "preco": 2798.98,
      "moeda": "BRL",
      "loja": "DEWEN BAY SHOP",
      "nota": "5",
@@ -6819,27 +6819,8 @@
    },
    "vereditos_perdidos_na_recoleta": {
     "em": "2026-12-24",
-    "quantos": 2,
-    "anuncios": [
-     {
-      "item_id": 58265620141,
-      "shop_id": 1805003261,
-      "titulo": "Trailforge-T1 Patinete Elétrico Adulto Dobrável 800w Scooter Elétrica Autonomia de 40km 48V 12.5A",
-      "vida_lida_em": "2026-12-09",
-      "vida_veredito": "vivo",
-      "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
-      "saiu_na_recoleta_de": "2026-12-24"
-     },
-     {
-      "item_id": 58266337915,
-      "shop_id": 1801708154,
-      "titulo": "800w Patinete Elétrico Adulto Scooter Elétrica Trailforge-T1 Dobrável 48V 12.5Ah Autonomia de 40km",
-      "vida_lida_em": "2026-12-11",
-      "vida_veredito": "vivo",
-      "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
-      "saiu_na_recoleta_de": "2026-12-24"
-     }
-    ],
+    "quantos": 0,
+    "anuncios": [],
     "o_que_isto_afirma": "Anuncios que tinham veredito de teste de vida (25.4) no bloco ANTERIOR e que esta recoleta nao devolveu: a chave deixou de os trazer, entao nao havia registro novo para o veredito atravessar. O veredito NAO foi carregado de proposito — anuncio fora do catalogo da chave nao e servido por pagina nenhuma. Isto conta a leitura PAGA que se perdeu, para a fila de `aplicar-vida-de-anuncio.py --pendentes` nao crescer em silencio."
    }
   }
