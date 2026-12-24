@@ -3,7 +3,7 @@
   "ilha": "rodametria",
   "ferramenta": "F3",
   "bloco": "4c",
-  "gerado_em": "2026-12-18",
+  "gerado_em": "2026-12-24",
   "gerado_por": "ferramentas/gerar-f3.py",
   "referencia": "regras/f3.py",
   "especificacao": "dados/especificacao-calculadoras.md (secao 3)",
@@ -58,6 +58,7 @@
     "titulo_sem_carga": "Não declaram carga máxima",
     "titulo_sem_compra": "Declaram a carga e não têm oferta aberta",
     "titulo_fora_do_banco": "Fora do banco, e cada um diz por quê",
+    "carga_na_palavra_da_loja": "Na loja onde a gente colhe os preços, a carga máxima aparece no próprio título do anúncio: de {de_quantos} anúncios de {prateleira} colhidos em {colhido_em}, {quantos} escrevem quanto aguentam, de {minimo} kg a {maximo} kg. Quem escreve esse número é o vendedor, não a ficha do fabricante — por isso ele não entra na conta acima nem na tabela, e o {maximo} kg mais alto da loja não é o mesmo tipo de dado que os {teto_do_banco} kg que as nossas fichas declaram.",
     "titulo_aguentam_sem_link": "Aguentam o seu peso, e ainda não têm link de loja",
     "ressalva_no_limite": "Quem fica perto do teto declarado costuma não alcançar a velocidade e a aceleração máximas que o fabricante anuncia — é o que dizem a espanhola RACE e o brasileiro my-best, que fala em evitar sobrecarga no motor. Perto do limite, o peso não derruba só a carga: derruba os km.",
     "linha_folga": "{nome} declara {carga} kg — {sobra} kg acima do que você precisa.",
@@ -305,6 +306,67 @@
       "medido_em": "2026-12-18",
       "encurtamento_tentado_em": "2026-12-18",
       "por_que_nao": null
+    },
+    "carga_na_palavra_da_loja": {
+      "tem": true,
+      "por_que_nao": null,
+      "prateleira": "patinete elétrico",
+      "consulta_slug": "veiculos/patinete-eletrico",
+      "colhido_em": "2026-12-24",
+      "de_quantos": 52,
+      "quantos": 8,
+      "minimo_kg": 60,
+      "maximo_kg": 150,
+      "valores_kg": [
+        60,
+        120,
+        140,
+        150
+      ],
+      "nivel_da_fonte": 6,
+      "quem_declara": "pelo vendedor",
+      "itens": [
+        {
+          "item_id": 23994917531,
+          "carga_kg": 60,
+          "declarado_como": "Até 60kg"
+        },
+        {
+          "item_id": 23099349142,
+          "carga_kg": 120,
+          "declarado_como": "Capacidade de Carga de 120KG"
+        },
+        {
+          "item_id": 23999860661,
+          "carga_kg": 120,
+          "declarado_como": "Suporta até 120kg"
+        },
+        {
+          "item_id": 29492332981,
+          "carga_kg": 120,
+          "declarado_como": "Suporta 120kg"
+        },
+        {
+          "item_id": 58254682986,
+          "carga_kg": 120,
+          "declarado_como": "Capacidade de carga de 120 kg"
+        },
+        {
+          "item_id": 42628605214,
+          "carga_kg": 140,
+          "declarado_como": "Até 140kg"
+        },
+        {
+          "item_id": 56655829994,
+          "carga_kg": 140,
+          "declarado_como": "Até 140kg"
+        },
+        {
+          "item_id": 58209150687,
+          "carga_kg": 150,
+          "declarado_como": "Suporta Até150kg"
+        }
+      ]
     },
     "com_oferta": []
   }

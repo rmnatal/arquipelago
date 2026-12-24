@@ -204,6 +204,11 @@ def montar(constantes, veiculos, consultas):
     # O PISO DA 25.2 DESTA FERRAMENTA (25/11/2026, item 2 do despacho da ronda de
     # hoje). A prateleira e a decisao, e ela mora na referencia.
     piso = f3ref.piso_da_busca(consultas)
+
+    # A FAIXA DE CARGA QUE A LOJA DECLARA NO TITULO (24/12/2026, metade de tela
+    # do item 2 do despacho da leitura semanal de 23/12). Do MESMO banco de
+    # ofertas de onde sai o piso, e contada la na referencia, nunca aqui.
+    loja = f3ref.carga_na_palavra_da_loja(consultas)
     # A FRASE DO PISO PASSA PELA REGUA DE ACENTO JA PREENCHIDA, pelo mesmo motivo
     # escrito na irma: o nome da prateleira vem do banco, que e ASCII em `chave` e
     # acentuado em `consulta`, e conferir so o molde deixaria o buraco por onde o
@@ -212,6 +217,14 @@ def montar(constantes, veiculos, consultas):
         conferir_acento_na_tela([("frase do piso da 25.2",
                                   f3ref.MOLDES["piso_de_compra"].replace(
                                       "{prateleira}", piso["prateleira"]))])
+
+    # A FRASE DA LOJA PASSA PELA REGUA DE ACENTO JA PREENCHIDA, pelo mesmo motivo
+    # escrito logo acima para a do piso: o nome da prateleira vem do banco, que e
+    # ASCII em `chave` e acentuado em `consulta`.
+    if loja["tem"]:
+        conferir_acento_na_tela([("frase da carga na palavra da loja",
+                                  f3ref.MOLDES["carga_na_palavra_da_loja"]
+                                  .replace("{prateleira}", loja["prateleira"]))])
 
     teto_banco, quantos_declaram = f3ref.maior_teto_do_banco(registros)
     quantos_serviriam, serviriam = f3ref.quantos_serviriam_sem_a_oferta(
@@ -305,6 +318,17 @@ def montar(constantes, veiculos, consultas):
             # tem `publicar: true`; `anuncios-por-consulta`, de onde o piso vem,
             # tem `publicar: false` e nao existe como option no ar.
             "piso_da_busca": piso,
+            # A CARGA NA PALAVRA DA LOJA (24/12/2026). Mora aqui, ao lado do
+            # piso, pelo mesmo motivo dele: vem de `anuncios-por-consulta.json`,
+            # que tem `publicar: false` e nao existe como option no ar, entao o
+            # numero viaja daqui para dentro do pacote publicado.
+            #
+            # E ELE NAO SE MISTURA COM `teto_do_banco_kg` DE PROPOSITO: aquele e
+            # ficha (nivel 5), este e titulo de anuncio (nivel 6), e a frase da
+            # tela diz os dois lado a lado justamente para a pessoa ver que sao
+            # naturezas diferentes. Juntar os dois num campo so seria publicar
+            # palavra de vendedor com cara de ficha.
+            "carga_na_palavra_da_loja": loja,
             "com_oferta": [
                 {"id": r.get("id"), "nome": f3ref.nome_do_registro(r),
                  "carga_max_kg": float(f3ref._valor(r.get("carga_max_kg")))}

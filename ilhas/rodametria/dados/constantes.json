@@ -333,7 +333,7 @@
       "id": "teto-de-carga-do-mercado-brasileiro",
       "descricao": "Maior carga maxima declarada que o varejo brasileiro de patinete oferece, na faixa observada em 28/10/2026. Calibra a tela da F3 e a expectativa de lista vazia; NAO entra em formula.",
       "valor": 120,
-      "faixa_observada": "115 kg (um modelo no Magazine Luiza) · 120 kg (repetido: MAXSHOT V1 350 W, MAXSHOT V1SPRO 500 W, PLAYBIK, e um patinete do painel Shopee) · 140 kg (um patinete do painel Shopee)",
+      "faixa_observada": "RECONTADA EM 24/12/2026, NO BANCO DE ANUNCIOS DESTA ILHA, E A ANTERIOR ESTAVA VENCIDA HA 57 DIAS: 8 dos 52 anuncios de patinete que a regua de relevancia desta ilha aceita na prateleira `veiculos/patinete-eletrico` escrevem a carga maxima no proprio titulo, e os valores sao 60 kg, 120 kg (quatro anuncios), 140 kg (dois) e 150 kg (um). O TETO SUBIU DE 140 PARA 150 kg e ninguem viu, porque esta faixa estava DIGITADA aqui enquanto o banco que a sustenta era recolhido toda semana — a familia da 26.2 (lista digitada dentro da regua envelhece calada). A faixa deixou de ser digitada: quem a publica e `carga_na_palavra_da_loja()` em `regras/f3.py`, que a CONTA do banco de anuncios a cada geracao, e e de la que a tela a le. A FAIXA ANTERIOR, de 28/10/2026, fica preservada: 115 kg (um modelo no Magazine Luiza) · 120 kg (repetido: MAXSHOT V1 350 W, MAXSHOT V1SPRO 500 W, PLAYBIK, e um patinete do painel Shopee) · 140 kg (um patinete do painel Shopee)",
       "unidade": "kg",
       "tipo": "observacao_de_mercado",
       "fonte": "Fichas de varejo colhidas no bloco 1 em 28/10/2026 (extra.com.br, casasbahia.com.br, magazineluiza.com.br) e painel da Shopee do dossie, lido pelo Raphael em 27/10/2026.",
@@ -344,7 +344,9 @@
         "F3"
       ],
       "por_que_NAO_entra_em_formula": "E faixa observada numa data, nao limite do mundo. A F3 compara o peso contra a carga_max_kg de CADA veiculo do banco, nunca contra este numero. Ele existe para a tela: e o que permite a frase de lista vazia da secao 3.5 da especificacao dizer 'o maior teto do nosso banco e X kg' com X CONTADO no banco, e nao digitado.",
-      "o_que_ele_prediz": "Este e o eixo com a maior chance de devolver lista vazia. Com a margem de 10%, quem passa de 109 kg de peso total ja cai fora do grupo de folga nos modelos de 120 kg, e so o de 140 kg o acolhe com folga."
+      "o_que_ele_prediz": "Este e o eixo com a maior chance de devolver lista vazia. Com a margem de 10%, quem passa de 109 kg de peso total ja cai fora do grupo de folga nos modelos de 120 kg. CORRIGIDO EM 24/12/2026: a oracao anterior dizia que 'so o de 140 kg o acolhe com folga', e a recontagem de hoje achou um anuncio de 150 kg na mesma prateleira — logo nao e 'so' um, e o teto que a loja escreve nao e 140. A correcao e de FAIXA OBSERVADA e nao de regra: a F3 continua comparando o peso contra a `carga_max_kg` de CADA veiculo do banco, nunca contra este numero.",
+      "faixa_recontada_em": "2026-12-24",
+      "por_que_o_valor_NAO_mudou_com_a_faixa": "O `valor` e o teto lido em FICHA (nivel 5), e nenhuma ficha nova foi lida: os tres dominios de varejo grande e os dois da Honeywhale seguem recusados pelo egresso desta nuvem, medidos de novo em 24/12/2026. Os 150 kg sao TITULO DE ANUNCIO, nivel 6, palavra do vendedor — e nivel 6 nao decide campo tecnico nesta ilha. Por isso o numero novo vai a tela como palavra da loja, com o vendedor nomeado, e NAO vira o valor desta constante. Trocar o `valor` por ele seria publicar palavra de vendedor com cara de ficha, que e exatamente o que a escada de fontes existe para impedir."
     }
   ],
   "pendencias_resumidas": {

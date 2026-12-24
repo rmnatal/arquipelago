@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 241,
+  "revisao": 243,
   "atualizado_em": "2026-12-24",
   "estado": "viva",
   "desembarque": {
@@ -87,12 +87,12 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "5e7e42968c6c44eca180fa61aae3c0ae4c6211324a6a3be11f86baf22cff2ffa",
-      "versao": "1.14.0",
+      "sha256": "c94126f28a1df22b4391a5e434d78fb1aa88ac83aa9a30ab1d78ef9c805caa32",
+      "versao": "1.15.0",
       "mudou_em": "2026-12-24",
       "partes": {
         "compartilhado": {
-          "codigo_sha256": "a8aa4ab82fcc5e6a56ee4204d39e08c265d263c0eccaab0cfa0a6e3d523183af",
+          "codigo_sha256": "efbc9bc29d94d187c5e5212dc792eeaf8f9eb2ab733299a7445befce5048a21c",
           "mudou_em": "2026-12-24"
         }
       },
@@ -187,8 +187,8 @@
       "arquivo": "dados/constantes.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "b52b4fb78cd945878ab9c9ef5ba466f6bd134c95f6186674b7ef48174f0434dd",
-      "mudou_em": "2026-11-25",
+      "sha256": "438d16dce8bb4638a93023b1c53def577046fc92c79a993f3311bb5a742e8051",
+      "mudou_em": "2026-12-24",
       "descricao": "As nove constantes da ilha, com status e procedencia. Fonte unica de todo numero de regua."
     },
     {
@@ -277,8 +277,8 @@
       "arquivo": "dados/f3-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "69f803dfbf13e2de83644388b75ac62a0de428e8e6a7418a9910530bcbdab025",
-      "mudou_em": "2026-12-18",
+      "sha256": "1656e6ba92d7315689c493ba201ecf9197cd196b691ec43bbe078459eaca2017",
+      "mudou_em": "2026-12-24",
       "descricao": "Tudo o que a F3 serve na tela, escrito por ferramentas/gerar-f3.py a partir de regras/f3.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), a tabela pre-renderizada de 9 pesos com a carga minima de cada um recomputada pela referencia, as DUAS contagens por linha (quantos do banco aguentariam aquele peso e quantos poderiam ser oferecidos — fatos diferentes, e hoje a segunda e zero em toda linha), e a prestacao de contas com a soma fechando os 17 registros do banco."
     },
     {
@@ -295,7 +295,7 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "42742af39eb7e7ce0e62cc5a0cb081503fef49f47935418284474cf4eb6ef1a3",
+      "sha256": "26166e1fcd368f09bbe9b4fda85dc6b7f713c8f0990128f5943037c00b3614c6",
       "mudou_em": "2026-12-24",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },

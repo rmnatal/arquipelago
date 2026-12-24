@@ -45,6 +45,14 @@
  */
 
 if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
+	/* 1.14.0 -> 1.15.0 EM 24/12/2026: a prestacao de contas passa a FECHAR com a
+	   carga que a LOJA declara no titulo do anuncio — 8 de 52 anuncios da
+	   prateleira, de 60 kg a 150 kg, colhidos em 24/12 —, com o vendedor
+	   nomeado como quem declara e com a frase dizendo que isso nao e ficha e nao
+	   entra na conta nem na tabela. Metade de tela do item 2 do despacho da
+	   leitura semanal de 23/12: a pagina respondia so com os 120 kg das tres
+	   fichas enquanto a Visao Geral de IA daquela SERP respondia com 150 kg, que
+	   o nosso banco de anuncios ja tinha. */
 	/* 1.13.0 -> 1.14.0 EM 24/12/2026: o <title> desta pagina passa a dizer
 	   `peso maximo`, as palavras da consulta que ela GANHA, e deixa de dizer
 	   `quantos quilos ... aguenta`, as palavras pelas quais ela foi servida a
@@ -56,7 +64,7 @@ if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
 	   o MESMO encurtamento que a home e que /veiculos/patinete-eletrico/, com a
 	   casa da ferramenta vazia no `utm_content` do 301 — medido, nao suposto.
 	   Ver `regras/superficies.py`. */
-	define( 'RODAMETRIA_F3_VERSAO', '1.14.0' );
+	define( 'RODAMETRIA_F3_VERSAO', '1.15.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR (20.7). A CHAVE E O `id` DO manifest.json, e
@@ -529,9 +537,88 @@ function rodametria_f3_contas_html( $d ) {
 			. '</p>';
 	}
 
+	/* A FAIXA QUE A LOJA DECLARA NO TITULO DO ANUNCIO (24/12/2026, metade de tela
+	   do item 2 do despacho da leitura semanal de 23/12).
+	   ELA FECHA ESTE BLOCO E NAO O ABRE, de proposito: a conta dos 17 registros e
+	   a da FICHA, e esta frase e o contraponto dela. Posta antes, ela seria lida
+	   como parte da conta — e o molde diz, com todas as letras, que nao entra
+	   nela. Todo numero sai de `compra.carga_na_palavra_da_loja`, contado em
+	   `regras/f3.py`, e nenhum e digitado aqui. */
+	$html .= rodametria_f3_carga_da_loja_html( $d );
+
 	$html .= '</div>';
 
 	return $html;
+}
+}
+
+/* ---------------------------------------------------------------------------
+ * A CARGA NA PALAVRA DA LOJA (24/12/2026) — o nivel 6 da escada de fontes na
+ * tela, COM O LEITOR DITO.
+ *
+ * Por que ela existe: ate hoje esta pagina respondia a pergunta do peso so com
+ * o que as nossas FICHAS declaram — tres registros, 120 kg os tres — enquanto o
+ * nosso proprio banco de anuncios, recolhido toda semana, trazia a loja
+ * escrevendo de 60 kg a 150 kg nos titulos e nunca publicava isso. A leitura
+ * semanal de 23/12 mediu a Visao Geral de IA daquela SERP respondendo com os
+ * 150 kg que nos tinhamos e nao diziamos.
+ *
+ * O QUE ELA NAO FAZ, e e a metade que a mantem honesta: nao vira `carga_max_kg`
+ * de registro, nao entra na contagem dos grupos, nao entra na tabela e nao
+ * multiplica nada. O molde nomeia o vendedor como quem declara, porque numero de
+ * nivel 6 na tela sem dizer de quem e promessa da ilha.
+ *
+ * VAZIO E VAZIO, nunca molde cru: sem `tem` a funcao devolve string vazia e o
+ * bloco fecha sem ela.
+ * ------------------------------------------------------------------------- */
+if ( ! function_exists( 'rodametria_f3_carga_da_loja_html' ) ) {
+function rodametria_f3_carga_da_loja_html( $d ) {
+	$l = isset( $d['compra']['carga_na_palavra_da_loja'] )
+		? (array) $d['compra']['carga_na_palavra_da_loja'] : array();
+	$molde = isset( $d['frases_molde']['carga_na_palavra_da_loja'] )
+		? (string) $d['frases_molde']['carga_na_palavra_da_loja'] : '';
+	$teto = isset( $d['compra']['teto_do_banco_kg'] ) ? $d['compra']['teto_do_banco_kg'] : null;
+
+	if ( empty( $l['tem'] ) || '' === $molde || null === $teto ) {
+		return '';
+	}
+
+	$prateleira = isset( $l['prateleira'] ) ? trim( (string) $l['prateleira'] ) : '';
+	if ( '' === $prateleira ) {
+		return '';
+	}
+
+	/* OS NUMEROS SAIEM EM MONOESPACADA (DESIGN.md: todo numero e toda unidade),
+	   e por isso o molde e preenchido com o `<span>` ja montado e o texto ao
+	   redor e escapado em pedacos. `esc_html` no molde inteiro mataria o span. */
+	$num = function ( $v ) {
+		return '<span class="rdm-num">' . esc_html( rodametria_f3_numero( $v ) ) . '</span>';
+	};
+
+	$frase = $molde;
+	$pares = array(
+		'{de_quantos}'    => $num( (int) $l['de_quantos'] ),
+		'{quantos}'       => $num( (int) $l['quantos'] ),
+		'{minimo}'        => $num( (int) $l['minimo_kg'] ),
+		'{maximo}'        => $num( (int) $l['maximo_kg'] ),
+		'{teto_do_banco}' => $num( $teto ),
+		'{prateleira}'    => esc_html( $prateleira ),
+		'{colhido_em}'    => '<span class="rdm-num">'
+			. esc_html( rodametria_f3_data( isset( $l['colhido_em'] ) ? $l['colhido_em'] : '' ) )
+			. '</span>',
+	);
+	/* O TEXTO DO MOLDE E ESCAPADO ANTES, e so depois as casas sao preenchidas com
+	   o HTML dos numeros: escapar depois comeria os proprios spans. O molde e
+	   nosso, vem do repositorio, e mesmo assim passa por `esc_html` — a cicatriz
+	   de 29/10/2026 nesta ilha foi texto de bastidor chegando a tela POR DADO. */
+	$frase = esc_html( $frase );
+	foreach ( $pares as $casa => $valor ) {
+		$frase = str_replace( esc_html( $casa ), $valor, $frase );
+	}
+
+	return '<h3 class="rdm-f3-grupo-titulo">'
+		. esc_html( 'O que a loja declara, e quem declara' )
+		. '</h3><p>' . $frase . '</p>';
 }
 }
 

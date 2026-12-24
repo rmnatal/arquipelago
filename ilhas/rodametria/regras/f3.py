@@ -54,6 +54,7 @@ a mutacao que o PRODUZ consegue enxergar a vitrine funcionando.
 import importlib.util
 import os
 import json
+import re
 import os
 from fractions import Fraction
 
@@ -181,6 +182,24 @@ MOLDES = {
     # prometia a mesma coisa; o render nao cumpria nenhuma das duas. E a familia
     # do defeito da home de 06/11 — prosa que promete uma conta e nao a fecha.
     "titulo_fora_do_banco": "Fora do banco, e cada um diz por quê",
+    # A FAIXA QUE A LOJA DECLARA, E ELA E O AVESSO DO BLOCO DE CIMA (24/12/2026).
+    # O bloco acima conta o que a nossa FICHA tem; este conta o que a LOJA
+    # escreve. Os dois numeros sao contados — `quantos` e `de_quantos` saem de
+    # `carga_na_palavra_da_loja()`, e os quilos saem do titulo colhido.
+    #
+    # O LEITOR VAI DITO NA FRASE ("a loja escreve"), e sem ele esta frase seria
+    # promessa da ilha: carga de titulo de anuncio e nivel 6 da escada de fontes.
+    # E a ultima oracao e a que impede a leitura errada: faixa de anuncio nao
+    # vira veredito, e quem decide continua sendo a ficha do modelo.
+    "carga_na_palavra_da_loja": (
+        "Na loja onde a gente colhe os preços, a carga máxima aparece no próprio "
+        "título do anúncio: de {de_quantos} anúncios de {prateleira} colhidos em "
+        "{colhido_em}, {quantos} escrevem quanto aguentam, de {minimo} kg a "
+        "{maximo} kg. Quem escreve esse número é o vendedor, não a ficha do "
+        "fabricante — por isso ele não entra na conta acima nem na tabela, e o "
+        "{maximo} kg mais alto da loja não é o mesmo tipo de dado que os "
+        "{teto_do_banco} kg que as nossas fichas declaram."
+    ),
     # DOIS ROTULOS PARA OS MESMOS NOMES, e eles sao dois porque os dois blocos
     # os mostram por motivos diferentes: na RESPOSTA, a carga que cada um
     # declara; na PRESTACAO DE CONTAS, a conta que fecha os 17 registros. Dois
@@ -316,6 +335,110 @@ MOLDES = {
         "ficha de cada veículo, nunca com esse número."
     ),
 }
+
+
+# O PADRAO QUE LE A CARGA NO TITULO DO ANUNCIO (24/12/2026, metade de tela do
+# item 2 do despacho da leitura semanal de 23/12).
+#
+# POR QUE ELE EXIGE A PALAVRA DO EIXO e nao aceita `NNN kg` solto: no banco de
+# anuncios desta ilha o quilo aparece tambem como PESO DO VEICULO e como peso de
+# bagageiro, e os dois sao `kg` na mesma frase. Medido no banco de hoje: o padrao
+# frouxo achou 10 titulos na prateleira e o estrito achou 8 — e os dois que
+# sobraram eram `Patinete Infantil ... 100 kg` (recusado pela propria ilha por
+# `fora_da_familia`) e um titulo que escreve o quilo sem dizer de que ele e.
+#
+# E ELE NAO JULGA FAMILIA NEM RELEVANCIA: quem julga isso e o `serve` que
+# `coletar-por-consulta.py` ja gravou, que e a regua de relevancia desta ilha
+# (secao 26). Reescrever aqui o criterio de familia seria a "segunda declaracao
+# do mesmo fato" que a 20.7 proibe nesta ilha.
+CARGA_NO_TITULO = re.compile(
+    r"(?:at[\u00e9e]\s*"
+    r"|suporta(?:\s+at[\u00e9e])?\s*"
+    r"|capacidade\s+de\s+carga\s+(?:de\s+)?"
+    r"|carga\s+m[\u00e1a]x\w*\s*(?:de\s*)?)"
+    r"([0-9]{2,3})\s*kg",
+    re.IGNORECASE,
+)
+
+
+def carga_na_palavra_da_loja(consultas):
+    """A FAIXA DE CARGA QUE A LOJA DECLARA NOS PROPRIOS TITULOS, contada (24/12/2026).
+
+    ENTRA a lista `consultas` de `dados/anuncios-por-consulta.json`; SAI a faixa
+    declarada na prateleira desta ferramenta, SEMPRE como dicionario, com `tem` e
+    a causa escrita quando falso — mesmo desenho de `piso_da_busca()` acima.
+
+    POR QUE ELA EXISTE, e a causa e de tela e nao de banco. Ate hoje esta pagina
+    abria a prestacao de contas dizendo que 3 dos 17 registros declaram carga e
+    que os tres dizem 120 kg, e parava ai. A leitura semanal de 23/12 mediu, na
+    SERP, a Visao Geral de IA respondendo a mesma pergunta com `150 kg` — numero
+    que o nosso banco de FICHAS nao tem e que o nosso banco de ANUNCIOS tem desde
+    sempre, colhido toda semana e nunca publicado.
+
+    O QUE ELA NAO E, e isto decide onde a frase pode aparecer: isto e NIVEL 6 da
+    escada de fontes — palavra do vendedor, no titulo do anuncio. Nao vira
+    `carga_max_kg` de registro nenhum, nao entra na conta dos grupos, nao entra na
+    tabela pre-renderizada e nao multiplica nada. Vai a tela com o leitor dito
+    ("a loja escreve"), porque numero de nivel 6 na tela sem dizer de quem e
+    promessa da ilha.
+    """
+    c = None
+    for linha in (consultas or []):
+        if str(linha.get("slug") or "") == PRATELEIRA:
+            c = linha
+            break
+
+    if c is None:
+        return {"tem": False, "por_que_nao":
+                "a consulta %r nao existe no banco de ofertas" % PRATELEIRA,
+                "prateleira": None, "colhido_em": None, "de_quantos": 0,
+                "quantos": 0, "minimo_kg": None, "maximo_kg": None,
+                "valores_kg": [], "itens": []}
+
+    # SO O ANUNCIO QUE A PROPRIA ILHA ACEITOU. `serve` e o veredito da regua de
+    # relevancia; anuncio recusado nao fala pelo mercado desta prateleira.
+    servem = [a for a in (c.get("anuncios") or []) if a.get("serve")]
+
+    itens = []
+    for a in servem:
+        m = CARGA_NO_TITULO.search(str(a.get("titulo") or ""))
+        if not m:
+            continue
+        itens.append({
+            "item_id": a.get("item_id"),
+            "carga_kg": int(m.group(1)),
+            # O TRECHO QUE SUSTENTA O NUMERO, para a conferencia nao precisar
+            # reabrir a loja: e a cadeia IDENTICA do titulo colhido.
+            "declarado_como": m.group(0).strip(),
+        })
+
+    valores = sorted({x["carga_kg"] for x in itens})
+    colhido_em = str(c.get("colhido_em") or "") or None
+
+    if not valores:
+        return {"tem": False, "por_que_nao":
+                "nenhum dos %d anuncios que servem na prateleira %r escreve a carga "
+                "no titulo" % (len(servem), PRATELEIRA),
+                "prateleira": str(c.get("consulta") or "") or None,
+                "colhido_em": colhido_em, "de_quantos": len(servem),
+                "quantos": 0, "minimo_kg": None, "maximo_kg": None,
+                "valores_kg": [], "itens": []}
+
+    return {
+        "tem": True,
+        "por_que_nao": None,
+        "prateleira": str(c.get("consulta") or "") or None,
+        "consulta_slug": PRATELEIRA,
+        "colhido_em": colhido_em,
+        "de_quantos": len(servem),
+        "quantos": len(itens),
+        "minimo_kg": valores[0],
+        "maximo_kg": valores[-1],
+        "valores_kg": valores,
+        "nivel_da_fonte": 6,
+        "quem_declara": "pelo vendedor",
+        "itens": sorted(itens, key=lambda x: (x["carga_kg"], str(x["item_id"]))),
+    }
 
 
 def piso_da_busca(consultas):
