@@ -884,7 +884,13 @@ ultima_execucao: 2026-12-23T19:24Z   # TRAVADA POR GESTO HUMANO (34.2) PELA DECI
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-24T10:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
+executando_desde: 2026-12-24T11:08Z   # RESERVA RENOVADA pela 1.1, porque este bloco PASSOU DE 40
+                         # MINUTOS: a reserva original e de 2026-12-24T10:16Z (commit c03ebaa) e o
+                         # bloco mexeu em snippet, portao novo, quatro mutacoes, DUAS recoletas da
+                         # loja, vitrine, manifest e DOIS desembarques — mais a espera do cron de 30
+                         # minutos da revisao 241. Hora do `date -u` na mesma linha que a grava.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-24T10:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
                          # acao da passada e zero trabalho antes. Hora do `date -u` na mesma linha
                          # de comando que a grava, nunca digitada. A cauda do fecho anterior NAO
                          # fica pendurada sob esta linha: vai inteira para a cadeia da 28.4 abaixo.
