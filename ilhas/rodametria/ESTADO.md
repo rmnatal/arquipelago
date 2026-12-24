@@ -976,7 +976,13 @@ ultima_execucao: 2026-12-24T14:46Z   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA,
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T14:46Z.
+executando_desde: 2026-12-24T16:16Z   # RESERVA desta execucao (passo 5 da secao 1), PRIMEIRA acao da
+                         # passada e zero trabalho antes dela. A ilha estava com
+                         # `executando_desde: null` e o ultimo commit da pasta era de 14h47Z,
+                         # ~89 minutos atras: sem execucao viva pela 1.1. Hora do `date -u` na
+                         # mesma linha de comando que a grava, nunca digitada.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T14:46Z.
                          # A reserva era de 2026-12-24T13:16Z (commit daeb3af), PRIMEIRA acao da
                          # passada e zero trabalho antes, e foi RENOVADA as 13h37Z pela 1.1 porque
                          # o bloco passou de 40 minutos: TRES desembarques e tres esperas do cron
