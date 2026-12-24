@@ -11,7 +11,12 @@ urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZER
                          # a revisao era 246 = manifest 246; esta passada DESEMBARCOU a 247, e o
                          # que subiu e `dados/esquema-banco.json`, que tem `publicar: false` e
                          # NAO desenha pixel nenhum — por isso 247 nao e byte de tela e vai dito
-                         # assim em vez de contado como entrega.
+                         # assim em vez de contado como entrega. A 247 ESTA NO AR E FOI
+                         # CONFERIDA: cron na propria visita as 19:40:18Z (as seis leituras
+                         # anteriores devolveram 246, que e a janela de 30 min da 20.9 e nao
+                         # defeito), fecho do log `revisao 247: 9 aplicado(s)` com 9 linhas de
+                         # item e 9 `ok` (20.10: 9-9=0), e `conferir-no-ar.py` rodado DE NOVO
+                         # depois do desembarque: APROVADO, 1.231 afirmacoes, 0 falha.
                          # A CAUSA VAI AO LADO DA CONTA PELA 34.3: e TRAVA POR GESTO HUMANO,
                          # SERIE DOIS — a de 16h16Z foi a primeira, e como o gatilho da 34.2 e
                          # "da terceira em diante", esta execucao PROCUROU trabalho antes de
