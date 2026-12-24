@@ -52,7 +52,13 @@ if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
 	   entra na conta nem na tabela. Metade de tela do item 2 do despacho da
 	   leitura semanal de 23/12: a pagina respondia so com os 120 kg das tres
 	   fichas enquanto a Visao Geral de IA daquela SERP respondia com 150 kg, que
-	   o nosso banco de anuncios ja tinha. */
+	   o nosso banco de anuncios ja tinha.
+	   NA MESMA VERSAO, e de proposito: a resposta do `FAQPage` — a metade que o
+	   Google e as ferramentas de IA leem sem abrir formulario nenhum (secao 5 e
+	   14.9) — ganha a mesma oracao, com o mesmo leitor dito. Ela ficava calada
+	   sobre o teto que o mercado anuncia, e e ela que disputa com a Visao Geral de
+	   IA. Nao e 1.15.1 porque os bytes de 1.15.0 nunca chegaram ao ar: a revisao
+	   243 ainda nao tinha sido aplicada quando esta oracao entrou. */
 	/* 1.13.0 -> 1.14.0 EM 24/12/2026: o <title> desta pagina passa a dizer
 	   `peso maximo`, as palavras da consulta que ela GANHA, e deixa de dizer
 	   `quantos quilos ... aguenta`, as palavras pelas quais ela foi servida a
@@ -950,15 +956,43 @@ add_action( 'wp_head', function () {
 		$anterior = $l;
 	}
 	if ( $virada ) {
-		$perguntas[] = array(
-			'Quantos quilos o patinete elétrico aguenta?',
-			'Na faixa que vimos no varejo brasileiro, a carga máxima declarada mais '
+		$resposta = 'Na faixa que vimos no varejo brasileiro, a carga máxima declarada mais '
 			. 'comum é de ' . rodametria_f3_numero( $d['compra']['teto_do_banco_kg'] )
 			. ' kg. Com a nossa folga, isso acolhe até '
 			. rodametria_f3_numero( $virada[0]['peso_total_kg'] )
 			. ' kg de pessoa mais carga; a partir de '
 			. rodametria_f3_numero( $virada[1]['peso_total_kg'] )
-			. ' kg nenhum dos modelos com carga declarada no nosso banco serve.',
+			. ' kg nenhum dos modelos com carga declarada no nosso banco serve.';
+
+		/* O TETO DA LOJA DENTRO DA RESPOSTA QUE AS IAs CITAM (24/12/2026, secao 5 e
+		   14.9: visibilidade em IA e regra de primeira classe).
+		   A frase acima e a do nosso banco de FICHAS e para nos 120 kg. A Visao
+		   Geral de IA desta mesma consulta, medida na SERP em 23/12, responde com
+		   `150 kg` — e o numero esta no NOSSO banco de anuncios desde sempre. Esta
+		   oracao o traz para dentro da resposta, COM o leitor dito: o `FAQPage` e a
+		   metade que o Google e as ferramentas de IA leem sem abrir formulario
+		   nenhum, e era a metade calada sobre o teto que o mercado anuncia.
+		   O numero NAO e digitado: sai do mesmo bloco contado que a tela le, e a
+		   oracao so nasce quando o teto da loja e MAIOR que o das nossas fichas —
+		   igual, ela nao acrescentaria fato e so faria barulho. */
+		$lj = isset( $d['compra']['carga_na_palavra_da_loja'] )
+			? (array) $d['compra']['carga_na_palavra_da_loja'] : array();
+		if ( ! empty( $lj['tem'] )
+			&& (float) $lj['maximo_kg'] > (float) $d['compra']['teto_do_banco_kg'] ) {
+			$resposta .= ' Na loja onde a gente colhe os preços, '
+				. rodametria_f3_numero( (int) $lj['quantos'] ) . ' dos '
+				. rodametria_f3_numero( (int) $lj['de_quantos'] )
+				. ' anúncios desta prateleira escrevem a carga máxima no próprio '
+				. 'título e chegam a ' . rodametria_f3_numero( (int) $lj['maximo_kg'] )
+				. ' kg, colhidos em '
+				. rodametria_f3_data( isset( $lj['colhido_em'] ) ? $lj['colhido_em'] : '' )
+				. '. Quem escreve esse número é o vendedor, não a ficha do fabricante: '
+				. 'confira na ficha do anúncio antes de comprar.';
+		}
+
+		$perguntas[] = array(
+			'Quantos quilos o patinete elétrico aguenta?',
+			$resposta,
 		);
 	}
 
