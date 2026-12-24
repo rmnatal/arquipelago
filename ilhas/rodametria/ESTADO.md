@@ -562,7 +562,22 @@ urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO U
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-23T20:09Z   # LEITURA SEMANAL de 23/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-18T15:18Z, da RONDA DIARIA TECNICA de 18/12, que segue inteira no PROMPT.md. ILHA EM FOCO: 30 impressoes (54 em 16/12), 0 clique pela 7a leitura seguida, posicao 8,4, 12 URLs contadas pela Sentinela no sitemap servido porque a nuvem segue sem alcancar este dominio pela 8a vez. A SERP de `patinete eletrico peso maximo` foi ABERTA no Chrome do Raphael nesta passada e esta registrada em dados/posicoes.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-24T14hxxZ   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, EM DUAS
+ultima_execucao: 2026-12-24T14:46Z   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, EM TRES
+                         # REVISOES — E A TERCEIRA CONSERTA UM DEFEITO QUE ESTA PASSADA PUBLICOU
+                         # E O PORTAO DELA MESMA PEGOU NO AR. (246) a oracao nova do FAQPage
+                         # dizia `chegam a 150 kg, colhidos em 24/12/2026`, e
+                         # `contagens_de_colheita` ancora no PARTICIPIO: leu `150 ... colhidos`
+                         # como uma SEGUNDA colheita, e a pagina passou a responder duas coisas
+                         # a "quantos voces colheram" (52 na tela, 150 no JSON-LD). Cada frase,
+                         # sozinha, estava certa; a PAGINA e que estava errada — a classe que
+                         # aquela regua nasceu para ver em 09/11. O conserto e de ORDEM e nao de
+                         # numero: `dos 52 anuncios ... colhidos em <data>, 8 escrevem ... e
+                         # chegam a 150 kg`, com o 52 antes do participio. A 2a redacao testada
+                         # (`8 dos 52 ... colhidos`) teria reprovado igual, porque o 8 vem antes
+                         # do 52, e as TRES estao no comentario do codigo. Snippet 1.15.0 ->
+                         # 1.15.1. Nao e portao novo: a regua e de 09/11.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-24T14hxxZ   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, EM DUAS
                          # REVISOES, E ELA FECHA A METADE DE TELA DO ITEM 2 DO DESPACHO DE 23/12
                          # COM UM NUMERO QUE A ILHA JA TINHA E NUNCA PUBLICOU. (243) a prestacao
                          # de contas de /peso-maximo-patinete-eletrico/ passa a FECHAR com a
@@ -961,7 +976,13 @@ ultima_execucao: 2026-12-24T14hxxZ   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA,
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-24T13:37Z   # RESERVA RENOVADA pela 1.1, porque este bloco PASSOU DE 40
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T14:46Z.
+                         # A reserva era de 2026-12-24T13:16Z (commit daeb3af), PRIMEIRA acao da
+                         # passada e zero trabalho antes, e foi RENOVADA as 13h37Z pela 1.1 porque
+                         # o bloco passou de 40 minutos: TRES desembarques e tres esperas do cron
+                         # de 30 minutos (243 as 13h40, 244 as 14h09, 246 as 14h40).
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-24T13:37Z   # RESERVA RENOVADA pela 1.1, porque este bloco PASSOU DE 40
                          # MINUTOS: a reserva original e de 2026-12-24T13:16Z (commit daeb3af) e o
                          # bloco mexeu em referencia, gerador, snippet, constante, datas de codigo e
                          # manifest, e espera o cron de 30 minutos da revisao 243 (`ultimo` de

@@ -5,9 +5,9 @@ próximo passo desbloqueado.
 
 ---
 
-## 2026-12-24 13h16Z–14hxxZ — **A SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, E ELA FECHA A METADE DE TELA DO ITEM 2 DO DESPACHO DE 23/12 COM UM NÚMERO QUE A ILHA JÁ TINHA HÁ SEMANAS E NUNCA PUBLICOU: A LOJA ESCREVE ATÉ `150 kg` NO PRÓPRIO TÍTULO DO ANÚNCIO, E A PÁGINA DO PESO RESPONDIA SÓ COM OS `120 kg` DAS TRÊS FICHAS**
+## 2026-12-24 13h16Z–14h46Z — **A SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, E ELA FECHA A METADE DE TELA DO ITEM 2 DO DESPACHO DE 23/12 COM UM NÚMERO QUE A ILHA JÁ TINHA HÁ SEMANAS E NUNCA PUBLICOU: A LOJA ESCREVE ATÉ `150 kg` NO PRÓPRIO TÍTULO DO ANÚNCIO, E A PÁGINA DO PESO RESPONDIA SÓ COM OS `120 kg` DAS TRÊS FICHAS**
 
-**ESTA PASSADA ENTREGOU BYTE DE TELA, EM DUAS REVISÕES, E ZERO URL NOVA — as duas coisas são verdade ao mesmo tempo (31.1).** A revisão **243** pôs a faixa da loja na prestação de contas de `/peso-maximo-patinete-eletrico/`; a **244** pôs a mesma oração dentro da resposta do `FAQPage`, que é a metade que as ferramentas de IA leem sem abrir formulário. Nenhuma URL nasceu: o trabalho é texto e dado em página que já existe, e a 12.1 proíbe trocar a URL de página posicionada.
+**ESTA PASSADA ENTREGOU BYTE DE TELA, EM TRÊS REVISÕES, E ZERO URL NOVA — as duas coisas são verdade ao mesmo tempo (31.1).** A revisão **243** pôs a faixa da loja na prestação de contas de `/peso-maximo-patinete-eletrico/`; a **244** pôs a mesma oração dentro da resposta do `FAQPage`, que é a metade que as ferramentas de IA leem sem abrir formulário; a **246** consertou um defeito que a própria 244 publicou e que o portão de ar desta ilha pegou — a seção abaixo o conta inteiro, antes de qualquer outra coisa. Nenhuma URL nasceu: o trabalho é texto e dado em página que já existe, e a 12.1 proíbe trocar a URL de página posicionada.
 
 **A 34.2 NÃO SE APLICA, e a régua é a da 34.1:** a série de doze passadas sem tela fechou na passada das 10h16Z de hoje, que entregou duas revisões. Com a entrada anterior entregando, não há "mesma causa continuando nomeada", e esta execução procurou trabalho dentro da ilha — que é o que a 34.2 manda fazer quando a trava cai.
 
@@ -35,6 +35,18 @@ próximo passo desbloqueado.
 
 **A SEGUNDA SUPERFÍCIE, E ELA VALE MAIS QUE A PRIMEIRA (seção 5 e 14.9).** A mesma oração entrou na resposta do `FAQPage` de *"Quantos quilos o patinete elétrico aguenta?"*, que é a metade que o Google e as ferramentas de IA citam sem abrir formulário — e era a metade **calada** sobre o teto que o mercado anuncia, justamente a que disputa com a Visão Geral de IA. **A oração só nasce quando acrescenta fato:** a condição no código é `maximo_kg` da loja **maior** que `teto_do_banco_kg`; com os dois iguais ela não sai, porque repetir o mesmo número com outro leitor é barulho.
 
+### O DEFEITO QUE ESTA PASSADA PUBLICOU, E O PORTÃO DELA MESMA PEGOU NO AR — REVISÃO 246
+
+**Vai dito antes do resto porque é a parte que custou, e porque a 31.1 conta "correção de defeito medido no ar" como entrega justamente para não haver vantagem em esconder isto.** A oração que entrou no `FAQPage` na revisão **244** dizia *"chegam a **150 kg, colhidos** em 24/12/2026"* — e `conferir-no-ar.py` **REPROVOU** a página na própria revisão que a pôs lá.
+
+**A reprovação estava certa, e a régua é anterior a mim:** `contagens_de_colheita` ancora no **particípio** e leva o primeiro número que o antecede, exigindo que a página inteira — tela **e** JSON-LD — declare **uma** colheita só. Ela leu `150 … colhidos` como uma segunda colheita, e a página passou a responder **duas** coisas a *"quantos vocês colheram"*: **52** na tela e **150** no JSON-LD. **Cada frase, sozinha, estava certa; a PÁGINA é que estava errada** — que é exatamente a classe que aquela régua nasceu para ver, em 09/11, de *"17 veículos colhidos"* numa dobra contra *"14 anúncios que a gente colheu"* em duas outras, **com os três números certos**.
+
+**O CONSERTO É DE ORDEM E NÃO DE NÚMERO (revisão 246, snippet 1.15.1):** a oração passa a dizer *"dos **52** anúncios desta prateleira **colhidos** em 24/12/2026, **8** escrevem … e chegam a **150 kg**"*. O número antes do particípio é o **mesmo 52** que a tela declara, e a página volta a declarar uma colheita só. **Nenhum número mudou; mudou a ordem deles.**
+
+**E A SEGUNDA REDAÇÃO TERIA REPROVADO IGUAL — por isso as três estão no comentário do código, e não só a que ficou.** `8 dos 52 anúncios … colhidos` faz a régua ler **8**, porque o 8 vem antes do 52: par novo, mesma falha. Ela foi **simulada com a própria `contagens_de_colheita` da bancada antes de empurrar**, e o comentário manda quem reescrever a frase fazer o mesmo. **A lição é de redação e é específica:** o particípio adota o número que encontrar à esquerda, então a data tem de ficar colada no substantivo que foi colhido.
+
+**O que isto não é:** não é portão novo (a régua já existia e é de 09/11), não é régua ampliada, e por isso nada aqui esbarra na 31.2 nem na 31.3. **E é a 18.4 fazendo o trabalho dela:** a revisão 244 só foi declarada pronta depois de aberta no ar, e foi na abertura que o defeito apareceu.
+
 ### A CONSTANTE QUE ESTAVA VENCIDA HÁ 57 DIAS, E O DEFEITO É O QUE ESTE CONTRATO MAIS PAGA
 
 `teto-de-carga-do-mercado-brasileiro`, em `dados/constantes.json`, trazia a `faixa_observada` **digitada** em 28/10 — *"115 kg … 120 kg … 140 kg"* — e predizia, com todas as letras, que *"só o de 140 kg o acolhe com folga"*. **O banco que a sustenta é recolhido toda semana e já trazia 150 kg.** É a família da **26.2** sem rodeio: *lista digitada dentro da régua envelhece calada* — e esta envelheceu **57 dias** dentro de um arquivo que a ilha reescreve semanalmente ao lado.
@@ -48,6 +60,17 @@ próximo passo desbloqueado.
 **ITEM 2 — A METADE DE TELA SAIU, A DE BANCO FICA.** O `pronto quando` dele tem duas orações. A segunda — *"o HTML servido de `/peso-maximo-patinete-eletrico/` nomear as duas faixas com a procedência datada"* — está **cumprida e conferida no ar**. A primeira — `carga_max_kg` em **5 de 17** registros — segue em **3 de 17**, e a causa é a parede medida acima. **O item não se risca** (18.4), e foi **reescrito deixando só o que falta, com o motivo em uma linha** (18.3), no topo do `PROMPT.md`.
 
 **ITEM 1 — nada a fazer na fábrica**, como a releitura das 10h2xZ já havia registrado: o `<title>` está no ar desde a revisão 240 e a segunda oração dele é da leitura de 30/12. **ITENS 3 A 6 — registro, não pedem ação.** Nada foi apagado.
+
+### O FECHO, MEDIDO NO AR E NÃO DEDUZIDO DO REPOSITÓRIO
+
+- **`/status` 246 = `manifest.json` 246**, `versao_sync` **1.1.5**, `ultimo` de **2026-12-24 14:40:00**.
+- **O log lido linha por linha (20.4, 20.8, 20.10):** o grupo da revisão 246 tem **11 linhas** — a de fecho declara *"10 aplicado(s)"* e as **10 linhas de item** dizem **`ok`**, logo **zero item sem `ok`**, e a conta da 20.10 (`linhas de item − aplicados`) fecha em **0**. A linha de fecho está no **topo** do grupo, que é como este log serve.
+- **12 de 12 URLs do `wp-sitemap` servido em 200**, medidas uma a uma com quebra de cache, contadas por ocorrência de `<loc>` no sitemap servido e nunca deste cabeçalho. **Caminho virgem em 404.**
+- **`conferir-no-ar.py` APROVADO** sobre a revisão 246, com a afirmação que importa escrita no próprio registro dele: **`/peso-maximo-patinete-eletrico/`: 1 contagem distinta de colheita na página (52)** — eram **2** (52 e 150) na revisão 244. **`conferir-produto-no-ar.py` 1.305/0 APROVADO** e **`conferir-institucional-no-ar.py` 261/0 APROVADO**, os dois medidos na 244 e sem um byte de produto nem de institucional tocado depois.
+- **A resposta do `FAQPage` conferida nas DUAS leituras (20.14):** com quebra de cache **e sem** — que é o que o visitante anônimo e o Google recebem —, as duas servindo a oração nova letra por letra.
+- **Bancada sem rede: 92 portões, 1 falha**, e ela é o **falso positivo interno da 31.4** com despacho NORMAL aberto hoje de manhã. **`validar-banco.py` APROVADO. `teste-f3.py` 739/0. `teste-cadencia-de-recoleta.py` APROVADO.**
+- **A PORTA DESTA RAIZ NÃO CAIU DE NOVO (29.4-c):** contador `episodios_vistos: 17`, `leituras_no_chao: 65`, `leituras_nao_sei: 0`, `reposicoes_da_cura: 12` — os quatro **idênticos** aos de 10h2xZ, 13h2xZ e 16h2xZ, e `tem_bloco_wordpress: true`.
+- **A exceção da 1.2 não foi reconferida nesta passada**, e isso vai dito em vez de omitido: ela foi conferida nos três itens ALTA da robometria pela passada das 10h16Z de hoje, e **nenhum byte daquela ilha mudou desde então**. Esta passada não abriu nem tocou ilha nenhuma fora do foco (34.4).
 
 ### O QUE ESTA PASSADA NÃO FEZ, dito para ninguém ler verde como completo
 
