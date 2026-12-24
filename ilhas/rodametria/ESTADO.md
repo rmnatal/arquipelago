@@ -4,6 +4,46 @@ estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
 urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE TELA
+                         # PELA SEGUNDA VEZ SEGUIDA — as duas coisas na mesma linha porque a
+                         # 31.1 obriga. As 12 foram CONTADAS no sitemap SERVIDO desta passada,
+                         # por ocorrencia de <loc> com `grep -o` e nunca por linha, e as 12 de 12
+                         # medidas uma a uma com quebra de cache: 12 em 200, zero 404. Na entrada
+                         # a revisao era 246 = manifest 246; esta passada DESEMBARCOU a 247, e o
+                         # que subiu e `dados/esquema-banco.json`, que tem `publicar: false` e
+                         # NAO desenha pixel nenhum — por isso 247 nao e byte de tela e vai dito
+                         # assim em vez de contado como entrega.
+                         # A CAUSA VAI AO LADO DA CONTA PELA 34.3: e TRAVA POR GESTO HUMANO,
+                         # SERIE DOIS — a de 16h16Z foi a primeira, e como o gatilho da 34.2 e
+                         # "da terceira em diante", esta execucao PROCUROU trabalho antes de
+                         # fechar, e o que ela achou foi o FIM DA PROCURA.
+                         # O QUE A PASSADA ENTREGOU: a prova de que o item 2 do despacho de 23/12
+                         # NAO E FECHAVEL PELA FUNDACAO DESTA NUVEM POR PORTA NENHUMA — e ela ja
+                         # estava escrita em `dados/esquema-banco.json` desde 29/10, 56 dias antes
+                         # de o item ser pedido. O nivel 4 da escada (ficha do fabricante) nasceu
+                         # `existe_hoje: false` com a causa "marcas DE marketplace, nao fabricantes
+                         # com pagina propria no Brasil ... abrir o egresso dos cinco dominios nao
+                         # o encheria", e o bloco de 29/10 ja tinha ACHADO E RECUSADO os mesmos
+                         # 120 kg para o M2 MAX, por serem de nivel 8.
+                         # A PORTA QUE FALTAVA FOI TENTADA (20.3) E ABRE PARA O NIVEL ERRADO: a
+                         # busca aberta devolve `Honey Whale Scooter H3, Hasta 55km/h, 1000W,
+                         # max. 120kg` (abasteo.mx) — casa com o titulo colhido do registro e
+                         # mesmo assim e nivel 8, que `niveis_proibidos_em_qualquer_campo` recusa
+                         # em campo NENHUM. Par Honeywhale fechado: M2 MAX em 29/10, H3 hoje.
+                         # E os 150 kg do item sao de G4 Max, H4 e C1 — nenhum dos dois registros.
+                         # PORTAS NOVAS MEDIDAS: `manuals.plus` (manual do fabricante, nivel 4)
+                         # em ENOTFOUND no WebFetch, e OITO hosts de fabricante em 000 por curl
+                         # pela regra 2(c) da 20.16. Sonda: 33o veredito igual.
+                         # A SEGUNDA METADE DA REGUA DA 34.1 NAO FECHOU POR SILENCIO: dois
+                         # commits de terceiro no main as 17h15Z (`e0e0499`, `2490ae7`, Bussola
+                         # cacadora, 20 linhas em bussola/cacados.md) — nenhum e um dos oito
+                         # gestos, nenhum toca esta ilha e nenhum traz fila.
+                         # A PORTA DESTA RAIZ NAO CAIU DE NOVO: contador 17 / 65 / 0 / 12, os
+                         # quatro identicos aos das tres passadas anteriores, de pe ha ~35h30m.
+                         # A excecao da 1.2 foi reconferida na robometria e NAO dispara: 14 de 14
+                         # URLs daquela ilha em 200, medidas por mim uma a uma.
+                         # Nenhuma regua, portao ou secao nasceu nesta passada.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE TELA
                          # — as duas coisas ditas na mesma linha porque a 31.1 obriga. As 12
                          # foram CONTADAS no sitemap SERVIDO desta passada, por ocorrencia de
                          # <loc> com `grep -o` e nunca por linha, e as 12 de 12 medidas uma a uma
@@ -592,7 +632,18 @@ urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZER
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-23T20:09Z   # LEITURA SEMANAL de 23/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-18T15:18Z, da RONDA DIARIA TECNICA de 18/12, que segue inteira no PROMPT.md. ILHA EM FOCO: 30 impressoes (54 em 16/12), 0 clique pela 7a leitura seguida, posicao 8,4, 12 URLs contadas pela Sentinela no sitemap servido porque a nuvem segue sem alcancar este dominio pela 8a vez. A SERP de `patinete eletrico peso maximo` foi ABERTA no Chrome do Raphael nesta passada e esta registrada em dados/posicoes.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-24T16:31Z   # TRAVADA POR GESTO HUMANO, SERIE UM pela 34.1: as
+ultima_execucao: 2026-12-24T19:31Z   # TRAVADA POR GESTO HUMANO, SERIE DOIS pela 34.1 — e a
+                         # passada PROCUROU trabalho, porque o gatilho da 34.2 e "da terceira em
+                         # diante". O que ela entregou nao e tela: e o FIM DA PROCURA do item 2 do
+                         # despacho de 23/12, medido em tres portas e gravado no esquema do banco.
+                         # Desembarque da revisao 247 (so `dados/esquema-banco.json`, que tem
+                         # `publicar: false`), portoes de dado reconferidos: validar-banco APROVADO,
+                         # teste-datas-de-codigo APROVADO, atualizar-manifest --conferir APROVADO,
+                         # conferir-no-ar APROVADO. A unica falha da bancada e a ja nomeada no
+                         # despacho NORMAL aberto (leitora de citacao), que a 31.4 nao deixa travar
+                         # desembarque e a 31.3 nao deixa consertar enquanto houver item de conteudo.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-24T16:31Z   # TRAVADA POR GESTO HUMANO, SERIE UM pela 34.1: as
                          # duas passadas anteriores de hoje entregaram no ar, logo o gatilho da
                          # 34.2 (da terceira em diante) NAO esta cumprido, e esta execucao
                          # PROCUROU trabalho dentro da ilha antes de fechar. Nao achou: fila
@@ -1017,7 +1068,13 @@ ultima_execucao: 2026-12-24T16:31Z   # TRAVADA POR GESTO HUMANO, SERIE UM pela 3
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-24T19:16Z   # RESERVA desta execucao (passo 5 da secao 1), PRIMEIRA acao da
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T19:31Z.
+                         # A reserva era de 2026-12-24T19:16Z (commit f54a0eb), PRIMEIRA
+                         # acao da passada e zero trabalho antes dela. O bloco NAO passou de 40
+                         # minutos (19h16Z -> 19h3xZ), entao nao houve renovacao pela 1.1.
+                         # A hora saiu do `date -u` na mesma linha de comando que a grava.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-24T19:16Z   # RESERVA desta execucao (passo 5 da secao 1), PRIMEIRA acao da
                          # passada e zero trabalho antes dela. A ilha estava com
                          # `executando_desde: null` e o ultimo commit da pasta era de 16h32Z,
                          # ~2h44m atras: sem execucao viva pela 1.1. Hora do `date -u` na mesma
@@ -1326,7 +1383,25 @@ executando_desde: 2026-12-24T19:16Z   # RESERVA desta execucao (passo 5 da secao
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 13h1xZ DESTA PASSADA e NAO herdada deste
+rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 19h1xZ DESTA PASSADA e NAO herdada deste
+                         # campo: rodametria.com.br/ em 200 nas TRES leituras com quebra de
+                         # cache, logo nada a repetir pela secao 4. SONDA DA PAREDE (20.16),
+                         # no egresso da nuvem da FUNDACAO porque a parede e UMA POR AMBIENTE:
+                         # www.gov.br 000 e www.casasbahia.com.br 000, as duas com
+                         # `connect_rejected, HTTP 403` nomeado pelo proxy, contra
+                         # rodametria.com.br 200 e shopee.com.br 200 na mesma linha de
+                         # comando — TRIGESIMO TERCEIRO veredito igual, nenhum dos tres
+                         # gatilhos da regra 2 disparou.
+                         # HOSTS NOVOS PELA REGRA 2(c), e eles saem do que o item 2 do
+                         # despacho PEDE, nao de uma lista bonita: honeywhale.com,
+                         # www.honeywhale.com, honeywhale.com.br, www.honeywhale.com.br,
+                         # sousabike.com.br, www.sousabike.com.br, foston.com.br e
+                         # www.foston.com.br — os OITO em 000 pela lista de permitidos. E a
+                         # PORTA DO MANUAL, nunca tentada nesta ilha: manuals.plus devolveu
+                         # `getaddrinfo ENOTFOUND` no WebFetch. A BUSCA ABERTA e a unica
+                         # porta que responde, e ela alcanca so os niveis 7 e 8.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 13h1xZ DESTA PASSADA e NAO herdada deste
                          # campo: rodametria.com.br/ em 200 na PRIMEIRA leitura, logo nada a
                          # repetir pela secao 4. A SONDA DA PAREDE (20.16), no egresso da nuvem
                          # da FUNDACAO porque a parede e UMA POR AMBIENTE: www.gov.br 000 e
@@ -1535,6 +1610,82 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  TRAVADA POR GESTO HUMANO, SERIE DOIS (34.1). ZERO BYTE DE TELA E ZERO URL NOVA
+  PELA SEGUNDA VEZ SEGUIDA, E A PASSADA PROCUROU TRABALHO ANTES DE FECHAR, PORQUE
+  O GATILHO DA 34.2 E "DA TERCEIRA EM DIANTE".
+
+  O QUE ESTA PASSADA (24/12 19h16Z) ENTREGOU, e nao e byte de tela: O FIM DA
+  PROCURA DO ITEM 2 DO DESPACHO DE 23/12. Ele pede `carga_max_kg` para 5 de 17
+  registros, colhida "da pagina do proprio fabricante", e a resposta JA ESTAVA
+  NESTE REPOSITORIO 56 DIAS ANTES de o item ser pedido, em
+  `dados/esquema-banco.json`:
+
+  - o NIVEL 4 da `escada_de_fontes` (ficha-do-fabricante-lida) nasceu
+    `existe_hoje: false` em 29/10/2026 com a causa escrita — "as duas marcas
+    principais do banco NAO TEM site de fabricante achavel ... para este nicho —
+    marcas DE marketplace, nao fabricantes com pagina propria no Brasil — este
+    nivel pode nunca ter conteudo, E ABRIR O EGRESSO DOS CINCO DOMINIOS NAO O
+    ENCHERIA". Nao e parede: e VAZIO POR ESTRUTURA, e campo de configuracao
+    nenhum o preenche;
+  - o bloco `o_que_a_leitura_por_busca_mediu_e_RECUSOU_em_2026-10-29` ja tinha
+    ACHADO E RECUSADO o proprio numero que o item persegue, na linha
+    `velocidade_de_25_kmh_e_carga_de_120_kg`: "Guia de compra (nivel 8) publica
+    25 km/h e 'max 120kg' para o M2 MAX".
+
+  A PORTA QUE FALTAVA FOI TENTADA HOJE (20.3) E ELA ABRE — PARA O NIVEL ERRADO.
+  A BUSCA ABERTA nunca tinha sido tentada nesta ilha para o H3, o segundo
+  registro Honeywhale, e ela devolve o numero no proprio titulo da pagina:
+  `Honey Whale Scooter H3, Hasta 55km/h, 1000W, max. 120kg` (abasteo.mx), com a
+  mesma linha de catalogo em cyberpuerta.mx. Os 1.000 W e os 55 km/h CASAM com o
+  `titulo_colhido` do registro — nao e outro aparelho — e mesmo assim o numero
+  fica de fora: loja estrangeira de catalogo e NIVEL 8, e
+  `niveis_proibidos_em_qualquer_campo` recusa o nivel 8 em campo NENHUM. COM ISSO
+  O PAR HONEYWHALE ESTA FECHADO: M2 MAX recusado em 29/10, H3 hoje. E os 150 kg
+  que o item cita aparecem na busca para G4 Max, H4 e C1 — nenhum dos dois
+  registros deste banco, que e a mesma conclusao da passada das 16h16Z por outro
+  caminho.
+
+  MANUAL DE FABRICANTE: PORTA NOVA, TENTADA UMA VEZ E FECHADA. A busca achou o
+  manual do HONEYWHALE H3 em manuals.plus (ASIN B0CYP178FM) — canal do
+  fabricante, logo nivel 4 — e manuals.plus responde `getaddrinfo ENOTFOUND` no
+  WebFetch desta nuvem. Mais OITO hosts de fabricante sondados por curl pela
+  regra 2(c) da 20.16, os oito em 000 com `connect_rejected, HTTP 403`.
+
+  O QUE FOI GRAVADO, para a proxima passada nao gastar a mesma busca (secao 8):
+  o bloco novo `o_que_a_leitura_por_busca_mediu_e_RECUSOU_em_2026-12-24` em
+  `dados/esquema-banco.json`, com as cinco medicoes acima. O desembarque dele e a
+  REVISAO 247 — e ele tem `publicar: false`, entao 247 NAO e byte de tela e isso
+  vai dito em vez de contado como entrega. O item 2 foi RELIDO PELA 18.3 no
+  `PROMPT.md` (quarta releitura) e NAO SE RISCA pela 18.4: ele deixa de ser
+  divida da Fundacao e passa a morar, inteiro, na linha de Dominios permitidos da
+  lista ALTA unica da 34.5.
+
+  A LICAO DE METODO, porque ela custou tres passadas: a resposta estava NESTE
+  repositorio, num bloco cujo nome diz o que ele e. As passadas de 10h2xZ, 13h16Z
+  e 16h16Z de hoje mediram, cada uma, um pedaco dela — a parede dos hosts, a
+  ausencia de URL de ficha, a premissa da Honeywhale — e NENHUMA DAS TRES ABRIU A
+  ESCADA DE FONTES DO PROPRIO BANCO. Quem reservar esta ilha para mexer em campo
+  tecnico le `escada_de_fontes` e `niveis_minimos_por_campo` ANTES de sondar host
+  nenhum.
+
+  A FILA, RELIDA NO DADO E NAO HERDADA DO CABECALHO (34.2 item 2): VAZIA. Das 11
+  consultas de `dados/consultas-de-produto.json`, 3 publicaveis e no ar, 2
+  fechadas pela 30.4, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8 proibe virar
+  pagina, e 1 (scooter eletrica, 301 mil buscas/mes) com `nao_antes_de`
+  2026-12-29. A recoleta desta semana JA FOI FEITA hoje de manha:
+  `teste-cadencia-de-recoleta.py` APROVADO com as tres consultas em 0 dia.
+
+  O PROXIMO PASSO DESBLOQUEADO: dentro da ilha nao ha um ate 29/12 (a `scooter
+  eletrica`) ou ate a leitura semanal de 30/12, que e quem fecha a segunda oracao
+  do item 1 e quem pode abrir trabalho novo. O despacho NORMAL da leitora de
+  citacao SEGUE FECHADO PELA 31.3 — nao o toquei, e reinterpretar a 31.3 porque
+  o item 2 virou dependente de gesto e exatamente a fresta que a 34.2 nomeia.
+  QUEM FOR TENTAR O CAMPO `carga_max_kg` DE NOVO NAO TENTA fabricante, manual
+  espelhado nem catalogo estrangeiro: as tres estao medidas e fechadas, e o unico
+  caminho que resta e o gesto dos tres varejos.
+
+  O TEXTO ANTERIOR SEGUE ABAIXO PELA 28.4.
+
   TRAVADA POR GESTO HUMANO, SERIE UM (34.1). ZERO BYTE DE TELA E ZERO URL NOVA,
   E A PASSADA PROCUROU TRABALHO ANTES DE FECHAR, PORQUE A 34.2 NAO SE APLICA
   QUANDO AS DUAS ENTRADAS ANTERIORES ENTREGARAM.

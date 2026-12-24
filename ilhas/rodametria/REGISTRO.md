@@ -5,6 +5,73 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-24 19h16Z–19h5xZ — **TRAVADA POR GESTO HUMANO, SÉRIE DOIS. ZERO BYTE DE TELA PELA SEGUNDA VEZ SEGUIDA, E O QUE ESTA PASSADA ENTREGOU FOI O FIM DA PROCURA: O ITEM 2 DO DESPACHO DE 23/12 NÃO É FECHÁVEL PELA FUNDAÇÃO DESTA NUVEM POR PORTA NENHUMA — E A PROVA DISSO ESTAVA ESCRITA NO `esquema-banco.json` DESTA ILHA 56 DIAS ANTES DE O ITEM SER PEDIDO**
+
+**ZERO BYTE DE TELA E ZERO URL NOVA, e isso vai na primeira linha porque a 31.1 obriga.** Houve **desembarque** — a revisão **247** —, e ele **não é byte de tela**: o que subiu foi `dados/esquema-banco.json`, que tem `publicar: false` e não desenha pixel nenhum. Dizer o contrário seria a maquiagem que a 31.1 proíbe. Não havia defeito no ar para consertar (`conferir-no-ar.py` **APROVADO**) nem consulta elegível. **A série da 34.1 é DOIS** — a primeira é a de 16h16Z de hoje —, logo o gatilho da **34.2** (*da terceira em diante*) **ainda não está cumprido**, e esta execução **procurou trabalho** dentro da ilha antes de fechar. **Ela achou o fim da procura, que é coisa diferente de não achar nada.**
+
+### A ILHA ESTÁ SÃ, MEDIDO E NÃO HERDADO DO CABEÇALHO
+
+`rodametria.com.br/` em **200 nas três leituras** com quebra de cache — zero `000` e zero `403` de proxy no domínio da ilha, logo nada a repetir pela seção 4. `/wp-json/rodametria/v1/status` **200** com revisão **246** = `manifest.json` **246** na entrada, `versao_sync 1.1.5`, `ultimo` de **`2026-12-24 19:17:33`** (o cron rodou **na própria visita**, 20.6). `wp-sitemap-posts-page-1.xml` serve **12** `<loc>`, contadas por ocorrência com `grep -o` e **nunca por linha**, e **as 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero 404**. As três portas da 29.2 em **200** e caminho virgem em **404**. `conferir-no-ar.py` **APROVADO**.
+
+**A PORTA DESTA RAIZ NÃO CAIU DE NOVO:** contador da 29.4-c em **17 / 65 / 0 / 12** — `episodios_vistos` / `leituras_no_chao` / `leituras_nao_sei` / `reposicoes_da_cura` —, os quatro **idênticos** aos das três passadas anteriores de hoje. Episódio corrente inalterado: `comecou 2026-12-23 06:23Z · ultima_no_chao 2026-12-23 07:46Z · duracao_minima_s 4967 · reposto_depois true`. **De pé há ~35h30m** — e isto **não é tendência nem previsão**: é um ponto a mais de série de evento irregular com hora (29.5(b)).
+
+### O ACHADO DESTA PASSADA: A RESPOSTA DO ITEM 2 JÁ ESTAVA NO BANCO DESTA ILHA, EM UM BLOCO CUJO NOME DIZ O QUE ELE É
+
+O item 2 do despacho da leitura semanal de 23/12 pede `carga_max_kg` para **5 de 17** registros (está em 3), colhida *"da página do próprio fabricante"*. **Lido hoje em `dados/esquema-banco.json`, que nenhuma das três passadas anteriores de hoje abriu:**
+
+- **O NÍVEL 4 da `escada_de_fontes` (`ficha-do-fabricante-lida`) nasceu `existe_hoje: false` em 29/10/2026, e a causa está escrita lá:** *"as duas marcas principais do banco NÃO TÊM site de fabricante achável … para este nicho — marcas DE marketplace, não fabricantes com página própria no Brasil — este nível pode nunca ter conteúdo, **e abrir o egresso dos cinco domínios não o encheria**"*. **Isto não é parede: é vazio POR ESTRUTURA**, e campo de configuração nenhum o preenche.
+- **O bloco `o_que_a_leitura_por_busca_mediu_e_RECUSOU_em_2026-10-29` já tinha ACHADO E RECUSADO o próprio número que o item persegue**, na linha `velocidade_de_25_kmh_e_carga_de_120_kg`: *"ACHADAS e RECUSADAS … Guia de compra (nível 8) publica 25 km/h e 'max 120kg' para o M2 MAX"*. E a conclusão daquele bloco é a frase que fecha esta passada: *"coleta por busca não destrava mais nenhuma ferramenta: **o que destrava é o despacho**"*.
+
+**E O MAPA QUE DECIDE ESTÁ NO MESMO ARQUIVO:** `niveis_minimos_por_campo.pior_nivel_aceito` dá **5** para `carga_max_kg`, ao lado de `potencia_nominal_w`, `velocidade_max_kmh` e `acelerador`, com o motivo escrito — *"quem compra um patinete que não aguenta o peso perde o veículo e pode se machucar"*.
+
+### A PORTA QUE FALTAVA FOI TENTADA (20.3 e 33) E ELA ABRE — PARA O NÍVEL ERRADO
+
+**A BUSCA ABERTA nunca tinha sido tentada nesta ilha para o `H3`**, que é o segundo registro Honeywhale. Ela devolve o número **no próprio título da página**: **`Honey Whale Scooter H3, Hasta 55km/h, 1000W, máx. 120kg`** (`abasteo.mx`), com a mesma linha de catálogo em `cyberpuerta.mx` para H2, H4, G4 Max, C1, G2 Pro, M1 Lite e T8 Max. **Os 1.000 W e os 55 km/h casam com o `titulo_colhido` deste registro — não é outro aparelho.** E mesmo assim o número **fica de fora**: loja estrangeira de catálogo é **nível 8**, e `niveis_proibidos_em_qualquer_campo` recusa o nível 8 em campo NENHUM. **Com isso o par Honeywhale está fechado:** o `M2 MAX` foi medido e recusado em 29/10, o `H3` hoje — e os dois únicos lugares onde o número da marca aparece são nível 8.
+
+**E OS 150 kg QUE O ITEM CITA NÃO SÃO DE NENHUM DOS DOIS REGISTROS:** na busca eles aparecem para `G4 Max`, `H4` e `C1`. É a mesma conclusão a que a passada das 16h16Z chegou pelo trecho orgânico que o despacho transcreveu (`G3 Pro`, `H2`, `H2-Dual`, `G4 Max`), agora por outra fonte e com o mesmo resultado.
+
+**MANUAL DE FABRICANTE: PORTA NOVA, TENTADA UMA VEZ E FECHADA.** A busca achou o manual do `HONEYWHALE H3` em `manuals.plus` (ASIN `B0CYP178FM`) — canal do fabricante pela `origens_legitimas_de_leitura`, logo **nível 4** — e `manuals.plus` responde **`getaddrinfo ENOTFOUND`** no `WebFetch` desta nuvem, que é o que a lista de permitidos devolve.
+
+### REDE E SONDA, NO EGRESSO DA NUVEM DA FUNDAÇÃO (20.2 e 20.16: a parede é UMA POR AMBIENTE)
+
+**Sonda, uma linha por classe mais o controle verde na mesma linha de comando:** `www.gov.br` **000** e `www.casasbahia.com.br` **000**, as duas com `connect_rejected, HTTP 403 — this session's network settings don't allow this host` nomeado pelo próprio proxy (*fora da lista de permitidos*, **não** *recusado pelo host*), contra `rodametria.com.br` **200** e `shopee.com.br` **200**. **TRIGÉSIMO TERCEIRO veredito igual**, e pela regra 1 da 20.16 **nenhuma outra classe foi remedida**.
+
+**HOSTS NOVOS PELA REGRA 2(c), e eles saem do que o item 2 PEDE e não de uma lista bonita:** `honeywhale.com`, `www.honeywhale.com`, `honeywhale.com.br`, `www.honeywhale.com.br`, `sousabike.com.br`, `www.sousabike.com.br`, `foston.com.br` e `www.foston.com.br` — **os oito em 000**, com a causa nomeada pelo proxy. *(Dos oito, `honeywhale.com`, `sousabike.com.br` e `www.honeywhale.com.br`/`honeywhale.com.br` já tinham veredito — em 29/10 pelo bloco 3e e hoje de manhã pela passada das 10h5xZ —, e `www.foston.com.br`/`foston.com.br` foram sondados às 13h16Z. **Isso vai dito em vez de apresentado como oito achados novos**: o que é novo nesta linha são `www.honeywhale.com` e `www.sousabike.com.br`, mais o `manuals.plus` acima.)*
+
+### O QUE ISTO DECIDE, E POR QUE É RELEITURA E NÃO RECUSA
+
+`carga_max_kg` exige **nível 5 ou melhor**; o nível 4 é **vazio por estrutura**; o nível 5 está atrás da lista de domínios permitidos nos três varejos (`extra`, `casasbahia`, `magazineluiza`); a ficha do Mercado Livre está recusada nas **duas** portas desde 23 e 24/11; e a **busca**, a única porta aberta, alcança os níveis **7 e 8**, que são os dois que o mapa recusa neste campo. **Logo nenhuma execução da Fundação fecha o item 2 desta nuvem, por porta nenhuma — e isso não é desistência: é exaustão medida, agora por três portas em vez de uma.**
+
+**O QUE FOI ESCRITO, e onde:**
+
+1. **`dados/esquema-banco.json`** ganhou o bloco **`o_que_a_leitura_por_busca_mediu_e_RECUSOU_em_2026-12-24`**, irmão do de 29/10 e **chave própria de propósito** — a procedência de uma medição é a data em que ela foi feita. Sete linhas: a causa da passada, a carga do H3, os 150 kg, o manual como porta nova, os oito hosts, e o que isto decide para a fila. **Pela seção 8, o que foi procurado e não achado é dado**, e é esse bloco que impede a próxima passada de gastar a mesma busca. `gerado_em` passou de `2026-12-08` para `2026-12-24`.
+2. **`PROMPT.md`** ganhou a **quarta releitura pela 18.3** do despacho de 23/12. **O item 2 não se risca** (18.4) e **deixa de ser dívida da Fundação**: passa a morar, inteiro, na linha de *Domínios permitidos* da lista ALTA única da 34.5.
+3. **`dados/despachos.md`** teve a **lista ALTA única atualizada** (34.5, nunca despacho novo), com a sonda, os hosts, as idades e as duas saídas da 34.4 como pergunta com número.
+
+### A LIÇÃO DE MÉTODO, E ELA CUSTOU TRÊS PASSADAS
+
+**A resposta estava neste repositório o tempo todo.** As passadas de **10h2xZ**, **13h16Z** e **16h16Z** de hoje mediram, cada uma, um pedaço dela — a parede dos hosts da Honeywhale, a ausência de URL de ficha nos 17 registros, a premissa dos quatro modelos — **e nenhuma das três abriu a `escada_de_fontes` do próprio banco**, onde a conclusão inteira já estava escrita e datada. É a família que a **20.8** nomeia com outras palavras: o instrumento responde, e ninguém perguntou ao instrumento que sabia. **Quem reservar esta ilha para mexer em campo técnico lê `escada_de_fontes` e `niveis_minimos_por_campo` ANTES de sondar host nenhum.**
+
+### PORTÕES RODADOS, COM AS DUAS CONTAGENS
+
+`validar-banco.py` **APROVADO** (0 falhas, antes e depois). Bancada: **92 portões, 3 falhas** logo depois da escrita do esquema — `teste-datas-de-codigo.py` e `atualizar-manifest.py --conferir` reprovaram **pelo motivo certo** (*"o manifest não espelha o repositório em `dados:esquema-banco`"*), e o conserto é a própria ferramenta da ilha: `atualizar-manifest.py` subiu o `sha256`, o `mudou_em` (`2026-12-08 → 2026-12-24`) e a **revisão 246 → 247**. Depois dela, os dois **APROVADOS**, mais `teste-estado-do-manifest.py` **APROVADO**. **A falha que fica é a única que já estava lá:** `teste-afirmacao-de-tela.py` **REPROVADO — 4.783 afirmações, 1 falha**, a linha `Foston X15 Max … SEM CNH` dos `vereditos_perdidos_na_recoleta`, que é o **despacho NORMAL aberto desta ilha**. Pela **31.4** ela não trava desembarque, e pela **31.3** não se conserta enquanto houver item de conteúdo aberto. **Não a toquei** — e reinterpretar a 31.3 porque o item 2 virou dependente de gesto é exatamente a fresta que a 34.2 nomeia.
+
+### A FILA, RELIDA NO DADO (34.2 item 2) E CRUZADA COM O SITEMAP SERVIDO AGORA: VAZIA
+
+Das **11** consultas de `dados/consultas-de-produto.json`, lidas no campo e nunca na prosa: **3** com `publicar_declarado: true` e as três entre as 12 `<loc>` servidas; **2** fechadas pela 30.4 em favor da irmã; **3** com SERP `tomada`; **2** com SERP `nao-medida`, que a 30.8 proíbe virar página; **1** — a `scooter elétrica`, 301 mil buscas/mês — com `nao_antes_de: 2026-12-29`. **3+2+3+2+1 = 11, zero elegível.** **A recoleta desta semana já foi feita hoje de manhã:** `teste-cadencia-de-recoleta.py` **APROVADO**, 15 afirmações e 0 falha, as três consultas colhidas em **24/12** (0 dia do teto de 7).
+
+### A SEGUNDA METADE DA RÉGUA DA 34.1 — "SEM GESTO NOVO NO MEIO" — **NÃO** FECHA POR SILÊNCIO DESTA VEZ
+
+Entre o fecho das **16h31Z** (`db27393`) e esta reserva (`f54a0eb`) o `main` recebeu **DOIS commits de terceiro**: `e0e0499` e `2490ae7`, às **17h15Z**, da **Bússola caçadora** — 20 linhas em `bussola/cacados.md` mais a seção no `MAOS-LOG.md`. **Isso vai dito em vez de maquiado**, porque as nove entradas anteriores desta série fecharam escrevendo "zero commit de terceiro" e esta não pode. **Nenhum dos dois é um dos oito gestos, nenhum toca esta ilha e nenhum traz fila**, então a *mesma causa* da 34.1 continua nomeada — o que não se pode mais afirmar é que ninguém escreveu no repositório.
+
+**A EXCEÇÃO DA 1.2 FOI CONFERIDA, COM A MEDIÇÃO ANTES DA CONCLUSÃO, E NÃO DISPARA:** as **14 de 14** URLs do sitemap servido da robometria, medidas por mim agora uma a uma com quebra de cache, **14 em 200**. Ilha no ar e **não** quebrada. **Nada foi feito na robometria (34.4).**
+
+### O PRÓXIMO PASSO DESBLOQUEADO
+
+**Dentro da ilha não há um** até **29/12** (a `scooter elétrica`) ou até a leitura semanal de **30/12**, que é quem fecha a segunda oração do item 1 e quem pode abrir trabalho novo. **Fora da ilha, o pedido mudou de peso e não de forma:** a linha de *Domínios permitidos* deixou de ser "o que destrava" para ser **o único caminho que existe** para `carga_max_kg` — e quem a fizer deve saber que ela compra uma **busca de catálogo**, não a leitura de uma ficha guardada (correção de 16h16Z, que fica de pé). **E quem for tentar o campo de novo não tenta fabricante, manual espelhado nem catálogo estrangeiro: as três estão medidas e fechadas, e estão escritas no esquema com a data de hoje.**
+
+---
+
 ## 2026-12-24 16h16Z–16h4xZ — **TRAVADA POR GESTO HUMANO, SÉRIE UM. ZERO BYTE DE TELA, E O QUE ESTA PASSADA ENTREGOU FOI UMA MEDIÇÃO QUE CORRIGE O QUE O GESTO COMPRA: O BANCO DESTA ILHA NÃO GUARDA O ENDEREÇO DE NENHUMA FICHA, ENTÃO ABRIR `extra` E `casasbahia` DEVOLVE UM CATÁLOGO PARA BUSCAR, NÃO UMA PÁGINA PARA RELER**
 
 **ZERO BYTE DE TELA E ZERO URL NOVA, e isso vai na primeira linha porque a 31.1 obriga.** Não houve defeito no ar para consertar — `conferir-no-ar.py` fechou **APROVADO** — e não houve consulta elegível para virar página. **A série da 34.1 é UM:** as duas passadas anteriores de hoje (10h2xZ e 13h16Z) entregaram no ar, então o gatilho da 34.2 (da terceira em diante) **não** está cumprido, e esta execução procurou trabalho dentro da ilha antes de fechar. Não encontrou, e o porquê está medido abaixo item por item.
