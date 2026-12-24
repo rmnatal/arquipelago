@@ -15737,3 +15737,53 @@ por arquivo, linhas acrescentadas:
 **Nenhum arquivo além dos 16 nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nada foi reformatado, nada foi "melhorado", nenhuma linha foi acrescentada que não estivesse na instrução. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado fora o `ultima_ronda` que a instrução mandou trocar, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. **Nenhum contato pessoal de terceiro entrou no repositório** — a instrução não trazia nenhum.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **87 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido com a seção JÁ COMPLETA, por `git diff --numstat` sobre o arquivo gravado, incluindo este parágrafo; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
+
+---
+
+## DISPARO DE 24/12/2026 14:15 (17:15Z) — Bússola caçadora: 20 linhas acrescentadas a `bussola/cacados.md`
+
+**Assunto conferido ANTES do `git fetch`:** Bússola caçadora, arquivo `bussola/cacados.md` — Bússola é do Arquipélago. Instrução ACEITA.
+
+**Base declarada na instrução:** `db27393c8a380dc43633b2faada644fb7e22877f`. Base real de `origin/main` no momento do fetch: `db27393c8a380dc43633b2faada644fb7e22877f` — bateu, sem divergência.
+
+**Operação:** ACRESCENTAR ao fim do arquivo, verbatim, as 20 linhas da instrução. Nenhuma outra linha alterada, nenhum reformatação, nada "melhorado".
+
+`git status --porcelain` depois do commit (saída vazia = árvore limpa, nada pendente):
+
+```
+```
+
+`git diff --stat` (= `git show --stat` do commit que foi ao `main`):
+
+```
+ bussola/cacados.md | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
+
+**Hash do commit que chegou ao `main`:** `e0e0499a386f6f3bf9451cee4ac057a764f8a959`
+
+```
+db27393..e0e0499  HEAD -> main
+e0e0499a386f6f3bf9451cee4ac057a764f8a959 Bússola caçadora — 24/12/2026
+```
+
+**CONTAGEM DO QUE MUDOU, conferida RELENDO O ARQUIVO DO DISCO DEPOIS DE GRAVAR, nunca pelo que eu achava ter escrito:**
+
+```
+1 arquivo, 20 linhas acrescentadas, 0 linhas removidas
+
+bussola/cacados.md
+  tamanho depois de gravar ................ 40862 bytes
+  sha256 depois de gravar ................. c59fb0187f1817ab72c1a411e55c55b052564ab89b37486507c1bf302387dee5
+  linhas "| 24/12/2026 |" no arquivo ...... 20
+  total de linhas de tabela ("^|") ........ 391
+  total de linhas do arquivo .............. 395
+```
+
+**Conferência contra o que a instrução declarava:** a instrução dizia que o arquivo resultante teria **40862 bytes** e sha256 **c59fb018…7dee5**. O arquivo gravado tem exatamente 40862 bytes e exatamente esse sha256 — byte a byte idêntico ao esperado. O arquivo já terminava em `\n` antes e cada uma das 20 linhas novas termina em `\n`.
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** O `git push origin HEAD:main` foi aceito na primeira tentativa (`db27393..e0e0499`), não houve recusa, não houve rebase, não houve force push, não houve PR. Nenhuma mensagem de erro a registrar. A confirmação por `git fetch origin main && git log -1 origin/main` mostrou o commit `e0e0499`.
+
+**Nenhum arquivo além de `bussola/cacados.md` foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. **Nenhum contato pessoal de terceiro entrou no repositório** — a instrução não trazia nenhum.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **50 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido por `git diff --numstat` sobre o arquivo já gravado, incluindo este parágrafo; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
