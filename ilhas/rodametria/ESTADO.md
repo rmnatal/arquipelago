@@ -913,7 +913,11 @@ ultima_execucao: 2026-12-24T11:19Z   # A SERIE DA 34.1 ACABOU EM DOZE: ESTA PASS
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T11:19Z.
+executando_desde: 2026-12-24T13:16Z   # RESERVA desta execucao (passo 5 da secao 1 / 1.2 item 2), PRIMEIRA
+                         # acao da passada e zero trabalho antes dela. Hora do `date -u` na mesma
+                         # linha que a grava. A anterior foi LIMPA no fecho das 11h19Z de hoje.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T11:19Z.
                          # A reserva era de 2026-12-24T10:16Z (commit c03ebaa), PRIMEIRA acao da passada
                          # e zero trabalho antes, e foi RENOVADA as 11h08Z pela 1.1 porque o bloco passou
                          # de 40 minutos — dois desembarques e a espera do cron de 30 minutos.
