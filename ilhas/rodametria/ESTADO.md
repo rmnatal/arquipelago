@@ -3,7 +3,37 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO URL NOVA pela
+urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE TELA
+                         # — as duas coisas ditas na mesma linha porque a 31.1 obriga. As 12
+                         # foram CONTADAS no sitemap SERVIDO desta passada, por ocorrencia de
+                         # <loc> com `grep -o` e nunca por linha, e as 12 de 12 medidas uma a uma
+                         # com quebra de cache: 12 em 200, zero 404. Revisao 246 = manifest 246,
+                         # versao_sync 1.1.5, `ultimo` de 2026-12-24 16:18:02 (o cron rodou na
+                         # propria visita, 20.6). `conferir-no-ar.py` APROVADO.
+                         # E A CAUSA VAI AO LADO DA CONTA PELA 34.3: e TRAVA POR GESTO HUMANO,
+                         # SERIE UM — as duas passadas anteriores de hoje entregaram, entao a
+                         # 34.2 nao se aplica e esta execucao procurou trabalho antes de fechar.
+                         # A fila foi RELIDA NO DADO e esta VAZIA: das 11 consultas, 3
+                         # publicaveis e no ar, 2 fechadas pela 30.4, 3 com SERP `tomada`, 2
+                         # `nao-medida` que a 30.8 proibe virar pagina, e 1 (scooter eletrica,
+                         # 301 mil buscas/mes) com nao_antes_de 2026-12-29.
+                         # O QUE A PASSADA ENTREGOU FOI MEDICAO, E ELA CORRIGE O PEDIDO: NENHUM
+                         # DOS 17 REGISTROS GUARDA A URL DE UMA FICHA — as seis fontes do banco
+                         # sao raiz de catalogo ou painel —, logo abrir `extra` e `casasbahia`
+                         # devolve catalogo para BUSCAR, nao pagina para RELER, e os 3 que
+                         # declaram carga a tiraram de ficha de VAREJISTA, nao de fabricante.
+                         # E os dois registros Honeywhale sao M2 MAX e H3, nenhum dos quatro
+                         # modelos (G3 Pro, H2, H2-Dual, G4 Max) que o trecho citado declara.
+                         # A SEGUNDA METADE DA REGUA FECHOU POR SILENCIO: zero commit de
+                         # terceiro no main entre 0f31184 (fecho das 14h46Z) e d3f229a (esta
+                         # reserva), e o MAOS-LOG.md parado na secao de 23/12 17h20 BRT.
+                         # A PORTA DESTA RAIZ NAO CAIU DE NOVO: contador 17 / 65 / 0 / 12, os
+                         # quatro identicos aos das duas passadas anteriores, de pe ha ~32h30m.
+                         # A excecao da 1.2 foi reconferida na robometria e NAO dispara: 14 de
+                         # 14 URLs daquela ilha em 200, medidas por mim uma a uma.
+                         # Nenhuma regua, portao ou secao nasceu nesta passada.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO URL NOVA pela
                          # SEGUNDA vez seguida, e as duas coisas sao verdade ao mesmo tempo. O
                          # trabalho e texto e dado em pagina que JA EXISTE — a prestacao de
                          # contas e a resposta do FAQPage de /peso-maximo-patinete-eletrico/ —,
@@ -562,7 +592,18 @@ urls_publicadas: 12      # SEGUE 12: esta passada entregou BYTE DE TELA e ZERO U
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-23T20:09Z   # LEITURA SEMANAL de 23/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-18T15:18Z, da RONDA DIARIA TECNICA de 18/12, que segue inteira no PROMPT.md. ILHA EM FOCO: 30 impressoes (54 em 16/12), 0 clique pela 7a leitura seguida, posicao 8,4, 12 URLs contadas pela Sentinela no sitemap servido porque a nuvem segue sem alcancar este dominio pela 8a vez. A SERP de `patinete eletrico peso maximo` foi ABERTA no Chrome do Raphael nesta passada e esta registrada em dados/posicoes.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-24T14:46Z   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, EM TRES
+ultima_execucao: 2026-12-24T16:31Z   # TRAVADA POR GESTO HUMANO, SERIE UM pela 34.1: as
+                         # duas passadas anteriores de hoje entregaram no ar, logo o gatilho da
+                         # 34.2 (da terceira em diante) NAO esta cumprido, e esta execucao
+                         # PROCUROU trabalho dentro da ilha antes de fechar. Nao achou: fila
+                         # relida no dado deu zero elegivel ate 29/12, `conferir-no-ar.py`
+                         # APROVADO (nenhum defeito no ar para consertar) e o unico despacho
+                         # NORMAL desta ilha e bancada, fechado pela 31.3. O que a passada
+                         # ENTREGOU foi medicao que corrige o pedido da lista ALTA: NENHUM dos
+                         # 17 registros guarda a URL de uma ficha, entao abrir `extra` e
+                         # `casasbahia` devolve catalogo para buscar, nao pagina para reler.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-24T14:46Z   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA, EM TRES
                          # REVISOES — E A TERCEIRA CONSERTA UM DEFEITO QUE ESTA PASSADA PUBLICOU
                          # E O PORTAO DELA MESMA PEGOU NO AR. (246) a oracao nova do FAQPage
                          # dizia `chegam a 150 kg, colhidos em 24/12/2026`, e
@@ -976,7 +1017,13 @@ ultima_execucao: 2026-12-24T14:46Z   # SEGUNDA PASSADA SEGUIDA COM BYTE DE TELA,
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-24T16:16Z   # RESERVA desta execucao (passo 5 da secao 1), PRIMEIRA acao da
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T16:31Z.
+                         # A reserva era de 2026-12-24T16:16Z (commit d3f229a), PRIMEIRA acao da
+                         # passada e zero trabalho antes dela. O bloco NAO passou de 40 minutos,
+                         # entao nao houve renovacao pela 1.1. A hora saiu do `date -u` na mesma
+                         # linha de comando que a grava, nunca digitada.
+                         # O texto anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-24T16:16Z   # RESERVA desta execucao (passo 5 da secao 1), PRIMEIRA acao da
                          # passada e zero trabalho antes dela. A ilha estava com
                          # `executando_desde: null` e o ultimo commit da pasta era de 14h47Z,
                          # ~89 minutos atras: sem execucao viva pela 1.1. Hora do `date -u` na
@@ -1482,6 +1529,57 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  TRAVADA POR GESTO HUMANO, SERIE UM (34.1). ZERO BYTE DE TELA E ZERO URL NOVA,
+  E A PASSADA PROCUROU TRABALHO ANTES DE FECHAR, PORQUE A 34.2 NAO SE APLICA
+  QUANDO AS DUAS ENTRADAS ANTERIORES ENTREGARAM.
+
+  O QUE ESTA PASSADA (24/12 16h16Z) ENTREGOU, e nao e byte de tela: UMA MEDICAO
+  QUE CORRIGE O QUE O GESTO COMPRA. Medido registro por registro em
+  dados/veiculos.json: NENHUM DOS 17 REGISTROS GUARDA A URL DE UMA FICHA. As
+  SEIS fontes que o banco inteiro declara sao raiz de catalogo ou painel —
+  `https://www.extra.com.br/ (fichas de patinete e bicicleta eletrica)`,
+  `https://www.casasbahia.com.br/ (duas fichas, uma PLAYBIK)`,
+  `https://www.mercadolivre.com.br/afiliados/ (painel ... logado)`,
+  `https://affiliate.shopee.com.br/ (painel ... logado)`,
+  `https://open-api.affiliate.shopee.com.br/graphql (productOfferV2)` e
+  `https://www.guiadosperifericos.com.br/`. Dos 14 sem `carga_max_kg`, os que
+  trazem alguma URL de ficha sao ZERO.
+
+  POR QUE ISSO IMPORTA E NAO E A MESMA FRASE DA PAREDE: abrir `extra` ou
+  `casasbahia` na lista de permitidos NAO devolve pagina para reler — devolve
+  CATALOGO PARA BUSCAR DE NOVO, modelo por modelo —, porque o endereco da ficha
+  que deu os tres valores que o banco ja tem nunca foi guardado. E os 3 que
+  declaram carga a tiraram de ficha de VAREJISTA (ficha-extra, ficha-casasbahia),
+  nao de fabricante: a classe de fonte que ja provou dar este numero nesta ilha
+  e exatamente a que esta atras da lista. Quem prometer que o gesto fecha o item
+  2 sozinho esta prometendo a mais, e a lista ALTA foi corrigida nisso hoje.
+
+  E A PREMISSA DA HONEYWHALE CAI NO PROPRIO TRECHO QUE O ITEM CITA: o resultado
+  organico nomeia G3 Pro, H2, H2-Dual e G4 Max, e os dois registros deste banco
+  sao M2 MAX e H3 — nenhum dos dois entre os quatro. O item nao fecha nem cai
+  com isso (a Honeywhale pode publicar a ficha do H3 em outra pagina), mas a
+  ponte entre aquele trecho e este banco, do jeito que o item a escreveu, nao
+  existe.
+
+  PORTAS TENTADAS HOJE E FECHADAS, pela 20.3 e pela 33: `lista.mercadolivre.com.br`
+  no WebFetch devolveu 403, e a porta do NAVEGADOR foi RECUSADA pelo guarda deste
+  proprio ambiente antes de abrir — mesma classe da recusa que a 33 registra para
+  a ficha da Shopee e que a passada das 13h16Z mediu na Amazon. NAO insisti por
+  outro caminho. E o 403 do `www.mercadolivre.com.br` com o CONNECT passando NAO
+  E ACHADO: e o veredito que este repositorio tem desde 29/10/2026.
+
+  O PROXIMO PASSO DESBLOQUEADO: dentro da ilha nao ha um ate 29/12 (a `scooter
+  eletrica`, 301 mil buscas/mes) ou ate a leitura semanal de 30/12, que e quem
+  fecha a segunda oracao do item 1 e quem pode abrir trabalho novo. O despacho
+  NORMAL da leitora de citacao SEGUE FECHADO PELA 31.3 enquanto os itens 1 e 2
+  estiverem abertos — nao o toquei, e reinterpretar a 31.3 para a passada ter o
+  que mostrar e a fresta que a 34.2 nomeia. O candidato legitimo de conserto sem
+  gesto nenhum, para quando houver coleta que o grave, e passar a guardar a URL
+  da ficha em todo registro novo: e trabalho de DADO, nao de portao, e hoje nao
+  nasce porque a unica fonte alcancavel e a Open API, que nao devolve ficha.
+
+  O TEXTO ANTERIOR SEGUE ABAIXO PELA 28.4.
+
   O ITEM 2 DO DESPACHO DE 23/12 PERDEU A METADE DE TELA: ELA ESTA NO AR NAS
   REVISOES 243 E 244, E O ITEM FICA ABERTO SO PELA METADE DE BANCO.
 
