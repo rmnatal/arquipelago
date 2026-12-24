@@ -4,8 +4,8 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 237,
-  "atualizado_em": "2026-12-18",
+  "revisao": 240,
+  "atualizado_em": "2026-12-24",
   "estado": "viva",
   "desembarque": {
     "aprovado": true,
@@ -87,13 +87,13 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "2d9eafc00bc49541ea2f4a49c8319f41a97ad2ac018ac6a188237750cd6a2994",
-      "versao": "1.13.0",
-      "mudou_em": "2026-12-18",
+      "sha256": "5e7e42968c6c44eca180fa61aae3c0ae4c6211324a6a3be11f86baf22cff2ffa",
+      "versao": "1.14.0",
+      "mudou_em": "2026-12-24",
       "partes": {
         "compartilhado": {
-          "codigo_sha256": "b30328f099bf41ff79dd8c2e3d30bdebc674f7920a1ec3ed9cf5796c6446e4bf",
-          "mudou_em": "2026-12-18"
+          "codigo_sha256": "a8aa4ab82fcc5e6a56ee4204d39e08c265d263c0eccaab0cfa0a6e3d523183af",
+          "mudou_em": "2026-12-24"
         }
       },
       "renderiza": [
@@ -178,8 +178,8 @@
       "arquivo": "dados/f2-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "f4070f0af4a786b452b68084b3005a007eed21a97df94cc0ef58b3dd0f2e9022",
-      "mudou_em": "2026-12-18",
+      "sha256": "b89e029727930f0401e9be110819f263fe8ebf1bf800124e63589217579fbab8",
+      "mudou_em": "2026-12-24",
       "descricao": "O que a F2 serve: campos, moldes de frase, fatores de relevo, resposta de exemplo pre-renderizada, tabela e prestacao de contas."
     },
     {
@@ -196,8 +196,8 @@
       "arquivo": "dados/veiculos.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "e1fdd7b089673ab693bae893e72192f36def16e98c092d2b7d63d3ee66163ec6",
-      "mudou_em": "2026-12-18",
+      "sha256": "c5054539109984c2896239a323cc9590ffaf25e0c9af2ff83825894733713320",
+      "mudou_em": "2026-12-24",
       "descricao": "Banco de veiculos. A F2 conta a prestacao de contas dele."
     },
     {
@@ -205,8 +205,8 @@
       "arquivo": "dados/pecas.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "81473af74930ecbe69e872368f1629f3cb9cd452a2a455259cfbc43acb2b4067",
-      "mudou_em": "2026-12-18",
+      "sha256": "8ceb143f04dc1361606346e22bfd03bd409808db418f28405cd9bf655626fbbe",
+      "mudou_em": "2026-12-24",
       "descricao": "Banco de pecas."
     },
     {
@@ -232,8 +232,8 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "a69be3b9f59d26f6b2398f4834eed8022eef2364d1879fd6db0eef79791b1d2f",
-      "mudou_em": "2026-12-18",
+      "sha256": "412cf22609d26050b70887eba4620de66f4318735165704ce7bb3c081af2b404",
+      "mudou_em": "2026-12-24",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
     {
@@ -250,8 +250,8 @@
       "arquivo": "dados/anuncios-por-consulta.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "f11404668e6ae1c082877225275ee6b816bb1e7772a4b3d91f816866a4aaa496",
-      "mudou_em": "2026-12-18",
+      "sha256": "f3359650a0cbe50e559cbef9de20576577e7f77ea65d5d525a250036f1aff146",
+      "mudou_em": "2026-12-24",
       "descricao": "Os anuncios lidos na Shopee, com o veredito da regua de relevancia por anuncio, a escada medida e as fotos com largura e altura lidas no cabecalho do arquivo na CDN."
     },
     {
@@ -295,8 +295,8 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "48cd883506a8914cfacee8553299e6ec01d0e197167fcc80e84ccf3d5251a25a",
-      "mudou_em": "2026-12-18",
+      "sha256": "42742af39eb7e7ce0e62cc5a0cb081503fef49f47935418284474cf4eb6ef1a3",
+      "mudou_em": "2026-12-24",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },
     {

@@ -45,12 +45,18 @@
  */
 
 if ( ! defined( 'RODAMETRIA_F3_VERSAO' ) ) {
+	/* 1.13.0 -> 1.14.0 EM 24/12/2026: o <title> desta pagina passa a dizer
+	   `peso maximo`, as palavras da consulta que ela GANHA, e deixa de dizer
+	   `quantos quilos ... aguenta`, as palavras pelas quais ela foi servida a
+	   uma consulta de MOTO em 53,0. Item 1 do despacho da leitura semanal de
+	   23/12/2026. O <h1> NAO mudou, a URL NAO mudou e o corpo NAO perdeu uma
+	   palavra. Ver o comentario longo da funcao do titulo, mais abaixo. */
 	/* 1.12.0 -> 1.13.0 EM 18/12/2026: o piso da 25.2 desta ferramenta passa a
 	   viajar com o `sub_id_2` dela ao lado do link. Ate hoje esta pagina servia
 	   o MESMO encurtamento que a home e que /veiculos/patinete-eletrico/, com a
 	   casa da ferramenta vazia no `utm_content` do 301 — medido, nao suposto.
 	   Ver `regras/superficies.py`. */
-	define( 'RODAMETRIA_F3_VERSAO', '1.13.0' );
+	define( 'RODAMETRIA_F3_VERSAO', '1.14.0' );
 }
 
 /* A VERSAO DESTE SNIPPET VAI AO AR (20.7). A CHAVE E O `id` DO manifest.json, e
@@ -76,7 +82,38 @@ if ( ! defined( 'RODAMETRIA_ID_DADOS_F3' ) ) {
 
 /* ---------------------------------------------------------------------------
  * O <title> E A `description` DESTA PAGINA SAEM DO DADO, E ISTO E O ITEM 1 DO
- * DESPACHO DA LEITURA SEMANAL DE 09/12/2026 (ESCRITO EM 10/12/2026).
+ * DESPACHO DA LEITURA SEMANAL DE 09/12/2026 (ESCRITO EM 10/12/2026) — E O
+ * TITULO FOI REESCRITO EM 24/12/2026 PELO ITEM 1 DO DESPACHO DA LEITURA
+ * SEMANAL DE 23/12, QUE MEDIU AS DUAS PONTAS DO MESMO ERRO NA MESMA JANELA.
+ *
+ * O QUE MUDOU, E AS DUAS CONSULTAS NOMEADAS DA JANELA 15->21/12 SAO AS DUAS
+ * PROVAS, UMA DE CADA LADO (`dados/posicoes.md`, leitura de 23/12/2026):
+ *
+ *   `patinete eletrico peso maximo`       -> posicao  1,0  — a MELHOR da
+ *      historia desta ilha, e sao as palavras do <h1> ("Peso maximo suportado
+ *      por patinete eletrico"), que o <title> NAO tinha.
+ *   `moto eletrica aguenta quantos quilos` -> posicao 53,0  — servida por ESTA
+ *      pagina, que e de PATINETE, e sao as palavras do <title> de entao
+ *      ("Quantos quilos um patinete eletrico aguenta?").
+ *
+ * Ou seja: o titulo anunciava a pagina para a familia ERRADA de veiculo e nao
+ * trazia a palavra da consulta que ela ganha. A troca e so no titulo: o <h1>
+ * fica como esta porque e ele que esta ganhando (12.1, "nao mexer em pagina que
+ * esta subindo"), a URL nao muda (12.1, nunca) e NENHUMA palavra sai do corpo —
+ * `aguenta` e `quantos quilos` continuam no <h2>, na tabela e no VOZ.md, que e
+ * onde elas valem. O que elas nao podem mais fazer e assinar a aba.
+ *
+ * O NUMERO CONTINUA NO TITULO, E ISSO E A METADE DA 12.1 QUE NAO SE DESFAZ:
+ * a banda 4-10 pede "titulo que promete o NUMERO", e a pagina segue em 8,5.
+ * O que ele ganhou foi POSICAO NA FRASE — o `120 kg` saiu do caractere 63 para
+ * o 34, porque titulo de 79 caracteres e cortado na SERP justamente no fim, que
+ * era onde o numero morava. Promessa que o Google corta nao e promessa.
+ *
+ * E O PLURAL PASSOU A CONCORDAR COM QUEM O USA (32.8): `nas fichas que
+ * declaram` com dois ou mais, `na unica ficha que declara` com um. A forma
+ * anterior ("As fichas que declaram dizem %s kg") carregava o plural literal e
+ * o banco de hoje tem TRES declarantes — um dia com um so, ela publicaria a
+ * concordancia errada no campo que o Google guarda.
  *
  * O QUE FOI MEDIDO, e e a primeira consulta nomeada da historia desta ilha: na
  * janela 01->07/12 o Search Console serviu 16 impressoes, 0 clique, posicao
@@ -129,7 +166,7 @@ function rodametria_f3_meta_numero( $v ) {
 if ( ! function_exists( 'rodametria_f3_titulo_e_description' ) ) {
 function rodametria_f3_titulo_e_description() {
 	$sem_numero = array(
-		'titulo'      => 'Quantos quilos um patinete elétrico aguenta?',
+		'titulo'      => 'Peso máximo de patinete elétrico: o que a ficha precisa declarar',
 		'description' => 'Diga o seu peso e o que você carrega: a conta devolve a carga '
 			. 'máxima que o patinete precisa declarar na ficha, com a folga que a gente '
 			. 'exige e o motivo dela.',
@@ -155,8 +192,9 @@ function rodametria_f3_titulo_e_description() {
 	}
 
 	$titulo = sprintf(
-		'Quantos quilos um patinete elétrico aguenta? As fichas que declaram dizem %s kg',
-		$teto
+		'Peso máximo de patinete elétrico: %s kg %s',
+		$teto,
+		1 === $quantos ? 'na única ficha que declara' : 'nas fichas que declaram'
 	);
 
 	$longa = sprintf(
@@ -196,9 +234,12 @@ add_filter( 'rodametria_paginas', function ( $mapa ) {
 
 	$mapa[ RODAMETRIA_F3_SLUG ] = array(
 		'nome'    => 'Carga máxima',
-		/* O TITULO E A PERGUNTA DA PESSOA MAIS O NUMERO (item 1 do despacho de
-		   09/12/2026). Ver o comentario longo acima: as palavras sao as da
-		   consulta medida no Search Console e o numero sai do banco. */
+		/* O TITULO E AS PALAVRAS DA CONSULTA QUE ESTA PAGINA GANHA MAIS O
+		   NUMERO (item 1 do despacho de 23/12/2026, que reescreveu o de
+		   09/12/2026). Ver o comentario longo acima: `peso maximo` sai da
+		   consulta medida em 1,0, o numero sai do banco, e a pergunta
+		   `quantos quilos ... aguenta` saiu daqui porque era por ela que esta
+		   pagina de PATINETE era servida a consulta de MOTO. */
 		'titulo'  => $meta['titulo'],
 		'tipo'    => 'ferramenta',
 		'pai'     => 'inicio',
