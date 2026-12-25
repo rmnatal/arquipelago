@@ -532,22 +532,61 @@ CHAVES_DE_CITACAO = {
 # ser nomeado, titulo novo entra no dia em que a loja o devolve, e frase NOSSA
 # que repita a promessa do anuncio continua reprovando, porque ela nao esta na
 # colheita.
-def titulos_colhidos():
-    """Os titulos de anuncio COLHIDOS, lidos do banco da colheita."""
+# E A LEITORA LIA UM SO DOS DOIS LUGARES ONDE A COLHEITA GRAVA TITULO
+# (25/12/2026, fechando o despacho NORMAL aberto em 24/12). A regua acima estava
+# certa e a leitora que a alimenta e que lia menos do que o arquivo tem: ela
+# varria so `consultas[*].anuncios[*].titulo`, e `coletar-por-consulta.py` grava
+# titulo colhido tambem em `consultas[*].vereditos_perdidos_na_recoleta.anuncios[*]`
+# — o anuncio que tinha veredito de teste de vida (25.4) e saiu da colheita do dia.
+# Com isso o portao mais caro desta ilha fechava VERMELHO pelo motivo errado em
+# toda recoleta que perdesse um veredito, julgando palavra da LOJA como afirmacao
+# da ILHA, que e exatamente a confusao que ele existe para desfazer.
+#
+# O CONSERTO PERGUNTA AO DADO, PELA MESMA RAZAO QUE A REGUA JA PERGUNTAVA: o que
+# marca a natureza de "titulo de anuncio" e a chave `anuncios`, nao o nome do bloco
+# que a contem. Entao a leitura desce o arquivo INTEIRO e colhe `titulo` de todo
+# elemento de toda lista chamada `anuncios`, em qualquer profundidade. Nomear
+# `vereditos_perdidos_na_recoleta` aqui seria o conserto que envelhece no dia em
+# que o coletor gravar um TERCEIRO lugar — e ele ja gravou um segundo sem avisar
+# ninguem.
+def titulos_de_anuncio(d):
+    """Os titulos de anuncio de um banco de colheita JA CARREGADO.
+
+    Colhe de QUALQUER lista `anuncios`, em qualquer profundidade: a chave e que
+    diz a natureza, nunca o nome do bloco que a contem. Esta funcao e separada
+    de `titulos_colhidos()` para a bateria poder fabricar um banco e medir a
+    leitora sem tocar o disco — a regua de nao duplicar e a 20.7, entao a
+    leitora e UMA e a bateria chama esta mesma.
+    """
     out = set()
+
+    def anda(x, chave_do_pai):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                anda(v, str(k))
+        elif isinstance(x, list):
+            for v in x:
+                if chave_do_pai == "anuncios" and isinstance(v, dict):
+                    t = (v.get("titulo") or "").strip()
+                    if t:
+                        out.add(t)
+                anda(v, chave_do_pai)
+
+    anda(d, "")
+
+    return out
+
+
+def titulos_colhidos():
+    """Os titulos de anuncio COLHIDOS, lidos do banco da colheita da ilha."""
     caminho = os.path.join(ILHA, "dados", "anuncios-por-consulta.json")
     try:
         with open(caminho, encoding="utf-8") as f:
             d = json.load(f)
     except (OSError, ValueError):
-        return out
-    for bloco in (d.get("consultas") or []):
-        for a in (bloco.get("anuncios") or []):
-            t = (a.get("titulo") or "").strip()
-            if t:
-                out.add(t)
+        return set()
 
-    return out
+    return titulos_de_anuncio(d)
 
 
 def textos_de_tela_do_dado(nome, d, citacoes=None):
@@ -1407,6 +1446,103 @@ def autoteste():
     diz(TITULO_COLHIDO_A in reais and TITULO_COLHIDO_B in reais,
         "13-d. os dois titulos do mundo 13 sao LIDOS da colheita da ilha, nao "
         "digitados nesta regua")
+
+    # ---------------------------------------------------------------------
+    # MUNDO 14 — A LEITORA DESCE O ARQUIVO INTEIRO, E NAO SO O PRIMEIRO LUGAR
+    # ONDE A COLHEITA GRAVA TITULO (25/12/2026). O defeito medido: o titulo que
+    # saiu da recoleta e ficou em `vereditos_perdidos_na_recoleta` era invisivel
+    # para a leitora, entao palavra da LOJA era julgada como afirmacao da ILHA e
+    # o portao fechava vermelho pelo motivo errado em toda recoleta que perdesse
+    # um veredito. O banco deste mundo e FABRICADO: o titulo mora SO no segundo
+    # lugar, que e a forma que o defeito tinha no `anuncios-por-consulta.json` de
+    # 24/12/2026.
+    # ---------------------------------------------------------------------
+    TITULO_SO_NO_PERDIDO = TITULO_COLHIDO_A
+    OUTRO_TITULO = "Patinete Elétrico Adulto 350W Dobrável Até 120kg"
+    ESPELHO_NOSSO = ("Este patinete elétrico é sem CNH e pode andar na rua "
+                     "sem habilitação.")
+
+    banco14 = {"gerado_em": "2026-12-25",
+               "consultas": [{"chave": "moto eletrica adulto",
+                              "anuncios": [{"titulo": OUTRO_TITULO}],
+                              "vereditos_perdidos_na_recoleta": {
+                                  "saiu_na_recoleta_de": "2026-12-24",
+                                  "anuncios": [{"titulo": TITULO_SO_NO_PERDIDO,
+                                                "vida_veredito": "vivo",
+                                                "vida_lida_em": "2026-12-11"}]}}]}
+
+    def leitora_de_24_12(d):
+        """A leitora de ontem, refeita ao lado da nova (a conta da 20.8)."""
+        out = set()
+        for bloco in (d.get("consultas") or []):
+            for a in (bloco.get("anuncios") or []):
+                t = (a.get("titulo") or "").strip()
+                if t:
+                    out.add(t)
+        return out
+
+    velha14 = leitora_de_24_12(banco14)
+    nova14 = titulos_de_anuncio(banco14)
+
+    # 14-a. AS DUAS DISCORDAM, e e nisso que o conserto existe: a velha ve so o
+    # primeiro lugar, a nova ve os dois.
+    diz(TITULO_SO_NO_PERDIDO not in velha14 and TITULO_SO_NO_PERDIDO in nova14
+        and OUTRO_TITULO in velha14 and OUTRO_TITULO in nova14,
+        "14-a. a leitora de 24/12 NAO ve o titulo do bloco perdido e a nova ve, "
+        "e as duas veem o do primeiro lugar: velha=%d nova=%d"
+        % (len(velha14), len(nova14)))
+
+    # 14-b. O MUNDO QUE TEM DE PASSAR: o titulo colhido SO no segundo lugar,
+    # servido na tela, deixa de ser julgado como afirmacao da ilha.
+    tela14 = {"paginas": [{"linhas": [{"nome": TITULO_SO_NO_PERDIDO,
+                                       "imagem": {"alt": TITULO_SO_NO_PERDIDO}}]}]}
+    com_a_velha = [t for _, t in textos_de_tela_do_dado("v.json", tela14, citacoes=velha14)
+                   if problemas_de_habilitacao("x", [t])]
+    com_a_nova = [t for _, t in textos_de_tela_do_dado("v.json", tela14, citacoes=nova14)
+                  if problemas_de_habilitacao("x", [t])]
+    diz(len(com_a_velha) == 2 and len(com_a_nova) == 0,
+        "14-b. com a leitora de 24/12 o titulo do bloco perdido REPROVA nas duas "
+        "ocorrencias (`nome` e `alt`) e com a nova PASSA: velha=%d nova=%d"
+        % (len(com_a_velha), len(com_a_nova)))
+
+    # 14-c. O ESPELHO, QUE TEM DE REPROVAR: frase NOSSA com a MESMA promessa do
+    # titulo acima, no mesmo mundo e com a mesma colheita. Sem esta afirmacao o
+    # conserto seria anistia, e nao leitura.
+    tela14c = {"paginas": [{"linhas": [{"nome": TITULO_SO_NO_PERDIDO}],
+                            "titulo": ESPELHO_NOSSO}]}
+    espelho = [t for _, t in textos_de_tela_do_dado("v.json", tela14c, citacoes=nova14)
+               if problemas_de_habilitacao("x", [t])]
+    diz(len(espelho) == 1 and espelho[0] == ESPELHO_NOSSO,
+        "14-c. a frase NOSSA com a mesma promessa REPROVA ao lado do titulo "
+        "colhido que passa: %r" % (espelho,))
+
+    # 14-d. E A LEITORA NAO NOMEIA O BLOCO: banco com um TERCEIRO lugar, de nome
+    # que ninguem escreveu nesta regua, tem de ser colhido igual. E a afirmacao
+    # que impede o conserto de envelhecer no dia em que o coletor gravar outro
+    # lugar — que e exatamente como este defeito nasceu.
+    TERCEIRO = "Moto Elétrica Adulto 3000W Sem CNH Bateria Litio"
+    banco14d = {"consultas": [{"anuncios": [],
+                               "um_lugar_que_ninguem_previu": {
+                                   "anuncios": [{"titulo": TERCEIRO}]}}]}
+    diz(TERCEIRO in titulos_de_anuncio(banco14d),
+        "14-d. titulo sob lista `anuncios` de um bloco de nome nunca escrito "
+        "nesta regua tambem e colhido")
+
+    # 14-e. E O SEGUNDO LUGAR EXISTE NO BANCO DE VERDADE, nao so no fabricado:
+    # no dia em que a recoleta deixar de perder veredito este numero cai a zero,
+    # e ai esta afirmacao cai junto — que e a leitura certa, porque sem bloco
+    # perdido nao ha o que a leitora alcance a mais.
+    try:
+        with open(os.path.join(ILHA, "dados", "anuncios-por-consulta.json"),
+                  encoding="utf-8") as f:
+            banco_real = json.load(f)
+    except (OSError, ValueError):
+        banco_real = {}
+    so_no_perdido = titulos_de_anuncio(banco_real) - leitora_de_24_12(banco_real)
+    diz(TITULO_SO_NO_PERDIDO in so_no_perdido,
+        "14-e. o titulo do mundo 13 esta HOJE so no bloco perdido do banco real "
+        "(%d titulo(s) nessa condicao), e e por isso que o portao reprovava"
+        % len(so_no_perdido))
 
     print("")
     print("  AUTOTESTE — %d mundo(s) medido(s), %d falha(s)" % (len(ok) + len(mal), len(mal)))

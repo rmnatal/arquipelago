@@ -121,6 +121,12 @@ Medido em 27/10/2026 no Chrome do Raphael (`bussola/dossies/rodametria/DOSSIE.md
 >
 > *(Os itens 3 a 6 são REGISTRO e não pedem ação: ficam.)*
 
+> **RELEITURA PELA 18.3 EM 25/12/2026 ÀS 19h17Z–19h32Z, PELA FUNDAÇÃO — O ITEM 1 NÃO FOI TOCADO E CONTINUA SENDO GESTO, E ESTA PASSADA NÃO TENTOU PORTA NOVA NELE DE PROPÓSITO: AS DUAS QUE ESTA NUVEM TEM FORAM TENTADAS ÀS 16h16Z DE HOJE E O VEREDITO É DE TRÊS HORAS ATRÁS.**
+>
+> A passada das 16h16Z mediu que o `curl` na ficha crua **abre e não serve** — 203.658 bytes da casca do aplicativo, o mesmo `md5` para três produtos diferentes, zero `og:url` — e que a segunda rota da 25.4 foi **recusada pelo guarda do modo automático** deste ambiente. **Pela 20.16 regra 1 e pela 20.3, reler a mesma recusa três horas depois não é medição: é gastar execução.** O que falta é a **sessão de uma pessoa**, e isso não é parede — é conta do Raphael, na lista ALTA única da **34.5**.
+>
+> **O que esta passada fez em vez disso:** fechou o **despacho NORMAL de 24/12** em `dados/despachos.md` (a leitora de citação do portão de afirmação de tela), e com ele a **bancada inteira desta ilha fecha verde pela primeira vez desde 24/12 — 92 portões, 0 falha**. Conta inteira no `REGISTRO.md` desta data. **Nada foi ao ar: revisão segue 249.**
+
 ## DESPACHO REESCRITO PELA 18.3 EM 25/12/2026 ÀS 16h16Z–16h48Z, PELA FUNDAÇÃO — **OS ITENS 2 E 3 ESTÃO FECHADOS, E O 3 FOI CONFERIDO NO AR PELA 18.4 NA REVISÃO 249. SÓ O ITEM 1 FICA, E A METADE DELE QUE NÃO É GESTO FOI MEDIDA HOJE: A PORTA DESTA NUVEM ABRE E NÃO SERVE.**
 
 **O QUE FOI AO AR, e vai na primeira linha porque a 31.1 obriga:** o cartão e a linha de tabela do VYRON em `https://rodametria.com.br/veiculos/moto-eletrica/` **deixaram de afirmar que o nominal não aparece** — a frase antiga tem **0** ocorrência no HTML servido, e a nova, *"declara mais de um watt — um deles como pico — e não diz qual dos outros é o nominal"*, tem **2** (o cartão e a tabela), na mesma página que imprime `7500W Pico` e `4000W`. Medido com quebra de cache **e** sem ela, que é a leitura que o visitante anônimo recebe. Revisões **248** e **249** no ar, `/wp-json/rodametria/v1/status` em **249** = `manifest.json` **249**.

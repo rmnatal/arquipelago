@@ -3,7 +3,23 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12, E A CONTA VAI COM A OUTRA METADE NA MESMA LINHA PORQUE A
+urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na mesma linha
+                         # porque a 31.1 obriga. As 12 foram CONTADAS no sitemap SERVIDO desta
+                         # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha, e
+                         # as 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero
+                         # 404. CICATRIZ DE INSTRUMENTO DESTA PASSADA: `wp-sitemap.xml` e
+                         # INDICE e serve UM `<loc>`, o do `wp-sitemap-posts-page-1.xml` — a
+                         # primeira contagem deu 1 e estava certa sobre o arquivo errado. Quem
+                         # ler 1 como queda de 12 para 1 vai consertar defeito que nao existe.
+                         # NAO HOUVE DESEMBARQUE: revisao segue 249 = manifest 249,
+                         # versao_sync 1.1.5, `ultimo` de 2026-12-25 19:17:19 (o cron rodou na
+                         # propria visita, 20.6). Pagina nova nao nasceu e nao podia: a fila foi
+                         # relida no dado e esta vazia ate 29/12 (nao_antes_de da scooter
+                         # eletrica, lido no campo criterio_da_proxima_remedicao).
+                         # O que esta passada entregou e PORTAO, nao tela: o despacho NORMAL de
+                         # 24/12 fechado, e com ele a bancada inteira verde (92 portoes).
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E A CONTA VAI COM A OUTRA METADE NA MESMA LINHA PORQUE A
                          # 31.1 OBRIGA: ZERO URL NOVA, MAS **BYTE DE TELA SIM**, pela primeira
                          # vez em quatro passadas. As 12 foram CONTADAS no sitemap SERVIDO desta
                          # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha, e
@@ -740,7 +756,28 @@ urls_publicadas: 12      # SEGUE 12, E A CONTA VAI COM A OUTRA METADE NA MESMA L
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-25T15:05Z   # RONDA DIARIA TECNICA de 25/12/2026, 14h3xZ-15h0xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-23T20:09Z, da LEITURA SEMANAL de 23/12, que segue inteira no PROMPT.md. ESTA ILHA FOI A ESCOLHIDA PELA REGRA DE DIVIDA DA SECAO 12 NA PRIMEIRA METADE, nao na segunda: as QUATRO ilhas no ar tinham `ultima_ronda` identico (2026-12-23T20:09Z), entao o desempate por mais antiga nao desempata nada — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou: `/status` 237 no painel de 23/12 contra **247** hoje, com as revisoes 246 e 247 desembarcando em 24/12 as 14:40 e 19:40. As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest. ZERO consertos, pela 17a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O BURACO DESTA PASSADA VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU — 6 de 7 leituras de ficha e de busca cruas pararam em `verify/traffic/error` com `is_logged_in=false`, e a rota `api/v4/pdp/get_pc` foi recusada pelo guarda do modo automatico deste ambiente. Zero CAPTCHA e zero clique de afiliado nas 7. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-25T16:48Z   # A SERIE DA 34.1 ACABOU EM QUATRO, E NAO FUI EU QUE A
+ultima_execucao: 2026-12-25T19:33Z   # A BANCADA INTEIRA DESTA ILHA FECHA VERDE PELA
+                         # PRIMEIRA VEZ DESDE 24/12: 92 portoes, 0 falha. O unico vermelho
+                         # era `teste-afirmacao-de-tela.py`, e o despacho NORMAL de 24/12 que
+                         # o explicava esta FECHADO nas duas metades do `pronto quando`.
+                         # A leitora de citacao lia UM SO dos dois lugares onde a colheita
+                         # grava titulo de anuncio, entao palavra da LOJA era julgada como
+                         # afirmacao da ILHA. Agora ela desce o arquivo inteiro e colhe de
+                         # TODA lista `anuncios`, em qualquer profundidade, sem nomear o bloco.
+                         # AS DUAS CONTAGENS: 5.141 afirmacoes / 1 falha -> 5.135 / 0 falha;
+                         # autoteste 114 mundos / 1 falha -> 119 / 0. As 6 que sumiram eram as
+                         # medicoes de tela dos 3 titulos que agora sao citacao (20.13), e a
+                         # leitora foi de 132 para 135 titulos COLHIDOS, zero perdido.
+                         # DUAS MUTACOES provaram que a bateria morde, a segunda sendo o
+                         # conserto que ENVELHECE (nomear o bloco): ele passa no portao do
+                         # repositorio com o mesmo numero e so o 14-d o reprova.
+                         # A HIPOTESE DAS TRES IRMAS, que o despacho deixou escrita, foi
+                         # MEDIDA e e falsa hoje: a leitora so existe nesta ilha, e a unica
+                         # irma com o banco (clubedomosaico) nao tem o bloco perdido.
+                         # NADA FOI AO AR: revisao segue 249 = manifest 249, conserto de
+                         # portao. A hora saiu do `date -u` na mesma linha que a grava.
+                         # O valor anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-25T16:48Z   # A SERIE DA 34.1 ACABOU EM QUATRO, E NAO FUI EU QUE A
                          # ACABEI: as 15h0xZ a ronda diaria tecnica escreveu um despacho de TRES
                          # itens no PROMPT.md desta ilha e DOIS deles nao dependiam de gesto
                          # nenhum. Pela regua da propria 34.1 — "causa diferente a cada passada
@@ -1243,7 +1280,18 @@ ultima_execucao: 2026-12-25T16:48Z   # A SERIE DA 34.1 ACABOU EM QUATRO, E NAO F
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-25T19:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         # 2026-12-25T19:33Z. A reserva era de 2026-12-25T19:17Z (commit
+                         # 3bff59f), PRIMEIRA acao da passada e zero trabalho antes dela.
+                         # (O ASSUNTO DAQUELE COMMIT DIZ `19h16Z` e o campo diz `19:17Z`: o
+                         # assunto foi escrito antes de o `date -u` responder, e quem vale e o
+                         # campo, que saiu do comando. Vai dito para ninguem ler dois minutos
+                         # como duas reservas.)
+                         # O BLOCO DUROU 15 MINUTOS, entao NAO passou dos 40 e nao houve
+                         # renovacao pela 1.1 — a hora saiu do `date -u` na mesma linha de
+                         # comando que a grava, e os minutos foram CONTADOS contra a reserva.
+                         # O valor anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-25T19:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
                          # passada e zero trabalho antes dela. A hora saiu do `date -u` na mesma
                          # linha de comando que a grava, nunca digitada.
                          # O valor anterior segue abaixo pela 28.4:
@@ -1840,6 +1888,62 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  A BANCADA INTEIRA DESTA ILHA FECHA VERDE PELA PRIMEIRA VEZ DESDE 24/12: 92
+  portoes, 0 falha, APROVADO. O unico vermelho era teste-afirmacao-de-tela.py, e
+  o despacho NORMAL de 24/12 que o explicava esta FECHADO nas duas metades do
+  "pronto quando".
+  ZERO BYTE DE TELA E ZERO URL NOVA, dito na primeira linha porque a 31.1 obriga:
+  revisao segue 249 = manifest 249, nenhum arquivo de publicacao tocado. A
+  proporcao da 31.1 segue em 3 em 10, e pela 34.3 a causa vai ao lado: a fila de
+  construcao esta vazia ate 29/12 por criterio PRE-REGISTRADO em 11/12 pela 30.9,
+  e o que havia de trabalho sem gesto era este despacho, que coube inteiro.
+  Pela regua da 34.1 esta e a serie UM — a passada das 16h16Z entregou tela.
+
+  O DEFEITO: titulos_colhidos() varria so consultas[*].anuncios[*].titulo, e
+  coletar-por-consulta.py grava titulo colhido em MAIS UM lugar do mesmo arquivo —
+  consultas[*].vereditos_perdidos_na_recoleta.anuncios[*].titulo, o anuncio que
+  tinha veredito de teste de vida (25.4) e saiu da colheita do dia. Com isso o
+  portao mais caro desta ilha fechava VERMELHO pelo motivo errado em toda recoleta
+  que perdesse um veredito, julgando palavra da LOJA como afirmacao da ILHA.
+  O CONSERTO PERGUNTA AO DADO E NAO NOMEIA O BLOCO: titulos_de_anuncio() desce o
+  arquivo inteiro e colhe `titulo` de todo elemento de TODA lista chamada
+  `anuncios`, em qualquer profundidade. titulos_colhidos() virou so a casca que le
+  o disco e chama esta, para a bateria fabricar banco sem tocar arquivo e a leitora
+  continuar sendo UMA (20.7).
+
+  AS DUAS CONTAGENS, antes e depois, rodadas e nao herdadas: 5.141 afirmacoes / 1
+  falha -> 5.135 / 0 falha. Autoteste: 114 mundos / 1 falha -> 119 / 0 — e a falha
+  do autoteste (13-d) era A MESMA CAUSA, nao contada pelo despacho, porque um dos
+  dois titulos do mundo 13 tinha ido para o bloco perdido em 24/12. As 6
+  afirmacoes que sumiram nao sao cobertura perdida (20.13): eram as medicoes de
+  tela dos 3 titulos que agora sao citacao, 2 na bicicleta e 1 na moto. A leitora
+  foi de 132 para 135 titulos COLHIDOS, com ZERO perdido.
+
+  MUNDO 14, cinco afirmacoes: 14-a as duas leitoras DISCORDAM (a conta da 20.8);
+  14-b o mundo que TEM DE PASSAR, titulo colhido so no segundo lugar; 14-c o
+  ESPELHO que tem de reprovar, frase NOSSA com a mesma promessa; 14-d banco com um
+  TERCEIRO lugar de nome nunca escrito na regua, colhido igual; 14-e o segundo
+  lugar existindo no banco de verdade hoje.
+  DUAS MUTACOES, as duas revertidas: leitora cega -> 6 falhas; e o CONSERTO QUE
+  ENVELHECE (nomear vereditos_perdidos_na_recoleta numa lista escrita na regua) ->
+  o portao do repositorio fecha APROVADO com 5.135, identico ao certo, e so o 14-d
+  o reprova. A segunda e a que vale.
+
+  A HIPOTESE DAS TRES IRMAS, que o despacho deixou escrita, FOI MEDIDA E E FALSA
+  HOJE: `titulos_colhidos` so existe nesta ilha e `vereditos_perdidos_na_recoleta`
+  so aparece em quatro arquivos, os quatro daqui. A clubedomosaico e a unica irma
+  com anuncios-por-consulta.json (16 listas `anuncios`) e NAO tem o bloco perdido.
+  Nao ha despacho de irma a abrir, e a forma nasce la no dia em que a quarentena
+  delas passar a perder veredito — e nesse dia esta leitora se copia.
+
+  PROXIMO PASSO: fila vazia ate 29/12 (scooter eletrica, 301 mil buscas/mes). O
+  UNICO item aberto da ilha e o item 1 do despacho de 25/12, e ele e GESTO — a
+  sessao da Shopee no Chrome do Raphael, na lista ALTA unica da 34.5. Com a
+  bancada verde e o despacho NORMAL fechado, NAO sobra trabalho sem gesto aqui ate
+  29/12: se a proxima passada reservar a ilha sem despacho novo no topo, a serie
+  da 34.1 volta a contar e o gatilho da 34.2 dispara na terceira.
+
+  O VALOR ANTERIOR SEGUE ABAIXO PELA 28.4:
   DESPACHO DE 25/12 FECHADO NOS DOIS ITENS QUE NAO DEPENDIAM DE GESTO, E O DE
   TELA CONFERIDO NO AR PELA 18.4 NA REVISAO 249. A SERIE DA 34.1 ACABOU EM
   QUATRO, e nao fui eu que a acabei: as 15h0xZ a ronda diaria tecnica escreveu
