@@ -1243,7 +1243,11 @@ ultima_execucao: 2026-12-25T16:48Z   # A SERIE DA 34.1 ACABOU EM QUATRO, E NAO F
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+executando_desde: 2026-12-25T19:17Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
+                         # passada e zero trabalho antes dela. A hora saiu do `date -u` na mesma
+                         # linha de comando que a grava, nunca digitada.
+                         # O valor anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
                          # 2026-12-25T16:48Z. A reserva era de 2026-12-25T16:16Z (commit
                          # e6e3ac2), PRIMEIRA acao da passada e zero trabalho antes dela.
                          # O BLOCO DUROU 32 MINUTOS, entao NAO passou dos 40 e nao houve
