@@ -1121,7 +1121,15 @@ ultima_execucao: 2026-12-25T10:28Z   # TRAVADA POR GESTO HUMANO, SERIE TRES pela
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-25T10:28Z.
+executando_desde: 2026-12-25T13:16Z   # RESERVA desta execucao (passo 5 da secao 1), PRIMEIRA acao
+                         # da passada e zero trabalho antes dela. A hora saiu do `date -u` na
+                         # mesma linha de comando que a grava. A ilha estava LIVRE: campo em
+                         # `null` desde o fecho de 10h28Z e ultimo commit na pasta da ilha em
+                         # 2026-12-25 10:30Z (f33144e), ~2h46m atras — fora da janela de 40
+                         # minutos da 1.1, que nem precisou ser consultada porque `null` ja
+                         # prova que nenhum bloco da Fundacao estava em andamento.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-25T10:28Z.
                          # A reserva era de 2026-12-25T10:16Z (commit 1aff638), PRIMEIRA acao da
                          # passada e zero trabalho antes dela. O bloco NAO passou de 40 minutos
                          # (10h16Z -> 10h4xZ), entao nao houve renovacao pela 1.1.
