@@ -1183,7 +1183,12 @@ ultima_execucao: 2026-12-25T13:25Z   # TRAVADA POR GESTO HUMANO, SERIE QUATRO pe
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-25T13:25Z.
+executando_desde: 2026-12-25T16:16Z   # RESERVA da execucao de 25/12/2026, PRIMEIRA acao desta passada
+                         # (passo 5 da secao 1, pela 1.2 de foco unico). Hora do `date -u`
+                         # na mesma linha de comando que a grava. Se o bloco passar de 40
+                         # minutos, este campo e reescrito no proximo commit (1.1).
+                         # O valor anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-25T13:25Z.
                          # A reserva era de 2026-12-25T13:16Z (commit 1bfb76e), PRIMEIRA acao da
                          # passada e zero trabalho antes dela. O bloco NAO passou de 40 minutos
                          # (13h16Z -> 13h4xZ), entao nao houve renovacao pela 1.1.
