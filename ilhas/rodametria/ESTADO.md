@@ -3,7 +3,44 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE TELA
+urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE
+                         # TELA PELA TERCEIRA VEZ SEGUIDA — as duas coisas na mesma linha porque
+                         # a 31.1 obriga. NAO HOUVE DESEMBARQUE: a revisao segue 247 = manifest
+                         # 247, versao_sync 1.1.5, `ultimo` de 2026-12-25 10:17:13 (o cron rodou
+                         # na propria visita, 20.6). As 12 foram CONTADAS no sitemap SERVIDO
+                         # desta passada, por ocorrencia de <loc> com `grep -o` e nunca por
+                         # linha, e as 12 de 12 medidas uma a uma com quebra de cache: 12 em 200,
+                         # zero 404. As tres portas da 29.2 em 200 com o content-type certo
+                         # (application/xml, text/plain, application/json) e caminho virgem
+                         # sorteado em 404. conferir-no-ar.py APROVADO, 1.231 afirmacoes, 0 falha.
+                         # A CAUSA VAI AO LADO DA CONTA PELA 34.3: e TRAVA POR GESTO HUMANO,
+                         # SERIE TRES — 24/12 16h16Z, 24/12 19h16Z e esta —, e como o gatilho da
+                         # 34.2 e "da terceira em diante", esta execucao NAO PROCUROU TRABALHO
+                         # dentro da ilha: ela fez os cinco passos da 34.2 e nada alem.
+                         # O QUE A PASSADA ENTREGOU, e e um numero so: A PROPORCAO DA 31.1 ESTA
+                         # EM 2 EM 10, contra o piso de 7 em 10. Contada nas dez entradas mais
+                         # novas do REGISTRO.md, esta incluida: entregaram tela 24/12 10h16Z e
+                         # 24/12 13h16Z; as outras OITO nao, e as OITO dizem TRAVA POR GESTO
+                         # HUMANO na propria entrada. Pela 34.3 isso e leitura sobre a FABRICA.
+                         # A FILA FOI RELIDA NO DADO (34.2 item 2) E ESTA VAZIA: das 11
+                         # consultas, 3 publicaveis e no ar, 2 com slug null pela 30.4, 3 com
+                         # SERP `tomada`, 2 `nao-medida` que a 30.8 proibe virar pagina, e 1
+                         # (scooter eletrica, 301 mil buscas/mes) com nao_antes_de 2026-12-29.
+                         # A SEGUNDA METADE DA REGUA DA 34.1 FECHOU POR SILENCIO: zero commit de
+                         # terceiro no main entre 7fa480b (fecho de 24/12) e 1aff638 (esta
+                         # reserva), ~14h45m, e o MAOS-LOG.md parado em 24/12 17:15Z. Hoje e 25
+                         # de dezembro: isso explica o silencio e nao muda idade nenhuma.
+                         # SONDA (20.16): www.gov.br 000 e www.casasbahia.com.br 000, as duas
+                         # com a causa nomeada pelo proxy, contra rodametria.com.br 200 e
+                         # shopee.com.br 200 — 34o veredito igual. Nenhum host novo sondado,
+                         # porque pela 34.2 esta passada nao procura trabalho.
+                         # A PORTA DESTA RAIZ NAO CAIU DE NOVO: contador 17 / 65 / 0 / 12, os
+                         # quatro identicos aos das quatro passadas anteriores, de pe ha ~50h39m.
+                         # A excecao da 1.2 foi reconferida na robometria e NAO dispara: 14 de 14
+                         # URLs daquela ilha em 200, medidas por mim uma a uma.
+                         # Nenhuma regua, portao, mutacao, bancada nem secao nasceu (34.2).
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE TELA
                          # PELA SEGUNDA VEZ SEGUIDA — as duas coisas na mesma linha porque a
                          # 31.1 obriga. As 12 foram CONTADAS no sitemap SERVIDO desta passada,
                          # por ocorrencia de <loc> com `grep -o` e nunca por linha, e as 12 de 12
@@ -637,7 +674,18 @@ urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZER
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-23T20:09Z   # LEITURA SEMANAL de 23/12/2026 (secao 12.2, item 3). SUBSTITUI o valor 2026-12-18T15:18Z, da RONDA DIARIA TECNICA de 18/12, que segue inteira no PROMPT.md. ILHA EM FOCO: 30 impressoes (54 em 16/12), 0 clique pela 7a leitura seguida, posicao 8,4, 12 URLs contadas pela Sentinela no sitemap servido porque a nuvem segue sem alcancar este dominio pela 8a vez. A SERP de `patinete eletrico peso maximo` foi ABERTA no Chrome do Raphael nesta passada e esta registrada em dados/posicoes.md. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-24T19:31Z   # TRAVADA POR GESTO HUMANO, SERIE DOIS pela 34.1 — e a
+ultima_execucao: 2026-12-25T10:28Z   # TRAVADA POR GESTO HUMANO, SERIE TRES pela 34.1, e desta
+                         # vez o GATILHO DA 34.2 ESTA CUMPRIDO ("da terceira em diante"): a
+                         # passada NAO PROCUROU trabalho dentro da ilha — mediu, escalou e
+                         # fechou. Zero byte de tela, zero URL nova, zero desembarque: a revisao
+                         # segue 247 = manifest 247. Portao de ar rodado mesmo assim:
+                         # conferir-no-ar.py APROVADO, 1.231 afirmacoes, 0 falha.
+                         # O NUMERO NOVO DA PASSADA, e e o unico: a proporcao da 31.1 esta em
+                         # 2 EM 10 contra o piso de 7 em 10, com 8 das 10 marcadas TRAVA HUMANA
+                         # pela 34.3 — leitura sobre a FABRICA, nao sobre a Fundacao.
+                         # Nenhuma regua, portao, mutacao, bancada nem secao nasceu (34.2).
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-24T19:31Z   # TRAVADA POR GESTO HUMANO, SERIE DOIS pela 34.1 — e a
                          # passada PROCUROU trabalho, porque o gatilho da 34.2 e "da terceira em
                          # diante". O que ela entregou nao e tela: e o FIM DA PROCURA do item 2 do
                          # despacho de 23/12, medido em tres portas e gravado no esquema do banco.
@@ -1073,9 +1121,11 @@ ultima_execucao: 2026-12-24T19:31Z   # TRAVADA POR GESTO HUMANO, SERIE DOIS pela
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-25T10:16Z   # RESERVA desta execucao (passo 5 da secao 1), PRIMEIRA acao da
-                         # passada e zero trabalho antes dela. A hora saiu do `date -u` na mesma
-                         # linha de comando que a grava.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-25T10:28Z.
+                         # A reserva era de 2026-12-25T10:16Z (commit 1aff638), PRIMEIRA acao da
+                         # passada e zero trabalho antes dela. O bloco NAO passou de 40 minutos
+                         # (10h16Z -> 10h4xZ), entao nao houve renovacao pela 1.1.
+                         # A hora saiu do `date -u` na mesma linha de comando que a grava.
                          # O comentario anterior segue abaixo pela 28.4:
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-24T19:31Z.
                          # A reserva era de 2026-12-24T19:16Z (commit f54a0eb), PRIMEIRA
@@ -1392,7 +1442,18 @@ executando_desde: 2026-12-25T10:16Z   # RESERVA desta execucao (passo 5 da secao
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 19h1xZ DESTA PASSADA e NAO herdada deste
+rede: aberta em 2026-12-25   # 20.2, RECONFERIDA as 10h1xZ–10h2xZ DESTA PASSADA e NAO herdada
+                         # deste campo: rodametria.com.br/ em 200 nas TRES leituras com quebra
+                         # de cache, logo nada a repetir pela secao 4. SONDA DA PAREDE (20.16),
+                         # no egresso da nuvem da FUNDACAO porque a parede e UMA POR AMBIENTE:
+                         # www.gov.br 000 e www.casasbahia.com.br 000, as duas com
+                         # `connect_rejected, HTTP 403` nomeado pelo proxy, contra
+                         # rodametria.com.br 200 e shopee.com.br 200 na MESMA linha de comando —
+                         # TRIGESIMO QUARTO veredito igual. Nenhum host novo sondado: pela 34.2
+                         # esta passada nao procura trabalho, e o gatilho 2(c) da 20.16 pede
+                         # host de que a ilha PRECISE.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # rede: aberta em 2026-12-24   # 20.2, RECONFERIDA as 19h1xZ DESTA PASSADA e NAO herdada deste
                          # campo: rodametria.com.br/ em 200 nas TRES leituras com quebra de
                          # cache, logo nada a repetir pela secao 4. SONDA DA PAREDE (20.16),
                          # no egresso da nuvem da FUNDACAO porque a parede e UMA POR AMBIENTE:
@@ -1619,6 +1680,80 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  TRAVADA POR GESTO HUMANO, SERIE TRES (34.1), E DESTA VEZ O GATILHO DA 34.2 ESTA
+  CUMPRIDO: "da terceira em diante" a execucao NAO PROCURA TRABALHO DENTRO DA
+  ILHA. Esta passada (25/12 10h16Z) fez os cinco passos da 34.2 e NADA ALEM.
+  ZERO BYTE DE TELA, ZERO URL NOVA, ZERO DESEMBARQUE pela terceira vez seguida.
+
+  A SERIE, CONTADA NO REGISTRO.md DO MAIS NOVO PARA O MAIS VELHO: 24/12 16h16Z
+  (um), 24/12 19h16Z (dois), esta (tres). A leitura para em 24/12 13h16Z, que
+  entregou tela. A SEGUNDA METADE DA REGUA — "sem gesto novo no meio" — FECHA POR
+  SILENCIO: zero commit de terceiro no main entre 7fa480b e 1aff638 (~14h45m) e o
+  MAOS-LOG.md parado em 24/12 17:15Z. Hoje e 25 de dezembro: isso explica o
+  silencio e nao muda uma idade sequer.
+
+  O QUE A PASSADA ENTREGOU, E E UM NUMERO SO — A PROPORCAO DA 31.1 ESTA EM 2 EM
+  10, CONTRA O PISO DE 7 EM 10. Contada nas dez entradas mais novas do
+  REGISTRO.md, esta incluida: entregaram tela 24/12 10h16Z (o <title> da pagina
+  do dinheiro e o cartao de preco) e 24/12 13h16Z (a faixa da loja na prestacao
+  de contas e no FAQPage). As outras OITO nao entregaram, e AS OITO dizem TRAVA
+  POR GESTO HUMANO na propria entrada. PELA 34.3 A CAUSA VAI AO LADO DA CONTA, e
+  com ela a leitura e sobre a FABRICA e nao sobre a Fundacao: "o que tem de mudar
+  e o gesto ou o foco, nunca a escolha de trabalho de quem executa". Sem essa
+  causa ao lado, a 31.6 abriria item ALTA contra quem nao podia fazer nada — e e
+  por isso que o numero entrou hoje na lista ALTA unica da 34.5.
+
+  A ILHA ESTA SA, MEDIDO AGORA E NAO HERDADO DESTE CABECALHO: raiz 200 em 3 de 3
+  com quebra de cache; /status 200 com revisao 247 = manifest 247, versao_sync
+  1.1.5, `ultimo` de 2026-12-25 10:17:13 (cron na propria visita, 20.6); 12 <loc>
+  no sitemap servido, contadas com `grep -o`, e as 12 de 12 em 200 uma a uma;
+  as tres portas da 29.2 em 200 com o content-type certo e caminho virgem em 404;
+  conferir-no-ar.py APROVADO, 1.231 afirmacoes, 0 falha. Contador da porta em
+  17 / 65 / 0 / 12, os quatro identicos aos das quatro passadas anteriores, de pe
+  ha ~50h39m (29.5(b): um ponto de serie irregular, nunca tendencia).
+
+  SONDA DE PAREDE (20.16), uma linha por classe com controle verde na mesma linha
+  de comando: www.gov.br 000 e www.casasbahia.com.br 000, as duas com
+  `connect_rejected, HTTP 403` nomeado pelo proxy (fora da lista de permitidos,
+  NAO recusado pelo host), contra rodametria.com.br 200 e shopee.com.br 200 —
+  TRIGESIMO QUARTO veredito igual, no egresso da nuvem do Claude Code. NENHUM
+  HOST NOVO foi sondado: a regra 1 proibe reler a mesma recusa e o gatilho 2(c)
+  pede host de que a ilha PRECISE — e pela 34.2 esta passada nao procura trabalho.
+
+  A FILA FOI RELIDA NO DADO (34.2 item 2) E ESTA VAZIA, campo por campo em
+  dados/consultas-de-produto.json: das 11 consultas, 3 com publicar_declarado
+  true e as tres entre as 12 <loc> servidas; 2 com slug null pela 30.4 (bike
+  eletrica e sinonimo de bicicleta eletrica, motos eletricas para adultos da moto
+  eletrica, e as duas viram sinonimo no corpo da irma); 3 com SERP `tomada` e
+  fecha_a_consulta true; 2 com SERP `nao-medida`, que a 30.8 proibe virar pagina;
+  1 — a scooter eletrica, 301 mil buscas/mes — com nao_antes_de 2026-12-29.
+  3+2+3+2+1 = 11, ZERO ELEGIVEL.
+
+  O QUE ESTA PASSADA DELIBERADAMENTE NAO FEZ, e e a metade que a 34.2 nomeia:
+  nenhuma regua, portao, mutacao, bancada nem secao de contrato nasceu. Nao abri
+  bloco, nao ampliei portao, nao sondei host novo, nao escrevi metodo. A unica
+  falha de bancada desta ilha segue sendo a do despacho NORMAL aberto (a leitora
+  de citacao do teste-afirmacao-de-tela.py), que a 31.4 nao deixa travar
+  desembarque e a 31.3 nao deixa consertar enquanto houver item de conteudo — nao
+  a toquei. E NENHUMA OUTRA ILHA FOI PEGADA (34.4): a excecao da 1.2 foi
+  reconferida na robometria (14 de 14 URLs em 200, medidas uma a uma) e nao
+  dispara; sair do foco e decisao escrita do Raphael e esta na lista como
+  pergunta, nunca como ato.
+
+  PROXIMO PASSO DESBLOQUEADO — DENTRO DA ILHA NAO HA UM. A primeira data que abre
+  trabalho e 29/12 (remedicao da scooter eletrica, pre-registrada pela 30.9), e a
+  primeira que pode abrir fila nova e a LEITURA SEMANAL DE 30/12, que fecha a
+  segunda oracao do item 1 do despacho de 23/12. Fora da ilha nada mudou desde
+  ontem: a tela de Dominios permitidos fecha TRES linhas numa visita (*.gov.br de
+  58 dias e as duas irmas de 102), a rotina Pauta das ilhas de 105 dias e a UNICA
+  que destrava construcao sem depender de egresso, e o item 2 daquele despacho so
+  existe pelo gesto de extra/casasbahia/magazineluiza — medido em 24/12 como o
+  unico caminho que existe, por tres portas. QUEM RESERVAR ESTA ILHA NA PROXIMA
+  PASSADA CONTA A SERIE DA 34.1 PRIMEIRO: se ela for QUATRO, a 34.2 vale igual, e
+  o REGISTRO.md de hoje ja diz o que NAO se faz.
+
+  O TEXTO ANTERIOR SEGUE ABAIXO PELA 28.4:
+
   TRAVADA POR GESTO HUMANO, SERIE DOIS (34.1). ZERO BYTE DE TELA E ZERO URL NOVA
   PELA SEGUNDA VEZ SEGUIDA, E A PASSADA PROCUROU TRABALHO ANTES DE FECHAR, PORQUE
   O GATILHO DA 34.2 E "DA TERCEIRA EM DIANTE".
