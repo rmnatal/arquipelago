@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 248,
+  "revisao": 249,
   "atualizado_em": "2026-12-25",
   "estado": "viva",
   "desembarque": {
@@ -214,8 +214,8 @@
       "arquivo": "dados/esquema-banco.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "c850f4e37e58842b54a2501c4d7555d4503a6bc03f4d78589da28e9da3795c75",
-      "mudou_em": "2026-12-24",
+      "sha256": "8251b006fac51c8dd21048d3e98aaef3d56329627141a1f1ba4e43d87a5d6b10",
+      "mudou_em": "2026-12-25",
       "descricao": "O contrato do banco, versao 2."
     },
     {
@@ -250,7 +250,7 @@
       "arquivo": "dados/anuncios-por-consulta.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "ede36803381c5d12841715d8424116abe7187a3384fc745ebc65c66d5f6b39d8",
+      "sha256": "cd3c1dcb30a19f8011b307d0ea20164b1844ad76111dd02cb5bc344076cd716f",
       "mudou_em": "2026-12-25",
       "descricao": "Os anuncios lidos na Shopee, com o veredito da regua de relevancia por anuncio, a escada medida e as fotos com largura e altura lidas no cabecalho do arquivo na CDN."
     },

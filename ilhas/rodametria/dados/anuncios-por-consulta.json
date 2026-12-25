@@ -89,7 +89,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"ZeroOne!\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58215248310,
@@ -132,7 +134,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"FLBAZAR\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 42628605214,
@@ -161,7 +165,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MRVC ALINE ECOMERCE\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 24146653216,
@@ -192,7 +198,9 @@
      "exigencias_atendidas": [
       "bicicleta"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"'MegaOferta'\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 25896948111,
@@ -225,7 +233,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"hr9527.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23099370902,
@@ -252,7 +262,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"NGstore.imports\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 53050259153,
@@ -285,7 +297,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Tudo Bem\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 50919903184,
@@ -316,7 +330,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"fuconbo7.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 24893502433,
@@ -349,7 +365,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Wanhe Outdoor Center\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 20998008328,
@@ -392,7 +410,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Boa sorte vem\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 21599581551,
@@ -437,7 +457,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"3B LOJA\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 43678072329,
@@ -468,7 +490,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"VeeMarket\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 28691724801,
@@ -501,7 +525,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"hr9527.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 22295188137,
@@ -544,7 +570,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"3G MAX\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58215248915,
@@ -589,7 +617,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"3FMAXLTDA\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 53721591490,
@@ -620,7 +650,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"beautymakeup2.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 42182676538,
@@ -651,7 +683,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"GearRide BR | Auto & Moto\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23994646904,
@@ -678,7 +712,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Ofertas-Mil\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58200647160,
@@ -721,7 +757,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Pepe_Shop\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 22694816995,
@@ -764,7 +802,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Pepe_Shop\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 55219893898,
@@ -809,7 +849,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 57419888772,
@@ -854,7 +896,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 55020059171,
@@ -899,7 +943,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 52669970296,
@@ -944,7 +990,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 48969931715,
@@ -986,7 +1034,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 45421787519,
@@ -1019,7 +1069,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"scarlett.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23499653218,
@@ -1059,7 +1111,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Patins Elétricos-TAL\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58266329767,
@@ -1104,7 +1158,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58216411986,
@@ -1146,7 +1202,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22494349028,
@@ -1175,7 +1233,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58211110521,
@@ -1215,7 +1275,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-Scooter\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 23798147938,
@@ -1257,7 +1319,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"a vida é um sonho\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 20798008319,
@@ -1297,7 +1361,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"suavemente\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23893181015,
@@ -1340,7 +1406,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"BBB Lojas boutique\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23098804154,
@@ -1385,7 +1453,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58266718686,
@@ -1430,7 +1500,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58266329942,
@@ -1472,7 +1544,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22599879534,
@@ -1514,7 +1588,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58267792742,
@@ -1559,7 +1635,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 52117662089,
@@ -1592,7 +1670,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"springevenfree11.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 22098963858,
@@ -1621,7 +1701,9 @@
      "exigencias_atendidas": [
       "bicicleta"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MakedaLoja\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23594228589,
@@ -1650,7 +1732,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22698734603,
@@ -1679,7 +1763,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 23698725225,
@@ -1708,7 +1794,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 23494228535,
@@ -1737,7 +1825,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 54221608217,
@@ -1768,7 +1858,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"jkiuatm.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 53221636591,
@@ -1799,7 +1891,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Dhiinto Casa e Decoração Loja\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58259484979,
@@ -1842,7 +1936,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Magazine Cience Utensílios\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 53319910611,
@@ -1884,7 +1980,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 46101462993,
@@ -1911,7 +2009,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "bicicleta",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"beautybuy1.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23099877235,
@@ -1954,7 +2054,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"PandaImport Store\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58272583220,
@@ -1997,7 +2099,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"PandaImport Store\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58222557876,
@@ -2040,7 +2144,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"PandaImport Store\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58222468592,
@@ -2083,7 +2189,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"PandaImport Store\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58272494438,
@@ -2123,7 +2231,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"PandaImport Store\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58217716573,
@@ -2166,7 +2276,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"9Cavalo\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58220407859,
@@ -2209,7 +2321,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Tecido São Paulo\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 43380154140,
@@ -2240,7 +2354,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"TIDYHOME\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58272235351,
@@ -2283,7 +2399,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Tecido São Paulo\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58220105208,
@@ -2326,7 +2444,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Sol Norte Comércio Atacadista LTDA\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     }
    ],
    "piso_da_busca": {
@@ -2461,7 +2581,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"hr9527.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 50919903184,
@@ -2492,7 +2614,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"fuconbo7.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 24146653216,
@@ -2523,7 +2647,9 @@
      "exigencias_atendidas": [
       "moto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"'MegaOferta'\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58272423034,
@@ -2556,7 +2682,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"RCCONVENIÊNCIAS\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 24893502433,
@@ -2585,7 +2713,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Wanhe Outdoor Center\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 28691724801,
@@ -2614,7 +2744,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"hr9527.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23994646904,
@@ -2645,7 +2777,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Ofertas-Mil\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 42617388752,
@@ -2674,7 +2808,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"yanxia.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58271745327,
@@ -2705,7 +2841,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"vipcasa\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58270189618,
@@ -2748,7 +2886,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"AUMOX\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23598774355,
@@ -2791,7 +2931,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4), com a API de ficha /api/v4/pdp/get_pc confirmando o veredito"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4), com a API de ficha /api/v4/pdp/get_pc confirmando o veredito",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"GTRBSHOP\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58260293387,
@@ -2824,7 +2966,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"FLY COMMERCE\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58266990314,
@@ -2857,7 +3001,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"FLY COMMERCE\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 54753048327,
@@ -2884,7 +3030,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"beautyartisan01.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 21656356947,
@@ -2917,7 +3065,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"CROSS COMPANY\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 56468917039,
@@ -2948,7 +3098,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"CasaDoComprador.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 48118935899,
@@ -2979,7 +3131,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"BomGostoShop.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 44718927286,
@@ -3010,7 +3164,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"OfertaTopStore.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 44718927380,
@@ -3041,7 +3197,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"GlobalTrendStore5656.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58213390444,
@@ -3072,7 +3230,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Lolek Select & Utilidades Inteligen\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 57419195676,
@@ -3103,7 +3263,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Galera Da Bike.\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 45555576367,
@@ -3134,7 +3296,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"BichoZZen\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 27497070377,
@@ -3165,7 +3329,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"FlyMesitbghy.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58265520200,
@@ -3196,7 +3362,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MALFOY PREMIUM\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 2965744264,
@@ -3227,7 +3395,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Vendas Mundial Ltda\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 45719800829,
@@ -3258,7 +3428,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Batista E-commerce\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 56219778369,
@@ -3289,7 +3461,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Batista E-commerce\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58267812955,
@@ -3320,7 +3494,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MULTISHOPELETRONICOSBR\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23594147283,
@@ -3351,7 +3527,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"WEP ELETRÔNICOS BRASIL\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 43235421278,
@@ -3382,7 +3560,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Batista E-commerce\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58213967216,
@@ -3413,7 +3593,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Distribuidora Big Variedades\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 55369775906,
@@ -3444,7 +3626,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"chiyadaqijiandian221\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 53567826581,
@@ -3477,7 +3661,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Motoca's Club\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 51171735571,
@@ -3508,7 +3694,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Baituanzi2005.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58214167304,
@@ -3539,7 +3727,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Deus é amor02\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58252065363,
@@ -3570,7 +3760,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"SAPeças\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23994171896,
@@ -3601,7 +3793,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MARCIO RAMOS\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23095185288,
@@ -3632,7 +3826,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"ALL CENTER ELETRO\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 20698315446,
@@ -3672,7 +3868,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"ALL CENTER ELETRO\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58200410356,
@@ -3703,7 +3901,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MARCIO RAMOS\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58264546439,
@@ -3734,7 +3934,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"mariasantos1234\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58265346253,
@@ -3765,7 +3967,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Compra Certa\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58256053255,
@@ -3792,7 +3996,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"IRAN 🛵\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58210840481,
@@ -3823,7 +4029,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"IRAN 🛵\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 22999461872,
@@ -3854,7 +4062,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"IRAN 🛵\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 52719190389,
@@ -3885,7 +4095,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"XiaoyaTrad907\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 48265396307,
@@ -3916,7 +4128,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"PerryONE1\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58271007400,
@@ -3949,7 +4163,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Luckin LOJA\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58260435303,
@@ -3980,7 +4196,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"NL confecção\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58210409216,
@@ -4011,7 +4229,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"cleiderc218\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 47664382435,
@@ -4042,7 +4262,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"JoySand21314.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23999667197,
@@ -4073,7 +4295,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"YDSHOP BRASIL\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23698569527,
@@ -4104,7 +4328,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Brenda moto peças\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58221369785,
@@ -4135,7 +4361,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Leigas pés\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23898779133,
@@ -4166,7 +4394,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"JM_CE2025\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58260435307,
@@ -4197,7 +4427,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"NL confecção\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58272031165,
@@ -4228,7 +4460,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Lux On\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 46871178319,
@@ -4255,7 +4489,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"lianlianqfshop545\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 42978914625,
@@ -4282,7 +4518,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "moto",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"whitebright1.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23995358363,
@@ -4313,7 +4551,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Achei Isso\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     }
    ],
    "piso_da_busca": {
@@ -4440,7 +4680,9 @@
      "exigencias_atendidas": [
       "patinete"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Armarinhos Kanstar\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58271461235,
@@ -4480,7 +4722,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"diane achadinhos\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 42628605214,
@@ -4522,7 +4766,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MRVC ALINE ECOMERCE\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23099370902,
@@ -4549,7 +4795,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "patinete",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"NGstore.imports\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58258339520,
@@ -4589,7 +4837,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"WS Varejo e Atacado Geral\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58208141735,
@@ -4631,7 +4881,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Koala Parts SC\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [1] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 22594327635,
@@ -4662,7 +4914,9 @@
      "exigencias_atendidas": [
       "patinete"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Atacarejo Kids\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [1] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 47105435520,
@@ -4704,7 +4958,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Lojao do N\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23099651031,
@@ -4744,7 +5000,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Aurnox\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23999860661,
@@ -4784,7 +5042,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Show Das Araras\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23994917531,
@@ -4826,7 +5086,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"BJ Magazine SC\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [1] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58266373606,
@@ -4857,7 +5119,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"OESTSHOPWEB\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23994646904,
@@ -4884,7 +5148,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "patinete",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Ofertas-Mil\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 22899206289,
@@ -4924,7 +5190,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Bonnet Store\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58200703851,
@@ -4964,7 +5232,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MestraForge！\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58221510095,
@@ -5004,7 +5274,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"KimiLife Academia Oficial\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58212379491,
@@ -5047,6 +5319,8 @@
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
      "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia.",
      "repetido_por": {
       "causa": "mesma_oferta_repetida_pela_loja",
       "mesmo_que": 58211802158,
@@ -5094,7 +5368,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58261182041,
@@ -5134,7 +5410,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-Scooter\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22698776602,
@@ -5174,7 +5452,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"GIVE ME FIVE\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 19198323476,
@@ -5214,7 +5494,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Vida Criattiva\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58254682986,
@@ -5254,7 +5536,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"dewen tools\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 22795012305,
@@ -5296,7 +5580,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58262154006,
@@ -5338,7 +5624,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58211802158,
@@ -5380,7 +5668,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 55767506305,
@@ -5422,7 +5712,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-MAF\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22494420073,
@@ -5467,7 +5759,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 20299836765,
@@ -5512,7 +5806,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 23594228589,
@@ -5557,7 +5853,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-09",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)"
+     "vida_lida_por": "Chrome do Raphael (Claude in Chrome), abrindo a url_produto crua e NUNCA o link de afiliado (25.4)",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58261104256,
@@ -5597,7 +5895,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-Scooter\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22698734603,
@@ -5639,7 +5939,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58211187846,
@@ -5679,7 +5981,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE-Scooter\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 58216497181,
@@ -5719,7 +6023,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Patins Elétricos-TAL\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58212391371,
@@ -5759,7 +6065,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Patins Elétricos-TAL\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23698725225,
@@ -5801,7 +6109,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 23494228535,
@@ -5843,7 +6153,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22494353033,
@@ -5885,7 +6197,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 19399840461,
@@ -5927,7 +6241,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 1,
+     "degrau_de_compra_como_foi_medido": "degrau 1 da 25.1: o nome da loja \"HONEYWHALE BRASIL\" carrega a marca \"Honeywhale\", que e marca de registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem caixa, contra as 9 marcas do banco; `tipo_de_loja` [1] NAO foi decisor (25.10: ele e o programa de vendedor da plataforma, nao a relacao com o fabricante), e viaja neste mesmo registro como procedencia."
     },
     {
      "item_id": 22899653433,
@@ -5967,7 +6283,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"The DeWEN Tools\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58265761499,
@@ -6010,7 +6328,9 @@
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
-     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id"
+     "vida_lida_por": "Chrome do Raphael, ficha renderizada da url_produto crua, nunca o link de afiliado, leitura aceita so depois de o innerText estabilizar E a meta og:url casar com o item_id",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MKT FITNESS\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58216285188,
@@ -6050,7 +6370,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MKT FITNESS\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58265757275,
@@ -6090,7 +6412,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"MKT FITNESS\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58257927479,
@@ -6130,7 +6454,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"silvanicaçula\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58267750444,
@@ -6172,7 +6498,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "sem_watt",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"lar prático loja\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 40936622948,
@@ -6203,7 +6531,9 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "sem_watt"
+     "rotulo_de_potencia": "sem_watt",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"COLMAN.br\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58267466986,
@@ -6243,7 +6573,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"TEC LTDA\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58262228137,
@@ -6283,7 +6615,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"DEWEN BAY SHOP\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 29492332981,
@@ -6325,7 +6659,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Art Skin\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58201442966,
@@ -6367,7 +6703,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Auto Equip Sc 2\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [1] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 56655829994,
@@ -6409,7 +6747,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"caiogava918\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [2] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58220169663,
@@ -6449,7 +6789,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Import_House\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23099349142,
@@ -6489,7 +6831,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"DEWEN LOJA\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 23194850355,
@@ -6529,7 +6873,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"vvsdropatacado\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58205794007,
@@ -6556,7 +6902,9 @@
      "recusado_por": "fora_da_familia",
      "exigencia_que_faltou": "patinete",
      "exigencias_atendidas": [],
-     "rotulo_de_potencia": "watt_sem_rotulo"
+     "rotulo_de_potencia": "watt_sem_rotulo",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"NGstore.imports\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58206224731,
@@ -6596,7 +6944,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"JP IMPORTS 2025\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58209150687,
@@ -6636,7 +6986,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Loja Eslite\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58270205834,
@@ -6676,7 +7028,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"vipcasa\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 40378925266,
@@ -6716,7 +7070,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Kimports Comércio\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     },
     {
      "item_id": 58220182836,
@@ -6756,7 +7112,9 @@
       "adulto"
      ],
      "rotulo_de_potencia": "watt_sem_rotulo",
-     "url_afiliado_gerada_em": "2026-12-24"
+     "url_afiliado_gerada_em": "2026-12-24",
+     "degrau_de_compra": 3,
+     "degrau_de_compra_como_foi_medido": "degrau 3 da 25.1 (\"anuncio de vendedor comum na Shopee, ultimo recurso\"): o nome da loja \"Pepe_Shop\" nao carrega nenhuma das 9 marcas de registro do banco desta ilha (dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os dois e de quem e a loja. `tipo_de_loja` [] NAO foi decisor (25.10) e viaja neste mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, que e o que a 25.1 exige justamente deste degrau."
     }
    ],
    "anuncios_aposentados": [

@@ -129,6 +129,24 @@ def _modulo(nome, caminho):
 
 
 rel = _modulo('relevancia', os.path.join(FERRAMENTAS, 'teste-relevancia-do-anuncio.py'))
+# A REGRA DO DEGRAU DA ESCADA DE DURABILIDADE DA 25.1, que mora em `regras/`
+# desde 25/12/2026 justamente porque este arquivo e a vitrine precisam dela
+# (20.7). Ver `regras/escada_de_compra.py` e `regras/LEIA.md`.
+esc = _modulo('escada_de_compra', os.path.join(RAIZ, 'regras', 'escada_de_compra.py'))
+
+_MARCAS = []
+
+
+def marcas():
+    """As marcas do banco desta ilha, lidas UMA vez por execucao.
+
+    Elas sao a regua do degrau 1 da 25.1 pela 25.10 e saem de
+    `dados/veiculos.json` — nunca de lista escrita aqui, porque lista na regua
+    envelhece calada no dia em que o banco de registros cresce.
+    """
+    if not _MARCAS:
+        _MARCAS.append(esc.marcas_do_registro())
+    return _MARCAS[0]
 
 # A DIMENSAO DA FOTO E LIDA DE UM LUGAR SO, e o lugar e `coletar-oferta.py`.
 # A secao 8 do contrato separa as duas metades com todas as letras: DECISAO se
@@ -868,6 +886,9 @@ def julgar_oferta(oferta, familia, chave, degrau):
     # `conferir()`), e a trava nova de 16/11 entraria em uma delas e deixaria o
     # portao conferindo com a regua velha, ou seja aprovando (20.7).
     serve, por, faltou, atendidas = rel.julgar_declaracao(titulo, familia)
+    degrau_de_compra, degrau_de_compra_como_foi_medido = esc.degrau_de_compra(
+        {'loja': oferta.get('loja'), 'tipo_de_loja': oferta.get('tipo_de_loja')},
+        marcas())
 
     return {
         'item_id': oferta.get('item_id'),
@@ -890,7 +911,18 @@ def julgar_oferta(oferta, familia, chave, degrau):
         'fonte': 'anuncio-shopee',
         'coletado_em': HOJE,
         'chave_que_achou': chave,
+        # AS DUAS ESCADAS, COM UM NOME CADA — item 2 do despacho da ronda de
+        # 25/12/2026. `degrau_da_escada` e o degrau da escada de PALAVRA-CHAVE da
+        # 25.6: qual chave de busca achou este anuncio. Ele sempre foi isso, e
+        # continua. O que faltava era o OUTRO degrau, o da escada de
+        # DURABILIDADE da 25.1, que o `esquema-banco.json` desta ilha descrevia
+        # no campo errado: medido em 25/12, os 179 registros diziam `1` e 59 dos
+        # 90 que servem eram loja de revendedor. Agora sao dois campos, e o da
+        # 25.1 vem com a frase de COMO foi medido ao lado, que e a exigencia da
+        # 25.10 e o que faltava em 179 de 179.
         'degrau_da_escada': degrau,
+        'degrau_de_compra': degrau_de_compra,
+        'degrau_de_compra_como_foi_medido': degrau_de_compra_como_foi_medido,
         'serve': serve,
         'recusado_por': por,
         'exigencia_que_faltou': faltou,
@@ -1208,6 +1240,21 @@ def conferir():
             afirmacoes += 1
             if rel.rotulo_de_potencia(a['titulo']) != a['rotulo_de_potencia']:
                 falhas.append('%s / %s: rotulo de potencia gravado discorda do calculado'
+                              % (bloco['id'], a['item_id']))
+            # O DEGRAU DA 25.1 E COBRADO NO CAMPO E NA FRASE — as duas metades,
+            # porque degrau sem a frase de como foi medido e justamente o que a
+            # 25.10 chama de "degrau que ninguem consegue reauditar", e era o
+            # estado de 179 de 179 registros ate 25/12/2026.
+            afirmacoes += 2
+            dg, como = esc.degrau_de_compra(a, marcas())
+            if a.get('degrau_de_compra') != dg:
+                falhas.append('%s / %s: degrau de compra gravado (%r) discorda do '
+                              'calculado (%r) pela loja %r'
+                              % (bloco['id'], a['item_id'], a.get('degrau_de_compra'),
+                                 dg, a.get('loja')))
+            if a.get('degrau_de_compra_como_foi_medido') != como:
+                falhas.append('%s / %s: a frase de como o degrau de compra foi medido '
+                              'nao bate com a regua (ou nao existe)'
                               % (bloco['id'], a['item_id']))
 
         # A CHAVE GRAVADA TEM DE SER UMA DAS DECLARADAS, e todo anuncio tem de

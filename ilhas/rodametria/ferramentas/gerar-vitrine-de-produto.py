@@ -1045,6 +1045,12 @@ def rel_quarentena(bloco):
 # entao a seta aponta para la e nao ha ciclo.
 alt_da_foto = _VOZ.alt_da_foto
 
+# A REGRA DO DEGRAU DA ESCADA DE COMPRA, que desde 25/12/2026 mora em `regras/`
+# porque o COLETOR tambem a usa. Ver `regras/LEIA.md` sobre por que regra nao
+# mora em `ferramentas/`.
+_ESCADA = _modulo('escada_de_compra',
+                  os.path.join(RAIZ, 'regras', 'escada_de_compra.py'))
+
 
 def imagem_do_cartao(anuncio, nome_na_tela, consulta):
     """A foto do cartao, com o `alt` escrito pela ilha (ver `alt_da_foto`).
@@ -1082,51 +1088,15 @@ def imagem_do_cartao(anuncio, nome_na_tela, consulta):
     return nova
 
 
-def marcas_do_registro():
-    """As marcas que o banco desta ilha conhece, normalizadas. Nunca uma lista
-    escrita aqui: lista na regua envelhece calada quando o banco cresce."""
-    with open(VEICULOS, encoding='utf-8') as f:
-        registros = json.load(f).get('registros') or []
-    marcas = {}
-    for r in registros:
-        bruta = (r.get('marca') or '').strip()
-        if bruta:
-            marcas[_sem_acento(bruta)] = bruta
-    return marcas
-
-
-def degrau_de_compra(a, marcas):
-    """(degrau, como_foi_medido) para um anuncio da Shopee com ficha de produto.
-
-    Devolve 1 so quando o nome da loja carrega uma marca do registro; nos outros
-    casos devolve 3, que e o que a 25.1 reserva para "anuncio de vendedor comum
-    na Shopee". O degrau 4 (link de busca) nao nasce aqui: ele e decidido na
-    TELA, pela casca, no dia em que a ficha morre — e e por isso que todo item
-    leva `url_busca` (25.2).
-    """
-    loja = (a.get('loja') or '').strip()
-    nome = _sem_acento(loja)
-    achada = next((bruta for chave, bruta in sorted(marcas.items())
-                   if chave and chave in nome), None)
-    tipo = a.get('tipo_de_loja')
-    if achada:
-        return 1, (
-            'degrau 1 da 25.1: o nome da loja "%s" carrega a marca "%s", que e marca de '
-            'registro do banco desta ilha (dados/veiculos.json), e a 25.10 define essa '
-            'presenca como a regua do degrau 1. Medido no nome da loja, sem acento e sem '
-            'caixa, contra as %d marcas do banco; `tipo_de_loja` %s NAO foi decisor '
-            '(25.10: ele e o programa de vendedor da plataforma, nao a relacao com o '
-            'fabricante), e viaja neste mesmo registro como procedencia.'
-            % (loja, achada, len(marcas), tipo))
-    return 3, (
-        'degrau 3 da 25.1 ("anuncio de vendedor comum na Shopee, ultimo recurso"): o nome '
-        'da loja "%s" nao carrega nenhuma das %d marcas de registro do banco desta ilha '
-        '(dados/veiculos.json), que e a regua do degrau 1 pela 25.10. O link e ficha de '
-        'produto encurtada, e ficha e o que o degrau 1 e o 3 tem em comum — o que separa os '
-        'dois e de quem e a loja. `tipo_de_loja` %s NAO foi decisor (25.10) e viaja neste '
-        'mesmo registro como procedencia. O piso da 25.2 esta neste item em `url_busca`, '
-        'que e o que a 25.1 exige justamente deste degrau.'
-        % (loja, len(marcas), tipo))
+# A REGRA MUDOU DE ENDERECO EM 25/12/2026, E NAO DE CONTEUDO: ela esta inteira
+# em `regras/escada_de_compra.py`, com o cabecalho que conta o defeito de
+# 16/11/2026 que a pagou. O motivo da mudanca e o item 2 do despacho da ronda de
+# 25/12: o degrau da 25.1 passa a ser gravado tambem no BANCO DE COLETA, e
+# copiar a funcao para o coletor seria a segunda declaracao do mesmo fato (20.7).
+# Os nomes publicos daqui continuam os mesmos, entao nada mais neste arquivo
+# mudou.
+marcas_do_registro = _ESCADA.marcas_do_registro
+degrau_de_compra = _ESCADA.degrau_de_compra
 
 
 def montar(bloco, editorial_da_pagina):

@@ -94,6 +94,7 @@ def _modulo(nome, caminho):
 
 
 rel = _modulo('relevancia', os.path.join(FERRAMENTAS, 'teste-relevancia-do-anuncio.py'))
+esc = _modulo('escada_de_compra', os.path.join(RAIZ, 'regras', 'escada_de_compra.py'))
 col = _modulo('coletor_por_consulta', os.path.join(FERRAMENTAS, 'coletar-por-consulta.py'))
 
 
@@ -171,6 +172,41 @@ def comparar_rotulo(banco):
     return linhas, divergencias
 
 
+def _coletor_entra(a):
+    """Quem entra na pagina sai do COLETOR, que e o dono do arquivo (20.7)."""
+    return col.entra_na_pagina(a)
+
+
+def comparar_degrau(banco):
+    """O degrau da escada de DURABILIDADE da 25.1, gravado contra a regua de hoje.
+
+    Item 2 do despacho da ronda de 25/12/2026: ate aquele dia o banco nao tinha
+    este campo, e o `degrau_da_escada` (que e o da escada de PALAVRA-CHAVE da
+    25.6) era lido como se fosse ele — 179 de 179 dizendo `1`, com 59 dos 90 que
+    servem em loja de revendedor. A regua mora em `regras/escada_de_compra.py`,
+    que o COLETOR tambem importa (20.7).
+    """
+    marcas = esc.marcas_do_registro()
+    linhas, divergencias = [], []
+    for bloco in banco['consultas']:
+        for a in bloco['anuncios']:
+            dg, como = esc.degrau_de_compra(a, marcas)
+            reg = {
+                'consulta': bloco['id'],
+                'item_id': a['item_id'],
+                'loja': a.get('loja'),
+                'gravado': a.get('degrau_de_compra'),
+                'tinha_frase': bool(a.get('degrau_de_compra_como_foi_medido')),
+                'novo': dg,
+                'como': como,
+            }
+            linhas.append(reg)
+            if (reg['gravado'] != dg
+                    or a.get('degrau_de_compra_como_foi_medido') != como):
+                divergencias.append(reg)
+    return linhas, divergencias
+
+
 def laudo(gravar=False):
     banco = carregar()
     decl = familias()
@@ -237,8 +273,44 @@ def laudo(gravar=False):
     print('censo ANTES:  %s' % sorted(antes_r.items()))
     print('censo DEPOIS: %s' % sorted(depois_r.items()))
 
+    # A TERCEIRA METADE, e ela e de CAMPO QUE NAO EXISTIA: o degrau da 25.1.
+    linhas_d, diverg_d = comparar_degrau(banco)
+    print('\nO DEGRAU DA ESCADA DE DURABILIDADE DA 25.1 — campo gravado contra a regua')
+    print('de `regras/escada_de_compra.py`, sobre os %d anuncios:\n' % len(linhas_d))
+    sem_campo = [l for l in linhas_d if l['gravado'] is None]
+    sem_frase = [l for l in linhas_d if not l['tinha_frase']]
+    print('  sem o campo `degrau_de_compra`: %d' % len(sem_campo))
+    print('  sem a frase de como foi medido: %d' % len(sem_frase))
+    censo_d = {}
+    for l in linhas_d:
+        censo_d[l['novo']] = censo_d.get(l['novo'], 0) + 1
+    print('  censo do degrau pela regua de hoje, nos %d: %s'
+          % (len(linhas_d), sorted(censo_d.items())))
+    # AS DUAS POPULACOES, E ELAS NAO SAO A MESMA — a distincao esta medida e vai
+    # impressa porque o despacho fala em "os 90 que servem" e quem chega a
+    # PAGINA sao 89. A diferenca e de um registro: `serve: true` barrado por
+    # `repetido_por`, que a propria ronda de 25/12 nomeia noutro item. Imprimir
+    # so um dos dois numeros faria a conferencia do "pronto quando" parecer
+    # errada por um.
+    por_item = {}
+    for b in banco['consultas']:
+        for a in b['anuncios']:
+            por_item[(b['id'], a['item_id'])] = a
+    def _conta(filtro):
+        alvo = [l for l in linhas_d if filtro(por_item[(l['consulta'], l['item_id'])])]
+        um = [l for l in alvo if l['novo'] == 1]
+        return len(alvo), len(um), len(alvo) - len(um)
+    n_s, um_s, tres_s = _conta(lambda a: bool(a.get('serve')))
+    n_e, um_e, tres_e = _conta(_coletor_entra)
+    print('  entre os %d com `serve: true`:   degrau 1 em %d, degrau 3 em %d'
+          % (n_s, um_s, tres_s))
+    print('  entre os %d que ENTRAM na pagina: degrau 1 em %d, degrau 3 em %d'
+          % (n_e, um_e, tres_e))
+    print('%d de %d registros a escrever (campo, frase, ou os dois).'
+          % (len(diverg_d), len(linhas_d)))
+
     if not gravar:
-        if pendentes or diverg_r:
+        if pendentes or diverg_r or diverg_d:
             print('\nnada gravado (rode outra vez com --gravar).')
         return 0
 
@@ -254,6 +326,16 @@ def laudo(gravar=False):
     for bloco in banco['consultas']:
         mudou = False
         for a in bloco['anuncios']:
+            d = next((x for x in diverg_d
+                      if x['consulta'] == bloco['id'] and x['item_id'] == a['item_id']), None)
+            if d:
+                if a.get('degrau_de_compra') != d['novo']:
+                    print('  %s / %s: degrau_de_compra %r -> %r (loja %r)'
+                          % (bloco['id'], a['item_id'], a.get('degrau_de_compra'),
+                             d['novo'], d['loja']))
+                a['degrau_de_compra'] = d['novo']
+                a['degrau_de_compra_como_foi_medido'] = d['como']
+                mudou = True
             r = next((x for x in diverg_r
                       if x['consulta'] == bloco['id'] and x['item_id'] == a['item_id']), None)
             if r:
