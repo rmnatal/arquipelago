@@ -225,8 +225,24 @@ def o_que_o_anuncio_declara(a):
         return 'declara o watt de pico — o nominal, que é o que vale para a regra, não aparece'
     if rotulo == 'nominal':
         return 'declara a potência nominal'
+    # 25/12/2026 — A FRASE QUE O DEFEITO MEDIDO NO AR PEDIU. Ela nao diz que o
+    # segundo watt E o nominal: o titulo nao diz isso, e esta coluna e sobre o
+    # que o ANUNCIO declara. O que ela deixa de dizer e a afirmacao falsa que
+    # estava no ar — que o nominal "nao aparece" — num cartao cujo titulo, duas
+    # linhas acima, imprime os dois numeros.
+    if rotulo == 'pico_e_outro_watt':
+        return ('declara mais de um watt — um deles como pico — e não diz qual '
+                'dos outros é o nominal')
+    if rotulo == 'os_dois':
+        return 'declara os dois watts, nominal e de pico'
 
-    return 'declara os dois watts, nominal e de pico'
+    # ROTULO QUE ESTA FUNCAO NAO CONHECE NAO VIRA FRASE DE OUTRO (25/12/2026).
+    # Ate hoje o ultimo `return` era o de `os_dois` SEM `if`, entao um valor novo
+    # da regua herdava, calada, a frase mais forte do conjunto — a que afirma
+    # nominal E pico. E a familia do instrumento que responde sem ser sobre o que
+    # se perguntou (20.8), e ela teria servido esta frase no ar se o valor novo
+    # tivesse entrado sem esta linha.
+    raise ValueError('rotulo_de_potencia desconhecido: %r' % (rotulo,))
 
 
 # ---------------------------------------------------------------------------
@@ -1138,7 +1154,13 @@ def montar(bloco, editorial_da_pagina):
     for a in servem:
         rotulos[a['rotulo_de_potencia']] = rotulos.get(a['rotulo_de_potencia'], 0) + 1
     declaram_watt = sum(v for k, v in rotulos.items() if k != 'sem_watt')
-    dizem_qual = sum(v for k, v in rotulos.items() if k in ('nominal', 'pico', 'os_dois'))
+    # A LISTA VEM DA REGUA, NAO DAQUI (25/12/2026). Esta linha trazia a tupla
+    # `('nominal', 'pico', 'os_dois')` escrita a mao, e no minuto em que a regua
+    # ganhou `pico_e_outro_watt` ela gerou `dizem_qual 0` para a pagina da moto
+    # com o `resumo` do mesmo banco dizendo 1. Rotulo novo nao pode depender de
+    # alguem se lembrar de dois lugares.
+    dizem_qual = sum(v for k, v in rotulos.items()
+                     if k in rel.ROTULOS_QUE_DIZEM_QUAL_WATT)
     declaram_carga, carga_menor, carga_maior = rel.faixa_de_carga(servem)
     # O PIVO DA F1 E O DOBRAVEL, CONTADOS DO TITULO. Os dois entraram em
     # 04/11/2026, quando a camada declarada da pagina da bicicleta foi medida

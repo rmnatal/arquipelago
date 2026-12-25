@@ -326,13 +326,20 @@ def numero_proprio(pedido, anuncios):
 
 def contagem_de_rotulo(anuncios):
     """Quantos titulos declaram watt, e quantos dizem QUAL watt e."""
-    conta = {'sem_watt': 0, 'watt_sem_rotulo': 0, 'nominal': 0, 'pico': 0, 'os_dois': 0}
+    # `pico_e_outro_watt` ENTROU EM 25/12/2026 pelo item 3 do despacho da ronda
+    # daquele dia. Ele entra nas DUAS somas derivadas, e cada uma por um motivo
+    # proprio: declara watt (sao dois), e diz qual e um deles (o de pico). Com
+    # isso a frase do censo da pagina da moto nao se mexe — `dizem_qual_watt`
+    # continua 1 de 3 —, e e o CARTAO daquele anuncio que deixa de afirmar a
+    # ausencia do nominal. Chave que falta aqui vira `KeyError` na soma e nao
+    # numero errado em silencio: foi por isso que o dicionario nasceu com as
+    # chaves escritas e nao com `defaultdict`.
+    conta = {r: 0 for r in rel.ROTULOS_DE_POTENCIA}
     for a in anuncios:
         if entra_na_pagina(a):
             conta[a['rotulo_de_potencia']] = conta.get(a['rotulo_de_potencia'], 0) + 1
-    conta['declaram_watt'] = (conta['watt_sem_rotulo'] + conta['nominal']
-                              + conta['pico'] + conta['os_dois'])
-    conta['dizem_qual_watt'] = conta['nominal'] + conta['pico'] + conta['os_dois']
+    conta['declaram_watt'] = sum(v for k, v in conta.items() if k != 'sem_watt')
+    conta['dizem_qual_watt'] = sum(conta[k] for k in rel.ROTULOS_QUE_DIZEM_QUAL_WATT)
 
     return conta
 

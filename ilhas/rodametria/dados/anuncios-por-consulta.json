@@ -54,6 +54,7 @@
      "watt_sem_rotulo": 18,
      "nominal": 0,
      "pico": 0,
+     "pico_e_outro_watt": 0,
      "os_dois": 0,
      "declaram_watt": 18,
      "dizem_qual_watt": 0
@@ -2422,7 +2423,8 @@
      "sem_watt": 0,
      "watt_sem_rotulo": 2,
      "nominal": 0,
-     "pico": 1,
+     "pico": 0,
+     "pico_e_outro_watt": 1,
      "os_dois": 0,
      "declaram_watt": 3,
      "dizem_qual_watt": 1
@@ -2742,7 +2744,7 @@
       "eletric",
       "adulto"
      ],
-     "rotulo_de_potencia": "pico",
+     "rotulo_de_potencia": "pico_e_outro_watt",
      "url_afiliado_gerada_em": "2026-12-24",
      "vida_lida_em": "2026-12-11",
      "vida_veredito": "vivo",
@@ -4401,6 +4403,7 @@
      "watt_sem_rotulo": 48,
      "nominal": 0,
      "pico": 0,
+     "pico_e_outro_watt": 0,
      "os_dois": 0,
      "declaram_watt": 48,
      "dizem_qual_watt": 0

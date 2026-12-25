@@ -24,8 +24,24 @@ sem_declaracao_de_forma=True)`. No dia em que uma trava mudar de forma, esta
 ferramenta deixa de medir a diferenca em vez de medir a diferenca errada.
 
 O QUE ELA GRAVA: `serve`, `recusado_por`, `exigencia_que_faltou` e
-`exigencias_atendidas` de cada anuncio, e depois chama `recontar_resumo` do
-COLETOR — que e o dono do arquivo — para refazer o que serve HOJE. As contagens
+`exigencias_atendidas` de cada anuncio, **e desde 25/12/2026 tambem
+`rotulo_de_potencia`**, e depois chama `recontar_resumo` do
+COLETOR — que e o dono do arquivo — para refazer o que serve HOJE.
+
+POR QUE O ROTULO MORA AQUI E NAO NUMA FERRAMENTA PROPRIA (25/12/2026). Ele sai
+da MESMA regua (`teste-relevancia-do-anuncio.py`) e a 25.9 pede dele a MESMA
+conta: regua velha sobre banco velho contra regua nova sobre banco novo,
+registro por registro. Uma ferramenta nova teria de aceitar `--conferir` pela
+convencao da bancada, e esse `--conferir` ja existe inteiro no `--conferir` do
+COLETOR, que reprova quando `rel.rotulo_de_potencia(titulo)` discorda do campo
+gravado. Duas declaracoes do mesmo fato comecam iguais e so uma sobe (20.7),
+entao aqui entra so a metade que falta: a ESCRITA e a CONTA.
+
+E A REGUA VELHA DO ROTULO E O CAMPO GRAVADO, nao uma copia da funcao antiga —
+pelo mesmo motivo escrito acima para o `serve`. O `--conferir` do coletor
+garante que, antes de qualquer mudanca de regua, o campo gravado E o que a
+regua de entao dizia; logo o campo e a regua velha, com a data da ultima
+recoleta ao lado. As contagens
 de coleta (`ofertas_lidas`, `ofertas_recusadas`, `recusas_por_causa`) NAO sao
 tocadas: elas sao fato do dia em que a coleta aconteceu, como a 25.11 ja decidiu
 para a quarentena.
@@ -128,6 +144,33 @@ def comparar(banco, decl):
     return linhas, divergencias
 
 
+def comparar_rotulo(banco):
+    """Uma linha por anuncio com o rotulo GRAVADO e o que a regua de hoje diz.
+
+    O defeito que fez esta metade nascer esta medido no ar em 25/12/2026: o
+    cartao do VYRON em `/veiculos/moto-eletrica/` afirmava que o nominal "nao
+    aparece" e o titulo que a propria pagina imprime traz `4000W` ao lado de
+    `7500W Pico`. Mudar a regua sem reaplicar deixa o banco num terceiro estado
+    — e e o `--conferir` do coletor que o pega, depois de a pagina ja ter ido ao
+    ar com o campo velho.
+    """
+    linhas, divergencias = [], []
+    for bloco in banco['consultas']:
+        for a in bloco['anuncios']:
+            reg = {
+                'consulta': bloco['id'],
+                'item_id': a['item_id'],
+                'titulo': a['titulo'],
+                'gravado': a['rotulo_de_potencia'],
+                'novo': rel.rotulo_de_potencia(a['titulo']),
+                'watts': rel.watts_do_titulo(a['titulo']),
+            }
+            linhas.append(reg)
+            if reg['gravado'] != reg['novo']:
+                divergencias.append(reg)
+    return linhas, divergencias
+
+
 def laudo(gravar=False):
     banco = carregar()
     decl = familias()
@@ -175,18 +218,49 @@ def laudo(gravar=False):
     pendentes = [l for l in divergencias if l['gravado'] != l['novo']]
     print('anuncios gravados com a regua VELHA, a reaplicar: %d' % len(pendentes))
 
+    # A SEGUNDA METADE DA PROVA DA 25.9, do mesmo jeito e sobre o mesmo banco:
+    # o ROTULO DE POTENCIA gravado contra o que a regua de hoje diz.
+    linhas_r, diverg_r = comparar_rotulo(banco)
+    print('\nA PROVA DA 25.9 NO ROTULO DE POTENCIA — campo GRAVADO (que e a regua de')
+    print('ate ontem) contra a regua de HOJE, sobre os %d anuncios:\n' % len(linhas_r))
+    for l in diverg_r:
+        print('      %s / %s  %s' % (l['consulta'], l['item_id'], l['titulo'][:66]))
+        print('        gravado: %s   ->   hoje: %s' % (l['gravado'], l['novo']))
+        print('        watts do titulo: %s'
+              % ', '.join('%sW%s' % (w['w'], ' (perto de pico)' if w['perto_de_pico'] else '')
+                          for w in l['watts']))
+    print('%d de %d rotulos mudaram.' % (len(diverg_r), len(linhas_r)))
+    antes_r, depois_r = {}, {}
+    for l in linhas_r:
+        antes_r[l['gravado']] = antes_r.get(l['gravado'], 0) + 1
+        depois_r[l['novo']] = depois_r.get(l['novo'], 0) + 1
+    print('censo ANTES:  %s' % sorted(antes_r.items()))
+    print('censo DEPOIS: %s' % sorted(depois_r.items()))
+
     if not gravar:
-        if pendentes:
+        if pendentes or diverg_r:
             print('\nnada gravado (rode outra vez com --gravar).')
         return 0
 
-    if not pendentes:
-        print('\nnada a gravar: o banco ja esta na regua nova.')
-        return 0
+    # NAO HA SAIDA ANTECIPADA AQUI, e a ausencia dela e o conserto de 25/12/2026.
+    # A linha que havia — `if not pendentes and not diverg_r: return 0` — lia
+    # "nenhum anuncio mudou" como "nada a gravar", e com isso a reconta do resumo
+    # abaixo nunca rodava no segundo `--gravar`: os dois blocos que ficaram com o
+    # dicionario sem a chave nova seguiriam assim, com o portao do coletor
+    # reprovando e esta ferramenta dizendo que estava tudo certo. O laco e
+    # idempotente e so grava se alguma coisa de verdade mudou.
+    houve_mudanca = False
 
     for bloco in banco['consultas']:
         mudou = False
         for a in bloco['anuncios']:
+            r = next((x for x in diverg_r
+                      if x['consulta'] == bloco['id'] and x['item_id'] == a['item_id']), None)
+            if r:
+                print('  %s / %s: rotulo_de_potencia %r -> %r'
+                      % (bloco['id'], a['item_id'], a['rotulo_de_potencia'], r['novo']))
+                a['rotulo_de_potencia'] = r['novo']
+                mudou = True
             l = next((x for x in pendentes
                       if x['consulta'] == bloco['id'] and x['item_id'] == a['item_id']), None)
             if not l:
@@ -197,15 +271,32 @@ def laudo(gravar=False):
             a['serve'], a['recusado_por'] = serve, por
             a['exigencia_que_faltou'], a['exigencias_atendidas'] = faltou, atendidas
             mudou = True
-        if mudou:
-            antes = dict(bloco['resumo'])
-            col.recontar_resumo(bloco)
-            for campo in sorted(bloco['resumo']):
-                if antes.get(campo) != bloco['resumo'][campo]:
-                    print('  %s / resumo.%s: %r -> %r'
-                          % (bloco['id'], campo, antes.get(campo), bloco['resumo'][campo]))
+        # O RESUMO SE REFAZ EM TODO BLOCO, E NAO SO NO QUE MUDOU DE VALOR —
+        # CONSERTADO EM 25/12/2026, COM O PORTAO DO COLETOR REPROVANDO NA MESMA
+        # PASSADA QUE O ACHOU. A versao anterior desta linha era `if mudou:`, e
+        # ela basta enquanto a regua muda o VALOR de um campo derivado. No dia em
+        # que a regua muda a FORMA dele — `contagem_de_rotulo_de_potencia` ganhou
+        # a chave `pico_e_outro_watt` —, os blocos sem anuncio alterado ficam com
+        # o dicionario de ontem, e o `--conferir` do coletor reprova com
+        # *"contagem de rotulo de potencia nao refaz"* em DOIS dos tres blocos,
+        # depois de o banco ja estar gravado. Recontar bloco que nao mudou e
+        # barato e idempotente; banco meio refeito e o estado que esta ferramenta
+        # existe para nao deixar acontecer em silencio.
+        antes = dict(bloco['resumo'])
+        col.recontar_resumo(bloco)
+        mudou_resumo = [c for c in sorted(set(antes) | set(bloco['resumo']))
+                        if antes.get(c) != bloco['resumo'].get(c)]
+        for campo in mudou_resumo:
+            print('  %s / resumo.%s: %r -> %r'
+                  % (bloco['id'], campo, antes.get(campo), bloco['resumo'][campo]))
+        if mudou or mudou_resumo:
+            houve_mudanca = True
             print('  %s: `ofertas_lidas`, `ofertas_recusadas` e `recusas_por_causa` NAO '
                   'mudam — sao fato da coleta de %s.' % (bloco['id'], bloco.get('colhido_em')))
+
+    if not houve_mudanca:
+        print('\nnada a gravar: o banco ja esta na regua nova, resumo incluido.')
+        return 0
 
     with open(BANCO, 'w', encoding='utf-8') as f:
         json.dump(banco, f, ensure_ascii=False, indent=_recuo_do_banco())

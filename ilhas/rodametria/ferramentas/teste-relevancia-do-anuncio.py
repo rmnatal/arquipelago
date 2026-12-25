@@ -560,13 +560,85 @@ def julgar_declaracao(titulo, familia, sem_cabeca_de_outra_familia=False,
 # ---------------------------------------------------------------------------
 PADRAO_WATT = re.compile(r'(\d{2,5})\s*w\b')
 PADRAO_NOMINAL = re.compile(r'\bnominal\b')
-PADRAO_PICO = re.compile(r'\bpico\b')
+# `peak` ENTRA AO LADO DE `pico` EM 25/12/2026, pelo item 3 do despacho da ronda
+# daquele dia, que nomeia a vizinhanca de "pico"/"peak" com estas duas palavras.
+# Medido antes de entrar, para nao mudar nada as cegas: nos 179 titulos do banco
+# de hoje ha ZERO ocorrencia de `peak` e ZERO de `nominal`, entao esta linha nao
+# move um registro sequer hoje — ela existe para o titulo em ingles que a
+# proxima colheita trouxer.
+PADRAO_PICO = re.compile(r'\b(?:pico|peak)\b')
+
+# A JANELA DA VIZINHANCA, EM CARACTERES DA CADEIA NORMALIZADA. `7500w pico` tem
+# um espaco entre a unidade e a palavra; `pico 1000w` tem um do outro lado;
+# `pico: 1000w` tem dois. Seis e o que cabe entre a unidade e a palavra com
+# pontuacao e espaco no meio, e NAO cabe o que ha entre os dois watts do titulo
+# que pagou este conserto (sao 56 caracteres entre o `pico` e o `4000w` do
+# VYRON, medidos no titulo real e nao estimados).
+JANELA_DO_ROTULO = 6
+
+# O VOCABULARIO DO ROTULO MORA AQUI, E ELE E DECLARADO EM VEZ DE REPETIDO
+# (25/12/2026). Esta lista nasceu de um defeito que eu mesma medi na mesma
+# passada em que o valor novo entrou: `gerar-vitrine-de-produto.py` somava o
+# proprio `dizem_qual` com a tupla `('nominal', 'pico', 'os_dois')` escrita a
+# mao, e o `coletar-por-consulta.py` somava o dele com outra copia da mesma
+# lista. Com o valor novo gravado no banco, a pagina da moto foi GERADA dizendo
+# `dizem qual 0` enquanto o `resumo` do banco dizia **1** — as duas metades da
+# mesma pagina discordando, que e a 20.7 ao pe da letra, pega antes do ar por um
+# minuto. Quem acrescentar rotulo novo acrescenta aqui, e as duas contas o
+# herdam no mesmo commit.
+ROTULOS_DE_POTENCIA = ('sem_watt', 'watt_sem_rotulo', 'nominal', 'pico',
+                       'pico_e_outro_watt', 'os_dois')
+ROTULOS_QUE_DIZEM_QUAL_WATT = ('nominal', 'pico', 'pico_e_outro_watt', 'os_dois')
+
+
+def watts_do_titulo(titulo):
+    """TODOS os numeros de watt do titulo, cada um com a vizinhanca medida.
+
+    Devolve uma tupla de dicionarios, na ordem em que aparecem:
+    `{'w', 'inicio', 'fim', 'no_original', 'perto_de_pico', 'perto_de_nominal'}`.
+
+    POR QUE ELA EXISTE, E E DEFEITO MEDIDO NO AR EM 25/12/2026. A ronda daquele
+    dia leu `/veiculos/moto-eletrica/` como um leitor le e achou o cartao do
+    VYRON afirmando *"declara o watt de pico — o nominal, que e o que vale para
+    a regra, NAO APARECE"* duas linhas abaixo do titulo que a propria pagina
+    imprime: *"VYRON Moto Eletrica Cross GT600 7500W Pico 72V 30Ah Off Road
+    Trilha Adulto 4000W Freio Hidraulico"*. **O nominal aparece: e o 4000W.** A
+    causa estava aqui — `rotulo_de_potencia` perguntava se a PALAVRA `pico`
+    existia no titulo e nunca quantos NUMEROS de watt havia, entao o segundo
+    watt era invisivel para a regua e a pagina publicava a ausencia dele.
+
+    ELA NAO ATRIBUI WATT A NINGUEM, pelo mesmo motivo escrito acima: titulo de
+    anuncio e nivel 6. O que sai daqui e a POSICAO dos numeros e a medida da
+    vizinhanca — quem le decide o rotulo, e o rotulo e sobre o titulo, nunca
+    sobre o veiculo.
+    """
+    t = normalizar(titulo)
+    achados = []
+    for m in PADRAO_WATT.finditer(t):
+        antes = t[max(0, m.start() - JANELA_DO_ROTULO):m.start()]
+        depois = t[m.end():m.end() + JANELA_DO_ROTULO]
+        vizinhanca = antes + ' ' + depois
+        achados.append({
+            'w': m.group(1),
+            'inicio': m.start(),
+            'fim': m.end(),
+            # A PROCEDENCIA SE RECORTA DO ORIGINAL, nunca da cadeia normalizada:
+            # e a licao de 10/11/2026 desta mesma regua, onde o `title` do `<td>`
+            # servia `suporta ate 150kg` para um anuncio que escreve `Suporta
+            # Ate 150kg` e a procedencia prometida nao se conferia.
+            'no_original': pedaco_do_original(titulo, m.start(), m.end()),
+            'perto_de_pico': bool(PADRAO_PICO.search(vizinhanca)),
+            'perto_de_nominal': bool(PADRAO_NOMINAL.search(vizinhanca)),
+        })
+
+    return tuple(achados)
 
 
 def rotulo_de_potencia(titulo):
-    """'sem_watt' | 'watt_sem_rotulo' | 'nominal' | 'pico' | 'os_dois'."""
+    """'sem_watt' | 'watt_sem_rotulo' | 'nominal' | 'pico' | 'pico_e_outro_watt' | 'os_dois'."""
     t = normalizar(titulo)
-    if not PADRAO_WATT.search(t):
+    watts = watts_do_titulo(titulo)
+    if not watts:
         return 'sem_watt'
     nominal = bool(PADRAO_NOMINAL.search(t))
     pico = bool(PADRAO_PICO.search(t))
@@ -575,7 +647,26 @@ def rotulo_de_potencia(titulo):
     if nominal:
         return 'nominal'
     if pico:
-        return 'pico'
+        # O GATILHO E "MAIS DE UM WATT", E ELE E MAIS LARGO DO QUE O DESPACHO
+        # PEDIU — de proposito, e a medicao que decidiu esta linha esta na
+        # bateria logo abaixo. O item 3 pede o valor novo *"havendo um [watt]
+        # fora da vizinhanca de pico/peak"*; aplicado ao pe da letra ele deixa
+        # de pe o caso `800W Pico 1000W`, que ja estava na bateria desta regua
+        # desde que ela nasceu: ali a palavra `Pico` fica ENTRE os dois numeros
+        # e os DOIS caem na vizinhanca dela, entao nenhum esta "fora" e a pagina
+        # continuaria publicando que o nominal nao aparece — com o 800W impresso
+        # na linha de cima. A natureza do defeito e a mesma nos dois: o titulo
+        # declara mais de um watt e a pagina afirma a ausencia de um deles.
+        # `watts_do_titulo` mede a vizinhanca de cada um e deixa a medicao na
+        # mesa para quem precisar dela; o rotulo so pergunta quantos sao.
+        return 'pico_e_outro_watt' if len(watts) > 1 else 'pico'
+
+    # O ESPELHO DESTE CASO EXISTE E NAO NASCE AQUI, dito para ninguem o procurar
+    # depois: titulo com a palavra `nominal` e um segundo watt sem rotulo cai em
+    # `nominal`, e a frase da pagina para ele e verdadeira do mesmo jeito ("declara
+    # a potencia nominal"). Nao ha defeito medido no ar nesse lado — sao ZERO os
+    # titulos deste banco com a palavra `nominal` —, e a 31.2 proibe regua nova
+    # sem defeito medido.
     return 'watt_sem_rotulo'
 
 
@@ -1150,7 +1241,28 @@ CASOS = (
 
 CASOS_DE_ROTULO = (
     ('Patinete Elétrico Adulto 350W 36V | Dobrável 30km/h', 'watt_sem_rotulo'),
-    ('Patinete Elétrico 800W Pico 1000W 40km/h Bateria 36V 15Ah Pneu 10" Off-Road', 'pico'),
+    # ESTE CASO MUDOU DE ESPERADO EM 25/12/2026, de `pico` para
+    # `pico_e_outro_watt`, e a mudanca E o conserto: o titulo declara DOIS watts
+    # (800 e 1000) e a frase de `pico` afirma que o nominal nao aparece. A
+    # palavra `Pico` fica entre os dois numeros, entao os dois estao na
+    # vizinhanca dela — e por isso o gatilho da regua e "mais de um watt", nao
+    # "um watt fora da vizinhanca". O valor antigo fica escrito aqui pela 28.4,
+    # porque e ele que explica por que a bateria nao pegou o defeito antes: ela
+    # cobrava exatamente o que a regua fazia.
+    ('Patinete Elétrico 800W Pico 1000W 40km/h Bateria 36V 15Ah Pneu 10" Off-Road',
+     'pico_e_outro_watt'),
+    # O TITULO REAL QUE PAGOU O CONSERTO — item `58270189618`, segundo cartao de
+    # `/veiculos/moto-eletrica/`, lido no HTML servido em 25/12/2026. Aqui os
+    # dois watts estao LONGE um do outro e so o 7500 encosta na palavra `Pico`.
+    ('VYRON Moto Elétrica Cross GT600 7500W Pico 72V 30Ah Off Road Trilha Adulto '
+     '4000W Freio Hidráulico', 'pico_e_outro_watt'),
+    # E O CONTROLE QUE IMPEDE A REGUA DE VIRAR "TODO TITULO COM PICO": um watt
+    # so, com o rotulo, continua sendo `pico` — e e o mundo mais comum do nicho.
+    ('Patinete Elétrico 1000W Pico 40km/h Dobrável Adulto', 'pico'),
+    # `peak` EM VEZ DE `pico`, nos dois mundos, porque o despacho nomeia as duas
+    # palavras e este banco nao tem nenhuma ocorrencia de `peak` para as provar.
+    ('Scooter Elétrica 1000W Peak 45km/h Adulto', 'pico'),
+    ('Scooter Elétrica 800W 45km/h Adulto 1000W Peak', 'pico_e_outro_watt'),
     ('Patinete Elétrico Adulto Dobrável 30km/h Original Premium', 'sem_watt'),
     ('Scooter com 500 W nominal e 1000 W de pico', 'os_dois'),
     ('Motor de 500 W nominal declarado pela ficha', 'nominal'),
