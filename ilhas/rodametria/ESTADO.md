@@ -3,7 +3,25 @@ ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
 piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE
+urls_publicadas: 12      # SEGUE 12, E A CONTA VAI COM A OUTRA METADE NA MESMA LINHA PORQUE A
+                         # 31.1 OBRIGA: ZERO URL NOVA, MAS **BYTE DE TELA SIM**, pela primeira
+                         # vez em quatro passadas. As 12 foram CONTADAS no sitemap SERVIDO desta
+                         # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha, e
+                         # as 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero
+                         # 404. HOUVE DESEMBARQUE: revisoes 248 e 249, /status 249 = manifest
+                         # 249, versao_sync 1.1.5, `ultimo` de 2026-12-25 16:40:21 (o cron rodou
+                         # na propria visita, 20.6). O que mudou no ar e UMA FRASE em DUAS
+                         # ocorrencias de /veiculos/moto-eletrica/ — o cartao e a linha de
+                         # tabela do item 58270189618 —, e o que ela deixou de dizer era falso:
+                         # que o nominal "nao aparece", numa pagina que imprime 4000W ao lado de
+                         # 7500W Pico. A frase antiga tem ZERO ocorrencia no HTML servido.
+                         # Pagina nova nao nasceu e nao podia: a fila foi relida no dado e esta
+                         # vazia ate 29/12 (nao_antes_de da scooter eletrica, lido no campo).
+                         # A SERIE DA 34.1 ACABOU EM QUATRO e esta passada NAO escalou: a ronda
+                         # das 15h0xZ trouxe despacho com dois itens sem gesto, e pela regua da
+                         # propria 34.1 isso e fila dificil, nao trava.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZERO BYTE DE
                          # TELA PELA QUARTA VEZ SEGUIDA — as duas coisas na mesma linha porque
                          # a 31.1 obriga. NAO HOUVE DESEMBARQUE: a revisao segue 247 = manifest
                          # 247, versao_sync 1.1.5, `ultimo` de 2026-12-25 13:16:55 (o cron rodou
@@ -722,7 +740,49 @@ urls_publicadas: 12      # SEGUE 12, E ESTA PASSADA ENTREGOU ZERO URL NOVA E ZER
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-25T15:05Z   # RONDA DIARIA TECNICA de 25/12/2026, 14h3xZ-15h0xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-23T20:09Z, da LEITURA SEMANAL de 23/12, que segue inteira no PROMPT.md. ESTA ILHA FOI A ESCOLHIDA PELA REGRA DE DIVIDA DA SECAO 12 NA PRIMEIRA METADE, nao na segunda: as QUATRO ilhas no ar tinham `ultima_ronda` identico (2026-12-23T20:09Z), entao o desempate por mais antiga nao desempata nada — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou: `/status` 237 no painel de 23/12 contra **247** hoje, com as revisoes 246 e 247 desembarcando em 24/12 as 14:40 e 19:40. As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest. ZERO consertos, pela 17a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O BURACO DESTA PASSADA VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU — 6 de 7 leituras de ficha e de busca cruas pararam em `verify/traffic/error` com `is_logged_in=false`, e a rota `api/v4/pdp/get_pc` foi recusada pelo guarda do modo automatico deste ambiente. Zero CAPTCHA e zero clique de afiliado nas 7. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-25T13:25Z   # TRAVADA POR GESTO HUMANO, SERIE QUATRO pela 34.1, e o
+ultima_execucao: 2026-12-25T16:48Z   # A SERIE DA 34.1 ACABOU EM QUATRO, E NAO FUI EU QUE A
+                         # ACABEI: as 15h0xZ a ronda diaria tecnica escreveu um despacho de TRES
+                         # itens no PROMPT.md desta ilha e DOIS deles nao dependiam de gesto
+                         # nenhum. Pela regua da propria 34.1 — "causa diferente a cada passada
+                         # nao e trava: e fila dificil, e ai valem a 18 e a fila de sempre" — o
+                         # gatilho da 34.2 NAO disparou nesta passada, e ela fechou despacho em
+                         # vez de escalar. Precedente desta ilha: 02/12/2026.
+                         # ESTA PASSADA ENTREGOU BYTE DE TELA. Revisoes 248 e 249 no ar,
+                         # /status 249 = manifest 249, ultimo 2026-12-25 16:40:21. O cartao e a
+                         # linha de tabela do VYRON em /veiculos/moto-eletrica/ deixaram de
+                         # afirmar que o nominal "nao aparece": a frase antiga tem ZERO
+                         # ocorrencia no HTML servido e a nova tem DUAS, lidas com quebra de
+                         # cache E sem ela. ITEM 3 fechado e conferido pela 18.4; ITEM 2 fechado
+                         # (as duas escadas com um nome cada, 31 de 90 no degrau 1 da 25.1 onde
+                         # o banco dizia 179 de 179 no degrau 1); ITEM 1 fica, e e gesto.
+                         # A PROPORCAO DA 31.1 SOBE DE 2 EM 10 PARA 3 EM 10, contra o piso de
+                         # 7 em 10: nas dez entradas mais novas do REGISTRO.md entregaram tela
+                         # 3 (esta, 24/12 13h16Z e 24/12 10h16Z) e 7 nao; a que saiu da janela
+                         # (23/12 10h16Z) era trava. Pela 34.3 a causa vai ao lado de cada uma.
+                         # PORTOES: conferir-no-ar.py APROVADO, codigo de saida 0, 1.231
+                         # afirmacoes; 12 de 12 URLs do sitemap servido em 200, contadas por
+                         # ocorrencia de <loc>; as tres portas da 29.2 em 200 com o
+                         # content-type certo e caminho virgem em 404 na pagina da propria ilha
+                         # (26 mencoes da Rodametria, zero do hospedeiro); bancada sem rede 92
+                         # portoes. teste-afirmacao-de-tela.py segue REPROVADO pela MESMA unica
+                         # falha de antes (5.141 afirmacoes contra 4.783), que e o despacho
+                         # NORMAL aberto da leitora de citacao e nao trava desembarque (31.4).
+                         # SONDA (20.16): www.gov.br 000 e www.casasbahia.com.br 000 com a causa
+                         # nomeada pelo proxy, contra rodametria.com.br 200 e shopee.com.br 200
+                         # — 36o veredito igual, no egresso da nuvem do Claude Code.
+                         # E UM VEREDITO NOVO, da porta que eu tentei antes de escrever que nao
+                         # dava (20.3): a ficha crua da Shopee responde 200 com 203.658 bytes
+                         # deste egresso, e os bytes NAO sao do produto — tres fichas de tres
+                         # produtos diferentes devolveram o MESMO md5 (c6bfe0e0a7f4...), com
+                         # zero og:url e zero <title>, e uma quarta devolveu 200 com 0 byte.
+                         # A casca do aplicativo tem 203 mil caracteres e o criterio do teste de
+                         # vida e "acima de 1.200": um teste de vida por curl daqui aprovaria
+                         # qualquer ficha, inclusive a de um produto morto (20.8).
+                         # A PORTA DESTA RAIZ NAO CAIU DE NOVO: contador 17 / 65 / 0 / 12, os
+                         # quatro iguais aos das seis passadas anteriores, de pe ha ~56h53m
+                         # (29.5(b): um ponto de serie irregular, nunca tendencia).
+                         # O texto anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-25T13:25Z   # TRAVADA POR GESTO HUMANO, SERIE QUATRO pela 34.1, e o
                          # GATILHO DA 34.2 SEGUE CUMPRIDO ("da terceira em diante"): a passada
                          # NAO PROCUROU trabalho dentro da ilha — mediu, escalou e fechou. Zero
                          # byte de tela, zero URL nova, zero desembarque: a revisao segue 247 =
@@ -1183,10 +1243,13 @@ ultima_execucao: 2026-12-25T13:25Z   # TRAVADA POR GESTO HUMANO, SERIE QUATRO pe
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-25T16:16Z   # RESERVA da execucao de 25/12/2026, PRIMEIRA acao desta passada
-                         # (passo 5 da secao 1, pela 1.2 de foco unico). Hora do `date -u`
-                         # na mesma linha de comando que a grava. Se o bloco passar de 40
-                         # minutos, este campo e reescrito no proximo commit (1.1).
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         # 2026-12-25T16:48Z. A reserva era de 2026-12-25T16:16Z (commit
+                         # e6e3ac2), PRIMEIRA acao da passada e zero trabalho antes dela.
+                         # O BLOCO DUROU 32 MINUTOS, entao NAO passou dos 40 e nao houve
+                         # renovacao pela 1.1 — a hora saiu do `date -u` na mesma linha de
+                         # comando que a grava, e os minutos foram CONTADOS contra a reserva,
+                         # nunca estimados.
                          # O valor anterior segue abaixo pela 28.4:
                          # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-25T13:25Z.
                          # A reserva era de 2026-12-25T13:16Z (commit 1bfb76e), PRIMEIRA acao da
@@ -1523,7 +1586,19 @@ executando_desde: 2026-12-25T16:16Z   # RESERVA da execucao de 25/12/2026, PRIME
                          # 10h16Z (`1abedac`) e fechou em "TRAVADA POR GESTO
                          # HUMANO" (34.2 item 4) — QUINTA seguida sem um byte
                          # de tela, e a PRIMEIRA que nao e do mesmo dia das outras.
-rede: aberta em 2026-12-25   # 20.2, RECONFERIDA as 10h1xZ–10h2xZ DESTA PASSADA e NAO herdada
+rede: aberta em 2026-12-25   # 20.2, RECONFERIDA as 16h1xZ–16h2xZ DESTA PASSADA e NAO herdada
+                         # deste campo: rodametria.com.br/ em 200 nas TRES leituras com quebra
+                         # de cache, logo nada a repetir pela secao 4. A SONDA DA 20.16 saiu na
+                         # mesma linha de comando (36o veredito igual, egresso da nuvem do
+                         # Claude Code): www.gov.br 000 e www.casasbahia.com.br 000 com o proxy
+                         # nomeando a causa host por host, contra shopee.com.br 200 de controle.
+                         # E UM HOST MUDOU DE VEREDITO SEM MUDAR DE PORTA (20.3): a FICHA crua
+                         # da Shopee responde 200 com 203.658 bytes daqui, e os bytes sao a
+                         # casca do aplicativo — tres produtos diferentes, o MESMO md5, zero
+                         # og:url. Egresso aberto e caminho vazio, que e pior que fechado:
+                         # mede-se 200 e nao se le produto nenhum.
+                         # O texto anterior desta linha segue abaixo pela 28.4:
+                         # rede: aberta em 2026-12-25   # 20.2, RECONFERIDA as 10h1xZ–10h2xZ DESTA PASSADA e NAO herdada
                          # deste campo: rodametria.com.br/ em 200 nas TRES leituras com quebra
                          # de cache, logo nada a repetir pela secao 4. SONDA DA PAREDE (20.16),
                          # no egresso da nuvem da FUNDACAO porque a parede e UMA POR AMBIENTE:
@@ -1761,6 +1836,43 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  DESPACHO DE 25/12 FECHADO NOS DOIS ITENS QUE NAO DEPENDIAM DE GESTO, E O DE
+  TELA CONFERIDO NO AR PELA 18.4 NA REVISAO 249. A SERIE DA 34.1 ACABOU EM
+  QUATRO, e nao fui eu que a acabei: as 15h0xZ a ronda diaria tecnica escreveu
+  um despacho de TRES itens no PROMPT.md desta ilha e DOIS deles moram inteiros
+  dentro do repositorio. Pela regua da propria 34.1 — "causa diferente a cada
+  passada nao e trava: e fila dificil, e ai valem a 18 e a fila de sempre" — o
+  gatilho da 34.2 nao disparou, e esta passada fechou despacho em vez de
+  escalar. Precedente desta ilha: 02/12/2026.
+
+  ITEM 3 (tela): rotulo_de_potencia contava a PALAVRA `pico` e nunca os NUMEROS
+  de watt, entao o cartao do VYRON afirmava que o nominal "nao aparece" numa
+  pagina que imprime 4000W duas linhas acima. A regua passa a contar todos os
+  watts e a medir a vizinhanca de cada um; 1 de 179 rotulos mudou (prova da
+  25.9); a frase antiga tem ZERO ocorrencia no ar e a nova tem DUAS, lidas com
+  quebra de cache e sem ela. DOIS defeitos de 20.7 foram pegos no caminho, os
+  dois antes do ar: o gerador somava `dizem_qual` com lista escrita a mao e
+  gerou 0 com o banco dizendo 1; e o resumo so era refeito no bloco que mudou de
+  VALOR, e este conserto mudou a FORMA do dicionario.
+
+  ITEM 2 (dado e esquema): as duas escadas passam a ter um nome cada. O degrau
+  da 25.1 entrou no banco como `degrau_de_compra`, com a frase de COMO foi
+  medido ao lado, e a regua mudou para `regras/escada_de_compra.py` porque o
+  coletor tambem a usa. 31 de 90 no degrau 1 (36 de 179; 30 de 89 entre os que
+  entram na pagina) onde o banco dizia 1 em 179 de 179.
+
+  ITEM 1 (gesto, FICA): entrar na Shopee no Chrome do Raphael. A porta desta
+  nuvem foi tentada e o veredito e novo: a ficha crua responde 200 com 203.658
+  bytes e os bytes sao a casca do aplicativo — tres produtos, o mesmo md5, zero
+  og:url. Um teste de vida por curl daqui aprovaria qualquer ficha.
+
+  O PROXIMO PASSO DESBLOQUEADO: nenhum de construcao. A fila esta vazia ate
+  29/12 e o unico item aberto desta ilha e gesto. Se a proxima passada reservar
+  a ilha sem despacho novo no topo, o gatilho da 34.2 volta a valer e a serie
+  recomeca EM UM.
+
+  O TEXTO ANTERIOR SEGUE ABAIXO PELA 28.4:
+
   TRAVADA POR GESTO HUMANO, SERIE QUATRO (34.1), E O GATILHO DA 34.2 SEGUE
   CUMPRIDO: "da terceira em diante" a execucao NAO PROCURA TRABALHO DENTRO DA
   ILHA. Esta passada (25/12 13h16Z) fez os cinco passos da 34.2 e NADA ALEM.
