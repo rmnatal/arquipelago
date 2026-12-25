@@ -15787,3 +15787,88 @@ bussola/cacados.md
 **Nenhum arquivo além de `bussola/cacados.md` foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. **Nenhum contato pessoal de terceiro entrou no repositório** — a instrução não trazia nenhum.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção acrescentou **50 linhas** ao `MAOS-LOG.md`, zero remoções — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. O número foi medido por `git diff --numstat` sobre o arquivo já gravado, incluindo este parágrafo; a confirmação final é o `git show --stat` sobre o commit do log já empurrado.
+
+## DISPARO DE 25/12/2026, 12h00 de Brasília (15h00 UTC) — RONDA DIÁRIA TÉCNICA DA SENTINELA (ilha da ronda: rodametria): CINCO edições em cinco arquivos, UM commit, tudo no `main`
+
+**Assunto conferido ANTES do `git fetch`, que é o primeiro passo de todo disparo:** a instrução fala de ilha do Arquipélago (`ilhas/rodametria/`), de despacho da Sentinela, de `consertos.md` de duas ilhas e do `dados/PAINEL.md` da raiz. **É do Arquipélago, e por isso foi executada.** Nenhum assunto de outro projeto apareceu na instrução. **Nenhum contato pessoal de terceiro** (e-mail, telefone, endereço) veio na instrução, e nenhum entrou no repositório, que é público.
+
+**As cinco âncoras foram conferidas uma a uma ANTES de qualquer escrita, e as cinco bateram:**
+
+```
+1. ilhas/rodametria/PROMPT.md ............... linha 124, UNICA que COMECA com
+   "## DESPACHO DA SENTINELA — 2026-12-23 (LEITURA SEMANAL) — A SERP DA CONSULTA
+    QUE ESTA ILHA GANHA FOI ABERTA HOJE NO CHROME DO RAPHAEL"      -> ACHADA
+2. ilhas/rodametria/dados/consertos.md ...... linha 6, PRIMEIRA "|---|---|---|---|",
+   logo abaixo de "| data | URL | o que mudou | conferido por |"   -> ACHADA
+3. ilhas/clubedomosaico/dados/consertos.md .. linha 6, PRIMEIRA "|---|---|---|---|",
+   logo abaixo de "| data | URL | o que mudou | conferido pela ronda de |" -> ACHADA
+4. ilhas/rodametria/ESTADO.md ............... linha 723, UNICA que comeca com
+   "ultima_ronda:", e com o valor 2026-12-23T20:09Z esperado       -> ACHADA
+5. dados/PAINEL.md .......................... arquivo inteiro substituido, 69 linhas
+   antes                                                           -> ACHADO
+```
+
+**Conferência do YAML da seção 2, com a linha exata que a instrução mandou rodar depois da edição 4:**
+
+```
+$ python3 -c "import io,yaml;d=yaml.safe_load(...ESTADO.md...split('---')[1]);..."
+YAML ok
+```
+
+`git status --porcelain` depois do commit (saída vazia = árvore limpa, nada pendente):
+
+```
+```
+
+`git diff --stat` (= `git show --stat` do commit que foi ao `main`):
+
+```
+ dados/PAINEL.md                         | 73 +++++++++++++++------------------
+ ilhas/clubedomosaico/dados/consertos.md |  1 +
+ ilhas/rodametria/ESTADO.md              |  2 +-
+ ilhas/rodametria/PROMPT.md              | 22 ++++++++++
+ ilhas/rodametria/dados/consertos.md     |  1 +
+ 5 files changed, 59 insertions(+), 40 deletions(-)
+```
+
+**Hash do commit que chegou ao `main`:** `84d60ba60804b323096c81785a2c7fe4edff2ba8`
+
+```
+5c80877..84d60ba  HEAD -> main
+84d60ba60804b323096c81785a2c7fe4edff2ba8 Sentinela 25/12: ronda tecnica rodametria (teste de vida sem instrumento, degrau da escada, cartao do VYRON), ultima_ronda, consertos.md das duas ilhas, PAINEL.md
+```
+
+**CONTAGEM DO QUE MUDOU, conferida RELENDO OS ARQUIVOS DO DISCO DEPOIS DE GRAVAR, nunca pelo que eu achava ter escrito** (`git diff --numstat` do commit, mais a releitura arquivo a arquivo):
+
+```
+5 arquivos, 59 linhas acrescentadas, 40 removidas
+
+acrescenta/remove  arquivo
+     22 / 0        ilhas/rodametria/PROMPT.md
+      1 / 0        ilhas/rodametria/dados/consertos.md
+      1 / 0        ilhas/clubedomosaico/dados/consertos.md
+      1 / 1        ilhas/rodametria/ESTADO.md
+     34 / 39       dados/PAINEL.md
+
+RELEITURA DO DISCO DEPOIS DE GRAVAR:
+  ilhas/rodametria/PROMPT.md ................ 520143 bytes, 3006 linhas, sha256 3ccca39fc5abf20e…
+     ocorrencias de "^## DESPACHO DA SENTINELA — 2026-12-25 (RONDA DIÁRIA TÉCNICA" .... 1
+     o bloco novo ocupa as 21 linhas do despacho + 1 linha em branco = 22, e a linha
+     seguinte e exatamente a ancora de 23/12, intacta (nada foi apagado)
+  ilhas/rodametria/dados/consertos.md ....... 93593 bytes, 37 linhas, sha256 92a06d82c611edfc…
+     linhas "^| 2026-12-25 |" ........................................................ 1
+  ilhas/clubedomosaico/dados/consertos.md ... 73866 bytes, 457 linhas, sha256 d61f5991dc62ef14…
+     linhas "^| 2026-12-25 |" ........................................................ 1
+  ilhas/rodametria/ESTADO.md ................ 291901 bytes, 3314 linhas, sha256 7672a286291c3d30…
+     "^ultima_ronda: " agora le 2026-12-25T15:05Z, UMA ocorrencia, YAML ok com os 8 campos
+  dados/PAINEL.md ........................... 14350 bytes, 64 linhas, sha256 acb79c1af887d874…
+     "Instantâneo de 2026-12-25, 15h0xZ" presente; 69 linhas antes, 64 depois
+```
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** O `git fetch origin main && git checkout -B trabalho origin/main` partiu do `main` real (`5c80877`). O `git push origin HEAD:main` foi aceito na **primeira** tentativa (`5c80877..84d60ba`): não houve recusa, não houve rebase, não houve force push, não houve PR. Nenhuma mensagem de erro a registrar. A confirmação por `git fetch origin main && git log -1 origin/main` mostrou o commit `84d60ba` no `origin/main`.
+
+**As cinco edições foram aplicadas byte a byte como vieram**, por inserção/substituição de linha com âncora casada por igualdade exata, sem reformatar, sem "melhorar", sem corrigir nada que parecesse estranho e sem acrescentar uma linha sequer além do que a instrução trazia. As únicas 4 linhas em branco novas são: a 1 que a edição 1 manda pôr depois do bloco, e as que já fazem parte do texto dos blocos.
+
+**Nenhum arquivo além dos cinco nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado fora da linha `ultima_ronda:` que a edição 4 nomeou, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. O `ARQUIPELAGO.md` não foi aberto para decidir nada: a decisão veio pronta no disparo.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md` — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. A contagem de linhas desta seção foi medida por `git diff --numstat` sobre o arquivo já gravado, e a confirmação final é o `git show --stat` sobre o commit do log já empurrado ao `main`.
