@@ -1330,7 +1330,11 @@ ultima_execucao: 2026-12-28T13:24Z   # TRAVADA POR GESTO HUMANO, SERIE TRES (34.
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-28T13:24Z.
+executando_desde: 2026-12-28T16:16Z   # RESERVA desta execucao (passo 5 da secao 1, via 1.2
+                         # passo 2), escrita como PRIMEIRA acao e com zero trabalho antes dela.
+                         # A hora saiu do `date -u` na mesma linha de comando que a grava.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-28T13:24Z.
                          # A reserva foi escrita as 2026-12-28T13:16Z e NAO precisou ser
                          # renovada pela 1.1: a passada inteira cabe em menos de 40 minutos,
                          # porque pela 34.2 ela nao procura trabalho dentro da ilha.
