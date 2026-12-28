@@ -15938,3 +15938,118 @@ RELEITURA DO DISCO DEPOIS DE GRAVAR:
 **Nenhum arquivo além do nomeado foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. O `ARQUIPELAGO.md` não foi aberto para decidir nada: a decisão veio pronta no disparo. **As 22 edições da entrega 2 não foram aplicadas nem esboçadas** — elas virão no seu próprio disparo.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md` — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida (15.874 linhas antes desta gravação, e a seção anterior, a do disparo de 25/12 com o commit `84d60ba`, segue intacta logo acima). A confirmação final é o `git show --stat` sobre o commit deste log já empurrado ao `main`, registrado na resposta deste disparo.
+
+---
+
+## DISPARO DE 28/12/2026, 06h02 de Brasília (09h02 UTC) — PENTE FINO, ENTREGA 2 DE 2: as 22 correções da auditoria semanal, 12 arquivos, UM commit, tudo no `main`
+
+**Instrução recebida:** 22 substituições literais ("no arquivo X, substitua o TRECHO A pelo TRECHO B"), em 12 arquivos que já existiam, com a exigência de conferir depois que os 7 `ilhas/*/ESTADO.md` seguem passando em `yaml.safe_load` e os 104 `ilhas/*/dados/*.json` em `json.load`. Causa do disparo: push da sessão do Raphael recusado com HTTP 403 pelo proxy de git, a mesma da entrega 1.
+
+**Checagem de assunto, feita ANTES do `git fetch`:** assunto é Projeto Arquipélago — ilhas (clubedomosaico, robometria, rodametria, jornadafly), Bússola (`BUSSOLA.md`, `fila.md`, `cacados.md`, dossiês de camametria e pneumetria) e o contrato. **Passou.** Nenhum dado pessoal de terceiro em nenhuma das 22 edições; nada foi deixado de fora por esse motivo.
+
+**Conferência de âncora, feita ANTES de gravar qualquer byte:** as 22 ocorrências de TRECHO A foram contadas por igualdade exata de string sobre o conteúdo lido do disco. **As 22 deram ocorrências = 1.** Nenhuma âncora falhou, então nenhum arquivo foi pulado.
+
+```
+OK  ed 1  ocorrencias=1  bussola/dossies/camametria/DOSSIE.md
+OK  ed 2  ocorrencias=1  bussola/dossies/pneumetria/DOSSIE.md
+OK  ed 3  ocorrencias=1  bussola/fila.md
+OK  ed 4  ocorrencias=1  bussola/fila.md
+OK  ed 5  ocorrencias=1  bussola/cacados.md
+OK  ed 6  ocorrencias=1  ilhas/clubedomosaico/ESTADO.md
+OK  ed 7  ocorrencias=1  ilhas/clubedomosaico/ESTADO.md
+OK  ed 8  ocorrencias=1  ilhas/clubedomosaico/PROMPT.md
+OK  ed 9  ocorrencias=1  ilhas/clubedomosaico/PROMPT.md
+OK  ed10  ocorrencias=1  ilhas/clubedomosaico/PROMPT.md
+OK  ed11  ocorrencias=1  ilhas/clubedomosaico/PROMPT.md
+OK  ed12  ocorrencias=1  ilhas/clubedomosaico/ESTADO.md
+OK  ed13  ocorrencias=1  ilhas/robometria/PROMPT.md
+OK  ed14  ocorrencias=1  ilhas/robometria/PROMPT.md
+OK  ed15  ocorrencias=1  ilhas/robometria/PROMPT.md
+OK  ed16  ocorrencias=1  ilhas/robometria/PROMPT.md
+OK  ed17  ocorrencias=1  ilhas/rodametria/ESTADO.md
+OK  ed18  ocorrencias=1  ilhas/rodametria/ESTADO.md
+OK  ed19  ocorrencias=1  ilhas/rodametria/PROMPT.md
+OK  ed20  ocorrencias=1  ilhas/jornadafly/PROMPT.md
+OK  ed21  ocorrencias=1  bussola/BUSSOLA.md
+OK  ed22  ocorrencias=1  bussola/rodadas/006.md
+ANCORAS COM PROBLEMA: nenhuma
+```
+
+**`git status --porcelain` depois de aplicar as 22 e antes do commit — 12 arquivos, nenhum a mais:**
+
+```
+ M bussola/BUSSOLA.md
+ M bussola/cacados.md
+ M bussola/dossies/camametria/DOSSIE.md
+ M bussola/dossies/pneumetria/DOSSIE.md
+ M bussola/fila.md
+ M bussola/rodadas/006.md
+ M ilhas/clubedomosaico/ESTADO.md
+ M ilhas/clubedomosaico/PROMPT.md
+ M ilhas/jornadafly/PROMPT.md
+ M ilhas/robometria/PROMPT.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+```
+
+**`git diff --stat`:**
+
+```
+ bussola/BUSSOLA.md                   |  2 +-
+ bussola/cacados.md                   | 35 +++++++++++++++++++++++++++++++++++
+ bussola/dossies/camametria/DOSSIE.md | 22 ++++++++++++++++++++++
+ bussola/dossies/pneumetria/DOSSIE.md | 14 ++++++++++++++
+ bussola/fila.md                      |  4 ++--
+ bussola/rodadas/006.md               |  2 +-
+ ilhas/clubedomosaico/ESTADO.md       |  6 +++---
+ ilhas/clubedomosaico/PROMPT.md       |  7 ++++---
+ ilhas/jornadafly/PROMPT.md           |  2 +-
+ ilhas/robometria/PROMPT.md           |  7 +++++--
+ ilhas/rodametria/ESTADO.md           | 15 ++++++++++++---
+ ilhas/rodametria/PROMPT.md           |  2 ++
+ 12 files changed, 102 insertions(+), 16 deletions(-)
+```
+
+**Hash do commit que foi ao `main`: `226905d532f498fddf555207666ddc6946601fd9`** (`226905d`), mensagem exata pedida pela instrução: `pente fino: auditoria de coerencia do contrato`.
+
+**A CONTAGEM, conferida relendo os arquivos DEPOIS de gravar e não pelo que eu achava ter escrito:** **22 de 22** edições aplicadas, **12** arquivos alterados, **102 inserções e 16 deleções**. A releitura contou, arquivo por arquivo, as 22 ocorrências de TRECHO B: **as 22 aparecem exatamente 1 vez cada, 0 fora do esperado.** Por arquivo (`git diff --numstat`): BUSSOLA.md 1/1 · cacados.md 35/0 · camametria/DOSSIE.md 22/0 · pneumetria/DOSSIE.md 14/0 · fila.md 2/2 · rodadas/006.md 1/1 · clubedomosaico/ESTADO.md 3/3 · clubedomosaico/PROMPT.md 4/3 · jornadafly/PROMPT.md 1/1 · robometria/PROMPT.md 5/2 · rodametria/ESTADO.md 12/3 · rodametria/PROMPT.md 2/0.
+
+**A CONFERÊNCIA DE QUE NADA QUEBROU, que era obrigatória porque duas edições (17 e 18) caem no `ilhas/rodametria/ESTADO.md` e a 17 é dentro do cabeçalho YAML:**
+
+```
+ESTADO.md encontrados: 7
+OK    ilhas/_modelo/ESTADO.md -> 10 chaves
+OK    ilhas/aquametria/ESTADO.md -> 12 chaves
+OK    ilhas/clubedomosaico/ESTADO.md -> 11 chaves
+OK    ilhas/jornadafly/ESTADO.md -> 12 chaves
+OK    ilhas/ohmetria/ESTADO.md -> 10 chaves
+OK    ilhas/robometria/ESTADO.md -> 12 chaves
+OK    ilhas/rodametria/ESTADO.md -> 12 chaves
+
+JSON encontrados: 104
+JSON que passaram em json.load: 104 de 104
+FALHAS TOTAIS: 0
+```
+
+Refeita sobre a árvore já rebaseada e idêntica ao `main`: **7/7 `ESTADO.md` passam em `yaml.safe_load` e 104/104 JSON passam em `json.load`.** As duas linhas novas da edição 17 são comentário `#`, e o cabeçalho da rodametria segue devolvendo os valores de antes — `ilha: rodametria`, `estado: viva`, `prioridade: 1`, `piso: abaixo`, `urls_publicadas: 12`, `primeira_indexacao: 2026-11-11`. **Nenhum valor de cabeçalho foi alterado por esta passada; nenhuma reserva de ilha, nenhum `executando_desde`.**
+
+**A observação que a instrução mandou registrar, medida e não presumida: NENHUMA linha de `bussola/cacados.md` foi alterada.** A edição 5 só acrescentou um ponteiro logo abaixo da terceira linha do arquivo; `git diff --unified=0 bussola/cacados.md | grep -E '^[+-]\|' | wc -l` devolve **0** — zero linha de tabela tocada, nos dois sentidos. As 35 linhas são todas de acréscimo (35 inserções, 0 deleções), e a tabela ficou intacta de propósito.
+
+**O QUE DEU TRABALHO, e entra aqui porque disparo com tropeço é o que mais precisa de rastro:** o primeiro `git push origin HEAD:main` foi **RECUSADO** por não-fast-forward, com a mensagem
+
+```
+error: failed to push some refs to 'https://github.com/rmnatal/arquipelago'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref.
+```
+
+**A causa foi boa notícia: a entrega 1 chegou ao `main` enquanto eu trabalhava.** Parti de `bdf0909` e, no intervalo, entraram `aa15872` (`pente fino: auditoria de coerencia do contrato` — o relatório `AUDITORIA-PENTE-FINO-2026-12-28.md`) e `7efdcdf` (o `MAOS-LOG` da entrega 1). `git fetch origin main && git rebase origin/main` rebaseou o único commit **sem conflito nenhum**, e o push seguinte passou: `7efdcdf..226905d  HEAD -> main`. **Uma tentativa de rebase, dentro do limite de três. Nenhum force push, em nenhum momento.** Depois do rebase, `git status --porcelain` devolve vazio e `git diff origin/main` devolve nada — a árvore local é byte a byte o `main`.
+
+**Confirmação exigida pelo passo 5, e sem ela eu não teria respondido:** `git fetch origin main && git log -1 origin/main` devolve `226905d532f498fddf555207666ddc6946601fd9 — pente fino: auditoria de coerencia do contrato`, e `git show --stat` sobre ele lista os 12 arquivos acima. **O push aparece em `origin/main`, então é push.**
+
+**Uma coisa que registro por honestidade de execução, porque é a única em que o byte escrito merece nota:** o TRECHO B da edição 5 traz `R\$` (cifrão escapado) em onze lugares, enquanto o resto do `bussola/cacados.md` usa `R$` sem barra. **Gravei `R\$` exatamente como veio na instrução** — a regra do disparo é byte a byte, e "não corrija o que achou estranho" cobre justamente este caso. Em markdown renderizado os dois saem como `R$`, então não há perda de leitura; fica o registro caso o Raphael prefira uniformizar depois.
+
+**Nenhum arquivo além dos 12 nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhum bloco de fila executado, nenhuma ilha reservada, nenhum cabeçalho de estado mexido, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada, nenhuma palavra `pendente` da `fila.md` trocada — as edições 3 e 4 só acrescentaram o ponteiro ao lado dela, porque trocá-la é gesto do Raphael. O `ARQUIPELAGO.md` não foi aberto para decidir nada: a decisão veio pronta no disparo.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md`, arquivo **append-only** — nenhuma seção de disparo anterior apagada, reescrita ou resumida, e a da entrega 1 de hoje (`7efdcdf`) segue intacta logo acima. A confirmação final é o `git show --stat` sobre o commit deste log já empurrado ao `main`, registrado na resposta deste disparo.
