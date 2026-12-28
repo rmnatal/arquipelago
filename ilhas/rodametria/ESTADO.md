@@ -1313,7 +1313,9 @@ ultima_execucao: 2026-12-28T10:30Z   # A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-28T10:30Z.
+executando_desde: 2026-12-28T13:16Z   # RESERVA da execucao das 2026-12-28T13:16Z (passo 5 da secao 1). A HORA SAIU DO
+                         # `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                         # Valor anterior: null, limpo no fecho das 2026-12-28T10:30Z.
                          # A reserva era de 2026-12-28T10:16Z (commit b74ec88), PRIMEIRA acao da
                          # passada e zero trabalho antes dela. O BLOCO NAO PASSOU DE 40 MINUTOS,
                          # entao nao houve renovacao pela 1.1 — a hora saiu do `date -u` na mesma
