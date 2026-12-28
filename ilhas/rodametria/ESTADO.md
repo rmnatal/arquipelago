@@ -1370,7 +1370,11 @@ ultima_execucao: 2026-12-28T16:55Z   # ITENS 2 E 3 DO DESPACHO DE 28/12 FECHADOS
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+executando_desde: 2026-12-28T19:16Z   # RESERVA desta execucao (passo 5 da secao 1, via 1.2 passo 2),
+                         # escrita como PRIMEIRA acao e com zero trabalho antes dela. A hora
+                         # saiu do `date -u` na mesma linha de comando que a grava.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
                          # 2026-12-28T16:55Z. A reserva foi escrita as 16h16Z, PRIMEIRA acao da
                          # passada, e o bloco cabe em menos de 40 minutos de trabalho — o que
                          # alongou a passada foi ESPERAR o cron vencer (20.6: ele roda por
