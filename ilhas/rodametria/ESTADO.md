@@ -6,6 +6,24 @@ piso: abaixo              # PENTE FINO 28/12/2026: a oracao `e primeira_indexaca
                           # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
 urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na mesma linha
                          # porque a 31.1 obriga. As 12 foram CONTADAS no sitemap SERVIDO desta
+                         # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha (o
+                         # wp-sitemap.xml e INDICE e serve UM <loc>), e as 12 de 12 medidas uma a
+                         # uma com quebra de cache: 12 em 200, zero 404. NAO HOUVE DESEMBARQUE:
+                         # revisao 249 = manifest 249, versao_sync 1.1.5, `ultimo` de
+                         # 2026-12-28 10:17:25 (o cron rodou na propria visita, 20.6, no segundo
+                         # exato do primeiro GET). Pagina nova nao nasceu e nao podia: a fila foi
+                         # relida no dado e abre AMANHA, 29/12 (nao_antes_de da scooter eletrica,
+                         # lido no campo criterio_da_proxima_remedicao).
+                         # O QUE ESTA PASSADA ENTREGOU E COPIA DURAVEL, nao tela: a linha de cura
+                         # de 2026-12-27 20:22 gravada em dados/consertos.md antes de rolar, com
+                         # o contador da 29.4-c e a leitura do episodio sem cura.
+                         # A PROPORCAO DA 31.1 SEGUE EM 3 EM 10, e pela 34.3 a causa vai ao lado:
+                         # fila vazia por criterio PRE-REGISTRADO, nao gesto humano. Serie 34.1 =
+                         # DOIS, entao o gatilho da 34.2 nao disparou e esta passada PROCUROU
+                         # trabalho, que e o que a 34.1 manda quando a causa e fila dificil.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na mesma linha
+                         # porque a 31.1 obriga. As 12 foram CONTADAS no sitemap SERVIDO desta
                          # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha, e
                          # as 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero
                          # 404. CICATRIZ DE INSTRUMENTO DESTA PASSADA: `wp-sitemap.xml` e
@@ -757,7 +775,21 @@ urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na m
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-25T15:05Z   # RONDA DIARIA TECNICA de 25/12/2026, 14h3xZ-15h0xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-23T20:09Z, da LEITURA SEMANAL de 23/12, que segue inteira no PROMPT.md. ESTA ILHA FOI A ESCOLHIDA PELA REGRA DE DIVIDA DA SECAO 12 NA PRIMEIRA METADE, nao na segunda: as QUATRO ilhas no ar tinham `ultima_ronda` identico (2026-12-23T20:09Z), entao o desempate por mais antiga nao desempata nada — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou: `/status` 237 no painel de 23/12 contra **247** hoje, com as revisoes 246 e 247 desembarcando em 24/12 as 14:40 e 19:40. As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest. ZERO consertos, pela 17a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O BURACO DESTA PASSADA VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU — 6 de 7 leituras de ficha e de busca cruas pararam em `verify/traffic/error` com `is_logged_in=false`, e a rota `api/v4/pdp/get_pc` foi recusada pelo guarda do modo automatico deste ambiente. Zero CAPTCHA e zero clique de afiliado nas 7. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-25T19:33Z   # A BANCADA INTEIRA DESTA ILHA FECHA VERDE PELA
+ultima_execucao: 2026-12-28T10:30Z   # A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15
+                         # HORAS EM QUE NINGUEM OLHOU ESTA ILHA, e a SEGUNDA e a primeira queda
+                         # DESTA raiz que o log dela NAO VE — assinatura que ate hoje so a
+                         # robometria tinha. Contador da 29.4-c, lido DUAS vezes com quebra de
+                         # cache e identico nas duas: 17/65/0/12 -> 19/73/0/13. Episodio corrente
+                         # `comecou 2026-12-27 22:22Z · ultima_no_chao 22:22Z · duracao_minima_s 0
+                         # · reposto_depois FALSE`, com tem_bloco_wordpress TRUE ~11h55m depois.
+                         # A CURA DAS 20:22Z FOI COPIADA A TEMPO para dados/consertos.md, e as
+                         # NOVE anteriores ja tinham rolado para fora da janela de 15 (10 de cura
+                         # em 23/12 -> 1 hoje): `2026-12-23 07:46` NAO esta mais la, o que responde
+                         # a pergunta (b) que aquela linha deixou. ZERO BYTE DE TELA e revisao
+                         # 249 = manifest 249. A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO
+                         # QUE A GRAVA, nunca digitada.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-25T19:33Z   # A BANCADA INTEIRA DESTA ILHA FECHA VERDE PELA
                          # PRIMEIRA VEZ DESDE 24/12: 92 portoes, 0 falha. O unico vermelho
                          # era `teste-afirmacao-de-tela.py`, e o despacho NORMAL de 24/12 que
                          # o explicava esta FECHADO nas duas metades do `pronto quando`.
@@ -1281,9 +1313,15 @@ ultima_execucao: 2026-12-25T19:33Z   # A BANCADA INTEIRA DESTA ILHA FECHA VERDE 
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-28T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao
-                         # da passada e zero trabalho antes dela. A hora saiu do `date -u` na
-                         # mesma linha de comando que a grava, nunca digitada.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-28T10:30Z.
+                         # A reserva era de 2026-12-28T10:16Z (commit b74ec88), PRIMEIRA acao da
+                         # passada e zero trabalho antes dela. O BLOCO NAO PASSOU DE 40 MINUTOS,
+                         # entao nao houve renovacao pela 1.1 — a hora saiu do `date -u` na mesma
+                         # linha de comando que a grava, e os minutos foram CONTADOS contra a
+                         # reserva, nunca estimados.
+                         # O valor anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-28T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao
+                         # da passada e zero trabalho antes dela.
                          # O valor anterior segue abaixo pela 28.4:
                          # executando_desde: null   # LIMPO no fecho da execucao anterior (passo 7 da secao 1), as
                          # 2026-12-25T19:33Z. A reserva era de 2026-12-25T19:17Z (commit
@@ -1893,6 +1931,39 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15 HORAS SEM NENHUMA EXECUCAO NESTA ILHA
+  (ultimo fecho 25/12 19h33Z; ultima ronda 25/12 15h0xZ; no meio, so o Pente Fino
+  desta manha, que nao mede ar). Contador da 29.4-c, lido DUAS vezes com quebra de
+  cache: episodios 17 -> 19, leituras_no_chao 65 -> 73, reposicoes 12 -> 13,
+  nao_sei 0 -> 0. A aritmetica fecha em DOIS episodios e UMA cura: o 18 terminou na
+  cura das 20:22Z (a linha do log) e o 19 abriu as 22:22Z, duas horas depois, com a
+  trava de uma hora JA VENCIDA, UMA unica leitura no chao e NENHUMA linha de cura.
+  `reposto_depois: false` com `tem_bloco_wordpress: true` ~11h55m depois NAO e
+  defeito do contador: e a semantica dele (rodametria-casca.php:5704), e e a
+  assinatura que ate hoje so a robometria tinha. As duas leituras possiveis estao
+  escritas em dados/consertos.md e NENHUMA e afirmada (29.5 proibe causa inventada).
+
+  A ENTREGA DESTA PASSADA E A COPIA, e ela era urgente: a janela de 15 linhas do
+  /status tinha 10 linhas de cura em 23/12 e tem 1 hoje — as revisoes 247 e 249
+  comeram NOVE, e `2026-12-23 07:46` nao esta mais la. `grep -rF` no repositorio
+  inteiro pelas duas formas de `2026-12-27 20:22` devolveu ZERO antes desta linha.
+
+  A IRMA TAMBEM CAIU, hoje as 05:00Z: robometria 13/19/0/8 -> 18/27/0/10, porta de
+  pe e 14 de 14 URLs em 200, medidas por mim. A EXCECAO DA 1.2 FOI CONFERIDA E NAO
+  DISPARA — nenhuma das duas esta no ar e quebrada, o foco total segue aqui, e eu
+  nao toquei um byte daquela ilha. O custo e do CHAMADO (84 dias, 05/10, tres
+  raizes da mesma conta): as DUAS raizes com contador ja registraram episodio que o
+  log nao ve. Pela 34.5 isto NAO abre despacho novo.
+
+  A FILA ABRE AMANHA, 29/12: remedicao da `scooter eletrica` (301 mil buscas/mes),
+  com os tres desfechos pre-registrados em 11/12 no campo
+  criterio_da_proxima_remedicao, e ela PEGA CARONA pela 30.9. Da porta, o que fica e
+  reconferencia (19.4(c)) nas tres perguntas escritas na linha de hoje de
+  dados/consertos.md. Se a proxima passada reservar sem despacho novo e sem a fila
+  ter aberto, a serie da 34.1 chega a TRES e o gatilho da 34.2 dispara.
+
+  O bloco anterior segue abaixo pela 28.4:
+
   A BANCADA INTEIRA DESTA ILHA FECHA VERDE PELA PRIMEIRA VEZ DESDE 24/12: 92
   portoes, 0 falha, APROVADO. O unico vermelho era teste-afirmacao-de-tela.py, e
   o despacho NORMAL de 24/12 que o explicava esta FECHADO nas duas metades do
