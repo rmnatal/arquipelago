@@ -1281,7 +1281,11 @@ ultima_execucao: 2026-12-25T19:33Z   # A BANCADA INTEIRA DESTA ILHA FECHA VERDE 
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+executando_desde: 2026-12-28T10:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao
+                         # da passada e zero trabalho antes dela. A hora saiu do `date -u` na
+                         # mesma linha de comando que a grava, nunca digitada.
+                         # O valor anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho da execucao anterior (passo 7 da secao 1), as
                          # 2026-12-25T19:33Z. A reserva era de 2026-12-25T19:17Z (commit
                          # 3bff59f), PRIMEIRA acao da passada e zero trabalho antes dela.
                          # (O ASSUNTO DAQUELE COMMIT DIZ `19h16Z` e o campo diz `19:17Z`: o
