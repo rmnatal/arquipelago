@@ -15872,3 +15872,69 @@ RELEITURA DO DISCO DEPOIS DE GRAVAR:
 **Nenhum arquivo além dos cinco nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado fora da linha `ultima_ronda:` que a edição 4 nomeou, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. O `ARQUIPELAGO.md` não foi aberto para decidir nada: a decisão veio pronta no disparo.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md` — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida. A contagem de linhas desta seção foi medida por `git diff --numstat` sobre o arquivo já gravado, e a confirmação final é o `git show --stat` sobre o commit do log já empurrado ao `main`.
+
+---
+
+## DISPARO DE 28/12/2026, 05h58 (08:58Z) — PENTE FINO, ENTREGA 1 DE 2: O RELATÓRIO `AUDITORIA-PENTE-FINO-2026-12-28.md`
+
+**O que a instrução mandou, e foi só isto:** criar na raiz o arquivo `AUDITORIA-PENTE-FINO-2026-12-28.md` com o conteúdo verbatim que veio entre as marcadoras, commitar com a mensagem exata `pente fino: auditoria de coerencia do contrato` e empurrar ao `main`. A instrução anuncia uma **entrega 2** logo em seguida, com 22 edições pontuais em 12 arquivos já existentes: **ela não veio neste disparo e nada dela foi antecipado aqui.**
+
+**Checagem de assunto, feita antes do `git fetch`:** é Arquipélago — relatório de coerência do corpo de regras deste repositório, citando `ARQUIPELAGO.md`, `bussola/BUSSOLA.md`, `bussola/cacados.md`, `bussola/fila.md`, os dossiês da Bússola e os documentos das ilhas. Executado.
+
+**Varredura de dado pessoal de terceiro, feita antes de gravar:** o texto *fala sobre* o herdado 46 (o e-mail pessoal da artesã em arquivo versionado) mas **não transcreve e-mail, telefone, endereço nem qualquer contato de pessoa nenhuma** — `grep -nE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'` no arquivo gravado devolve **zero** linha. Nada foi deixado de fora por este motivo.
+
+```
+git status --porcelain
+```
+
+```
+?? AUDITORIA-PENTE-FINO-2026-12-28.md
+```
+
+(antes do `git add`; depois do commit, `git status --porcelain` devolveu vazio até esta própria gravação do log)
+
+```
+git diff --stat (bdf0909..aa15872)
+```
+
+```
+ AUDITORIA-PENTE-FINO-2026-12-28.md | 400 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 400 insertions(+)
+```
+
+**Hash do commit que chegou ao `main`:** `aa1587227a288f150266e3d6c4e4104e0f105935`
+
+```
+bdf0909..aa15872  HEAD -> main
+aa1587227a288f150266e3d6c4e4104e0f105935 pente fino: auditoria de coerencia do contrato
+```
+
+**CONTAGEM DO QUE MUDOU, conferida RELENDO O ARQUIVO DO DISCO DEPOIS DE GRAVAR, nunca pelo que eu achava ter escrito** (`git diff --numstat` do commit, mais a releitura do arquivo):
+
+```
+1 arquivo, 400 linhas acrescentadas, 0 removidas
+
+acrescenta/remove  arquivo
+    400 / 0        AUDITORIA-PENTE-FINO-2026-12-28.md   (arquivo NOVO, create mode 100644)
+
+RELEITURA DO DISCO DEPOIS DE GRAVAR:
+  AUDITORIA-PENTE-FINO-2026-12-28.md ........ 35117 bytes, 400 linhas
+     sha256 d44e2a07f8897eddbbde1e5e2c17cab33ff27baf3f170699d1fad1039a46fa48
+     titulo "^# AUDITORIA PENTE FINO — 2026-12-28" ............................ 1
+     secoes de nivel 2 ("^## ") ................................................ 8
+     achados numerados ("^### ") ............................................... 13   (3 GRAVE + 7 MEDIO + 3 BAIXO)
+     linhas de tabela de herdados ("^|") ....................................... 25   (cabecalho + separador + 23 linhas de herdado)
+     idem pela regua "^| " (que nao casa o separador) .......................... 24
+     endereco de e-mail em qualquer forma ...................................... 0
+     as marcadoras =====INICIO-DO-ARQUIVO===== / =====FIM-DO-ARQUIVO===== ...... 0   (nao entraram, como mandado)
+```
+
+**NENHUM PASSO FALHOU NESTE DISPARO.** O `git fetch origin main && git checkout -B maos-pente-fino origin/main` partiu do `main` real (`bdf0909`). O `git push origin HEAD:main` foi aceito na **primeira** tentativa (`bdf0909..aa15872`): não houve recusa por não-fast-forward, não houve rebase, não houve force push, não houve PR. Nenhuma mensagem de erro a registrar. A confirmação por `git fetch origin main && git log -1 origin/main` mostrou `aa1587227a288f150266e3d6c4e4104e0f105935` no `origin/main`, e o `git show --stat origin/main` mostrou o arquivo e `1 file changed, 400 insertions(+)`.
+
+**Sobre o HTTP 403 que o relatório narra:** ele é da sessão de conversa do Raphael, não desta. Daqui o push ao `main` passou normalmente, como passa desde sempre — é exatamente por isso que o relatório veio pelas mãos. Fica registrado que a causa continua de pé no lado de lá, pela quinta semana: a rotina do Pente Fino precisa do repositório `rmnatal/arquipelago` liberado no conjunto autorizado daquela sessão.
+
+**O conteúdo foi gravado byte a byte como veio**, por heredoc com delimitador entre aspas simples (nenhuma expansão de `$`, de crase ou de `\`), de modo que `R\$`, `\"Clube do Mosaico Sync\"` e `$title$`-like não sofreram nada. **Não reformatei, não "melhorei", não corrigi número, data, ordinal nem acentuação, e não acrescentei uma linha sequer além do que a instrução trazia.** As únicas coisas que não entraram no arquivo são as duas linhas marcadoras, que a instrução mandou não incluir.
+
+**Nenhum arquivo além do nomeado foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada. O `ARQUIPELAGO.md` não foi aberto para decidir nada: a decisão veio pronta no disparo. **As 22 edições da entrega 2 não foram aplicadas nem esboçadas** — elas virão no seu próprio disparo.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md` — arquivo **append-only**, nenhuma seção de disparo anterior apagada, reescrita ou resumida (15.874 linhas antes desta gravação, e a seção anterior, a do disparo de 25/12 com o commit `84d60ba`, segue intacta logo acima). A confirmação final é o `git show --stat` sobre o commit deste log já empurrado ao `main`, registrado na resposta deste disparo.
