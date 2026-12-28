@@ -4,7 +4,33 @@ estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha
 prioridade: 1
 piso: abaixo              # PENTE FINO 28/12/2026: a oracao `e primeira_indexacao null` E A PONTA VELHA — a linha `primeira_indexacao:` deste mesmo cabecalho traz `2026-11-11`, PREENCHIDA PELA LEITURA SEMANAL DE 09/12/2026, e o comentario dela ja escreve a consequencia (os 21 dias da 21.1 fecharam em 02/12 e o que falta para o piso e so volume). A correcao de 04/12 abaixo mexeu SO no numero de URLs e deixou esta oracao descrevendo o mundo anterior a 09/12 — que e a familia que o proprio comentario nomeia duas oracoes adiante. O resto da linha continua certo: 12 URLs contra as 40 da 21.1.
                           # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na mesma linha
+urls_publicadas: 12      # SEGUE 12, E A OUTRA METADE VAI NA MESMA LINHA PORQUE A 31.1 OBRIGA:
+                         # ZERO URL NOVA, MAS **BYTE DE TELA SIM**. HOUVE DESEMBARQUE —
+                         # revisoes 250 e 251, /status 251 = manifest 251, versao_sync 1.1.5,
+                         # `ultimo` de 2026-12-28 16:40:09, com as 10 linhas da revisao
+                         # corrente dizendo `ok` (10 aplicado(s) contra 10 linhas de item,
+                         # 10-10=0 pela 20.10), entre elas `snippets/rodametria-f3: ok
+                         # (snippet #11 atualizado)`.
+                         # O QUE MUDOU NO AR e a frase do minimo da F3 em
+                         # /peso-maximo-patinete-eletrico/: ela passou a mostrar o valor
+                         # EXATO da conta e a direcao do arredondamento, e os CINCO casos do
+                         # despacho foram apertados num Chromium de verdade — 5 de 5 com o
+                         # numero refeito na mao a partir dos numeros da propria frase
+                         # (132+100 -> 256 de 255,2 e 101+100 -> 222 de 221,1, os dois que o
+                         # despacho nomeou). A frase velha tem ZERO ocorrencia no HTML
+                         # servido, medido com quebra de cache E sem ela.
+                         # PAGINA NOVA NAO NASCEU E NAO PODIA: a fila foi relida no dado e
+                         # abre AMANHA, 29/12 (nao_antes_de da scooter eletrica).
+                         # A SERIE DA 34.1 QUEBROU POR TRABALHO QUE CHEGOU, nao por gesto: a
+                         # ronda das 14h2xZ-14h5xZ deixou despacho NOVO no topo do PROMPT.md,
+                         # e a propria entrada de 13h16Z pre-registrou essa condicao (34.1:
+                         # causa diferente e fila dificil, nao trava). Esta passada PROCUROU
+                         # trabalho e achou.
+                         # As 12 foram CONTADAS no sitemap SERVIDO por ocorrencia de <loc>
+                         # com `grep -o` e nunca por linha (o wp-sitemap.xml e INDICE e serve
+                         # UM <loc>), e as 12 de 12 medidas uma a uma: 12 em 200, zero 404.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na mesma linha
                          # porque a 31.1 obriga. As 12 foram CONTADAS no sitemap SERVIDO desta
                          # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha (o
                          # wp-sitemap.xml e INDICE e serve UM <loc>), e as 12 de 12 medidas uma a
@@ -775,7 +801,21 @@ urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na m
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-28T14:52Z   # RONDA DIARIA TECNICA de 28/12/2026, 14h2xZ-14h5xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-25T15:05Z, da ronda de 25/12, cujo item 1 segue ABERTO e virou o item 1 de hoje; os itens 2 e 3 daquele despacho estao FECHADOS pela Fundacao nas revisoes 248 e 249 e foram RECONFERIDOS HOJE NO NUMERO EXATO que o proprio "pronto quando" pediu (degrau_de_compra 1 em 31 de 90, com o "como foi medido" em 90 de 90; rotulo_de_potencia com pico_e_outro_watt e o censo 20/69/1 inalterado). ESTA ILHA FOI A ESCOLHIDA PELA PRIMEIRA METADE DA REGRA DE DIVIDA DA SECAO 12 e nao pela segunda: pela segunda ("ultima_ronda mais antiga") a ilha seria uma das tres irmas, que estao todas em 2026-12-23T20:09Z — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou (247 no painel de 25/12 contra 249 hoje, com as revisoes 248 e 249 desembarcando em 25/12 as 16:40, DEPOIS de aquela ronda fechar as 15h05Z). As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest, e as 182 URLs das tres em 200 uma a uma. ZERO consertos, pela 18a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O PIXEL DA 32.5, que o painel de 25/12 listava como NAO MEDIDO, foi medido e esta APROVADO 12 de 12, com as 4 fontes do DESIGN servidas de fontes/ e sem depender da lista de dominios da nuvem; o console das 12 nao tem uma mensagem da ilha; o menu abre e fecha nas 12 com a ferramenta principal dentro; e as tres ferramentas foram apertadas com entrada real, 18 contas refeitas na mao, 18 certas. O BURACO VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU pela QUARTA passada seguida — 3 de 3 leituras cruas (duas fichas e a busca do piso) pararam em verify/traffic/error com is_logged_in=false e "Login Necessario", zero CAPTCHA e zero clique de afiliado, e a cobertura segue em 31 de 90. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-28T13:24Z   # TRAVADA POR GESTO HUMANO, SERIE TRES (34.1):
+ultima_execucao: 2026-12-28T16:55Z   # ITENS 2 E 3 DO DESPACHO DE 28/12 FECHADOS, NUMA
+                         # PASSADA SO (18.2), COM BYTE DE TELA — revisao 251 no ar = manifest
+                         # 251, conferida pela 18.4. O item 2 e conserto: a frase do minimo da
+                         # F3 passou a mostrar a conta que o leitor refaz, com a clausula do
+                         # arredondamento declarada num lugar so e espelhada LITERAL no
+                         # description do JSON-LD (32.4-c). O item 3 foi MEDIDO e a premissa
+                         # dele e FALSA — a conta da prestacao FECHA, e fecha nas TRES
+                         # (60-7-1-1 = 51 contra 51 linhas de dado, e 35/35 e 3/3 nas irmas):
+                         # o despacho leu a frase cortada na primeira oracao, e o paragrafo
+                         # serve QUATRO. O que FOI entregue e a segunda metade do `pronto
+                         # quando`, que estava mesmo faltando: a regua no AR, nas tres paginas
+                         # de uma vez (32.5-b). So o item 1 fica aberto, e ele e GESTO.
+                         # A bancada da ilha fecha VERDE: 93 portoes, 0 falha.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-28T13:24Z   # TRAVADA POR GESTO HUMANO, SERIE TRES (34.1):
                          # o gatilho da 34.2 DISPAROU, exatamente como a passada das 10h16Z
                          # pre-registrou no REGISTRO.md. ZERO BYTE DE TELA e revisao 249 =
                          # manifest 249. A serie: 25/12 19h17Z (um), 28/12 10h16Z (dois),
@@ -1330,7 +1370,14 @@ ultima_execucao: 2026-12-28T13:24Z   # TRAVADA POR GESTO HUMANO, SERIE TRES (34.
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-28T16:16Z   # RESERVA desta execucao (passo 5 da secao 1, via 1.2
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         # 2026-12-28T16:55Z. A reserva foi escrita as 16h16Z, PRIMEIRA acao da
+                         # passada, e o bloco cabe em menos de 40 minutos de trabalho — o que
+                         # alongou a passada foi ESPERAR o cron vencer (20.6: ele roda por
+                         # visita E quando devido, e o anterior fora as 16:17:18, logo o
+                         # proximo so venceu as 16:40:09, com 13 GET na home entre os dois).
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-28T16:16Z   # RESERVA desta execucao (passo 5 da secao 1, via 1.2
                          # passo 2), escrita como PRIMEIRA acao e com zero trabalho antes dela.
                          # A hora saiu do `date -u` na mesma linha de comando que a grava.
                          # O comentario anterior segue abaixo pela 28.4:
@@ -1955,6 +2002,83 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  ITENS 2 E 3 DO DESPACHO DE 28/12 FECHADOS NUMA PASSADA SO (18.2), COM BYTE DE TELA.
+  Revisoes 250 e 251 no ar, /status 251 = manifest 251, versao_sync 1.1.5, `ultimo`
+  2026-12-28 16:40:09, e as 10 linhas da revisao corrente dizendo `ok` (10 aplicado(s)
+  contra 10 linhas de item, 10-10=0 pela 20.10), entre elas `snippets/rodametria-f3`.
+  A SERIE DA 34.1 QUEBROU, E QUEBROU PELO MOTIVO CERTO: por trabalho que chegou, nao
+  por gesto. A ronda tecnica das 14h2xZ-14h5xZ deixou despacho NOVO no topo do
+  PROMPT.md, e a propria entrada das 13h16Z pre-registrou essa condicao com estas
+  palavras — 'se a proxima passada reservar a ilha COM A FILA JA ABERTA, a serie
+  QUEBRA por trabalho que chegou'. A fila de construcao nao abriu (abre 29/12), mas o
+  DESPACHO abriu, e pela 34.1 causa diferente a cada passada e fila dificil, nao
+  trava: 'ai valem a 18 e a fila de sempre'. Entao esta passada PROCUROU trabalho.
+  ITEM 2 — FECHADO NOS DOIS `pronto quando`. A F3 imprimia um minimo que a conta da
+  propria frase nao produzia: com 132+100 a tela dizia 'Os 256 kg sao os seus 232 kg
+  mais uma folga de 10%' e 232 x 1,1 da 255,2. O numero estava CERTO e a direcao e
+  REGRA (`_teto()`, com o motivo escrito); o que faltava era a tela dizer isso. Agora
+  a frase carrega o valor EXATO e a CLAUSULA_DO_ARREDONDAMENTO, que tem UM dono em
+  regras/f3.py e vive num SEGUNDO lugar por desenho — o `description` do
+  WebApplication (32.4-c), porque uma IA que leia so ele tem de poder refazer o numero
+  igual ao leitor humano. O molde `margem` virou `minimo_explicado`, com a variante
+  `_exato` para o mundo sem arredondamento: dizer 'a conta da 220 kg e a gente sobe'
+  afirmaria um passo que nao aconteceu. OS CINCO CASOS DO DESPACHO FORAM APERTADOS
+  NUM CHROMIUM, com o numero refeito na mao a partir dos numeros da propria frase:
+  77+100 -> 195 (194,7) · 100+100 -> 220 (exato) · 101+100 -> 222 (221,1) · 119+120 ->
+  263 (262,9) · 132+100 -> 256 (255,2). 5 de 5 FECHAM, e os dois que o despacho
+  nomeou sao os dois que mais divergiam. A frase velha: ZERO ocorrencia no HTML
+  servido, com quebra de cache e sem ela.
+  QUATRO MUTACOES, TODAS REVERTIDAS, e e a segunda que vale: (1) a clausula sai do
+  JSON-LD -> 2 falhas; (2) os dois moldes trocam de lugar -> 12 falhas; (3) o exato
+  volta a passar por `_n()`, que e o arredondamento que CAUSOU o defeito -> 8 falhas;
+  (4) `_teto()` vira arredondamento comum -> 1 falha.
+  UM DEFEITO DE JANELA FOI PEGO ANTES DO AR: o campo renomeou junto com o molde e TRES
+  lugares do snippet o liam direto do banco. Dentro de UMA revisao o Sync aplica
+  dados/* e snippets/* no mesmo laco, e entre os dois ha segundos em que o snippet
+  novo le o banco velho — sem recuo, a caixa sairia com UMA frase em vez de duas.
+  Agora os tres passam por rodametria_f3_frase_do_minimo(), com o recuo ao nome
+  antigo, e o portao cobra que ninguem mais leia o campo direto.
+  ITEM 3 — A PREMISSA FOI MEDIDA E E FALSA, E ISSO VAI DITO ANTES DO QUE FOI FEITO. O
+  despacho diz que /veiculos/patinete-eletrico/ presta contas de 60-7 e serve 51. O
+  paragrafo rdm-recusas daquela pagina serve QUATRO oracoes, nao uma, e as duas do
+  meio sao exatamente as que ele da por ausentes: 'Mais uma a busca devolveu nesta
+  leitura e nao entrou' e 'E uma ficou de fora porque e a mesma oferta que a propria
+  loja anuncia duas vezes'. Logo 60-7-1-1 = 51 contra 51 linhas de dado no <tbody>, e
+  as irmas em 60-25=35 contra 35 e 60-57=3 contra 3. 3 DE 3, NAO 2 DE 3 — medido no
+  HTML servido as 16h2xZ, ANTES de qualquer conserto meu. A leitura do despacho parou
+  na primeira oracao, que e a unica que existe em toda pagina: a familia da 20.8, e a
+  mesma armadilha do <tr> do <table>, que inclui o cabecalho e devolve 52 onde ha 51.
+  O QUE FOI ENTREGUE, E ESTAVA MESMO FALTANDO, e a segunda metade do `pronto quando`:
+  a regua no AR, nas tres paginas de uma vez (32.5-b). teste-conta-da-prestacao.php
+  cobra esta soma desde 09/12 e cobra bem, MAS contra numeros['n'], que e o campo do
+  REPOSITORIO — entre o campo e a tabela ha o render, e pagina que servisse um numero
+  de linhas diferente do proprio `n` passaria nos dois portoes. Tres funcoes puras em
+  conferir-produto-no-ar.py fecham o vao (a que le o portugues devolve None onde a
+  frase se cala; a que conta linha recusa tabela sem <tbody>, porque ali nao sabe
+  separar cabecalho de dado), mais a afirmacao que casa o servido com o repositorio.
+  Portao de ar rodado: APROVADO, 1.308 afirmacoes, 0 falha, com as tres linhas de
+  registro dizendo a conta de cada pagina. teste-conta-no-ar.py: 27 afirmacoes, 0
+  falha, com a REGUA VELHA la dentro — a subtracao que o despacho fez — para provar
+  que as duas DISCORDAM no mundo medido, e com o par que fecha o caso: a MESMA pagina
+  aprova com a frase inteira e REPROVA com a frase cortada na primeira oracao.
+  ITEM 1 — FICA ABERTO E E GESTO (sessao da Shopee no Chrome do Raphael). Nao tocado,
+  nao remedido: pela 20.16 regra 1 reler a mesma recusa nao e medicao.
+  BANCADA: 93 portoes, 0 falha, APROVADO (eram 92; o novo e o teste-conta-no-ar.py).
+  conferir-no-ar.py: APROVADO. conferir-produto-no-ar.py: APROVADO.
+  O PROXIMO PASSO DESBLOQUEADO: a fila de construcao abre AMANHA, 29/12, com o
+  criterio pre-registrado desde 11/12 no campo criterio_da_proxima_remedicao da
+  scooter eletrica (301 mil buscas/mes) e os tres desfechos escritos antes do dado —
+  NASCE, SAI DA SERIE ou VIRA DECISAO DE OUTRA CAMADA. Pela segunda metade da 30.9
+  essa remedicao PEGA CARONA e nao e bloco sozinha. Da porta, o que fica e
+  reconferencia e nao conserto (19.4(c)), nas mesmas tres perguntas: se o contador
+  passou de 19 episodios ou 73 leituras no chao, se a linha de 27/12 20:22 ainda esta
+  na janela do /status, e se o episodio de 22:22Z continua aberto. ESSA SEGUNDA
+  PERGUNTA FOI MEDIDA AGORA, porque este desembarque e justamente o que a faz rolar:
+  a linha de 27/12 20:22 CONTINUA na janela, na posicao 12 de 15, e as 11 linhas da
+  revisao 251 a empurraram para la (antes era a do topo). Ela sai na proxima leva de
+  quatro linhas, e a copia em dados/consertos.md passa a ser a unica que existe — foi
+  para isso que a passada das 10h16Z a copiou, e a 20.13 e a regra.
+  O BLOCO ANTERIOR SEGUE ABAIXO PELA 28.4:
   TRAVADA POR GESTO HUMANO, SERIE TRES — O GATILHO DA 34.2 DISPAROU E ESTA PASSADA
   NAO PROCUROU TRABALHO DENTRO DA ILHA: ela mediu, escalou e fechou. ZERO BYTE DE
   TELA, revisao 249 = manifest 249, nenhum arquivo de publicacao tocado.

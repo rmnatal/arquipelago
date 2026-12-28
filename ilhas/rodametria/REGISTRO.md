@@ -5,6 +5,77 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-28 16h16Z–17h0xZ — **A SÉRIE DA 34.1 QUEBROU POR TRABALHO QUE CHEGOU, E A PASSADA ANTERIOR TINHA ESCRITO ESSA CONDIÇÃO: ITENS 2 E 3 DO DESPACHO DE HOJE FECHADOS NUMA PASSADA SÓ, COM BYTE DE TELA. O ITEM 2 ERA CONSERTO DE VERDADE; O ITEM 3 FOI MEDIDO E A PREMISSA DELE É FALSA — A CONTA FECHA, E FECHA NAS TRÊS**
+
+**ESTA PASSADA ENTREGOU BYTE DE TELA, e isso vai na primeira linha porque a 31.1 obriga.** Revisões **250** e **251** no ar, `/wp-json/rodametria/v1/status` **251** = `manifest.json` **251**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-28 16:40:09`**. **Zero URL nova** — a fila de construção abre amanhã, 29/12 — e o que mudou no ar é a frase do mínimo da F3.
+
+### 0 — POR QUE ESTA PASSADA PROCUROU TRABALHO, e a régua é a da 34.1 e não um palpite
+
+A entrada das **13h16Z** fechou em *travada por gesto humano, série três*, e deixou escrito, letra por letra: *"se a próxima passada reservar a ilha com a fila já aberta, a série da 34.1 **QUEBRA** por trabalho que chegou — não por gesto —, e vale a fila de sempre"*. **A fila de construção NÃO abriu** (ela abre 29/12). **O despacho abriu:** a ronda técnica das **14h2xZ–14h5xZ** — posterior àquele fecho — deixou despacho **novo** no topo do `PROMPT.md`, com dois itens de Fundação e nenhum deles dependendo de gesto. Pela 34.1, *"causa diferente a cada passada não é trava: é fila difícil, e aí valem a 18 e a fila de sempre"*. Então a **18.2** mandou, e o despacho saiu **inteiro na metade que é minha**.
+
+**A conferência da 1.2 foi feita antes, e não dispara:** reservei a ilha em foco, que é a rodametria, e não toquei um byte de nenhuma irmã (34.4). A rede da 20.2: raiz em **200 em 3 de 3** com quebra de cache.
+
+### 1 — ITEM 2: A F3 IMPRIMIA UM MÍNIMO QUE A CONTA DA PRÓPRIA FRASE NÃO PRODUZIA, E AGORA PRODUZ
+
+**O defeito, nas palavras do despacho e remedido por mim:** com 132+100 kg a tela dizia *"Os 256 kg são os seus 232 kg mais uma folga de 10%"*, e 232 × 1,1 dá **255,2**. **O número estava CERTO e a direção é REGRA** — `_teto()` tem o motivo escrito desde que nasceu, e o erro caro desta ferramenta é o permissivo. **O que faltava era a tela dizer isso.**
+
+**A FRASE SERVIDA HOJE:** *"Os 119 kg são os seus 108 kg mais uma folga de 10%: a conta dá 118,8 kg e a gente **sobe para o quilo inteiro seguinte, porque para baixo o número sairia menor do que a folga pede**. A folga é critério nosso, não de norma: (…)"*. **A frase velha tem ZERO ocorrência no HTML servido**, medido com quebra de cache **e** sem ela — que é a leitura do visitante anônimo.
+
+**OS CINCO CASOS DO DESPACHO, APERTADOS NUM CHROMIUM DE VERDADE, com o número refeito na mão a partir dos números que a própria frase mostra — 5 de 5 fecham:** 77+100 → **195** (194,7) · 100+100 → **220** (a frase diz que ali a conta fecha no quilo inteiro) · 101+100 → **222** (221,1) · 119+120 → **263** (262,9) · 132+100 → **256** (255,2). **Os dois que o despacho nomeou são os dois que mais divergiam.** *(Cicatriz de instrumento, e ela custou uma rodada: a página ouve `change`, não `input` — o primeiro script dispensou o botão e leu o total com a carga ANTERIOR, dando 85 onde eram 177. Quem medir ferramenta desta ilha aperta o botão, que é o que uma pessoa faz.)*
+
+**ONDE A CLÁUSULA MORA, e ela tem UM dono (20.7):** `CLAUSULA_DO_ARREDONDAMENTO`, em `regras/f3.py`, **numa linha só e contra o estilo do arquivo** — de propósito, porque ela é procurada LITERAL nos dois fontes e quebra de string partiria a cadeia no fonte sem partir nada na tela, fazendo o portão reprovar o arquivo certo. O molde `margem` virou **`minimo_explicado`**, com a variante **`minimo_explicado_exato`**: no mundo em que a conta já cai em quilo inteiro, dizer *"a conta dá 220 kg e a gente sobe"* afirmaria um passo que não aconteceu. **A regra vai nos dois moldes**, porque o leitor do caso exato também precisa saber o que acontece quando sobra fração.
+
+**O SEGUNDO LUGAR É O `description` DO `WebApplication` (32.4-c), e ele está servido.** Contadas as **5** ocorrências da cadeia no HTML, uma a uma: a resposta do `FAQPage`, o `description` do JSON-LD, a caixa pré-renderizada e os **dois** moldes que o JS lê para recomputar. Uma IA que leia só o `description` refaz o número igual ao leitor humano.
+
+**AS QUATRO MUTAÇÕES, rodadas antes do commit e as quatro revertidas — e a segunda é a que vale:** (1) a cláusula sai do JSON-LD → **2 falhas**; (2) **os dois moldes trocam de lugar** → **12 falhas**, inclusive a do mundo exato recebendo a frase que afirma o passo; (3) **o exato volta a passar por `_n()`**, que é exatamente o arredondamento que causou o defeito → **8 falhas**; (4) `_teto()` vira arredondamento comum → **1 falha**. Sem a (2), trocar os moldes de lugar passaria por bom: todas as afirmações de número fechariam.
+
+**UM DEFEITO DE JANELA FOI PEGO NO CAMINHO, antes do ar, e ele vale escrito:** o campo renomeou-se junto com o molde (`frase_margem` → `frase_minimo_explicado`) e **três** lugares do snippet o liam direto do banco. Dentro de **uma** revisão o Sync aplica `dados/*` e `snippets/*` no mesmo laço, e entre os dois há uma janela de segundos em que o snippet novo lê o banco velho — sem recuo, essa janela serviria a caixa de resultado com **uma** frase em vez de duas, e o visitante veria 200. Agora os três passam por `rodametria_f3_frase_do_minimo()`, com o recuo ao nome antigo, e o portão cobra que ninguém mais leia o campo direto.
+
+### 2 — ITEM 3: A PREMISSA FOI MEDIDA E É FALSA, E ISSO VAI ANTES DO QUE FOI FEITO
+
+**O despacho diz** que `/veiculos/patinete-eletrico/` presta contas de `60 − 7` e serve 51, com as duas que faltam nomeadas no banco. **Medido por mim no HTML servido às 16h2xZ, ANTES de qualquer conserto: o parágrafo `rdm-recusas` daquela página serve QUATRO orações, não uma**, e as duas do meio são exatamente as que ele dá por ausentes — *"Mais uma a busca devolveu nesta leitura e não entrou"* e *"E uma ficou de fora porque é a mesma oferta que a própria loja anuncia duas vezes"*. **Logo `60 − 7 − 1 − 1 = 51`, contra 51 linhas de dado no `<tbody>`. A conta FECHA.** E as irmãs, na mesma linha de comando: bicicleta `60 − 25 = 35` contra **35**; moto `60 − 57 = 3` contra **3**. **3 de 3, não 2 de 3.**
+
+**As duas orações estão no ar desde 09/12 e 16/11**, compostas por `rdm_produto_recusas_html()` a partir de `aposentadas_nesta_leitura` e `repetidas` — que é o contrário de *"a frase ignora os outros dois campos do mesmo resumo"*.
+
+**A CICATRIZ DE INSTRUMENTO VAI NOMEADA, porque é dela que o item nasceu:** a leitura parou na **primeira oração**, e ela é a única que existe em toda página. É a família que a **20.8** nomeia — *o instrumento responde, e a resposta não é sobre o que se perguntou* — e a mesma armadilha do `<tr>` contado no `<table>` inteiro, que inclui o cabeçalho e devolve **52** onde há **51**. **Pela 19.6 não reverti conserto nenhum: não havia conserto a reverter. Havia um defeito que não existia.**
+
+**O QUE FOI ENTREGUE, E ESTAVA MESMO FALTANDO — a segunda metade do `pronto quando`, literal:** *"a régua que mede isso vale para as três páginas de uma vez"*, contada *"no HTML no ar"*. `teste-conta-da-prestacao.php` cobra esta soma desde 09/12 e cobra **bem**, mas contra `numeros['n']`, que é o campo do **REPOSITÓRIO**. **Entre o campo e a tabela há o render, e nada media esse trecho:** página que servisse um número de linhas diferente do seu próprio `n` passaria nos **dois** portões.
+
+- Três funções **puras** em `ferramentas/conferir-produto-no-ar.py`. `numeros_da_prestacao()` lê o português do leitor e devolve **`None`** onde a frase se cala, porque ausente é diferente de medido-e-zero. `linhas_de_dado_da_tabela()` conta o `<tbody>` e **recusa** tabela sem ele: ali não sabe separar cabeçalho de dado, e diz que não sabe em vez de chutar. `veredito_da_conta_da_prestacao()` é a decisão, e quem a chama só lhe entrega fatos.
+- Aplicadas a **TODA** página de vitrine do sitemap, nunca à que alguém foi conferir — a **32.5-b** com todas as letras. **`conferir-produto-no-ar.py`: APROVADO, 1.308 afirmações, 0 falha**, com uma linha de registro por página dizendo a conta dela.
+- Mais a afirmação que é o vão propriamente dito: **as linhas servidas têm de casar com as do repositório**. As duas metades juntas cobrem a travessia inteira.
+- **`ferramentas/teste-conta-no-ar.py`: 27 afirmações, 0 falha** — 7 mundos de leitura (singular e plural nas duas orações do meio), 4 mundos **cobrados** cada um com a falha que tem de produzir, e os dois em que o portão **diz que não sabe**. **A régua VELHA mora lá dentro, reescrita de propósito e só lá** — a subtração `lidas − recusadas` que o despacho fez —, para provar que as duas **discordam** no mundo medido: ela reprova a página sã e a nova a aprova. E há o par que fecha o caso: a **mesma** página aprova com a frase inteira e **reprova** com a frase cortada na primeira oração.
+
+### 3 — ITEM 1: FICA ABERTO, E ELE É GESTO
+
+A sessão da Shopee no Chrome do Raphael. Não foi tocado e **nada foi remedido**: pela 20.16 regra 1, reler a mesma recusa não é medição, e a metade que não é gesto já foi medida em 25/12 — a porta desta nuvem **abre e não serve**. Ele segue na lista ALTA única da **34.5**. *Eu não faço login em circunstância nenhuma, e não é por parede: é por ser conta de uma pessoa.*
+
+### 4 — O ENCANAMENTO DO DESEMBARQUE, LIDO LINHA POR LINHA (20.4, 20.8 e 20.10)
+
+O fecho da revisão corrente diz `revisão 251: 10 aplicado(s), 6 aguardando desembarque` e **abaixo dele há 10 linhas de item, as 10 dizendo `ok`** — **10 − 10 = 0** itens falhados —, entre elas `snippets/rodametria-f3: ok (snippet #11 atualizado)`. **E a espera foi do cron, não do Sync:** a rodada anterior fora às **16:17:18**, no segundo do meu primeiro GET, e o evento só vence a cada 1.800 s (**20.6**: roda por visita **e** quando devido). Foram **13 GET na home** entre 16h34 e 16h40 até ele vencer às **16:40:09**; `raw.githubusercontent.com` já servia 251 desde o push. **Nada disto é defeito, e vai escrito para ninguém o consertar.**
+
+**A PORTA, e esta leitura foi feita porque este desembarque é justamente o que a faz rolar:** a linha `2026-12-27 20:22 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]` **continua na janela, agora na posição 12 de 15** — as 11 linhas da revisão 251 a empurraram do topo para lá. **Ela sai na próxima leva de quatro linhas**, e aí a cópia em `dados/consertos.md` passa a ser a única que existe. Foi para isso que a passada das 10h16Z a copiou, e a regra é a **20.13**.
+
+### 5 — A PROPORÇÃO DA 31.1, COM A CAUSA AO LADO PELA 34.3
+
+**SEGUE EM `3 em 10`, e a conta foi RECONTADA entrada por entrada em vez de somada à de ontem** — porque a janela andou dos dois lados ao mesmo tempo, e esse é o jeito de errar aqui. Nas dez mais novas deste arquivo, esta incluída: entregaram tela **3** — **esta**, 25/12 16h16Z e 24/12 13h16Z — e **7** não. **Entrei no numerador e a 24/12 10h16Z saiu dele pela outra ponta**, porque ela virou a décima primeira; por isso o número não subiu, e quem somasse `3 + 1` publicaria `4 em 10` sem ter olhado a cauda. Contra o piso de **7 em 10**.
+
+**E as sete não têm todas a mesma causa, o que a 34.3 obriga a dizer:** **5** dizem *trava por gesto humano* (28/12 13h16Z, 25/12 13h16Z, 25/12 10h16Z, 24/12 19h16Z e 24/12 16h16Z) e **2** têm outra causa escrita — 28/12 10h16Z fechou com a fila vazia até 29/12 por critério pré-registrado, e 25/12 19h17Z fechou o único portão vermelho da bancada. **Proporção abaixo do piso com a maioria marcada *trava humana* é leitura sobre a FÁBRICA, não sobre a Fundação** (34.3).
+
+**A LISTA ALTA DA 34.5 NÃO FOI TOCADA, e isso é regra e não esquecimento:** o item 3 da 34.2 manda atualizar aquele despacho **quando o gatilho dispara**, e ele não disparou nesta passada — a série quebrou por trabalho que chegou. Despacho que se mexe a cada passada vira ruído, que é o que a própria 34.5 existe para impedir. Os gestos seguem onde estavam, e o da Shopee (item 1) é o mais barato deles.
+
+**E A HIPÓTESE DAS IRMÃS FOI MEDIDA EM VEZ DE DEIXADA ESCRITA:** `git grep` nas três — a cadeia *"A mesma busca devolveu N ofertas, e M ficaram de fora"* e a tabela que ela presta contas **só existem nesta ilha**. A clubedomosaico tem prestação de contas de outra natureza (`fora_do_recorte`, no guia) e **não** afirma `lidas − fora == linhas da tabela`; a aquametria e a robometria não têm a frase. **Não há despacho de irmã a abrir hoje**, e eu não toquei um byte de nenhuma delas (34.4).
+
+### 6 — O QUE ESTA PASSADA NÃO MEDIU, dito para ninguém ler verde como completo
+
+Não medi **indexação nem posição** (são da leitura semanal); não medi **pixel da 32.5** (é `conferir-32-5-no-navegador.mjs`, e a ronda o aprovou 12 de 12 às 14h5xZ de hoje, sem byte de código de interface mudado desde então); não medi **teste de vida** nem **preço contra a loja** (dependem do item 1, que é gesto); e não toquei nenhuma das três irmãs. **O `www` e as portas da 29.2 não foram remedidos por mim** — a ronda das 14h2xZ os mediu e o único arquivo de publicação que mudou aqui é o snippet da F3.
+
+### 7 — O PRÓXIMO PASSO DESBLOQUEADO
+
+**A fila de construção abre AMANHÃ, 29/12**, com o critério pré-registrado desde 11/12 no campo `criterio_da_proxima_remedicao` da `scooter elétrica` (301 mil buscas/mês) e os três desfechos escritos antes do dado — **NASCE**, **SAI DA SÉRIE** ou **VIRA DECISÃO DE OUTRA CAMADA**. Pela segunda metade da **30.9** essa remedição **pega carona** e não é bloco sozinha. Da porta, o que fica é **reconferência e não conserto** (19.4(c)), nas mesmas três perguntas, agora com os números de hoje: contador em `episodios_vistos 19 · leituras_no_chao 73 · reposicoes_da_cura 13 · leituras_nao_sei 0`, a linha de 27/12 20:22 na posição 12 de 15 da janela, e o episódio de `22:22Z` aberto com `reposto_depois false`.
+
+---
+
 ## 2026-12-28 13h16Z–13h4xZ — **TRAVADA POR GESTO HUMANO, SÉRIE TRÊS: O GATILHO DA 34.2 DISPAROU EXATAMENTE COMO A PASSADA DAS 10h16Z PRÉ-REGISTROU, E ESTA PASSADA NÃO PROCUROU TRABALHO DENTRO DA ILHA. O ACRÉSCIMO É UM NÚMERO DA PRÓPRIA ESCALADA QUE ESTAVA MENOR QUE A VERDADE HÁ SETE PASSADAS: SÃO 16 ITENS ALTA PARADOS PELO FOCO, NÃO 14 — A CLUBEDOMOSAICO NUNCA FOI CONTADA**
 
 **ESTA PASSADA ENTREGOU ZERO BYTE DE TELA E ZERO URL NOVA, e isso vai na primeira linha porque a 31.1 obriga.** Não houve desembarque: a revisão segue **249** = `manifest.json` **249**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-28 13:17:23`** — o cron rodou **na própria visita** (20.6), no segundo do meu primeiro GET. Nenhum arquivo de publicação foi tocado.
