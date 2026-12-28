@@ -3,6 +3,28 @@
 
 > # ⛔ PORTÃO 3.0-d ABERTO — ESTE DOSSIÊ NÃO AUTORIZA NASCIMENTO DE ILHA
 >
+> **PONTEIRO DO PENTE FINO, 28/12/2026 — ESTE CARIMBO ESTÁ VENCIDO NAS DUAS METADES, E AS DUAS FORAM MEDIDAS NO DISCO.**
+> **(a) O volume que ele diz faltar FOI MEDIDO, em 27/10/2026, e matou o nicho.** `bussola/cacados.md` traz, na
+> linha de 27/10/2026: *"camametria (lençol por medida e aba) | 3.0-d (volume) | universo medido ≈ 130 mil/mês →
+> teto ≈ 810 visitas/dia"*. Esta pasta inteira — `DOSSIE.md` e `VOZ.md` — não tem **uma** menção a isso: medido
+> hoje com `grep -n "27/10\|caçad\|reprovad"` nos dois arquivos, **zero linha**. É letra por letra a cicatriz que o
+> `ilhas/ohmetria/PROMPT.md` já registra para o som automotivo (*"a Bússola fechou este nicho (…) e nenhum arquivo
+> desta pasta dizia isso"*).
+> **(b) A trava citada DEIXOU DE SER ELIMINATÓRIA em 27/10/2026, pela 0.9 da `BUSSOLA.md`** — *"A 3.0-c.1 e a
+> 3.0-d.1 (1.000 visitas/dia) deixam de ser eliminatórias"* —, substituída pelo piso de **comissão projetada de
+> R$ 10.000/mês** no conservador, só Shopee. A `bussola/fila.md` recebeu ponteiro disto em 16/11 e outro em 21/12;
+> **esta pasta e a da pneumetria são a quarta e a quinta ocorrência da mesma frase, e nenhuma das duas passadas
+> perguntou ao disco quem mais a afirmava.** A linha 58 deste arquivo (*"Portão eliminatório aberto"*) é a mesma
+> ponta velha.
+> **O que NÃO mudo, de propósito:** o veredito. Dossiê de nicho caçado não vira dossiê aprovado por correção de
+> auditor, e a linha `pendente` da `fila.md` é gesto do Raphael — está na lista PRECISA DO RAPHAEL do relatório.
+> **De carona, duas contagens deste mesmo arquivo, medidas por mim:** a linha 23 diz *"Quatro dos dez anúncios"*
+> e as linhas 99 e 179 dizem **cinco** (`fila.md:440` também diz 5, e a tabela (c) tem cinco títulos com a altura:
+> #2, #3, #4, #8 e #9) — **o errado é a linha 23**; e *"seis lojas já publicam a tabela"* (linhas 12, 49, 184, mais
+> `VOZ.md:35`, `rodadas/008.md:61` e `fila.md:440`) está acima de uma enumeração de **cinco lojas e um PDF de
+> lavanderia de 2012** — são **cinco** lojas, e a consequência escrita (*"é a sétima"*) herda o erro: seria a sexta.
+> **O texto original de tudo isto fica de pé pela 28.4.**
+>
 > Mesmo carimbo do dossiê irmão: a trava de **1.000 visitas/dia de intenção de compra** exige volume medido no
 > Planejador, e a rodada 008 **não alcançou o Planejador**. O **M** também não está calculado — o painel de
 > afiliado exige login. Os preços de (c) vêm de PDP indexada da Shopee, com data: servem de ordem de grandeza,

@@ -2,6 +2,41 @@
 
 Uma linha por nicho, só para não testar de novo. Não é relatório.
 
+> **PONTEIRO DO PENTE FINO, 28/12/2026 — A COLUNA "exigiria ≈ R\$ X por venda em top-3" CARREGA DUAS RÉGUAS DIFERENTES, E
+> O MESMO VOLUME RECEBE RESPOSTAS QUE DIFEREM POR UM FATOR DE EXATAMENTE DOIS. NÃO MUDEI UMA LINHA — É
+> PRECISA DO RAPHAEL.**
+>
+> **Medido por script sobre as 149 linhas desta tabela que trazem o par (volume, R\$ por venda), não estimado:** o
+> produto `volume × R\$ por venda` tem de ser **constante** dentro de uma régua. Ele não é. **91 linhas** fecham em
+> **≈ 15,3 milhões** e **45 linhas** fecham em **≈ 7,6 milhões**. Exemplos no mesmo volume: `135 mil/mês` →
+> **R\$ 56** (porcelanato, 30/11) e **R\$ 57** (prateleira, 21/12), mas **R\$ 113** (porta de madeira, 10/12);
+> `90,5 mil/mês` → **R\$ 84** (berço, 30/11; forro PVC, 21/12) e **R\$ 169** (martelete e lixadeira, 14/12).
+>
+> **Qual das duas é a régua em vigor, e isto está escrito em dois lugares.** A **0.9** da `BUSSOLA.md` (27/10/2026)
+> põe o piso de **R\$ 10.000/mês** de comissão projetada e manda calculá-lo como *visitas/dia conservador × 1% × 30
+> × ticket mediano × comissão mediana*; e `bussola/medicoes/volume-cacada-2026-11-30.md:15` e
+> `volume-cacada-2026-12-07.md:17` escrevem a conta fechada: *"o piso de R\$ 10.000/mês da 0.9 exige volume × R\$ por
+> venda ≥ ≈ **7,6 milhões**"*, no melhor caso (top-3, 18,7%, só o desconto de IA × 0,7). Refeita por mim:
+> 10.000 × 30 ÷ (0,187 × 0,7 × 0,01 × 30) = **7,639 milhões**. **A base de 15,3 milhões é a mesma conta com um
+> desconto de ×0,5 a mais** — o que `bussola/medicoes/volume-cacada-2026-10-29.md:10` usa como método
+> (*"top-3, 18,7% × 0,5 × 0,7"*). As duas são métodos documentados; **o que não é defensável é a mesma coluna
+> apresentar as duas sem dizer qual usou.**
+>
+> **E há uma regressão datada, que é a parte que não tem leitura defensável:** a régua dos 7,6 milhões foi escrita
+> em **30/11/2026**, e as rodadas de **30/11, 03/12 e 07/12** a aplicaram. As de **10/12 e 14/12** voltaram à base
+> antiga — **16 nichos mortos com a barra de entrada no dobro da régua que já estava escrita** —, e as de 17/12,
+> 21/12 e 24/12 voltaram para os 7,6 milhões.
+>
+> **O que isto custa, dito sem inflar:** a coluna é o número que esta tabela apresenta como motivo da morte do
+> nicho, e sob a régua em vigor cada uma dessas 91 linhas exigiria **metade** do que está escrito. A tabela não
+> publica o limiar contra o qual o número é comparado, então **não afirmo que algum nicho teria sobrevivido** —
+> afirmo que 91 das 149 linhas foram julgadas por uma régua que a lei em vigor não é.
+>
+> **Por que NÃO corrigi:** reescrever o número pode ressuscitar nicho, e ressuscitar nicho muda a ordem da fila,
+> que é a linha que esta rotina não cruza. **A decisão é dele:** (a) carimbar as 91 linhas da base antiga como
+> "base ×0,5, método de 29/10", mantendo o veredito; (b) remedir as 16 linhas de 10/12 e 14/12 pela régua em vigor;
+> ou (c) declarar que a base ×0,5 é a régua e corrigir a 0.9 e as três medições. **Nada aqui foi alterado.**
+
 | data | nicho | portão que matou | número |
 |---|---|---|---|
 | 21/10/2026 | jardinagem | 3.0-d (só 5,2% das buscas terminam em produto) | 73 visitas/dia de compra |

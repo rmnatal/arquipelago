@@ -2,7 +2,8 @@
 ilha: rodametria
 estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha SERVE PAGINA. Duas URLs no wp-sitemap.xml, as duas em 200, com a casca e a F2 desembarcadas na revisao 9 e os dois portoes de ar APROVADOS. Antes deste dia a ilha tinha banco e nenhum byte que um visitante visse.
 prioridade: 1
-piso: abaixo              # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
+piso: abaixo              # PENTE FINO 28/12/2026: a oracao `e primeira_indexacao null` E A PONTA VELHA — a linha `primeira_indexacao:` deste mesmo cabecalho traz `2026-11-11`, PREENCHIDA PELA LEITURA SEMANAL DE 09/12/2026, e o comentario dela ja escreve a consequencia (os 21 dias da 21.1 fecharam em 02/12 e o que falta para o piso e so volume). A correcao de 04/12 abaixo mexeu SO no numero de URLs e deixou esta oracao descrevendo o mundo anterior a 09/12 — que e a familia que o proprio comentario nomeia duas oracoes adiante. O resto da linha continua certo: 12 URLs contra as 40 da 21.1.
+                          # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
 urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na mesma linha
                          # porque a 31.1 obriga. As 12 foram CONTADAS no sitemap SERVIDO desta
                          # passada, por ocorrencia de <loc> com `grep -o` e nunca por linha, e
@@ -3531,9 +3532,17 @@ a **fábrica**, e isso se escreve no despacho, que é o canal da 12.2:
 
 ## A série da cura da porta só existe aqui, e isso foi medido
 A linha `cura da porta:` que o `/status` serve vive numa janela de **15
-linhas** que rola a cada desembarque. A única cura que já disparou escreveu
+linhas** que rola a cada desembarque. ~~A única cura que já disparou escreveu
 **uma** linha, às 16:25Z de 12/11/2026, e em **21 horas** ela já não estava no
-log — medido em 13/11/2026. A cópia foi feita a tempo e está em
+log — medido em 13/11/2026.~~
+
+**PENTE FINO, 28/12/2026 — "A ÚNICA CURA QUE JÁ DISPAROU" É AFIRMAÇÃO UNIVERSAL EM TEMPO PRESENTE, E O
+CABEÇALHO DESTE MESMO ARQUIVO A DESMENTE.** Os quatro campos do contador trazem `episodios_vistos` **17** e
+`reposicoes_da_cura` **12** (linhas 1028 e 2613 deste arquivo, e `REGISTRO.md:19`), e `dados/consertos.md` tem
+**13** linhas de cura da porta. A data *"medido em 13/11/2026"* data a medição das 21 horas, **não** a
+universalidade da oração — e por isso ela não é errata deste ponto. **O que a frase ainda acerta, e é o motivo de
+a seção existir:** a janela de 15 linhas do `/status` rola a cada desembarque, então a série só existe aqui. O
+texto original fica de pé pela 28.4. A cópia foi feita a tempo e está em
 `dados/consertos.md`, com o antes e o depois em bytes, que é o que sustenta o
 chamado na HostGator (29.4 e 29.5). **Quem ler uma cura no ar copia a linha na
 mesma passada: o ar esquece** (a regra é a 20.13).

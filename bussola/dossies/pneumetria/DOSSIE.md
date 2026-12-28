@@ -14,6 +14,20 @@
 >
 > **Portanto:** este dossiê tem tudo pronto *menos* as duas medições que só o Raphael faz logado. Ele existe para
 > que, no dia em que essas duas sessões logadas acontecerem, a decisão seja de minutos e não de uma rodada inteira.
+>
+> **PONTEIRO DO PENTE FINO, 28/12/2026 — A FRASE ACIMA ESTÁ VENCIDA NAS DUAS METADES, E AS DUAS FORAM MEDIDAS NO DISCO.**
+> **(a) O volume que ela diz faltar FOI MEDIDO, em 27/10/2026, e matou o nicho.** `bussola/cacados.md` traz, na
+> linha de 27/10/2026: *"pneumetria (compressor e ferramenta pneumática) | 3.0-d (ponte aberta sem volume; cabeças
+> tomadas por ML, Leroy, Telhanorte) | ponte ≈ 230 buscas/mês; `compressor de ar` 110 mil tomada"*. Esta pasta
+> inteira não tem **uma** menção a isso: medido hoje nos dois arquivos, **zero linha**. A decisão não é mais "de
+> minutos" — ela já foi tomada, há dois meses, e o dossiê não sabe.
+> **(b) A trava eliminatória citada na linha 6 DEIXOU DE SER ELIMINATÓRIA em 27/10/2026, pela 0.9 da
+> `BUSSOLA.md`** — *"A 3.0-c.1 e a 3.0-d.1 (1.000 visitas/dia) deixam de ser eliminatórias"* —, substituída pelo
+> piso de **comissão projetada de R$ 10.000/mês** no conservador, só Shopee. A `bussola/fila.md` recebeu ponteiro
+> disto em 16/11 e outro em 21/12; **esta pasta e a da camametria são a quarta e a quinta ocorrência da mesma
+> frase.**
+> **O que NÃO mudo, de propósito:** o veredito, e a linha `pendente` da `fila.md` — é gesto do Raphael, e está na
+> lista PRECISA DO RAPHAEL do relatório. **O texto original fica de pé pela 28.4.**
 
 ---
 

@@ -575,8 +575,8 @@ publicada. Agora a página conta cinco nos dois lugares.)*
 
 | dossiê | nicho | domínio | estado |
 |---|---|---|---|
-| `bussola/dossies/pneumetria/` | Compressor de ar e ferramenta pneumática | **`pneumetria.com.br` LIVRE** (registro.br, 26/10/2026), **não registrado** | `pendente — portão 3.0-d aberto` |
-| `bussola/dossies/camametria/` | Enxoval de cama por medida e altura de colchão | **`camametria.com.br` LIVRE** (registro.br, 26/10/2026), **não registrado** | `pendente — portão 3.0-d aberto` |
+| `bussola/dossies/pneumetria/` | Compressor de ar e ferramenta pneumática | **`pneumetria.com.br` LIVRE** (registro.br, 26/10/2026), **não registrado** | `pendente — portão 3.0-d aberto` **(Pente Fino, 28/12/2026: este nicho foi CAÇADO em 27/10/2026 — `bussola/cacados.md`, portão 3.0-d, ponte ≈ 230 buscas/mês. A palavra `pendente` aqui é a ponta velha; trocá-la é gesto do Raphael e está no relatório desta data.)** |
+| `bussola/dossies/camametria/` | Enxoval de cama por medida e altura de colchão | **`camametria.com.br` LIVRE** (registro.br, 26/10/2026), **não registrado** | `pendente — portão 3.0-d aberto` **(Pente Fino, 28/12/2026: este nicho foi CAÇADO em 27/10/2026 — `bussola/cacados.md`, portão 3.0-d, universo ≈ 130 mil/mês, teto ≈ 810 visitas/dia. A palavra `pendente` aqui é a ponta velha; trocá-la é gesto do Raphael e está no relatório desta data.)** |
 
 Os dois trazem no topo o mesmo carimbo e pelo mesmo motivo: **volume não medido (Planejador) e M não calculado
 (painel)**. Pela 3.0-c.5, nicho sem a medição vai para fora do ranking com o motivo escrito — e é o que está

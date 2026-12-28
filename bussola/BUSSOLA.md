@@ -294,7 +294,7 @@ sem medição própria, conta como fazenda — esteja nomeado aqui ou não. **A 
 definição**, e toda rodada que encontrar um nome novo o acrescenta aqui.
 
 **AMPLIADA NA RODADA 006 (21/10/2026) — trinta e um nomes novos, agrupados por MOLDE, porque é o molde que reconhece
-o próximo.** Catorze candidatos foram medidos e dez morreram; quatro deles morreram por **calculadora já instalada e
+o próximo.** *(**PONTEIRO DO PENTE FINO, 28/12/2026 — SÃO **35**, NÃO 31. Contados por script sobre as linhas 296 a 322 deste arquivo, extraindo os nomes entre crases: **35 domínios distintos**, e **nenhum** deles aparece antes da linha 296 — logo os 35 são novos. A mesma frase está em `bussola/rodadas/006.md:201` (*"Esta encontrou **trinta e um**"*). É a mesma família do *"6 dos 7 fabricantes"* acima de uma lista de oito, corrigido em 21/12; aqui o erro é de **quatro para menos**, e não muda veredito nenhum — a lista é um reconhecedor de molde, não um portão.)* Catorze candidatos foram medidos e dez morreram; quatro deles morreram por **calculadora já instalada e
 ranqueando que não é de varejista nem de fabricante** — ver a proposta de régua no fim deste bloco.
 - **Espelho de oferta de marketplace** (uma página por oferta, título igual ao do anúncio; são afiliados programáticos,
   isto é, concorrentes diretos das ilhas): `escorregaopreco.com.br`, `melhoraopreco.com.br`, `descontostop.com`.

@@ -2389,6 +2389,8 @@ descrição que promete o que a primeira tela recusa é a página se desdizendo 
 título é decisão de posição, não de honestidade**, e quem tem o instrumento para ela é a leitura
 semanal, com o Search Console na mão.
 
+**PONTEIRO DO PENTE FINO, 28/12/2026 — ESTE BLOCO ESTÁ **ABERTO** E A PREMISSA ABAIXO MORREU — QUEM O LER PARA DECIDIR A TROCA DO `<title>` DA HOME DECIDIRÁ SOBRE UM MUNDO QUE ACABOU.** `primeira_indexacao` é **2026-11-11** desde a leitura semanal de **09/12/2026** (`ESTADO.md:758`), e a home **tem** posição medida: `dados/search-console-2026-12-23.md` traz `| / | 4.0 | 1 | 0 | 4-10 |`. **A home tem, sim, posição a perder**, e esta não é mais "a janela mais barata que vai existir". **O que NÃO decido:** se a troca do título continua valendo — isso é a leitura semanal que diz, com a série na mesa. *(As ocorrências de `primeira_indexacao: null` nas linhas 1823 e 2675 estão dentro de blocos `ENTREGUE EM`/despacho datado e são registro histórico: não são defeito.)* O texto original fica de pé pela 28.4.
+
 **A pergunta, para quem tiver o painel aberto:** com `primeira_indexacao: null` e **0 impressão**, a
 home não tem posição a perder — e é a janela mais barata que vai existir para mexer no título. Vale
 levar `CNH` para ele, ou a identidade da ilha paga mais no longo prazo? **A Fundação troca a linha em um
