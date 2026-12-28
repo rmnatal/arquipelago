@@ -16053,3 +16053,54 @@ hint: the same ref.
 **Nenhum arquivo além dos 12 nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória.** Nenhum bloco de fila executado, nenhuma ilha reservada, nenhum cabeçalho de estado mexido, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado, nenhum site verificado, nenhuma conta criada, nenhuma palavra `pendente` da `fila.md` trocada — as edições 3 e 4 só acrescentaram o ponteiro ao lado dela, porque trocá-la é gesto do Raphael. O `ARQUIPELAGO.md` não foi aberto para decidir nada: a decisão veio pronta no disparo.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md`, arquivo **append-only** — nenhuma seção de disparo anterior apagada, reescrita ou resumida, e a da entrega 1 de hoje (`7efdcdf`) segue intacta logo acima. A confirmação final é o `git show --stat` sobre o commit deste log já empurrado ao `main`, registrado na resposta deste disparo.
+
+## 2026-12-28, 12h05–12h12 de Brasília (15h05–15h12 UTC) — RONDA DIÁRIA TÉCNICA DA SENTINELA, ilha RODAMETRIA: as QUATRO mudanças aplicadas byte a byte, num commit só, e o commit está em `origin/main`
+
+**Assunto conferido ANTES do `git fetch`, como a trava manda: É DO ARQUIPÉLAGO.** A instrução fala da ilha **rodametria**, do `PROMPT.md` dela, do `ESTADO.md` dela, do `dados/consertos.md` dela e do `dados/PAINEL.md` da raiz, citando seções do `ARQUIPELAGO.md` (12.2, 18.3, 19.1, 19.2, 19.3, 19.4c, 20.2, 23.1, 23.4, 25.2, 25.4, 25.8, 25.9, 25.10, 25.11, 29.2, 29.4c, 29.5b, 32.5, 33, 34.5) e as outras três ilhas vivas. Nenhum assunto de outro projeto apareceu no disparo, e nenhum dado pessoal de terceiros foi pedido nem escrito — o único nome de pessoa no texto é o do próprio Raphael, sem contato nenhum.
+
+**ZERO decisão desta execução.** As quatro mudanças foram coladas como vieram, sem reformatar, sem corrigir nada que parecesse estranho e sem acrescentar uma linha. Não houve item (a) de arquivo consertado: a ronda fechou com zero conserto, como a instrução já dizia.
+
+**`git status --porcelain` antes do commit (os quatro arquivos, e nada mais):**
+
+```
+ M dados/PAINEL.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+**`git diff --stat` antes do commit:**
+
+```
+ dados/PAINEL.md                     | 79 ++++++++++++++++++++-----------------
+ ilhas/rodametria/ESTADO.md          |  2 +-
+ ilhas/rodametria/PROMPT.md          | 26 ++++++++++++
+ ilhas/rodametria/dados/consertos.md |  1 +
+ 4 files changed, 71 insertions(+), 37 deletions(-)
+```
+
+**Hash do commit que foi ao `main`:** `c75b68235e088dd27fbf4288d788968d6ac95ba7`
+
+Mensagem: `Sentinela 28/12: ronda tecnica rodametria (3 achados, zero conserto), ultima_ronda, consertos.md, PAINEL.md`
+
+**Push conferido, e não presumido:** `git push origin HEAD:main` devolveu `32e8681..c75b682  HEAD -> main`, aceito de primeira, sem recusa, sem rebase e sem force push. Depois disso, `git fetch origin main && git log -1 origin/main` mostra **`c75b68235e088dd27fbf4288d788968d6ac95ba7`** com aquela mesma mensagem — **o commit está em `origin/main`, não só na máquina desta execução.**
+
+**A CONTAGEM DO QUE MUDOU, CONFERIDA RELENDO OS ARQUIVOS NO DISCO DEPOIS DE GRAVAR, e nunca pelo que esta execução acha que escreveu:**
+
+```
+ilhas/rodametria/PROMPT.md           3068 linhas   546386 bytes
+ilhas/rodametria/dados/consertos.md    40 linhas   107350 bytes
+ilhas/rodametria/ESTADO.md           3722 linhas   326110 bytes
+dados/PAINEL.md                        71 linhas    19053 bytes
+```
+
+- **MUDANÇA 1 — `ilhas/rodametria/PROMPT.md`: +26 linhas, nenhuma removida.** A âncora `## DESPACHO REESCRITO PELA 18.3 EM 25/12/2026 ...` existia **1 vez** antes e o bloco novo entrou no lugar dela. Relido depois de gravar: o cabeçalho `## DESPACHO DA SENTINELA — 2026-12-28 (RONDA DIÁRIA TÉCNICA, 14h2xZ–14h5xZ)` existe **1 vez**, na **linha 130** (onde a âncora estava), e a linha original do despacho de 25/12 **continua no arquivo, intacta e também 1 vez**, no fim do bloco novo — que é exatamente o que a instrução pedia. Nada mais foi apagado.
+- **MUDANÇA 2 — `ilhas/rodametria/dados/consertos.md`: +1 linha, nenhuma removida.** O separador `|---|---|---|---|` existia **1 vez** no arquivo (linha 6) e a linha nova entrou **imediatamente depois dele**. Relido depois de gravar: a **linha 7** é a linha nova (`| 2026-12-28 | — (ZERO consertos e nenhum tentado nesta RONDA: ...`) e a **linha 8** é a que antes era a primeira de dado (`| 2026-12-28 | — (ZERO consertos e nenhum tentado: pela **34.2** ...`), ainda lá. A tabela tem agora **34 linhas de dado**. A linha nova é **uma linha só**, como mandado.
+- **MUDANÇA 3 — `ilhas/rodametria/ESTADO.md`: 1 linha trocada por 1 linha.** A linha que começava com `ultima_ronda: 2026-12-25T15:05Z` existia **1 vez** no cabeçalho YAML (que vai da linha 1 à 3644) e terminava em `Hora dada pela Sentinela, que nao tem repositorio.` — as duas pontas conferidas antes de tocar. Relido depois de gravar: existe **1** linha `ultima_ronda:` no arquivo e ela lê `ultima_ronda: 2026-12-28T14:52Z`, numa linha só, sem acentos, como o resto do cabeçalho. Nenhum outro campo foi tocado — nem `ultima_execucao`, nem `urls_publicadas`, nem `executando_desde`.
+- **MUDANÇA 4 — `dados/PAINEL.md`: reescrita inteira, de 14350 para 19053 bytes, 71 linhas.** Relido depois de gravar: começa em `# PAINEL DO ARQUIPÉLAGO` e termina na seção `## Consertos das últimas 24 h (lista mecânica da 19.1)`, com as seções `## Ilhas`, `## Despachos abertos` e `## Precisa do Raphael` no meio, exatamente o conteúdo entre as duas linhas de marcação do disparo e nada fora delas.
+
+**Nenhum passo falhou nesta execução** — nem a leitura das âncoras, nem a gravação, nem o commit, nem o push, nem a conferência em `origin/main`. Não houve recusa do modo automático, não houve conflito e não foi preciso rebase, PR nem nada além do `git push origin HEAD:main` direto.
+
+**Nenhum arquivo além dos quatro nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória e vai num commit seguinte porque precisa carregar o hash do commit do trabalho.** Nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado, nada foi publicado, o Sync não foi acionado e o `ARQUIPELAGO.md` não foi aberto para decidir coisa alguma: a decisão veio pronta no disparo.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md`, sem apagar, reescrever nem resumir uma linha sequer de disparo anterior — o arquivo é append-only e continua sendo.
