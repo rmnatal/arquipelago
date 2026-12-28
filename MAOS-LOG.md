@@ -16104,3 +16104,57 @@ dados/PAINEL.md                        71 linhas    19053 bytes
 **Nenhum arquivo além dos quatro nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória e vai num commit seguinte porque precisa carregar o hash do commit do trabalho.** Nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado, nada foi publicado, o Sync não foi acionado e o `ARQUIPELAGO.md` não foi aberto para decidir coisa alguma: a decisão veio pronta no disparo.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md`, sem apagar, reescrever nem resumir uma linha sequer de disparo anterior — o arquivo é append-only e continua sendo.
+
+---
+
+## Disparo de 28/12/2026, 14h16 de Brasília (17h16 UTC) — Bússola caçadora, gravação da caçada de 28/12
+
+**Assunto:** Bússola (caçada de nicho) — é do Arquipélago, instrução executada.
+
+**Instrução recebida:** acrescentar 18 linhas ao fim de `bussola/cacados.md` e criar `bussola/medicoes/volume-cacada-2026-12-28.md` verbatim, base `b540dd3d8f8f79060dd1d001e74ab04a08ce61fd`, mensagem de commit "Bússola caçadora — 28/12/2026", com dois sha256 para conferir antes do commit.
+
+**Base conferida:** `git log -1 origin/main` antes de começar mostrava exatamente `b540dd3d8f8f79060dd1d001e74ab04a08ce61fd`.
+
+**sha256 conferidos antes do commit — os dois bateram:**
+
+```
+01e925b860679002d3d724cd741f57b73de23c65d21e8873b7a498970634f86a  bussola/cacados.md
+b605ed61305559aa40e060aeb0be0e323911d64fe1d7a52f3c77dca449428fee  bussola/medicoes/volume-cacada-2026-12-28.md
+```
+
+**`git status --porcelain`:**
+
+```
+M  bussola/cacados.md
+A  bussola/medicoes/volume-cacada-2026-12-28.md
+```
+
+**`git diff --stat`:**
+
+```
+ bussola/cacados.md                           | 18 ++++++++++++++++++
+ bussola/medicoes/volume-cacada-2026-12-28.md | 20 ++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+```
+
+**Commit que foi ao `main`:**
+
+```
+340d94ea2b8679d4fc6bb9364e393352d0eaa98f Bússola caçadora — 28/12/2026
+```
+
+Push direto em `git push origin HEAD:main` aceito de primeira (`b540dd3..340d94e`). Nenhum rebase, nenhum force push, nenhum PR.
+
+**Confirmação depois do push:** `git fetch origin main && git log -1 origin/main` devolve `340d94ea2b8679d4fc6bb9364e393352d0eaa98f Bússola caçadora — 28/12/2026`. O commit está em `origin/main`.
+
+**Contagem conferida relendo os arquivos DEPOIS de gravar (não pelo que eu achava ter escrito):**
+
+```
+18   linhas novas com data 28/12/2026 em bussola/cacados.md (grep -c '^| 28/12/2026 |')
+448  linhas totais em bussola/cacados.md
+20   linhas em bussola/medicoes/volume-cacada-2026-12-28.md
+```
+
+**Nenhum arquivo além dos dois nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória e vai num commit seguinte porque precisa carregar o hash do commit do trabalho.** Nada foi reformatado, nenhuma linha foi acrescentada além das que vieram na instrução, nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado, nada foi publicado, o Sync não foi acionado e o `ARQUIPELAGO.md` não foi aberto.
+
+**Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md`, sem apagar, reescrever nem resumir uma linha sequer de disparo anterior — o arquivo é append-only e continua sendo.
