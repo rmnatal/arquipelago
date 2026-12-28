@@ -428,3 +428,21 @@ Uma linha por nicho, só para não testar de novo. Não é relatório.
 | 24/12/2026 | enceradeira e extratora de estofado | volume | 12,1 mil + 110/mês |
 | 24/12/2026 | cadeira de manicure e maca de massagem | volume | 5,4 mil + 3,6 mil/mês |
 | 24/12/2026 | bagageiro de moto, amplificador de guitarra, toalheiro aquecido, aspirador automotivo, bomba de bicicleta, rolo de treino, cobertor elétrico | volume | 4,4 mil / 2,9 mil / 3,6 mil / 2,9 mil / 2,4 mil / 1,9 mil / 720/mês |
+| 28/12/2026 | relógio feminino | seção 2 (decisão não paramétrica) | 165 mil/mês |
+| 28/12/2026 | perfume masculino | seção 2 (decisão não paramétrica) | 165 mil/mês |
+| 28/12/2026 | tênis masculino | seção 2 (decisão de estilo; numeração já morta por calculadora) | 301 mil/mês |
+| 28/12/2026 | cama de solteiro | volume | 110 mil/mês → exigiria ≈ R$ 69 por venda em top-3 |
+| 28/12/2026 | antena digital | volume | 90,5 mil/mês → exigiria ≈ R$ 84 por venda em top-3 |
+| 28/12/2026 | chave de impacto | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 28/12/2026 | jogos de PS5 | volume | 49,5 mil/mês → exigiria ≈ R$ 154 por venda em top-3 |
+| 28/12/2026 | modelador de cachos | volume | 40,5 mil/mês → exigiria ≈ R$ 189 por venda em top-3 |
+| 28/12/2026 | ferro de solda | volume | 40,5 mil/mês → exigiria ≈ R$ 189 por venda em top-3 |
+| 28/12/2026 | interface de áudio | volume | 22,2 mil/mês |
+| 28/12/2026 | gaiola | volume | 22,2 mil/mês |
+| 28/12/2026 | inversor de frequência | volume | 14,8 mil/mês |
+| 28/12/2026 | turbina automotiva | volume | 14,8 mil/mês |
+| 28/12/2026 | casinha de boneca | volume | 14,8 mil/mês |
+| 28/12/2026 | motor elétrico | volume | 9,9 mil/mês |
+| 28/12/2026 | alarme residencial | volume | 8,1 mil/mês |
+| 28/12/2026 | sensor de estacionamento | volume | 6,6 mil/mês |
+| 28/12/2026 | extrator de suco e luminária solar | volume | 4,4 mil + 4,4 mil/mês |
