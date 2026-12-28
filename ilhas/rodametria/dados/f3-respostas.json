@@ -3,7 +3,7 @@
   "ilha": "rodametria",
   "ferramenta": "F3",
   "bloco": "4c",
-  "gerado_em": "2026-12-24",
+  "gerado_em": "2026-12-28",
   "gerado_por": "ferramentas/gerar-f3.py",
   "referencia": "regras/f3.py",
   "especificacao": "dados/especificacao-calculadoras.md (secao 3)",
@@ -50,7 +50,8 @@
   "frases_molde": {
     "precisa": "Você e o que carrega dão {total} kg. Procure um que declare pelo menos {minimo} kg de carga máxima.",
     "precisa_sem_carga": "Com {piloto} kg, procure um que declare pelo menos {minimo} kg de carga máxima.",
-    "margem": "Os {minimo} kg são os seus {total} kg mais uma folga de {pct}% — critério nosso, não de norma: quem compra um que não aguenta o peso perde o veículo e pode se machucar, e quem compra com folga paga um pouco mais.",
+    "minimo_explicado": "Os {minimo} kg são os seus {total} kg mais uma folga de {pct}%: a conta dá {exato} kg e a gente sobe para o quilo inteiro seguinte, porque para baixo o número sairia menor do que a folga pede. A folga é critério nosso, não de norma: quem compra um que não aguenta o peso perde o veículo e pode se machucar, e quem compra com folga paga um pouco mais.",
+    "minimo_explicado_exato": "Os {minimo} kg são os seus {total} kg mais uma folga de {pct}%, e aqui a conta fecha no quilo inteiro — quando sobra fração, ela sobe para o quilo inteiro seguinte, porque para baixo o número sairia menor do que a folga pede. A folga é critério nosso, não de norma: quem compra um que não aguenta o peso perde o veículo e pode se machucar, e quem compra com folga paga um pouco mais.",
     "rotulo_precisa": "A carga máxima que você precisa",
     "titulo_folga": "Aguentam com folga",
     "titulo_no_limite": "Passam, mas no limite",
@@ -88,7 +89,7 @@
     "peso_total_tela": "108",
     "carga_minima_tela": "119",
     "frase_precisa": "Você e o que carrega dão 108 kg. Procure um que declare pelo menos 119 kg de carga máxima.",
-    "frase_margem": "Os 119 kg são os seus 108 kg mais uma folga de 10% — critério nosso, não de norma: quem compra um que não aguenta o peso perde o veículo e pode se machucar, e quem compra com folga paga um pouco mais.",
+    "frase_minimo_explicado": "Os 119 kg são os seus 108 kg mais uma folga de 10%: a conta dá 118,8 kg e a gente sobe para o quilo inteiro seguinte, porque para baixo o número sairia menor do que a folga pede. A folga é critério nosso, não de norma: quem compra um que não aguenta o peso perde o veículo e pode se machucar, e quem compra com folga paga um pouco mais.",
     "frase_convite_f2": "A conta de autonomia trabalha com a bateria e com o relevo, e é aberta sobre o que ela não faz: o peso de quem pilota não entra no cálculo, porque não existe régua publicada de quanto cada quilo custa em watt-hora por km.",
     "frases_vazio": [
       "3 dos 3 veículos que declaram carga máxima no nosso banco aguentariam os seus 108 kg com folga — e nenhum deles tem oferta aberta hoje. Não montamos vitrine com item sem link de loja, porque o botão que não leva a lugar nenhum é pior que a ausência dele. Os nomes estão logo abaixo, com a carga de cada um."

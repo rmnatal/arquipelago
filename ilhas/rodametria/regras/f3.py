@@ -72,6 +72,27 @@ CONSTANTE_DA_MARGEM = "margem-de-carga-f3"
 CONSTANTE_DA_RESSALVA = "ressalva-desempenho-perto-do-teto-de-carga"
 CONSTANTE_DO_TETO_DE_MERCADO = "teto-de-carga-do-mercado-brasileiro"
 
+# A CLAUSULA DO ARREDONDAMENTO, DECLARADA NUM LUGAR SO (20.7) — e ela vive em
+# DOIS arquivos por desenho: aqui, dentro dos moldes `minimo_explicado*` que a
+# tela serve, e no `description` do JSON-LD de `snippets/rodametria-f3.php`, que
+# e a camada que a IA ingere (32.4-c). `ferramentas/teste-titulo-da-f3.php`
+# cobra a cadeia LITERAL nos dois, como a 25.9 item 3 ja faz nesta ilha.
+#
+# POR QUE ELA EXISTE, medido no ar em 28/12/2026 pela ronda tecnica: a F3
+# imprimia o minimo certo e a frase ao lado nao produzia aquele numero. Com
+# 132 + 100 kg a tela dizia *"Os 256 kg sao os seus 232 kg mais uma folga de
+# 10%"*, e 232 x 1,1 da 255,2 — o leitor que refaz a conta obtem 255 e le 256.
+# A direcao e REGRA e esta escrita em `_teto()`; o que faltava era a tela dizer
+# isso. Contado na mesma passada: para totais inteiros de 40 a 300 kg, o teto
+# difere do arredondamento comum em 122 dos 261 casos (46,7%) — todo total cujo
+# ultimo digito seja 1, 2, 3, 4 ou 5. E a tabela pre-renderizada escondia o
+# defeito, porque o caso do `VOZ.md` (108 -> 119, de 118,8) e um dos 139 em que
+# as duas direcoes concordam.
+# A CADEIA FICA NUMA LINHA SO, de proposito e contra o estilo do arquivo: ela e
+# procurada LITERAL nos dois fontes, e quebra de string parte a cadeia no fonte
+# sem partir nada na tela — o portao reprovaria o arquivo certo.
+CLAUSULA_DO_ARREDONDAMENTO = "sobe para o quilo inteiro seguinte, porque para baixo o número sairia menor do que a folga pede"
+
 
 # --------------------------------------------------------------------------
 # OS MOLDES DE FRASE, NUM LUGAR SO.
@@ -150,11 +171,31 @@ MOLDES = {
         "máxima."
     ),
     # A margem, dita como escolha desta ilha e nunca atribuida a terceiro (3.3).
-    "margem": (
-        "Os {minimo} kg são os seus {total} kg mais uma folga de {pct}% — "
+    #
+    # DOIS MOLDES ONDE HAVIA UM, E A CAUSA E A CONTA DO LEITOR (28/12/2026).
+    # O molde antigo chamava-se `margem` e nao dizia a direcao do
+    # arredondamento, entao o numero que ele anunciava NAO SAIA da conta que ele
+    # mesmo mostrava em 122 dos 261 totais inteiros possiveis. Agora a frase
+    # carrega o valor EXATO (`{exato}`) e a `CLAUSULA_DO_ARREDONDAMENTO`, e quem
+    # refaz a conta chega no mesmo lugar. Os dois mundos sao distintos de
+    # verdade e por isso tem molde proprio: quando `total x (1 + margem)` ja cai
+    # em quilo inteiro nao ha arredondamento nenhum, e dizer "a conta da 220 kg
+    # e a gente sobe" seria afirmar um passo que nao aconteceu. A REGRA ela
+    # mesma vai nos DOIS, porque o leitor do caso exato tambem precisa saber o
+    # que acontece quando sobra fracao.
+    "minimo_explicado": (
+        "Os {minimo} kg são os seus {total} kg mais uma folga de {pct}%: a conta "
+        "dá {exato} kg e a gente " + CLAUSULA_DO_ARREDONDAMENTO + ". A folga é "
         "critério nosso, não de norma: quem compra um que não aguenta o peso "
         "perde o veículo e pode se machucar, e quem compra com folga paga um "
         "pouco mais."
+    ),
+    "minimo_explicado_exato": (
+        "Os {minimo} kg são os seus {total} kg mais uma folga de {pct}%, e aqui "
+        "a conta fecha no quilo inteiro — quando sobra fração, ela "
+        + CLAUSULA_DO_ARREDONDAMENTO + ". A folga é critério nosso, não de "
+        "norma: quem compra um que não aguenta o peso perde o veículo e pode se "
+        "machucar, e quem compra com folga paga um pouco mais."
     ),
     "rotulo_precisa": "A carga máxima que você precisa",
     # Os tres grupos da 3.2.
@@ -743,6 +784,23 @@ def _n(fr, casas=0):
     return s.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
 
 
+def _n_exato(fr):
+    """O valor EXATO da conta, para a frase do minimo (28/12/2026).
+
+    Nem `_n(fr)` nem `_n(fr, 2)` servem aqui, e a razao e a propria tese do
+    conserto: `_n(fr)` ARREDONDA (255,2 viraria 255, que e justamente o numero
+    errado que o leitor obtinha) e `_n(fr, 2)` imprime zero a direita (255,20),
+    que faz uma conta de quilo parecer conta de centavo. Esta funcao corta o
+    zero da direita e NUNCA arredonda para menos casas do que o valor tem, ate
+    duas — com `step="1"` nos dois campos o total e inteiro e a fracao e de uma
+    casa so, mas a funcao nao depende disso para dizer a verdade.
+    """
+    s = _n(fr, 2)
+    if "," in s:
+        s = s.rstrip("0").rstrip(",")
+    return s
+
+
 def _teto(fr):
     """Arredonda para CIMA, em inteiro. A direcao e regra, nao estilo.
 
@@ -798,8 +856,14 @@ def responder(peso_piloto_kg, carga_kg=0, constantes=None, registros=None):
         frase_precisa = MOLDES["precisa_sem_carga"].format(
             piloto=_n(Fraction(str(peso_piloto_kg))), minimo=minimo_tela)
 
-    frase_margem = MOLDES["margem"].format(
-        minimo=minimo_tela, total=_n(total), pct=_n(Fraction(str(margem_pct))))
+    # QUAL DOS DOIS MOLDES, e a pergunta e feita AO NUMERO e nunca a uma lista:
+    # houve arredondamento se, e so se, o teto difere do valor exato.
+    houve_arredondamento = Fraction(_teto(minimo)) != minimo
+    chave_do_minimo = ("minimo_explicado" if houve_arredondamento
+                       else "minimo_explicado_exato")
+    frase_minimo_explicado = MOLDES[chave_do_minimo].format(
+        minimo=minimo_tela, total=_n(total), exato=_n_exato(minimo),
+        pct=_n(Fraction(str(margem_pct))))
 
     # ---- a camada do banco. Opcional, e a pagina diz quando ela esta vazia. ----
     grupos = None
@@ -895,7 +959,14 @@ def responder(peso_piloto_kg, carga_kg=0, constantes=None, registros=None):
         "carga_minima_tela": minimo_tela,
         "margem_pct": margem_pct,
         "frase_precisa": frase_precisa,
-        "frase_margem": frase_margem,
+        # O NOME MUDOU COM O CONTEUDO (28/12/2026): era `frase_margem`, e a
+        # frase deixou de ser so sobre a margem — ela agora explica o minimo
+        # inteiro, com o valor exato e a direcao do arredondamento. Dois nomes
+        # para o mesmo fato e o que a 20.7 proibe, entao o campo foi renomeado
+        # junto com o molde em vez de ganhar um irmao.
+        "frase_minimo_explicado": frase_minimo_explicado,
+        "minimo_houve_arredondamento": houve_arredondamento,
+        "minimo_exato_tela": _n_exato(minimo),
         "frase_convite_f2": MOLDES["convite_f2"],
         "grupos": grupos,
         "contagem": contagem,

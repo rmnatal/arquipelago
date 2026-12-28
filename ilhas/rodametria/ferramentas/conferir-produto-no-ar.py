@@ -492,6 +492,121 @@ def veredito_do_sinonimo_declarado(sinonimo, na_voz_declarada, no_html_servido):
     return falhas
 
 
+def numeros_da_prestacao(texto):
+    """OS NUMEROS DA PRESTACAO DE CONTAS, LIDOS DO PORTUGUES QUE O LEITOR LE.
+
+    Funcao PURA sobre o texto do corpo. Ela nao olha o banco de proposito: o que
+    esta sendo medido e a conta que a PESSOA faz de cabeca, e campo do
+    repositorio nao aparece na tela dela. Devolve
+    `{lidas, recusadas, desta_leitura, repetidas}`, com `None` nos dois
+    primeiros quando a frase nao os diz — ausente e diferente de zero, e frase
+    que parou de dizer um numero tem de REPROVAR em vez de somar zero.
+
+    POR QUE A LEITURA NAO PODE TER JANELA, e isto custou um item de despacho
+    inteiro: a frase e composta de ATE quatro oracoes e as tres ultimas so
+    existem quando ha aposentadoria ou repeticao. Quem a ler cortada em N
+    caracteres — ou so ate o primeiro ponto — enxerga `lidas - recusadas`, acha
+    que o resto da conta sumiu e acusa a pagina certa. Foi o que aconteceu em
+    28/12/2026 com `/veiculos/patinete-eletrico/`, cuja conta FECHAVA: a frase
+    servida dizia 60 - 7 - 1 - 1 = 51 e a tabela servia 51. Por isso esta funcao
+    recebe o texto INTEIRO do corpo e ancora cada oracao pelo seu proprio
+    comeco, sem supor que elas sejam vizinhas.
+    """
+    t = re.sub(r"\s+", " ", texto)
+    r = {"lidas": None, "recusadas": None, "desta_leitura": 0, "repetidas": 0}
+    m = re.search(r"A mesma busca devolveu (\d+) ofertas, e (\d+) ficaram de fora", t)
+    if m:
+        r["lidas"] = int(m.group(1))
+        r["recusadas"] = int(m.group(2))
+    m = re.search(r"Mais (\d+) a busca devolveu nesta leitura", t)
+    if m:
+        r["desta_leitura"] = int(m.group(1))
+    elif "Mais uma a busca devolveu nesta leitura" in t:
+        r["desta_leitura"] = 1
+    m = re.search(r"E (\d+) ficaram de fora porque s\u00e3o ofertas", t)
+    if m:
+        r["repetidas"] = int(m.group(1))
+    elif "E uma ficou de fora porque \u00e9 a mesma oferta" in t:
+        r["repetidas"] = 1
+    return r
+
+
+def linhas_de_dado_da_tabela(html):
+    """QUANTAS LINHAS DE DADO A TABELA SERVIDA TEM. Funcao PURA sobre o HTML.
+
+    Devolve `None` quando nao ha tabela: ausente nao e zero, e zero linha e um
+    veredito que a pagina pode legitimamente ter.
+
+    A CONTAGEM E DO `<tbody>`, e a escolha e o miolo da funcao: `<tr>` no
+    `<table>` inteiro inclui o cabecalho e devolve SEMPRE um a mais — o numero
+    que parece defeito e nao e. Medido em 28/12/2026 nas tres paginas: 52, 36 e
+    4 no `<table>` contra 51, 35 e 3 no `<tbody>`, que sao as linhas de dado. E
+    e por isso que a funcao nao aceita tabela sem `<tbody>`: ali ela nao sabe
+    separar cabecalho de dado, e diz que nao sabe em vez de chutar.
+    """
+    m = re.search(r'<table[^>]*\bclass="[^"]*rdm-tabela[^"]*"[^>]*>.*?</table>',
+                  html, re.S | re.I)
+    if not m:
+        return None
+    corpo = re.search(r"<tbody[^>]*>.*?</tbody>", m.group(0), re.S | re.I)
+    if not corpo:
+        return None
+    return len(re.findall(r"<tr\b", corpo.group(0), re.I))
+
+
+def veredito_da_conta_da_prestacao(numeros, linhas_servidas):
+    """A CONTA DO LEITOR FECHA COM A TABELA QUE ELE TEM NA FRENTE?
+
+    Funcao PURA, e e a DECISAO: quem a chama so lhe entrega fatos.
+    `numeros` vem de `numeros_da_prestacao` (o portugues) e `linhas_servidas` de
+    `linhas_de_dado_da_tabela` (o HTML). Devolve lista de falhas — vazia e
+    aprovado.
+
+    POR QUE ELA EXISTE E POR QUE NO AR (item 3 do despacho de 28/12/2026).
+    `teste-conta-da-prestacao.php` ja cobra esta soma desde 09/12/2026, e cobra
+    bem — mas ele a cobra contra `numeros['n']`, que e o campo do REPOSITORIO.
+    Entre o campo e a tabela ha o render, e nada media esse trecho: pagina que
+    servisse um numero de linhas diferente do seu proprio `n` passaria nos dois
+    portoes. Esta funcao fecha esse vao, e ela roda em TODA pagina de vitrine do
+    sitemap, nunca na que alguem foi conferir — a 32.5-b com todas as letras,
+    *"regua que nao varre todas certifica a pagina que o autor abriu"*.
+
+    A 25.11 previu o dia em que isto quebra, e e a previsao que a torna barata:
+    *"Pagina que presta contas dizendo 'a busca devolveu N ofertas e M ficaram
+    de fora' passa a ter uma tabela menor que N - M no dia em que uma oferta
+    sai. Conta que nao fecha na tela e pior que conta ausente: ela ensina a
+    desconfiar do numero que esta certo."*
+    """
+    falhas = []
+    if linhas_servidas is None:
+        return ["nao serve tabela com `<tbody>`: a conta da prestacao nao tem "
+                "contra o que fechar"]
+    if numeros.get("lidas") is None or numeros.get("recusadas") is None:
+        return ["a prestacao de contas nao diz quantas a busca devolveu e quantas "
+                "ficaram de fora: sem os dois numeros nao ha conta para o leitor "
+                "fechar"]
+    sobra = (numeros["lidas"] - numeros["recusadas"]
+             - numeros["desta_leitura"] - numeros["repetidas"])
+    if sobra != linhas_servidas:
+        falhas.append(
+            "a conta da prestacao NAO fecha na tela: %d - %d - %d - %d = %d, e a "
+            "tabela servida tem %d linha(s) de dado"
+            % (numeros["lidas"], numeros["recusadas"], numeros["desta_leitura"],
+               numeros["repetidas"], sobra, linhas_servidas))
+    # AS ORACOES QUE NAO EXISTEM SAO A OUTRA METADE: quando a conta so fecha
+    # porque uma delas foi dita, ela TEM de ter sido dita. Esta trava nao se
+    # dispara sozinha hoje; ela existe para o dia em que alguem "simplificar" a
+    # frase e a soma voltar a ser `lidas - recusadas`.
+    if sobra == linhas_servidas and numeros["lidas"] - numeros["recusadas"] != sobra:
+        if not (numeros["desta_leitura"] or numeros["repetidas"]):
+            falhas.append(
+                "a conta fecha por numero que a frase nao diz: sem a oracao da "
+                "oferta que saiu nem a da repetida, o leitor soma %d - %d e nao "
+                "chega as %d linhas"
+                % (numeros["lidas"], numeros["recusadas"], linhas_servidas))
+    return falhas
+
+
 def veredito_do_piso_da_tabela(quantas_buscas, quantos_na_tela):
     """A DECISAO sobre a linha do piso da 25.2, como FUNCAO PURA: entra a relacao
     ja calculada (quantas `url_busca` distintas a FONTE tem para esta pagina, e
@@ -1021,6 +1136,33 @@ def main():
                    "%s serve JARGAO na prestacao de contas da recusa (nome de recusa sem frase "
                    "de leitor cai no mapa e imprime a chave): %s"
                    % (caminho, texto_das_recusas[:160]))
+
+        # (2-c) A CONTA DA PRESTACAO DE CONTAS FECHA COM A TABELA SERVIDA —
+        # item 3 do despacho de 28/12/2026, e a regua vale para TODAS as paginas
+        # de vitrine de uma vez, nunca so para a que alguem foi conferir (32.5-b).
+        # A DECISAO esta nas tres funcoes puras la em cima; aqui so se entregam
+        # os fatos: o portugues que o leitor le e as linhas que a tabela serve.
+        linhas_servidas = linhas_de_dado_da_tabela(html)
+        numeros_lidos = numeros_da_prestacao(texto_do_corpo(html))
+        for falha in veredito_da_conta_da_prestacao(numeros_lidos, linhas_servidas):
+            afirma(False, "%s %s" % (caminho, falha))
+        if linhas_servidas is not None and numeros_lidos.get("lidas") is not None:
+            registro("%s: a conta da prestacao fecha na tela — %d - %d - %d - %d = "
+                     "%d, e a tabela serve %d linha(s) de dado"
+                     % (caminho, numeros_lidos["lidas"], numeros_lidos["recusadas"],
+                        numeros_lidos["desta_leitura"], numeros_lidos["repetidas"],
+                        numeros_lidos["lidas"] - numeros_lidos["recusadas"]
+                        - numeros_lidos["desta_leitura"] - numeros_lidos["repetidas"],
+                        linhas_servidas))
+        # E A TABELA SERVIDA CASA COM O REPOSITORIO: este e o trecho que nenhum
+        # dos dois portoes media. `teste-conta-da-prestacao.php` compara a frase
+        # com `numeros['n']` do arquivo; esta linha compara o ARQUIVO com o que o
+        # render pos na tela, e as duas juntas cobrem a travessia inteira.
+        if linhas_servidas is not None:
+            afirma(linhas_servidas == len(linhas),
+                   "%s serve %d linha(s) de dado na tabela e o repositorio traz %d: "
+                   "o render e o arquivo discordam"
+                   % (caminho, linhas_servidas, len(linhas)))
 
         # (3) TODO anuncio NOMEADO, e TODO anuncio com saida de compra.
         texto = texto_do_corpo(html)

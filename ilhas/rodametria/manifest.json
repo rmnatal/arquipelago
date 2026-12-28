@@ -4,8 +4,8 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 249,
-  "atualizado_em": "2026-12-25",
+  "revisao": 251,
+  "atualizado_em": "2026-12-28",
   "estado": "viva",
   "desembarque": {
     "aprovado": true,
@@ -87,13 +87,13 @@
       "escopo": "global",
       "ativo": true,
       "publicar": true,
-      "sha256": "dbb755eef053f9b3e51cf3032d6f11103ac8808bfd9ca2280304b5c05ea83596",
+      "sha256": "27a67765b96e054463736e8635c6b1b6046f674e3e3eb80838a1fe170871d4d8",
       "versao": "1.15.1",
-      "mudou_em": "2026-12-24",
+      "mudou_em": "2026-12-28",
       "partes": {
         "compartilhado": {
-          "codigo_sha256": "b81731470ccd22f4425bd87a8d1b1e8fb9ade3a087047da13977fe2d2205ec4c",
-          "mudou_em": "2026-12-24"
+          "codigo_sha256": "ff7804da6fd0c422b58f626760f092491a042095081859759e6b1c2f0c73e89c",
+          "mudou_em": "2026-12-28"
         }
       },
       "renderiza": [
@@ -277,8 +277,8 @@
       "arquivo": "dados/f3-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "1656e6ba92d7315689c493ba201ecf9197cd196b691ec43bbe078459eaca2017",
-      "mudou_em": "2026-12-24",
+      "sha256": "6822ce469871c083763de16bb561435dbb8e88b3465ecaca0d0a00ecc6558f66",
+      "mudou_em": "2026-12-28",
       "descricao": "Tudo o que a F3 serve na tela, escrito por ferramentas/gerar-f3.py a partir de regras/f3.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), a tabela pre-renderizada de 9 pesos com a carga minima de cada um recomputada pela referencia, as DUAS contagens por linha (quantos do banco aguentariam aquele peso e quantos poderiam ser oferecidos — fatos diferentes, e hoje a segunda e zero em toda linha), e a prestacao de contas com a soma fechando os 17 registros do banco."
     },
     {
@@ -295,8 +295,8 @@
       "arquivo": "dados/datas-de-codigo.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "2b8dfa5626584d2750acdfa793b3dfa21f9d0129267d0caec4171394baa201fd",
-      "mudou_em": "2026-12-24",
+      "sha256": "655c42d40642c9c5634cea7bc00252ed4e5d3bcf4ca837633f76934daa6f05b8",
+      "mudou_em": "2026-12-28",
       "descricao": "A DATA EM QUE O CODIGO DE CADA PAGINA MUDOU, e ela e a TERCEIRA fonte da data de uma pagina (23/11/2026, segunda metade do item 2 do despacho da ronda deste dia). As duas primeiras sao os bancos de que a pagina e feita; esta e o codigo que a desenha. `publicar: true` NAO e opcional aqui e e o motivo de este arquivo existir: a alinea (c) do pedido era \"o `mudou_em` viajar ate o ar\", e a casca NAO le o manifest.json — ela le as options que o Sync grava, e o Sync so grava item de dado publicavel. Entao a data do codigo tinha de VIRAR DADO para alcancar a tela. Escrito por `ferramentas/gerar-datas-de-codigo.py`, que o compila do `mudou_em` por item do manifest pelo campo `renderiza` de cada snippet, e cobrado por `ferramentas/teste-datas-de-codigo.py`. NENHUMA data e digitada no caminho: `mudou_em` recebe a data de hoje no mesmo gesto em que o `sha256` do item troca, e este arquivo e funcao PURA do manifest — sem data de geracao dentro, para o `sha256` dele nao trocar todo dia e a revisao nao subir por nada."
     },
     {

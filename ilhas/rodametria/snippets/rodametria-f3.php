@@ -392,12 +392,36 @@ function rodametria_f3_noscript_html( $d ) {
  * a barra fixa do telefone e a recomputacao do navegador) e literal repetido em
  * tres lugares diverge em dois deles.
  * ------------------------------------------------------------------------- */
+if ( ! function_exists( 'rodametria_f3_frase_do_minimo' ) ) {
+/**
+ * A FRASE QUE EXPLICA O MINIMO, LIDA DO BANCO NUM LUGAR SO (28/12/2026).
+ *
+ * O campo mudou de nome junto com o molde — era `frase_margem` e e
+ * `frase_minimo_explicado`, porque a frase deixou de ser so sobre a margem: ela
+ * agora carrega o valor EXATO da conta e a direcao do arredondamento, que era o
+ * que faltava para o leitor refazer o numero (ronda de 28/12/2026, item 2).
+ *
+ * O RECUO AO NOME ANTIGO NAO E ZELO DECORATIVO, e ele some sozinho: dentro de
+ * UMA revisao o Sync aplica os `dados/*` e os `snippets/*` no mesmo laco, e
+ * entre os dois ha uma janela de segundos em que o snippet novo pode ler o banco
+ * velho. Sem o recuo, essa janela serve a caixa de resultado com UMA frase em
+ * vez de duas — e a 20.4 ja registra que o visitante ve 200 enquanto isso.
+ * Tres lugares liam o campo; agora os tres passam por aqui (20.7).
+ */
+function rodametria_f3_frase_do_minimo( $r ) {
+	if ( ! empty( $r['frase_minimo_explicado'] ) ) {
+		return (string) $r['frase_minimo_explicado'];
+	}
+	return isset( $r['frase_margem'] ) ? (string) $r['frase_margem'] : '';
+}
+}
+
 if ( ! function_exists( 'rodametria_f3_resultado_html' ) ) {
 function rodametria_f3_resultado_html( $d ) {
 	$r = $d['resposta_exemplo'];
 	$m = $d['frases_molde'];
 
-	$frases = array( $r['frase_precisa'], $r['frase_margem'] );
+	$frases = array( $r['frase_precisa'], rodametria_f3_frase_do_minimo( $r ) );
 
 	return rodametria_casca_caixa(
 		$m['rotulo_precisa'], $r['carga_minima_tela'], 'kg', $frases, 'verde',
@@ -692,7 +716,7 @@ function rodametria_f3_dobras_html( $d ) {
 	$html = '';
 
 	/* COMO CHEGAMOS NO NUMERO.
-	   A `frase_margem` NAO SE REPETE AQUI, e isso foi medido no ar em
+	   A frase do minimo NAO SE REPETE AQUI, e isso foi medido no ar em
 	   06/11/2026: ela ja esta na CAIXA DE RESULTADO, e a pagina servia os
 	   mesmos 200 caracteres duas vezes. A dobra explica o MECANISMO; o numero e
 	   a razao dele ficam na caixa, que e onde a pessoa olha primeiro. */
@@ -945,7 +969,7 @@ add_action( 'wp_head', function () {
 	$perguntas = array(
 		array(
 			'De quanta carga máxima eu preciso?',
-			$r['frase_precisa'] . ' ' . $r['frase_margem'],
+			$r['frase_precisa'] . ' ' . rodametria_f3_frase_do_minimo( $r ),
 		),
 	);
 
@@ -1093,10 +1117,19 @@ add_action( 'wp_head', function () {
 		return;
 	}
 
+	/* A CLAUSULA DO ARREDONDAMENTO ENTRA AQUI TAMBEM, E A CADEIA E LITERAL
+	   (28/12/2026, item 2 da ronda). A dona dela e
+	   `CLAUSULA_DO_ARREDONDAMENTO`, em `regras/f3.py`; este e o SEGUNDO lugar
+	   onde ela vive, porque a 32.4-c manda a procedencia alcancar o JSON-LD, que
+	   e a camada que a IA ingere — e uma IA que leia so o `description` tem de
+	   poder refazer o numero igual ao leitor humano. `teste-titulo-da-f3.php`
+	   cobra a cadeia nos DOIS arquivos e reprova se um deles mudar sozinho. */
 	$desc = sprintf(
 		'Soma o peso de quem pilota com o peso da carga e compara o total com a carga máxima que '
 			. 'o fabricante declara, somando uma folga de %d%% — critério desta casa, não de '
-			. 'norma. Devolve a carga máxima mínima a procurar e separa os modelos do banco em %d '
+			. 'norma. O resultado '
+			. 'sobe para o quilo inteiro seguinte, porque para baixo o número sairia menor do que a folga pede'
+			. '. Devolve a carga máxima mínima a procurar e separa os modelos do banco em %d '
 			. 'grupos (%s), com o motivo de cada um que fica de fora.',
 		$pct,
 		count( $grupos ),
@@ -1206,10 +1239,23 @@ add_action( 'wp_footer', function () {
   }
   /* O ARREDONDAMENTO ANDA PARA CIMA, igual a referencia. Para baixo publicaria
      um numero MENOR do que a folga pede, e o erro caro aqui e o permissivo. */
+  function exatoDe(total){
+    return total * (100 + D.margem) / 100;
+  }
   function minimo(total){
-    var exato = total * (100 + D.margem) / 100;
-    var teto = Math.ceil(exato - 1e-9);
-    return teto;
+    return Math.ceil(exatoDe(total) - 1e-9);
+  }
+  /* O VALOR EXATO NA TELA — 28/12/2026, item 2 da ronda daquele dia.
+     Ele nao passa por `num()`, e a razao e a propria tese do conserto: `num()`
+     ARREDONDA, e arredondar o exato devolveria 255 onde a conta da 255,2 —
+     exatamente o numero errado que o leitor obtinha. Espelha `_n_exato()` de
+     `regras/f3.py`: ate duas casas, com o zero da direita cortado. */
+  function numExato(x){
+    var s = x.toFixed(2);
+    if (s.indexOf('.') !== -1) { s = s.replace(/0+$/, '').replace(/\.$/, ''); }
+    var partes = s.split('.');
+    partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return partes.join(',');
   }
   function grupoDe(cargaMax, total){
     if (cargaMax >= minimo(total)) { return 'folga'; }
@@ -1235,8 +1281,15 @@ add_action( 'wp_footer', function () {
           : preencher(D.moldes.precisa_sem_carga, {piloto: num(peso), minimo: num(min)});
       }
       if (frases.length >= 2) {
-        frases[1].textContent = preencher(D.moldes.margem,
-          {minimo: num(min), total: num(total), pct: num(D.margem)});
+        /* QUAL DOS DOIS MOLDES: a pergunta e feita AO NUMERO, igual a
+           `responder()` de `regras/f3.py`. Sem arredondamento, dizer "a conta
+           da 220 kg e a gente sobe" afirmaria um passo que nao aconteceu. */
+        var exato = exatoDe(total);
+        var molde = (min !== exato) ? D.moldes.minimo_explicado
+                                    : D.moldes.minimo_explicado_exato;
+        frases[1].textContent = preencher(molde,
+          {minimo: num(min), total: num(total), exato: numExato(exato),
+           pct: num(D.margem)});
       }
     }
     /* O atributo dedicado, que e o que as duas irmas usam.  dentro

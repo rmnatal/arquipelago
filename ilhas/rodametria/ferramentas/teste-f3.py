@@ -317,6 +317,106 @@ def main():
     nota("tabela: %d linhas conferidas, com a virada entre 109 e 110 kg"
          % len(d["tabela"]["linhas"]))
 
+    # ---- (F-bis) A CONTA DO LEITOR FECHA NA FRASE DO MINIMO (28/12/2026) ----
+    #
+    # O DEFEITO QUE PAGOU ESTE BLOCO, medido no ar pela ronda tecnica de
+    # 28/12/2026 em `/peso-maximo-patinete-eletrico/`, com entrada real no
+    # navegador: a F3 imprimia *"Os 256 kg sao os seus 232 kg mais uma folga de
+    # 10%"* e 232 x 1,1 da 255,2 — o leitor que refaz a conta obtem 255 e le 256.
+    # O numero estava CERTO e a direcao e regra (`_teto()`); o que faltava era a
+    # tela dizer isso. Contado: em 122 dos 261 totais inteiros de 40 a 300 kg o
+    # teto difere do arredondamento comum.
+    #
+    # A REGUA NAO MEDE A FRASE: ela refaz a CONTA e exige que o numero anunciado
+    # saia dos numeros que a propria frase mostra. Regua que procurasse a palavra
+    # "arredonda" certificaria qualquer frase que a contivesse, inclusive uma que
+    # dissesse a direcao errada.
+    casos_do_minimo = ((77, 100), (100, 100), (101, 100), (119, 120),
+                       (132, 100), (108, 0), (1, 0), (300, 0))
+    for piloto, carga in casos_do_minimo:
+        r = f3ref.responder(piloto, carga)
+        frase = r["frase_minimo_explicado"]
+        anunciado = r["carga_minima_tela"]
+        # 1. O NUMERO ANUNCIADO ESTA NA FRASE.
+        afirma(anunciado in frase,
+               "%d+%d: a frase do minimo nao traz o numero que a caixa anuncia (%s)"
+               % (piloto, carga, anunciado))
+        # 2. A FRASE CARREGA A CLAUSULA, nos DOIS mundos — o leitor do caso exato
+        #    tambem precisa saber o que acontece quando sobra fracao.
+        afirma(f3ref.CLAUSULA_DO_ARREDONDAMENTO in frase,
+               "%d+%d: a frase do minimo nao diz a direcao do arredondamento nem "
+               "por que" % (piloto, carga))
+        # 3. A CONTA DO LEITOR, REFEITA A PARTIR DOS NUMEROS DA PROPRIA FRASE.
+        #    E o mundo com arredondamento tem de EXIBIR o valor exato, senao a
+        #    clausula fala de um passo cujo ponto de partida a tela esconde.
+        houve = r["minimo_houve_arredondamento"]
+        exato = r["minimo_exato_tela"]
+        if houve:
+            afirma(exato in frase and exato != anunciado,
+                   "%d+%d: houve arredondamento e a frase nao mostra o valor exato "
+                   "(%s) de onde o %s saiu" % (piloto, carga, exato, anunciado))
+        else:
+            afirma(exato == anunciado,
+                   "%d+%d: sem arredondamento, o exato (%s) tinha de ser o proprio "
+                   "anunciado (%s)" % (piloto, carga, exato, anunciado))
+        # 4-bis. O MOLDE E O DO MUNDO, refeito aqui em vez de confiado.
+        #    Sem esta afirmacao, trocar os dois moldes de lugar passaria: a frase
+        #    do caso exato diria "a conta da 220 kg e a gente sobe", afirmando um
+        #    passo que nao aconteceu, e as afirmacoes de numero fechariam todas.
+        chave_esperada = ("minimo_explicado" if houve
+                          else "minimo_explicado_exato")
+        afirma(frase == f3ref.MOLDES[chave_esperada].format(
+                   minimo=anunciado, total=r["peso_total_tela"], exato=exato,
+                   pct=str(r["margem_pct"])),
+               "%d+%d: a frase do minimo nao e o molde `%s` preenchido — o mundo "
+               "%s arredondamento e o molde diz outra coisa"
+               % (piloto, carga, chave_esperada, "TEM" if houve else "NAO tem"))
+        # 4. O NUMERO ANUNCIADO E MESMO O TETO DO EXATO, e nao um terceiro numero.
+        exato_fr = Fraction(exato.replace(".", "").replace(",", "."))
+        afirma(int(anunciado.replace(".", "")) == f3ref._teto(exato_fr),
+               "%d+%d: o anunciado (%s) nao e o teto do exato (%s)"
+               % (piloto, carga, anunciado, exato))
+    nota("frase do minimo: %d casos refeitos, com os dois mundos (com e sem "
+         "arredondamento) e a conta do leitor fechando em cada um"
+         % len(casos_do_minimo))
+
+    # A CLAUSULA VIVE EM DOIS ARQUIVOS E TEM DE DIZER A MESMA COISA NOS DOIS.
+    # O segundo e o `description` do JSON-LD, que e a camada que a IA ingere
+    # (32.4-c): uma IA que leia so ele tem de poder refazer o numero igual ao
+    # leitor humano. A cadeia e procurada LITERAL, e e por isso que ela mora numa
+    # linha so nos dois fontes — concatenacao parte a cadeia no fonte sem partir
+    # nada na tela, e o portao reprovaria o arquivo certo.
+    afirma(f3ref.CLAUSULA_DO_ARREDONDAMENTO in php,
+           "o JSON-LD da F3 nao espelha a clausula do arredondamento: a tela "
+           "explica o numero e a camada que a IA le, nao")
+    afirma(php.count(f3ref.CLAUSULA_DO_ARREDONDAMENTO) == 1,
+           "a clausula do arredondamento aparece %d vezes no snippet da F3: ela "
+           "tem UM lugar ali, e copia e a segunda declaracao do mesmo fato (20.7)"
+           % php.count(f3ref.CLAUSULA_DO_ARREDONDAMENTO))
+    # E O LEITOR DO CAMPO RENOMEADO E UM SO (20.7): tres lugares liam
+    # `frase_margem` direto do banco; se um deles voltar a ler, a janela do Sync
+    # volta a poder servir a caixa com uma frase em vez de duas.
+    afirma(len(re.findall(r"\$r\['frase_margem'\]", php)) == 2,
+           "o snippet da F3 le `frase_margem` fora de `rodametria_f3_frase_do_minimo`: "
+           "o recuo tem UM dono")
+    afirma("rodametria_f3_frase_do_minimo( $r )" in php,
+           "o snippet da F3 nao chama `rodametria_f3_frase_do_minimo()` — funcao "
+           "certa que ninguem chama e a cicatriz do `array()` literal da F1")
+    # O MOLDE QUE O NAVEGADOR LE TEM DE EXISTIR COM O NOME QUE O JS PEDE, nos
+    # dois mundos: molde ausente vira string vazia no `preencher()` e a caixa
+    # perde a frase sem um erro.
+    for chave in ("minimo_explicado", "minimo_explicado_exato"):
+        afirma(chave in d["frases_molde"],
+               "o banco da F3 nao serve o molde `%s`, que o JS da caixa le" % chave)
+        afirma("D.moldes.%s" % chave in php,
+               "o JS da F3 nao le o molde `%s`" % chave)
+        afirma("{exato}" in d["frases_molde"].get(chave, "")
+               if chave == "minimo_explicado" else True,
+               "o molde `%s` nao tem a chave `{exato}`" % chave)
+    afirma("margem" not in d["frases_molde"],
+           "o banco da F3 ainda serve o molde velho `margem`: dois moldes para a "
+           "mesma frase e o que a 20.7 proibe")
+
     # ---- (G) 32.4 e o acento na tela ----
     proibidas = ["egresso", "SERP", "snippet", "wp-sitemap", "manifest",
                  "ARQUIPELAGO", "Sync", "bancada", "dados/", "ferramentas/",
@@ -324,7 +424,7 @@ def main():
     textos_de_tela = []
     for k, v in d["frases_molde"].items():
         textos_de_tela.append(("frases_molde/%s" % k, v))
-    for k in ("frase_precisa", "frase_margem", "frase_convite_f2"):
+    for k in ("frase_precisa", "frase_minimo_explicado", "frase_convite_f2"):
         textos_de_tela.append(("resposta_exemplo/%s" % k, d["resposta_exemplo"][k]))
     for grupo in ("frases_vazio", "frases_ressalva", "frases_mercado"):
         for i, v in enumerate(d["resposta_exemplo"][grupo]):

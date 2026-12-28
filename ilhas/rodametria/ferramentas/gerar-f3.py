@@ -267,7 +267,7 @@ def montar(constantes, veiculos, consultas):
             "peso_total_tela": r["peso_total_tela"],
             "carga_minima_tela": r["carga_minima_tela"],
             "frase_precisa": r["frase_precisa"],
-            "frase_margem": r["frase_margem"],
+            "frase_minimo_explicado": r["frase_minimo_explicado"],
             "frase_convite_f2": r["frase_convite_f2"],
             "frases_vazio": r["frases_vazio"],
             # A MESMA CAUSA, PARA A CAMADA QUE NAO TEM VIZINHO (09/11/2026).
