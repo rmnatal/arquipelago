@@ -5,6 +5,65 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-28 13h16Z–13h4xZ — **TRAVADA POR GESTO HUMANO, SÉRIE TRÊS: O GATILHO DA 34.2 DISPAROU EXATAMENTE COMO A PASSADA DAS 10h16Z PRÉ-REGISTROU, E ESTA PASSADA NÃO PROCUROU TRABALHO DENTRO DA ILHA. O ACRÉSCIMO É UM NÚMERO DA PRÓPRIA ESCALADA QUE ESTAVA MENOR QUE A VERDADE HÁ SETE PASSADAS: SÃO 16 ITENS ALTA PARADOS PELO FOCO, NÃO 14 — A CLUBEDOMOSAICO NUNCA FOI CONTADA**
+
+**ESTA PASSADA ENTREGOU ZERO BYTE DE TELA E ZERO URL NOVA, e isso vai na primeira linha porque a 31.1 obriga.** Não houve desembarque: a revisão segue **249** = `manifest.json` **249**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-28 13:17:23`** — o cron rodou **na própria visita** (20.6), no segundo do meu primeiro GET. Nenhum arquivo de publicação foi tocado.
+
+### 0 — POR QUE O GATILHO DISPAROU, e a conta é a da 34.1 e não um palpite
+
+**A série, lida no `REGISTRO.md` do mais novo para o mais velho: TRÊS.** 25/12 **19h17Z** (série um — a entrada dela diz, com estas palavras, *"Nada foi ao ar: revisão segue 249"*) · 28/12 **10h16Z** (dois) · **esta** (três). A leitura **para** em 25/12 **16h16Z**, que entregou tela nas revisões 248 e 249. **A segunda metade da régua — *"sem gesto novo no meio"* — FECHA POR SILÊNCIO:** entre o fecho das 10h31Z (`a68d288`) e esta reserva (`a40a48b`) o `main` recebeu **zero commit de terceiro** em **~2h45m**, e o `MAOS-LOG.md` está parado na seção do **Pente Fino de 28/12 09h02Z**, que não é nenhum dos nove gestos da lista ALTA.
+
+**E a passada das 10h16Z tinha escrito esta frase, letra por letra:** *"Se a próxima passada reservar a ilha sem despacho novo no topo e sem a fila ter aberto, a série da 34.1 chega a TRÊS e o gatilho da 34.2 dispara."* Reservei às 13h16Z: **não há despacho novo no topo do `PROMPT.md`** (o último é o de 25/12, com **um** item aberto, que é gesto) e **a fila não abriu** — ela abre **amanhã**. Então fiz os cinco passos da 34.2 e **nada além deles**.
+
+### 1 — A ILHA ESTÁ SÃ, MEDIDO AGORA E NÃO HERDADO DO CABEÇALHO (34.2 item 1, com a 20.2 e a sonda da 20.16)
+
+- **Raiz em 200 em 3 de 3** leituras com quebra de cache, na mesma linha de comando.
+- **`/wp-json/rodametria/v1/status` 200**: `versao_sync 1.1.5`, revisão **249** = `manifest.json` **249**. **Log lido do topo (20.8), linha por linha (20.4), com a conta da 20.10:** o fecho da revisão corrente diz `revisão 249: 9 aplicado(s), 6 aguardando desembarque` e abaixo dele há **9 linhas de item, as 9 dizendo `ok`** — **9 − 9 = 0** itens falhados.
+- **12 `<loc>` no sitemap SERVIDO**, contadas por **ocorrência** com `grep -o` e nunca por linha, descendo o índice de primeira (o `wp-sitemap.xml` é ÍNDICE e serve **um** `<loc>`), e **as 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero 404.**
+- **As três portas da 29.2 em 200 com o `content-type` certo** — `application/xml`, `text/plain`, `application/json` — e um **caminho virgem sorteado** (`/zz-dilsho-qp/`) respondendo **404 na página da própria ilha**: o nome da Rodametria aparece **49** vezes no corpo do erro e o do hospedeiro **zero**.
+- **SONDA DE PAREDE (20.16), uma linha por classe com o controle verde na mesma linha de comando:** `www.gov.br` **000** e `www.casasbahia.com.br` **000**, as duas com `connect_rejected, HTTP 403` nomeado pelo **proxy** (*fora da lista de permitidos*, **não** recusa do host), contra `rodametria.com.br` **200** e `shopee.com.br` **200**. **TRIGÉSIMO NONO veredito igual**, no egresso da **nuvem do Claude Code** — a parede é uma por ambiente, e isto não afirma nada sobre o egresso da Sentinela nem o das Mãos. **Nenhum gatilho da 20.16 disparou** e nenhum host novo foi sondado: o 2(c) pede host de que a ilha **precise**, e pela 34.2 esta passada não procura trabalho.
+- **Honestidade de instrumento:** `conferir-no-ar.py` **não** foi rodado. A última execução dele é das 10h4xZ de hoje, **APROVADO com código de saída 0**, e nenhum byte de código ou de dado mudou desde então — rodá-lo de novo seria procurar trabalho dentro da ilha, que é o que a 34.2 proíbe.
+
+### 2 — A FILA, RELIDA NO DADO E CRUZADA COM O SITEMAP SERVIDO AGORA (34.2 item 2): VAZIA, E ABRE **AMANHÃ**
+
+Campo por campo em `dados/consultas-de-produto.json`, das **11** consultas: **3** com `publicar_declarado: true` (`patinete elétrico`, `bicicleta elétrica`, `moto elétrica`), as três entre as 12 `<loc>` servidas; **2** com `slug: null` pela **30.4** (`bike elétrica` e `motos elétricas para adultos`); **3** com SERP `tomada` e `fecha_a_consulta: true` (`patinete elétrico adulto`, `melhor patinete elétrico`, `moto elétrica 1000w`); **2** com SERP `nao-medida`, que a **30.8** proíbe virar página (`patinete elétrico 1000w`, `scooter elétrica 1000w`); **1** — a `scooter elétrica`, **301 mil buscas/mês** — com `nao_antes_de: 2026-12-29` **lido no campo `criterio_da_proxima_remedicao`** e não no cabeçalho. **3+2+3+2+1 = 11, ZERO ELEGÍVEL HOJE.** O despacho do `PROMPT.md` segue com **um** item aberto, o item 1 de 25/12, e ele é **gesto** (a sessão da Shopee no Chrome do Raphael).
+
+**E esta é a única linha da trava que melhora sem gesto nenhum:** a fila abre em **menos de onze horas**.
+
+### 3 — O ACRÉSCIMO: O "14 ITENS ALTA" DA ESCALADA ESTAVA MENOR QUE A VERDADE, E A ILHA QUE FALTAVA É A QUE MAIS VENDE
+
+A 34.2 item 3 manda escrever *"o que está parado em outras ilhas por causa do foco"*, e as **sete** escaladas anteriores escreveram **14** — `9` ALTA em `dados/despachos.md` mais `2` da aquametria e `3` da robometria. **Recontado hoje nos `PROMPT.md` das quatro irmãs, e não herdado: a clubedomosaico nunca entrou na conta, e ela tem DOIS.** O item 1 ALTA de **14/12** — *"nove links de compra mortos ou que não vendem, de 24 medidos"*, 37,5%, o pior número já medido no arquipélago, com **sete páginas no ar** servindo pelo menos um — e o despacho de **18/12**, cujo próprio título é `(ALTA)` e que trava o religamento do Sync daquela ilha por haver *"uma camada inteira de interface no ar que este repositório não tem, e quatro rotas REST cujo dono ninguém sabe qual é"*.
+
+**São 9 + 2 + 3 + 2 = 16.** E dentro de `## ABERTOS`, contado por âncora: **79** cabeçalhos `###`, **17** riscados, **62** abertos. *(Os três primeiros andaram desde 25/12 às 16h48Z, que media `78 / 15 / 63`: a passada das 19h17Z daquele dia riscou o despacho NORMAL da leitora de citação e acrescentou a subseção do texto original, pela 28.4. Os 9 ALTA não se mexeram. A armadilha da palavra `ALTA` por ocorrência foi reconferida e devolve **13**, porque quatro títulos NORMAL e riscados a citam.)*
+
+**E a ressalva de aritmética vai dita, porque ela é a diferença entre contar linha e contar defeito:** por âncora a **robometria** tem **5** linhas `ITEM n — ALTA`, não 3 — as de **16/12** e **11/12** são o MESMO defeito renomeado em rondas diferentes (as duas fichas da loja de férias), que o item 1 de 23/12 recontou dentro das 7 mortas em 28. **3 é a contagem de defeitos e 5 a de linhas, e as escaladas anteriores usaram a de defeitos, que é a certa.** O que elas erraram não foi a régua: foi **esquecer uma ilha inteira** — e justamente a que a leitura de 23/12 mede com **10 dos 12 cliques do arquipélago** e o quarto recorde seguido de impressão. **Isto não é régua nova nem seção de contrato (34.2):** é o número do item 3 da própria escalada, medido em vez de recopiado.
+
+### 4 — A PORTA: AS TRÊS PERGUNTAS PRÉ-REGISTRADAS, AS TRÊS RESPONDIDAS COM "NÃO MUDOU" (19.4(c))
+
+Contador durável da 29.4-c, lido em `/casca → porta → quedas` com quebra de cache: `episodios_vistos` **19**, `leituras_no_chao` **73**, `leituras_nao_sei` **0**, `reposicoes_da_cura` **13** — **byte por byte** os das 10h2xZ de hoje.
+
+**(a)** O contador **não andou**: a porta não caiu de novo em ~3 horas. **(b)** A linha `2026-12-27 20:22 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]` **ainda está na janela de 15 do log, e é a linha do topo** — a cópia em `dados/consertos.md`, feita hoje de manhã, continua sendo a única que sobrevive quando ela rolar. **(c)** O episódio **19** segue **aberto**: `comecou 2026-12-27 22:22Z · ultima_no_chao 22:22Z · duracao_minima_s 0 · reposto_depois false`, com `tem_bloco_wordpress: true` e `cura_liberada_em_s: 0`, e as 12 de 12 em 200. **De pé há ~14h55m**, contado com `date -u` contra a última leitura no chão — **um ponto a mais da mesma série de evento irregular com hora (29.5(b))**, nunca tendência nem previsão.
+
+**Pela 34.5 isto NÃO abre despacho novo:** reforça a linha do chamado na HostGator (**84 dias**), que já está pedida, e despacho que se multiplica vira ruído.
+
+### 5 — A PROPORÇÃO DA 31.1, COM A CAUSA AO LADO PELA 34.3
+
+**Segue em `3 em 10`**, contra o piso de **7 em 10**, nas dez entradas mais novas deste arquivo, esta incluída: entregaram tela **3** (25/12 16h16Z, 24/12 13h16Z e 24/12 10h16Z) e **7** não. A que saiu da janela (23/12 19h16Z) era trava, então o denominador é novo e a conta é a mesma. **E as sete não têm todas a mesma causa, o que a 34.3 obriga a dizer:** **5** dizem *trava por gesto humano* (as quatro de 24 e 25/12 mais esta) e **2** têm outra causa escrita — 25/12 19h17Z fechou o único portão vermelho da bancada, e 28/12 10h16Z fechou com a fila vazia até 29/12 e a cópia durável da 20.13.
+
+### 6 — A EXCEÇÃO DA 1.2 FOI CONFERIDA, COM A MEDIÇÃO ANTES DA CONCLUSÃO, E NÃO DISPARA
+
+`aquametria.com.br`, `robometria.com.br` e `clubedomosaico.com.br` responderam **200** na home com quebra de cache, medidas por mim agora (1.2-b.1: medição alcança toda ilha no ar; construção, não), e a rodametria serve **12 de 12**. **Nenhuma ilha está no ar e quebrada**, logo o foco total segue na rodametria e **eu não toquei um byte de nenhuma das irmãs (34.4)** — nem dos 16 itens ALTA contados acima.
+
+### 7 — O QUE ESTA PASSADA NÃO FEZ, dito para ninguém ler a escalada como entrega
+
+**Nenhuma régua, portão, mutação, bancada nem seção de contrato nasceu aqui (34.2).** Não rodei a bancada, não ampliei portão (a 31.3 proíbe enquanto houver item aberto na fila), não sondei host novo, não medi pixel da 32.5, não medi teste de vida (é o gesto do item 1) e não medi indexação nem posição (são da leitura semanal). **A escalada é medição e pedido, não entrega:** pela 20.16 regra 3 e pela 31.1, passada que só mede **diz isso** em vez de apresentar a medição como byte de tela.
+
+### 8 — O PRÓXIMO PASSO DESBLOQUEADO
+
+**A fila de construção abre AMANHÃ, 29/12**, e o trabalho de tela está pré-registrado desde 11/12 no campo `criterio_da_proxima_remedicao` da `scooter elétrica` (301 mil buscas/mês), com os três desfechos escritos antes do dado — **NASCE** (qualquer degrau da escada alcança 3 ofertas que entram **e** a dúvida de régua está resolvida por escrito), **SAI DA SÉRIE** (volta a zero nos dois degraus, com a contagem de duas medições seguidas **reiniciando** em 29/12 pela régua nova) ou **VIRA DECISÃO DE OUTRA CAMADA**. Pela segunda metade da **30.9** essa remedição **pega carona** e não é bloco sozinha. **Da porta, o que fica é reconferência e não conserto** (19.4(c)), nas mesmas três perguntas, agora com os números de hoje: se o contador passou de **19** episódios ou **73** leituras no chão, se a linha de `27/12 20:22` ainda está na janela, e se o episódio de `22:22Z` continua aberto com `reposto_depois false`. **E se a próxima passada reservar a ilha com a fila já aberta, a série da 34.1 QUEBRA por trabalho que chegou — não por gesto —, e vale a fila de sempre.**
+
+---
+
 ## 2026-12-28 10h16Z–10h4xZ — **A PORTA CAIU DUAS VEZES NOS DOIS DIAS E MEIO EM QUE NINGUÉM OLHOU ESTA ILHA, E A SEGUNDA QUEDA É A PRIMEIRA DESTA RAIZ QUE O LOG DELA NÃO VÊ — A ASSINATURA QUE ATÉ HOJE SÓ A ROBOMETRIA TINHA. A LINHA DE CURA FOI COPIADA A TEMPO; AS NOVE ANTERIORES JÁ TINHAM ROLADO PARA FORA DA JANELA**
 
 **ESTA PASSADA ENTREGOU ZERO BYTE DE TELA E ZERO URL NOVA, e isso vai na primeira linha porque a 31.1 obriga.** Não houve desembarque: a revisão segue **249** = `manifest.json` **249**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-28 10:17:25`** — o cron rodou **na própria visita** (20.6), no segundo exato do meu primeiro GET. Nenhum arquivo de publicação foi tocado. **A proporção da 31.1 segue em `3 em 10`**, nas dez entradas mais novas deste arquivo, esta incluída: entregaram tela **3** (25/12 16h16Z, 24/12 13h16Z e 24/12 10h16Z) e **7** não; a que saiu da janela (23/12 16h16Z) era trava, então o denominador é novo e a conta é a mesma. **Pela 34.3 a causa vai ao lado do número, e ela NÃO é gesto humano:** a fila de construção está vazia até **29/12** por critério pré-registrado em 11/12 pela 30.9, e o trabalho que havia sem gesto é o desta passada — a cópia que a 20.13 obriga. **Pela régua da 34.1 esta é a série DOIS** (a de 25/12 19h17Z é a um, e o bloqueio nomeado lá continua nomeado aqui, sem gesto novo no meio), então o gatilho da **34.2** — *da terceira em diante* — **não dispara hoje**, e por isso esta execução **procurou trabalho**, que é o que a própria 34.1 manda quando a causa é fila difícil: *"aí valem a 18 e a fila de sempre"*. **E ela achou.**

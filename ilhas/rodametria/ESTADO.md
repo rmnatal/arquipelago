@@ -775,7 +775,24 @@ urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — as duas coisas na m
                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-25T15:05Z   # RONDA DIARIA TECNICA de 25/12/2026, 14h3xZ-15h0xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-23T20:09Z, da LEITURA SEMANAL de 23/12, que segue inteira no PROMPT.md. ESTA ILHA FOI A ESCOLHIDA PELA REGRA DE DIVIDA DA SECAO 12 NA PRIMEIRA METADE, nao na segunda: as QUATRO ilhas no ar tinham `ultima_ronda` identico (2026-12-23T20:09Z), entao o desempate por mais antiga nao desempata nada — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou: `/status` 237 no painel de 23/12 contra **247** hoje, com as revisoes 246 e 247 desembarcando em 24/12 as 14:40 e 19:40. As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest. ZERO consertos, pela 17a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O BURACO DESTA PASSADA VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU — 6 de 7 leituras de ficha e de busca cruas pararam em `verify/traffic/error` com `is_logged_in=false`, e a rota `api/v4/pdp/get_pc` foi recusada pelo guarda do modo automatico deste ambiente. Zero CAPTCHA e zero clique de afiliado nas 7. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-28T10:30Z   # A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15
+ultima_execucao: 2026-12-28T13:24Z   # TRAVADA POR GESTO HUMANO, SERIE TRES (34.1):
+                         # o gatilho da 34.2 DISPAROU, exatamente como a passada das 10h16Z
+                         # pre-registrou no REGISTRO.md. ZERO BYTE DE TELA e revisao 249 =
+                         # manifest 249. A serie: 25/12 19h17Z (um), 28/12 10h16Z (dois),
+                         # esta (tres); a leitura para em 25/12 16h16Z, que entregou tela.
+                         # `sem gesto novo no meio` fecha por SILENCIO: zero commit de
+                         # terceiro no main em ~2h45m e o MAOS-LOG parado no Pente Fino das
+                         # 09h02Z de hoje, que nao e nenhum dos nove gestos.
+                         # O ACRESCIMO DESTA PASSADA E UM NUMERO DA PROPRIA ESCALADA: sao
+                         # 16 itens ALTA parados pelo foco e nao 14 — a CLUBEDOMOSAICO
+                         # nunca foi contada nas sete escaladas anteriores, e ela tem DOIS
+                         # (o item 1 de 14/12, nove links de compra mortos de 24 medidos com
+                         # sete paginas no ar servindo pelo menos um, e o despacho de 18/12,
+                         # cujo titulo e (ALTA) e que trava religar o Sync daquela ilha).
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA,
+                         # nunca digitada.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-28T10:30Z   # A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15
                          # HORAS EM QUE NINGUEM OLHOU ESTA ILHA, e a SEGUNDA e a primeira queda
                          # DESTA raiz que o log dela NAO VE — assinatura que ate hoje so a
                          # robometria tinha. Contador da 29.4-c, lido DUAS vezes com quebra de
@@ -1313,9 +1330,10 @@ ultima_execucao: 2026-12-28T10:30Z   # A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15
                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-28T13:16Z   # RESERVA da execucao das 2026-12-28T13:16Z (passo 5 da secao 1). A HORA SAIU DO
-                         # `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
-                         # Valor anterior: null, limpo no fecho das 2026-12-28T10:30Z.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-28T13:24Z.
+                         # A reserva foi escrita as 2026-12-28T13:16Z e NAO precisou ser
+                         # renovada pela 1.1: a passada inteira cabe em menos de 40 minutos,
+                         # porque pela 34.2 ela nao procura trabalho dentro da ilha.
                          # A reserva era de 2026-12-28T10:16Z (commit b74ec88), PRIMEIRA acao da
                          # passada e zero trabalho antes dela. O BLOCO NAO PASSOU DE 40 MINUTOS,
                          # entao nao houve renovacao pela 1.1 — a hora saiu do `date -u` na mesma
@@ -1933,6 +1951,83 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  TRAVADA POR GESTO HUMANO, SERIE TRES — O GATILHO DA 34.2 DISPAROU E ESTA PASSADA
+  NAO PROCUROU TRABALHO DENTRO DA ILHA: ela mediu, escalou e fechou. ZERO BYTE DE
+  TELA, revisao 249 = manifest 249, nenhum arquivo de publicacao tocado.
+  A SERIE, lida no REGISTRO.md do mais novo para o mais velho: 25/12 19h17Z (um,
+  'nada foi ao ar'), 28/12 10h16Z (dois), esta (tres). A leitura PARA em 25/12
+  16h16Z, que entregou tela nas revisoes 248 e 249. A segunda metade da regua —
+  'sem gesto novo no meio' — fecha por SILENCIO: zero commit de terceiro no main
+  entre a68d288 (10h31Z) e a40a48b (13h16Z), ~2h45m, e o MAOS-LOG parado na secao
+  do Pente Fino de 28/12 09h02Z, que nao e nenhum dos nove gestos.
+  A ILHA ESTA SA, MEDIDA AGORA: raiz 200 em 3 de 3 com quebra de cache; /status 200
+  com revisao 249 e o fecho dizendo `9 aplicado(s)` com 9 linhas de item e 9 `ok`
+  (9-9=0 pela 20.10); 12 <loc> no sitemap SERVIDO contadas por ocorrencia com
+  `grep -o`, e as 12 de 12 uma a uma em 200, zero 404; as tres portas da 29.2 em 200
+  com o content-type certo e caminho virgem sorteado em 404 na pagina da propria
+  ilha (49 ocorrencias do nome da ilha, ZERO do hospedeiro). SONDA DA 20.16: www.gov.br
+  000 e www.casasbahia.com.br 000, as duas com `connect_rejected, HTTP 403` nomeado
+  pelo proxy, contra rodametria.com.br 200 e shopee.com.br 200 — TRIGESIMO NONO
+  veredito igual, no egresso da nuvem do Claude Code. Nenhum host novo sondado.
+  A FILA, RELIDA NO DADO (34.2 item 2) e nunca herdada deste cabecalho: das 11
+  consultas, 3 com publicar_declarado true (as tres entre as 12 servidas), 2 com
+  slug null pela 30.4, 3 com SERP tomada, 2 com SERP nao-medida (30.8 proibe) e 1 —
+  a scooter eletrica, 301 mil buscas/mes — com nao_antes_de 2026-12-29 lido no campo
+  criterio_da_proxima_remedicao. 3+2+3+2+1 = 11, ZERO ELEGIVEL. E ESTA E A UNICA
+  LINHA DA TRAVA QUE MELHORA SEM GESTO: a fila abre AMANHA, 29/12.
+  O ACRESCIMO DESTA PASSADA E UM NUMERO DA PROPRIA ESCALADA, e ele estava menor que
+  a verdade ha SETE passadas: sao 16 itens ALTA parados pelo foco, nao 14. As sete
+  escaladas anteriores somaram 9 (dados/despachos.md) + 2 (aquametria) + 3
+  (robometria) e NUNCA contaram a CLUBEDOMOSAICO, que tem DOIS — o item 1 ALTA de
+  14/12 (nove links de compra mortos ou que nao vendem, de 24 medidos, 37,5%, o pior
+  numero ja medido no arquipelago, com SETE paginas no ar servindo pelo menos um) e o
+  despacho de 18/12, cujo titulo e (ALTA) e que trava religar o Sync daquela ilha
+  por haver 'uma camada inteira de interface no ar que este repositorio nao tem'.
+  E justamente a ilha que a leitura de 23/12 mede com 10 dos 12 cliques do
+  arquipelago inteiro e o quarto recorde seguido de impressao. Dentro de ## ABERTOS:
+  79 cabecalhos ###, 17 riscados, 62 abertos, 9 ALTA por ancora (eram 78/15/63 em
+  25/12 as 16h48Z; a passada das 19h17Z riscou o despacho NORMAL da leitora de
+  citacao e acrescentou a subsecao do texto original pela 28.4). RESSALVA DE
+  ARITMETICA, porque e a diferenca entre contar LINHA e contar DEFEITO: por ancora a
+  robometria tem 5 linhas `ITEM n — ALTA`, e as de 16/12 e 11/12 sao o MESMO defeito
+  renomeado em rondas diferentes (as duas fichas da loja de ferias, recontadas dentro
+  das 7 mortas em 28 do item 1 de 23/12). 3 e a contagem de defeitos, 5 a de linhas,
+  e as escaladas usaram a de defeitos, que e a certa — o que elas erraram foi
+  esquecer uma ilha inteira.
+  A PORTA: as TRES perguntas que a passada das 10h16Z pre-registrou em
+  dados/consertos.md estao respondidas, as tres com NAO MUDOU (19.4(c)). Contador da
+  29.4-c lido com quebra de cache: 19/73/0/13, byte por byte os das 10h2xZ. A linha
+  `2026-12-27 20:22 cura da porta` AINDA esta na janela de 15 e e a linha do TOPO. O
+  episodio 19 segue ABERTO (`comecou 22:22Z · ultima_no_chao 22:22Z ·
+  duracao_minima_s 0 · reposto_depois false`), com tem_bloco_wordpress true e as 12
+  de 12 em 200 — DE PE ha ~14h55m, um ponto a mais da serie de evento irregular com
+  hora (29.5(b)), nunca tendencia. Pela 34.5 isto NAO abre despacho novo: reforca a
+  linha do chamado na HostGator, hoje com 84 dias.
+  AS IDADES, RECONTADAS COM `date -u` e nao recopiadas: *.gov.br 61 dias · SERP das
+  duas nao-medida 59 · campo da conta 54 · 5 etiquetas do Mercado Livre 47 · rotina
+  Pauta das ilhas 108 (nunca rodou) · Sync da clubedomosaico 39 · chamado HostGator
+  84 · ohmetria e jornadafly fora da lista de rede 105 · sessao da Shopee 3.
+  PROPORCAO DA 31.1: segue 3 em 10 contra o piso de 7 em 10, e pela 34.3 as sete que
+  nao entregaram NAO tem todas a mesma causa — 5 dizem trava por gesto humano e 2
+  tem outra causa escrita (25/12 19h17Z fechou o portao vermelho da bancada; 28/12
+  10h16Z fechou com fila vazia e a copia duravel da 20.13).
+  EXCECAO DA 1.2 CONFERIDA E NAO DISPARA: aquametria, robometria e clubedomosaico em
+  200 na home com quebra de cache, medidas agora, e a rodametria em 12 de 12. Nenhuma
+  ilha no ar e quebrada; nenhum byte das irmas foi tocado (34.4).
+  NENHUMA REGUA, PORTAO, MUTACAO, BANCADA NEM SECAO DE CONTRATO NASCEU AQUI (34.2).
+  A bancada nao foi rodada e conferir-no-ar.py nao foi rodado: a ultima execucao dele
+  e das 10h4xZ de hoje, APROVADO com saida 0, e nenhum byte de codigo ou de dado
+  mudou desde entao — roda-lo seria procurar trabalho, que e o que a 34.2 proibe.
+  PROXIMO PASSO DESBLOQUEADO: a fila abre AMANHA, 29/12, com a remedicao da scooter
+  eletrica (301 mil buscas/mes) e os tres desfechos ja escritos antes do dado em
+  criterio_da_proxima_remedicao desde 11/12; pela segunda metade da 30.9 ela PEGA
+  CARONA e nao e bloco sozinha. Da porta, o que fica e reconferencia e nao conserto,
+  nas mesmas tres perguntas com os numeros de hoje (19 episodios, 73 leituras no
+  chao, a linha de 27/12 20:22 na janela, o episodio 19 aberto). Se a proxima passada
+  reservar a ilha com a fila ja aberta, a serie da 34.1 QUEBRA por trabalho que
+  chegou — nao por gesto — e vale a fila de sempre.
+
+  O BLOCO ANTERIOR SEGUE ABAIXO PELA 28.4:
   A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15 HORAS SEM NENHUMA EXECUCAO NESTA ILHA
   (ultimo fecho 25/12 19h33Z; ultima ronda 25/12 15h0xZ; no meio, so o Pente Fino
   desta manha, que nao mede ar). O VAO E O FIM DE SEMANA — 26/12 sabado, 27/12
