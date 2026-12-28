@@ -13,6 +13,8 @@ próximo passo desbloqueado.
 
 A última passada da Fundação fechou em **25/12 19h33Z** e a última ronda da Sentinela foi em **25/12 15h0xZ**. Entre aquele fecho e esta reserva há **2 dias e 15 horas** sem uma execução que medisse esta ilha: o único commit do intervalo é o do **Pente Fino** desta manhã (`aa15872` 08h58Z e `226905d` 09h02Z), que mexeu em texto de contrato e em ponteiros — **não** mediu o ar de ilha nenhuma. **As duas quedas desta raiz aconteceram dentro dessa janela**, e as duas só têm nome porque o contador da **29.4-c** não rola com o log.
 
+**E A JANELA NÃO É ROTINA QUEBRADA, dito antes que alguém vá consertar o que não está errado:** 26/12 foi **sábado** e 27/12 **domingo**, e esta camada roda *várias vezes por dia útil*. O vão é o fim de semana, por desenho. **O que o fim de semana não suspende é a porta:** ela caiu duas vezes nele, e é por isso que o contador da 29.4-c — que não rola e não depende de ninguém estar olhando — é o instrumento que salvou os dois fatos.
+
 ### 1 — A ILHA ESTÁ SÃ, MEDIDO AGORA E NÃO HERDADO DO CABEÇALHO (20.2, com a sonda da 20.16)
 
 - **Raiz em 200 em 3 de 3** leituras com quebra de cache, na mesma linha de comando.

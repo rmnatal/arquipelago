@@ -1933,7 +1933,9 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
 bloco_atual: |
   A PORTA CAIU DUAS VEZES NOS 2 DIAS E 15 HORAS SEM NENHUMA EXECUCAO NESTA ILHA
   (ultimo fecho 25/12 19h33Z; ultima ronda 25/12 15h0xZ; no meio, so o Pente Fino
-  desta manha, que nao mede ar). Contador da 29.4-c, lido DUAS vezes com quebra de
+  desta manha, que nao mede ar). O VAO E O FIM DE SEMANA — 26/12 sabado, 27/12
+  domingo — e NAO rotina quebrada: esta camada roda varias vezes por dia util. O
+  que o fim de semana nao suspende e a porta. Contador da 29.4-c, lido DUAS vezes com quebra de
   cache: episodios 17 -> 19, leituras_no_chao 65 -> 73, reposicoes 12 -> 13,
   nao_sei 0 -> 0. A aritmetica fecha em DOIS episodios e UMA cura: o 18 terminou na
   cura das 20:22Z (a linha do log) e o 19 abriu as 22:22Z, duas horas depois, com a
