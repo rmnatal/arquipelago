@@ -1533,7 +1533,12 @@ ultima_execucao: 2026-12-29T16:54Z   # PASSADA COM BYTE DE TELA, E ISSO VAI NA P
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T16:54Z.
+executando_desde: 2026-12-29T19:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
+                         # passada e com zero trabalho de ilha antes dela. A HORA SAIU DO
+                         # `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
+                         # Pela 1.1, se o bloco passar de 40 minutos este campo e reescrito no
+                         # proximo commit. O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T16:54Z.
                          # A reserva foi escrita as 16h16Z, PRIMEIRA acao da passada e com zero
                          # trabalho de ilha antes dela, e RENOVADA as 16:38Z pela 1.1, porque o
                          # bloco passou de 40 minutos. A HORA SAIU DO `date -u` NA MESMA LINHA DE
