@@ -4,7 +4,35 @@ estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha
 prioridade: 1
 piso: abaixo              # PENTE FINO 28/12/2026: a oracao `e primeira_indexacao null` E A PONTA VELHA — a linha `primeira_indexacao:` deste mesmo cabecalho traz `2026-11-11`, PREENCHIDA PELA LEITURA SEMANAL DE 09/12/2026, e o comentario dela ja escreve a consequencia (os 21 dias da 21.1 fecharam em 02/12 e o que falta para o piso e so volume). A correcao de 04/12 abaixo mexeu SO no numero de URLs e deixou esta oracao descrevendo o mundo anterior a 09/12 — que e a familia que o proprio comentario nomeia duas oracoes adiante. O resto da linha continua certo: 12 URLs contra as 40 da 21.1.
                           # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12, E A OUTRA METADE VAI NA MESMA LINHA PORQUE A 31.1
+urls_publicadas: 12      # SEGUE 12, E HOUVE BYTE DE TELA — as duas coisas na mesma linha
+                         # porque a 31.1 obriga. REVISAO 253 no ar, /status 253 = manifest 253,
+                         # versao_sync 1.1.5, `ultimo` de 2026-12-29 16:44:19, com as 9 linhas de
+                         # item da revisao corrente dizendo `ok` (9 aplicado(s) contra 9 linhas de
+                         # item, 9-9=0 pela 20.10; a decima linha da janela e a da CURA DA PORTA,
+                         # que nao e item, e a regua CURA_RE nao precisou intervir).
+                         # O QUE MUDOU NO AR e CORRECAO DE DEFEITO MEDIDO NO AR, nao pagina nova:
+                         # a F2 servia `A UNICA medicao de patinete que achamos esta em periodico
+                         # que nao abre por aqui`, e a palavra UNICA virou FALSA nesta passada. A
+                         # busca aberta nomeia pelo menos TRES publicadores com medicao de patinete
+                         # por km — o periodico vietnamita de 28/10, os anais de Ruse (2024, Xiaomi
+                         # M365 Pro) e o WEVJ (Valderrama et al., banco de rolos) — e os 21 hosts
+                         # sondados hoje pela PRIMEIRA vez estao TODOS em 000 pela mesma parede. A
+                         # frase servida passou a dizer que as medicoes existem no plural e que o
+                         # que falta e a PORTA, nao o numero. ZERO Wh/km foi publicado e
+                         # `verificado_em` da constante SEGUE em 28/10/2026, pela armadilha que o
+                         # proprio campo NAO_SUBA_verificado_em_AO_REMEDIR_O_CANAL registra.
+                         # PAGINA NOVA NAO NASCEU E NAO PODIA: a fila foi relida no dado, consulta
+                         # por consulta, e deu ZERO elegivel (scooter eletrica em 2027-01-16 pelo
+                         # `nao_antes_de`, recoleta em 2027-01-05).
+                         # AS 12 FORAM CONTADAS no sitemap SERVIDO desta passada, por ocorrencia de
+                         # <loc> com `grep -o` e nunca por linha (o wp-sitemap.xml e INDICE e serve
+                         # UM <loc>; as 12 estao no wp-sitemap-posts-page-1.xml), e as 12 de 12
+                         # medidas uma a uma com quebra de cache: 12 em 200, zero 404. As tres
+                         # portas da 29.2 em 200 e caminho virgem em 404.
+                         # A PROPORCAO DA 31.1 SOBE PARA 4 EM 10, e pela 34.3 a causa vai ao lado:
+                         # conserto de defeito medido no ar, nao pagina nova.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E A OUTRA METADE VAI NA MESMA LINHA PORQUE A 31.1
                          # OBRIGA: ZERO URL NOVA, MAS **BYTE DE TELA SIM** - revisao 252 no ar,
                          # /status 252 = manifest 252, versao_sync 1.1.5, `ultimo` de
                          # 2026-12-29 10:41:18, com as 9 linhas da revisao corrente dizendo `ok`
@@ -858,7 +886,20 @@ urls_publicadas: 12      # SEGUE 12, E A OUTRA METADE VAI NA MESMA LINHA PORQUE 
                          #                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-28T14:52Z   # RONDA DIARIA TECNICA de 28/12/2026, 14h2xZ-14h5xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-25T15:05Z, da ronda de 25/12, cujo item 1 segue ABERTO e virou o item 1 de hoje; os itens 2 e 3 daquele despacho estao FECHADOS pela Fundacao nas revisoes 248 e 249 e foram RECONFERIDOS HOJE NO NUMERO EXATO que o proprio "pronto quando" pediu (degrau_de_compra 1 em 31 de 90, com o "como foi medido" em 90 de 90; rotulo_de_potencia com pico_e_outro_watt e o censo 20/69/1 inalterado). ESTA ILHA FOI A ESCOLHIDA PELA PRIMEIRA METADE DA REGRA DE DIVIDA DA SECAO 12 e nao pela segunda: pela segunda ("ultima_ronda mais antiga") a ilha seria uma das tres irmas, que estao todas em 2026-12-23T20:09Z — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou (247 no painel de 25/12 contra 249 hoje, com as revisoes 248 e 249 desembarcando em 25/12 as 16:40, DEPOIS de aquela ronda fechar as 15h05Z). As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest, e as 182 URLs das tres em 200 uma a uma. ZERO consertos, pela 18a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O PIXEL DA 32.5, que o painel de 25/12 listava como NAO MEDIDO, foi medido e esta APROVADO 12 de 12, com as 4 fontes do DESIGN servidas de fontes/ e sem depender da lista de dominios da nuvem; o console das 12 nao tem uma mensagem da ilha; o menu abre e fecha nas 12 com a ferramenta principal dentro; e as tres ferramentas foram apertadas com entrada real, 18 contas refeitas na mao, 18 certas. O BURACO VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU pela QUARTA passada seguida — 3 de 3 leituras cruas (duas fichas e a busca do piso) pararam em verify/traffic/error com is_logged_in=false e "Login Necessario", zero CAPTCHA e zero clique de afiliado, e a cobertura segue em 31 de 90. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-29T13:33Z   # PASSADA SEM BYTE DE TELA, E ISSO VAI NA PRIMEIRA
+ultima_execucao: 2026-12-29T16:54Z   # PASSADA COM BYTE DE TELA, E ISSO VAI NA PRIMEIRA
+                         # ORACAO PORQUE A 31.1 OBRIGA: revisao 253 no ar, conferida no HTML
+                         # servido COM e SEM quebra de cache (18.4) — a frase velha tem ZERO
+                         # ocorrencia nas duas leituras e a nova tem 3 (caixa pre-renderizada,
+                         # molde que o JS le e `frase_porque_da_recusa`) mais 1 na prestacao de
+                         # contas da constante. Bancada 93 portoes 0 falha, conferir-no-ar
+                         # APROVADO e PIXEL da 32.5 APROVADO 12 de 12 na revisao 253 — este
+                         # ultimo rodado DE PROPOSITO, porque o texto novo mora dentro da caixa
+                         # de resultado e a compra da pior pagina estava a 1.367 px de 1.400: a
+                         # F2 mediu 1.333 px e nenhuma pagina moveu um pixel de compra.
+                         # Serie da 34.1: a passada das 13h16Z fechou sem tela e era UM; esta
+                         # entregou, entao a serie ZEROU e o gatilho da 34.2 fica mais longe.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-29T13:33Z   # PASSADA SEM BYTE DE TELA, E ISSO VAI NA PRIMEIRA
                          # ORACAO PORQUE A 31.1 OBRIGA: nenhum arquivo de publicacao foi tocado,
                          # o /status segue na revisao 252 = manifest 252, versao_sync 1.1.5,
                          # `ultimo` de 2026-12-29 13:17:36 (o cron rodou na propria visita, 20.6).
@@ -1492,7 +1533,11 @@ ultima_execucao: 2026-12-29T13:33Z   # PASSADA SEM BYTE DE TELA, E ISSO VAI NA P
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-29T16:38Z   # RESERVA DA EXECUCAO DAS 16h16Z DE 29/12/2026, RENOVADA AS 16:38Z
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T16:54Z.
+                         # A reserva foi escrita as 16h16Z, PRIMEIRA acao da passada e com zero
+                         # trabalho de ilha antes dela, e RENOVADA as 16:38Z pela 1.1, porque o
+                         # bloco passou de 40 minutos. A HORA SAIU DO `date -u` NA MESMA LINHA DE
+                         # COMANDO QUE A GRAVA, nunca digitada.
                          # PELA 1.1 (bloco que passa de 40 minutos reescreve o campo). Passo 5 da
                          # secao 1), PRIMEIRA acao desta passada e com zero trabalho de ilha
                          # antes dela. A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
@@ -2165,6 +2210,80 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  PASSADA COM BYTE DE TELA, E O QUE ELA CONSERTOU A ILHA DIZIA DE SI MESMA NO AR: A
+  F2 AFIRMAVA `A UNICA MEDICAO DE PATINETE QUE ACHAMOS`, E A MEDICAO DESTA PASSADA
+  DESMENTIU A PALAVRA. REVISAO 253, CONFERIDA COM E SEM QUEBRA DE CACHE.
+  POR QUE PROCUROU TRABALHO: a passada das 13h16Z fechou sem tela e a serie da 34.1
+  era UM; o gatilho da 34.2 dispara `da terceira em diante`, entao nao disparou. Com
+  esta entrega a serie ZEROU.
+  O ACHADO, E ELE VEIO DE TENTAR A PORTA (20.3 e 33, `tente antes de escrever que nao
+  da`): sondados VINTE E UM hosts que esta ilha NUNCA tinha sondado (20.16 regra 2c) -
+  core.ac.uk, api.openalex.org, arxiv.org, api.semanticscholar.org,
+  www.semanticscholar.org, www.scielo.br, europepmc.org, zenodo.org, hal.science,
+  link.springer.com, www.sciencedirect.com, iopscience.iop.org, www.frontiersin.org,
+  www.tandfonline.com, mdpi-res.com, conf.uni-ruse.bg, research.chalmers.se,
+  saemobilus.sae.org, www.climate.ox.ac.uk, cenex.co.uk e www.mdpi.com -, os 21 em 000
+  com `connect_rejected, HTTP 403` nomeado pelo proxy e rodametria.com.br em 200 na
+  MESMA linha de comando. O WebFetch no artigo do WEVJ devolveu `getaddrinfo
+  ENOTFOUND`, que e o que a lista de permitidos devolve. A parede NAO mudou de veredito.
+  O QUE MUDOU FOI O TAMANHO DO QUE ELA SEGURA, e e isso que virou tela: a busca aberta
+  nomeia pelo menos TRES publicadores com medicao de patinete por km - o periodico
+  vietnamita de 28/10 (ja registrado), os anais da Universidade de Ruse de 2024 (95,2 Wh
+  em 5.700 m num Xiaomi M365 Pro, mais dois patinetes citados ali) e o World Electric
+  Vehicle Journal (Valderrama et al., 208,10 Wh em BANCO DE ROLOS) - e os dois novos
+  passam na regua de classe desta ilha (`medicao_de_terceiro`: autor, instituicao, ano e
+  metodo). Caem SO no canal. Logo a palavra `UNICA` que a pagina servia ficou falsa.
+  O CONSERTO, NUM LUGAR SO (20.7): `MOLDES["km_recusa_porque"]` em regras/f2.py e a
+  entrada de `FONTE_NA_TELA` em ferramentas/gerar-f2.py. As duas frases passam a dizer
+  que as medicoes existem NO PLURAL e que o que falta e a PORTA, nao o numero. O PHP le
+  `D.moldes.km_recusa_porque`, entao a caixa pre-renderizada e a recomputacao do
+  navegador leem o MESMO molde - nao ha duas metades dizendo coisas diferentes.
+  O QUE NAO FOI FEITO, de proposito: NENHUM Wh/km foi publicado. Nenhuma das fontes foi
+  LIDA, e `verificado_em` da constante SEGUE em 2026-10-28 - pela armadilha que o proprio
+  campo `NAO_SUBA_verificado_em_AO_REMEDIR_O_CANAL` registra desde 18/11: bater na porta
+  e receber 403 nao e ter lido a fonte, e esse campo ATRAVESSA para a tela.
+  REGISTRO: os tres candidatos novos entraram em
+  `candidatos_colhidos_e_por_que_NENHUM_serve` e os 21 hosts em `canal_de_coleta` de
+  dados/constantes.json (secao 8: a proxima passada nao paga a mesma busca). A conta de
+  portas fechadas desta constante vai de 4 para 25. E a lista ALTA unica da 34.5 em
+  dados/despachos.md ganhou tres linhas de publicador - MESMA lista, atualizada, nunca
+  despacho novo -, e a linha do consumo por km deixou de ter UM candidato e passou a ter
+  TRES publicadores nomeados.
+  VERDE, MEDIDO AGORA E NAO HERDADO: rede 200 nas TRES passadas em rodametria.com.br e
+  301 nas tres em www (o redirecionamento para o apice, que e o que ele tem de fazer);
+  sonda de parede com os controles na mesma linha (gov.br 000, casasbahia 000, ilha 200,
+  shopee 200, open-api 200) - 35o veredito igual nessas duas classes; bancada 93 portoes
+  0 falha; conferir-no-ar APROVADO na revisao 253; PIXEL da 32.5 APROVADO 12 de 12 a
+  390 px na revisao 253 (pior caixa 405 de 700, pior compra 1.367 de 1.400, 12 de 12 com
+  as 4 fontes do DESIGN servidas de fontes/); 12 de 12 URLs do sitemap SERVIDO em 200,
+  as tres portas da 29.2 em 200 e caminho virgem em 404.
+  POR QUE O PORTAO DE PIXEL FOI RODADO E NAO HERDADO: o texto novo mora DENTRO da caixa
+  de resultado, e a compra da pior pagina estava a 1.367 px de um teto de 1.400. A F2
+  mediu 1.333 px e nenhuma pagina moveu um pixel de compra - mas isso e medicao, nao
+  deducao, e sem ela o conserto seria aposta.
+  PORTA, AS QUATRO PERGUNTAS DA 19.4(c) RESPONDIDAS: contador 20 / 192 / 0 / 14 byte por
+  byte o do fecho das 13h32Z, logo ZERO queda nova; a linha `2026-12-29 11:45 cura da
+  porta:` AINDA esta na janela de 15 do /status, agora na posicao 11 de 15 porque a
+  revisao 253 escreveu 10 linhas acima dela - o proximo desembarque com 5 ou mais linhas
+  de item a empurra para fora, e ai a copia de dados/consertos.md vira a unica; o
+  episodio 20 segue fechado com `reposto_depois: true`, porta de pe ha ~5h10m; e a cura
+  NAO voltou a queimar a hora da trava 2 sem escrever linha, porque nao houve queda -
+  segue sendo UM caso e nao classe (31.2).
+  FILA RELIDA NO DADO POR ESTA PASSADA, nunca herdada do cabecalho: VAZIA. As 11
+  consultas de dados/consultas-de-produto.json, uma a uma - 3 publicadas e servidas, 1
+  com endereco reservado e sem pagina (scooter-eletrica, `nao_antes_de` 2027-01-16), 2
+  fechadas pela 30.4 com slug null, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8 proibe
+  virar pagina. Recoleta seguinte em 2027-01-05. O unico bloco de construcao que sobra e
+  o 5 (artigos-ancora), preso a pauta.md, que e gesto do Raphael ha 74+ dias.
+  31.1 EM `4 em 10` com a causa ao lado pela 34.3: entregaram tela 4 (esta, 29/12 10h16Z,
+  28/12 16h16Z e 25/12 16h16Z) nas dez entradas mais novas. Segue abaixo do piso de 7.
+  PROXIMO PASSO: a fila de construcao segue vazia com as duas datas acima, e a serie da
+  34.1 zerou. Da porta fica RECONFERENCIA e nao conserto, nas mesmas quatro perguntas,
+  mais uma nova: ver se a linha da cura saiu da janela de 15 e, se saiu, ler a copia de
+  dados/consertos.md em vez do /status. E a porta que ninguem desta fabrica tinha tentado
+  foi tentada hoje e esta medida - nao a tente de novo pela regra 1 da 20.16: os 21 hosts
+  so se reabrem quando a sonda mudar ou chegar noticia do gesto.
+  ----- o bloco anterior segue abaixo pela 28.4 -----
   PASSADA SEM BYTE DE TELA, SERIE DA 34.1 = UM, E O QUE ELA CONSERTOU NAO ESTA NA
   ILHA: ESTA NO CANAL. A ILHA ESTA SA EM TUDO QUE SE MEDE DAQUI, INCLUSIVE NAS TRES
   LACUNAS QUE A PASSADA ANTERIOR NOMEOU COMO NAO MEDIDAS.

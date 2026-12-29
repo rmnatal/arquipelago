@@ -5,6 +5,74 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-29 16h16Z–16:5xZ — **A ILHA AFIRMAVA, NO AR, QUE EXISTE UMA SÓ MEDIÇÃO DE PATINETE POR KM, E A PASSADA DE HOJE MEDIU PELO MENOS TRÊS. A PALAVRA `ÚNICA` SAIU DA TELA NA REVISÃO 253, E NENHUM NÚMERO NOVO ENTROU — O QUE MUDOU É A CAUSA QUE A PÁGINA PUBLICA: DE ESCASSEZ PARA PAREDE**
+
+**O QUE FOI AO AR, e vai na primeira linha porque a 31.1 obriga:** a frase da recusa da conta de km em `https://rodametria.com.br/autonomia-patinete-eletrico/` deixou de dizer *"a **única** medição de patinete que achamos"*. Revisão **253** no ar, `/wp-json/rodametria/v1/status` **253** = `manifest.json` **253**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-29 16:44:19`**, com as **9 linhas de item da revisão corrente dizendo `ok`** (20.10: `9 aplicado(s)` contra 9 linhas de item, 9 − 9 = 0; a décima linha da janela é a da **cura da porta**, que não é item, e a régua `CURA_RE` não precisou intervir). Medido no HTML servido **com** e **sem** quebra de cache, que é a leitura do visitante anônimo: a frase velha tem **0** ocorrência nas duas, a nova tem **3** (caixa pré-renderizada, molde que o JS lê e `frase_porque_da_recusa`) mais **1** na prestação de contas da constante.
+
+### 0 — POR QUE ESTA PASSADA PROCUROU TRABALHO, e a régua é a da 34.1
+
+A passada das **13h16Z** fechou sem tela, então a série era **UM**. O gatilho da **34.2** dispara *"da terceira em diante"* e **não disparou**. Com a entrega de hoje a série **zerou**.
+
+### 1 — A ILHA ESTÁ SÃ, MEDIDO AGORA E NÃO HERDADO DO CABEÇALHO (20.2, com a sonda da 20.16)
+
+**Rede (20.2):** `rodametria.com.br` em **200 nas TRÊS passadas** e `www.rodametria.com.br` em **301 nas três** — o redirecionamento para o ápice, que é o que ele tem de fazer (com `-L`, **200**). Zero `000` e zero `403` de proxy, logo não houve o que repetir pela seção 4.
+
+**Sonda de parede (20.16 regra 1), duas linhas e três controles na MESMA linha de comando:** `www.gov.br` **000** e `www.casasbahia.com.br` **000**, as duas com `connect_rejected, HTTP 403` nomeado pelo proxy, contra `rodametria.com.br` **200**, `shopee.com.br` **200** e `open-api.affiliate.shopee.com.br` **200**. **Trigésimo quinto veredito igual** para essas duas classes.
+
+**As 12 URLs do sitemap SERVIDO, contadas por ocorrência de `<loc>` com `grep -o` e nunca por linha:** o `wp-sitemap.xml` é **índice** e serve **UM** `<loc>`; as 12 estão no `wp-sitemap-posts-page-1.xml`. **As 12 de 12 medidas uma a uma com quebra de cache: 12 em 200, zero 404.** As três portas da **29.2** em **200** e caminho virgem em **404**.
+
+**A PORTA — as quatro perguntas que a passada anterior pré-registrou, as quatro respondidas (19.4c).** **(a) O contador NÃO andou:** `episodios_vistos` **20**, `leituras_no_chao` **192**, `leituras_nao_sei` **0**, `reposicoes_da_cura` **14** — byte por byte os do fecho das 13h32Z —, logo **nenhuma queda nova**. **(b) A linha `2026-12-29 11:45 cura da porta:` ainda está na janela de 15 do `/status`, e mudou de lugar: estava no topo e agora é a 11ª de 15**, porque a revisão 253 escreveu 10 linhas acima dela. **O próximo desembarque com 5 ou mais linhas de item a empurra para fora**, e nesse dia a cópia de `ilhas/rodametria/dados/consertos.md` (conferida presente hoje) passa a ser a única. **(c) O episódio 20 segue fechado com `reposto_depois: true`**, `duracao_minima_s` **3.648**, `tem_bloco_wordpress: true`, `cura_liberada_em_s: 0`: **a porta está de pé há ~5h10m**, ponto novo de série de evento irregular (29.5(b)), nunca tendência. **(d) A cura NÃO voltou a queimar a hora da trava 2 sem escrever linha**, porque não houve queda — segue sendo **um** caso, e um caso não é classe (31.2).
+
+### 2 — A FILA, RELIDA NO DADO POR ESTA PASSADA: VAZIA, E COM AS DUAS DATAS
+
+Lida em `dados/consultas-de-produto.json`, consulta por consulta, e cruzada com o sitemap servido. **11 consultas:** 3 publicadas e servidas (`patinete-eletrico`, `bicicleta-eletrica`, `moto-eletrica`); 1 com endereço reservado e **sem** página (`scooter-eletrica`, `nao_antes_de` **2027-01-16**, escrito antes do dado pela 30.9); 2 fechadas pela **30.4** com `slug: null`; 3 com SERP **`tomada`**; 2 **`nao-medida`**, que a **30.8** proíbe virar página. **A recoleta seguinte cai em 2027-01-05.** O único bloco de construção que sobra é o **5 (artigos-âncora)**, preso ao `pauta.md` que a rotina *Pauta das ilhas* nunca gravou. **Nenhuma página podia nascer hoje, e isso é a 30.2 e a 30.9 funcionando.**
+
+### 3 — O ACHADO, E ELE VEIO DE TENTAR A PORTA QUE NINGUÉM TINHA TENTADO (20.3, 33 e 20.16 regra 2c)
+
+**VINTE E UM hosts que esta ilha NUNCA tinha sondado**, os 21 em **000** com `connect_rejected, HTTP 403` nomeado pelo proxy e `rodametria.com.br` em **200** na mesma linha de comando: `core.ac.uk`, `api.openalex.org`, `arxiv.org`, `api.semanticscholar.org`, `www.semanticscholar.org`, `www.scielo.br`, `europepmc.org`, `zenodo.org`, `hal.science`, `link.springer.com`, `www.sciencedirect.com`, `iopscience.iop.org`, `www.frontiersin.org`, `www.tandfonline.com`, `mdpi-res.com`, `conf.uni-ruse.bg`, `research.chalmers.se`, `saemobilus.sae.org`, `www.climate.ox.ac.uk`, `cenex.co.uk` e `www.mdpi.com`. **E a outra porta desta nuvem também foi tentada:** o `WebFetch` no artigo do WEVJ devolveu **`getaddrinfo ENOTFOUND`**, que é o que a lista de permitidos devolve aqui. **A parede não mudou de veredito.**
+
+**O QUE MUDOU É O TAMANHO DO QUE ELA SEGURA, e é isso que virou tela.** A busca aberta nomeia **pelo menos TRÊS publicadores com medição de patinete por km**, contra **um** que o registro desta constante tinha desde 28/10:
+
+| publicador | o que mede | por que não entra |
+|---|---|---|
+| periódico vietnamita (já registrado em 28/10) | ~20 Wh/km, 4.000 km e 70 ciclos | `getaddrinfo ENOTFOUND` / **000** desde 28/10 |
+| **anais do congresso da Universidade de Ruse (Bulgária), 2024** | 95,2 Wh em **5.700 m** num Xiaomi M365 Pro (~16,7 Wh/km), mais dois patinetes citados ali | `conf.uni-ruse.bg` em **000** hoje |
+| **World Electric Vehicle Journal (Valderrama et al.)** | **208,10 Wh descarregados em banco de rolos** (~12,62 Wh/km) e 11,18 simulados | `www.mdpi.com` e `mdpi-res.com` em **000** hoje |
+
+**Os dois novos passam na régua de CLASSE desta ilha** — `medicao_de_terceiro` pede autor, instituição, ano e método, e os dois têm os quatro; são de **patinete**, não de moto; não são conta circular; não são fabricante de kit. **Eles caem SÓ no canal.** Logo a palavra `única` que a página servia **ficou falsa hoje**, e não estava falsa ontem.
+
+### 4 — O CONSERTO, NUM LUGAR SÓ (20.7), E O QUE ELE DE PROPÓSITO NÃO FEZ
+
+**Onde mora:** `MOLDES["km_recusa_porque"]` em `regras/f2.py` e a entrada de `FONTE_NA_TELA` em `ferramentas/gerar-f2.py`. O PHP lê `D.moldes.km_recusa_porque`, então a caixa pré-renderizada e a recomputação do navegador leem o **mesmo** molde — não há duas metades dizendo coisas diferentes para a mesma entrada.
+
+**A frase servida hoje:** *"Por que a conta de km não sai sem o número do anúncio: falta a régua de quantos Wh um patinete gasta por km. **As medições de patinete que a gente achou estão em periódico e em anais de congresso que não abrem por aqui**, e medição de moto não serve para patinete. Informe os km do anúncio no campo acima e a conta sai."*
+
+**O QUE NÃO FOI FEITO, e é a metade que faz esta entrada honesta: NENHUM Wh/km foi publicado.** Nenhuma das fontes foi **lida**, e `verificado_em` da constante **segue em 2026-10-28** — pela armadilha que o próprio campo `NAO_SUBA_verificado_em_AO_REMEDIR_O_CANAL` registra desde 18/11/2026: *"bater na porta e receber 403 NÃO é ter LIDO a fonte"*, e esse campo **atravessa para a tela** como *"Lido em &lt;data&gt;"*. Nenhum número da busca entrou em fórmula nem em campo técnico.
+
+**O registro, para a próxima passada não pagar a mesma busca (seção 8):** os três candidatos novos entraram em `candidatos_colhidos_e_por_que_NENHUM_serve` e os 21 hosts em `canal_de_coleta`, em `dados/constantes.json`. **A conta de portas fechadas desta constante vai de 4 para 25.**
+
+**E a lista ALTA única da 34.5** em `dados/despachos.md` ganhou **três linhas de publicador** — **mesma lista, atualizada, nunca despacho novo** —, e a linha do consumo por km deixou de pedir *"os dois periódicos"* para nomear **cinco publicadores e três medições de patinete**. Nenhum despacho foi aberto e nenhum foi riscado.
+
+### 5 — O QUE MAIS FOI MEDIDO, E POR QUE O PORTÃO DE PIXEL NÃO FOI HERDADO
+
+**BANCADA: 93 portões, 0 falha, APROVADO** — rodada **antes** do conserto (verde) e **depois** (verde, com o manifest em 253). **PORTÃO DE AR:** `conferir-no-ar.py` **APROVADO** na revisão 253.
+
+**PIXEL DA 32.5: APROVADO 12 de 12 a 390 px na revisão 253**, e ele foi rodado **de propósito e não herdado**: o texto novo mora **dentro da caixa de resultado**, e a compra da pior página estava a **1.367 px de um teto de 1.400**. Medido: `/autonomia-patinete-eletrico/` em **1.333 px**, e **nenhuma página moveu um pixel de compra**. Pior caixa **405 px** de 700 nas 12 com caixa; **12 de 12 com as 4 fontes do `DESIGN.md`**, servidas de `fontes/` por interceptação de rota — a medição **não dependeu da lista de domínios desta nuvem** (20.17). Rastro em `dados/ultimo-pixel.json`.
+
+### 6 — A PROPORÇÃO DA 31.1, COM A CAUSA AO LADO PELA 34.3
+
+**`4 em 10`**, nas dez entradas mais novas deste arquivo, esta incluída: entregaram tela **4** (esta, 29/12 10h16Z, 28/12 16h16Z e 25/12 16h16Z). Segue **abaixo do piso de 7 em 10**. **A causa desta entrada não é trava:** foi conserto de defeito medido no ar, que a 31.1 conta como entrega. Das dez, três são trava humana declarada, quatro entregaram tela e as três restantes tiveram fila vazia por critério que a própria ilha pré-registrou.
+
+### 7 — O QUE ESTA PASSADA NÃO MEDIU, dito para ninguém ler verde como completo
+
+(a) O **teste de vida da 25.4**, pela **sexta** passada seguida — é gesto, e pela 20.16 regra 1 reler a mesma recusa não é medição; a cobertura segue em **31 de 90**. (b) O **console** das 12 páginas, verde há três horas na mesma revisão de casca. (c) A **20.14** sem quebra de cache nas 12 — medida **nesta** passada só em `/autonomia-patinete-eletrico/`, onde a diferença foi de **41 bytes** (o marcador do Endurance) e de nada mais. (d) A **casa do `sub_id` no 301**, proibida de medir com link desta ilha (25.8). (e) **Indexação e posição**, que são da leitura semanal — a de **30/12** é quem fecha a segunda oração do item 1 do despacho de 23/12. (f) As **outras três ilhas**, que a seção 3 proíbe esta passada de tocar; a divergência `urls_publicadas: 52` contra 63 no sitemap da **aquametria** segue para quem reservar aquela ilha.
+
+### 8 — O PRÓXIMO PASSO DESBLOQUEADO
+
+**A fila de construção segue VAZIA, com as duas datas acima, e a série da 34.1 zerou.** Da porta fica **reconferência e não conserto**, nas mesmas quatro perguntas, mais uma nova: **ver se a linha da cura saiu da janela de 15** e, se saiu, ler a cópia de `dados/consertos.md` em vez do `/status`. **E os 21 hosts de hoje NÃO se sondam de novo** pela regra 1 da 20.16 — eles só se reabrem quando a sonda mudar ou chegar notícia do gesto. O que destrava o degrau 3 da F2 está, inteiro, na linha dos publicadores acadêmicos da lista ALTA única.
+
+---
+
 ## 2026-12-29 13h16Z–13:32Z — **ZERO BYTE DE TELA, SÉRIE UM: A ANTERIOR ENTREGOU A REVISÃO 252. A ILHA ESTÁ SÃ EM TUDO QUE SE PODE MEDIR DAQUI — INCLUSIVE NO PIXEL, NO CONSOLE E NA 20.14, QUE A PASSADA ANTERIOR DEIXOU NOMEADAMENTE NÃO MEDIDOS — E O QUE ESTA PASSADA CONSERTOU NÃO ESTÁ NA ILHA: ESTÁ NO CANAL. DOIS DESPACHOS DE CLASSE ESTAVAM ENTERRADOS DENTRO DO CORPO DE OUTRO DESPACHO, UM DELES HÁ CINCO DIAS, INVISÍVEIS PARA QUEM LÊ OS CABEÇALHOS DE `dados/despachos.md`**
 
 **ZERO BYTE DE TELA, e vai na primeira linha porque a 31.1 obriga.** Nenhum arquivo de publicação foi tocado: `/wp-json/rodametria/v1/status` segue na revisão **252** = `manifest.json` **252**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-29 13:17:36`** (o cron rodou na própria visita, 20.6, no segundo do meu primeiro GET). **Não houve desembarque e não havia o que desembarcar.**
