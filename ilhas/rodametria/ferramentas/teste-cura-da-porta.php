@@ -85,7 +85,35 @@ $GLOBALS['MOD_REWRITE']  = true;
 $GLOBALS['FLUSH_NAO_REPOE'] = false;
 $GLOBALS['FLUSHES']      = 0;
 
-function get_home_path() { return $GLOBALS['PORTA']; }
+/* 14-d (29/12/2026) — COMO A LEITURA RASGADA SE ENCENA AQUI, E O QUE ESTA
+   ENCENACAO AFIRMA E O QUE ELA NAO AFIRMA.
+   NO AR a causa e do HOSPEDEIRO: o `.htaccess` da raiz e reescrito a cada
+   requisicao, e existe uma janela em que o marcador `# BEGIN WordPress` ainda
+   nao voltou ao arquivo. O pre-filtro cai nessa janela e devolve `false`; o
+   `diagnostico_rotas()` da MESMA requisicao, microssegundos depois, le o arquivo
+   inteiro e devolve `tem_wordpress: true`.
+   NO DISCO DESTE CONTEINER essa janela nao se fabrica: nao ha quem reescreva o
+   arquivo entre duas chamadas do mesmo processo. Entao o que se encena e o
+   EFEITO, que e o unico lugar onde esta ilha pode agir — as duas leituras da
+   porta, na mesma requisicao, DISCORDAM. `RASGAR` e um contador de leituras:
+   enquanto ele for maior que zero, a proxima chamada da raiz devolve a raiz
+   rasgada (um `.htaccess` legivel e SEM o marcador) e o contador desce. Como a
+   primeira chamada da raiz no gancho vem do pre-filtro e a segunda vem do
+   diagnostico, `RASGAR = 1` poe o pre-filtro na janela e o diagnostico fora
+   dela. Que e o mundo medido.
+   O QUE ISTO NAO AFIRMA: nao afirma que o regex do pre-filtro esta certo nem que
+   o do diagnostico esta — os dois sao o MESMO regex de proposito, e o MUNDO M5
+   ja mede a outra metade. Afirma o que sobrou para medir: o que o GANCHO faz
+   quando os dois discordam. */
+$GLOBALS['RASGAR']       = 0;
+$GLOBALS['PORTA_RASGADA'] = '';
+function get_home_path() {
+	if ( (int) $GLOBALS['RASGAR'] > 0 && '' !== $GLOBALS['PORTA_RASGADA'] ) {
+		$GLOBALS['RASGAR']--;
+		return $GLOBALS['PORTA_RASGADA'];
+	}
+	return $GLOBALS['PORTA'];
+}
 function got_mod_rewrite() { return (bool) $GLOBALS['MOD_REWRITE']; }
 function save_mod_rewrite_rules() { return true; }
 function home_url( $p = '/' ) { return 'https://exemplo.invalido' . $p; }
@@ -260,9 +288,22 @@ $MUTACOES = array(
 	/* AS TRES DO 14-c. A primeira e a ORDEM, que e a secao inteira: contar
 	   depois de perguntar a hora e nao contar. */
 	'M8' => array(
-		'de'   => "	if ( function_exists( 'rodametria_casca_porta_observar' ) ) {\n\t\trodametria_casca_porta_observar( \$tem_bloco, \$agora );\n\t}",
+		'de'   => "	if ( function_exists( 'rodametria_casca_porta_observar' ) ) {\n\t\trodametria_casca_porta_observar( \$tem_bloco, \$agora, \$desmentido );\n\t}",
 		'para' => "	/* mutacao: a leitura no chao deixa de ser contada antes da trava */",
 		'o_que' => 'o apagamento que cai DENTRO da hora queimada da trava 2 voltaria a nao existir para ninguem — nem no log (de proposito) nem no contador',
+		'modo'  => 'funcao',
+	),
+	/* 14-d (29/12/2026): AS DUAS METADES DO CONSERTO, UMA MUTACAO CADA. */
+	'M11' => array(
+		'de'   => "	if ( \$desmentido ) {\n\t\treturn '';\n\t}",
+		'para' => "	if ( false ) {\n\t\treturn '';\n\t}",
+		'o_que' => 'a casca de 29/12 de volta: a leitura rasgada segue para o relogio, QUEIMA A HORA da trava 2 sem ter tentado nada e sai calada — a cura fica amordacada por ate 60 minutos contra a queda de verdade',
+		'modo'  => 'funcao',
+	),
+	'M12' => array(
+		'de'   => "	if ( \$retrato_desmente ) {",
+		'para' => "	if ( false ) {",
+		'o_que' => 'a leitura que o retrato completo desmente volta a entrar na serie de QUEDAS — e e ela que faz o chamado na HostGator carregar um apagamento que nao houve',
 		'modo'  => 'funcao',
 	),
 	'M9' => array(
@@ -336,8 +377,15 @@ if ( ! function_exists( 'rodametria_casca_cura_da_porta' ) ) {
    cPanel: UM bloco so, `NFD EPC`, e as linhas de Rewrite* que sobram sem o
    bloco do WordPress. 1.057 bytes foi o tamanho medido na clubedomosaico em
    24/09, 05/10, 08/10 e 11/11, e na robometria em 30/10 e 11/11. */
+@mkdir( $TMP . '/rasgado', 0777, true );
+$GLOBALS['PORTA_RASGADA'] = $TMP . '/rasgado/';
+
 $CAIDO = "# BEGIN NFD EPC\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteBase /\nRewriteRule ^wp-content/.* - [L]\nRewriteCond %{HTTP_USER_AGENT} !bot\nRewriteCond %{REQUEST_METHOD} GET\nRewriteRule ^(.*)$ - [E=CACHE:1]\nRewriteRule ^$ - [L]\n</IfModule>\n# END NFD EPC\n";
 $ARQ   = $PORTA . '.htaccess';
+/* 14-d: o texto da raiz rasgada e o MESMO `$CAIDO` — porta sem o bloco do
+   WordPress e com o bloco do cache do hospedeiro, que e o retrato que a janela
+   de reescrita mostra. */
+$GLOBALS['TEXTO_RASGADO'] = $CAIDO;
 
 function zerar( $texto ) {
 	file_put_contents( $GLOBALS['PORTA'] . '.htaccess', $texto );
@@ -349,6 +397,12 @@ function zerar( $texto ) {
 	$GLOBALS['FLUSH_NAO_REPOE'] = false;
 	$GLOBALS['FLUSHES']         = 0;
 	unset( $_GET['rest_route'] );
+	$GLOBALS['RASGAR'] = 0;
+	/* 14-d: a raiz rasgada nasce e renasce com um `.htaccess` LEGIVEL e sem o
+	   marcador — `false` do pre-filtro, nunca `null`, que e o que o ar mediu
+	   (`leituras_nao_sei` seguiu em 0 no episodio 21). */
+	file_put_contents( $GLOBALS['PORTA_RASGADA'] . '.htaccess', $GLOBALS['TEXTO_RASGADO'] );
+	clearstatcache( true, $GLOBALS['PORTA_RASGADA'] . '.htaccess' );
 	clearstatcache( true, $GLOBALS['PORTA'] . '.htaccess' );
 }
 
@@ -761,15 +815,98 @@ if ( 'sem-log' !== $MODO ) {
 		'MUNDO K-c: depois de uma reposicao confirmada, a leitura no chao seguinte tem de ser QUEDA NOVA — e ela e a unica prova de que algo desfez a cura' );
 }
 
+/* ------------------------------------------------------------------ MUNDO L */
+/* 14-d — A LEITURA RASGADA: O PRE-FILTRO DIZ AUSENTE, O RETRATO COMPLETO DIZ
+   PRESENTE, E ATE 29/12/2026 ISSO QUEIMAVA A HORA DA CURA E NAO DIZIA NADA.
+   MEDIDO NO AR em 29/12/2026 as 19h06Z, nesta ilha: `episodios_vistos` 20 -> 21,
+   `leituras_no_chao` 192 -> 193, `reposicoes_da_cura` parado em 14,
+   `leituras_nao_sei` em 0 (logo o arquivo FOI lido: `false`, nao `null`),
+   `reposto_depois: false`, `cura_liberada_em_s: 2657` — a hora queimada as
+   19h06 — e o /status SEM uma linha de cura naquele minuto, com o bloco do
+   WordPress no lugar e as 12 URLs em 200 na mesma passada.
+   O CUSTO QUE ISTO TEM, e e por ele que o mundo existe: a hora queimada amordaca
+   a cura por ate 60 minutos, e a 20.4 ja mede essa janela como INDEFINIDA em
+   ilha sem token — uma queda de verdade logo depois ficaria no chao esperando.
+   O mundo cobra as tres coisas de uma vez: o silencio (certo), o numero num
+   campo PROPRIO (novo), e a hora INTACTA (o conserto). */
+
+if ( 'sem-log' !== $MODO ) {
+	zerar( "# BEGIN WordPress\nRewriteEngine On\n# END WordPress\n# BEGIN NFD EPC\n# END NFD EPC\n" );
+	$l_bytes = filesize( $ARQ );
+	$l_mtime = filemtime( $ARQ );
+	$GLOBALS['RASGAR'] = 1;          /* so o pre-filtro cai na janela */
+	$l_linha = rodametria_casca_cura_da_porta();
+	clearstatcache( true, $ARQ );
+	$l_est = rodametria_casca_porta_estado();
+
+	afirma( '' === $l_linha && 0 === count( log_da_cura() ),
+		'MUNDO L: a leitura rasgada tem de sair CALADA do log — quem registra este fato e o contador, nunca a janela de 40 linhas da 20.4 (e a 14-c com o mesmo sinal)' );
+	afirma( $l_bytes === filesize( $ARQ ) && $l_mtime === filemtime( $ARQ ) && 0 === $GLOBALS['FLUSHES'],
+		'MUNDO L: a cura ENCOSTOU na porta de um site que estava de pe — o retrato completo da mesma requisicao ja dizia que o bloco estava la' );
+	afirma( 1 === $l_est['leituras_desmentidas'],
+		'MUNDO L: a leitura desmentida pelo retrato nao foi contada no campo dela, e contador que nao conta e o que a 14-c recusou' );
+	afirma( 0 === $l_est['leituras_no_chao'] && 0 === $l_est['episodios_vistos'] && null === $l_est['ultima_no_chao'],
+		'MUNDO L: a leitura rasgada entrou na serie de QUEDAS — e e ela que faz o chamado na HostGator carregar um apagamento que nao houve, com um episodio que nenhuma cura fecha' );
+	afirma( 0 === $l_est['leituras_nao_sei'],
+		'MUNDO L: desmentida nao e `nao sei` — o arquivo FOI lido, e no ar `leituras_nao_sei` seguiu em 0' );
+	afirma( 0 === (int) get_option( RODAMETRIA_CASCA_CURA_OPTION, 0 ),
+		'MUNDO L: A HORA DA TRAVA 2 FOI QUEIMADA SEM NENHUMA TENTATIVA — e este e o conserto inteiro: nada foi tentado nesta requisicao, entao nao ha tentativa a proteger, e a hora gasta amordaca a cura contra a queda de verdade dos proximos 60 minutos' );
+
+	/* L-b: A PROVA DE QUE A MORDACA CAIU — a queda de VERDADE logo depois tem de
+	   ser curada. Sem o conserto, esta mesma sequencia sai com a cura calada e a
+	   porta no chao, que e o acontecimento de 17/11/2026 com outra causa. */
+	/* A SEQUENCIA TEM DE SER ESTA, E `zerar()` NAO PODE ENTRAR NO MEIO: ele apaga
+	   as options, e a option apagada e justamente o relogio cuja sobrevivencia
+	   este mundo mede. A porta cai com uma escrita no arquivo, que e como ela cai
+	   de verdade. */
+	zerar( "# BEGIN WordPress\nRewriteEngine On\n# END WordPress\n# BEGIN NFD EPC\n# END NFD EPC\n" );
+	$GLOBALS['RASGAR'] = 1;
+	rodametria_casca_cura_da_porta();                  /* 1) a leitura rasgada, com a porta DE PE */
+	file_put_contents( $ARQ, $CAIDO );                 /* 2) e agora ela cai de verdade */
+	clearstatcache( true, $ARQ );
+	$l2_linha = rodametria_casca_cura_da_porta();      /* 3) a queda de verdade, minutos depois */
+	$l2 = rodametria_casca_porta_estado();
+	afirma( false !== strpos( $l2_linha, 'bloco WordPress reposto' ),
+		'MUNDO L-b: depois de uma leitura rasgada a cura ficou AMORDACADA e a queda de verdade nao foi curada — o custo que esta secao existe para tirar da mesa' );
+	afirma( 1 === $l2['leituras_desmentidas'] && 1 === $l2['leituras_no_chao'] && 1 === $l2['episodios_vistos'],
+		'MUNDO L-b: as duas leituras tem de cair em contadores DIFERENTES — uma rasgada e uma queda, e nao duas quedas nem duas rasgadas' );
+
+	/* L-c: A REGUA VELHA REFEITA AO LADO, E ELA TEM DE DISCORDAR (20.8). Portao em
+	   que a versao velha e a nova concordam nao mede conserto nenhum. A velha e
+	   literalmente o que a casca fazia: contar a leitura como queda e seguir para
+	   o relogio sem perguntar ao retrato. */
+	$velha = rodametria_casca_porta_contar(
+		rodametria_casca_porta_estado_normal( array() ), false, 1000, RODAMETRIA_CASCA_PORTA_EPISODIO_S );
+	$nova  = rodametria_casca_porta_contar(
+		rodametria_casca_porta_estado_normal( array() ), false, 1000, RODAMETRIA_CASCA_PORTA_EPISODIO_S, true );
+	afirma( 1 === $velha['estado']['leituras_no_chao'] && 1 === $velha['estado']['episodios_vistos']
+			&& 0 === $nova['estado']['leituras_no_chao'] && 0 === $nova['estado']['episodios_vistos']
+			&& 1 === $nova['estado']['leituras_desmentidas'],
+		'MUNDO L-c: a regua velha e a nova CONCORDAM na leitura rasgada, e portao em que as duas concordam nao mede conserto nenhum (20.8)' );
+	afirma( true === $velha['gravar'] && true === $nova['gravar'] && false === $nova['novo_episodio'],
+		'MUNDO L-c: a desmentida tem de ser GRAVADA (e um fato) e NAO pode abrir episodio' );
+
+	/* L-d: O ESPELHO, que tem de passar sem o conserto tambem — leitura no chao
+	   com o retrato CONCORDANDO segue sendo queda, exatamente como era. Sem este
+	   par, o conserto poderia ter engolido a queda de verdade junto. */
+	zerar( $CAIDO );
+	$l3_linha = rodametria_casca_cura_da_porta();
+	$l3 = rodametria_casca_porta_estado();
+	afirma( 0 === $l3['leituras_desmentidas'] && 1 === $l3['leituras_no_chao'] && 1 === $l3['episodios_vistos']
+			&& false !== strpos( $l3_linha, 'bloco WordPress reposto' ),
+		'MUNDO L-d: o conserto comeu a queda de VERDADE — porta no chao com o retrato concordando tem de contar queda e curar, como sempre contou' );
+}
+
 $E0 = rodametria_casca_porta_estado_normal( array() );
 afirma( 0 === $E0['episodios_vistos'] && 0 === $E0['leituras_no_chao']
-	&& 0 === $E0['leituras_nao_sei'] && 0 === $E0['reposicoes']
+	&& 0 === $E0['leituras_nao_sei'] && 0 === $E0['leituras_desmentidas'] && 0 === $E0['reposicoes']
 	&& null === $E0['primeira_no_chao'] && null === $E0['inicio_episodio']
 	&& null === $E0['ultima_no_chao'] && null === $E0['ultima_reposicao'],
-	'14-c: o estado vazio tem de nascer com as oito chaves zeradas' );
+	'14-c/14-d: o estado vazio tem de nascer com as nove chaves zeradas' );
 foreach ( array( false, null, 0, 'lixo', 3.5, array( 'episodios_vistos' => 'x' ) ) as $k => $bruto ) {
 	$n = rodametria_casca_porta_estado_normal( $bruto );
-	afirma( 8 === count( $n ) && 0 === $n['episodios_vistos'] && null === $n['ultima_no_chao'],
+	afirma( 9 === count( $n ) && 0 === $n['episodios_vistos'] && null === $n['ultima_no_chao']
+		&& 0 === $n['leituras_desmentidas'],
 		"14-c: estado corrompido ($k) tem de sair na forma canonica — contador que explode em cima de option velha e contador que some no primeiro desembarque" );
 }
 afirma( null === rodametria_casca_porta_estado_normal( array( 'ultima_no_chao' => -5 ) )['ultima_no_chao']
@@ -883,8 +1020,8 @@ afirma( '1970-01-12 13:46Z' === rodametria_casca_porta_quedas_publico(
 /* O QUE ELE NAO PODE PUBLICAR. A mesma regua do 14-b: contagem e hora da
    PROPRIA ilha saem; conteudo do arquivo do hospedeiro, nunca. */
 foreach ( array( $pub0, $pub, $longo ) as $i => $pb ) {
-	afirma( array( 'episodios_vistos', 'leituras_no_chao', 'leituras_nao_sei', 'reposicoes_da_cura',
-			'primeira_no_chao', 'episodio', 'leitura' ) === array_keys( $pb ),
+	afirma( array( 'episodios_vistos', 'leituras_no_chao', 'leituras_nao_sei', 'leituras_desmentidas',
+			'reposicoes_da_cura', 'primeira_no_chao', 'episodio', 'leitura' ) === array_keys( $pb ),
 		"14-c: o contador publico ganhou ou perdeu campo (retrato $i) — campo novo aqui e campo que ninguem autorizou a sair sem token" );
 	$tudo = wp_json_encode( $pb );
 	afirma( false === stripos( $tudo, 'NFD' ) && false === stripos( $tudo, 'EPC' )

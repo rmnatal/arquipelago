@@ -79,7 +79,7 @@
    desta casca nao mudou nesta passada, e e isso que faz as seis voltarem a
    publicar a data que elas de fato tem. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.45.3' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.46.0' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -5584,6 +5584,9 @@ function rodametria_casca_porta_estado_normal( $bruto ) {
 		'episodios_vistos'  => isset( $b['episodios_vistos'] ) && (int) $b['episodios_vistos'] > 0 ? (int) $b['episodios_vistos'] : 0,
 		'leituras_no_chao'  => isset( $b['leituras_no_chao'] ) && (int) $b['leituras_no_chao'] > 0 ? (int) $b['leituras_no_chao'] : 0,
 		'leituras_nao_sei'  => isset( $b['leituras_nao_sei'] ) && (int) $b['leituras_nao_sei'] > 0 ? (int) $b['leituras_nao_sei'] : 0,
+		/* 14-d (29/12/2026): a leitura que o RETRATO COMPLETO desmente. Nasce em 0
+		   para a option que ja esta no banco, que e o que `total` quer dizer aqui. */
+		'leituras_desmentidas' => isset( $b['leituras_desmentidas'] ) && (int) $b['leituras_desmentidas'] > 0 ? (int) $b['leituras_desmentidas'] : 0,
 		'reposicoes'        => isset( $b['reposicoes'] ) && (int) $b['reposicoes'] > 0 ? (int) $b['reposicoes'] : 0,
 		'primeira_no_chao'  => $i( isset( $b['primeira_no_chao'] ) ? $b['primeira_no_chao'] : null ),
 		'inicio_episodio'   => $i( isset( $b['inicio_episodio'] ) ? $b['inicio_episodio'] : null ),
@@ -5606,7 +5609,7 @@ if ( ! function_exists( 'rodametria_casca_porta_contar' ) ) {
  * um defeito que ninguem mediu. Ele tem contador PROPRIO, porque "nao consegui
  * ler a porta 300 vezes" tambem e um fato, e e um fato diferente.
  */
-function rodametria_casca_porta_contar( $estado, $tem_bloco, $agora, $episodio_s ) {
+function rodametria_casca_porta_contar( $estado, $tem_bloco, $agora, $episodio_s, $retrato_desmente = false ) {
 	$e          = rodametria_casca_porta_estado_normal( $estado );
 	$agora      = (int) $agora;
 	$episodio_s = (int) $episodio_s;
@@ -5617,6 +5620,32 @@ function rodametria_casca_porta_contar( $estado, $tem_bloco, $agora, $episodio_s
 
 	if ( null === $tem_bloco ) {
 		$e['leituras_nao_sei'] = $e['leituras_nao_sei'] + 1;
+
+		return array( 'estado' => $e, 'gravar' => true, 'novo_episodio' => false );
+	}
+
+	/* 14-d (29/12/2026) — O RETRATO COMPLETO DESMENTE O PRE-FILTRO, E ISSO E UM
+	   FATO DIFERENTE DE UMA QUEDA.
+	   MEDIDO NO AR: `episodios_vistos` foi de 20 para 21 as 19h06Z de 29/12/2026
+	   com UMA leitura no chao, `reposicoes_da_cura` parado em 14, o bloco do
+	   WordPress NO LUGAR e as 12 URLs em 200 — e o /status sem uma linha de cura
+	   naquele minuto. O pre-filtro leu o arquivo (legivel, portanto `false` e
+	   nao `null`) e nao achou o marcador; o `diagnostico_rotas()` da MESMA
+	   requisicao, microssegundos depois, achou. Nesta hospedagem o `.htaccess` da
+	   raiz e reescrito a cada requisicao (medido na clubedomosaico em 05/10/2026,
+	   e o comentario do `mtime` no diagnostico registra isso), entao existe uma
+	   janela em que o arquivo esta no meio da reescrita e o marcador ainda nao
+	   voltou. Leitura rasgada, e o visitante nunca a viu.
+	   POR QUE CONTADOR PROPRIO E NAO QUEDA: e o argumento do `leituras_nao_sei`
+	   quatro ramos acima, com as mesmas palavras — "tambem e um fato, e e um fato
+	   diferente". Somada em `leituras_no_chao` ela faz o chamado na HostGator
+	   carregar um apagamento que nao houve; e abrindo episodio ela deixa a serie
+	   com um episodio que nenhuma cura fecha, `reposto_depois: false` para sempre.
+	   O que ela NAO faz: nao toca `ultima_no_chao` nem `primeira_no_chao`, porque
+	   nao houve chao; e nao fecha episodio aberto, porque desmentir o pre-filtro
+	   nao e prova de que uma queda de verdade terminou. */
+	if ( $retrato_desmente ) {
+		$e['leituras_desmentidas'] = $e['leituras_desmentidas'] + 1;
 
 		return array( 'estado' => $e, 'gravar' => true, 'novo_episodio' => false );
 	}
@@ -5711,6 +5740,9 @@ function rodametria_casca_porta_quedas_publico( $estado, $agora ) {
 		'episodios_vistos'   => $e['episodios_vistos'],
 		'leituras_no_chao'   => $e['leituras_no_chao'],
 		'leituras_nao_sei'   => $e['leituras_nao_sei'],
+		/* 14-d: leitura do pre-filtro que o retrato completo da MESMA requisicao
+		   desmentiu. NAO e queda e NAO entra em `leituras_no_chao`. */
+		'leituras_desmentidas' => $e['leituras_desmentidas'],
 		'reposicoes_da_cura' => $e['reposicoes'],
 		'primeira_no_chao'   => $min( $e['primeira_no_chao'] ),
 		'episodio'           => $ep,
@@ -5738,9 +5770,9 @@ if ( ! function_exists( 'rodametria_casca_porta_observar' ) ) {
  * O lado impuro, e ele e tres linhas: le, conta, grava se houve o que gravar.
  * Devolve o estado novo, para quem chamou nao precisar reler.
  */
-function rodametria_casca_porta_observar( $tem_bloco, $agora = null ) {
+function rodametria_casca_porta_observar( $tem_bloco, $agora = null, $retrato_desmente = false ) {
 	$agora = null === $agora ? time() : (int) $agora;
-	$r     = rodametria_casca_porta_contar( rodametria_casca_porta_estado(), $tem_bloco, $agora, RODAMETRIA_CASCA_PORTA_EPISODIO_S );
+	$r     = rodametria_casca_porta_contar( rodametria_casca_porta_estado(), $tem_bloco, $agora, RODAMETRIA_CASCA_PORTA_EPISODIO_S, $retrato_desmente );
 	if ( ! empty( $r['gravar'] ) ) {
 		update_option( RODAMETRIA_CASCA_PORTA_OPTION, $r['estado'], 'no' );
 	}
@@ -5919,6 +5951,18 @@ function rodametria_casca_cura_da_porta() {
 
 	$agora = time();
 
+	/* PASSO 1-a (14-d, 29/12/2026): O RETRATO COMPLETO, E ELE VEM ANTES DA CONTA
+	   PORQUE E ELE QUEM SABE SE HOUVE QUEDA.
+	   Ele ja era lido nesta mesma requisicao, nove linhas abaixo, para alimentar
+	   a decisao; subi-lo nao acrescenta uma leitura, so poe a medicao antes de
+	   quem depende dela. E NAO ENCARECE A PORTA DE PE: este ponto so e alcancado
+	   depois de o passo 1 ter dito que o bloco NAO esta no lugar, exatamente como
+	   o passo 1-b abaixo. */
+	$antes     = rodametria_casca_diagnostico_rotas();
+	$desmentido = ( false === $tem_bloco )
+		&& isset( $antes['htaccess'] ) && is_array( $antes['htaccess'] )
+		&& ! empty( $antes['htaccess']['tem_wordpress'] );
+
 	/* PASSO 1-b (14-c, 17/11/2026): A LEITURA E CONTADA AQUI, E AQUI E ANTES DA
 	   TRAVA DE PROPOSITO — e esta ordem e a secao inteira.
 	   Abaixo desta linha vem o relogio da trava 2, e ele faz a cura sair CALADA
@@ -5930,7 +5974,25 @@ function rodametria_casca_cura_da_porta() {
 	   E ELE NAO ENCARECE A PORTA DE PE: este ponto so e alcancado quando o
 	   passo 1 ja disse que o bloco NAO esta no lugar. */
 	if ( function_exists( 'rodametria_casca_porta_observar' ) ) {
-		rodametria_casca_porta_observar( $tem_bloco, $agora );
+		rodametria_casca_porta_observar( $tem_bloco, $agora, $desmentido );
+	}
+
+	/* 14-d: A LEITURA RASGADA SAI AQUI, E SAI ANTES DO RELOGIO — E ESSA ORDEM E O
+	   CONSERTO INTEIRO.
+	   O QUE ACONTECIA ATE 29/12/2026: este ponto seguia em frente, `update_option`
+	   mais abaixo QUEIMAVA A HORA da trava 2, e o `cura_decidir` logo depois
+	   devolvia `curar: false, motivo: null` justamente porque o retrato dizia
+	   `tem_wordpress: true` — entao a cura saia CALADA com a hora gasta. Custo
+	   medido: uma queda de VERDADE nos 60 minutos seguintes encontraria a cura
+	   amordacada, e a 20.4 ja mede essa janela como indefinida em ilha sem token.
+	   Nada foi tentado nesta requisicao, entao nao ha tentativa a proteger: o
+	   relogio da trava 2 existe para que um `flush` que morra no meio nao seja
+	   repetido a cada visita, e aqui nao ha `flush` nenhum.
+	   O SILENCIO NO LOG CONTINUA CERTO E AGORA TEM DONO: quem registra este fato e
+	   o contador (`leituras_desmentidas` em `/casca`, sem token), nunca a janela de
+	   40 linhas da 20.4 — que e o argumento da 14-c com o mesmo sinal. */
+	if ( $desmentido ) {
+		return '';
 	}
 
 	$ultima = (int) get_option( RODAMETRIA_CASCA_CURA_OPTION, 0 );
@@ -5960,7 +6022,8 @@ function rodametria_casca_cura_da_porta() {
 			. '), e cura que nao conta e o que a 29.4 recusou';
 	}
 
-	$antes   = rodametria_casca_diagnostico_rotas();
+	/* O retrato foi lido no PASSO 1-a, na mesma requisicao: ler de novo seriam
+	   duas medicoes do mesmo fato, e a 20.7 ja diz como elas acabam. */
 	$decisao = rodametria_casca_cura_decidir( $antes, $ultima, $agora, RODAMETRIA_CASCA_CURA_INTERVALO );
 
 	/* A TENTATIVA E GRAVADA ANTES DE AGIR (trava 2). Se o `flush` morrer no

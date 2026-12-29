@@ -1533,7 +1533,7 @@ ultima_execucao: 2026-12-29T16:54Z   # PASSADA COM BYTE DE TELA, E ISSO VAI NA P
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-29T19:16Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
+executando_desde: 2026-12-29T19:38Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
                          # passada e com zero trabalho de ilha antes dela. A HORA SAIU DO
                          # `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
                          # Pela 1.1, se o bloco passar de 40 minutos este campo e reescrito no
