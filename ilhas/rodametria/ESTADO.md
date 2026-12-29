@@ -1414,8 +1414,12 @@ ultima_execucao: 2026-12-28T19:2xZ   # PASSADA SEM BYTE DE TELA, E A SERIE DA 34
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
-                         # 2026-12-28T19:2xZ. A reserva foi escrita as 19h16Z, PRIMEIRA acao
+executando_desde: 2026-12-29T10:16Z   # RESERVA desta execucao (passo 5 da secao 1, via 1.2 passo 2),
+                         # escrita como PRIMEIRA acao e com zero trabalho antes dela. A hora
+                         # saiu do `date -u` na mesma linha de comando que a grava.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as
+                         #                          # 2026-12-28T19:2xZ. A reserva foi escrita as 19h16Z, PRIMEIRA acao
                          # da passada e com zero trabalho antes dela, e NAO precisou ser
                          # renovada: o bloco coube em menos de 40 minutos.
                          # O comentario anterior segue abaixo pela 28.4:
