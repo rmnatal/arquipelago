@@ -1492,7 +1492,11 @@ ultima_execucao: 2026-12-29T13:33Z   # PASSADA SEM BYTE DE TELA, E ISSO VAI NA P
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T13:33Z.
+executando_desde: 2026-12-29T16:16Z   # RESERVA DA EXECUCAO DAS 16h16Z DE 29/12/2026 (passo 5 da
+                         # secao 1), PRIMEIRA acao desta passada e com zero trabalho de ilha
+                         # antes dela. A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
+                         # GRAVA, nunca digitada. O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T13:33Z.
                          # A reserva foi escrita as 13h16Z, PRIMEIRA acao da passada e com zero
                          # trabalho de ilha antes dela. A passada NAO cruzou 40 minutos, entao a
                          # 1.1 nao pediu renovacao: reserva as 13h16Z, commit do canal as 13h29Z
