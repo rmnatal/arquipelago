@@ -1492,7 +1492,8 @@ ultima_execucao: 2026-12-29T13:33Z   # PASSADA SEM BYTE DE TELA, E ISSO VAI NA P
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-29T16:16Z   # RESERVA DA EXECUCAO DAS 16h16Z DE 29/12/2026 (passo 5 da
+executando_desde: 2026-12-29T16:38Z   # RESERVA DA EXECUCAO DAS 16h16Z DE 29/12/2026, RENOVADA AS 16:38Z
+                         # PELA 1.1 (bloco que passa de 40 minutos reescreve o campo). Passo 5 da
                          # secao 1), PRIMEIRA acao desta passada e com zero trabalho de ilha
                          # antes dela. A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          # GRAVA, nunca digitada. O comentario anterior segue abaixo pela 28.4:
