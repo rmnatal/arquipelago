@@ -301,11 +301,13 @@ FONTE_NA_TELA = {
         "Identidade de unidades: volt × ampère-hora dá watt-hora. Não é dado de "
         "ninguém e não tem fonte a citar — é a definição das unidades.",
     "consumo-absoluto-wh-por-km-patinete":
-        "Não publicamos nenhum valor. A medição mais forte que achamos está em "
-        "periódico que não conseguimos abrir, e as outras três candidatas foram "
-        "recusadas: uma é de bicicleta e de fabricante de kit, uma é conta "
-        "circular (divide a autonomia declarada pela energia, assumindo o número "
-        "do fabricante) e uma é de moto, não de patinete.",
+        "Não publicamos nenhum valor. As medições de patinete que a gente achou "
+        "estão em periódico e em anais de congresso que não abrem por aqui — "
+        "nenhuma delas foi lida na fonte, então nenhuma vira número nosso. E as "
+        "outras três candidatas foram recusadas pelo que elas são: uma é de "
+        "bicicleta e de fabricante de kit, uma é conta circular (divide a "
+        "autonomia declarada pela energia, assumindo o número do fabricante) e "
+        "uma é de moto, não de patinete.",
     "teto-de-carga-do-mercado-brasileiro":
         "Fichas de varejo lidas em extra.com.br, casasbahia.com.br e "
         "magazineluiza.com.br, mais o painel de afiliado da Shopee, em 27 e "

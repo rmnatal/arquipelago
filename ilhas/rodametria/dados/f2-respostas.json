@@ -81,7 +81,7 @@
       "status": "pendente",
       "tipo": "pendente",
       "tipo_na_tela": "ainda sem número publicado, e o porquê está nesta lista",
-      "fonte": "Não publicamos nenhum valor. A medição mais forte que achamos está em periódico que não conseguimos abrir, e as outras três candidatas foram recusadas: uma é de bicicleta e de fabricante de kit, uma é conta circular (divide a autonomia declarada pela energia, assumindo o número do fabricante) e uma é de moto, não de patinete.",
+      "fonte": "Não publicamos nenhum valor. As medições de patinete que a gente achou estão em periódico e em anais de congresso que não abrem por aqui — nenhuma delas foi lida na fonte, então nenhuma vira número nosso. E as outras três candidatas foram recusadas pelo que elas são: uma é de bicicleta e de fabricante de kit, uma é conta circular (divide a autonomia declarada pela energia, assumindo o número do fabricante) e uma é de moto, não de patinete.",
       "url": null,
       "verificado_em": "2026-10-28"
     },
@@ -101,7 +101,7 @@
     "km_degradado": "Com {relevo_frase}, conte com {piso} a {teto} km — os {teto} do anúncio são o teto.",
     "km_absoluto": "Com {wh} Wh e o consumo medido, conte com uns {piso} km.",
     "km_recusa": "Sem os km que o anúncio promete, a conta de km não sai — e a gente não inventa o número. O que dá para afirmar é a energia, aí em cima.",
-    "km_recusa_porque": "Por que a conta de km não sai sem o número do anúncio: falta a régua de quantos Wh um patinete gasta por km. A única medição de patinete que achamos está em periódico que não abre por aqui, e medição de moto não serve para patinete. Informe os km do anúncio no campo acima e a conta sai.",
+    "km_recusa_porque": "Por que a conta de km não sai sem o número do anúncio: falta a régua de quantos Wh um patinete gasta por km. As medições de patinete que a gente achou estão em periódico e em anais de congresso que não abrem por aqui, e medição de moto não serve para patinete. Informe os km do anúncio no campo acima e a conta sai.",
     "peso": "O seu peso não entra na conta: não achamos, em fonte que alcance, nenhuma régua de quanto cada quilo de quem pilota custa em Wh por km. Ele entra aqui, no que esperar da faixa.",
     "peso_informado": "Os seus {peso} kg não entram na conta: não achamos, em fonte que alcance, nenhuma régua de quanto cada quilo de quem pilota custa em Wh por km. Eles entram aqui, no que esperar da faixa.",
     "peso_ladeira": "Em ladeira de verdade, espere o PISO da faixa, não o meio dela.",
@@ -141,7 +141,7 @@
     "frases_km": [
       "Sem os km que o anúncio promete, a conta de km não sai — e a gente não inventa o número. O que dá para afirmar é a energia, aí em cima."
     ],
-    "frase_porque_da_recusa": "Por que a conta de km não sai sem o número do anúncio: falta a régua de quantos Wh um patinete gasta por km. A única medição de patinete que achamos está em periódico que não abre por aqui, e medição de moto não serve para patinete. Informe os km do anúncio no campo acima e a conta sai.",
+    "frase_porque_da_recusa": "Por que a conta de km não sai sem o número do anúncio: falta a régua de quantos Wh um patinete gasta por km. As medições de patinete que a gente achou estão em periódico e em anais de congresso que não abrem por aqui, e medição de moto não serve para patinete. Informe os km do anúncio no campo acima e a conta sai.",
     "frases_peso": [
       "O seu peso não entra na conta: não achamos, em fonte que alcance, nenhuma régua de quanto cada quilo de quem pilota custa em Wh por km. Ele entra aqui, no que esperar da faixa."
     ],

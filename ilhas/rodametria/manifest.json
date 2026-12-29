@@ -4,7 +4,7 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 252,
+  "revisao": 253,
   "atualizado_em": "2026-12-29",
   "estado": "viva",
   "desembarque": {
@@ -178,7 +178,7 @@
       "arquivo": "dados/f2-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "fc89d6135c5bc102864ba974d5cb86f1583098a38db6f034163f24a56b436f4e",
+      "sha256": "7709161ee3c20db38c145d1d5efeccd5e20b2fdbd8d98cf6670d0be07d9ce006",
       "mudou_em": "2026-12-29",
       "descricao": "O que a F2 serve: campos, moldes de frase, fatores de relevo, resposta de exemplo pre-renderizada, tabela e prestacao de contas."
     },
@@ -187,8 +187,8 @@
       "arquivo": "dados/constantes.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "438d16dce8bb4638a93023b1c53def577046fc92c79a993f3311bb5a742e8051",
-      "mudou_em": "2026-12-24",
+      "sha256": "de44d1ab866620834781659f6ec7177185e634995042c2d1564a125467a72201",
+      "mudou_em": "2026-12-29",
       "descricao": "As nove constantes da ilha, com status e procedencia. Fonte unica de todo numero de regua."
     },
     {

@@ -115,10 +115,10 @@ MOLDES = {
     ),
     "km_recusa_porque": (
         "Por que a conta de km n\u00e3o sai sem o n\u00famero do an\u00fancio: falta a r\u00e9gua de "
-        "quantos Wh um patinete gasta por km. A \u00fanica medi\u00e7\u00e3o de patinete que "
-        "achamos est\u00e1 em peri\u00f3dico que n\u00e3o abre por aqui, e medi\u00e7\u00e3o de moto "
-        "n\u00e3o serve para patinete. Informe os km do an\u00fancio no campo acima e a "
-        "conta sai."
+        "quantos Wh um patinete gasta por km. As medi\u00e7\u00f5es de patinete que a "
+        "gente achou est\u00e3o em peri\u00f3dico e em anais de congresso que n\u00e3o abrem "
+        "por aqui, e medi\u00e7\u00e3o de moto n\u00e3o serve para patinete. Informe os km do "
+        "an\u00fancio no campo acima e a conta sai."
     ),
     # AS FRASES DO PESO VIRARAM PARES EM 13/11/2026, item 2 do despacho da ronda,
     # e o par existe por uma razao so: **quem nao informou o peso nao pode ouvir
