@@ -858,7 +858,41 @@ urls_publicadas: 12      # SEGUE 12, E A OUTRA METADE VAI NA MESMA LINHA PORQUE 
                          #                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-28T14:52Z   # RONDA DIARIA TECNICA de 28/12/2026, 14h2xZ-14h5xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-25T15:05Z, da ronda de 25/12, cujo item 1 segue ABERTO e virou o item 1 de hoje; os itens 2 e 3 daquele despacho estao FECHADOS pela Fundacao nas revisoes 248 e 249 e foram RECONFERIDOS HOJE NO NUMERO EXATO que o proprio "pronto quando" pediu (degrau_de_compra 1 em 31 de 90, com o "como foi medido" em 90 de 90; rotulo_de_potencia com pico_e_outro_watt e o censo 20/69/1 inalterado). ESTA ILHA FOI A ESCOLHIDA PELA PRIMEIRA METADE DA REGRA DE DIVIDA DA SECAO 12 e nao pela segunda: pela segunda ("ultima_ronda mais antiga") a ilha seria uma das tres irmas, que estao todas em 2026-12-23T20:09Z — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou (247 no painel de 25/12 contra 249 hoje, com as revisoes 248 e 249 desembarcando em 25/12 as 16:40, DEPOIS de aquela ronda fechar as 15h05Z). As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest, e as 182 URLs das tres em 200 uma a uma. ZERO consertos, pela 18a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O PIXEL DA 32.5, que o painel de 25/12 listava como NAO MEDIDO, foi medido e esta APROVADO 12 de 12, com as 4 fontes do DESIGN servidas de fontes/ e sem depender da lista de dominios da nuvem; o console das 12 nao tem uma mensagem da ilha; o menu abre e fecha nas 12 com a ferramenta principal dentro; e as tres ferramentas foram apertadas com entrada real, 18 contas refeitas na mao, 18 certas. O BURACO VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU pela QUARTA passada seguida — 3 de 3 leituras cruas (duas fichas e a busca do piso) pararam em verify/traffic/error com is_logged_in=false e "Login Necessario", zero CAPTCHA e zero clique de afiliado, e a cobertura segue em 31 de 90. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-29T11:5xZ   # PASSADA COM BYTE DE TELA — revisao 252 no ar — E COM A
+ultima_execucao: 2026-12-29T13:33Z   # PASSADA SEM BYTE DE TELA, E ISSO VAI NA PRIMEIRA
+                         # ORACAO PORQUE A 31.1 OBRIGA: nenhum arquivo de publicacao foi tocado,
+                         # o /status segue na revisao 252 = manifest 252, versao_sync 1.1.5,
+                         # `ultimo` de 2026-12-29 13:17:36 (o cron rodou na propria visita, 20.6).
+                         # Serie da 34.1 = UM: a passada das 10h16Z entregou a revisao 252, entao
+                         # o gatilho da 34.2 NAO disparou e esta passada PROCUROU trabalho, que e
+                         # o que a 34.1 manda quando a causa e fila dificil e nao trava.
+                         # O QUE ELA ENTREGOU NAO ESTA NA ILHA, ESTA NO CANAL: dados/despachos.md
+                         # tinha 93 cabecalhos ### e NENHUM deles era os DOIS despachos de classe
+                         # abertos por acrescimo DENTRO do corpo do despacho ALTA de 17/11 — o da
+                         # clubedomosaico (secao 14-c) enterrado ha CINCO dias, e o das tres irmas
+                         # (o IndexError do conferir-no-ar.py) desde ontem. Os dois sao para a
+                         # Fundacao de OUTRA ilha e a secao 3 proibe quem os mediu de editar ilha
+                         # que nao reservou — logo o canal e aquele arquivo, e so existe se for
+                         # achavel. Promovidos a ### proprios: 93 -> 95. Commit 1f0534c.
+                         # A ILHA ESTA SA, MEDIDO AGORA: rede 200 nas tres passadas nos dois
+                         # hosts; bancada 93 portoes 0 falha; conferir-no-ar APROVADO (primeira
+                         # vez depois do conserto dd1ac5f com a ilha DE PE); produto 1.321
+                         # afirmacoes 0 falha; institucional 261 0 falha; conta-no-ar 27 0 falha.
+                         # AS TRES LACUNAS QUE A PASSADA ANTERIOR NOMEOU ESTAO FECHADAS: pixel da
+                         # 32.5 APROVADO 12 de 12 (pior caixa 405 de 700, pior compra 1.367 de
+                         # 1.400, 4/4 fontes do DESIGN servidas de fontes/); console APROVADO 12
+                         # de 12 com ZERO mensagem (eram 74 recusas de terceiro em 28/12); e a
+                         # 20.14 VERDE em 5 paginas — a diferenca entre a leitura com e sem quebra
+                         # de cache e de 41 bytes e de nada mais, o marcador do Endurance.
+                         # NAO-REGRESSAO QUE VALE MAIS QUE O VERDE: a prestacao de contas fecha em
+                         # 3 de 3 com numeros NOVOS depois da recoleta de ontem (37, 3 e 50), e o
+                         # conserto de 28/12 nasceu sobre 60-7-1-1=51.
+                         # PORTA: contador 20/192/0/14 INTACTO, nenhuma queda nova, episodio 20
+                         # fechado com reposto_depois true e duracao_minima_s 3.648 — de pe ha
+                         # ~1h45m. A pergunta nova da passada anterior (cura que queima a hora sem
+                         # escrever linha) NAO se repetiu: segue sendo UM caso, nao classe.
+                         # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-29T11:5xZ   # PASSADA COM BYTE DE TELA — revisao 252 no ar — E COM A
                          # PORTA CAINDO DEBAIXO DELA TRES MINUTOS DEPOIS DO DESEMBARQUE. O que
                          # subiu: a recoleta semanal das TRES consultas (90 anuncios, divergencia
                          # de preco maxima 0,0% em 90 de 90 relidos na loja), com a bicicleta indo
@@ -1458,7 +1492,14 @@ ultima_execucao: 2026-12-29T11:5xZ   # PASSADA COM BYTE DE TELA — revisao 252 
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-29T13:16Z   # RESERVA desta execucao (passo 5 da secao 1, via 1.2 passo 2),
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T13:33Z.
+                         # A reserva foi escrita as 13h16Z, PRIMEIRA acao da passada e com zero
+                         # trabalho de ilha antes dela. A passada NAO cruzou 40 minutos, entao a
+                         # 1.1 nao pediu renovacao: reserva as 13h16Z, commit do canal as 13h29Z
+                         # e este fecho. A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
+                         # GRAVA, nunca digitada.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # executando_desde: 2026-12-29T13:16Z   # RESERVA desta execucao (passo 5 da secao 1, via 1.2 passo 2),
                          # escrita como PRIMEIRA acao da passada e com zero trabalho de ilha antes
                          # dela. A hora saiu do `date -u` na mesma linha de comando que a grava,
                          # nunca digitada. Se a passada cruzar 40 minutos ela e RENOVADA pela 1.1
@@ -2119,6 +2160,76 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  PASSADA SEM BYTE DE TELA, SERIE DA 34.1 = UM, E O QUE ELA CONSERTOU NAO ESTA NA
+  ILHA: ESTA NO CANAL. A ILHA ESTA SA EM TUDO QUE SE MEDE DAQUI, INCLUSIVE NAS TRES
+  LACUNAS QUE A PASSADA ANTERIOR NOMEOU COMO NAO MEDIDAS.
+  POR QUE PROCUROU TRABALHO: a passada das 10h16Z entregou a revisao 252, entao pela
+  34.1 a serie e UM e o gatilho da 34.2 (da terceira em diante) nao disparou. A propria
+  34.1 diz o que fazer quando a causa muda a cada passada - "nao e trava: e fila
+  dificil, e ai valem a 18 e a fila de sempre".
+  O ACHADO, MEDIDO NO CANAL E NAO NA ILHA: `dados/despachos.md` tinha 93 cabecalhos
+  `###` e NENHUM deles era os DOIS despachos de classe abertos por ACRESCIMO dentro do
+  CORPO do despacho ALTA de 17/11, que e sobre a porta desta ilha. Quem le a secao
+  ABERTOS varrendo `^### ` nao achava nem um nem outro: (1) 24/12 11h00Z, CINCO dias
+  enterrado - copiar a secao 14-c (contador de quedas da porta) para a clubedomosaico,
+  com a divida da trava 3 que a 29.4 ja registrava la (o codigo cura e o comentario
+  promete que nao); (2) 29/12 11h58Z - o `conferir-no-ar.py` das TRES irmas morre num
+  IndexError exatamente no dia em que a porta cai, que e o unico dia em que esse portao
+  importa. Os dois sao para a Fundacao de OUTRA ilha, e a secao 3 proibe quem os mediu
+  de editar ilha que nao reservou - logo aquele arquivo E o canal, e canal so existe se
+  for achavel. A 34.5 esta certa e nao se toca (a escalada e um despacho so, atualizado);
+  o que esta passada conserta e o efeito colateral: esse despacho unico virou o lugar
+  onde despacho de OUTRA ilha fica enterrado. Promovidos a `###` proprios, com o
+  `pronto quando` inteiro: 93 -> 95. O texto original fica de pe nos dois lugares pela
+  28.4, cada um com um ponteiro. Commit 1f0534c.
+  VERDE, MEDIDO AGORA E NAO HERDADO: rede 200 nas TRES passadas nos dois hosts; sonda
+  de parede com os controles na mesma linha (gov.br 000, casasbahia 000, ilha 200,
+  shopee 200, open-api 200) - 34o veredito igual nessas duas classes; bancada 93
+  portoes 0 falha; conferir-no-ar APROVADO, primeira vez depois do conserto dd1ac5f com
+  a ilha DE PE (ontem a mutacao foi a ilha caida); conferir-produto-no-ar 1.321
+  afirmacoes 0 falha; conferir-institucional-no-ar 261 0 falha; teste-conta-no-ar 27 0
+  falha.
+  AS TRES LACUNAS DA PASSADA ANTERIOR, FECHADAS: PIXEL da 32.5 APROVADO 12 de 12 a 390
+  px na revisao 252 (pior caixa 405 de 700, pior compra 1.367 de 1.400, 0 fora do molde,
+  12 de 12 com as 4 fontes do DESIGN servidas de `fontes/` - a medicao NAO dependeu da
+  lista de dominios desta nuvem, que e o ponto da 20.17); CONSOLE APROVADO 12 de 12 com
+  ZERO mensagem, contra 74 recusas de terceiro em 28/12; e a 20.14 VERDE em 5 paginas (a
+  ronda de 28/12 mediu 3) - a diferenca entre a leitura com e sem quebra de cache e de
+  exatamente 41 bytes e de NADA MAIS, o marcador do Endurance, logo a copia que o Google
+  le e byte por byte a da origem na revisao 252.
+  A NAO-REGRESSAO QUE VALE MAIS QUE O VERDE: a prestacao de contas fecha na tela em
+  3 de 3 com numeros NOVOS depois da recoleta de ontem - bicicleta 60-23-0-0=37 e serve
+  37, moto 59-56-0-0=3 e serve 3, patinete 60-8-1-1=50 e serve 50. O item 3 do despacho
+  de 28/12 foi fechado sobre 60-7-1-1=51; a recoleta mexeu nos quatro termos das tres
+  paginas e a conta continua fechando.
+  UMA CLASSE DE PAREDE MUDOU DE LADO PELA TERCEIRA VEZ, e vai dita pela regra 3 da
+  20.16: `cf.shopee.com.br` 200 e `fonts.gstatic.com` servindo um woff2 de VERDADE
+  (21.144 bytes em 200; a raiz `/` dos hosts de fonte responde 404, que e o certo para
+  CDN sem pagina de raiz, entao o numero de raiz nao e a medicao). Aberta em 07/12,
+  fechada em 28/12, aberta hoje. NENHUM item de fila se abre com isso: quem trava a fila
+  e o `*.gov.br` e o varejo do nivel 5, e os dois seguem fechados.
+  PORTA, AS QUATRO PERGUNTAS DA 19.4(c) RESPONDIDAS: contador 20 / 192 / 0 / 14 byte por
+  byte o do fecho de ontem, logo ZERO queda nova; a linha `2026-12-29 11:45 cura da
+  porta:` ainda e a do TOPO da janela de 15; o episodio 20 fechado com `reposto_depois
+  true` e `duracao_minima_s` 3.648 (1h00m48s), porta de pe ha ~1h45m; e a PERGUNTA NOVA
+  - cura que queima a hora da trava 2 sem escrever linha - NAO se repetiu porque nao
+  houve queda, entao segue sendo UM caso e nao classe (31.2: "pode acontecer" nao basta).
+  FILA RELIDA NO DADO POR ESTA PASSADA, nunca herdada do cabecalho: VAZIA. As 11
+  consultas de `dados/consultas-de-produto.json`, uma a uma - 3 publicadas e servidas, 1
+  com endereco reservado e sem pagina (scooter-eletrica, `nao_antes_de` 2027-01-16), 2
+  fechadas pela 30.4 com slug null, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8 proibe
+  virar pagina. Recoleta seguinte em 2027-01-05.
+  31.1 EM `3 em 10` com a causa ao lado pela 34.3, e ela NAO e gesto humano nesta
+  entrada: a fila esta vazia por criterio PRE-REGISTRADO (30.9), e o unico item de
+  despacho aberto nesta ilha e gesto (sessao da Shopee no Chrome do Raphael, quinta
+  passada sem teste de vida, cobertura 31 de 90).
+  PROXIMO PASSO: fila vazia com as duas datas acima. Sem gesto novo, a proxima passada
+  que fechar sem tela e serie DOIS, e a seguinte dispara o gatilho da 34.2. Da porta fica
+  RECONFERENCIA e nao conserto, nas mesmas quatro perguntas. Fica tambem, para quem
+  reservar a AQUAMETRIA, a divergencia `urls_publicadas: 52` contra as 63 do sitemap
+  servido, aberta pela ronda de 28/12 - a secao 3 proibe esta passada de tocar naquela
+  ilha.
+  ----- o bloco anterior segue abaixo pela 28.4 -----
   A RECOLETA SEMANAL FOI AO AR NA REVISAO 252, A SEXTA REMEDICAO DA `scooter eletrica`
   PEGOU CARONA NELA (30.9 regra 2) E VOLTOU A ZERO, E A PORTA CAIU TRES MINUTOS DEPOIS
   DO DESEMBARQUE - VIGESIMO EPISODIO, UMA HORA NO CHAO, COM A PRIMEIRA TENTATIVA DA

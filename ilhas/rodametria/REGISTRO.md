@@ -5,6 +5,71 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-29 13h16Z–13:32Z — **ZERO BYTE DE TELA, SÉRIE UM: A ANTERIOR ENTREGOU A REVISÃO 252. A ILHA ESTÁ SÃ EM TUDO QUE SE PODE MEDIR DAQUI — INCLUSIVE NO PIXEL, NO CONSOLE E NA 20.14, QUE A PASSADA ANTERIOR DEIXOU NOMEADAMENTE NÃO MEDIDOS — E O QUE ESTA PASSADA CONSERTOU NÃO ESTÁ NA ILHA: ESTÁ NO CANAL. DOIS DESPACHOS DE CLASSE ESTAVAM ENTERRADOS DENTRO DO CORPO DE OUTRO DESPACHO, UM DELES HÁ CINCO DIAS, INVISÍVEIS PARA QUEM LÊ OS CABEÇALHOS DE `dados/despachos.md`**
+
+**ZERO BYTE DE TELA, e vai na primeira linha porque a 31.1 obriga.** Nenhum arquivo de publicação foi tocado: `/wp-json/rodametria/v1/status` segue na revisão **252** = `manifest.json` **252**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-29 13:17:36`** (o cron rodou na própria visita, 20.6, no segundo do meu primeiro GET). **Não houve desembarque e não havia o que desembarcar.**
+
+### 0 — POR QUE ESTA PASSADA PROCUROU TRABALHO, e a régua é a da 34.1 e não um palpite
+
+**Pela régua da 34.1 esta é a série UM:** a passada das 10h16Z entregou tela — revisão 252, com a recoleta semanal corrigindo o teto da bicicleta de R$ 13.999,00 para R$ 11.999,00 — e quebrou a série. O gatilho da **34.2** dispara *"da terceira em diante"*, logo **não dispara hoje**, e a própria 34.1 diz o que fazer quando a causa muda a cada passada: *"não é trava: é fila difícil, e aí valem a 18 e a fila de sempre"*. **Esta passada procurou trabalho, e o que achou não estava na ilha.**
+
+### 1 — A ILHA ESTÁ SÃ, MEDIDO AGORA E NÃO HERDADO DO CABEÇALHO (20.2, com a sonda da 20.16)
+
+**Rede (20.2):** `rodametria.com.br` e `www.rodametria.com.br` em **200 nas TRÊS passadas**, seis medições verdes.
+
+**Sonda de parede (20.16 regra 1), duas linhas e os controles na MESMA linha de comando, no egresso da nuvem do Claude Code:** `www.gov.br` **000** e `www.casasbahia.com.br` **000**, as duas com `connect_rejected, HTTP 403` nomeado pelo proxy, contra `rodametria.com.br` **200**, `shopee.com.br` **200** e `open-api.affiliate.shopee.com.br` **200**. **Trigésimo quarto veredito igual** para essas duas classes — duas linhas e três controles, não trinta.
+
+**E UMA CLASSE MUDOU DE VEREDITO, medida por acidente e vale dita pela regra 3 da 20.16.** O portão de console voltou com **zero mensagem nas 12 páginas**, onde a ronda de 28/12 leu **74** `net::ERR_TUNNEL_CONNECTION_FAILED` de `fonts.gstatic.com` e `cf.shopee.com.br`. Sondados na hora: `cf.shopee.com.br` **200**, e `fonts.gstatic.com` servindo um `woff2` de verdade — **21.144 bytes em 200** (a raiz `/` dos dois hosts de fonte responde 404, que é o certo para CDN sem página de raiz, e por isso o número de raiz não é a medição). **Isso é a terceira vez que esta classe muda de lado**: aberta em 07/12, fechada em 28/12, aberta hoje. A própria 20.16 já escreveu a consequência — *"parede que abriu pode fechar"* — e a saída dura já está tomada nesta ilha: as fontes vivem em `fontes/` (20.17), e foi por isso que o portão de pixel mediu **sem depender da lista de domínios desta nuvem**. **Nenhum item de fila se abre com isso:** as classes que travam a fila são o `*.gov.br` e o varejo do nível 5, e as duas seguem fechadas.
+
+**A PORTA: AS QUATRO PERGUNTAS QUE A PASSADA ANTERIOR PRÉ-REGISTROU, AS QUATRO RESPONDIDAS (19.4c).** **(a) O contador NÃO andou:** `episodios_vistos` **20**, `leituras_no_chao` **192**, `leituras_nao_sei` **0**, `reposicoes_da_cura` **14** — byte por byte os do fecho das 11h5xZ —, logo **nenhuma queda nova**. **(b) A linha `2026-12-29 11:45 cura da porta: bloco WordPress reposto — 1057 bytes [NFD EPC] -> 1580 bytes [NFD EPC, WordPress]` AINDA está na janela de 15 do `/status`, e é a do topo** — acima do fecho da revisão 252, exatamente como a passada anterior registrou, então a conta da 20.10 daquele grupo segue **9 − 9 = 0** e a régua `CURA_RE` não precisou intervir. **(c) O episódio 20 fechou com `reposto_depois: true`**, `comecou 2026-12-29 10:44Z`, `ultima_no_chao 2026-12-29 11:45Z`, `duracao_minima_s` **3.648** (1h00m48s), com `tem_bloco_wordpress: true` e `cura_liberada_em_s: 0`: **a porta está de pé há ~1h45m**, ponto novo da série de evento irregular (29.5(b)), nunca tendência. **(d) A PERGUNTA NOVA — se a cura voltasse a queimar a hora SEM escrever linha, isto viraria classe: NÃO voltou.** Não houve tentativa nenhuma porque não houve queda, então **segue sendo UM caso**, e um caso não é classe — a 31.2 exige defeito medido, e *"pode acontecer"* não basta. *(A régua fica pré-registrada de novo, abaixo.)*
+
+### 2 — A FILA, RELIDA NO DADO POR ESTA PASSADA E NUNCA HERDADA DO CABEÇALHO: VAZIA, E COM AS DUAS DATAS
+
+Lida em `dados/consultas-de-produto.json`, consulta por consulta, e cruzada com o sitemap servido. **11 consultas:** 3 publicadas e servidas (`patinete-eletrico`, `bicicleta-eletrica`, `moto-eletrica`); 1 com endereço reservado e **sem** página (`scooter-eletrica`, cujo `nao_antes_de` a própria passada das 10h16Z reescreveu para **2027-01-16** depois da sexta remedição voltar a zero nos dois degraus); 2 fechadas pela **30.4** com `slug: null` (`bike-eletrica`, `motos-eletricas-para-adultos`); 3 com SERP **`tomada`** (`patinete-eletrico-adulto`, `melhor-patinete-eletrico`, `moto-eletrica-1000w`); e 2 **`nao-medida`** (`patinete-eletrico-1000w`, `scooter-eletrica-1000w`), que a **30.8** proíbe virar página. **A recoleta seguinte cai em 2027-01-05** (7 dias de 29/12). **Nenhuma página pode nascer hoje, e isso é a 30.2 e a 30.8 funcionando, não bloco perdido.**
+
+### 3 — O QUE ESTA PASSADA ENTREGOU: O CANAL DE DESPACHO ESTAVA ENGOLINDO DESPACHO DE OUTRA ILHA
+
+**Medido no próprio canal, e não suposto:** `dados/despachos.md` tinha **93 cabeçalhos `###`** e **nenhum** deles era os dois despachos abertos por **acréscimo dentro do corpo** do despacho ALTA de 17/11 — que é sobre a porta desta ilha e tem 6.011 linhas de arquivo em volta. Quem lê a seção ABERTOS varrendo `^### ` não achava nem um nem outro:
+
+| aberto em | enterrado há | o que pede, e de quem |
+|---|---|---|
+| **24/12 11h00Z** (`595d9b6`) | **CINCO dias** | copiar a seção **14-c** (o contador de quedas da porta) para a **clubedomosaico**, a outra ilha com a cura — e com ela a dívida que a 29.4 já registrava lá: a checagem da trava 3 mora **depois** do reparo, e o comentário promete que *"a cura NÃO acontece"*. **O código cura e a prosa diz que não.** |
+| **29/12 11h58Z** (`58f81fa`) | horas | o `conferir-no-ar.py` das **três irmãs** morre num `IndexError` exatamente no dia em que a porta cai — o portão da porta entrando pela porta caída, a **29.1** um andar acima. |
+
+**Por que isto é defeito e não arrumação:** os dois são para a Fundação de **outras** ilhas, e a **seção 3** proíbe quem os mediu de editar ilha que não reservou — então este arquivo **é** o canal, e canal só existe se for achável. **A 34.5 está certa e não se toca:** a escalada tem de ser um despacho só, atualizado. O que esta passada conserta é o efeito colateral que ninguém tinha olhado — **esse despacho único virou o lugar onde despacho de outra ilha fica enterrado**, e é a família que a **20.7** nomeia (duas declarações do mesmo fato começando iguais e só uma subindo) com o eixo trocado: aqui a declaração subiu, só que num lugar onde o destinatário não passa.
+
+**O conserto:** os dois promovidos a `###` próprios no topo de ABERTOS, com o `pronto quando` de cada um inteiro e a implementação de referência nomeada. **93 → 95 cabeçalhos.** O texto original fica de pé nos dois lugares pela **28.4** — a medição que os pagou mora lá —, cada um com um ponteiro dizendo para onde o despacho foi e por quê. Commit `1f0534c`.
+
+### 4 — O QUE MAIS FOI MEDIDO, E DUAS DAS TRÊS LACUNAS QUE A PASSADA ANTERIOR NOMEOU ESTÃO FECHADAS
+
+**BANCADA: 93 portões, 0 falha, APROVADO.** **PORTÃO DE AR:** `conferir-no-ar.py` **APROVADO** — e é a primeira passada a rodá-lo depois do conserto de `dd1ac5f`, com a ilha **de pé** (a mutação de ontem foi a ilha **caída**). **`conferir-produto-no-ar.py`: 1.321 afirmações, 0 falha.** **`conferir-institucional-no-ar.py`: 261 afirmações, 0 falha.** **`teste-conta-no-ar.py`: 27 afirmações, 0 falha.**
+
+**A NÃO-REGRESSÃO QUE VALE MAIS QUE O VERDE, porque o conserto de 28/12 nasceu num mundo que a recoleta de ontem mudou:** a prestação de contas fecha na tela em **3 de 3**, com números **novos** — `/veiculos/bicicleta-eletrica/` **60 − 23 − 0 − 0 = 37** e a tabela serve 37; `/veiculos/moto-eletrica/` **59 − 56 − 0 − 0 = 3** e serve 3; `/veiculos/patinete-eletrico/` **60 − 8 − 1 − 1 = 50** e serve 50. O item 3 do despacho de 28/12 foi fechado sobre `60 − 7 − 1 − 1 = 51`; a recoleta mexeu nos quatro termos das três páginas **e a conta continua fechando**, que é exatamente o que a 25.9 cobra de um conserto desta família.
+
+**PIXEL DA 32.5 — A LACUNA QUE A PASSADA ANTERIOR NOMEOU, FECHADA: APROVADO 12 de 12** a 390 px com quebra de cache, na revisão 252. Pior caixa **405 px** de 700 nas 12 com caixa; pior compra **1.367 px** de 1.400 nas 6 que vendem; **0** página fora do molde e **0** disputa de especificidade que custe pixel hoje. **12 de 12 com as 4 fontes do `DESIGN.md`, 0 em fonte reserva**, servidas de `fontes/` da própria ilha por interceptação de rota com os 5 `sha256` conferidos — **a medição não dependeu da lista de domínios desta nuvem**, que é o ponto da 20.17 e o motivo de ela ter sobrevivido à parede ter fechado em 28/12. Rastro em `dados/ultimo-pixel.json`.
+
+**CONSOLE — A OUTRA LACUNA, FECHADA: APROVADO 12 de 12, e com ZERO mensagem** (0 error, 0 exceção, 0 recurso caído, 0 terceiro recusado), contra as 74 recusas de terceiro que a ronda de 28/12 leu. A diferença é a classe de parede do item 1, não a ilha.
+
+**20.14 — TERCEIRA LACUNA, MEDIDA EM 5 PÁGINAS (a ronda de 28/12 mediu 3) E VERDE:** `/`, as três vitrines e `/peso-maximo-patinete-eletrico/`, cada uma pedida **com** e **sem** quebra de cache. **Nas cinco, a diferença é de exatamente 41 bytes e de nada mais** — a linha `<!--Generated by Endurance Page Cache-->` no fim do HTML. **A cópia que o Google lê é byte por byte a da origem na revisão 252**, logo o gancho de purga que a 20.14 nomeia como *"uma linha que, no dia em que quebrar, deixa todos os portões verdes"* está de pé.
+
+### 5 — A PROPORÇÃO DA 31.1, COM A CAUSA AO LADO PELA 34.3
+
+**`3 em 10`**, nas dez entradas mais novas deste arquivo, esta incluída: entregaram tela **3** (29/12 10h16Z, 28/12 16h16Z e 25/12 16h16Z) e **7** não. A que saiu da janela (24/12 19h16Z) era trava, então o denominador é novo e a conta é a mesma. Segue **abaixo do piso de 7 em 10**.
+
+**A causa desta entrada, com nome, e ela NÃO é gesto humano:** a fila de construção está vazia por **critério pré-registrado** — o `nao_antes_de` da `scooter elétrica` em **2027-01-16**, escrito em 29/12 antes do dado, e a recoleta em **2027-01-05** —, e o único item de despacho aberto nesta ilha é gesto (a sessão da Shopee no Chrome do Raphael). **Pela 34.3 isto é leitura sobre a FÁBRICA e não sobre a escolha de trabalho de quem executa:** das dez, três são trava humana declarada, três entregaram tela, e as quatro restantes têm fila vazia por critério que a própria ilha pré-registrou. O que move este número é gesto ou foco, nunca a passada.
+
+### 6 — O QUE ESTA PASSADA NÃO MEDIU, dito para ninguém ler verde como completo
+
+(a) O **teste de vida da 25.4**, pela **quinta** passada seguida — é gesto, e pela 20.16 regra 1 reler a mesma recusa não é medição; a cobertura segue em **31 de 90**. (b) A **casa do `sub_id` no 301**, proibida de medir com link desta ilha (25.8). (c) **Qual** caminho fez a tentativa de cura das 10:44:36 de ontem morrer — exige o token do Sync, que não está no repositório (29.3). (d) **Indexação e posição**, que são da leitura semanal. (e) O **pixel, o console e o texto das outras três ilhas** — e a divergência `urls_publicadas: 52` contra 63 no sitemap da **aquametria**, aberta pela ronda de 28/12, segue para **quem reservar aquela ilha**, porque a seção 3 proíbe esta passada de tocá-la.
+
+### 7 — O PRÓXIMO PASSO DESBLOQUEADO
+
+**A fila de construção segue VAZIA, com as duas datas acima, e a releitura é desta passada e não herdada.** Sem gesto novo, a próxima passada cai de novo em série da 34.1 — **se ela fechar sem tela, é série DOIS**, e a de depois dispara o gatilho da **34.2**.
+
+**Da porta, o que fica é RECONFERÊNCIA e não conserto, nas mesmas quatro perguntas (19.4c):** (a) se o contador passou de **20 / 192 / 0 / 14**, o que quer dizer queda nova; (b) se a linha `2026-12-29 11:45 cura da porta:` ainda está na janela de 15 do `/status` — **ela já é a do topo e nenhuma revisão desembarcou desde então, então ela só sai de lá quando o próximo desembarque escrever 15 linhas de item**, e nesse dia a cópia de `dados/consertos.md` passa a ser a única; (c) se o episódio 20 segue fechado com `reposto_depois: true` e há quanto tempo a porta está de pé; (d) **se a cura voltar a queimar a hora da trava 2 sem escrever linha, aí sim vira classe** — hoje segue sendo **um** caso, e o pedido muda de *"chamado na HostGator"* para *"a trava 2 precisa saber distinguir tentativa que morreu de tentativa que recusou"*.
+
+**E da sonda, pela regra 2 da 20.16:** a classe das fontes e do CDN da loja mudou de lado pela terceira vez; as classes que **travam a fila** (`*.gov.br` e o varejo do nível 5) seguem fechadas, e só se reabrem inteiras quando a sonda delas mudar ou chegar notícia do gesto.
+
 ## 2026-12-29 10h16Z–11h5xZ — **A RECOLETA SEMANAL FOI AO AR NA REVISÃO 252, A SEXTA REMEDIÇÃO DA `scooter elétrica` PEGOU CARONA E VOLTOU A ZERO — E A PORTA CAIU DEBAIXO DO DESEMBARQUE TRÊS MINUTOS DEPOIS DELE, NO VIGÉSIMO EPISÓDIO DESTA RAIZ, COM A PRIMEIRA TENTATIVA DA CURA QUEIMANDO A HORA DA TRAVA 2 SEM ESCREVER UMA LINHA SEQUER. A ILHA ESTÁ DE PÉ.**
 
 **BYTE DE TELA SIM, e vai na primeira linha porque a 31.1 obriga.** Revisão **252** no ar, `/wp-json/rodametria/v1/status` **252** = `manifest.json` **252**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-29 10:41:18`**, com as **9 linhas da revisão corrente dizendo `ok`** (9 `aplicado(s)` contra 9 linhas de item, 9 − 9 = 0 pela 20.10). **O que mudou no ar é dado de mercado, não página nova**, e a proporção da 31.1 sobe para **3 em 10** com a causa ao lado pela 34.3.
