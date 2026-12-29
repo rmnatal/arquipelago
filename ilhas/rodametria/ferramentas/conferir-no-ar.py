@@ -1673,6 +1673,58 @@ def rotas_do_indice(bruto):
     return sorted((d.get("routes") or {}).keys())
 
 
+def retrato_da_porta_por_rest():
+    """`(codigo, porta)` do `/casca`, lido pela porta que NAO cai (29.7(1)).
+
+    DONO UNICO desta leitura (20.7): ela e feita em dois pontos de `main()` — no
+    bloco que nomeia a causa da 29 e na parada do sitemap vazio, que nasceu em
+    29/12/2026 — e duas leituras do mesmo fato comecando diferentes e o defeito
+    que esta fabrica mais paga. Ler o retrato da porta pelo caminho bonito seria
+    a 29.1 de novo: com a porta no chao ele morre ANTES do PHP.
+    """
+    cod, _, bruto = buscar(rest("/rodametria/v1/casca"))
+    porta = None
+    if cod == 200:
+        try:
+            porta = json.loads(bruto).get("porta")
+        except Exception:
+            porta = None
+    return cod, porta
+
+
+def veredito_do_sitemap_servido(cod_sm, caminhos):
+    """A LEITURA SEGUE OU PARA AQUI — e ela PARA quando a lista vem vazia.
+
+    NASCEU DE UM DEFEITO MEDIDO NO AR EM 29/12/2026 as 10h5xZ, na vigesima queda
+    da porta desta raiz, e o defeito era DESTE portao e nao da ilha: com
+    `/wp-sitemap-posts-page-1.xml` em 404, `caminhos_sitemap` sai `[]`, os
+    `for` que vem depois dele nao fazem afirmacao nenhuma (lista vazia nao
+    itera, e passar sem medir e pior que reprovar) e `caminhos_sitemap[-1]`
+    estoura `IndexError` 100 linhas adiante. O que o operador viu, no unico dia
+    em que este portao e a unica coisa que importa, foi um `Traceback` que nao
+    nomeia porta, nem 404, nem conserto — `afirma()` acumula calado e quem
+    imprime e o `encerrar()`, 1.800 linhas abaixo, que a excecao nunca alcanca.
+
+    E A PARTE CARA: `diagnostico_da_porta()` — a funcao escrita para nomear
+    exatamente esta queda, com as seis grandezas da 29.7(3) — e chamada 440
+    linhas DEPOIS do estouro. No dia em que ela tinha o que dizer, a leitura
+    morria antes de chegar nela. E a 29.1 outra vez, um andar acima: *todos os
+    portoes entram pela porta que continuou aberta*, e aqui o portao da porta
+    entrava pela porta caida.
+
+    O veredito e uma cadeia que se NOMEIA, ou `""` quando a leitura segue.
+    """
+    if cod_sm != 200:
+        return ("o sitemap de paginas respondeu %s — a lista de URLs desta leitura sairia "
+                "VAZIA, e lista vazia nao reprova nada: ela passa calada pelos `for` que "
+                "vem depois" % cod_sm)
+    if not caminhos:
+        return ("o sitemap de paginas respondeu 200 e nao trouxe `<loc>` nenhum do dominio "
+                "desta ilha — a lista de URLs desta leitura sairia VAZIA, e lista vazia "
+                "passa calada pelos `for` que vem depois")
+    return ""
+
+
 def diagnostico_da_porta(cod_home, cods_das_portas, rest_vivo, porta_publica=None):
     """A ASSINATURA DA 29, NOMEADA — ou None quando ela nao esta na mesa.
 
@@ -2168,10 +2220,31 @@ def main():
         caminhos_sitemap = [u[len(DOMINIO):] or "/"
                             for u in re.findall(r"<loc>([^<]+)</loc>", corpo_sm_q)
                             if u.startswith(DOMINIO)]
-        afirma(cod_sm == 200 and len(caminhos_sitemap) >= 1,
-               "9-c-q: o sitemap de paginas respondeu %s com %d URL(s) — sem ele esta "
-               "cobranca mediria uma lista escrita a mao"
-               % (cod_sm, len(caminhos_sitemap)))
+        # A PARADA DO SITEMAP VAZIO (29/12/2026). A regra, a causa medida e o
+        # porque de ela PARAR em vez de so reprovar estao na docstring de
+        # `veredito_do_sitemap_servido`, e nao se repetem aqui (20.7).
+        parada = veredito_do_sitemap_servido(cod_sm, caminhos_sitemap)
+        afirma(not parada, "9-c-q: %s" % (parada or "-"))
+        if parada:
+            # A CAUSA E NOMEADA AQUI, e nao 440 linhas abaixo: com a lista vazia
+            # esta leitura nao chega ao bloco que chama `diagnostico_da_porta`.
+            _cod_casca_parada, _porta_parada = retrato_da_porta_por_rest()
+            _linha = diagnostico_da_porta(cod_home, cods_das_portas,
+                                          _cod_casca_parada == 200, _porta_parada)
+            if _linha:
+                afirma(False, _linha)
+            else:
+                afirma(False,
+                       "29: o sitemap servido nao tem URL e a assinatura da 29 NAO fecha "
+                       "(home %s, portas %s, /casca por rest_route %s) — a causa nao e a "
+                       "porta de entrada, e esta leitura nao inventa outra (29.5)"
+                       % (cod_home,
+                          "/".join(str(c) for c in cods_das_portas) or "nenhuma lida",
+                          _cod_casca_parada))
+            registro("A LEITURA PAROU NA 9-c-q: sem URL no sitemap servido, toda cobranca "
+                     "abaixo mediria lista vazia. O que esta medido acima e a 29.2, o host "
+                     "alternativo e a causa da 29; o resto desta passada NAO foi medido.")
+            return encerrar()
 
         tem_q = False
         try:
@@ -2700,13 +2773,7 @@ def main():
     # estar na mao no instante em que a linha da causa e montada. Pela porta
     # que nao cai (`?rest_route=`, 29.7(1)) — ler o retrato da porta pela porta
     # caida seria a 29.1 de novo.
-    _cod_casca, _, _bruto_casca = buscar(rest("/rodametria/v1/casca"))
-    porta_publica = None
-    if _cod_casca == 200:
-        try:
-            porta_publica = json.loads(_bruto_casca).get("porta")
-        except Exception:
-            porta_publica = None
+    _cod_casca, porta_publica = retrato_da_porta_por_rest()
 
     porta_caida = diagnostico_da_porta(cod_home, cods_das_portas, cod_sem in (200, 401),
                                        porta_publica)
@@ -5203,6 +5270,36 @@ def autoteste():
         "www: JSON do `/wp-json/` que so nomeia o apex passa, sem canonica")
     diz(veredito_do_host_alternativo("/wp-json/", 200, "", "") != "ok",
         "www: 200 com corpo vazio REPROVA")
+
+    # MUNDO DO SITEMAP VAZIO (29/12/2026) — e a regua VELHA vai refeita ao lado,
+    # obrigada a DISCORDAR (20.8): autoteste em que a velha e a nova concordam
+    # nao mede conserto nenhum. A velha e a condicao que estava no `afirma`:
+    # `cod_sm == 200 and len(caminhos) >= 1`, que REPROVAVA e deixava a leitura
+    # seguir ate o `IndexError`.
+    _velha = lambda c, l: not (c == 200 and len(l) >= 1)
+    diz(veredito_do_sitemap_servido(200, ["/", "/sobre/"]) == "",
+        "sitemap: 200 com URL passa, e a leitura segue")
+    diz(veredito_do_sitemap_servido(404, []) != "",
+        "sitemap: 404 PARA a leitura — e o mundo medido no ar em 29/12/2026")
+    diz(veredito_do_sitemap_servido(200, []) != "",
+        "sitemap: 200 sem `<loc>` do dominio tambem PARA — lista vazia passa calada")
+    diz("404" in veredito_do_sitemap_servido(404, []),
+        "sitemap: a cadeia da parada NOMEIA o codigo, em vez de so dizer que falhou")
+    # A DISCORDANCIA, que e a unica prova de que o conserto conserta algo: as
+    # duas reprovam o mesmo mundo, e so a nova PARA a leitura. A afirmacao e
+    # sobre o que cada uma devolve — cadeia (que o `if` usa para parar) contra
+    # booleano (que so reprovava).
+    diz(_velha(404, []) is True and veredito_do_sitemap_servido(404, []) != "",
+        "sitemap: a regua velha e a nova reprovam o mesmo mundo; so a nova devolve a "
+        "cadeia que faz `main()` parar antes do `IndexError`")
+    diz(_velha(200, ["/"]) is False and veredito_do_sitemap_servido(200, ["/"]) == "",
+        "sitemap: nas duas, o mundo sao da ilha segue — conserto que mexe no mundo sao "
+        "seria defeito novo")
+    # E A TRAVA CONTRA O CONSERTO VIRAR CENSURA: o portao tem de continuar
+    # medindo a 29.2 ANTES da parada, senao parar vira nao olhar.
+    diz(PORTAS_DA_292 and len(PORTAS_DA_292) >= 3,
+        "sitemap: as tres portas da 29.2 sao medidas no bloco 1, ANTES da 9-c-q — a "
+        "parada nao pode ser a desculpa para nao medir a porta")
 
     print("conferir-no-ar --autoteste: %d de %d afirmacoes, %d falha(s)"
           % (len(ok), len(ok) + len(mal), len(mal)))
