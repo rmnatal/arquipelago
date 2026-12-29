@@ -5,6 +5,91 @@ próximo passo desbloqueado.
 
 ---
 
+## 2026-12-29 10h16Z–11h5xZ — **A RECOLETA SEMANAL FOI AO AR NA REVISÃO 252, A SEXTA REMEDIÇÃO DA `scooter elétrica` PEGOU CARONA E VOLTOU A ZERO — E A PORTA CAIU DEBAIXO DO DESEMBARQUE TRÊS MINUTOS DEPOIS DELE, NO VIGÉSIMO EPISÓDIO DESTA RAIZ, COM A PRIMEIRA TENTATIVA DA CURA QUEIMANDO A HORA DA TRAVA 2 SEM ESCREVER UMA LINHA SEQUER. A ILHA ESTÁ DE PÉ.**
+
+**BYTE DE TELA SIM, e vai na primeira linha porque a 31.1 obriga.** Revisão **252** no ar, `/wp-json/rodametria/v1/status` **252** = `manifest.json` **252**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-29 10:41:18`**, com as **9 linhas da revisão corrente dizendo `ok`** (9 `aplicado(s)` contra 9 linhas de item, 9 − 9 = 0 pela 20.10). **O que mudou no ar é dado de mercado, não página nova**, e a proporção da 31.1 sobe para **3 em 10** com a causa ao lado pela 34.3.
+
+### O BLOCO: A RECOLETA SEMANAL DAS TRÊS CONSULTAS, E ELA CORRIGIU NÚMERO EM VEZ DE SÓ PRODUZIR TELA
+
+**POR QUE HOJE, E A PASSADA DE ONTEM DIZIA O CONTRÁRIO — isto vai dito porque é mudança de juízo sobre a mesma pergunta.** A entrada de **28/12 19h16Z** escreveu, sobre a mesma recoleta: *"Recoletar hoje seria gastar chamada de loja para produzir tela, não para corrigir número"*, com as três consultas a **4 dias** do teto de 7. Hoje são **5 dias** e os **dois** portões de cadência entraram no **aviso** — `teste-cadencia-de-recoleta.py` nas três consultas e `teste-idade-do-preco-da-ferramenta.py` no cartão da F2 e nos dois bancos de registro (aviso a partir de 5, teto 7) —, e a **30.9 regra 2** exige que a remedição da `scooter elétrica`, que abria hoje, rode **dentro** de uma execução que já tenha outra coisa para entregar no ar. As duas coisas apontam para o mesmo dia.
+
+**E ela corrigiu número, o que é a metade que decide se o juízo de ontem continua de pé:**
+
+| consulta | antes (24/12) | depois (29/12) |
+|---|---|---|
+| bicicleta-eletrica | 35 linhas · R$ 2.269,89 a R$ 13.999,00 · mediana R$ 3.199,99 | **37** linhas · **R$ 2.199,99 a R$ 11.999,00** · mediana R$ 3.198,99 |
+| patinete-eletrico | 51 linhas · R$ 988,99 a R$ 15.696,34 · mediana R$ 2.349,00 | **50** linhas · faixa igual · mediana **R$ 2.399,00** |
+| moto-eletrica | 3 linhas · R$ 2.899,90 a R$ 15.000,00 · mediana R$ 14.699,00 | 3 linhas · **tudo igual** |
+
+**O TETO DA BICICLETA CAIU R$ 2.000,00** — o anúncio de R$ 13.999,00 saiu da janela —, e a página servia esse número havia cinco dias. **Não é "tela": é o número próprio da 30.2 de uma das três páginas de vitrine desta ilha.** E a frase da palavra da loja na F3 foi de *"8 de 52 anúncios"* para **"11 de 50"**, com a faixa de 60 a 150 kg igual nas duas.
+
+**A RECEITA FOI A QUE O PRÓPRIO REGISTRO DESTA ILHA DEIXOU ESCRITA, e ela poupou aposta:** `coletar-por-consulta.py --gravar --so <id>`, **uma consulta por vez**, porque o `--gravar` sem `--so` é tudo-ou-nada sobre as três e são **9 leituras de página por aposta**. As três fecharam a janela **inteira, 3 de 3 páginas, zero página falhada** — a trava de janela incompleta de 10/12 não precisou morder, e o `error [10000]: System Error` da Open API apareceu em tentativas isoladas e se resolveu sozinho nas quatro tentativas do `shopee-api.py`. Depois, na ordem: `validar-banco.py` **APROVADO**; `coletar-por-consulta.py --conferir` **APROVADO, 1.152 afirmações**; `gerar-vitrine-de-produto.py --gravar`; `conferir-divergencia-de-preco.py` **APROVADO — 90 publicados, 90 relidos, 0 não relidos, maior divergência 0,0% nas três**; `coletar-oferta.py --gravar` (1 casou, 3 `mercado_nao_anuncia`, 13 `sem_identidade_minima`, **0 candidato barrado**); `gerar-f2.py` e `gerar-f3.py`; e **o manifest POR ÚLTIMO, com a bancada rodada depois dele** — a cicatriz de processo da revisão 176, que custou uma revisão por gerar o manifest antes do último banco.
+
+**E a quarentena trabalhou na passada:** o item `23598774355` **VOLTOU** pela segunda vez (`VOLTOU UMA VEZ`, causa antiga `produto-nao-existe` de 16/11, volta medida em 10/12), com a história atravessando a coleta como a 25.4-b.3 manda; e no patinete **1 aposentada nesta coleta** e **1 repetida pela loja** — que são exatamente os dois campos que fazem a prestação de contas daquela página fechar em `60 − 7 − 1 − 1 = 51`.
+
+### A SEXTA REMEDIÇÃO DA `scooter elétrica` — ZERO NOS DOIS DEGRAUS, E A CONSULTA SE AFASTOU DO PISO EM VEZ DE SE APROXIMAR
+
+Na data que a **30.9** pré-registrou em 11/12 (`nao_antes_de: 2026-12-29`), e pegando **carona** na recoleta como a regra 2 daquela seção manda.
+
+- **Degrau 1 (`scooter eletrica adulto`):** 60 ofertas lidas em **3 de 3 páginas**, zero página falhada, **0 SERVEM** pela régua declarada, **0 ENTRAM**, piso de 3 da 30.2 **não** alcançado. Causas: **25** `fora_da_familia` · **25** `outra_familia_na_cabeca` · **6** `acessorio` · **3** `outro_veiculo` · **1** `sem_declaracao_de_forma`.
+- **Degrau 2 (`scooter eletrica`, a consulta crua):** 60 lidas em 3 de 3, zero falhada, **0 e 0**. Causas: **57** `fora_da_familia` e **3** `sem_qualificador` — e as 57 seguem sendo **brinquedo infantil e acessório**, a mesma vitrine das cinco medições anteriores.
+
+**MEDIDO DUAS VEZES NA MESMA PASSADA, e as duas fecham idênticas no degrau 1** — 60 lidas, **60 ids distintos**, 0 servem, 0 entram, e as cinco causas nos mesmos 25/25/6/3/1. **Logo o zero de hoje não é oscilação de ordenação da loja.**
+
+**PELA RÉGUA BASE O DEGRAU 1 CAIU DE DOIS PARA UM, E A QUEDA TEM ENDEREÇO LIDO NA LISTA DE IDS E NUNCA DEDUZIDO DAS CAUSAS:** `58251758333` (`Scooter Elétrico 150W Adulto – Estrutura Dobrável e Suporte 60kg`, SJCD_SC, R$ 1.632,25) está **PRESENTE, na posição 20 da janela**, e sai em `sem_declaracao_de_forma` — a trava escolhida em 11/12 fazendo exatamente o trabalho para o qual foi escolhida; `58218519631` (`Scooter Elétrico 550W para Adultos…`, Lheva) está **AUSENTE das 60**, e ele era o que só aparecia a partir da página 3, que a própria passada de 11/12 chamou de *"janela nova e não catálogo novo"*.
+
+**NENHUM DESFECHO DISPAROU E NENHUM PODIA.** O `SAI DA SERIE` exige **duas** medições seguidas em zero depois do reinício que a linha `a_troca_de_regua_de_11_12_reinicia_a_contagem_do_SAI_DA_SERIE` escreveu em 11/12 **antes do dado**, e esta é a **primeira**. Fechar hoje com uma medição seria critério dobrado para caber no dado que veio (1.2-b.4) — e a linha de 11/12 proibiu isso por escrito. **A hipótese que o desfecho testa ganhou evidência e ela vai dita sem fechar nada:** o movimento de 11/12 está parecendo *"um anúncio solto"* e não *"uma vitrine se formando"*, que é a frase do próprio critério.
+
+**PRÓXIMA REMEDIÇÃO PRÉ-REGISTRADA: 2027-01-16** (29/12 + 18 dias). Os 18 dias seguem sendo o único intervalo em que esta ilha mediu catálogo **mudar**, e hoje ele ganhou o **terceiro caso** — e o primeiro em que o catálogo mudou **para menos**. A regra de nunca encurtar vale inteira: encurtar porque *"falta só um anúncio"* é o palpite que a 30.9 nasceu para proibir, **e hoje nem isso se pode dizer, porque a distância do piso aumentou**.
+
+**ENSAIO DA 25.3:** nada foi gravado em `dados/anuncios-por-consulta.json` **pela remedição** e nenhum link de afiliado foi gerado **por ela** — a pergunta do dia era de catálogo, e catálogo se lê no título. A régua que julgou é a da **ilha**: as funções de `coletar-por-consulta.py` e `teste-relevancia-do-anuncio.py` foram chamadas de um script descartável no scratchpad (o `--so` da ferramenta só alcança consulta com `publicar_declarado: true`), **sem tocar uma linha delas**.
+
+### A PORTA CAIU NO MEIO DA PASSADA — VIGÉSIMO EPISÓDIO, E O FATO NOVO É DENTRO DA PRÓPRIA CURA
+
+**A ILHA ESTÁ DE PÉ AGORA:** a cura repôs o bloco às **11:45:23Z**, no primeiro instante que a trava permitiu, e as **12 de 12** URLs do sitemap servido estão em **200**, medidas uma a uma com quebra de cache; `conferir-no-ar.py` fechou **APROVADO com 1.231 afirmações e 0 falha**.
+
+**A LINHA DO TEMPO, medida:** Sync aplica a revisão 252 às **10:41:18Z** → o contador abre o **episódio 20** às **10:44:36Z** e a trava 2 é queimada no mesmo segundo, **três minutos depois do desembarque** → às **10h48Z** a execução descobre a queda **por acidente**, lendo `/status` pelo **caminho bonito** e recebendo a página da **HostGator** (pela 29.7 a leitura foi refeita por `?rest_route=`, e o REST estava vivo) → **52 leituras contínuas** com `tem_bloco_wordpress: false` entre 10:52:21Z e 11:44:22Z, com `cura_liberada_em_s` caindo de **3.134 s** a **13 s** → **11:45:23Z**, bloco de volta, `reposicoes_da_cura` **13 → 14**.
+
+**PELO MENOS 1h00m47s NO CHÃO, E QUEM FIXOU A DURAÇÃO FOI A TRAVA, NÃO O DEFEITO** — segunda vez que esta raiz entrega essa forma, depois dos **≥ 55min29s** de 17/11, e a primeira com o contador da 29.4-c no ar para medi-la inteira. **Contador: `20 / 192 / 0 / 14`** (episódios · leituras no chão · não sei · reposições) contra **`19 / 73 / 0 / 13`** lidos ontem em três leituras seguidas sem mover um dígito. **+119 leituras no chão em menos de 24 h**, e 36h22m entre o episódio 19 (27/12 22:22Z) e este.
+
+**O FATO NOVO, NUNCA MEDIDO NESTA FÁBRICA: a tentativa das 10:44:36 queimou a hora e NÃO escreveu linha nenhuma** — nem `bloco WordPress reposto`, nem `cura da porta FALHOU: o flush rodou e o bloco WordPress NAO voltou`, nem `cura da porta NAO disparou: <motivo>` —, com o log lido **três vezes** e `reposicoes_da_cura` parado em 13 o tempo todo. A linha de **11:45** apareceu no topo na leitura seguinte, o que prova que o **canal de escrita estava vivo**. Lido no código da **seção 14** da casca: depois do `update_option` da hora — que é queimada **antes de agir**, como a trava 2 manda — **toda** saída escreve linha, e o único caminho calado exige `tem_wordpress: true` (a leitura dizia `false`) ou a hora já queimada (barrada **antes** do `update_option`). **A única forma compatível com o dado é a que o comentário da trava 2 descreve com todas as letras:** *"Se o `flush` morrer no meio … a requisição seguinte encontra a hora já queimada e não tenta de novo."* **A trava funcionou como foi escrita; o que ela conteve nunca tinha sido visto.**
+
+**O QUE ISTO NÃO AFIRMA (20.8):** **não** está medido que o `flush` morreu, nem onde. O retrato que diria — bytes, blocos e `mtime` do `.htaccess` — está atrás do **token do Sync** (29.3), e o token desta ilha não está no repositório. Está medido: hora queimada às 10:44:36, zero linha em três leituras, `reposicoes_da_cura` intacto, e a reposição só 60 minutos depois.
+
+**E A FÁBRICA NÃO ESTAVA PARADA DESTA VEZ**, o que é o avesso da janela de 21/12: a queda caiu três minutos depois do Sync. **Isso não é causa**, e a própria série tem a medição contrária — em 17/11 uma reposição sobreviveu **27min20s com um Sync dentro da janela sem apagar nada**, e em 19 e 20/12 **sete** quedas aconteceram com a fábrica inteiramente parada. Vai registrado como **ponto**, nunca como explicação (29.5).
+
+**Tudo isto virou ACRÉSCIMO no despacho ALTA de 17/11** — pela **34.5**, um despacho só, atualizado, nunca um novo por execução — e linha em `dados/consertos.md`, pela **20.13**, antes de o número ser a única cópia. *(A linha de cura de `27/12 20:22` já rolou para fora da janela de 15 nesta passada; a cópia que a passada de 28/12 10h16Z fez naquela tabela é hoje a única que existe, exatamente como ela previu.)*
+
+### E UM DEFEITO DO INSTRUMENTO FOI CONSERTADO NA MESMA PASSADA, COM DEFEITO MEDIDO NO AR HOJE
+
+**`conferir-no-ar.py` — o portão que a 29.2 criou para pegar exatamente esta queda — MORRIA num `IndexError` quando ela acontecia.** Com `/wp-sitemap-posts-page-1.xml` em 404, `caminhos_sitemap` sai `[]`, os `for` que vêm depois **não fazem afirmação nenhuma** (lista vazia não itera, e passar sem medir é pior que reprovar) e `caminhos_sitemap[-1]` estoura. `afirma()` acumula **calado** e quem imprime é o `encerrar()`, que a exceção nunca alcança: **no único dia em que este portão era a única coisa que importava, ele devolveu um `Traceback` que não nomeia porta, nem 404, nem conserto.**
+
+**E A PARTE CARA: `diagnostico_da_porta()` — a função escrita para nomear esta queda com as seis grandezas da 29.7(3) — é chamada 440 linhas DEPOIS do estouro.** É a **29.1** um andar acima: *todos os portões entram pela porta que continuou aberta*, e o portão da porta entrava pela porta caída.
+
+**O conserto, em três peças:** `veredito_do_sitemap_servido(cod_sm, caminhos)`, função **pura**, que devolve a cadeia que se nomeia ou `""` e separa 404 de *"200 sem `<loc>`"*; a **parada** em `main()`, que nomeia a causa **no lugar** com `diagnostico_da_porta` e **registra que o resto da passada não foi medido** em vez de calar; e `retrato_da_porta_por_rest()` como **dono único** da leitura do `/casca` pela porta que não cai (**20.7** — ela é feita em dois pontos de `main()`, e duas leituras do mesmo fato começando diferentes é o defeito que esta fábrica mais paga).
+
+**A MUTAÇÃO FOI O MUNDO REAL, e isso é mais forte que mundo fabricado:** a versão anterior rodou **duas vezes** contra esta ilha caída hoje e saiu nas duas com `IndexError` e **zero** linha de causa; a nova sai com as **20 reprovações** da 29.2 e do host alternativo **mais** a linha inteira da 29, com a quinta grandeza dizendo `bloco AUSENTE e a trava 2 com 2.864 s queimados` e a sexta dizendo `20 quedas, 13 reposições`. **Autoteste 185 → 192 afirmações, 0 falha**, com a régua velha refeita ao lado e **obrigada a discordar** (20.8) e com a trava contra o conserto virar censura (as três portas da 29.2 são medidas **antes** da parada). Commit `dd1ac5f`.
+
+**AS TRÊS IRMÃS COPIARAM ESTE PORTÃO E COPIARAM O DEFEITO** — despacho NORMAL de classe aberto em `dados/despachos.md`, porque a **seção 3** proíbe esta execução de editar arquivo de ilha que ela não reservou.
+
+### O QUE MAIS FOI MEDIDO, E O QUE NÃO FOI
+
+**VERDE:** bancada **93 portões, 0 falha, APROVADO**, rodada **depois** do manifest; as três portas da 29.2 em 200 com o content-type certo e caminho virgem em **404 na página da própria ilha** (26 ocorrências do nome da ilha, **zero** byte de HostGator — o único casamento de `endurance` é o marcador do cache); `www.rodametria.com.br` em **200 com a canônica no apex**, que é o desfecho que o fecho de 18/12 aceitou por escrito.
+
+**NÃO MEDIDO, dito para ninguém ler verde como completo:** o **pixel da 32.5** e o **console** (exigem navegador, e não foram rodados nesta passada); o **teste de vida da 25.4**, que segue caído pela sessão deslogada da Shopee no Chrome do Raphael — **gesto**, e pela 20.16 regra 1 reler a mesma recusa não é medição; a **20.14** sem quebra de cache; a **casa do `sub_id` no 301**, proibida de medir com link desta ilha (25.8); e **qual** dos caminhos fez a tentativa das 10:44:36 morrer, que exige o token.
+
+**SONDA DE PAREDE (20.16), com o controle verde na mesma linha de comando:** `www.gov.br` **000** e `www.casasbahia.com.br` **000**, as duas com `connect_rejected, HTTP 403` nomeado pelo proxy, contra `rodametria.com.br` **200**, `shopee.com.br` **200** e `open-api.affiliate.shopee.com.br` **200**. **Trigésimo terceiro veredito igual** — duas linhas e um controle, não trinta.
+
+### O PRÓXIMO PASSO DESBLOQUEADO
+
+**A fila de construção segue VAZIA, e agora com data:** **2027-01-16** é o próximo dia em que a `scooter elétrica` pode ser remedida, e nenhuma das outras 10 consultas é elegível (3 publicadas e servidas, 2 fechadas pela 30.4 com `slug: null`, 3 com SERP `tomada`, 2 `nao-medida` que a 30.8 proíbe virar página). **A recoleta seguinte cai em 2027-01-05** (7 dias).
+
+**Da porta, o que fica é RECONFERÊNCIA e não conserto, em três perguntas (19.4c):** (a) se o contador passou de **20 / 192 / 14**, o que quer dizer queda nova; (b) se a linha `2026-12-29 11:45 cura da porta:` ainda está na janela de 15 do `/status` — **ela nasceu no TOPO, ACIMA do fecho da revisão 252**, logo a conta da 20.10 daquele grupo segue 9 − 9 = 0 e a régua `CURA_RE` não precisou intervir; (c) se o episódio 20 fechou com `reposto_depois: true` e há quanto tempo a porta está de pé.
+
+**E UMA PERGUNTA NOVA, que só a passada seguinte responde:** se a primeira tentativa da cura voltar a queimar a hora **sem escrever linha**, isto deixa de ser evento único e vira **classe** — e aí o pedido muda de *"chamado na HostGator"* para *"a trava 2 precisa saber distinguir tentativa que morreu de tentativa que recusou"*. Hoje é **um** caso, e um caso não é classe: a 31.2 exige defeito medido, e *"pode acontecer"* não basta.
+
+---
+
 ## 2026-12-28 19h16Z–19h2xZ — **PASSADA SEM BYTE DE TELA, E A SÉRIE DA 34.1 É **UM**: A ANTERIOR ENTREGOU NAS REVISÕES 250 E 251. A FILA FOI RELIDA NO DADO E ABRE AMANHÃ; A ILHA ESTÁ SÃ, E O QUE ESTA PASSADA ENTREGOU É A CONFERÊNCIA INDEPENDENTE DA REVISÃO 251 NAS 12 PÁGINAS — A QUE DESEMBARCOU MEDIU UMA**
 
 **ZERO BYTE DE TELA, e vai na primeira linha porque a 31.1 obriga.** Nenhum arquivo de publicação foi tocado, `/wp-json/rodametria/v1/status` segue na revisão **251** = `manifest.json` **251**, `versao_sync 1.1.5`, `ultimo` de **`2026-12-28 19:16:51`** (o cron rodou no primeiro GET desta passada, 20.6). **Não houve desembarque e não havia o que desembarcar.**
