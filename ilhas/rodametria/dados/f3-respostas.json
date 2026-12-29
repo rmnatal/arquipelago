@@ -3,7 +3,7 @@
   "ilha": "rodametria",
   "ferramenta": "F3",
   "bloco": "4c",
-  "gerado_em": "2026-12-28",
+  "gerado_em": "2026-12-29",
   "gerado_por": "ferramentas/gerar-f3.py",
   "referencia": "regras/f3.py",
   "especificacao": "dados/especificacao-calculadoras.md (secao 3)",
@@ -313,9 +313,9 @@
       "por_que_nao": null,
       "prateleira": "patinete elétrico",
       "consulta_slug": "veiculos/patinete-eletrico",
-      "colhido_em": "2026-12-24",
-      "de_quantos": 52,
-      "quantos": 8,
+      "colhido_em": "2026-12-29",
+      "de_quantos": 51,
+      "quantos": 11,
       "minimo_kg": 60,
       "maximo_kg": 150,
       "valores_kg": [
@@ -363,9 +363,24 @@
           "declarado_como": "Até 140kg"
         },
         {
+          "item_id": 23899314572,
+          "carga_kg": 150,
+          "declarado_como": "Suporta Até 150kg"
+        },
+        {
+          "item_id": 57511130444,
+          "carga_kg": 150,
+          "declarado_como": "até 150kg"
+        },
+        {
           "item_id": 58209150687,
           "carga_kg": 150,
           "declarado_como": "Suporta Até150kg"
+        },
+        {
+          "item_id": 58266601235,
+          "carga_kg": 150,
+          "declarado_como": "Suporta Até 150kg"
         }
       ]
     },

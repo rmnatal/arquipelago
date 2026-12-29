@@ -4,8 +4,8 @@
   "nicho": "mobilidade eletrica — acertar os tres numeros antes de comprar um veiculo eletrico: categoria legal (CNH e placa), autonomia real e carga maxima",
   "dominio": "https://rodametria.com.br",
   "versao_manifest": 1,
-  "revisao": 251,
-  "atualizado_em": "2026-12-28",
+  "revisao": 252,
+  "atualizado_em": "2026-12-29",
   "estado": "viva",
   "desembarque": {
     "aprovado": true,
@@ -178,8 +178,8 @@
       "arquivo": "dados/f2-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "b89e029727930f0401e9be110819f263fe8ebf1bf800124e63589217579fbab8",
-      "mudou_em": "2026-12-24",
+      "sha256": "fc89d6135c5bc102864ba974d5cb86f1583098a38db6f034163f24a56b436f4e",
+      "mudou_em": "2026-12-29",
       "descricao": "O que a F2 serve: campos, moldes de frase, fatores de relevo, resposta de exemplo pre-renderizada, tabela e prestacao de contas."
     },
     {
@@ -196,8 +196,8 @@
       "arquivo": "dados/veiculos.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "c5054539109984c2896239a323cc9590ffaf25e0c9af2ff83825894733713320",
-      "mudou_em": "2026-12-24",
+      "sha256": "70050a5d51c455dd744ce13b9cb533bdba449836df82a7b300684de3a94042b5",
+      "mudou_em": "2026-12-29",
       "descricao": "Banco de veiculos. A F2 conta a prestacao de contas dele."
     },
     {
@@ -205,8 +205,8 @@
       "arquivo": "dados/pecas.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "8ceb143f04dc1361606346e22bfd03bd409808db418f28405cd9bf655626fbbe",
-      "mudou_em": "2026-12-24",
+      "sha256": "0993dbfe60928613ad5544a36d373a13267bbe115789da8cb0e22bd2ea8b157a",
+      "mudou_em": "2026-12-29",
       "descricao": "Banco de pecas."
     },
     {
@@ -232,8 +232,8 @@
       "arquivo": "dados/vitrine-de-produto.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "6db42e86124b5e1f494a2fa0d2ef075ad7be3d8fb5d54b30adfef2242aeb8c22",
-      "mudou_em": "2026-12-25",
+      "sha256": "ab4fcdab3429eca99d517a3dc93ba08b2def42744ed30e86f57df3ce00cace18",
+      "mudou_em": "2026-12-29",
       "descricao": "A camada GERADA: cartoes do carrossel (teto de cinco, 32.1), linhas da tabela (todas) e os numeros, RECONTADOS de dados/anuncios-por-consulta.json."
     },
     {
@@ -241,8 +241,8 @@
       "arquivo": "dados/consultas-de-produto.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "d7226482ee320efc7005d778e9e35acf3e4f3ede9b52bf24c6971332195011ef",
-      "mudou_em": "2026-12-11",
+      "sha256": "70bb42129beb2c6bc22cb446b37c4b695ed5e6ece7e4490cb47e4264847d1ac9",
+      "mudou_em": "2026-12-29",
       "descricao": "A declaracao das consultas de compra: volume, classificacao de SERP com quem viu e quando, escada de chaves da loja, e a decisao de nascer ou nao com a causa. NAO vai para o site: e cheio do vocabulario de bastidor que a 32.4 proibe na pagina publica."
     },
     {
@@ -250,8 +250,8 @@
       "arquivo": "dados/anuncios-por-consulta.json",
       "formato": "json",
       "publicar": false,
-      "sha256": "cd3c1dcb30a19f8011b307d0ea20164b1844ad76111dd02cb5bc344076cd716f",
-      "mudou_em": "2026-12-25",
+      "sha256": "d01cc7fba7f612dbf06a9b47580294e487293997445fde7df8336c55415d4f7e",
+      "mudou_em": "2026-12-29",
       "descricao": "Os anuncios lidos na Shopee, com o veredito da regua de relevancia por anuncio, a escada medida e as fotos com largura e altura lidas no cabecalho do arquivo na CDN."
     },
     {
@@ -277,8 +277,8 @@
       "arquivo": "dados/f3-respostas.json",
       "formato": "json",
       "publicar": true,
-      "sha256": "6822ce469871c083763de16bb561435dbb8e88b3465ecaca0d0a00ecc6558f66",
-      "mudou_em": "2026-12-28",
+      "sha256": "e1332cb899a92468aed60ee76ac46935b2ad7b4ede16427bc66981a9bafd284c",
+      "mudou_em": "2026-12-29",
       "descricao": "Tudo o que a F3 serve na tela, escrito por ferramentas/gerar-f3.py a partir de regras/f3.py e de dados/constantes.json. Inclui os moldes de frase INTEIROS (o PHP e o JS leem os mesmos, para as duas metades nao poderem dizer coisas diferentes para a mesma entrada), a tabela pre-renderizada de 9 pesos com a carga minima de cada um recomputada pela referencia, as DUAS contagens por linha (quantos do banco aguentariam aquele peso e quantos poderiam ser oferecidos — fatos diferentes, e hoje a segunda e zero em toda linha), e a prestacao de contas com a soma fechando os 17 registros do banco."
     },
     {
