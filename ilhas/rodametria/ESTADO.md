@@ -4,7 +4,43 @@ estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha
 prioridade: 1
 piso: abaixo              # PENTE FINO 28/12/2026: a oracao `e primeira_indexacao null` E A PONTA VELHA — a linha `primeira_indexacao:` deste mesmo cabecalho traz `2026-11-11`, PREENCHIDA PELA LEITURA SEMANAL DE 09/12/2026, e o comentario dela ja escreve a consequencia (os 21 dias da 21.1 fecharam em 02/12 e o que falta para o piso e so volume). A correcao de 04/12 abaixo mexeu SO no numero de URLs e deixou esta oracao descrevendo o mundo anterior a 09/12 — que e a familia que o proprio comentario nomeia duas oracoes adiante. O resto da linha continua certo: 12 URLs contra as 40 da 21.1.
                           # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12, E HOUVE BYTE DE TELA — as duas coisas na mesma linha
+urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — dito pela 31.1 em vez de
+                         # maquiado. O QUE ENTROU NO AR e CONSERTO DE DEFEITO MEDIDO NO AR, que a
+                         # 31.1 conta, e nao pagina nem texto: a CURA DA PORTA queimava a hora da
+                         # trava 2 por uma leitura que NAO era queda, e saia CALADA.
+                         # MEDIDO as 19h06Z-19h22Z no contador da 14-c: episodios_vistos 20->21,
+                         # leituras_no_chao 192->193, reposicoes_da_cura PARADO em 14,
+                         # leituras_nao_sei 0 (logo o arquivo FOI lido: `false`, nunca `null`),
+                         # reposto_depois false, cura_liberada_em_s 2657 (a hora queimada as 19h06,
+                         # conferida contra o relogio: 20h06 menos 19h22 = 44 min) — e o /status SEM
+                         # uma linha de cura naquele minuto, com tem_bloco_wordpress true e as 12 de
+                         # 12 em 200. A PORTA NUNCA CAIU.
+                         # CAUSA: o pre-filtro do gancho e o diagnostico_rotas() leem o MESMO
+                         # arquivo com o MESMO regex e discordaram DENTRO DA MESMA REQUISICAO —
+                         # nesta hospedagem o .htaccess da raiz e reescrito a cada requisicao
+                         # (medido na clubedomosaico em 05/10/2026, e o comentario do mtime do
+                         # proprio diagnostico ja o registra), entao ha uma janela em que o marcador
+                         # ainda nao voltou. CUSTO: ate 60 minutos de mordaca contra a queda de
+                         # VERDADE seguinte, janela que a 20.4 ja mede como INDEFINIDA sem token.
+                         # CONSERTO (20.7, num lugar so): o retrato completo passa a ser lido ANTES
+                         # da conta (ele JA era lido nove linhas abaixo na mesma requisicao, entao
+                         # nao ha leitura nova e a porta DE PE nao encarece); a leitura desmentida
+                         # sai antes do relogio SEM queimar a hora; e entra em `leituras_desmentidas`,
+                         # campo proprio no /casca sem token — o argumento do `leituras_nao_sei` com
+                         # as mesmas palavras: tambem e um fato, e e um fato diferente.
+                         # AS 12 FORAM CONTADAS no sitemap SERVIDO desta passada, por ocorrencia de
+                         # <loc> com `grep -o` e nunca por linha (o wp-sitemap.xml e INDICE e serve
+                         # UM <loc>; as 12 estao no wp-sitemap-posts-page-1.xml), e as 12 de 12
+                         # medidas uma a uma com quebra de cache: 12 em 200, zero 404. As tres portas
+                         # da 29.2 em 200 com o content-type certo e caminho virgem em 404 na pagina
+                         # da propria ilha (75.279 bytes, zero byte de HostGator).
+                         # PAGINA NOVA NAO NASCEU E NAO PODIA: a fila foi relida no dado, consulta
+                         # por consulta, e deu ZERO elegivel (scooter eletrica em 2027-01-16 pelo
+                         # `nao_antes_de`, recoleta em 2027-01-05).
+                         # A PROPORCAO DA 31.1 SOBE PARA 5 EM 10, e pela 34.3 a causa vai ao lado:
+                         # fila de construcao vazia, e o que a reabriria e gesto humano.
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # urls_publicadas: 12      # SEGUE 12, E HOUVE BYTE DE TELA — as duas coisas na mesma linha
                          # porque a 31.1 obriga. REVISAO 253 no ar, /status 253 = manifest 253,
                          # versao_sync 1.1.5, `ultimo` de 2026-12-29 16:44:19, com as 9 linhas de
                          # item da revisao corrente dizendo `ok` (9 aplicado(s) contra 9 linhas de
@@ -886,7 +922,14 @@ urls_publicadas: 12      # SEGUE 12, E HOUVE BYTE DE TELA — as duas coisas na 
                          #                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-28T14:52Z   # RONDA DIARIA TECNICA de 28/12/2026, 14h2xZ-14h5xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-25T15:05Z, da ronda de 25/12, cujo item 1 segue ABERTO e virou o item 1 de hoje; os itens 2 e 3 daquele despacho estao FECHADOS pela Fundacao nas revisoes 248 e 249 e foram RECONFERIDOS HOJE NO NUMERO EXATO que o proprio "pronto quando" pediu (degrau_de_compra 1 em 31 de 90, com o "como foi medido" em 90 de 90; rotulo_de_potencia com pico_e_outro_watt e o censo 20/69/1 inalterado). ESTA ILHA FOI A ESCOLHIDA PELA PRIMEIRA METADE DA REGRA DE DIVIDA DA SECAO 12 e nao pela segunda: pela segunda ("ultima_ronda mais antiga") a ilha seria uma das tres irmas, que estao todas em 2026-12-23T20:09Z — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou (247 no painel de 25/12 contra 249 hoje, com as revisoes 248 e 249 desembarcando em 25/12 as 16:40, DEPOIS de aquela ronda fechar as 15h05Z). As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest, e as 182 URLs das tres em 200 uma a uma. ZERO consertos, pela 18a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O PIXEL DA 32.5, que o painel de 25/12 listava como NAO MEDIDO, foi medido e esta APROVADO 12 de 12, com as 4 fontes do DESIGN servidas de fontes/ e sem depender da lista de dominios da nuvem; o console das 12 nao tem uma mensagem da ilha; o menu abre e fecha nas 12 com a ferramenta principal dentro; e as tres ferramentas foram apertadas com entrada real, 18 contas refeitas na mao, 18 certas. O BURACO VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU pela QUARTA passada seguida — 3 de 3 leituras cruas (duas fichas e a busca do piso) pararam em verify/traffic/error com is_logged_in=false e "Login Necessario", zero CAPTCHA e zero clique de afiliado, e a cobertura segue em 31 de 90. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-29T16:54Z   # PASSADA COM BYTE DE TELA, E ISSO VAI NA PRIMEIRA
+ultima_execucao: 2026-12-29T19:50Z   # CONSERTO DE DEFEITO MEDIDO NO AR, nao byte de tela: a
+                         # 31.1 conta "correcao de defeito medido no ar" com todas as letras, e
+                         # vai dito assim em vez de maquiado. A CURA DA PORTA queimava a hora da
+                         # trava 2 por uma leitura que NAO era queda e saia CALADA. Casca 1.46.0,
+                         # revisao 257 no ar, /status 257 = manifest 257, 10 aplicado(s) contra
+                         # 10 linhas de item e as 10 `ok` (10-10=0 pela 20.10).
+                         # O comentario anterior segue abaixo pela 28.4:
+                         # ultima_execucao: 2026-12-29T16:54Z   # PASSADA COM BYTE DE TELA, E ISSO VAI NA PRIMEIRA
                          # ORACAO PORQUE A 31.1 OBRIGA: revisao 253 no ar, conferida no HTML
                          # servido COM e SEM quebra de cache (18.4) — a frase velha tem ZERO
                          # ocorrencia nas duas leituras e a nova tem 3 (caixa pre-renderizada,
@@ -1533,7 +1576,13 @@ ultima_execucao: 2026-12-29T16:54Z   # PASSADA COM BYTE DE TELA, E ISSO VAI NA P
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-29T19:38Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T19:50Z.
+                         # A reserva foi escrita as 19h16Z, PRIMEIRA acao da passada e com zero
+                         # trabalho de ilha antes dela, e RENOVADA as 19h38Z pela 1.1, porque o
+                         # bloco passou de 40 minutos. A HORA SAIU DO `date -u` NA MESMA LINHA DE
+                         # COMANDO QUE A GRAVA, nunca digitada.
+                         # (o campo abaixo e o comentario da reserva, mantido pela 28.4)
+                         # executando_desde: 2026-12-29T19:38Z   # RESERVA DESTA EXECUCAO (passo 5 da secao 1), PRIMEIRA acao da
                          # passada e com zero trabalho de ilha antes dela. A HORA SAIU DO
                          # `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
                          # Pela 1.1, se o bloco passar de 40 minutos este campo e reescrito no
@@ -2215,6 +2264,101 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  CONSERTO DE DEFEITO MEDIDO NO AR, E O DEFEITO ESTAVA ACONTECENDO DEZ MINUTOS
+  ANTES DE EU RESERVAR A ILHA: A CURA DA PORTA QUEIMAVA A HORA DA TRAVA 2 POR UMA
+  LEITURA QUE NAO ERA QUEDA, E SAIA CALADA. CASCA 1.46.0, REVISAO 257 NO AR.
+  POR QUE PROCUROU TRABALHO: a passada das 16h16Z entregou a revisao 253, entao a
+  serie da 34.1 era ZERO e o gatilho da 34.2 (`da terceira em diante`) nao
+  disparou. A fila foi relida no dado e segue vazia.
+  O ACHADO, e ele veio da RECONFERENCIA DA 19.4(c) que a passada anterior
+  pre-registrou, nao da fila: `/casca -> porta.quedas` trazia episodio 21 aberto
+  (`comecou 2026-12-29 19:06Z`, `reposto_depois: false`), episodios_vistos 20->21,
+  leituras_no_chao 192->193, reposicoes_da_cura PARADO em 14, leituras_nao_sei 0 e
+  `cura_liberada_em_s: 2657` - a hora queimada as 19h06, conferida contra o
+  relogio (20h06 menos 19h22 = 44 min). E o /status SEM linha de cura naquele
+  minuto, com tem_bloco_wordpress true, 12 de 12 em 200 e conferir-no-ar APROVADO.
+  A PORTA NUNCA CAIU.
+  A CAUSA, POR ELIMINACAO NO CODIGO: o gancho so sai calado se `cura_decidir`
+  devolver `motivo: null`, e isso exige ou `tem_wordpress` verdadeiro ou a hora nao
+  vencida - a hora ESTAVA vencida (ultima cura 11:45, sete horas antes), logo o
+  retrato dizia que o bloco estava la. E `leituras_nao_sei` em 0 prova que o
+  pre-filtro nao devolveu `null`: ele LEU o arquivo e nao achou o marcador. Os dois
+  leitores - mesmo caminho, mesmo regex, MESMA requisicao - discordaram. Nesta
+  hospedagem o .htaccess da raiz e reescrito a cada requisicao (clubedomosaico,
+  05/10/2026, e o comentario do mtime do diagnostico ja o registra): ha uma janela
+  em que o marcador ainda nao voltou. LEITURA RASGADA, e nenhum visitante a viu.
+  O CUSTO: ate 60 minutos de mordaca contra a queda de VERDADE seguinte, janela que
+  a 20.4 ja mede como INDEFINIDA em ilha sem token. Mais o custo de prova: episodio
+  aberto com `reposto_depois: false` para sempre, porque nenhuma cura fecha episodio
+  que nenhuma queda abriu - e o chamado na HostGator passava a carregar um
+  apagamento que nao houve.
+  O CONSERTO, NUM LUGAR SO (20.7): (1) o retrato completo e lido ANTES da conta
+  (passo 1-a) - ele JA era lido nove linhas abaixo na mesma requisicao, entao nao ha
+  leitura nova, e a porta DE PE nao encarece porque o ponto so e alcancado depois de
+  o passo 1 dizer que o bloco nao esta la; (2) a leitura desmentida sai antes do
+  relogio e NAO queima a hora, porque nada foi tentado e a trava 2 existe para nao
+  repetir um flush que morreu no meio; (3) ela entra em `leituras_desmentidas`,
+  campo proprio no /casca sem token. O silencio no log continua CERTO e agora tem
+  dono: quem registra e o contador, nunca a janela de 40 linhas da 20.4.
+  A BANCADA MORDE: teste-cura-da-porta de 144 para 155 afirmacoes e de 10 para 12
+  mutacoes cobradas (M11 desfaz a saida antes do relogio, M12 desfaz o contador
+  proprio). MUNDO L: a hora INTACTA, o numero no campo proprio, o silencio, o
+  arquivo nao tocado, zero flush; L-b prova que a mordaca caiu (rasgada, depois
+  queda de verdade, e a cura REPOE); L-c poe a regua velha ao lado e OBRIGA as duas
+  a discordar (20.8); L-d e o ESPELHO que tem de passar - queda com o retrato
+  CONCORDANDO segue contando queda e curando.
+  DESEMBARQUE (20.4/20.10): /status 257 = manifest 257, versao_sync 1.1.5, ultimo
+  2026-12-29 19:39:55, 10 aplicado(s) contra 10 linhas de item e as 10 `ok` (10-10=0),
+  com `snippets/rodametria-casca: ok (snippet #6 atualizado)`. Entrou em UM minuto
+  depois dos GETs na home (20.6). E A PERGUNTA PRE-REGISTRADA PELA PASSADA ANTERIOR
+  ESTA RESPONDIDA COM SIM: a linha `2026-12-29 11:45 cura da porta:` SAIU da janela
+  de 15 com este desembarque, exatamente como ela previu, e a copia de
+  dados/consertos.md e agora a UNICA que existe daquela cura.
+  PIXEL REMEDIDO DUAS VEZES, E A PRIMEIRA FOI RECUSADA PELO PROPRIO PORTAO: ele disse
+  que o rastro media a tela da revisao 253 com o manifest na 257. Depois do
+  desembarque: APROVADO 12 de 12 a 390 px, pior caixa 405 de 700, pior compra 1.367
+  de 1.400, 12 de 12 com as 4 fontes do DESIGN. NENHUMA pagina moveu um pixel de
+  compra - medicao, nao deducao.
+  VERDE, MEDIDO AGORA: bancada 93 portoes 0 falha; os TRES portoes de ar aprovados
+  (produto 1.321/0, institucional 261/0); 12 de 12 URLs do sitemap SERVIDO em 200,
+  uma a uma com quebra de cache; as tres portas da 29.2 em 200 com o content-type
+  certo; caminho virgem em 404 na pagina da PROPRIA ilha (75.279 bytes, 26
+  ocorrencias de Rodametria, ZERO byte de HostGator); /casca em 1.46.0 com
+  `leituras_desmentidas: 0`, que e o valor certo para campo que nasce hoje em cima
+  de uma option que ja existia.
+  A SONDA DOS 21 HOSTS NAO FOI REFEITA, de proposito: a passada anterior os mediu
+  hoje, e pela 20.16 regra 1 reler a mesma recusa nao e medicao.
+  O DESPACHO NOVO E UM DEFEITO QUE EU MESMA CAUSEI E MEDI: o conserto mexeu em
+  encanamento puro e MOVEU A DATA DE CODIGO DAS 12 DE 12 PAGINAS. E chegou a tela em
+  pelo menos QUATRO - /sobre/, /privacidade/, /contato/ e /divulgacao-de-afiliados/
+  publicavam 2026-12-08 (o banco institucional e de 23/11) e publicam 2026-12-29
+  desde a revisao 257, medido no HTML servido, SEM um byte de dado ou de desenho ter
+  mudado. E a frase do despacho de 17/12 com o dobro do tamanho e outra causa: o grao
+  fino resolveu a divergencia ENTRE paginas e nao tem categoria para CODIGO QUE NAO
+  DESENHA PAGINA NENHUMA (a fatia e nomeada por slug servido; o padrao do nao marcado
+  e `compartilhado`, que data tudo). NAO consertei: construir categoria nova no
+  sistema de datacao e a SEGUNDA obra do dia, e a 31.3 existe para impedir a deriva
+  de consertar o defeito e sair ampliando a bancada em cima. Despacho NORMAL aberto
+  em dados/despachos.md com as tres saidas, o custo de cada uma, e o mundo de hoje
+  pre-registrado (a forma de hoje move 12 de 12, a nova tem de mover 0 de 12) mais o
+  espelho que tem de continuar passando.
+  FILA RELIDA NO DADO POR ESTA PASSADA, nunca herdada do cabecalho: VAZIA. Mesmas
+  duas datas - scooter eletrica em 2027-01-16 pelo `nao_antes_de`, recoleta em
+  2027-01-05. O unico bloco de construcao que sobra e o 5 (artigos-ancora), preso a
+  pauta.md, que e gesto do Raphael ha 74+ dias.
+  31.1 EM `5 em 10` com a causa ao lado pela 34.3: entregaram tela ou conserto no ar
+  5 (esta, 29/12 16h16Z, 29/12 10h16Z, 28/12 16h16Z e 25/12 16h16Z). Segue abaixo do
+  piso de 7, e a causa das cinco que nao entregaram e a mesma: fila vazia e o que a
+  reabriria e gesto humano.
+  PROXIMO PASSO: a reconferencia da 19.4(c) ganha TRES perguntas novas, e elas sao o
+  `pronto quando` do conserto de hoje - (1) `leituras_desmentidas` saiu de 0? se
+  saiu, a leitura rasgada voltou e agora tem nome, e e a prova de que o conserto
+  media algo real; (2) `leituras_no_chao` so andou em passada com 404 de verdade
+  medido? (3) o episodio 21, aberto por uma leitura que nao foi queda, ganhou
+  companhia? episodio novo sem 404 medido significa que o conserto nao alcancou a
+  causa. E a linha de cura das 11:45 NAO esta mais no /status: quem for conferi-la le
+  a copia de dados/consertos.md, que e a unica que sobrou.
+  ----- o bloco anterior segue abaixo pela 28.4 -----
   PASSADA COM BYTE DE TELA, E O QUE ELA CONSERTOU A ILHA DIZIA DE SI MESMA NO AR: A
   F2 AFIRMAVA `A UNICA MEDICAO DE PATINETE QUE ACHAMOS`, E A MEDICAO DESTA PASSADA
   DESMENTIU A PALAVRA. REVISAO 253, CONFERIDA COM E SEM QUEBRA DE CACHE.
