@@ -16158,3 +16158,56 @@ Push direto em `git push origin HEAD:main` aceito de primeira (`b540dd3..340d94e
 **Nenhum arquivo além dos dois nomeados foi tocado, fora este `MAOS-LOG.md`, que é a exceção obrigatória e vai num commit seguinte porque precisa carregar o hash do commit do trabalho.** Nada foi reformatado, nenhuma linha foi acrescentada além das que vieram na instrução, nenhuma ilha foi reservada, nenhum `executando_desde` foi escrito, nenhum bloco de fila foi executado, nada foi publicado, o Sync não foi acionado e o `ARQUIPELAGO.md` não foi aberto.
 
 **Conferência deste próprio registro, lida depois de gravar:** esta seção foi **acrescentada ao FIM** do `MAOS-LOG.md`, sem apagar, reescrever nem resumir uma linha sequer de disparo anterior — o arquivo é append-only e continua sendo.
+
+---
+
+## 2026-12-30, 12h03–12h10 de Brasília (15h03–15h10 UTC) — RONDA DIÁRIA TÉCNICA DA SENTINELA, ilha RODAMETRIA: as CINCO escritas aplicadas byte a byte, os cinco âncoras encontrados, UM commit, direto no `main`
+
+**Assunto conferido ANTES do `git fetch`:** rodametria, aquametria e o painel do Arquipélago — **é do Arquipélago**, segue.
+
+**O que a instrução pediu:** cinco escritas literais. (1) `ilhas/rodametria/ESTADO.md`, substituir a linha inteira `ultima_ronda: 2026-12-28T14:52Z` pela de `2026-12-30T14:54Z`. (2) `ilhas/rodametria/PROMPT.md`, inserir o DESPACHO DA SENTINELA de 2026-12-30 imediatamente antes da linha `## DESPACHO REESCRITO PELA 18.3 EM 28/12/2026 ÀS 16h16Z–17hxxZ, PELA FUNDAÇÃO`, com uma linha em branco entre o bloco e ela. (3) `ilhas/rodametria/dados/consertos.md`, inserir uma linha de tabela imediatamente depois de `|---|---|---|---|`. (4) `ilhas/aquametria/PROMPT.md`, inserir o DESPACHO de 2026-12-30 imediatamente antes da linha `## DESPACHO DA SENTINELA — 2026-12-23 (LEITURA SEMANAL) — ILHA EM MODO DE MEDIÇÃO`, com uma linha em branco entre o bloco e ela. (5) `dados/PAINEL.md`, substituir o arquivo inteiro.
+
+**Os CINCO âncoras foram encontrados EXATAMENTE, e cada um uma única vez** — conferido com `grep -c` antes de tocar em byte nenhum: âncora 1 na linha 933 do `ESTADO.md` (1 ocorrência), âncora 2 na linha 136 do `PROMPT.md` da rodametria (1), âncora 3 na linha 6 do `consertos.md` (1, e a linha seguinte era de fato a que começa com `| 2026-12-30 | \`regras/fatias_de_codigo.py\``, como a instrução descreveu), âncora 4 na linha 102 do `PROMPT.md` da aquametria (1), e o `dados/PAINEL.md` existia na raiz. **Nenhuma escrita falhou, e nada foi inventado de lugar.**
+
+**`git status --porcelain` (antes do commit):**
+
+```
+ M dados/PAINEL.md
+ M ilhas/aquametria/PROMPT.md
+ M ilhas/rodametria/ESTADO.md
+ M ilhas/rodametria/PROMPT.md
+ M ilhas/rodametria/dados/consertos.md
+```
+
+**`git diff --stat` (antes do commit):**
+
+```
+ dados/PAINEL.md                     | 81 ++++++++++++++++++-------------------
+ ilhas/aquametria/PROMPT.md          | 18 +++++++++
+ ilhas/rodametria/ESTADO.md          |  2 +-
+ ilhas/rodametria/PROMPT.md          | 43 ++++++++++++++++++++
+ ilhas/rodametria/dados/consertos.md |  1 +
+ 5 files changed, 103 insertions(+), 42 deletions(-)
+```
+
+**Commit que foi ao `main`:**
+
+```
+449286dbf99eb99589f10953aecfabd486eae490 rodametria: ronda diaria tecnica de 30/12 14h3xZ-14h5xZ — zero consertos pela 19a seguida, as duas reconferencias da 19.4(c) fechando verdes, e o teste de vida da 25.4 voltou a existir e morreu na mesma passada com a causa trocada (sessao logada, anti-robo acionado pelo proprio metodo prescrito); aquametria com 11 URLs a menos no sitemap servido sem nenhuma execucao; painel reescrito
+```
+
+Push direto em `git push origin HEAD:main` aceito de primeira (`8f8dda5..449286d`). Nenhum rebase, nenhum force push, nenhum PR.
+
+**Confirmação depois do push:** `git fetch origin main && git log -1 origin/main` devolve `449286dbf99eb99589f10953aecfabd486eae490`, e o `git show --stat` dele traz os mesmos 5 arquivos e as mesmas 103 inserções e 42 remoções. **O push apareceu em `origin/main`.**
+
+**Contagem conferida relendo os arquivos DEPOIS de gravar (não pelo que eu achava ter escrito):**
+
+```
+ESTADO.md (rodametria):  1 linha trocada na linha 933; 1 ocorrencia de "ultima_ronda: 2026-12-30T14:54Z" e 0 de "ultima_ronda: 2026-12-28T14:52Z" fora do comentario; 3017 bytes na linha nova; 4612 linhas no arquivo
+PROMPT.md (rodametria):  bloco inserido nas linhas 136 a 177 — 42 linhas ao todo, 22 delas não vazias, da primeira `##` ao `---` final — mais UMA linha em branco (178) antes do âncora, que agora está na linha 179; os 3 `### ITEM` nas linhas 144, 159, 173; 3162 linhas no arquivo, eram 3119
+consertos.md (rodametria):  1 linha de tabela inserida na linha 7, logo apos o cabecalho da linha 6, com 5 pipes (4 colunas) e 8152 bytes, em UMA linha so; a linha seguinte (8) ainda e a de regras/fatias_de_codigo.py; 45 linhas no arquivo
+PROMPT.md (aquametria):  bloco inserido nas linhas 102 a 118 — 17 linhas ao todo, 9 delas não vazias, da primeira `##` ao `---` final — mais UMA linha em branco (119) antes do âncora, que agora está na linha 120; 982 linhas no arquivo, eram 964
+PAINEL.md (raiz):  arquivo inteiro substituido — 70 linhas e 18790 bytes, comecando em "# PAINEL DO ARQUIPELAGO" e terminando na linha dos consertos das ultimas 24 h; 6 linhas de ilha na tabela e 15 linhas de despacho aberto
+```
+
+**Nenhum arquivo além dos cinco nomeados foi tocado**, fora este `MAOS-LOG.md`, que é a exceção obrigatória e vai num commit seguinte. Nada foi reformatado, nada foi "melhorado", nenhuma linha foi acrescentada que não estivesse na instrução: as duas inserções de bloco levaram exatamente o bloco mais UMA linha em branco antes do âncora, como pedido, e a linha de tabela do `consertos.md` entrou como UMA linha só, sem quebra. Nenhuma reserva de ilha, nenhum `executando_desde`, nenhum cabeçalho de estado fora do `ultima_ronda` que a escrita 1 nomeou, nenhum bloco de fila executado, nenhuma publicação, nenhum `publicar: true`, nenhum Sync acionado. Nenhum dado pessoal de terceiros entrou: o único identificador que a instrução trazia era o nome de usuário `raphaeln975` da própria conta do dono do repositório, já citado no texto que a Sentinela escreveu, e não há e-mail, telefone nem endereço de ninguém em nenhuma das cinco escritas.
