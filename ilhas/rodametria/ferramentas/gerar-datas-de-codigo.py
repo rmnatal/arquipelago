@@ -91,6 +91,23 @@ editar snippet — marcar o que e de uma pagina so. Marca esquecida nao quebra n
 (vira compartilhado); marca ERRADA e o que o portao `teste-fatias-de-codigo.py`
 cobra, nos dois lados.
 
+O TERCEIRO CASO: CODIGO QUE NAO DESENHA PAGINA ALGUMA (30/12/2026)
+==================================================================
+
+O grao fino de 18/12 resolveu a divergencia ENTRE paginas e nao a categoria de
+codigo que nao desenha pagina nenhuma. O despacho NORMAL de 29/12 mediu o custo:
+o conserto da cura da porta daquela noite — gancho, contador, retrato de
+`/casca`, encanamento puro — **moveu a data de codigo das 12 de 12 paginas**, e
+em QUATRO delas isso chegou a tela (`/sobre/`, `/privacidade/`, `/contato/` e
+`/divulgacao-de-afiliados/`, de 2026-12-08 para 2026-12-29, sem um byte de dado
+nem de desenho ter mudado).
+
+**A SAIDA ESCOLHIDA E A (a) DO DESPACHO — a fatia de nome reservado `nenhuma`**,
+com a causa e o custo escritos em `regras/fatias_de_codigo.py`, que e onde a
+marca mora. Aqui o que muda e uma linha: `nenhuma` nao e cobrada como slug.
+**Ela nao vira data de pagina nenhuma** — `contribuicao_do_item` procura
+`partes.get(slug)`, e `nenhuma` nunca e um slug servido.
+
 E A `*` DA CASCA NAO E ATALHO: E O FATO
 ======================================
 
@@ -116,6 +133,12 @@ MANIFEST = os.path.join(ILHA, "manifest.json")
 SAIDA = os.path.join(ILHA, "dados", "datas-de-codigo.json")
 
 ID = "datas-de-codigo"
+
+# O NOME RESERVADO DE `regras/fatias_de_codigo.py`: a fatia do codigo que nao
+# desenha pagina alguma. Ele e repetido aqui de proposito como LITERAL e nao
+# importado, porque este gerador nao carrega aquele modulo — e o portao
+# `teste-fatias-de-codigo.py` cobra que os dois digam a mesma palavra.
+FATIA_NENHUMA = "nenhuma"
 
 
 def carregar(caminho):
@@ -260,6 +283,13 @@ def compilar(manifest, slugs_reais):
         # e some calada — e marca que some calada e a (a) virando a (b) sem aviso.
         for nome in (item.get("partes") or {}):
             if nome == "compartilhado":
+                continue
+            # A FATIA RESERVADA `nenhuma` (30/12/2026) NAO E SLUG E NAO TEM DE SER:
+            # ela e o balde do codigo que nao desenha pagina alguma, e a cobranca de
+            # "o nome da fatia e um slug que este item renderiza" a REPROVARIA. Ela
+            # tambem nao entra no `max()` da contribuicao, porque `partes.get(slug)`
+            # nunca casa com ela — e e por nao casar que ela nao data nada.
+            if nome == FATIA_NENHUMA:
                 continue
             if nome not in slugs_reais:
                 problemas.append("snippets:%s marca a fatia %r e esse slug nao esta "

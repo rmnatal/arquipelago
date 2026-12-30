@@ -192,6 +192,55 @@ except Exception as e:                                    # noqa: BLE001
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
+# O DIA EM QUE UMA MARCA NASCE: A PARTICAO MUDA E O CODIGO NAO (30/12/2026)
+# ---------------------------------------------------------------------------
+# O DEFEITO QUE ISTO TIRA DO AR, e ele quase saiu publicado hoje. Marcar uma
+# fatia nova tira codigo do balde `compartilhado` e o poe num balde proprio:
+# **o `codigo_sha256` do compartilhado muda sem que uma linha de codigo tenha
+# mudado.** A regra de cima dizia, para toda parte conhecida cujo sha trocou,
+# `mudou_em = hoje()` — e com isso o conserto que tira a mentira do ar a
+# publicaria uma ultima vez, nas 12 de 12 paginas, no proprio dia do conserto.
+#
+# POR QUE ISSO NAO APARECEU EM 18/12, quando a fatia `inicio` nasceu: naquele dia
+# `partes` NAO EXISTIA ainda, entao TODA parte era nova e TODA parte passou pela
+# arqueologia (que e quem recorta as fatias de hoje das versoes antigas). Hoje
+# `partes` existe, e o caminho do `elif nome in velhas` e que pega o compartilhado.
+#
+# A REGRA, e ela e uma pergunta so, respondida sem palpite: **o CODIGO do arquivo
+# inteiro mudou em relacao ao que esta no `HEAD`?** Comentario fora e `*_VERSAO`
+# fora, pela mesma `codigo_que_desenha()` que produz os shas das partes. Se nao
+# mudou, nenhuma parte mudou hoje e o que mudou foi so a PARTICAO — entao cada
+# parte volta a ser datada pela arqueologia, que e a medicao. Se mudou, vale a
+# regra de sempre.
+#
+# O ERRO QUE ESTA REGRA PODE COMETER VAI DITO, e ele e do lado seguro: quem marcar
+# uma fatia **e** mexer no codigo no MESMO commit cai no `hoje()`, que e data mais
+# NOVA que a verdade. A 20.15 e explicita sobre qual das duas pontas custa caro —
+# publicar data VELHA numa pagina que mudou —, e esta cai na outra.
+# ---------------------------------------------------------------------------
+
+def codigo_do_arquivo_mudou_desde_o_head(caminho, rel_do_repo):
+    """(mudou, como). `mudou` e None quando NAO SE SABE, e None nunca vira `nao`."""
+    if FATIAS is None:
+        return None, "o modulo das fatias nao carregou, entao o codigo nao pode ser lido"
+    p = subprocess.run(["git", "show", "HEAD:%s" % rel_do_repo],
+                       capture_output=True, text=True, cwd=ILHA)
+    if p.returncode != 0:
+        return None, ("o `git show HEAD:%s` falhou (%s) — arquivo novo ou clone sem a "
+                      "versao" % (rel_do_repo, (p.stderr or "").strip()[:80]))
+    with open(caminho, encoding="utf-8") as f:
+        hoje_txt = f.read()
+    a, pa = FATIAS.codigo_que_desenha(p.stdout)
+    b, pb = FATIAS.codigo_que_desenha(hoje_txt)
+    if pa or pb:
+        return None, "o codigo nao pudo ser normalizado: %s" % (pa or pb)
+    if a == b:
+        return False, ("o CODIGO do arquivo e identico ao do HEAD (comentario e "
+                       "`*_VERSAO` fora): o que mudou hoje foi a PARTICAO, nao o codigo")
+    return True, "o CODIGO do arquivo mudou em relacao ao HEAD"
+
+
+# ---------------------------------------------------------------------------
 # O QUARTO CAMPO ESPELHADO: `estado` — item 4 do despacho da ronda de 09/12/2026
 # ---------------------------------------------------------------------------
 # A MEDICAO QUE PAGOU ISTO. A ronda de 09/12 leu os quatro `manifest.json` do
@@ -560,10 +609,33 @@ def main():
                     else:
                         velhas = item.get("partes") or {}
                         novas = collections.OrderedDict()
+                        # A PARTICAO MUDOU E O CODIGO NAO? A pergunta so e feita quando
+                        # o CONJUNTO de marcas mudou — nasceu ou morreu fatia —, que e
+                        # o unico dia em que o sha de uma parte conhecida pode trocar
+                        # sem o codigo dela ter trocado. Ver o bloco de 30/12/2026.
+                        particao_mudou = sorted(velhas) != sorted(atual_partes)
+                        so_a_particao = False
+                        if particao_mudou and velhas:
+                            mudou, como = codigo_do_arquivo_mudou_desde_o_head(
+                                caminho, os.path.join("ilhas", "rodametria",
+                                                      item["arquivo"]))
+                            so_a_particao = (mudou is False)
+                            trocas.append(
+                                "partes   snippets:%s  a PARTICAO mudou (%s -> %s): %s"
+                                % (item["id"], sorted(velhas), sorted(atual_partes), como))
                         for nome, csha in atual_partes.items():
                             anterior = velhas.get(nome) or {}
                             if anterior.get("codigo_sha256") == csha:
                                 data = anterior.get("mudou_em")
+                            elif nome in velhas and so_a_particao:
+                                data, como = semear_parte(item, nome, fronteiras)
+                                trocas.append(
+                                    "partes   snippets:%s:%s  %s -> %s  (o sha trocou "
+                                    "porque a PARTICAO mudou e o codigo do arquivo NAO; "
+                                    "redatada pela arqueologia: %s)"
+                                    % (item["id"], nome,
+                                       anterior.get("mudou_em") or "(sem data)",
+                                       data or "null", como))
                             elif nome in velhas:
                                 data = hoje()
                                 trocas.append(

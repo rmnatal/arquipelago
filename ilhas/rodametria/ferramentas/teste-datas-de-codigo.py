@@ -65,6 +65,17 @@ O QUE ESTE PORTAO MEDE, e nenhuma data e digitada aqui:
      daqui nao e redundante por isso: ela e a que NOMEIA o item fora do espelho
      dentro deste assunto, e a do `mudou_em` presente nao existe la.)*
 
+  5-c. O TERCEIRO CASO, DE 30/12/2026, E O MUNDO DE 29/12 VAI FABRICADO: um
+     snippet COMPARTILHADO cuja unica mudanca foi de ENCANAMENTO — codigo que
+     nao desenha pagina alguma. Com a fatia reservada `nenhuma`, NENHUMA pagina
+     anda; sem ela — a forma de ontem, com o encanamento no balde
+     `compartilhado` — andam TODAS, que e o numero que o despacho de 29/12
+     mediu: 12 de 12 paginas trocando de data para ZERO que mudou, quatro delas
+     ate a tela. A regua VELHA esta refeita ao lado e OBRIGADA a discordar
+     (20.8), e o ESPELHO tem de continuar passando: mudanca no codigo que
+     desenha DE FATO segue movendo as paginas que ele desenha, nos dois graos —
+     a fatia de pagina move so a dela, o compartilhado move todas.
+
 O QUE ELE NAO MEDE, e a linha esta aqui para ninguem ler verde a mais: ele nao
 abre o ar. Se a option nao viajar, ou se o snippet carregado for velho, quem
 pega e `conferir-no-ar.py`.
@@ -309,6 +320,106 @@ def main():
         and d4["paginas"]["inicio"].get("codigo_nao_sabido") is True,
         "parte com `mudou_em: null` devia deixar a pagina em `codigo_nao_sabido` e "
         "deu %r" % (d4["paginas"]["inicio"] if d4 else None))
+
+    # ------------------------------- 7-b: O ENCANAMENTO, o mundo de 29/12/2026
+    # O ACONTECIMENTO DAQUELA NOITE, fabricado: a casca mudou e a unica coisa que
+    # mudou nela foi encanamento — gancho `wp_loaded`, contador de quedas, retrato
+    # de `/casca`. Zero byte de pagina. Pela forma de ontem isso dava 12 de 12
+    # paginas declarando "mudei hoje"; pela forma de hoje da ZERO.
+    m5 = {"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-29", ["*"], "2026-12-08",
+                   {"inicio": "2026-12-17", "nenhuma": "2026-12-29"}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}
+    d5, p5 = G.compilar(m5, reais)
+    diz(d5 is not None, "o mundo do encanamento nao compilou: %s" % "; ".join(p5))
+    if d5:
+        andaram = [x for x in reais if d5["paginas"][x]["data"] == "2026-12-29"]
+        diz(not andaram,
+            "o encanamento moveu a data de %r, e ele nao desenha pagina nenhuma — e "
+            "este o defeito inteiro que a fatia reservada tira do ar" % andaram)
+        diz(d5["paginas"]["inicio"]["data"] == "2026-12-17"
+            and d5["paginas"]["autonomia-patinete-eletrico"]["data"] == "2026-12-08"
+            and d5["paginas"]["veiculos"]["data"] == "2026-12-08",
+            "as paginas deviam ficar onde estavam (inicio 12-17, as outras 12-08) e "
+            "ficaram em %r" % {x: d5["paginas"][x]["data"] for x in reais})
+        # E A FATIA RESERVADA NAO APARECE COMO CONTRIBUICAO DE PAGINA NENHUMA:
+        # `grao: fatia` so sai quando a fatia TEM o nome do slug. Se um dia ela
+        # vazasse para o `max()`, seria por aqui.
+        for x in reais:
+            da_casca = [i for i in d5["paginas"][x]["itens"] if i["id"] == "casca"]
+            diz(da_casca and da_casca[0]["mudou_em"] != "2026-12-29",
+                "a contribuicao da casca para %r trouxe a data do ENCANAMENTO: %r"
+                % (x, da_casca[0] if da_casca else None))
+
+    # A REGUA VELHA REFEITA AO LADO, E ELA TEM DE DISCORDAR (20.8): o MESMO
+    # acontecimento com o encanamento dentro do balde `compartilhado`, que e onde
+    # ele morava ate 30/12/2026. Portao em que as duas formas concordam nao mede
+    # conserto nenhum.
+    m5_velho = {"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-29", ["*"], "2026-12-29", {"inicio": "2026-12-17"}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}
+    d5v, _ = G.compilar(m5_velho, reais)
+    diz(d5v and all(d5v["paginas"][x]["data"] == "2026-12-29" for x in reais),
+        "a forma de ONTEM devia mover as tres paginas para 2026-12-29 (e e por isso "
+        "que ela foi trocada); ela deu %r"
+        % ({x: d5v["paginas"][x]["data"] for x in reais} if d5v else None))
+    if d5 and d5v:
+        nota("mundo de 29/12 fabricado: a forma de ontem move %d de 3 paginas, a de "
+             "hoje move %d de 3"
+             % (sum(1 for x in reais if d5v["paginas"][x]["data"] == "2026-12-29"),
+                sum(1 for x in reais if d5["paginas"][x]["data"] == "2026-12-29")))
+
+    # O ESPELHO, E ELE TEM DE CONTINUAR PASSANDO (o risco nomeado no despacho):
+    # codigo que desenha DE FATO segue movendo o que desenha. Dois lados:
+    # (i) a fatia de PAGINA move so a pagina dela, com o encanamento parado;
+    m6 = {"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-30", ["*"], "2026-12-08",
+                   {"inicio": "2026-12-30", "nenhuma": "2026-12-29"}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}
+    d6, _ = G.compilar(m6, reais)
+    diz(d6 and d6["paginas"]["inicio"]["data"] == "2026-12-30"
+        and d6["paginas"]["veiculos"]["data"] == "2026-12-08",
+        "mudanca na fatia da HOME devia mover so a home e deu %r"
+        % ({x: d6["paginas"][x]["data"] for x in reais} if d6 else None))
+    # (ii) o COMPARTILHADO que desenha (cabecalho, trilha, molde) move TODAS —
+    # senao o conserto publica data VELHA, que e o lado caro do erro (20.15).
+    m7 = {"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-30", ["*"], "2026-12-30",
+                   {"inicio": "2026-12-17", "nenhuma": "2026-12-29"}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}
+    d7, _ = G.compilar(m7, reais)
+    diz(d7 and all(d7["paginas"][x]["data"] == "2026-12-30" for x in reais),
+        "mudanca no COMPARTILHADO que desenha devia mover as tres paginas e deu %r"
+        % ({x: d7["paginas"][x]["data"] for x in reais} if d7 else None))
+
+    # E A FATIA RESERVADA NAO E COBRADA COMO SLUG: o nome `nenhuma` nao esta entre
+    # as paginas da ilha, e exigir que estivesse REPROVARIA o conserto inteiro.
+    d8, p8 = G.compilar({"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-29", ["*"], "2026-12-08", {"nenhuma": "2026-12-29"}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}, reais)
+    diz(d8 is not None and not p8,
+        "a fatia reservada `nenhuma` foi cobrada como se fosse slug de pagina: %s"
+        % "; ".join(p8))
+    # E O CONTRARIO CONTINUA REPROVANDO: nome que nao e slug NEM o reservado.
+    d9, p9 = G.compilar({"ilha": "rodametria", "snippets": [
+        com_partes("casca", "2026-12-29", ["*"], "2026-12-08", {"encanamento": "2026-12-29"}),
+        snip("ferramenta", "2026-12-08", ["autonomia-patinete-eletrico"]),
+        snip("produto", "2026-12-08", ["veiculos"]),
+    ]}, reais)
+    diz(d9 is None and any("encanamento" in x for x in p9),
+        "marca com nome que nao e slug nem o reservado passou sem reprovar — e a "
+        "excecao da `nenhuma` tem de ser de UMA palavra, nao de qualquer palavra: %r"
+        % (p9,))
 
     # --------------------------------------------------- as MUTACOES, 6 delas
     def reprova(manifest_torto, slugs_do_mundo, porque):

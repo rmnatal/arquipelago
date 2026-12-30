@@ -98,6 +98,67 @@ contasse, todo desembarque de snippet moveria a data de toda pagina que ele
 desenha pelo gesto de subir a versao — e a (a) viraria a (b) pela porta dos
 fundos.
 
+A FATIA `nenhuma` — CODIGO QUE NAO DESENHA PAGINA ALGUMA (30/12/2026)
+=====================================================================
+
+O despacho NORMAL de 29/12/2026 mediu o terceiro caso que esta forma nao tinha:
+**codigo executavel que nao desenha pagina nenhuma.** O conserto da cura da porta
+daquela noite mexeu em encanamento puro — gancho `wp_loaded`, contador de quedas,
+retrato de `/casca` — e **moveu a data de codigo das 12 de 12 paginas**, quatro
+delas ate a tela (`/sobre/`, `/privacidade/`, `/contato/` e
+`/divulgacao-de-afiliados/` publicavam 2026-12-08 e passaram a publicar
+2026-12-29 sem um byte de dado nem de desenho ter mudado).
+
+**A CAUSA ERA ESTRUTURAL E NAO UM ESQUECIMENTO:** a fatia e nomeada por **slug de
+pagina servida** (o `gerar-datas-de-codigo.py` REPROVA marca cujo nome nao seja
+slug que o item renderiza), e o padrao do nao marcado e `compartilhado`, que data
+TODA pagina do `renderiza`. A casca declara `renderiza: ["*"]`, que e verdade.
+**Nao havia onde por a cura da porta: ela nao renderiza nada, e `compartilhado`
+era o unico balde que sobrava.**
+
+**A ESCOLHA, ENTRE AS TRES DO DESPACHO: A (a), O NOME RESERVADO** `nenhuma`.
+As outras duas e por que nao:
+
+  * **(b) inverter o padrao** — so data pagina o codigo DENTRO de fatia nomeada
+    por slug — troca o padrao seguro pelo arriscado: esquecer de marcar passaria a
+    publicar data **velha**, que e o lado caro do erro e o defeito que a 20.15
+    existe para impedir. O cabecalho deste arquivo escolheu "nao marcar nada
+    devolve o comportamento antigo" de proposito, e essa escolha continua certa.
+  * **(c) medir o alcance no HTML servido** — derivar que funcao produz byte em
+    que pagina — e a unica que nao envelhece e a unica que esta ilha nao tem
+    instrumento para fazer: ligar byte servido a trecho de PHP precisaria de um
+    instrumento novo, e a 31.3 proibe parir mecanismo ao lado do conserto.
+
+**O CUSTO DA (a) ESTA NOMEADO NO PROPRIO DESPACHO, E ELE E QUE A MARCA HUMANA
+ENVELHECE: trecho novo de encanamento nasce NAO MARCADO, logo compartilhado,
+logo datando tudo de novo — e o erro e SILENCIOSO.** E por isso a `nenhuma` nao
+entra sozinha: ela entra com a regra que torna esse erro BARULHENTO, e ela e a do
+vazamento com o sinal invertido.
+
+**A REGRA DO VAZAMENTO AO CONTRARIO — e ela fecha a porta por onde o encanamento
+volta para o balde errado.** Identificador definido FORA de toda fatia e citado
+**so** dentro da `nenhuma` e encanamento sentado no compartilhado: ele nao desenha
+pagina nenhuma e esta datando as 12. O portao REPROVA, nomeando o identificador e
+a linha. **Medido em 30/12/2026, antes de virar codigo:** dos 72 identificadores
+definidos fora da regiao do encanamento nesta casca, **ZERO** e citado so la
+dentro — entao a regra nasce verde no arquivo de verdade e so fala no dia em que
+alguem puser encanamento no balde compartilhado. E a outra direcao vale igual: os
+29 identificadores definidos DENTRO da `nenhuma` nao sao citados fora dela, pela
+regra do vazamento de sempre, que nao precisou de excecao.
+
+**A UNICA EXCECAO QUE A `nenhuma` CARREGA, com a causa:** ela esta fora da regra
+"fatia que pendura gancho carrega a guarda do proprio slug". Gancho de
+encanamento — `rest_api_init`, `wp_loaded`, `updated_option` — **nao tem pagina
+para guardar**, e exigir dele o literal `'nenhuma'` seria pedir uma guarda contra
+uma pagina que nao existe. A guarda do slug existe para tornar o gancho
+EXCLUSIVO de uma pagina; aqui o que se afirma e o contrario — que ele nao e de
+pagina nenhuma.
+
+**O QUE A `nenhuma` NAO AFROUXA:** ela nao vira data de pagina em lugar nenhum
+(`gerar-datas-de-codigo.py` nao a procura entre os slugs e nao a soma ao
+`max()`), e continua sendo cobrada pela desigualdade que amarra os dois graos —
+parte nao muda depois do arquivo que a contem.
+
 A MARCA, e ela mora no PHP e em mais lugar nenhum (20.7)
 ========================================================
 
@@ -122,6 +183,10 @@ ILHA = os.path.dirname(AQUI)
 RAIZ = os.path.dirname(os.path.dirname(ILHA))
 
 COMPARTILHADO = "compartilhado"
+
+# O NOME RESERVADO: codigo que nao desenha pagina alguma (30/12/2026). Ele e fatia
+# para sair do balde `compartilhado`, e nao e slug — logo nao data pagina nenhuma.
+NENHUMA = "nenhuma"
 
 ABRE = re.compile(r"^\s*/\*\s*rodametria:fatia\s+([a-z0-9][a-z0-9-]*)\b.*$")
 FECHA = re.compile(r"^\s*/\*\s*rodametria:fim-da-fatia\s+([a-z0-9][a-z0-9-]*)\s*\*/\s*$")
@@ -228,12 +293,83 @@ def _vazamento(texto, spans):
                     break
 
     for nome, ini, fim in spans:
+        # A `nenhuma` ESTA FORA DESTA REGRA, e a causa e o que ela afirma: gancho de
+        # encanamento (`rest_api_init`, `wp_loaded`, `updated_option`) nao tem pagina
+        # para guardar. A guarda do slug existe para tornar o gancho EXCLUSIVO de uma
+        # pagina; aqui o que se declara e que ele nao e de pagina nenhuma.
+        if nome == NENHUMA:
+            continue
         corpo = "\n".join(linhas[ini:fim + 1])
         if re.search(r"\badd_(filter|action)\s*\(", corpo) and ("'%s'" % nome) not in corpo:
             problemas.append(
                 "a fatia %r pendura gancho (`add_filter`/`add_action`) e nao contem o "
                 "literal '%s' — gancho sem a guarda do slug roda em TODA pagina, e "
                 "fatia sem guarda nao e exclusiva de pagina nenhuma" % (nome, nome))
+
+    problemas += _encanamento_no_balde_errado(texto, spans)
+    return problemas
+
+
+def _encanamento_no_balde_errado(texto, spans):
+    """A REGRA DO VAZAMENTO AO CONTRARIO — a guarda que torna a `nenhuma` barulhenta.
+
+    Identificador definido FORA de toda fatia e citado **so** dentro da `nenhuma` e
+    encanamento sentado no balde `compartilhado`: ele nao poe byte em pagina alguma
+    e mesmo assim data todas. Esse e o custo que o despacho de 29/12/2026 nomeou na
+    saida (a) — *"trecho novo de encanamento nasce nao marcado, logo compartilhado,
+    logo datando tudo de novo, e o erro e SILENCIOSO"* —, e esta funcao e o que
+    troca o silencio por uma reprovacao com o nome e a linha.
+
+    **A direcao importa e a outra ja existia:** `_vazamento` cobra o identificador
+    definido DENTRO da fatia e citado fora (codigo compartilhado escondido numa
+    fatia, datando uma pagina so). Esta cobra o contrario (encanamento largado
+    fora da fatia, datando todas). Sem as duas, a marca so e confiavel no dia em
+    que foi escrita.
+
+    **O que ela NAO cobra, dito para ninguem ler a mais:** identificador que nao e
+    citado em lugar nenhum nao e acusado — ausencia de citacao nao prova
+    encanamento, e acusar por ausencia e o palpite que este arquivo recusa em toda
+    parte. Quem chama por string (`add_action( 'x', 'nome_da_funcao' )`) e citacao
+    e conta, porque o nome aparece na linha.
+    """
+    problemas = []
+    if not any(s[0] == NENHUMA for s in spans):
+        return problemas
+    linhas = texto.split("\n")
+    marcadas = set()
+    for _nome, ini, fim in spans:
+        marcadas.update(range(ini, fim + 1))
+    de_nenhuma = set()
+    for nome, ini, fim in spans:
+        if nome == NENHUMA:
+            de_nenhuma.update(range(ini, fim + 1))
+
+    fora = "\n".join(l for n, l in enumerate(linhas) if n not in marcadas)
+    definidos = set(re.findall(r"^\s*function\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
+                               fora, re.M))
+    definidos |= set(re.findall(r"define\(\s*'([A-Z0-9_]+)'\s*,", fora))
+
+    for ident in sorted(definidos):
+        citacoes = []
+        for n, linha in enumerate(linhas):
+            if not re.search(r"\b%s\b" % re.escape(ident), linha):
+                continue
+            if re.search(r"^\s*function\s+%s\s*\(" % re.escape(ident), linha):
+                continue          # a propria definicao nao e citacao
+            if re.search(r"define\(\s*'%s'\s*," % re.escape(ident), linha):
+                continue
+            citacoes.append(n)
+        if not citacoes:
+            continue
+        if all(n in de_nenhuma for n in citacoes):
+            problemas.append(
+                "%s e definido FORA de toda fatia (logo no balde %r, que data TODA "
+                "pagina do `renderiza`) e e citado SO dentro da fatia %r, na(s) "
+                "linha(s) %s — encanamento no balde errado data as paginas que ele "
+                "nao desenha, e e este o erro silencioso que a saida (a) do despacho "
+                "de 29/12/2026 nomeou: mova o trecho para dentro da fatia %r"
+                % (ident, COMPARTILHADO, NENHUMA,
+                   ", ".join(str(n + 1) for n in citacoes[:6]), NENHUMA))
     return problemas
 
 

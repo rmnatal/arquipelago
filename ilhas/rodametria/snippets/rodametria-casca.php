@@ -79,7 +79,7 @@
    desta casca nao mudou nesta passada, e e isso que faz as seis voltarem a
    publicar a data que elas de fato tem. */
 if ( ! defined( 'RODAMETRIA_CASCA_VERSAO' ) ) {
-	define( 'RODAMETRIA_CASCA_VERSAO', '1.46.0' );
+	define( 'RODAMETRIA_CASCA_VERSAO', '1.46.1' );
 }
 
 /* ---------------------------------------------------------------------------
@@ -4607,6 +4607,15 @@ function rodametria_casca_versoes() {
 }
 }
 
+/* rodametria:fatia nenhuma — ENCANAMENTO: daqui ate o fim do arquivo nao sai um
+ * byte de pagina. Sao as rotas REST (`/casca`, `/rotas`), a purga de cache do
+ * hospedeiro, a cura da porta de entrada e o contador de quedas — codigo que
+ * roda em toda requisicao e nao desenha pagina alguma. A marca nasceu em
+ * 30/12/2026, fechando o despacho NORMAL de 29/12: o conserto da cura daquela
+ * noite moveu a data de codigo das 12 de 12 paginas, QUATRO delas ate a tela.
+ * A causa, a escolha entre as tres saidas e a guarda que torna o esquecimento
+ * barulhento estao em `regras/fatias_de_codigo.py`, e nao aqui — esta marca
+ * so delimita. */
 /* O /status da ilha ganha a linha da casca, para a verificacao da secao 8 poder
  * ler o que foi instalado sem ninguem precisar entrar no painel. */
 add_action( 'rest_api_init', function () {
@@ -6077,3 +6086,4 @@ function rodametria_casca_cura_da_porta() {
    na raiz (29.1). Curar so no caminho bonito seria curar pela porta que esta no
    chao. */
 add_action( 'wp_loaded', 'rodametria_casca_cura_da_porta', 99 );
+/* rodametria:fim-da-fatia nenhuma */

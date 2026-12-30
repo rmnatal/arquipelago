@@ -26,8 +26,18 @@ secao 8 do ARQUIPELAGO.md manda fabricar o mundo em que a regra falha, porque
   6. A ARQUEOLOGIA TEM TRES DESFECHOS, nao dois: ancora ausente e "a fatia nao
      existia nesta versao" (corta nada), ancora ambigua e `nao sabido` (nunca
      palpite), e ancora que casa uma vez e medicao.
-  7. O ARQUIVO DE VERDADE: os 7 snippets desta ilha leem sem problema, e a casca
-     declara a fatia `inicio` com as tres marcas.
+  7. O ARQUIVO DE VERDADE: os 7 snippets desta ilha leem sem problema, a casca
+     declara a fatia `inicio` com as tres marcas e a fatia `nenhuma` com uma.
+  8. A FATIA RESERVADA `nenhuma` — codigo que nao desenha pagina alguma, nascida
+     em 30/12/2026 com o despacho NORMAL de 29/12. Tres mundos fabricados:
+     (a) gancho de encanamento SEM guarda de slug dentro da `nenhuma` PASSA, e o
+     mesmo gancho dentro de uma fatia de pagina REPROVA — porque gancho de
+     encanamento nao tem pagina para guardar; (b) identificador definido FORA de
+     toda fatia e citado SO dentro da `nenhuma` REPROVA, que e a regra do
+     vazamento ao contrario e a guarda que torna barulhento o esquecimento de
+     marcar encanamento novo; (c) o mesmo identificador citado DOS DOIS LADOS
+     passa, porque ai ele e compartilhado de verdade. E a palavra `nenhuma` e a
+     MESMA nos dois arquivos que a usam (20.7).
 
 O QUE ELE NAO MEDE: nao abre o ar e nao le o `manifest.json`. Quem cobra o
 manifest contra os arquivos e `atualizar-manifest.py --conferir`; quem cobra a
@@ -103,6 +113,42 @@ def mundo(**troca):
     d = dict(BASE)
     d.update(troca)
     return MUNDO % d
+
+
+ENCANAMENTO = """<?php
+/* O compartilhado: quem desenha a pagina de verdade. */
+function mundo_rodape() {
+	echo 'rodape';
+}
+%(compartilhado_extra)s
+/* rodametria:fatia nenhuma — o encanamento: rota REST e gancho de requisicao, e
+ * nenhum deles poe um byte em pagina alguma. */
+function mundo_do_cano() {
+	return 'retrato';
+}
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'mundo/v1', '/cano', array(
+		'callback' => 'mundo_do_cano',
+	) );
+} );
+add_action( 'wp_loaded', function () {
+%(dentro_extra)s	mundo_do_cano();
+} );
+/* rodametria:fim-da-fatia nenhuma */
+"""
+
+
+def encanamento(compartilhado_extra="", dentro_extra=""):
+    """O MUNDO DO ENCANAMENTO: um gancho de requisicao que nao desenha pagina.
+
+    Ele existe fabricado e nao lido do arquivo de verdade porque a casca tem 6 mil
+    linhas e um mundo de 6 mil linhas nao prova regra nenhuma: prova que aquele
+    arquivo passa hoje. Os buracos `compartilhado_extra` e `dentro_extra` sao as
+    duas pontas da regra do vazamento ao contrario — um ajudante largado fora de
+    toda fatia e a citacao dele la dentro.
+    """
+    return ENCANAMENTO % {"compartilhado_extra": compartilhado_extra,
+                          "dentro_extra": dentro_extra}
 
 
 def shas(texto):
@@ -236,11 +282,84 @@ def main():
                 % (list(s7) if s7 else None))
             spans, _ = F.spans_marcados(
                 open(os.path.join(ILHA, item["arquivo"]), encoding="utf-8").read())
-            diz(len(spans) == 3,
-                "a casca devia ter 3 spans marcados (constante, ajudante e filtro) e "
-                "tem %d" % len(spans))
-            nota("a casca marca %d span(s), todos da fatia %s"
+            diz(s7 and "nenhuma" in s7,
+                "a casca de verdade devia declarar a fatia reservada `nenhuma` (o "
+                "encanamento) e declara %r" % (list(s7) if s7 else None))
+            diz(len(spans) == 4,
+                "a casca devia ter 4 spans marcados (constante, ajudante e filtro da "
+                "home, mais o encanamento) e tem %d" % len(spans))
+            nota("a casca marca %d span(s) nas fatias %s"
                  % (len(spans), ", ".join(sorted(set(s[0] for s in spans)))))
+            diz(s7 and s7.get("nenhuma") != s7.get("compartilhado"),
+                "o sha do encanamento e o do compartilhado sairam iguais — sinal de "
+                "recorte que nao recortou")
+
+    # ------------------------------------------------------------------ 8
+    # A FATIA RESERVADA `nenhuma`, e os tres mundos sao fabricados: o despacho de
+    # 29/12/2026 nomeou o custo da saida (a) — marca humana envelhece, trecho novo
+    # de encanamento nasce nao marcado e data tudo de novo, CALADO. Estas
+    # afirmacoes sao o que troca esse silencio por uma reprovacao com nome e linha.
+    s8, p8 = shas(encanamento())
+    diz(not p8, "o mundo do encanamento reclamou: %s" % "; ".join(p8))
+    diz(s8 is not None and sorted(s8) == ["compartilhado", "nenhuma"],
+        "o mundo do encanamento devia ter as partes compartilhado e nenhuma, e tem %r"
+        % (list(s8) if s8 else None))
+    nota("mundo do encanamento: %s"
+         % ", ".join("%s=%s" % (n, v[:10]) for n, v in (s8 or {}).items()))
+
+    # (a) O MESMO GANCHO, NOS DOIS NOMES: dentro da `nenhuma` passa, dentro de uma
+    # fatia de pagina reprova. E a unica excecao que a `nenhuma` carrega, e ela vai
+    # medida nos dois lados em vez de prometida.
+    como_pagina = encanamento().replace("nenhuma", "inicio")
+    s9, p9 = shas(como_pagina)
+    diz(s9 is None and any("gancho" in x for x in p9),
+        "o MESMO gancho de encanamento, renomeado para uma fatia de PAGINA, devia "
+        "reprovar por falta da guarda do slug e nao reprovou: %r" % (p9,))
+    nota("a excecao da `nenhuma` morde dos dois lados: o mesmo gancho passa como "
+         "`nenhuma` e reprova como `inicio`")
+
+    # (b) ENCANAMENTO NO BALDE ERRADO — o ajudante que so o encanamento chama,
+    # largado FORA de toda fatia. Hoje ele data as 12 paginas sem desenhar nenhuma.
+    no_balde_errado = encanamento(
+        compartilhado_extra="function mundo_so_o_cano_chama() {\n\treturn 1;\n}\n",
+        dentro_extra="\t$x = mundo_so_o_cano_chama();\n")
+    s10, p10 = shas(no_balde_errado)
+    diz(s10 is None and any("mundo_so_o_cano_chama" in x for x in p10),
+        "identificador definido FORA de toda fatia e citado SO dentro da `nenhuma` "
+        "passou sem reprovar — era este o erro SILENCIOSO que a saida (a) do despacho "
+        "de 29/12/2026 nomeou: %r" % (p10,))
+    nota("balde errado: %s" % (p10[0][:150] if p10 else "(nao reprovou)"))
+
+    # (c) O ESPELHO QUE TEM DE PASSAR: o mesmo ajudante citado dos DOIS lados e
+    # compartilhado de verdade, e acusa-lo seria a regra mordendo o inocente.
+    dos_dois_lados = encanamento(
+        compartilhado_extra=("function mundo_os_dois_chamam() {\n\treturn 1;\n}\n"
+                             "function mundo_quem_desenha() {\n"
+                             "\techo mundo_os_dois_chamam();\n}\n"),
+        dentro_extra="\t$x = mundo_os_dois_chamam();\n")
+    s11, p11 = shas(dos_dois_lados)
+    diz(not p11,
+        "identificador citado DOS DOIS LADOS e compartilhado de verdade e nao podia "
+        "reprovar: %r" % (p11,))
+
+    # (d) A OUTRA DIRECAO NAO PRECISOU DE EXCECAO: identificador definido DENTRO da
+    # `nenhuma` e citado fora continua reprovando pela regra do vazamento de sempre.
+    vazou_do_cano = encanamento(
+        compartilhado_extra="function mundo_quem_desenha() {\n\techo mundo_do_cano();\n}\n")
+    s12, p12 = shas(vazou_do_cano)
+    diz(s12 is None and any("mundo_do_cano" in x for x in p12),
+        "identificador definido DENTRO da `nenhuma` e citado fora dela devia reprovar "
+        "pela regra do vazamento, sem excecao nenhuma: %r" % (p12,))
+
+    # (e) A PALAVRA E A MESMA NOS DOIS ARQUIVOS (20.7): o gerador nao importa este
+    # modulo, entao ele repete o literal — e literal repetido so e seguro com portao.
+    gerador = open(os.path.join(AQUI, "gerar-datas-de-codigo.py"), encoding="utf-8").read()
+    diz('FATIA_NENHUMA = "%s"' % F.NENHUMA in gerador,
+        "o `gerar-datas-de-codigo.py` nao declara `FATIA_NENHUMA` com a mesma palavra "
+        "que `regras/fatias_de_codigo.py` usa (%r) — duas palavras para a mesma fatia "
+        "e a (a) virando a (b) calada" % F.NENHUMA)
+    diz(F.NENHUMA == "nenhuma",
+        "o nome reservado mudou de palavra e a marca dos snippets nao mudou junto")
 
     print("PORTAO DAS FATIAS DE CODIGO — RODAMETRIA (sem rede)")
     for n in notas:
