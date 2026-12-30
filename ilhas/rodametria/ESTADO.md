@@ -1576,7 +1576,7 @@ ultima_execucao: 2026-12-29T19:50Z   # CONSERTO DE DEFEITO MEDIDO NO AR, nao byt
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T19:50Z.
+executando_desde: 2026-12-30T10:16Z   # reserva da execucao de 30/12/2026 (passo 5 da secao 1, via 1.2: ilha em foco)   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T19:50Z.
                          # A reserva foi escrita as 19h16Z, PRIMEIRA acao da passada e com zero
                          # trabalho de ilha antes dela, e RENOVADA as 19h38Z pela 1.1, porque o
                          # bloco passou de 40 minutos. A HORA SAIU DO `date -u` NA MESMA LINHA DE
