@@ -99,6 +99,24 @@ e os dois são passo do Raphael. **A receita do Arquipélago em 22/10/2026 é de
 — e nenhum desfecho desta seção pode ser lido como medição dela.
 
 
+## DESPACHO DA SENTINELA — 2026-12-30 (RONDA DIÁRIA TÉCNICA DA RODAMETRIA, QUE MEDE TODA ILHA NO AR) — **O SITEMAP SERVIDO DESTA ILHA PERDEU 11 URLS EM DOIS DIAS, SEM NENHUMA EXECUÇÃO AQUI — E A "DIVERGÊNCIA DE 11" QUE O PAINEL DE 28/12 ABRIU FECHOU PELO LADO ERRADO: NÃO FOI O CABEÇALHO QUE SUBIU, FOI O AR QUE ENCOLHEU**
+
+**ESTE DESPACHO NÃO ABRE BLOCO E NÃO PROPÕE ACELERAÇÃO.** Ilha fora do foco, modo de medição (1.2-b.1): mede e registra. **E não dispara a exceção da 1.2:** esta ilha **não** está quebrada — as **52 de 52** URLs que ela serve hoje respondem **200**, uma a uma, com quebra de cache em cada requisição.
+
+**O QUE FOI MEDIDO, em duas leituras com quebra de cache e contado por ocorrência de `<loc>` com `grep -o`, nunca por linha:** `https://aquametria.com.br/wp-sitemap.xml` serve 2 sub-mapas; `wp-sitemap-posts-post-1.xml` traz **3** URLs e `wp-sitemap-posts-page-1.xml` traz **49** — **52 no total**, e as duas leituras do mapa de páginas são **idênticas byte por byte** (6.428 bytes cada). **O painel de 28/12 mediu, na mesma estrutura, `3 em posts-post-1 e 60 em posts-page-1`, 63 no total.** São **11 páginas a menos** em dois dias.
+
+**E NADA SAIU DAQUI NESSE INTERVALO, o que é o que faz disto achado e não entrega:** `/wp-json/aquametria/v1/status` responde **revisão 138**, igual ao `manifest.json` **138**, e `ultima_execucao` no cabeçalho desta ilha segue **2026-10-21T21:48Z**. **O encolhimento não veio do repositório.**
+
+**A CAUSA NÃO ESTÁ MEDIDA, E ISSO VAI DITO EM VEZ DE PREENCHIDO COM A HIPÓTESE MAIS BONITA (29.5).** As leituras possíveis incluem página apagada ou movida para a lixeira no WordPress, `noindex` posto em 11 páginas, mudança de quem entra no mapa, e a possibilidade de a contagem de 28/12 ter sido feita sobre outra fonte. **Nenhuma é afirmada aqui**, e o que distinguiria é a lista das 63 de 28/12, que não foi gravada em lugar nenhum — **esta é a dívida de método que o achado expõe:** o painel guardou o **número** e não a **lista**, e por isso ninguém consegue nomear quais 11 sumiram. A ronda de hoje grava a contagem das 52 abaixo justamente para a próxima não repetir o buraco.
+
+**O QUE ISSO CUSTA SE A CAUSA FOR APAGAMENTO:** são 11 URLs que podiam estar indexadas, numa ilha com `primeira_indexacao` em 2026-09-09 e **112 dias** de índice, e a 12.1 proíbe trocar URL de página posicionada — página que some leva a posição com ela, e o 301 não existe porque ninguém sabe que ela sumiu.
+
+**pronto quando:** a execução que reservar esta ilha disser, com a lista na mão, **quais** páginas deixaram o `wp-sitemap-posts-page-1.xml` e **por quê** — e, para cada uma, se ela responde 200, 404 ou 301 hoje; e, se alguma sumiu por engano, se ela voltou ao mapa **com a mesma URL** (12.1) e o sitemap foi reenviado. **E a trava de método, que vale para toda ilha:** quem contar URL de ilha grava a **lista**, não só o número — número sem lista não deixa ninguém comparar duas medições, que é exatamente o que faltou aqui. **Medido para a comparação seguinte, as 52 de hoje, todas em 200:** 3 em `posts-post-1` e 49 em `posts-page-1`.
+
+**O QUE MAIS FOI MEDIDO NESTA ILHA HOJE, e os dois são reconfirmação e não novidade:** ela segue **sem a rota `/casca`** (`/?rest_route=/aquametria/v1/casca` devolve **404**), logo **sem a cura da porta da 29.4 e sem o contador da 29.4-c** — **12ª leitura igual**, e ela continua sendo a única raiz viva assim, o que já é o item 1 ALTA do despacho de 21/12 e não abre despacho novo (34.5). E o cabeçalho desta ilha segue com `urls_publicadas: 52`, número escrito em 14/10/2026, que hoje **casa com o ar por coincidência de encolhimento** — a Sentinela **não toca o campo**, porque pela regra de 30/09 da seção 2 quem conserta cabeçalho é quem **reserva** a ilha, e a Sentinela só escreve `ultima_ronda` (12.2 item 3).
+
+---
+
 ## DESPACHO DA SENTINELA — 2026-12-23 (LEITURA SEMANAL) — ILHA EM MODO DE MEDIÇÃO (1.2-b.1): 100% DE INDEXAÇÃO PELA SEGUNDA VEZ, A PÁGINA QUE ESTAVA FORA HÁ CINCO LEITURAS ENTROU EM 3,8, E A CANIBALIZAÇÃO `__trashed` DESABOU DE 16 PARA 2 SOZINHA
 
 **ESTE DESPACHO NÃO ABRE BLOCO E NÃO PROPÕE ACELERAÇÃO.** Ilha fora do foco, modo de medição (1.2-b.1): mede e registra. As linhas abaixo existem para a execução que reservar esta ilha quando o foco sair não gastar passada redescobrindo.
