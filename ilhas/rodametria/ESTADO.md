@@ -4,8 +4,18 @@ estado: viva              # `nascendo` -> `viva` em 29/10/2026 as 12h1xZ: a ilha
 prioridade: 1
 piso: abaixo              # PENTE FINO 28/12/2026: a oracao `e primeira_indexacao null` E A PONTA VELHA — a linha `primeira_indexacao:` deste mesmo cabecalho traz `2026-11-11`, PREENCHIDA PELA LEITURA SEMANAL DE 09/12/2026, e o comentario dela ja escreve a consequencia (os 21 dias da 21.1 fecharam em 02/12 e o que falta para o piso e so volume). A correcao de 04/12 abaixo mexeu SO no numero de URLs e deixou esta oracao descrevendo o mundo anterior a 09/12 — que e a familia que o proprio comentario nomeia duas oracoes adiante. O resto da linha continua certo: 12 URLs contra as 40 da 21.1.
                           # 12 URLs publicadas contra as 40 da 21.1, e primeira_indexacao null. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO OUTRA VEZ, em 04/12/2026: dizia 10, de 06/11, e a ilha chegou a 11 em 16/11 e a 12 em 04/12 — a mesma correcao que a oracao seguinte ja registra ter feito uma vez, pela mesma causa. Contado no wp-sitemap SERVIDO, nunca deste campo. O NUMERO DESTE COMENTARIO ESTAVA VENCIDO: dizia 5, de 30/10, e a ilha passou por 9 e chegou a 10 em 06/11 — numero velho lido como fato e o defeito que a secao 4 nomeia. O VALOR do campo nao mudou e nao e meu de mudar. Quem decide este campo e a leitura semanal (21.6), nunca a Fundacao de cabeca. A CONTA DA LEVA SAIU DAQUI em 18/11/2026 as 13h4xZ: esta oracao dizia "nesta semana saiu UMA leva, de 3 URLs" e a linha VIVA de `urls_publicadas`, no mesmo cabecalho, diz "UMA leva, de 1 URL" — dois numeros para o mesmo fato, um deles de uma semana que passou. Quem conta leva le `urls_publicadas`, que e o campo que a mede; este campo e sobre o PISO. E a mesma familia do rabo orfao que a nota de 17/11 removeu oito linhas abaixo.
-urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — dito pela 31.1 em vez de
-                         # maquiado. O QUE ENTROU NO AR e CONSERTO DE DEFEITO MEDIDO NO AR, que a
+urls_publicadas: 12      # SEGUE 12, E NENHUMA PAGINA NOVA — dito pela 31.1 em vez de
+                         # maquiado. MAS NAO E ZERO BYTE DE TELA: em 30/12/2026 QUATRO paginas
+                         # trocaram o que publicam, e o que trocou foi a DATA delas. O encanamento
+                         # desta casca (rotas REST, purga de cache, cura da porta, contador de
+                         # quedas) saiu do balde `compartilhado` para a fatia de nome reservado
+                         # `nenhuma`, e com isso as 12 de 12 paginas sairam de 2026-12-29 para a
+                         # data que tem. No HTML servido, com e sem quebra de cache: /sobre/,
+                         # /privacidade/, /contato/ e /divulgacao-de-afiliados/ publicam
+                         # `dateModified 2026-12-08` onde publicavam 2026-12-29 — e nenhum byte de
+                         # dado nem de desenho delas havia mudado. Revisao 261, casca 1.46.1.
+                         # O comentario anterior, de 29/12/2026 as 19h5xZ:
+                         # O QUE ENTROU NO AR e CONSERTO DE DEFEITO MEDIDO NO AR, que a
                          # 31.1 conta, e nao pagina nem texto: a CURA DA PORTA queimava a hora da
                          # trava 2 por uma leitura que NAO era queda, e saia CALADA.
                          # MEDIDO as 19h06Z-19h22Z no contador da 14-c: episodios_vistos 20->21,
@@ -922,7 +932,31 @@ urls_publicadas: 12      # SEGUE 12, E ZERO BYTE DE TELA — dito pela 31.1 em v
                          #                          # portao de produto, 0 falha, 3 Offer datadas, 12 de 12 URLs em 200.
 ultima_ronda: 2026-12-28T14:52Z   # RONDA DIARIA TECNICA de 28/12/2026, 14h2xZ-14h5xZ (secao 12.2, item 3). SUBSTITUI o valor 2026-12-25T15:05Z, da ronda de 25/12, cujo item 1 segue ABERTO e virou o item 1 de hoje; os itens 2 e 3 daquele despacho estao FECHADOS pela Fundacao nas revisoes 248 e 249 e foram RECONFERIDOS HOJE NO NUMERO EXATO que o proprio "pronto quando" pediu (degrau_de_compra 1 em 31 de 90, com o "como foi medido" em 90 de 90; rotulo_de_potencia com pico_e_outro_watt e o censo 20/69/1 inalterado). ESTA ILHA FOI A ESCOLHIDA PELA PRIMEIRA METADE DA REGRA DE DIVIDA DA SECAO 12 e nao pela segunda: pela segunda ("ultima_ronda mais antiga") a ilha seria uma das tres irmas, que estao todas em 2026-12-23T20:09Z — o que decidiu foi "primeiro o que foi PUBLICADO desde a ultima ronda", e so esta publicou (247 no painel de 25/12 contra 249 hoje, com as revisoes 248 e 249 desembarcando em 25/12 as 16:40, DEPOIS de aquela ronda fechar as 15h05Z). As outras tres seguem onde estavam, medido hoje: robometria 98, aquametria 138, clubedomosaico 94, cada uma igual ao seu manifest, e as 182 URLs das tres em 200 uma a uma. ZERO consertos, pela 18a ronda tecnica seguida: nenhum dos tres achados e da lista 19.1. O PIXEL DA 32.5, que o painel de 25/12 listava como NAO MEDIDO, foi medido e esta APROVADO 12 de 12, com as 4 fontes do DESIGN servidas de fontes/ e sem depender da lista de dominios da nuvem; o console das 12 nao tem uma mensagem da ilha; o menu abre e fecha nas 12 com a ferramenta principal dentro; e as tres ferramentas foram apertadas com entrada real, 18 contas refeitas na mao, 18 certas. O BURACO VAI NOMEADO E NAO MAQUIADO: o teste de vida da 25.4 NAO EXISTIU pela QUARTA passada seguida — 3 de 3 leituras cruas (duas fichas e a busca do piso) pararam em verify/traffic/error com is_logged_in=false e "Login Necessario", zero CAPTCHA e zero clique de afiliado, e a cobertura segue em 31 de 90. Hora dada pela Sentinela, que nao tem repositorio.
 primeira_indexacao: 2026-11-11  # PREENCHIDO PELA LEITURA SEMANAL DE 09/12/2026, que e quem decide este campo pela 21.6. Estava `null` desde 29/10 com o comentario "as duas primeiras URLs foram ao ar hoje", e a propria serie desta ilha o desmentia desde 11/11, quando dados/indexacao.md registrou 9 de 10 indexadas. A data exata da PRIMEIRA nao esta registrada — 2026-11-11 e a primeira medicao que achou URL indexada, e isso vai dito em vez de ser arredondado. CONSEQUENCIA: os 21 dias da 21.1 fecharam em 02/12, e o que falta para o piso e so volume — 12 URLs contra 40. `piso` continua `abaixo`.
-ultima_execucao: 2026-12-29T19:50Z   # CONSERTO DE DEFEITO MEDIDO NO AR, nao byte de tela: a
+ultima_execucao: 2026-12-30T10:42Z   # BYTE DE TELA EM QUATRO PAGINAS, e ele nao e
+                         # texto novo: e a data que elas publicam. O ENCANAMENTO DESTA
+                         # CASCA DEIXOU DE DATAR PAGINA — a fatia de nome reservado
+                         # `nenhuma` (rotas REST, purga de cache, cura da porta,
+                         # contador de quedas) saiu do balde `compartilhado`, e com ela
+                         # as 12 de 12 paginas sairam de 2026-12-29 para a data que tem.
+                         # Nas quatro institucionais isso chegou ao HTML servido:
+                         # /sobre/, /privacidade/, /contato/ e /divulgacao-de-afiliados/
+                         # publicam dateModified 2026-12-08, com e sem quebra de cache.
+                         # Despacho NORMAL de 29/12 FECHADO na saida (a), conferido no ar
+                         # pela 18.4 na revisao 261, casca 1.46.1.
+                         # E O CONSERTO QUASE PUBLICOU A MENTIRA UMA ULTIMA VEZ: marcar
+                         # uma fatia move o sha do balde `compartilhado` sem mover uma
+                         # linha de codigo, e a regra dava `hoje()` a toda parte cujo sha
+                         # trocasse. Agora, quando a PARTICAO muda e o CODIGO do arquivo
+                         # e identico ao do HEAD, a arqueologia do git redata cada parte
+                         # — compartilhado 12-29 -> 12-08, `nenhuma` (nova) -> 12-29,
+                         # `inicio` intacta em 12-17.
+                         # ACHADO NOVO, FORA DA FILA, da reconferencia da 19.4(c): a cura
+                         # REPOS o bloco as 20h14Z de 29/12 (linha no log) e o contador
+                         # NAO VIU — `reposicoes_da_cura` parado em 14 e o episodio aberto
+                         # com `reposto_depois: false`. Causa NAO medida; despacho NORMAL
+                         # aberto pela 31.3 em vez de conserto em cima de hipotese.
+                         # A HORA DESTE CAMPO SAI DO `date -u` NA MESMA LINHA DE COMANDO
+                         # QUE O GRAVA, nunca digitada.
                          # 31.1 conta "correcao de defeito medido no ar" com todas as letras, e
                          # vai dito assim em vez de maquiado. A CURA DA PORTA queimava a hora da
                          # trava 2 por uma leitura que NAO era queda e saia CALADA. Casca 1.46.0,
@@ -1576,7 +1610,7 @@ ultima_execucao: 2026-12-29T19:50Z   # CONSERTO DE DEFEITO MEDIDO NO AR, nao byt
                          #                          # detalhe inteiro esta no `bloco_atual` e no REGISTRO.md.
                          #                          # A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A
                          #                          # GRAVA, nunca digitada.
-executando_desde: 2026-12-30T10:38Z   # reserva da execucao de 30/12/2026 RENOVADA pela 1.1 (a de 10h16Z passou de 40 minutos): o bloco mexeu em regra de fatia, gerador, espelho do manifest, snippet e dois portoes   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-29T19:50Z.
+executando_desde: null   # LIMPO no fecho desta execucao (passo 7 da secao 1), as 2026-12-30T10:42Z. A reserva foi escrita as 10h16Z e RENOVADA pela 1.1 as 10h38Z: o bloco mexeu em regra de fatia, gerador de data, espelho do manifest, snippet e dois portoes, e a bancada desta ilha passa de 40 minutos sozinha. A HORA SAIU DO `date -u` NA MESMA LINHA DE COMANDO QUE A GRAVA, nunca digitada.
                          # A reserva foi escrita as 19h16Z, PRIMEIRA acao da passada e com zero
                          # trabalho de ilha antes dela, e RENOVADA as 19h38Z pela 1.1, porque o
                          # bloco passou de 40 minutos. A HORA SAIU DO `date -u` NA MESMA LINHA DE
@@ -2264,6 +2298,71 @@ bloqueada_por: null      # obrigatorio pela secao 2. `null` DE PROPOSITO: o que 
                          # nao a ILHA, e isso se escreve no despacho, que e o canal da 12.2.
                          # Preenche-lo congelaria tambem os blocos que nao dependem de gesto.
 bloco_atual: |
+  O ENCANAMENTO DESTA CASCA DEIXOU DE DATAR PAGINA. O despacho NORMAL de 29/12
+  esta FECHADO na saida (a) — a fatia de nome reservado `nenhuma` — e conferido no
+  ar pela 18.4 na revisao 261, casca 1.46.1, /status 261 = manifest 261, com as 10
+  linhas de item da revisao corrente dizendo `ok` (10 - 10 = 0).
+  O NUMERO, DUAS VEZES: no dado, as 12 de 12 paginas sairam de 2026-12-29 para a
+  data que tem (12-08, 12-17, 12-18 e 12-28) e ZERO carrega a data do encanamento;
+  na tela, /sobre/, /privacidade/, /contato/ e /divulgacao-de-afiliados/ publicam
+  `dateModified 2026-12-08` onde publicavam 2026-12-29, medido COM e SEM quebra de
+  cache. Censo das 12: 4 em 12-08, 1 em 12-17, 1 em 12-18, 6 em 12-29 pelo lado do
+  DADO (a recoleta de 29/12, que mudou mesmo) e NENHUMA em 12-30.
+  A ESCOLHA ENTRE AS TRES SAIDAS, com a causa: a (b) — so data pagina o codigo
+  dentro de fatia nomeada por slug — troca o padrao seguro pelo arriscado, porque
+  esquecer de marcar passaria a publicar data VELHA, e a 20.15 diz qual ponta custa
+  caro; a (c) — derivar o alcance do HTML servido — e a unica que nao envelhece e a
+  unica sem instrumento nesta ilha, e a 31.2 nao a autoriza havendo saida mais
+  barata que fecha o mesmo `pronto quando`.
+  O CUSTO DA (a) GANHOU UMA GUARDA, NAO UMA PROMESSA: a regra do vazamento AO
+  CONTRARIO — identificador definido FORA de toda fatia e citado SO dentro da
+  `nenhuma` REPROVA, com nome e linha. Medido antes de virar codigo: dos 72
+  identificadores definidos fora da regiao do encanamento, ZERO cai na regra nova;
+  dos 29 definidos dentro dela, ZERO vaza pela regra antiga. Ela nasce verde no
+  arquivo de verdade e so fala quando alguem puser encanamento no balde errado.
+  A UNICA EXCECAO DA `nenhuma` E O GANCHO SEM GUARDA DE SLUG, e a causa e o que ela
+  afirma: gancho de encanamento nao tem pagina para guardar. Medida nos dois lados e
+  nao prometida — o MESMO gancho passa como `nenhuma` e REPROVA como `inicio`.
+  O SEGUNDO DEFEITO, PEGO ANTES DO AR NO DIA EM QUE SAIRIA: marcar uma fatia move o
+  sha do balde `compartilhado` sem mover uma linha de codigo, e a regra dava
+  `mudou_em = hoje()` a toda parte conhecida cujo sha trocasse — o conserto
+  publicaria 2026-12-30 nas 12 de 12. Nao apareceu em 18/12 porque ali `partes` NAO
+  EXISTIA e toda parte era nova. Agora, quando a PARTICAO muda e o CODIGO do arquivo
+  e identico ao do HEAD (comentario e `*_VERSAO` fora), a arqueologia do git redata
+  cada parte: compartilhado 12-29 -> 12-08, `nenhuma` (nova) -> 12-29, `inicio`
+  intacta em 12-17. O erro que essa regra pode cometer e do lado seguro: marcar
+  fatia E mexer no codigo no mesmo commit cai no `hoje()`, que e data mais nova.
+  BANCADA: 93 portoes, 0 falha, APROVADO. teste-fatias-de-codigo.py de 27 para 42
+  afirmacoes (mundo do encanamento fabricado, os quatro lados da regra);
+  teste-datas-de-codigo.py de 47 para 58, com o MUNDO DE 29/12 fabricado — a forma
+  de ontem move 3 de 3 paginas, a de hoje move 0 de 3 — a regua velha refeita ao
+  lado e obrigada a discordar (20.8), e os dois espelhos que tem de continuar
+  passando (fatia de pagina move so a dela, compartilhado que desenha move todas).
+  AR: 12 de 12 URLs em 200 uma a uma com quebra de cache, as tres portas da 29.2 com
+  o content-type certo, caminho virgem em 404 na pagina da propria ilha com zero
+  byte de HostGator. Tres portoes de ar APROVADOS: conferir-no-ar.py,
+  conferir-institucional-no-ar.py 261/0 e conferir-produto-no-ar.py 1321/0.
+  PIXEL REMEDIDO E NAO DEDUZIDO, e quem o exigiu foi o portao (os bytes da casca
+  mudaram, e comentario e byte): APROVADO 12 de 12 a 390 px, pior caixa 405 de 700,
+  pior compra 1.367 de 1.400, 12 de 12 com as 4 fontes do DESIGN. NENHUMA pagina
+  moveu um pixel — que e o que mudanca so de comentario tem de produzir.
+  O ACHADO FORA DA FILA, da reconferencia da 19.4(c): das tres perguntas
+  pre-registradas, duas voltaram negativas (`leituras_desmentidas` segue em 0, logo
+  a leitura rasgada nao voltou desde a revisao 257; `leituras_nao_sei` idem) e a
+  terceira achou DEFEITO. A cura REPOS o bloco as 20h14Z de 29/12 — a linha esta no
+  log do /status, com a assinatura 1057 -> 1580 bytes — e o contador NAO VIU:
+  `reposicoes_da_cura` parado em 14 e o episodio de 20h14Z aberto com
+  `reposto_depois: false`. No codigo, o ramo que escreve aquela linha e o MESMO que
+  chama `porta_marcar_reposicao()` tres linhas acima. Sao 22 episodios para 14
+  reposicoes. A CAUSA NAO ESTA MEDIDA e nao foi consertada: a hipotese de perda de
+  escrita por concorrencia esta escrita COMO hipotese, e o dado de hoje nao a separa
+  da alternativa. Despacho NORMAL aberto em dados/despachos.md pela 31.3.
+  PROXIMO PASSO DESBLOQUEADO: a fila de construcao segue vazia com as duas datas
+  pre-registradas (`scooter eletrica` em 2027-01-16, recoleta em 2027-01-05). O
+  trabalho sem gesto que existe e o despacho NORMAL do contador aberto hoje, e quem
+  o pegar comeca medindo se `reposicoes_da_cura` passou de 14 e se o episodio de
+  20h14Z fechou — episodio novo curado e contado mataria a premissa dele.
+
   CONSERTO DE DEFEITO MEDIDO NO AR, E O DEFEITO ESTAVA ACONTECENDO DEZ MINUTOS
   ANTES DE EU RESERVAR A ILHA: A CURA DA PORTA QUEIMAVA A HORA DA TRAVA 2 POR UMA
   LEITURA QUE NAO ERA QUEDA, E SAIA CALADA. CASCA 1.46.0, REVISAO 257 NO AR.
